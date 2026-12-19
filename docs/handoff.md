@@ -47,3 +47,20 @@ All results are local. See [gate record](../validation/gate.json).
    query features and lossless V2000/V3000 and SDF round trips.
 3. Reproduce issue 183 and PR 184 on historical builds and compare independently
    justified pre-minimization geometry bounds. Keep the reference lock unchanged.
+
+## Local reproduction record
+
+At cfa3452 a disposable clean clone initialized the pinned submodule from
+the local Git object store and reused the Maven dependency download cache.
+A fresh source build, verify, coverage-java, mutation-java and status passed.
+The build provenance and both tracked measurement reports matched byte for
+byte. Git reported no changes in the clone. Scratch guards also rejected
+missing and duplicate test IDs, a stale pin, an OPEN flag, missing gate
+criteria, cleared discrepancy IDs, reordered traces and NaN. These checks
+do not qualify a future positive gate evaluator.
+
+Keep the original user brief outside the index. Its identical contents are
+tracked in docs/project-brief.md. All commits are local. The two cache
+findings require independent maintainer disposition before acceptance.
+The recommendation is to retain exact pinned characterization alongside
+correct recomputation, with no production decision or public filing yet.
