@@ -6,6 +6,7 @@
     "comparators": {
       "scripts/catalog.py": "21ae5586450994ae4defa6dc53486ef24bca981ea4ac8d3197a7b98f79ca5a89",
       "scripts/chains.py": "30bdf6b639feb0aa49b283e5825d75327e090bfbe188352dac9d0f0167b72b16",
+      "scripts/charges.py": "8d374b07e1c74f06200118060221d476f42ad99738bff33622dfd61f3cf320b9",
       "scripts/checks.py": "75ab5945d3c8600d0693e510369533e2cabb2205e2e72dafe924c735608e821d",
       "scripts/common.py": "2f83bd98854bbe2a7f0ac5343c72c7aec847edddf940cde058512123df63bb4e",
       "scripts/ensembles.py": "daf5b9fc2061973d35964c59fb273f16032b81511f8ff6020ee691fcdc4b8e7a",
@@ -86,7 +87,7 @@
       "validation/java/src/test/java/GraphStateTest.java": "724b4e05212d820d9200a6a40c161969239d8448bb9508d302f293e7d0b1397e",
       "validation/java/src/test/java/HydrogenHelperTest.java": "1137be35a3296b8c5b71f7a38afaea3e1aff380c6a6c93d0b828717ee48774e8",
       "validation/java/src/test/java/MechanicsTest.java": "ef979315a073df8e74206d825dbc8d4f9da34210b066c0be713d947a7b9d90dc",
-      "validation/java/src/test/java/ParameterTest.java": "db31f0b7f992c5f66a302e26a566ff603bf06535d0be429b7a37bd47ff5e75f7",
+      "validation/java/src/test/java/ParameterTest.java": "6b5d70f63db1978578f31af49d9dfbd14ec58bafd1df9810d469b951bf94d0ab",
       "validation/java/src/test/java/PilotTest.java": "4f492bf3788ad8fab40b44dc24e367b1c42cd266f56b93a6384068527cba2ecf",
       "validation/java/src/test/java/ReactionFileTest.java": "64acb10a166d907bbb1b623fe6538ea6a9d9c3af7c819ca71bc80848ee5a8b38",
       "validation/java/src/test/java/RingStateTest.java": "60d2452ded08e96bd7a5e824f413ca09c31a25ed9cbc5ab2e8fc6a5bc4a0abbc",
@@ -111,6 +112,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "261c5302c4ad349eeffd0b0ca7aaabf9618f8bd22d4818ce889578cac643c701",
+  "scope": "003503d91c70516f575aaf7a516f1816dfb21a625d4ab3d47c8113077dc57dca",
   "status": "pending-independent-review"
 }

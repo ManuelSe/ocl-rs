@@ -42,6 +42,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
   [Charge checks](parameters.md) covered 9,900 MMFF94 keys in both directions.
+  [RDKit comparison](../reports/charges.json) agreed on types, formal and
+  partial charges at 72 atom indices across eight inputs.
 - [Axial OR loss](axial.md) and [incomplete RXN acceptance](reaction-files.md)
   reproduced on the pin and 9cb9923f. Both are local findings pending review.
   The original seven upstream PRs remain open.
@@ -54,7 +56,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Preserve those records for review. These are development corpora.
 - 343 explicit public targets, 1,110 measured method or constructor entries,
   41 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 96 inputs and the resource digest. Verify rejects nine damaged
+  binds 97 inputs and the resource digest. Verify rejects nine damaged
   evidence variants. An independent positive gate evaluator remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)

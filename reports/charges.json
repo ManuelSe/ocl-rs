@@ -1,0 +1,51 @@
+{
+  "atoms": 72,
+  "capture": "a7ca5454e9cbbc8a5e2d414c3242dba7162ae63d89ab75fbebdf965061a4b121",
+  "inputs": "19f6a584258a57d8c786dabad283f275740af2c33c280eaa07e93262ac38c372",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "rdkit": "2025.09.3",
+  "results": [
+    {
+      "atoms": 3,
+      "maxAbsoluteError": 0.0,
+      "smiles": "O"
+    },
+    {
+      "atoms": 12,
+      "maxAbsoluteError": 0.0,
+      "smiles": "c1ccccc1"
+    },
+    {
+      "atoms": 7,
+      "maxAbsoluteError": 0.0,
+      "smiles": "CC(=O)[O-]"
+    },
+    {
+      "atoms": 7,
+      "maxAbsoluteError": 0.0,
+      "smiles": "[O-]C(=O)C"
+    },
+    {
+      "atoms": 2,
+      "maxAbsoluteError": 0.0,
+      "smiles": "[Na+].[Cl-]"
+    },
+    {
+      "atoms": 12,
+      "maxAbsoluteError": 0.0,
+      "smiles": "[nH+]1ccccc1"
+    },
+    {
+      "atoms": 15,
+      "maxAbsoluteError": 0.0,
+      "smiles": "C[n+]1ccccc1"
+    },
+    {
+      "atoms": 14,
+      "maxAbsoluteError": 0.0,
+      "smiles": "Nc1cccc[nH+]1"
+    }
+  ],
+  "status": "provisional"
+}

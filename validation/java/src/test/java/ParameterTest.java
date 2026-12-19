@@ -24,6 +24,24 @@ class ParameterTest {
     return new MMFFMolecule(m);
   }
 
+  // Separate cross-tool replay. Independently calculated expectations stay in types.json.
+  public static void main(String[] smiles) throws Exception {
+    var t = Tables.newMMFF94(MMFF94);
+    for (String s : smiles) {
+      var m = explicit(s);
+      int n = m.getAllAtoms();
+      int[][] order = new int[n][2];
+      int[] types = new int[n];
+      for (int i = 0; i < n; i++) {
+        order[i][0] = m.getAtomicNo(i);
+        order[i][1] = order[i][0] == 1 ? m.getConnAtom(i, 0) : -1;
+        types[i] = m.getAtomType(i);
+      }
+      System.out.println(Runner.JSON.toJson(
+          List.of(s, order, types, Charge.getFormalCharges(m), Charge.getCharges(t, m))));
+    }
+  }
+
   @Test
   void indexedChargesAndConservation() throws Exception {
     var c = new Gson().fromJson(Files.readString(Path.of("../force/types.json")), Cases.class);

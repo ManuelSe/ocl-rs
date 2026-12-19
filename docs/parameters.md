@@ -60,3 +60,24 @@ turn. Absolute 1e-12 in each quantity's units covers binary64 roundoff
 in short sums and products at this scale. Also apply MechanicsTest's
 central differences at 1e-5 and 1e-6 Å. Coincident centers, full parameter
 provenance and experimental force-field accuracy remain outside these checks.
+
+## Cross-tool charge comparison
+
+After setup, use the [RDKit comparison environment](chains.md) and run
+`.cache/comparison/bin/python scripts/charges.py`. The differential CI
+job runs this check too. The five hand-calculated examples are joined by
+pyridinium, N-methylpyridinium and 2-aminopyridinium. These exercise type
+58 with aromatic carbon and, on protonated nitrogen, hydrogen. Their
+selection follows inspection of the charge table. This development set
+does not establish the origin of the unused type-4 entries.
+
+Require identical captures from two Java processes. Compare the input
+order, atom numbers, hydrogen parent indices, MMFF94 types and formal
+charges exactly against RDKit 2025.09.3. For these inputs heavy atoms
+follow the original SMILES traversal in both parsers. Equivalent hydrogens
+on one atom have identical MMFF94 roles. Use the same 1e-12 elementary
+charge tolerance as the hand calculations for partial charges. Moving
+0.01 between water hydrogens leaves the sum unchanged and must fail.
+All 72 atom records agreed, with zero observed absolute charge difference.
+See the [comparison report](../reports/charges.json). Implementations can
+share parameter sources, so agreement alone cannot validate those sources.

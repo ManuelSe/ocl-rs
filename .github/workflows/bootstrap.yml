@@ -83,4 +83,5 @@ jobs:
           python3 -m venv .cache/comparison
           .cache/comparison/bin/pip install rdkit==2025.9.3 numpy==2.5.5 pillow==13.0.0
           .cache/comparison/bin/python scripts/nci.py
+          .cache/comparison/bin/python scripts/charges.py
           .cache/comparison/bin/python scripts/chains.py --max-atoms 11 --rdkit

@@ -127,3 +127,10 @@ Exercise [RXN connection tables](reaction-files.md) with the embedded
 shortcut disabled and compare complete participants after parsing.
 Track declared participant loss and [axial OR loss](axial.md) as open
 characterizations. No upstream change or exception is accepted here.
+
+## 2026-12-19 · MMFF94 differential comparison
+
+Run the [charge comparison](parameters.md) in the existing isolated
+RDKit job. Reuse the Java test preparation path for explicit hydrogen
+placement. Check parent indices before comparing atomic charges. Keep
+tool agreement separate from hand calculations and parameter provenance.
