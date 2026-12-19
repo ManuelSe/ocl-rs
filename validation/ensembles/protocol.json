@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "format": "SMILES",
+  "units": ["angstrom", "radian", "kcal/mol"],
+  "atomOrder": "zero-based heavy atoms in SMILES traversal, followed by hydrogens",
+  "seed": 20261219,
+  "draws": 4096,
+  "familyError": 0.001,
+  "equivalenceMargin": 0.075,
+  "strategySeeds": [1, 42, 123, 456, 789, 8191, 65537, 1000003],
+  "strategies": [1, 2, 3, 4],
+  "maxTorsionSets": 400,
+  "maxReturned": 8,
+  "cases": [
+    {"id":"butane","smiles":"CCCC","atoms":[6,6,6,6],"hydrogens":10,"rotors":1,"relation":"staggered"},
+    {"id":"hexane","smiles":"CCCCCC","atoms":[6,6,6,6,6,6],"hydrogens":14,"rotors":3,"relation":"diversity"},
+    {"id":"chair","smiles":"C1CCCCC1","atoms":[6,6,6,6,6,6],"hydrogens":12,"rotors":0,"relation":"puckered"},
+    {"id":"cis","smiles":"C/C=C\\C","atoms":[6,6,6,6],"hydrogens":8,"rotors":0,"relation":"sameSide"},
+    {"id":"trans","smiles":"C/C=C/C","atoms":[6,6,6,6],"hydrogens":8,"rotors":0,"relation":"oppositeSides"},
+    {"id":"positive","smiles":"I[C@](Br)(Cl)F","atoms":[53,6,35,17,9],"hydrogens":0,"rotors":0,"relation":"positiveVolume"},
+    {"id":"negative","smiles":"I[C@@](Br)(Cl)F","atoms":[53,6,35,17,9],"hydrogens":0,"rotors":0,"relation":"negativeVolume"}
+  ]
+}

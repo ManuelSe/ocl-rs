@@ -10,7 +10,9 @@
     "reaction-001",
     "shape-001",
     "shape-002",
-    "depiction-001"
+    "depiction-001",
+    "axial-001",
+    "rxn-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

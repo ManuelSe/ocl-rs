@@ -1,16 +1,20 @@
 # Java Reference Validation 1.0 · 2026-12-19
 
-**Rust CLOSED.** Seven [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** Nine [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
-| [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Absolute axial assignment, atropisomers, higher-order CIP ties and 3D |
+| [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
+| [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
+| [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
+| [MMFF94 parameters](parameters.md) | 6 tests including 9,900 lookup keys in both directions | Three unreachable rows and parameter provenance |
+| [Seeded ensembles](ensembles.md) | 3 tests plus 4,096 proposals and 104 streams replayed twice | Final populations, energy ranking and macrocycles |
 | [Canonical labellings](state-traces.md) | 1 exhaustive hexane orbit test, 3,600 permutations, 1,290 labelled trees, 5 identities | No exhaustive bond ordering or extrapolation to other formulae |
 | Robustness | 4 ring and robustness tests together, 32 parser lengths, 100 independent concurrent calls | No shared-mutation safety claim or large fuzz corpus |
-| [File formats](formats.md) | 7 tests including V2000, V3000, SDF, ESR, second-sphere CIP and signed 3D | Atropisomers, query CTAB, reaction files |
+| [File formats](formats.md) | 7 tests including V2000, V3000, SDF, ESR, second-sphere CIP and signed 3D | Query CTAB and other stereo collections |
 | [Search and reactions](search.md) | 8 tests, match counts, exclusions, mapping and transformation | search-001, reaction-001, multi-reactant stereo |
 | [Descriptors and prediction](numerical.md) | 3 tests, FFP512 packing, key predicates, model increments | Experimental accuracy and training domain |
 | [PheSA and receptor image](shape.md) | 7 tests, Gaussian integrals, donor direction, cage control | shape-001 and shape-002, flexible alignment |
@@ -19,7 +23,7 @@
 | [Depiction](depiction.md) | 5 tests, SVG and headless raster | depiction-001, pinned font image review |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight RDKit valence rejections, no release holdout |
 
-The 79 JUnit methods include eight Bootstrap tests. Additional shared data
+The 100 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -28,59 +32,68 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Five additional mutants](../reports/domain-mutations.json) reversed
-a bond derivative, a PLP score and fingerprint bit order, halved Gaussian
+[Seven additional mutants](../reports/domain-mutations.json) reversed
+torsion and charge increment signs, a bond derivative, a PLP score and fingerprint bit order, halved Gaussian
 overlap and zeroed angle estimates. Each named witness passed on the pin
 and caught its mutant with an assertion in an isolated JVM.
 
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 265 of 13,582 public
-declarations, leaving 13,317 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 343 of 13,582 public
+declarations, leaving 13,239 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 36
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 41
 partial groups and no exclusions. Review 61 unmatched constructors,
 1,342 compiled-only entries, 45 potential dynamic expressions and 28 unlinked assets.
 
-Of 10,268 public methods and constructors, [941 were entered](../reports/reach.json)
-and 257 were both entered and explicitly called. Eight interface targets
+Of 10,268 public methods and constructors, [1,110 were entered](../reports/reach.json)
+(10.8%), 343 were explicitly called (3.3%) and 335 were both entered and explicitly called. Eight interface targets
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | AbstractDepictor | 631 / 1551 | 362 / 1086 |
-| Canonizer | 1527 / 2388 | 1232 / 2220 |
+| Canonizer | 1717 / 2388 | 1399 / 2220 |
 | Depictor2D | 43 / 67 | 14 / 26 |
-| ExtendedMolecule | 835 / 1911 | 739 / 2043 |
+| ExtendedMolecule | 941 / 1911 | 840 / 2043 |
 | IDCodeParser | 11 / 14 | none |
-| IDCodeParserWithoutCoordinateInvention | 340 / 1231 | 203 / 820 |
-| Molecule | 700 / 1667 | 439 / 1417 |
-| MolfileCreator | 156 / 360 | 104 / 291 |
-| MolfileParser | 347 / 793 | 180 / 586 |
-| MolfileV3Creator | 154 / 315 | 105 / 259 |
-| RingCollection | 323 / 435 | 264 / 400 |
+| IDCodeParserWithoutCoordinateInvention | 359 / 1231 | 220 / 820 |
+| Molecule | 729 / 1667 | 460 / 1417 |
+| MolfileCreator | 159 / 360 | 108 / 291 |
+| MolfileParser | 356 / 793 | 192 / 586 |
+| MolfileV3Creator | 185 / 315 | 128 / 259 |
+| RingCollection | 328 / 435 | 268 / 400 |
 | SSSearcher | 573 / 899 | 416 / 822 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 390 / 820 | 350 / 814 |
-| StereoMolecule | 116 / 238 | 86 / 230 |
-| BondAngleSet | 123 / 265 | 101 / 211 |
+| StereoMolecule | 119 / 238 | 91 / 230 |
+| BondAngleSet | 123 / 265 | 104 / 211 |
+| Conformer | 93 / 121 | 33 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 162 / 322 | 70 / 181 |
 | PLPTerm | 73 / 73 | 9 / 10 |
-| ForceFieldMMFF94 | 77 / 93 | 28 / 62 |
+| Electrostatic | 42 / 47 | 29 / 36 |
+| ForceFieldMMFF94 | 77 / 93 | 30 / 62 |
+| Charge | 25 / 26 | 20 / 22 |
+| RDFileParser | 70 / 135 | 45 / 84 |
+| RXNFileCreator | 30 / 36 | 8 / 12 |
+| RXNFileParser | 110 / 117 | 56 / 70 |
+| RXNFileV3Creator | 40 / 46 | 12 / 18 |
 | SDFileParser | 81 / 179 | 50 / 106 |
 | PheSAAlignment | 68 / 176 | 20 / 47 |
 | ShapeVolume | 129 / 316 | 27 / 84 |
 | CLogPPredictor | 29 / 57 | 10 / 26 |
 | SolubilityPredictor | 16 / 40 | 5 / 18 |
-| Reaction | 165 / 357 | 113 / 296 |
-| ReactionEncoder | 123 / 410 | 68 / 358 |
-| ConformerGenerator | 132 / 441 | 65 / 297 |
+| Reaction | 194 / 357 | 134 / 296 |
+| ReactionEncoder | 150 / 410 | 99 / 358 |
+| ConformerGenerator | 276 / 441 | 177 / 297 |
+| RotatableBond | 69 / 206 | 36 / 148 |
+| TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
-on the pin. Standalone runner, historical and cross-toolkit JVMs are excluded.
+on the pin. Standalone runner, full ensemble, historical and cross-toolkit JVMs are excluded.
 Regenerate with coverage-java. The initial [graph snapshot](../reports/graph-coverage.json)
 remains available for comparison.

@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-19
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [seven open findings](upstream-review.md),
+the domain matrix. Review the [nine open findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -17,6 +17,7 @@ coverage require network access for development dependencies.
 python3 scripts/project.py setup
 python3 scripts/project.py verify
 python3 scripts/project.py history-java
+python3 scripts/project.py ensemble-java
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
 python3 scripts/project.py benchmark-java
@@ -34,19 +35,26 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 79 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 100 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Eleven targeted
-  mutants were caught. A working-directory error in the mutation harness
-  was corrected before the full rerun.
+  include 110 field assertions and 29 identity relations. Thirteen targeted
+  mutants were caught.
+- [Ensemble replay](ensembles.md) produced 400 frames twice across 104
+  streams. A separate screen checked 4,096 first torsion proposals.
+  [Charge checks](parameters.md) covered 9,900 MMFF94 keys in both directions.
+- [Axial OR loss](axial.md) and [incomplete RXN acceptance](reaction-files.md)
+  reproduced on the pin and 9cb9923f. Both are local findings pending review.
+  The original seven upstream PRs remain open.
+- Inventory and coverage initially overlapped in the same Maven target.
+  Regenerate inventory before coverage and run project commands sequentially.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
   parent and merge, two JVM runs each. Numerical screens remain provisional.
 - Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Preserve those records for review. These are development corpora.
-- 265 explicit public targets, 941 measured method or constructor entries,
-  36 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 86 inputs and the resource digest. Verify rejects nine damaged
+- 343 explicit public targets, 1,110 measured method or constructor entries,
+  41 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 96 inputs and the resource digest. Verify rejects nine damaged
   evidence variants. An independent positive gate evaluator remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)
@@ -59,7 +67,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
    Track PRs 188–194, replay any merges against the pin and reconcile
    the eight NCI valence differences. Keep provisional evidence separate.
 2. Classify unmapped signatures, group equivalent overloads with justification
-   and extend high-risk cases for atropisomers, reaction files, stochastic
+   and extend high-risk cases for pseudoasymmetry, reaction catalysts, stochastic
    docking, force-field parameters and depiction with reviewed fonts.
 3. Validate release and held-out corpora, define powered stochastic comparisons,
    run domain benchmarks, and challenge the complete positive gate against

@@ -109,6 +109,20 @@ def domains():
 
     changes = [
         (
+            "conf/Conformer",
+            "return -Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
+            "return Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
+            "EnsembleTest",
+            "coordinateControls",
+        ),
+        (
+            "forcefield/mmff/table/Charge",
+            "return sign * get_bci_f(a2lo, 3);",
+            "return -sign * get_bci_f(a2lo, 3);",
+            "ParameterTest",
+            "exhaustiveBondChargeLookup",
+        ),
+        (
             "forcefield/mmff/BondStretch",
             "grad[3*a1 + i] += dE_dr",
             "grad[3*a1 + i] -= dE_dr",

@@ -75,5 +75,25 @@
     "evidence": "docs/depiction.md",
     "observed": "SVG rendering gives the carbon label and its opaque highlight identical RGB values.",
     "expected": "The displayed carbon label should be distinguishable from its background."
+  },
+  {
+    "id": "axial-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AxialTest.axialOrDiscrepancy",
+    "control": "AxialTest.axialCollections",
+    "evidence": "docs/axial.md",
+    "observed": "Recalculation changes OR to ABS while preserving axial parity.",
+    "expected": "Preserve axial OR membership when rebuilding stereochemistry helpers."
+  },
+  {
+    "id": "rxn-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionFileTest.missingProductBlock",
+    "control": "ReactionFileTest.independentFilesAndBom",
+    "evidence": "docs/reaction-files.md",
+    "observed": "Parsing succeeds with two reactants and no products when cut before BEGIN PRODUCT.",
+    "expected": "Reject a V3000 reaction missing its declared products."
   }
 ]

@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 144,
-      "entered": 393,
-      "explicit": 144,
+      "both": 152,
+      "entered": 410,
+      "explicit": 152,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -170,9 +170,9 @@
       "public": 6
     },
     "com.actelion.research.chem.conf": {
-      "both": 8,
-      "entered": 50,
-      "explicit": 8,
+      "both": 27,
+      "entered": 73,
+      "explicit": 27,
       "public": 160
     },
     "com.actelion.research.chem.conf.torsionstrain": {
@@ -308,21 +308,21 @@
       "public": 22
     },
     "com.actelion.research.chem.forcefield.mmff": {
-      "both": 18,
-      "entered": 82,
-      "explicit": 20,
+      "both": 27,
+      "entered": 86,
+      "explicit": 29,
       "public": 132
     },
     "com.actelion.research.chem.forcefield.mmff.table": {
-      "both": 0,
-      "entered": 59,
-      "explicit": 0,
+      "both": 5,
+      "entered": 61,
+      "explicit": 5,
       "public": 86
     },
     "com.actelion.research.chem.forcefield.mmff.type": {
-      "both": 0,
-      "entered": 11,
-      "explicit": 0,
+      "both": 2,
+      "entered": 14,
+      "explicit": 2,
       "public": 22
     },
     "com.actelion.research.chem.hyperspace": {
@@ -344,9 +344,9 @@
       "public": 48
     },
     "com.actelion.research.chem.io": {
-      "both": 4,
-      "entered": 7,
-      "explicit": 4,
+      "both": 26,
+      "entered": 31,
+      "explicit": 26,
       "public": 271
     },
     "com.actelion.research.chem.io.pdb.calc": {
@@ -440,9 +440,9 @@
       "public": 35
     },
     "com.actelion.research.chem.reaction": {
-      "both": 18,
-      "entered": 30,
-      "explicit": 18,
+      "both": 20,
+      "entered": 35,
+      "explicit": 20,
       "public": 225
     },
     "com.actelion.research.chem.reaction.mapping": {
@@ -543,7 +543,7 @@
     },
     "com.actelion.research.io": {
       "both": 0,
-      "entered": 0,
+      "entered": 1,
       "explicit": 0,
       "public": 12
     },
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 0,
-      "entered": 32,
+      "entered": 35,
       "explicit": 0,
       "public": 715
     },
@@ -620,14 +620,14 @@
       "public": 25
     },
     "org.openmolecules.chem.conf.gen": {
-      "both": 5,
-      "entered": 13,
-      "explicit": 5,
+      "both": 16,
+      "entered": 95,
+      "explicit": 16,
       "public": 173
     },
     "org.openmolecules.chem.conf.so": {
       "both": 0,
-      "entered": 41,
+      "entered": 46,
       "explicit": 0,
       "public": 79
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 257,
-    "entered": 941,
-    "explicit": 265,
+    "both": 335,
+    "entered": 1110,
+    "explicit": 343,
     "public": 10268
   }
 }

@@ -114,3 +114,16 @@ depiction-001 to PR 194. The SVGs in PR 194 are linked to commit
 07bb46d672f9c781d555c647cead05da80822d72 on the fork. Keep them outside
 the Java diff. All seven discrepancies remain pending independent review.
 Only the PR links changed in the hashed validation inputs.
+
+## 2026-12-19 · Seeded sampling, reaction files and indexed charges
+
+Measure [raw conformer choices](ensembles.md) separately from returned
+geometries because collision handling changes the population. Keep the
+full repeated experiment in CI and a first-seed check in JUnit. Compare
+MMFF94 [indexed charges](parameters.md) as well as their sum, since
+redistribution can preserve the net charge. Record the three bond-code-4
+rows for provenance review. The lookup sweep covers codes 0 and 1.
+Exercise [RXN connection tables](reaction-files.md) with the embedded
+shortcut disabled and compare complete participants after parsing.
+Track declared participant loss and [axial OR loss](axial.md) as open
+characterizations. No upstream change or exception is accepted here.

@@ -77,16 +77,20 @@
     },
     "mcp": "parse, identity and conversion",
     "tests": [
+      "AxialTest",
       "BridgeTest",
       "CanonicalOrbitTest",
       "DepictionTest",
       "DockingTest",
+      "EnsembleTest",
       "FingerprintTest",
       "FormatTest",
       "GraphStateTest",
       "HydrogenHelperTest",
       "MechanicsTest",
+      "ParameterTest",
       "PilotTest",
+      "ReactionFileTest",
       "RingStateTest",
       "Runner",
       "SearchReactionTest",
@@ -105,7 +109,12 @@
       "validation/formats/formate.mol",
       "validation/formats/formate.v3.mol",
       "validation/search/cases.json",
-      "validation/shape/overlap.json"
+      "validation/shape/overlap.json",
+      "validation/axial/cip.json",
+      "validation/ensembles/protocol.json",
+      "validation/force/types.json",
+      "validation/rxn/substitution.rxn",
+      "validation/rxn/substitution.v3.rxn"
     ],
     "deviations": [
       "validation/deviations/open.json"

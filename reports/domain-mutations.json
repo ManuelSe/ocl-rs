@@ -2,6 +2,16 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "killed": [
     {
+      "mutated": "a12e6d211ee03fb6275c94870dfcd8fe2b21c69eddf7d81ac659e95f0768d218",
+      "owner": "conf/Conformer",
+      "test": "EnsembleTest.coordinateControls"
+    },
+    {
+      "mutated": "b9646fd97d1e8fbf86164f32167ee229e35b953ccbcf710fda76c95932c48c26",
+      "owner": "forcefield/mmff/table/Charge",
+      "test": "ParameterTest.exhaustiveBondChargeLookup"
+    },
+    {
       "mutated": "9b97d64f30ce9e8baadd352bbbe0eac6b3d8c9cf1d3b170fcf2e891264c2608a",
       "owner": "forcefield/mmff/BondStretch",
       "test": "MechanicsTest.individualEnergyTerms"

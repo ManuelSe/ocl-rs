@@ -31,8 +31,9 @@ Use the same prefix `python3 scripts/project.py` with these commands.
 | verify | Tests, two captures, exact diff, mutations, inventory, skills and phase guard |
 | benchmark-java | Warmed harness samples in reports/local/benchmark.json |
 | history-java | Isolated builds before and after OpenChemLib PR 184, requires full submodule history |
+| ensemble-java | Replay 104 seeded streams twice, check geometry, proposal frequencies and MMFF94 relaxation |
 | coverage-java | JaCoCo for JUnit and graph traces, reports/local/metrics.json |
-| mutation-java | Eleven targeted source mutations across graph and numerical tests |
+| mutation-java | Thirteen targeted source mutations across graph and numerical tests |
 | upstream-check | Read-only default branch comparison in reports/local/upstream.json |
 | upstream-check --local HEAD | Offline pin self-comparison, accepts another local upstream revision |
 | status | Milestone, gaps, gate and next tasks |

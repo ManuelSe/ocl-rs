@@ -135,12 +135,19 @@ class ReactionFileTest {
     String complete = input(3);
     String cut = complete.substring(0, complete.indexOf("M  V30 BEGIN PRODUCT"));
     // rxn-001. An unexpected rejection requires review on a new pin.
-    var partial = new Reaction();
-    assertTrue(p.parse(partial, cut, true));
-    assertEquals(2, partial.getReactants());
-    assertEquals(0, partial.getProducts());
-    assertThrows(AssertionError.class, () -> substitution(partial));
-    substitution(p.getReaction(complete, true));
+    String countsOnly = complete.substring(0, complete.indexOf("M  V30 BEGIN REACTANT"));
+    for (boolean ignoreIdCode : new boolean[] {false, true}) {
+      var partial = new Reaction();
+      assertTrue(p.parse(partial, cut, ignoreIdCode));
+      assertEquals(2, partial.getReactants());
+      assertEquals(0, partial.getProducts());
+      assertThrows(AssertionError.class, () -> substitution(partial));
+      var empty = new Reaction();
+      assertTrue(p.parse(empty, countsOnly, ignoreIdCode));
+      assertEquals(0, empty.getMolecules());
+      assertThrows(AssertionError.class, () -> substitution(empty));
+      substitution(p.getReaction(complete, ignoreIdCode));
+    }
   }
 
   private static RDFileParser rd(String records) {

@@ -25,7 +25,7 @@ from common import (
 )
 import checks, maven, catalog, states, metrics
 
-commands = "history-java setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
+commands = "ensemble-java history-java setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
 env = Path(".cache/venv/bin/python")
 
 
@@ -390,6 +390,10 @@ def main():
     if cmd == "doctor":
         return doctor()
     build()
+    if cmd == "ensemble-java":
+        import ensembles
+
+        ensembles.capture()
     if cmd == "history-java":
         import history
 

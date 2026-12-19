@@ -80,6 +80,14 @@ read_scope = {
 
 
 read_scope.add("org.openmolecules.chem.conf.gen.ConformerGenerator")
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "io.RXNFileParser io.RXNFileCreator io.RXNFileV3Creator io.RDFileParser conf.Conformer forcefield.mmff.table.Charge forcefield.mmff.Electrostatic".split()
+)
+read_scope.update(
+    "org.openmolecules.chem.conf.gen." + name
+    for name in ["TorsionSetStrategyRandom", "RotatableBond"]
+)
 
 
 def mappings(api=None):
@@ -122,8 +130,10 @@ def check_tests(cases):
             "shape-001",
             "shape-002",
             "depiction-001",
+            "axial-001",
+            "rxn-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 7,
+        and len(deviations) == len(gate["unresolved"]) == 9,
         "review discrepancy registry",
     )
     for d in deviations:

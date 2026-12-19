@@ -57,3 +57,9 @@ accepts the complete input. A changed result requires review.
 
 Coverage excludes query reactions, catalysts, enhanced stereo groups,
 large participant counts, mixed RD entry types and multiline metadata.
+
+A second probe on the pin and upstream 9cb9923f returned success even
+at EOF immediately after COUNTS 2 2. The result contained zero molecules.
+Both cuts are exercised with each ignoreIdCode setting, with the complete
+file checked again after each pair. This finding concerns missing blocks
+for declared participants. A zero count is a separate case.
