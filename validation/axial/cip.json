@@ -1,0 +1,26 @@
+[
+  {
+    "id":"remote-halogens",
+    "skeleton":"BrCCC[C@](CCCCl)(CCCF)CCC",
+    "center":4,
+    "swapped":"BrCCC[C@@](CCCF)(CCCCl)CCC",
+    "priority":"All four 3-carbon ligands tie until the terminal Br > Cl > F > H.",
+    "symmetric":"BrCCC[C@](CCCCl)(CCCCl)CCC"
+  },
+  {
+    "id":"carbonyl",
+    "skeleton":"O=C[C@](CO)(CC)C",
+    "center":2,
+    "swapped":"O=C[C@@](CC)(CO)C",
+    "priority":"Duplicate oxygen for the carbonyl gives O,O,H > O,H,H > C,H,H > H,H,H.",
+    "symmetric":"O=C[C@](CO)(CO)C"
+  },
+  {
+    "id":"triple",
+    "skeleton":"N#C[C@](CN)(CC)C",
+    "center":2,
+    "swapped":"N#C[C@@](CC)(CN)C",
+    "priority":"Nitrile carbon gives N,N,N > N,H,H > C,H,H > H,H,H.",
+    "symmetric":"N#C[C@](CN)(CN)C"
+  }
+]
