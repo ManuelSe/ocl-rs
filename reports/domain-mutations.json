@@ -1,0 +1,30 @@
+{
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "killed": [
+    {
+      "mutated": "9b97d64f30ce9e8baadd352bbbe0eac6b3d8c9cf1d3b170fcf2e891264c2608a",
+      "owner": "forcefield/mmff/BondStretch",
+      "test": "MechanicsTest.individualEnergyTerms"
+    },
+    {
+      "mutated": "8303fb7a8a841442339588d925e513a9ca20ee520f1e9f0c4bc83b4115521c1b",
+      "owner": "docking/scoring/plp/PLPTerm",
+      "test": "DockingTest.piecewiseScoreAndLigandGradient"
+    },
+    {
+      "mutated": "563ee60dfaf2e09bed282e97fdd1cded81e34b2be0fe51ff4092b5fd7ac37b25",
+      "owner": "phesa/Gaussian3D",
+      "test": "ShapeTest.independentProductIntegral"
+    },
+    {
+      "mutated": "06632adc8bbbf7654a86264f7d2a1e6056fcb0681220869164bfe2d1f97f4c7a",
+      "owner": "SSSearcherWithIndex",
+      "test": "FingerprintTest.keyOrderAndTraversal"
+    },
+    {
+      "mutated": "36f96594d03c8a5de0bfb455b6b7b45b3102575ebb040d30775285f850c3a7dd",
+      "owner": "conf/BondAngleSet",
+      "test": "BridgeTest.unminimizedBridgeheads"
+    }
+  ]
+}

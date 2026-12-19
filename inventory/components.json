@@ -77,14 +77,22 @@
     },
     "mcp": "parse, identity and conversion",
     "tests": [
+      "BridgeTest",
+      "CanonicalOrbitTest",
+      "DepictionTest",
+      "DockingTest",
+      "FingerprintTest",
+      "FormatTest",
       "GraphStateTest",
       "HydrogenHelperTest",
-      "StereoIdentityTest",
-      "RingStateTest",
+      "MechanicsTest",
       "PilotTest",
+      "RingStateTest",
       "Runner",
+      "SearchReactionTest",
+      "ShapeTest",
       "StateTrace",
-      "CanonicalOrbitTest"
+      "StereoIdentityTest"
     ],
     "expected": [
       "validation/reference/provisional.json",
@@ -92,7 +100,12 @@
     ],
     "independent": [
       "validation/scientific/facts.json",
-      "validation/scientific/state-facts.json"
+      "validation/scientific/state-facts.json",
+      "validation/formats/formate.json",
+      "validation/formats/formate.mol",
+      "validation/formats/formate.v3.mol",
+      "validation/search/cases.json",
+      "validation/shape/overlap.json"
     ],
     "deviations": [
       "validation/deviations/open.json"

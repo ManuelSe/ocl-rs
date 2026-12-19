@@ -28,8 +28,9 @@ public class Evidence {
         var e = Inventory.trees.getElement(getCurrentPath());
         if (caller != null && e instanceof ExecutableElement) {
           String pkg = Inventory.elements.getPackageOf(e).getQualifiedName().toString();
-          if (pkg.isEmpty() || pkg.startsWith("com.actelion.research."))
-            calls.get(caller).add(Inventory.id(e));
+          if (pkg.isEmpty()
+              || pkg.startsWith("com.actelion.research.")
+              || pkg.startsWith("org.openmolecules.")) calls.get(caller).add(Inventory.id(e));
         }
       }
 
@@ -85,7 +86,8 @@ public class Evidence {
         (name, id) -> {
           var ids = new TreeSet<String>();
           follow(id, ids);
-          ids.removeIf(i -> !i.startsWith("com.actelion.research."));
+          ids.removeIf(
+              i -> !i.startsWith("com.actelion.research.") && !i.startsWith("org.openmolecules."));
           result.put(name, ids);
         });
     System.out.println(Runner.JSON.toJson(result));

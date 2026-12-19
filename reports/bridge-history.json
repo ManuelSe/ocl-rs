@@ -1,0 +1,38 @@
+{
+  "2b68fc53aeafb97a4c41da0dc0b718b85ecebe15": {
+    "jar": "328b5ddaf33f17fb6d6501e040c50deaee9b03e12b1f7a557f169a2b5794d5f5",
+    "measurements": {
+      "angstromsSeed1": [
+        1.8504632349713648,
+        1.8075875509771886
+      ],
+      "angstromsSeed123": [
+        1.8113984439903534,
+        1.8284491983977407
+      ],
+      "angstromsSeed42": [
+        1.7926581818308085,
+        1.8091006990228538
+      ],
+      "zeroAngles": 0
+    }
+  },
+  "4a8ecf04f5d05ea4ecd04726c86faf3377ad68fa": {
+    "jar": "e5382d5cacbc1a8916bf42f2b01b97f2a2c4a5ad619aded9085a18553657415e",
+    "measurements": {
+      "angstromsSeed1": [
+        1.0134168843294051,
+        1.0738227491578423
+      ],
+      "angstromsSeed123": [
+        0.9742165464412047,
+        0.8620962356033554
+      ],
+      "angstromsSeed42": [
+        0.9950577739475732,
+        1.1613287728024062
+      ],
+      "zeroAngles": 5
+    }
+  }
+}

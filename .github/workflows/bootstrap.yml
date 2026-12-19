@@ -47,6 +47,8 @@ jobs:
           python3 scripts/project.py test-java
           python3 scripts/project.py reference-candidate
           python3 scripts/project.py benchmark-java
+          python3 scripts/project.py history-java
+          python3 scripts/chains.py
           python3 scripts/project.py coverage-java
           python3 scripts/project.py mutation-java
           python3 scripts/project.py upstream-check --local HEAD

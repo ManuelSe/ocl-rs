@@ -25,7 +25,7 @@ from common import (
 )
 import checks, maven, catalog, states, metrics
 
-commands = "setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
+commands = "history-java setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
 env = Path(".cache/venv/bin/python")
 
 
@@ -314,7 +314,7 @@ def status():
     except (OSError, ValueError, KeyError, TypeError):
         print("Evidence unavailable")
     print(
-        "Next: review cache discrepancies, extend stereo and file round trips, historical geometry regression"
+        "Next: review pending discrepancies, expand domain evidence and validate release corpora"
     )
 
 
@@ -390,6 +390,10 @@ def main():
     if cmd == "doctor":
         return doctor()
     build()
+    if cmd == "history-java":
+        import history
+
+        history.reproduce(mvn)
     if cmd == "runner":
         os.execvp("java", java("Runner"))
     if cmd == "inventory":
@@ -402,6 +406,7 @@ def main():
         import mutations
 
         mutations.test()
+        mutations.domains()
     if cmd == "coverage-java":
         tests(metrics.instrument())
         metrics.report()
@@ -427,7 +432,8 @@ def main():
                 stdout=subprocess.PIPE,
                 timeout=30,
             )
-            print("Reproduced 2 open cache discrepancies (pending review)")
+            run("java", "-cp", jar, "validation/regression/Refute.java", timeout=30)
+            print("Reproduced both graph cache discrepancies (pending review)")
             # A clean checkout has no prior scan. Exercise the offline path
             # without replacing an existing remote comparison.
             if not (local / "upstream.json").exists():

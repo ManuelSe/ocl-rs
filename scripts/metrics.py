@@ -40,7 +40,7 @@ def instrument():
         "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b",
     )
     execution.unlink(missing_ok=True)
-    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.chem.*"
+    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.chem.*:org.openmolecules.*"
 
 
 def report():
@@ -74,8 +74,11 @@ def report():
 
 read_scope = {
     "com.actelion.research.chem." + n
-    for n in "Molecule ExtendedMolecule StereoMolecule SmilesParser Canonizer RingCollection IDCodeParser IDCodeParserWithoutCoordinateInvention".split()
+    for n in "Molecule ExtendedMolecule StereoMolecule SmilesParser Canonizer RingCollection IDCodeParser IDCodeParserWithoutCoordinateInvention MolfileCreator MolfileV3Creator MolfileParser io.SDFileParser SSSearcher reaction.Reaction reaction.ReactionEncoder descriptor.DescriptorHandlerLongFFP512 prediction.CLogPPredictor prediction.SolubilityPredictor conf.BondAngleSet forcefield.mmff.ForceFieldMMFF94 phesa.PheSAAlignment phesa.ShapeVolume docking.receptorpharmacophore.NegativeReceptorImage AbstractDepictor SVGDepictor Depictor2D docking.ScoringTask docking.scoring.plp.PLPTerm conf.SymmetryCorrectedRMSDCalculator".split()
 }
+
+
+read_scope.add("org.openmolecules.chem.conf.gen.ConformerGenerator")
 
 
 def mappings(api=None):
@@ -110,8 +113,16 @@ def check_tests(cases):
     require(
         {d["id"] for d in deviations}
         == set(gate["unresolved"])
-        == {"graph-001", "graph-002"}
-        and len(deviations) == 2,
+        == {
+            "graph-001",
+            "graph-002",
+            "search-001",
+            "reaction-001",
+            "shape-001",
+            "shape-002",
+            "depiction-001",
+        }
+        and len(deviations) == len(gate["unresolved"]) == 7,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -64,3 +64,21 @@ Submit graph-001 (PR 188, b6f5c061) and graph-002 (PR 189, a34a36ab)
 separately against OpenChemLib 9cb9923f. Track links in the
 [discrepancy register](../validation/deviations/open.json). Keep pinned
 observations and the Rust gate unchanged pending review and revalidation.
+
+## 2026-12-19 · Cross-domain Java evidence
+
+Keep source-level cases separate from shared observations. Include
+org.openmolecules in attributed calls and JaCoCo instrumentation. Test
+historical revisions in isolated directories with explicit code-source
+checks. Use generated paths for exact reversal and valence oracles.
+Treat numerical thresholds and [all seven findings](../validation/deviations/open.json)
+as pending scientific review. Preserve the original pin and both baselines.
+
+Independent automated challenge by the shape agent on 2026-12-19 used
+SearchReactionTest.java (SHA-256 aa4ec5ce4f345e250064604ec5dd4f33342523d01e8abd8446bd26f8c084f100),
+search/cases.json (dd9c54ede43d3e0108e6267d3017dae2375f7f89a8bff03b12b05fc64f1fc5a6)
+and [Refute.java](../validation/regression/Refute.java)
+(d3aab57bd243d6e715e908ec49760f06e3ca598140cf04e9cafd4118c16cef83).
+All 16 switches between matching modes retained stale features and all
+16 bijections were rejected across four helper requests. No disposition
+or exception approval was granted.

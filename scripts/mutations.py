@@ -102,3 +102,99 @@ def test():
             else:
                 raise ValueError("surviving mutant " + name)
     write(local / "mutations.json", dict(jar=sha(jar), killed=measured))
+
+
+def domains():
+    from common import pilot
+
+    changes = [
+        (
+            "forcefield/mmff/BondStretch",
+            "grad[3*a1 + i] += dE_dr",
+            "grad[3*a1 + i] -= dE_dr",
+            "MechanicsTest",
+            "individualEnergyTerms",
+        ),
+        (
+            "docking/scoring/plp/PLPTerm",
+            "return energy;",
+            "return -energy;",
+            "DockingTest",
+            "piecewiseScoreAndLigandGradient",
+        ),
+        (
+            "phesa/Gaussian3D",
+            "return Vij;",
+            "return 0.5 * Vij;",
+            "ShapeTest",
+            "independentProductIntegral",
+        ),
+        (
+            "SSSearcherWithIndex",
+            "1L << (63-i%64)",
+            "1L << (i%64)",
+            "FingerprintTest",
+            "keyOrderAndTraversal",
+        ),
+        (
+            "conf/BondAngleSet",
+            "return (i1 < i2) ?",
+            "return true ? 0 : (i1 < i2) ?",
+            "BridgeTest",
+            "unminimizedBridgeheads",
+        ),
+    ]
+    measured = []
+    for owner, old, new, suite, method in changes:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
+            mutant = Path(tmp) / base.name
+            src = base.read_text()
+            require(src.count(old) == 1, "mutation precondition " + owner)
+            mutant.write_text(src.replace(old, new))
+            witness = Path(tmp) / "Witness.java"
+            witness.write_text(
+                f"""
+import org.opentest4j.AssertionFailedError;
+class Witness {{
+  public static void main(String[] args) throws Exception {{
+    try {{ new {suite}().{method}(); }}
+    catch (AssertionFailedError err) {{
+      if (args.length == 0) throw err;
+      System.out.println("caught");
+      return;
+    }}
+    if (args.length != 0) throw new AssertionError("survived");
+  }}
+}}"""
+            )
+            cp = os.pathsep.join(
+                [
+                    str((pilot / "target/test-classes").resolve()),
+                    os.pathsep.join(
+                        str(Path(p).resolve())
+                        for p in java("Witness")[-2].split(os.pathsep)
+                    ),
+                ]
+            )
+            run("javac", "-proc:none", "-cp", cp, "-d", tmp, witness)
+            cmd = ["java", "-ea", "-cp", tmp + os.pathsep + cp, "Witness"]
+            run(*cmd, cwd=pilot, timeout=40)
+            run(
+                "javac",
+                "-proc:none",
+                "-Xlint:-options",
+                "--release",
+                "8",
+                "-classpath",
+                jar,
+                "-d",
+                tmp,
+                mutant,
+            )
+            require(output(*cmd, "mutated", cwd=pilot, timeout=40) == "caught", owner)
+            measured.append(
+                dict(owner=owner, mutated=sha(mutant), test=suite + "." + method)
+            )
+            print("killed", owner, method)
+    write(local / "domain-mutations.json", dict(jar=sha(jar), killed=measured))

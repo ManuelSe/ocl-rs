@@ -1,24 +1,74 @@
 [
   {
-    "id":"graph-001",
-    "upstreamPR":"https://github.com/Actelion/openchemlib/pull/188",
-    "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
-    "status":"pending-maintainer-review",
-    "test":"GraphStateTest.duplicateBondUpgradeLeavesCachedSingle",
-    "control":"GraphStateTest.bondOrderAndRestoration",
-    "evidence":"docs/graph.md",
-    "observed":"Existing bond upgraded to double after caching CC. Cached neighbour order stays 1, H count 6 and ethane identity persist.",
-    "expected":"Tetravalent carbons sharing a double bond have 4 remaining H in total. Recomputed identity must agree with ethene."
+    "id": "graph-001",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/188",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphStateTest.duplicateBondUpgradeLeavesCachedSingle",
+    "control": "GraphStateTest.bondOrderAndRestoration",
+    "evidence": "docs/graph.md",
+    "observed": "Existing bond upgraded to double after caching CC. Cached neighbour order stays 1, H count 6 and ethane identity persist.",
+    "expected": "Tetravalent carbons sharing a double bond have 4 remaining H in total. Recomputed identity must agree with ethene."
   },
   {
-    "id":"graph-002",
-    "upstreamPR":"https://github.com/Actelion/openchemlib/pull/189",
-    "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
-    "status":"pending-maintainer-review",
-    "test":"GraphStateTest.abnormalValenceLeavesCachedIdentity",
-    "control":"GraphStateTest.explicitSulfurValence",
-    "evidence":"docs/graph.md",
-    "observed":"Setting isolated sulfur to valence four after canonicalization changes implicit H to four but retains divalent IDCode.",
-    "expected":"History-independent identity should agree with setting valence four before canonicalization."
+    "id": "graph-002",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/189",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphStateTest.abnormalValenceLeavesCachedIdentity",
+    "control": "GraphStateTest.explicitSulfurValence",
+    "evidence": "docs/graph.md",
+    "observed": "Setting isolated sulfur to valence four after canonicalization changes implicit H to four but retains divalent IDCode.",
+    "expected": "History-independent identity should agree with setting valence four before canonicalization."
+  },
+  {
+    "id": "search-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchReactionTest.cachedSearchMode",
+    "control": "SearchReactionTest.maskedAtomsAndIsotopeModes",
+    "evidence": "docs/search.md",
+    "observed": "Switching isotope match mode on the same searcher preserves the earlier result.",
+    "expected": "The selected mass mode should give the same answer as a fresh search."
+  },
+  {
+    "id": "reaction-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchReactionTest.rejectedPerfectMapping",
+    "control": "SearchReactionTest.mappedRoundTripAndLostMappingControl",
+    "evidence": "docs/search.md",
+    "observed": "isPerfectlyMapped rejects a validated map with keys 1 through 3.",
+    "expected": "Every heavy atom has one element-preserving counterpart and the highest assigned key is valid."
+  },
+  {
+    "id": "shape-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeTest.emptyPointIdentityDiscrepancy",
+    "control": "ShapeTest.encodedVolumeAndFixedPose",
+    "evidence": "docs/shape.md",
+    "observed": "Pure shape alignment returns zero with no reference pharmacophore points.",
+    "expected": "Coincident nonempty carbon volumes should have unit shape Tanimoto."
+  },
+  {
+    "id": "shape-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeTest.simplePointDecodeDiscrepancy",
+    "control": "ShapeTest.encodedVolumeAndFixedPose",
+    "evidence": "docs/shape.md",
+    "observed": "A decoded simple donor has no center and cannot be re-encoded.",
+    "expected": "Encoding and decoding a supported point should retain position and type."
+  },
+  {
+    "id": "depiction-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictionTest.highlightContrast",
+    "control": "DepictionTest.foregroundControl",
+    "evidence": "docs/depiction.md",
+    "observed": "SVG rendering gives the carbon label and its opaque highlight identical RGB values.",
+    "expected": "The displayed carbon label should be distinguishable from its background."
   }
 ]

@@ -1,0 +1,423 @@
+{
+  "classes": {
+    "com.actelion.research.chem.AbstractDepictor": {
+      "BRANCH": [
+        362,
+        1086
+      ],
+      "LINE": [
+        631,
+        1551
+      ],
+      "METHOD": [
+        53,
+        88
+      ]
+    },
+    "com.actelion.research.chem.Canonizer": {
+      "BRANCH": [
+        1232,
+        2220
+      ],
+      "LINE": [
+        1527,
+        2388
+      ],
+      "METHOD": [
+        75,
+        105
+      ]
+    },
+    "com.actelion.research.chem.Depictor2D": {
+      "BRANCH": [
+        14,
+        26
+      ],
+      "LINE": [
+        43,
+        67
+      ],
+      "METHOD": [
+        11,
+        15
+      ]
+    },
+    "com.actelion.research.chem.ExtendedMolecule": {
+      "BRANCH": [
+        739,
+        2043
+      ],
+      "LINE": [
+        835,
+        1911
+      ],
+      "METHOD": [
+        89,
+        142
+      ]
+    },
+    "com.actelion.research.chem.IDCodeParser": {
+      "LINE": [
+        11,
+        14
+      ],
+      "METHOD": [
+        4,
+        5
+      ]
+    },
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
+      "BRANCH": [
+        203,
+        820
+      ],
+      "LINE": [
+        340,
+        1231
+      ],
+      "METHOD": [
+        16,
+        38
+      ]
+    },
+    "com.actelion.research.chem.Molecule": {
+      "BRANCH": [
+        439,
+        1417
+      ],
+      "LINE": [
+        700,
+        1667
+      ],
+      "METHOD": [
+        148,
+        232
+      ]
+    },
+    "com.actelion.research.chem.MolfileCreator": {
+      "BRANCH": [
+        104,
+        291
+      ],
+      "LINE": [
+        156,
+        360
+      ],
+      "METHOD": [
+        6,
+        8
+      ]
+    },
+    "com.actelion.research.chem.MolfileParser": {
+      "BRANCH": [
+        180,
+        586
+      ],
+      "LINE": [
+        347,
+        793
+      ],
+      "METHOD": [
+        35,
+        55
+      ]
+    },
+    "com.actelion.research.chem.MolfileV3Creator": {
+      "BRANCH": [
+        105,
+        259
+      ],
+      "LINE": [
+        154,
+        315
+      ],
+      "METHOD": [
+        5,
+        14
+      ]
+    },
+    "com.actelion.research.chem.RingCollection": {
+      "BRANCH": [
+        264,
+        400
+      ],
+      "LINE": [
+        323,
+        435
+      ],
+      "METHOD": [
+        26,
+        37
+      ]
+    },
+    "com.actelion.research.chem.SSSearcher": {
+      "BRANCH": [
+        416,
+        822
+      ],
+      "LINE": [
+        573,
+        899
+      ],
+      "METHOD": [
+        32,
+        42
+      ]
+    },
+    "com.actelion.research.chem.SVGDepictor": {
+      "BRANCH": [
+        15,
+        24
+      ],
+      "LINE": [
+        98,
+        123
+      ],
+      "METHOD": [
+        19,
+        23
+      ]
+    },
+    "com.actelion.research.chem.SmilesParser": {
+      "BRANCH": [
+        350,
+        814
+      ],
+      "LINE": [
+        390,
+        820
+      ],
+      "METHOD": [
+        15,
+        34
+      ]
+    },
+    "com.actelion.research.chem.StereoMolecule": {
+      "BRANCH": [
+        86,
+        230
+      ],
+      "LINE": [
+        116,
+        238
+      ],
+      "METHOD": [
+        18,
+        28
+      ]
+    },
+    "com.actelion.research.chem.conf.BondAngleSet": {
+      "BRANCH": [
+        101,
+        211
+      ],
+      "LINE": [
+        123,
+        265
+      ],
+      "METHOD": [
+        8,
+        10
+      ]
+    },
+    "com.actelion.research.chem.conf.SymmetryCorrectedRMSDCalculator": {
+      "BRANCH": [
+        22,
+        24
+      ],
+      "LINE": [
+        60,
+        60
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512": {
+      "BRANCH": [
+        14,
+        20
+      ],
+      "LINE": [
+        17,
+        18
+      ],
+      "METHOD": [
+        8,
+        9
+      ]
+    },
+    "com.actelion.research.chem.docking.ScoringTask": {
+      "BRANCH": [
+        11,
+        12
+      ],
+      "LINE": [
+        28,
+        29
+      ],
+      "METHOD": [
+        2,
+        3
+      ]
+    },
+    "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImage": {
+      "BRANCH": [
+        70,
+        181
+      ],
+      "LINE": [
+        162,
+        322
+      ],
+      "METHOD": [
+        12,
+        14
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.plp.PLPTerm": {
+      "BRANCH": [
+        9,
+        10
+      ],
+      "LINE": [
+        73,
+        73
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94": {
+      "BRANCH": [
+        28,
+        62
+      ],
+      "LINE": [
+        77,
+        93
+      ],
+      "METHOD": [
+        15,
+        17
+      ]
+    },
+    "com.actelion.research.chem.io.SDFileParser": {
+      "BRANCH": [
+        50,
+        106
+      ],
+      "LINE": [
+        81,
+        179
+      ],
+      "METHOD": [
+        9,
+        20
+      ]
+    },
+    "com.actelion.research.chem.phesa.PheSAAlignment": {
+      "BRANCH": [
+        20,
+        47
+      ],
+      "LINE": [
+        68,
+        176
+      ],
+      "METHOD": [
+        10,
+        26
+      ]
+    },
+    "com.actelion.research.chem.phesa.ShapeVolume": {
+      "BRANCH": [
+        27,
+        84
+      ],
+      "LINE": [
+        129,
+        316
+      ],
+      "METHOD": [
+        19,
+        37
+      ]
+    },
+    "com.actelion.research.chem.prediction.CLogPPredictor": {
+      "BRANCH": [
+        10,
+        26
+      ],
+      "LINE": [
+        29,
+        57
+      ],
+      "METHOD": [
+        4,
+        5
+      ]
+    },
+    "com.actelion.research.chem.prediction.SolubilityPredictor": {
+      "BRANCH": [
+        5,
+        18
+      ],
+      "LINE": [
+        16,
+        40
+      ],
+      "METHOD": [
+        3,
+        4
+      ]
+    },
+    "com.actelion.research.chem.reaction.Reaction": {
+      "BRANCH": [
+        113,
+        296
+      ],
+      "LINE": [
+        165,
+        357
+      ],
+      "METHOD": [
+        16,
+        41
+      ]
+    },
+    "com.actelion.research.chem.reaction.ReactionEncoder": {
+      "BRANCH": [
+        68,
+        358
+      ],
+      "LINE": [
+        123,
+        410
+      ],
+      "METHOD": [
+        5,
+        15
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.ConformerGenerator": {
+      "BRANCH": [
+        65,
+        297
+      ],
+      "LINE": [
+        132,
+        441
+      ],
+      "METHOD": [
+        10,
+        39
+      ]
+    }
+  },
+  "jacoco": "0.8.13",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+}
