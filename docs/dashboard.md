@@ -1,6 +1,6 @@
-# Java Reference Validation 1.0 · 2026-12-19
+# Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** Nine [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 20 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -12,6 +12,10 @@
 | [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
 | [MMFF94 parameters](parameters.md) | 6 tests, 9,900 lookup keys in both directions and 72 atoms compared to RDKit | Three unreachable rows and parameter provenance |
 | [Seeded ensembles](ensembles.md) | 3 tests plus 4,096 proposals and 104 streams replayed twice | Final populations, energy ranking and macrocycles |
+| [MOL queries and labels](io-audit.md) | 6 tests for H counts, atom lists, label ownership | io-001 through io-003 |
+| [Reaction operations](reaction-audit.md) | 6 tests for mapping edits, ligand permutations, participant boundaries | reaction-002 through reaction-004 |
+| [MMFF and PheSA](model-audit.md) | 6 tests for restraint derivatives, offsets and thread copies | force-001, force-002, shape-003 |
+| [Matrix reductions](matrix-audit.md) | 4 tests for maxima and subset means | matrix-001 and matrix-002 |
 | [Canonical labellings](state-traces.md) | 1 exhaustive hexane orbit test, 3,600 permutations, 1,290 labelled trees, 5 identities | No exhaustive bond ordering or extrapolation to other formulae |
 | Robustness | 4 ring and robustness tests together, 32 parser lengths, 100 independent concurrent calls | No shared-mutation safety claim or large fuzz corpus |
 | [File formats](formats.md) | 7 tests including V2000, V3000, SDF, ESR, second-sphere CIP and signed 3D | Query CTAB and other stereo collections |
@@ -23,7 +27,7 @@
 | [Depiction](depiction.md) | 5 tests, SVG and headless raster | depiction-001, pinned font image review |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight RDKit valence rejections, no release holdout |
 
-The 100 JUnit methods include eight Bootstrap tests. Additional shared data
+The 122 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -39,37 +43,38 @@ and caught its mutant with an assertion in an isolated JVM.
 
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 343 of 13,582 public
-declarations, leaving 13,239 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 367 of 13,582 public
+declarations, leaving 13,215 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 41
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 44
 partial groups and no exclusions. Review 61 unmatched constructors,
 1,342 compiled-only entries, 45 potential dynamic expressions and 28 unlinked assets.
 
-Of 10,268 public methods and constructors, [1,110 were entered](../reports/reach.json)
-(10.8%), 343 were explicitly called (3.3%) and 335 were both entered and explicitly called. Eight interface targets
+Of 10,268 public methods and constructors, [1,192 were entered](../reports/reach.json)
+(11.6%), 367 were explicitly called (3.6%) and 359 were both entered and explicitly called. Eight interface targets
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| Matrix | 96 / 1661 | 48 / 900 |
 | AbstractDepictor | 631 / 1551 | 362 / 1086 |
-| Canonizer | 1717 / 2388 | 1399 / 2220 |
+| Canonizer | 1722 / 2388 | 1410 / 2220 |
 | Depictor2D | 43 / 67 | 14 / 26 |
 | ExtendedMolecule | 941 / 1911 | 840 / 2043 |
 | IDCodeParser | 11 / 14 | none |
 | IDCodeParserWithoutCoordinateInvention | 359 / 1231 | 220 / 820 |
-| Molecule | 729 / 1667 | 460 / 1417 |
-| MolfileCreator | 159 / 360 | 108 / 291 |
-| MolfileParser | 356 / 793 | 192 / 586 |
-| MolfileV3Creator | 185 / 315 | 128 / 259 |
+| Molecule | 738 / 1667 | 472 / 1417 |
+| MolfileCreator | 175 / 360 | 126 / 291 |
+| MolfileParser | 451 / 793 | 248 / 586 |
+| MolfileV3Creator | 201 / 315 | 139 / 259 |
 | RingCollection | 328 / 435 | 268 / 400 |
 | SSSearcher | 573 / 899 | 416 / 822 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 390 / 820 | 350 / 814 |
 | StereoMolecule | 119 / 238 | 91 / 230 |
 | BondAngleSet | 123 / 265 | 104 / 211 |
-| Conformer | 93 / 121 | 33 / 52 |
+| Conformer | 95 / 121 | 33 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |
 | ScoringTask | 28 / 29 | 11 / 12 |
@@ -77,19 +82,22 @@ is made from internal execution.
 | PLPTerm | 73 / 73 | 9 / 10 |
 | Electrostatic | 42 / 47 | 29 / 36 |
 | ForceFieldMMFF94 | 77 / 93 | 30 / 62 |
+| MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
+| MMFFPositionConstraint | 44 / 48 | 15 / 22 |
 | Charge | 25 / 26 | 20 / 22 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 30 / 36 | 8 / 12 |
 | RXNFileParser | 110 / 117 | 56 / 70 |
 | RXNFileV3Creator | 40 / 46 | 12 / 18 |
 | SDFileParser | 81 / 179 | 50 / 106 |
-| PheSAAlignment | 68 / 176 | 20 / 47 |
-| ShapeVolume | 129 / 316 | 27 / 84 |
+| DescriptorHandlerShape | 63 / 153 | 16 / 36 |
+| PheSAAlignment | 82 / 176 | 24 / 47 |
+| ShapeVolume | 205 / 316 | 51 / 84 |
 | CLogPPredictor | 29 / 57 | 10 / 26 |
 | SolubilityPredictor | 16 / 40 | 5 / 18 |
-| Reaction | 194 / 357 | 134 / 296 |
-| ReactionEncoder | 150 / 410 | 99 / 358 |
-| ConformerGenerator | 276 / 441 | 177 / 297 |
+| Reaction | 201 / 357 | 142 / 296 |
+| ReactionEncoder | 177 / 410 | 117 / 358 |
+| ConformerGenerator | 281 / 441 | 180 / 297 |
 | RotatableBond | 69 / 206 | 36 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 

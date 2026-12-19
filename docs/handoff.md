@@ -1,7 +1,7 @@
-# Java Reference Validation 1.0 · 2026-12-19
+# Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [nine open findings](upstream-review.md),
+the domain matrix. Review the [20 open findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -35,7 +35,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 100 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 122 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Thirteen targeted
   mutants were caught.
@@ -47,6 +47,12 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Axial OR loss](axial.md) and [incomplete RXN acceptance](reaction-files.md)
   reproduced on the pin and 9cb9923f. Both are pending upstream review.
   All nine upstream PRs remain open.
+- Eleven new local findings have paired controls in [MOL I/O](io-audit.md),
+  [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
+  and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
+  on both 8b796f0e and 9cb9923f. No additional upstream PRs were opened.
+  The daily local watcher covers PRs 188–196. All 20 discrepancies remain
+  unresolved. The original nine PRs are separate from these eleven findings.
 - Inventory and coverage initially overlapped in the same Maven target.
   Regenerate inventory before coverage and run project commands sequentially.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
@@ -54,9 +60,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Preserve those records for review. These are development corpora.
-- 343 explicit public targets, 1,110 measured method or constructor entries,
-  41 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 97 inputs and the resource digest. Verify rejects nine damaged
+- 367 explicit public targets, 1,192 measured method or constructor entries,
+  44 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 101 inputs and the resource digest. Verify rejects nine damaged
   evidence variants. An independent positive gate evaluator remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)

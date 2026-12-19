@@ -1,6 +1,6 @@
-# OpenChemLib review queue · 2026-12-19
+# OpenChemLib review queue · 2026-12-20
 
-All [nine characterizations](../validation/deviations/open.json) remain
+All [20 characterizations](../validation/deviations/open.json) remain
 pending. A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
@@ -15,6 +15,17 @@ be reviewed when its result changes.
 | depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [PR 194](https://github.com/Actelion/openchemlib/pull/194) open · [Controls](depiction.md) |
 | axial-001 | Recomputing helpers changes axial OR to ABS. Preserve group membership. | [PR 195](https://github.com/Actelion/openchemlib/pull/195) open · [Controls](axial.md) |
 | rxn-001 | A truncated RXN V3000 record succeeds despite missing declared products. Reject incomplete input. | [PR 196](https://github.com/Actelion/openchemlib/pull/196) open · [Controls](reaction-files.md) |
+| reaction-002 | The maximum map remains 8 after compaction or removal. Recompute it as 2 or 0 respectively. | [Controls](reaction-audit.md) · local review |
+| reaction-003 | Swapping two ligands reverses retention and inversion flags. Compare configuration in mapped neighbor order. | [Controls](reaction-audit.md) · local review |
+| reaction-004 | An extracted reactant IDCode includes the first product. Stop at the side delimiter. | [Controls](reaction-audit.md) · local review |
+| force-001 | Two MMFF position gradients omit the spring constant. Scale the derivative by k. | [Controls](model-audit.md) · local review |
+| force-002 | The external restraint writes at offset a. Accumulate at offset 3a. | [Controls](model-audit.md) · local review |
+| shape-003 | A thread copy loses the single-pose mode and similarity settings. Preserve the configured behavior. | [Controls](model-audit.md) · local review |
+| io-001 | Both MOL writers lose the minimum of three hydrogens and V2000 shifts the map. Preserve the query and map. | [Controls](io-audit.md) · local review |
+| io-002 | V3000 input silently drops element 17 of an allowed list. Preserve the full list or reject unsupported input. | [Controls](io-audit.md) · local review |
+| io-003 | A V3000 DAT label moves from carbon to oxygen after atom IDs are permuted. Resolve file IDs for labels as for bonds. | [Controls](io-audit.md) · local review |
+| matrix-001 | A nonpositive matrix produces a positive maximum. Return the greatest input value. | [Controls](matrix-audit.md) · local review |
+| matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [Controls](matrix-audit.md) · local review |
 
 ## Additional upstream check
 

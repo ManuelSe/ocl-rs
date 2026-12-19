@@ -12,7 +12,18 @@
     "shape-002",
     "depiction-001",
     "axial-001",
-    "rxn-001"
+    "rxn-001",
+    "reaction-002",
+    "reaction-003",
+    "reaction-004",
+    "force-001",
+    "force-002",
+    "shape-003",
+    "io-001",
+    "io-002",
+    "io-003",
+    "matrix-001",
+    "matrix-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

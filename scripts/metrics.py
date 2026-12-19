@@ -90,6 +90,13 @@ read_scope.update(
 )
 
 
+read_scope.add("com.actelion.research.calc.Matrix")
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "forcefield.mmff.MMFFPositionConstraint forcefield.mmff.MMFFExternalPositionConstraint phesa.DescriptorHandlerShape".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -132,8 +139,19 @@ def check_tests(cases):
             "depiction-001",
             "axial-001",
             "rxn-001",
+            "reaction-002",
+            "reaction-003",
+            "reaction-004",
+            "force-001",
+            "force-002",
+            "shape-003",
+            "io-001",
+            "io-002",
+            "io-003",
+            "matrix-001",
+            "matrix-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 9,
+        and len(deviations) == len(gate["unresolved"]) == 20,
         "review discrepancy registry",
     )
     for d in deviations:

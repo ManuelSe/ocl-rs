@@ -144,3 +144,19 @@ axial checks and 32 RXN checks respectively. With corresponding expectations
 changed only in a scratch suite, both isolated builds and the combined
 nine-patch build passed 99 portable tests. The pinned observations remain
 unchanged while review is pending.
+
+## 2026-12-20 · Eleven additional discrepancies
+
+Count distinct causes once. For example, the missing spring factor in
+two MMFF classes is one issue, as is the hydrogen query loss in two
+MOL writers. The gradient offset can be reproduced with unit spring
+constant and the scaling error can be reproduced on atom zero. They
+have separate controls. The two selected-mean methods share a divisor
+and count once.
+
+Recompiled all four audit classes against each unmodified JAR. All 22
+methods ran with no skips on the pinned source and upstream 9cb9923f.
+Eleven record current behavior and eleven check the expected relationship
+on control inputs. Keep all findings pending independent disposition.
+The ordering problem in reaction-003 is already noted in upstream source.
+New means newly recorded here. No claim of first discovery is made.

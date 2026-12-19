@@ -1,5 +1,19 @@
 {
   "classes": {
+    "com.actelion.research.calc.Matrix": {
+      "BRANCH": [
+        48,
+        900
+      ],
+      "LINE": [
+        96,
+        1661
+      ],
+      "METHOD": [
+        24,
+        207
+      ]
+    },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
         362,
@@ -16,11 +30,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1399,
+        1410,
         2220
       ],
       "LINE": [
-        1717,
+        1722,
         2388
       ],
       "METHOD": [
@@ -82,25 +96,25 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        460,
+        472,
         1417
       ],
       "LINE": [
-        729,
+        738,
         1667
       ],
       "METHOD": [
-        149,
+        150,
         232
       ]
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        108,
+        126,
         291
       ],
       "LINE": [
-        159,
+        175,
         360
       ],
       "METHOD": [
@@ -110,25 +124,25 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        192,
+        248,
         586
       ],
       "LINE": [
-        356,
+        451,
         793
       ],
       "METHOD": [
-        37,
+        42,
         55
       ]
     },
     "com.actelion.research.chem.MolfileV3Creator": {
       "BRANCH": [
-        128,
+        139,
         259
       ],
       "LINE": [
-        185,
+        201,
         315
       ],
       "METHOD": [
@@ -226,11 +240,11 @@
         52
       ],
       "LINE": [
-        93,
+        95,
         121
       ],
       "METHOD": [
-        29,
+        31,
         38
       ]
     },
@@ -332,6 +346,34 @@
         17
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.MMFFExternalPositionConstraint": {
+      "BRANCH": [
+        5,
+        10
+      ],
+      "LINE": [
+        32,
+        35
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.MMFFPositionConstraint": {
+      "BRANCH": [
+        15,
+        22
+      ],
+      "LINE": [
+        44,
+        48
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.table.Charge": {
       "BRANCH": [
         20,
@@ -416,31 +458,45 @@
         20
       ]
     },
+    "com.actelion.research.chem.phesa.DescriptorHandlerShape": {
+      "BRANCH": [
+        16,
+        36
+      ],
+      "LINE": [
+        63,
+        153
+      ],
+      "METHOD": [
+        14,
+        32
+      ]
+    },
     "com.actelion.research.chem.phesa.PheSAAlignment": {
       "BRANCH": [
-        20,
+        24,
         47
       ],
       "LINE": [
-        68,
+        82,
         176
       ],
       "METHOD": [
-        10,
+        13,
         26
       ]
     },
     "com.actelion.research.chem.phesa.ShapeVolume": {
       "BRANCH": [
-        27,
+        51,
         84
       ],
       "LINE": [
-        129,
+        205,
         316
       ],
       "METHOD": [
-        19,
+        23,
         37
       ]
     },
@@ -474,43 +530,43 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        134,
+        142,
         296
       ],
       "LINE": [
-        194,
+        201,
         357
       ],
       "METHOD": [
-        22,
+        23,
         41
       ]
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        99,
+        117,
         358
       ],
       "LINE": [
-        150,
+        177,
         410
       ],
       "METHOD": [
-        5,
+        6,
         15
       ]
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        177,
+        180,
         297
       ],
       "LINE": [
-        276,
+        281,
         441
       ],
       "METHOD": [
-        24,
+        26,
         39
       ]
     },
