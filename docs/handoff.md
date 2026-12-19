@@ -56,7 +56,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 ## Next eligible work
 
 1. Obtain independent dispositions for the [review queue](upstream-review.md).
-   Recheck PRs 188 and 189, isolate the other five candidates and reconcile
+   Track PRs 188–194, replay any merges against the pin and reconcile
    the eight NCI valence differences. Keep provisional evidence separate.
 2. Classify unmapped signatures, group equivalent overloads with justification
    and extend high-risk cases for atropisomers, reaction files, stochastic

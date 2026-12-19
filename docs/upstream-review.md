@@ -8,11 +8,11 @@ be reviewed when its result changes.
 |---|---|---|
 | graph-001 | Stale bond order after upgrading an existing bond. Count four H on ethene. | [PR 188](https://github.com/Actelion/openchemlib/pull/188) open |
 | graph-002 | Cached sulfur IDCode depends on when abnormal valence is set. Require fresh identity. | [PR 189](https://github.com/Actelion/openchemlib/pull/189) open |
-| search-001 | Switching isotope or charge mode on a reused searcher can retain earlier matches. Match the fresh result. | [Controls](search.md) |
-| reaction-001 | A validated atom bijection fails the perfect mapping predicate. Allow the highest assigned key. | [Controls](search.md) |
-| shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [Controls](shape.md) |
-| shape-002 | A decoded simple donor loses its center and type. Preserve both. | [Controls](shape.md) |
-| depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [Controls](depiction.md) |
+| search-001 | Switching isotope or charge mode on a reused searcher can retain earlier matches. Match the fresh result. | [PR 190](https://github.com/Actelion/openchemlib/pull/190) open · [Controls](search.md) |
+| reaction-001 | A validated atom bijection fails the perfect mapping predicate. Allow the highest assigned key. | [PR 191](https://github.com/Actelion/openchemlib/pull/191) open · [Controls](search.md) |
+| shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [PR 192](https://github.com/Actelion/openchemlib/pull/192) open · [Controls](shape.md) |
+| shape-002 | A decoded simple donor loses its center and type. Preserve both. | [PR 193](https://github.com/Actelion/openchemlib/pull/193) open · [Controls](shape.md) |
+| depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [PR 194](https://github.com/Actelion/openchemlib/pull/194) open · [Controls](depiction.md) |
 
 ## Additional upstream check
 
@@ -31,8 +31,9 @@ classpath overlay. The changes invalidated both search feature sets when
 the mode changed, allowed equality to the highest map number, reset the
 depictor color cache after setting RGB, skipped empty-point normalization
 and returned the static simple-point decoder result. These combined
-experiments establish plausible causes. No upstream fix has been submitted
-for these five. Isolate each change and check callers before proposing it.
+experiments establish plausible causes. The five changes were subsequently built and
+tested separately and submitted as PRs 190–194. The reaction fix also
+rejects zero explicitly. Each PR changes one Java file.
 
 An initial byte equality check on the complete re-encoded volume failed.
 AtomicGaussian encodes coordinates at precision 13. The revised scratch

@@ -23,6 +23,7 @@
   },
   {
     "id": "search-001",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/190",
     "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status": "pending-maintainer-review",
     "test": "SearchReactionTest.cachedSearchMode",
@@ -33,6 +34,7 @@
   },
   {
     "id": "reaction-001",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/191",
     "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status": "pending-maintainer-review",
     "test": "SearchReactionTest.rejectedPerfectMapping",
@@ -43,6 +45,7 @@
   },
   {
     "id": "shape-001",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/192",
     "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status": "pending-maintainer-review",
     "test": "ShapeTest.emptyPointIdentityDiscrepancy",
@@ -53,6 +56,7 @@
   },
   {
     "id": "shape-002",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/193",
     "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status": "pending-maintainer-review",
     "test": "ShapeTest.simplePointDecodeDiscrepancy",
@@ -63,6 +67,7 @@
   },
   {
     "id": "depiction-001",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/194",
     "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status": "pending-maintainer-review",
     "test": "DepictionTest.highlightContrast",

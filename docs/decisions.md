@@ -104,3 +104,13 @@ See the [review queue](upstream-review.md) for findings and limitations.
 These automated challenges confer no scientific acceptance. Extend the
 reaction negative controls after the map-zero counterexample and include
 smile and info packages in runtime instrumentation.
+
+## 2026-12-19 · Five additional upstream PRs
+
+Submit separate fixes against Actelion/openchemlib master 9cb9923f.
+The [review queue](upstream-review.md) links search-001 to PR 190,
+reaction-001 to PR 191, shape-001 to PR 192, shape-002 to PR 193 and
+depiction-001 to PR 194. The SVGs in PR 194 are linked to commit
+07bb46d672f9c781d555c647cead05da80822d72 on the fork. Keep them outside
+the Java diff. All seven discrepancies remain pending independent review.
+Only the PR links changed in the hashed validation inputs.
