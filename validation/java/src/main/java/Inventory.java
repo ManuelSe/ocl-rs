@@ -58,7 +58,9 @@ public class Inventory {
       case VOID -> "V";
       case ARRAY -> "[" + descriptor(((ArrayType) t).getComponentType());
       case DECLARED -> "L" + name((TypeElement) types.asElement(t)).replace('.', '/') + ";";
-      default -> descriptor(types.erasure(t));
+      case TYPEVAR, INTERSECTION -> descriptor(types.erasure(t));
+      default ->
+          throw new IllegalArgumentException("Unsupported JVM signature " + t.getKind() + " " + t);
     };
   }
 

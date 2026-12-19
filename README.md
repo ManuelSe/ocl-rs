@@ -1,7 +1,7 @@
 # OCL-RS
 
-Local Bootstrap for an independent future OpenChemLib port. Java validation
-pilot only. Rust is blocked until Java Reference Validation 1.0 passes.
+Independent future OpenChemLib port. Java Reference Validation 1.0 is underway.
+Rust is blocked until Java Reference Validation 1.0 passes.
 No upstream endorsement, release or desktop parity claim.
 
 ## Quick start
@@ -27,9 +27,11 @@ Use the same prefix `python3 scripts/project.py` with these commands.
 | build-java | Build or check isolated jar, record reports/local/build.json |
 | inventory | Regenerate inventory/generated.json and coverage.md |
 | test-java | JUnit, transport, contracts and independent case checks |
-| reference-candidate | Isolated reports/local/candidate-*/observations.json |
+| reference-candidate | Isolated pilot and graph observations under reports/local/candidate-* |
 | verify | Tests, two captures, exact diff, mutations, inventory, skills and phase guard |
 | benchmark-java | Warmed harness samples in reports/local/benchmark.json |
+| coverage-java | JaCoCo for JUnit and graph traces, reports/local/metrics.json |
+| mutation-java | Six temporary source mutations, reports/local/mutations.json |
 | upstream-check | Read-only default branch comparison in reports/local/upstream.json |
 | upstream-check --local HEAD | Offline pin self-comparison, accepts another local upstream revision |
 | status | Milestone, gaps, gate and next tasks |
@@ -37,7 +39,7 @@ Use the same prefix `python3 scripts/project.py` with these commands.
 
 Other successful commands exit zero. Any nonzero exit requires investigation.
 Keep private inputs in ignored .private/ and never commit caches or local reports.
-See [handoff](docs/handoff.md), [architecture](docs/architecture.md),
+See [dashboard](docs/dashboard.md), [handoff](docs/handoff.md), [architecture](docs/architecture.md),
 [protocol](contracts/README.md), [coverage](inventory/coverage.md),
 [validation policy](docs/validation.md), [licensing](docs/licensing.md),
 [API guide](docs/api.md), [extensions](docs/extensions.md) and [brief](docs/project-brief.md).

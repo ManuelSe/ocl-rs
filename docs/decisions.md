@@ -20,3 +20,40 @@ Gate implementation deliberately has no success path during Bootstrap.
 
 Original contribution license, name clearance, scientific exception approval and
 future gate certification remain with the owner and independent reviewers.
+
+## 2026-12-19 · Molecular state and identity
+
+Keep the existing CLI and provisional pilot unchanged. Use a separate offline,
+schema-validated Java executor for stateful traces. Store outputs in their own
+provisional JSONL and separate commit. Apply exact field checks, independently
+derived graph invariants, labelled permutation orbits and explicit negative
+controls. Keep source mutation builds isolated in temporary classpaths. Verify
+the untouched witnesses first. Keep the locked upstream jar unchanged.
+
+Count explicit public calls from attributable test and runner call sites in
+place of the initial hand-maintained subset. Distinguish these from measured
+branches and lines and from behaviour sign-off. Keep original curated Python
+names. Add checksum-pinned JaCoCo 0.8.13 tooling for coverage only. See
+[dashboard](dashboard.md) for denominators and scope. Keep two open upstream
+findings. Do not patch upstream, accept a divergence or silently refresh caches.
+
+### Scoped automated challenges on 2026-12-19
+
+All used pin 8b796f0e9e24d0e216baf42419806ed62f863ccf and the local jar
+e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced.
+These checks carry no human approval or baseline promotion.
+
+- Stereo agent challenged GraphStateTest (043aaad) and independently reproduced
+  both cache failures without parsing. [Probe](../validation/regression/HistoryProbe.java)
+  SHA-256 ddc3579e327acbf3c0b781956496c8ab1df6f4238d73a78804f7bd8a39593894.
+- Graph agent challenged HydrogenHelperTest (bb0b784) and RingStateTest
+  (60d2452ded08e96bd7a5e824f413ca09c31a25ed9cbc5ab2e8fc6a5bc4a0abbc).
+  Scratch checks covered 1,152 ordered and directed H placements, 297 ring
+  cuts and three reductions. Limit Surefire fork duration for stalled workers.
+- Hydrogen agent reran StereoIdentityTest (0e54d84) and challenged the
+  [shared cases](../validation/datasets/SHA256SUMS). Five altered observations
+  escaped aggregate scientific predicates. Added indexed CIP, isotope retention
+  and independent shortest-cycle checks. All five now fail those predicates.
+  The agent independently counted five disjoint hexane orbits of sizes 360,
+  360, 360, 120 and 90 for CanonicalOrbitTest
+  (f37ddb688e6a56e93e924bb50c9ddda45e05918921c9d7cee042db88f6ef6542).

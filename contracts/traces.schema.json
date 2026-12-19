@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "table": {
+      "type": "object",
+      "properties": {
+        "atoms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "z": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "charge": {
+                "type": "integer",
+                "minimum": -8,
+                "maximum": 8
+              },
+              "isotope": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "radical": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483648
+              },
+              "map": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "z",
+              "charge",
+              "isotope",
+              "radical",
+              "map",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "bonds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "b": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "order": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 6
+              }
+            },
+            "required": [
+              "a",
+              "b",
+              "order"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "atoms",
+        "bonds"
+      ],
+      "additionalProperties": false
+    },
+    "info": {
+      "type": "object",
+      "properties": {
+        "parity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 3
+        },
+        "cip": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 3
+        },
+        "ringSize": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        "aromatic": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "parity",
+        "cip",
+        "ringSize",
+        "aromatic"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]+$"
+      },
+      "frames": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "statusBefore": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "raw": {
+              "$ref": "#/$defs/table"
+            },
+            "atomMap": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "uniqueItems": true
+            },
+            "bondMap": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999
+              },
+              "uniqueItems": true
+            },
+            "statusAfter": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "ready": {
+              "$ref": "#/$defs/table"
+            },
+            "atoms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "bonds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 999
+            },
+            "atomInfo": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/info"
+              }
+            },
+            "bondInfo": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/info"
+              }
+            },
+            "idcode": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "statusBefore",
+            "raw",
+            "atomMap",
+            "bondMap",
+            "statusAfter",
+            "ready",
+            "atoms",
+            "bonds",
+            "atomInfo",
+            "bondInfo",
+            "idcode"
+          ],
+          "additionalProperties": false
+        },
+        "minItems": 1
+      }
+    },
+    "required": [
+      "id",
+      "frames"
+    ],
+    "additionalProperties": false
+  },
+  "minItems": 1
+}

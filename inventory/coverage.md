@@ -1,8 +1,8 @@
 # Dependency queue
 
-{"compiledOnly":1342,"complete":0,"components":748,"declarations":22178,"dynamicSites":45,"excluded":0,"mapped":11,"partial":2,"public":13582,"resources":85,"sources":911,"unlinked":28,"unmatched":61}
+{"compiledOnly":1342,"complete":0,"components":748,"declarations":22178,"dynamicSites":45,"excluded":0,"mapped":110,"partial":2,"public":13582,"resources":85,"sources":911,"unlinked":28,"unmatched":61}
 
-Counts include public types and fields. Mapped means pilot exercise only. No component is complete.
+Counts include public types and fields. Mapped means an explicit validation call site. See [workstream evidence](../docs/dashboard.md). No component is complete.
 
 | Component (first source) | Files | Prerequisites | Mapped / public | Gaps |
 |---|---:|---:|---:|---:|
@@ -45,7 +45,7 @@ Counts include public types and fields. Mapped means pilot exercise only. No com
 | [com.actelion.research.chem.descriptor.DescriptorInfo](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/descriptor/DescriptorInfo.java) | 1 | 1 | 0 / 8 | 8 |
 | [com.actelion.research.chem.descriptor.ISimilarityCalculator](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/descriptor/ISimilarityCalculator.java) | 1 | 1 | 0 / 4 | 4 |
 | [com.actelion.research.chem.descriptor.DescriptorHandler](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/descriptor/DescriptorHandler.java) | 1 | 2 | 0 / 11 | 11 |
-| [com.actelion.research.chem.AromaticityResolver](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/AromaticityResolver.java) | 18 | 11 | 10 / 837 | 827 |
+| [com.actelion.research.chem.AromaticityResolver](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/AromaticityResolver.java) | 18 | 11 | 108 / 837 | 729 |
 | [com.actelion.research.calc.BinarySOM](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/calc/BinarySOM.java) | 1 | 5 | 0 / 7 | 7 |
 | [com.actelion.research.calc.BoxCox](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/calc/BoxCox.java) | 1 | 2 | 0 / 10 | 10 |
 | [com.actelion.research.calc.CorrelationCalculator](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/calc/CorrelationCalculator.java) | 1 | 1 | 0 / 12 | 12 |
@@ -269,7 +269,7 @@ Counts include public types and fields. Mapped means pilot exercise only. No com
 | [com.actelion.research.chem.NamedSubstituents](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/NamedSubstituents.java) | 1 | 1 | 0 / 6 | 6 |
 | [com.actelion.research.chem.RingHelper](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/RingHelper.java) | 1 | 2 | 0 / 7 | 7 |
 | [com.actelion.research.chem.SVGDepictor](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/SVGDepictor.java) | 1 | 4 | 0 / 10 | 10 |
-| [com.actelion.research.chem.SmilesAtomParser](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/SmilesAtomParser.java) | 2 | 5 | 1 / 58 | 57 |
+| [com.actelion.research.chem.SmilesAtomParser](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/SmilesAtomParser.java) | 2 | 5 | 2 / 58 | 56 |
 | [com.actelion.research.chem.StereoIsomerEnumerator](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/StereoIsomerEnumerator.java) | 1 | 1 | 0 / 6 | 6 |
 | [com.actelion.research.chem.StructureInfo](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/StructureInfo.java) | 1 | 0 | 0 / 15 | 15 |
 | [com.actelion.research.chem.StructureSearchController](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/StructureSearchController.java) | 1 | 0 | 0 / 2 | 2 |

@@ -1,62 +1,49 @@
-# Bootstrap handoff · 2026-12-19
+# Java Reference Validation 1.0 · 2026-12-19
 
-**Ready for Java validation. Rust CLOSED.** The Java pilot is provisional.
-Global domain coverage, gate evidence and independent review are missing.
-No Rust, bindings, deployment or publication. Start with [decisions](decisions.md).
+**Rust CLOSED.** The first molecular state and identity workstream exercises
+the requested matrix. Scientific acceptance remains open. Keep both
+[discrepancies](../validation/deviations/open.json) visible. See the
+[dashboard](dashboard.md), [decisions](decisions.md) and
+[Bootstrap handoff](bootstrap-handoff.md).
 
-## Reproduction
+## Reproduce
 
-Linux x86_64, Git 2.43.0, Python 3.12.3, Maven 3.9.9, OpenJDK 21.0.10.
-Pin 2026.12.1 at 8b796f0e9e24d0e216baf42419806ed62f863ccf.
-Observed master 9cb9923fa12d12cf5bf4cbf466fcb8e04b927f23 changes only
-pom.xml to 2026.12.2-SNAPSHOT. Leave the lock unchanged.
+Use Linux x86_64, Python 3.12.3, Git 2.43.0, Maven 3.9.9, JDK 21.0.10 and
+OpenChemLib 2026.12.1 at 8b796f0e9e24d0e216baf42419806ed62f863ccf.
+Setup and coverage need network access for missing development dependencies.
 
 ```sh
 python3 scripts/project.py setup
-python3 scripts/project.py doctor
 python3 scripts/project.py verify
-python3 scripts/project.py benchmark-java
-python3 scripts/project.py upstream-check --local HEAD
-python3 scripts/project.py upstream-check
+python3 scripts/project.py coverage-java
+python3 scripts/project.py mutation-java
 python3 scripts/project.py status
 ```
 
-See [command index](../README.md) and [evidence paths](../reports/bootstrap.md).
-Local build SHA-256 e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced.
-Provisional payload SHA-256 52a924a3e4d9628efab55d9dd83c32e00698761c281a58527cc24d34a9bf3ec8.
+Verify compares two fresh captures with each other and provisional files.
+Candidate directories, provenance, JUnit summaries, JaCoCo XML and mutation
+results live under reports/local. The original pilot digest remains
+52a924a3e4d9628efab55d9dd83c32e00698761c281a58527cc24d34a9bf3ec8.
+New state trace SHA-256 is
+f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
+Read [the replay protocol](state-traces.md) before proposing any reference change.
 
-## Evidence
+## Findings and limits
 
-- 8 JUnit tests, zero failures or skips. Six relations cover traversal, mirror,
-  E/Z, ring edit, hydrogen mapping and custom labels. Decode round trip and
-  mixed batch tested separately. Transport includes fragmented input, bad JSON,
-  invalid UTF-8, oversized line, unknown operation and recovery.
-- 36 distinct SMILES in 26 categories. 35 successful rows, 32 distinct observed
-  identities and 1 null. See [pilot](pilot.md) for normalization, permissive
-  parsing and the additional labelled IDCode case. 18 independent assertions.
-- Two fresh Java captures match each other and provisional observations.
-  Six detected mutations cover IDCode, count, omission, type, schema and
-  duplicate identity. Zero recorded deviations or unexplained comparison failures.
-- Benchmark verifies 3 warmup and 7 measured rounds of 1,000 single-worker
-  benzene parses and encodings with output checks. No speed comparison.
-- All 11 skills validated and discovered by a fresh Codex app server.
-  Port guard exits 3. Synthetic batch, MCP depiction and artifact checks only.
-- Local verification includes a disposable recursive clone of the uncommitted
-  proposed tree and repeated setup. Hosted Actions, independent scientific review,
-  SDK and Open WebUI integration, full corpora and release benchmarks remain unrun.
+43 JUnit tests, 36 pilot cases, 52 state sequences, 78 frames, 110 field
+assertions across both suites and 29 identity relations. No skipped tests.
+Both stale identity characterizations pass by reproducing the discrepancy.
+[Graph evidence](graph.md) pairs them with fresh reconstruction and correct
+science. Neither discrepancy has been approved. Unexpected fixes require
+review too. Preserve the permissive trailing parenthesis observation.
+No hosted CI, human sign-off, large held-out corpus or native work.
+All results are local. See [gate record](../validation/gate.json).
 
-## Gaps and ordered Java backlog
+## Next eligible work
 
-[Inventory](../inventory/coverage.md) covers 911 sources, 85 resources,
-22,178 declarations, 13,582 public entries, 11 mapped and 13,571 unmapped.
-748 dependency groups, 2 partial, 0 complete, 0 exclusions, 0 parser failures.
-Resolve 61 unmatched non-public constructors, 1,342 compiled-only entries,
-45 possible dynamic expressions and 28 resources without literal links.
-Keep desktop work deferred. [License review](licensing.md) remains open.
-
-1. Expand stateful graph and helper tests across H variants, charge, deletion,
-   copies and permutations. Compare fresh equivalents and document mappings.
-2. Extend stereo and IDCode across permutations, labels, undefined and enhanced
-   stereo and lossless file formats. Investigate parser permissiveness.
-3. Reproduce issue 183 and PR 184 with isolated historical builds and independent
-   pre-minimization geometry bounds. Follow [validation policy](validation.md).
+1. Review graph-001 and graph-002 with the maintainer. Extend setter and caller
+   impact checks and prepare a local upstream report before considering any fix.
+2. Extend stereo and serialization to atropisomeric axes, complex CIP ties,
+   query features and lossless V2000/V3000 and SDF round trips.
+3. Reproduce issue 183 and PR 184 on historical builds and compare independently
+   justified pre-minimization geometry bounds. Keep the reference lock unchanged.

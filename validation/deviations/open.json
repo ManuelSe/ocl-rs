@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id":"graph-001",
+    "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status":"pending-maintainer-review",
+    "test":"GraphStateTest.duplicateBondUpgradeLeavesCachedSingle",
+    "control":"GraphStateTest.bondOrderAndRestoration",
+    "evidence":"docs/graph.md",
+    "observed":"Existing bond upgraded to double after caching CC. Cached neighbour order stays 1, H count 6 and ethane identity persist.",
+    "expected":"Tetravalent carbons sharing a double bond have 4 remaining H in total. Recomputed identity must agree with ethene."
+  },
+  {
+    "id":"graph-002",
+    "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status":"pending-maintainer-review",
+    "test":"GraphStateTest.abnormalValenceLeavesCachedIdentity",
+    "control":"GraphStateTest.explicitSulfurValence",
+    "evidence":"docs/graph.md",
+    "observed":"Setting isolated sulfur to valence four after canonicalization changes implicit H to four but retains divalent IDCode.",
+    "expected":"History-independent identity should agree with setting valence four before canonicalization."
+  }
+]

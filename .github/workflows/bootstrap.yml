@@ -1,4 +1,4 @@
-name: Bootstrap
+name: Java reference validation
 on:
   pull_request:
   schedule:
@@ -44,6 +44,8 @@ jobs:
           python3 scripts/project.py test-java
           python3 scripts/project.py reference-candidate
           python3 scripts/project.py benchmark-java
+          python3 scripts/project.py coverage-java
+          python3 scripts/project.py mutation-java
           python3 scripts/project.py upstream-check --local HEAD
           python3 scripts/project.py status
       - if: github.event_name == 'schedule'

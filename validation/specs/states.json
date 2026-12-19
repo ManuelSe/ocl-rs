@@ -1,0 +1,445 @@
+{
+  "schema": 1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "cases": [
+    {
+      "id": "fused",
+      "category": "rings",
+      "smiles": "c1ccc2ccccc2c1",
+      "edits": []
+    },
+    {
+      "id": "bridge",
+      "category": "rings",
+      "smiles": "C1CC2CCC1C2",
+      "edits": []
+    },
+    {
+      "id": "spiro",
+      "category": "rings",
+      "smiles": "C1CCC2(CC1)CCC2",
+      "edits": []
+    },
+    {
+      "id": "macro",
+      "category": "rings",
+      "smiles": "C1CCCCCCCCCCC1",
+      "edits": []
+    },
+    {
+      "id": "pyridinium",
+      "category": "rings",
+      "smiles": "[nH+]1ccccc1",
+      "edits": []
+    },
+    {
+      "id": "pyrrole",
+      "category": "rings",
+      "smiles": "[nH]1cccc1",
+      "edits": []
+    },
+    {
+      "id": "biphenyl",
+      "category": "rings",
+      "smiles": "c1ccccc1-c2ccccc2",
+      "edits": []
+    },
+    {
+      "id": "cyclooctatetraene",
+      "category": "rings",
+      "smiles": "C1=CC=CC=CC=C1",
+      "edits": []
+    },
+    {
+      "id": "kekule",
+      "category": "rings",
+      "smiles": "C1=CC=CC=C1",
+      "edits": []
+    },
+    {
+      "id": "benzene",
+      "category": "rings",
+      "smiles": "c1ccccc1",
+      "edits": []
+    },
+    {
+      "id": "annulated",
+      "category": "rings",
+      "smiles": "C1CCC2CCCCC2C1",
+      "edits": []
+    },
+    {
+      "id": "pendant",
+      "category": "rings",
+      "smiles": "Cc1ccccc1",
+      "edits": []
+    },
+    {
+      "id": "ethane",
+      "category": "graph",
+      "smiles": "CC",
+      "edits": []
+    },
+    {
+      "id": "ethene",
+      "category": "graph",
+      "smiles": "C=C",
+      "edits": []
+    },
+    {
+      "id": "ethyne",
+      "category": "graph",
+      "smiles": "C#C",
+      "edits": []
+    },
+    {
+      "id": "propane",
+      "category": "graph",
+      "smiles": "CCC",
+      "edits": []
+    },
+    {
+      "id": "ethanol",
+      "category": "graph",
+      "smiles": "CCO",
+      "edits": []
+    },
+    {
+      "id": "ether",
+      "category": "graph",
+      "smiles": "COC",
+      "edits": []
+    },
+    {
+      "id": "salt",
+      "category": "graph",
+      "smiles": "[Cl-].[Na+]",
+      "edits": []
+    },
+    {
+      "id": "salt-reverse",
+      "category": "graph",
+      "smiles": "[Na+].[Cl-]",
+      "edits": []
+    },
+    {
+      "id": "radical",
+      "category": "graph",
+      "smiles": "[CH3]",
+      "edits": []
+    },
+    {
+      "id": "methane",
+      "category": "graph",
+      "smiles": "C",
+      "edits": []
+    },
+    {
+      "id": "amine",
+      "category": "graph",
+      "smiles": "N",
+      "edits": []
+    },
+    {
+      "id": "ammonium",
+      "category": "graph",
+      "smiles": "[NH4+]",
+      "edits": []
+    },
+    {
+      "id": "carbon13",
+      "category": "graph",
+      "smiles": "[13CH4]",
+      "edits": []
+    },
+    {
+      "id": "metal",
+      "category": "graph",
+      "smiles": "[Fe+2]",
+      "edits": []
+    },
+    {
+      "id": "sf6",
+      "category": "graph",
+      "smiles": "FS(F)(F)(F)(F)F",
+      "edits": []
+    },
+    {
+      "id": "heavy-water",
+      "category": "hydrogen",
+      "smiles": "[2H]O[2H]",
+      "edits": []
+    },
+    {
+      "id": "water",
+      "category": "hydrogen",
+      "smiles": "O",
+      "edits": []
+    },
+    {
+      "id": "plain-water",
+      "category": "hydrogen",
+      "smiles": "[H]O[H]",
+      "edits": []
+    },
+    {
+      "id": "hydrogen",
+      "category": "hydrogen",
+      "smiles": "[H][H]",
+      "edits": []
+    },
+    {
+      "id": "hydride",
+      "category": "hydrogen",
+      "smiles": "[H-]",
+      "edits": []
+    },
+    {
+      "id": "tritium",
+      "category": "hydrogen",
+      "smiles": "[3H]O",
+      "edits": []
+    },
+    {
+      "id": "left",
+      "category": "stereo",
+      "smiles": "C[C@H](O)F",
+      "edits": []
+    },
+    {
+      "id": "right",
+      "category": "stereo",
+      "smiles": "C[C@@H](O)F",
+      "edits": []
+    },
+    {
+      "id": "left-swap",
+      "category": "stereo",
+      "smiles": "C[C@@H](F)O",
+      "edits": []
+    },
+    {
+      "id": "undefined",
+      "category": "stereo",
+      "smiles": "CC(O)F",
+      "edits": []
+    },
+    {
+      "id": "trans",
+      "category": "stereo",
+      "smiles": "F/C=C/F",
+      "edits": []
+    },
+    {
+      "id": "cis",
+      "category": "stereo",
+      "smiles": "F/C=C\\F",
+      "edits": []
+    },
+    {
+      "id": "trans-reverse",
+      "category": "stereo",
+      "smiles": "F\\C=C\\F",
+      "edits": []
+    },
+    {
+      "id": "alkene-unknown",
+      "category": "stereo",
+      "smiles": "FC=CF",
+      "edits": []
+    },
+    {
+      "id": "ss",
+      "category": "stereo",
+      "smiles": "C[C@H](F)[C@@H](F)C",
+      "edits": []
+    },
+    {
+      "id": "rr",
+      "category": "stereo",
+      "smiles": "C[C@@H](F)[C@H](F)C",
+      "edits": []
+    },
+    {
+      "id": "meso",
+      "category": "stereo",
+      "smiles": "C[C@H](F)[C@H](F)C",
+      "edits": []
+    },
+    {
+      "id": "meso-mirror",
+      "category": "stereo",
+      "smiles": "C[C@@H](F)[C@@H](F)C",
+      "edits": []
+    },
+    {
+      "id": "orders",
+      "category": "mutation",
+      "smiles": "CC",
+      "edits": [
+        {
+          "op": "order",
+          "index": 0,
+          "value": 2
+        },
+        {
+          "op": "order",
+          "index": 0,
+          "value": 3
+        },
+        {
+          "op": "order",
+          "index": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "ionize",
+      "category": "mutation",
+      "smiles": "N",
+      "edits": [
+        {
+          "op": "charge",
+          "index": 0,
+          "value": 1
+        },
+        {
+          "op": "charge",
+          "index": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "mass",
+      "category": "mutation",
+      "smiles": "C",
+      "edits": [
+        {
+          "op": "isotope",
+          "index": 0,
+          "value": 13
+        },
+        {
+          "op": "isotope",
+          "index": 0,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "delete",
+      "category": "mutation",
+      "smiles": "CCCO",
+      "edits": [
+        {
+          "op": "deleteAtom",
+          "index": 3
+        },
+        {
+          "op": "deleteAtom",
+          "index": 0
+        },
+        {
+          "op": "deleteBond",
+          "index": 0
+        },
+        {
+          "op": "addBond",
+          "index": 0,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "cycle",
+      "category": "mutation",
+      "smiles": "CCC",
+      "edits": [
+        {
+          "op": "addBond",
+          "index": 0,
+          "value": 2
+        },
+        {
+          "op": "deleteBond",
+          "index": 2
+        }
+      ]
+    },
+    {
+      "id": "hydrogen-map",
+      "category": "hydrogen",
+      "smiles": null,
+      "edits": [
+        {
+          "op": "addAtom",
+          "index": 1
+        },
+        {
+          "op": "addAtom",
+          "index": 6
+        },
+        {
+          "op": "addAtom",
+          "index": 8
+        },
+        {
+          "op": "addBond",
+          "index": 1,
+          "value": 2
+        },
+        {
+          "op": "addBond",
+          "index": 0,
+          "value": 1
+        },
+        {
+          "op": "map",
+          "index": 2,
+          "value": 17
+        },
+        {
+          "op": "isotope",
+          "index": 2,
+          "value": 2
+        },
+        {
+          "op": "isotope",
+          "index": 2,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "bond-map",
+      "category": "hydrogen",
+      "smiles": null,
+      "edits": [
+        {
+          "op": "addAtom",
+          "index": 1
+        },
+        {
+          "op": "addAtom",
+          "index": 6
+        },
+        {
+          "op": "addAtom",
+          "index": 8
+        },
+        {
+          "op": "addBond",
+          "index": 0,
+          "value": 1
+        },
+        {
+          "op": "addBond",
+          "index": 0,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

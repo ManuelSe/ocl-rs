@@ -111,12 +111,22 @@ def generate(check):
         )
     mapping = read("inventory/components.json")
     require(
-        set(mapping) == {"pilot", "defaults"}
+        set(mapping) == {"pilot", "defaults", "validation"}
         and mapping["defaults"]["status"] == "inventoried",
         "unexpected mapping or exclusion",
     )
     pilotMap = mapping["pilot"]
-    covered = pilotMap["python"]
+    from metrics import mappings
+
+    calls = mappings(api)
+    covered = set().union(*calls.values())
+    require(pilotMap["python"].keys() <= covered, "orphan pilot mapping")
+    if check:
+        require(read("inventory/test-api.json") == calls, "test mapping drift")
+    else:
+        from common import write
+
+        write("inventory/test-api.json", calls)
     require(
         set(pilotMap) == set(mapping["defaults"])
         and pilotMap["status"] == "partial"
@@ -124,12 +134,28 @@ def generate(check):
         and not pilotMap["deviations"],
         "invalid pilot mapping",
     )
-    require(len(set(covered.values())) == len(covered), "name collision")
+    require(
+        len(set(pilotMap["python"].values())) == len(pilotMap["python"]),
+        "name collision",
+    )
     for field in ["expected", "independent", "benchmarks", "deviations"]:
         for path in pilotMap[field]:
             require(Path(path).is_file(), path)
+    validation = mapping["validation"]
+    require(
+        set(validation) == set(mapping["defaults"])
+        and validation["status"] == "partial",
+        "validation mapping",
+    )
+    require(
+        set(validation["tests"]) == {k.split(".")[0] for k in calls}, "suite mapping"
+    )
+    for field in ["expected", "independent", "benchmarks", "deviations"]:
+        for path in validation[field]:
+            require(Path(path).is_file(), path)
+    require(validation["python"] == pilotMap["python"], "API names drift")
     public = {k for k, v in api.items() if "public" in v["modifiers"]}
-    require(covered.keys() <= public, "orphan API mapping")
+    require(covered <= public, "orphan API mapping")
     g = x["components"] = {}
     for group in groups(edges):
         key = (
@@ -160,7 +186,7 @@ def generate(check):
         component["public"] += 1
         if k in covered:
             component["covered"] += 1
-            component["mapping"] = "pilot"
+            component["mapping"] = "validation"
     summary = x["summary"] = dict(
         sources=len(src),
         declarations=len(api),
@@ -183,7 +209,7 @@ def generate(check):
         "",
         dump(summary),
         "",
-        "Counts include public types and fields. Mapped means pilot exercise only. No component is complete.",
+        "Counts include public types and fields. Mapped means an explicit validation call site. See [workstream evidence](../docs/dashboard.md). No component is complete.",
         "",
         "| Component (first source) | Files | Prerequisites | Mapped / public | Gaps |",
         "|---|---:|---:|---:|---:|",

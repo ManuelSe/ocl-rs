@@ -1,0 +1,15 @@
+{
+  "milestone": "Java Reference Validation 1.0",
+  "gate": "CLOSED",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "workstream": "molecular-state-and-identity",
+  "unresolved": ["graph-001", "graph-002"],
+  "missing": [
+    "complete computational API and behavioural coverage",
+    "independent scientific evidence and mutation results across all domains",
+    "release corpora, stochastic protocols, clean reference benchmarks and hosted CI",
+    "independent disposition of discrepancies",
+    "maintainer review of bound resource, corpus, test and comparator digests",
+    "verified positive gate evaluator and failure-mode suite"
+  ]
+}

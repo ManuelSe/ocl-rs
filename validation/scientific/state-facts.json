@@ -1,0 +1,1058 @@
+{
+  "facts": [
+    {
+      "at": "fused",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 10,
+      "why": "Two aromatic hexagons share an edge"
+    },
+    {
+      "at": "fused",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 11,
+      "why": "Two aromatic hexagons share an edge"
+    },
+    {
+      "at": "fused",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "Two aromatic hexagons share an edge"
+    },
+    {
+      "at": "fused",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 10,
+      "why": "Two aromatic hexagons share an edge"
+    },
+    {
+      "at": "fused",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 11,
+      "why": "Two aromatic hexagons share an edge"
+    },
+    {
+      "at": "bridge",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 7,
+      "why": "Two paths of three edges each close through a shared two-edge bridge"
+    },
+    {
+      "at": "bridge",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 8,
+      "why": "Two paths of three edges each close through a shared two-edge bridge"
+    },
+    {
+      "at": "bridge",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "why": "Two paths of three edges each close through a shared two-edge bridge"
+    },
+    {
+      "at": "bridge",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 0,
+      "why": "Two paths of three edges each close through a shared two-edge bridge"
+    },
+    {
+      "at": "bridge",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 0,
+      "why": "Two paths of three edges each close through a shared two-edge bridge"
+    },
+    {
+      "at": "spiro",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 9,
+      "why": "A square and hexagon share one atom whose shortest cycle is the square"
+    },
+    {
+      "at": "spiro",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 10,
+      "why": "A square and hexagon share one atom whose shortest cycle is the square"
+    },
+    {
+      "at": "spiro",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        4,
+        4,
+        4,
+        4,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "A square and hexagon share one atom whose shortest cycle is the square"
+    },
+    {
+      "at": "spiro",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 0,
+      "why": "A square and hexagon share one atom whose shortest cycle is the square"
+    },
+    {
+      "at": "spiro",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 0,
+      "why": "A square and hexagon share one atom whose shortest cycle is the square"
+    },
+    {
+      "at": "macro",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 12,
+      "why": "Single saturated twelve-membered circuit"
+    },
+    {
+      "at": "macro",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 12,
+      "why": "Single saturated twelve-membered circuit"
+    },
+    {
+      "at": "macro",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "why": "Single saturated twelve-membered circuit"
+    },
+    {
+      "at": "macro",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 0,
+      "why": "Single saturated twelve-membered circuit"
+    },
+    {
+      "at": "macro",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 0,
+      "why": "Single saturated twelve-membered circuit"
+    },
+    {
+      "at": "pyridinium",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 6,
+      "why": "Protonation uses the external lone pair and keeps six pi electrons"
+    },
+    {
+      "at": "pyridinium",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 6,
+      "why": "Protonation uses the external lone pair and keeps six pi electrons"
+    },
+    {
+      "at": "pyridinium",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "Protonation uses the external lone pair and keeps six pi electrons"
+    },
+    {
+      "at": "pyridinium",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 6,
+      "why": "Protonation uses the external lone pair and keeps six pi electrons"
+    },
+    {
+      "at": "pyridinium",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 6,
+      "why": "Protonation uses the external lone pair and keeps six pi electrons"
+    },
+    {
+      "at": "pyrrole",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 5,
+      "why": "Two double bonds and one pyrrolic lone pair give six pi electrons"
+    },
+    {
+      "at": "pyrrole",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 5,
+      "why": "Two double bonds and one pyrrolic lone pair give six pi electrons"
+    },
+    {
+      "at": "pyrrole",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "why": "Two double bonds and one pyrrolic lone pair give six pi electrons"
+    },
+    {
+      "at": "pyrrole",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 5,
+      "why": "Two double bonds and one pyrrolic lone pair give six pi electrons"
+    },
+    {
+      "at": "pyrrole",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 5,
+      "why": "Two double bonds and one pyrrolic lone pair give six pi electrons"
+    },
+    {
+      "at": "biphenyl",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 12,
+      "why": "The inter-ring single bond belongs to neither hexagon"
+    },
+    {
+      "at": "biphenyl",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 12,
+      "why": "The inter-ring single bond belongs to neither hexagon"
+    },
+    {
+      "at": "biphenyl",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "The inter-ring single bond belongs to neither hexagon"
+    },
+    {
+      "at": "biphenyl",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 12,
+      "why": "The inter-ring single bond belongs to neither hexagon"
+    },
+    {
+      "at": "biphenyl",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 12,
+      "why": "The inter-ring single bond belongs to neither hexagon"
+    },
+    {
+      "at": "cyclooctatetraene",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 8,
+      "why": "Neutral eight-pi annulene lacks a six or ten pi aromatic circuit"
+    },
+    {
+      "at": "cyclooctatetraene",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 8,
+      "why": "Neutral eight-pi annulene lacks a six or ten pi aromatic circuit"
+    },
+    {
+      "at": "cyclooctatetraene",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "why": "Neutral eight-pi annulene lacks a six or ten pi aromatic circuit"
+    },
+    {
+      "at": "cyclooctatetraene",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 0,
+      "why": "Neutral eight-pi annulene lacks a six or ten pi aromatic circuit"
+    },
+    {
+      "at": "cyclooctatetraene",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 0,
+      "why": "Neutral eight-pi annulene lacks a six or ten pi aromatic circuit"
+    },
+    {
+      "at": "annulated",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 10,
+      "why": "Two saturated hexagons share two vertices and one edge"
+    },
+    {
+      "at": "annulated",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 11,
+      "why": "Two saturated hexagons share two vertices and one edge"
+    },
+    {
+      "at": "annulated",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "Two saturated hexagons share two vertices and one edge"
+    },
+    {
+      "at": "annulated",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 0,
+      "why": "Two saturated hexagons share two vertices and one edge"
+    },
+    {
+      "at": "annulated",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 0,
+      "why": "Two saturated hexagons share two vertices and one edge"
+    },
+    {
+      "at": "pendant",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 6,
+      "why": "The external methyl and its bond are acyclic"
+    },
+    {
+      "at": "pendant",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 6,
+      "why": "The external methyl and its bond are acyclic"
+    },
+    {
+      "at": "pendant",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "The external methyl and its bond are acyclic"
+    },
+    {
+      "at": "pendant",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 6,
+      "why": "The external methyl and its bond are acyclic"
+    },
+    {
+      "at": "pendant",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 6,
+      "why": "The external methyl and its bond are acyclic"
+    },
+    {
+      "at": "benzene",
+      "step": 0,
+      "field": "ringAtoms",
+      "expected": 6,
+      "why": "Six pi electrons over a hexagon"
+    },
+    {
+      "at": "benzene",
+      "step": 0,
+      "field": "ringBonds",
+      "expected": 6,
+      "why": "Six pi electrons over a hexagon"
+    },
+    {
+      "at": "benzene",
+      "step": 0,
+      "field": "sizes",
+      "expected": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "why": "Six pi electrons over a hexagon"
+    },
+    {
+      "at": "benzene",
+      "step": 0,
+      "field": "aromaticAtoms",
+      "expected": 6,
+      "why": "Six pi electrons over a hexagon"
+    },
+    {
+      "at": "benzene",
+      "step": 0,
+      "field": "aromaticBonds",
+      "expected": 6,
+      "why": "Six pi electrons over a hexagon"
+    },
+    {
+      "at": "salt",
+      "step": 0,
+      "field": "charges",
+      "expected": [
+        -1,
+        1
+      ],
+      "why": "Separated Na+ and Cl- balance"
+    },
+    {
+      "at": "salt",
+      "step": 0,
+      "field": "allBonds",
+      "expected": 0,
+      "why": "Separated Na+ and Cl- balance"
+    },
+    {
+      "at": "metal",
+      "step": 0,
+      "field": "net",
+      "expected": 2,
+      "why": "Ferrous ion carries two positive charges"
+    },
+    {
+      "at": "metal",
+      "step": 0,
+      "field": "elements",
+      "expected": [
+        26
+      ],
+      "why": "Ferrous ion carries two positive charges"
+    },
+    {
+      "at": "sf6",
+      "step": 0,
+      "field": "orders",
+      "expected": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "why": "Six single S-F bonds"
+    },
+    {
+      "at": "plain-water",
+      "step": 0,
+      "field": "mass",
+      "expected": [],
+      "why": "Plain water has no isotope markings"
+    },
+    {
+      "at": "heavy-water",
+      "step": 0,
+      "field": "mass",
+      "expected": [
+        2,
+        2
+      ],
+      "why": "Two deuterium labels"
+    },
+    {
+      "at": "tritium",
+      "step": 0,
+      "field": "mass",
+      "expected": [
+        3
+      ],
+      "why": "One tritium label"
+    },
+    {
+      "at": "hydrogen",
+      "step": 0,
+      "field": "allAtoms",
+      "expected": 2,
+      "why": "Two unlabelled H atoms sharing one pair"
+    },
+    {
+      "at": "hydrogen",
+      "step": 0,
+      "field": "allBonds",
+      "expected": 1,
+      "why": "Two unlabelled H atoms sharing one pair"
+    },
+    {
+      "at": "hydride",
+      "step": 0,
+      "field": "net",
+      "expected": -1,
+      "why": "Free hydride carries an excess electron"
+    },
+    {
+      "at": "ionize",
+      "step": 1,
+      "field": "net",
+      "expected": 1,
+      "why": "One proton added to neutral ammonia"
+    },
+    {
+      "at": "mass",
+      "step": 1,
+      "field": "mass",
+      "expected": [
+        13
+      ],
+      "why": "Single isotope substitution"
+    },
+    {
+      "at": "delete",
+      "step": 1,
+      "field": "allAtoms",
+      "expected": 3,
+      "why": "Deleting terminal O leaves the three-carbon backbone"
+    },
+    {
+      "at": "delete",
+      "step": 1,
+      "field": "allBonds",
+      "expected": 2,
+      "why": "Deleting terminal O leaves the three-carbon backbone"
+    },
+    {
+      "at": "delete",
+      "step": 3,
+      "field": "allAtoms",
+      "expected": 2,
+      "why": "Cutting the ethane bond leaves two vertices"
+    },
+    {
+      "at": "delete",
+      "step": 3,
+      "field": "allBonds",
+      "expected": 0,
+      "why": "Cutting the ethane bond leaves two vertices"
+    },
+    {
+      "at": "cycle",
+      "step": 1,
+      "field": "ringAtoms",
+      "expected": 3,
+      "why": "One chord joins the ends of a three-carbon path"
+    },
+    {
+      "at": "cycle",
+      "step": 1,
+      "field": "ringBonds",
+      "expected": 3,
+      "why": "One chord joins the ends of a three-carbon path"
+    },
+    {
+      "at": "cycle",
+      "step": 2,
+      "field": "ringBonds",
+      "expected": 0,
+      "why": "Removing that chord destroys all cycles"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 5,
+      "field": "atomMap",
+      "expected": [
+        2,
+        1,
+        0
+      ],
+      "why": "The sole terminal plain H exchanges with O, leaving C fixed"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 5,
+      "field": "elements",
+      "expected": [
+        8,
+        6,
+        1
+      ],
+      "why": "The sole terminal plain H exchanges with O, leaving C fixed"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 6,
+      "field": "maps",
+      "expected": [
+        0,
+        0,
+        17
+      ],
+      "why": "The explicit map belongs to the last H"
+    },
+    {
+      "at": "bond-map",
+      "step": 5,
+      "field": "bondMap",
+      "expected": [
+        1,
+        0
+      ],
+      "why": "The first edge C-H moves behind the heavy C-O edge"
+    },
+    {
+      "at": "rr",
+      "step": 0,
+      "field": "cip",
+      "expected": [
+        1,
+        1
+      ],
+      "why": "F outranks the fluorinated neighbour, then methyl, then H. Both configurations are R"
+    },
+    {
+      "at": "ss",
+      "step": 0,
+      "field": "cip",
+      "expected": [
+        2,
+        2
+      ],
+      "why": "Reflection gives S at both centers"
+    },
+    {
+      "at": "meso",
+      "step": 0,
+      "field": "cip",
+      "expected": [
+        1,
+        2
+      ],
+      "why": "Opposite configurations at symmetry related centers"
+    },
+    {
+      "at": "orders",
+      "step": 1,
+      "field": "orders",
+      "expected": [
+        2
+      ],
+      "why": "Single carbon-carbon edge set to explicit order"
+    },
+    {
+      "at": "orders",
+      "step": 2,
+      "field": "orders",
+      "expected": [
+        3
+      ],
+      "why": "Single carbon-carbon edge set to explicit order"
+    },
+    {
+      "at": "orders",
+      "step": 3,
+      "field": "orders",
+      "expected": [
+        1
+      ],
+      "why": "Single carbon-carbon edge set to explicit order"
+    },
+    {
+      "at": "meso",
+      "step": 0,
+      "field": "atomCip",
+      "expected": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "why": "F outranks the fluorinated neighbour, then methyl and H. Reversing chain direction inverts the second center"
+    },
+    {
+      "at": "trans",
+      "step": 0,
+      "field": "bondCip",
+      "expected": [
+        0,
+        1,
+        0
+      ],
+      "why": "Fluorine outranks H on each end of the central double bond and the two F are opposed"
+    },
+    {
+      "at": "cis",
+      "step": 0,
+      "field": "bondCip",
+      "expected": [
+        0,
+        2,
+        0
+      ],
+      "why": "Higher priority F substituents are on the same side"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 7,
+      "field": "mass",
+      "expected": [
+        2
+      ],
+      "why": "An isotope substitution retains atom mapping"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 7,
+      "field": "maps",
+      "expected": [
+        0,
+        0,
+        17
+      ],
+      "why": "An isotope substitution retains atom mapping"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 8,
+      "field": "mass",
+      "expected": [],
+      "why": "Restoring natural mass keeps the mapping"
+    },
+    {
+      "at": "hydrogen-map",
+      "step": 8,
+      "field": "maps",
+      "expected": [
+        0,
+        0,
+        17
+      ],
+      "why": "Restoring natural mass keeps the mapping"
+    }
+  ],
+  "identities": [
+    {
+      "a": "orders",
+      "b": "ethene",
+      "same": true,
+      "why": "Recompute after changing the sole bond",
+      "step": 1,
+      "other": 0
+    },
+    {
+      "a": "orders",
+      "b": "ethyne",
+      "same": true,
+      "why": "Recompute after changing the sole bond",
+      "step": 2,
+      "other": 0
+    },
+    {
+      "a": "orders",
+      "b": "ethane",
+      "same": true,
+      "why": "Recompute after changing the sole bond",
+      "step": 3,
+      "other": 0
+    },
+    {
+      "a": "kekule",
+      "b": "benzene",
+      "same": true,
+      "why": "Alternating and aromatic encodings describe the same ring",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "salt",
+      "b": "salt-reverse",
+      "same": true,
+      "why": "Component order is immaterial",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "ethanol",
+      "b": "ether",
+      "same": false,
+      "why": "Constitutional isomers",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "methane",
+      "b": "radical",
+      "same": false,
+      "why": "One unpaired electron distinguishes methyl",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "heavy-water",
+      "b": "water",
+      "same": false,
+      "why": "Isotopic labels survive identity",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "plain-water",
+      "b": "water",
+      "same": true,
+      "why": "Ordinary explicit H may be suppressed",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "left",
+      "b": "right",
+      "same": false,
+      "why": "Inverse tetrahedral parity",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "left",
+      "b": "left-swap",
+      "same": true,
+      "why": "Ligand transposition cancels marker inversion",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "left",
+      "b": "undefined",
+      "same": false,
+      "why": "Specified and unspecified center",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "trans",
+      "b": "cis",
+      "same": false,
+      "why": "Opposite alkene geometry",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "trans",
+      "b": "trans-reverse",
+      "same": true,
+      "why": "Both direction signs invert together",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "trans",
+      "b": "alkene-unknown",
+      "same": false,
+      "why": "Missing geometry",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "rr",
+      "b": "ss",
+      "same": false,
+      "why": "Two inverted centers",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "rr",
+      "b": "meso",
+      "same": false,
+      "why": "One inverted center",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "meso",
+      "b": "meso-mirror",
+      "same": true,
+      "why": "Internal symmetry identifies the mirror",
+      "step": 0,
+      "other": 0
+    },
+    {
+      "a": "delete",
+      "b": "propane",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 1,
+      "other": 0
+    },
+    {
+      "a": "delete",
+      "b": "ethane",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 2,
+      "other": 0
+    },
+    {
+      "a": "delete",
+      "b": "ethane",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 4,
+      "other": 0
+    },
+    {
+      "a": "ionize",
+      "b": "ammonium",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 1,
+      "other": 0
+    },
+    {
+      "a": "ionize",
+      "b": "amine",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 2,
+      "other": 0
+    },
+    {
+      "a": "mass",
+      "b": "carbon13",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 1,
+      "other": 0
+    },
+    {
+      "a": "mass",
+      "b": "methane",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 2,
+      "other": 0
+    },
+    {
+      "a": "cycle",
+      "b": "propane",
+      "same": true,
+      "why": "Edited graph has same connectivity, charge and isotope assignments as fresh construction",
+      "step": 2,
+      "other": 0
+    },
+    {
+      "a": "hydrogen-map",
+      "b": "bond-map",
+      "same": true,
+      "why": "Reordering explicit H and C-O bond creation preserves methanol identity",
+      "step": 5,
+      "other": 5
+    },
+    {
+      "a": "hydrogen-map",
+      "b": "hydrogen-map",
+      "same": false,
+      "why": "Deuteration distinguishes isotopologues",
+      "step": 6,
+      "other": 7
+    },
+    {
+      "a": "hydrogen-map",
+      "b": "hydrogen-map",
+      "same": true,
+      "why": "Isotope reversal restores the original identity",
+      "step": 6,
+      "other": 8
+    }
+  ]
+}

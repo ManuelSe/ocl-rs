@@ -23,9 +23,9 @@ from common import (
     lock,
     loads,
 )
-import checks, maven, catalog
+import checks, maven, catalog, states, metrics
 
-commands = "setup doctor build-java inventory test-java reference-candidate verify benchmark-java upstream-check status port-component runner".split()
+commands = "setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
 env = Path(".cache/venv/bin/python")
 
 
@@ -162,8 +162,14 @@ def build():
     print("jar", sha(jar), file=sys.stderr)
 
 
-def tests():
-    mvn(pilot, "test", "-DfailIfNoTests=true")
+def tests(agent=None):
+    mvn(
+        pilot,
+        "test",
+        "-DfailIfNoTests=true",
+        "-Dsurefire.timeout=120",
+        *(["-DargLine=" + agent] if agent else [])
+    )
     files = list((pilot / "target/surefire-reports").glob("TEST-*.xml"))
     cases = [c for f in files for c in ET.parse(f).iter("testcase")]
     require(
@@ -179,6 +185,7 @@ def tests():
         <= {c.get("name") for c in cases},
         "orphan tests",
     )
+    metrics.check_tests(cases)
     write(
         local / "junit.json",
         {"passed": sorted(c.get("name") for c in cases), "skipped": 0, "jar": sha(jar)},
@@ -192,13 +199,14 @@ def tests():
     checks.transport()
     manifest = Path("validation/datasets/SHA256SUMS").read_text().splitlines()
     require(
-        {line.split()[1] for line in manifest} >= {checks.spec, checks.facts},
+        {line.split()[1] for line in manifest}
+        >= {checks.spec, checks.facts, str(states.spec), str(states.facts)},
         "missing checksums",
     )
     for line in manifest:
         digest, file = line.split()
         require(sha(file) == digest, "input checksum " + file)
-    return checks.capture()
+    return checks.capture(agent)
 
 
 def rules():
@@ -219,6 +227,7 @@ def rules():
         Path("inventory/generated.json"),
         Path("inventory/coverage.md"),
         checks.baseline,
+        states.baseline,
         local / "build.json",
     ]:
         data = path.read_text()
@@ -279,9 +288,21 @@ def rules():
 
 
 def status():
-    print("Bootstrap | Rust CLOSED | Java 1.0 coverage and independent review absent")
+    print(
+        "Java Reference Validation 1.0 in progress | Rust CLOSED | comprehensive coverage and independent sign-off missing"
+    )
     try:
         print(read("inventory/generated.json")["summary"])
+        for issue in read("validation/deviations/open.json"):
+            print(issue["id"], issue["status"], issue["test"])
+        print(
+            len(read(states.spec)["cases"]),
+            "state traces",
+            len(read(states.facts)["facts"]),
+            "state assertions",
+            len(read(states.facts)["identities"]),
+            "identity checks",
+        )
         print(
             len(read(checks.spec)),
             "cases",
@@ -290,10 +311,10 @@ def status():
             len(read("validation/deviations/open.json")),
             "open discrepancies",
         )
-    except (OSError, ValueError, KeyError):
+    except (OSError, ValueError, KeyError, TypeError):
         print("Evidence unavailable")
     print(
-        "Next: state and hydrogen, stereo and identity, historical geometry regression"
+        "Next: review cache discrepancies, extend stereo and file round trips, historical geometry regression"
     )
 
 
@@ -377,13 +398,36 @@ def main():
         benchmark()
     if cmd == "reference-candidate":
         checks.capture()
+    if cmd == "mutation-java":
+        import mutations
+
+        mutations.test()
+    if cmd == "coverage-java":
+        tests(metrics.instrument())
+        metrics.report()
     if cmd in ("test-java", "verify"):
-        rows, a = tests()
+        rows, a, first = tests()
         if cmd == "verify":
-            _, b = checks.capture()
+            _, b, second = checks.capture()
+            states.compare(first, second)
+            states.compare(
+                [loads(line) for line in states.baseline.read_text().splitlines()],
+                first,
+            )
+            states.controls(first)
             checks.compare(rows, a, b)
             checks.compare(rows, read(checks.baseline), a)
             checks.controls(rows, a)
+            run(
+                "java",
+                "-ea",
+                "-cp",
+                jar,
+                "validation/regression/HistoryProbe.java",
+                stdout=subprocess.PIPE,
+                timeout=30,
+            )
+            print("Reproduced 2 open cache discrepancies (pending review)")
             # A clean checkout has no prior scan. Exercise the offline path
             # without replacing an existing remote comparison.
             if not (local / "upstream.json").exists():

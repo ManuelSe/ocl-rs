@@ -1,0 +1,115 @@
+{
+  "classes": {
+    "com.actelion.research.chem.Canonizer": {
+      "BRANCH": [
+        1205,
+        2220
+      ],
+      "LINE": [
+        1478,
+        2388
+      ],
+      "METHOD": [
+        71,
+        105
+      ]
+    },
+    "com.actelion.research.chem.ExtendedMolecule": {
+      "BRANCH": [
+        651,
+        2043
+      ],
+      "LINE": [
+        755,
+        1911
+      ],
+      "METHOD": [
+        77,
+        142
+      ]
+    },
+    "com.actelion.research.chem.IDCodeParser": {
+      "LINE": [
+        11,
+        14
+      ],
+      "METHOD": [
+        4,
+        5
+      ]
+    },
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
+      "BRANCH": [
+        164,
+        820
+      ],
+      "LINE": [
+        270,
+        1231
+      ],
+      "METHOD": [
+        11,
+        38
+      ]
+    },
+    "com.actelion.research.chem.Molecule": {
+      "BRANCH": [
+        412,
+        1417
+      ],
+      "LINE": [
+        664,
+        1667
+      ],
+      "METHOD": [
+        134,
+        232
+      ]
+    },
+    "com.actelion.research.chem.RingCollection": {
+      "BRANCH": [
+        250,
+        400
+      ],
+      "LINE": [
+        315,
+        435
+      ],
+      "METHOD": [
+        26,
+        37
+      ]
+    },
+    "com.actelion.research.chem.SmilesParser": {
+      "BRANCH": [
+        350,
+        814
+      ],
+      "LINE": [
+        388,
+        820
+      ],
+      "METHOD": [
+        14,
+        34
+      ]
+    },
+    "com.actelion.research.chem.StereoMolecule": {
+      "BRANCH": [
+        55,
+        230
+      ],
+      "LINE": [
+        84,
+        238
+      ],
+      "METHOD": [
+        16,
+        28
+      ]
+    }
+  },
+  "jacoco": "0.8.13",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+}

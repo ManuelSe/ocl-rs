@@ -17,3 +17,10 @@ comparison settings and dated independent review. Missing mappings, stale
 digests, damaged fixtures, skips or open discrepancies each require an explicit
 negative gate test. An upstream defect needs bounded review and both a correct
 science test and a characterization. No exceptions have been approved.
+
+During the first workstream [the gate record](../validation/gate.json) lists
+missing evidence only. Status and port-component have no path to OPEN. Verify
+requires the locked source, closed gate, two pending discrepancy records, their
+control tests and the complete set of mapped JUnit IDs. Failing a protected
+check never authorizes replacing an observation. For the workstream protocol
+see [state traces](state-traces.md) and [dashboard](dashboard.md).

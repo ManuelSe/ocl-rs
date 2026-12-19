@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "at": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$"
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "field": {
+            "enum": [
+              "ringAtoms",
+              "ringBonds",
+              "aromaticAtoms",
+              "aromaticBonds",
+              "net",
+              "allAtoms",
+              "allBonds",
+              "mass",
+              "charges",
+              "elements",
+              "orders",
+              "sizes",
+              "atomMap",
+              "bondMap",
+              "maps",
+              "cip",
+              "atomCip",
+              "bondCip"
+            ]
+          },
+          "expected": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": -10,
+                "maximum": 999
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 999
+                }
+              }
+            ]
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "at",
+          "step",
+          "field",
+          "expected",
+          "why"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 30
+    },
+    "identities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "a": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$"
+          },
+          "step": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "b": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]+$"
+          },
+          "other": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          },
+          "same": {
+            "type": "boolean"
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "a",
+          "step",
+          "b",
+          "other",
+          "same",
+          "why"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 15
+    }
+  },
+  "required": [
+    "facts",
+    "identities"
+  ],
+  "additionalProperties": false
+}

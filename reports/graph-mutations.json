@@ -1,0 +1,35 @@
+{
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "killed": [
+    {
+      "case": "ionize",
+      "caught": "('ionize', 1, 'net') -1 fails One proton added to neutral ammonia",
+      "source": "2197644b5de008180e898ae0787470e028dedebfc68e53e7528366f2c39ceb1b"
+    },
+    {
+      "case": "mass",
+      "caught": "('mass', 1, 'mass') [] fails Single isotope substitution",
+      "source": "1d0b4ddfe3bbc6469b5eeb844ef9dfb8e974ce849858a96a3feee6ef73d98f21"
+    },
+    {
+      "case": "hydrogen-map",
+      "caught": "('hydrogen-map', 6, 'maps') [0, 0, 0] fails The explicit map belongs to the last H",
+      "source": "0142fa15fba9db5a28bcf47e3a4b0ea93b3a48f3251e68ef39c3949c478aca0d"
+    },
+    {
+      "case": "rr",
+      "caught": "('rr', 0, 'cip') [] fails F outranks the fluorinated neighbour, then methyl, then H. Both configurations are R",
+      "source": "89d7baa1f9842d00d730211b90c4241d80fa6f281f6e5c63f8a73134388df348"
+    },
+    {
+      "case": "trans",
+      "caught": "('trans', 0, 'bondCip') [0, 0, 0] fails Fluorine outranks H on each end of the central double bond and the two F are opposed",
+      "source": "dcbcf606924cba6f7708b41771d6ebca1e21132e65afca08b6a95fd19608b23d"
+    },
+    {
+      "case": "macro",
+      "caught": "macro0 ring edge 0",
+      "source": "ab1b8e71a922839d5de49b118b7726cbee0c017afbc1a52a3b38592fe93f971f"
+    }
+  ]
+}

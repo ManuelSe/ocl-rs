@@ -14,7 +14,11 @@
   "pilot": {
     "owner": "unassigned",
     "status": "partial",
-    "native": ["ocl_graph", "ocl_canon", "ocl_io"],
+    "native": [
+      "ocl_graph",
+      "ocl_canon",
+      "ocl_io"
+    ],
     "python": {
       "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;": "parse_molecule",
       "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;": "get_idcode",
@@ -29,10 +33,72 @@
       "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;": "get_compact_molecule"
     },
     "mcp": "parse, identity and conversion",
-    "tests": ["origin","traversal","mirror","geometric","ringEdit","hydrogenPermutation","customLabel","failure"],
-    "expected": ["validation/reference/provisional.json"],
-    "independent": ["validation/scientific/facts.json"],
+    "tests": [
+      "origin",
+      "traversal",
+      "mirror",
+      "geometric",
+      "ringEdit",
+      "hydrogenPermutation",
+      "customLabel",
+      "failure"
+    ],
+    "expected": [
+      "validation/reference/provisional.json"
+    ],
+    "independent": [
+      "validation/scientific/facts.json"
+    ],
     "deviations": [],
-    "benchmarks": ["benchmarks/workload.json"]
+    "benchmarks": [
+      "benchmarks/workload.json"
+    ]
+  },
+  "validation": {
+    "owner": "unassigned",
+    "status": "partial",
+    "native": [
+      "ocl_graph",
+      "ocl_canon",
+      "ocl_io"
+    ],
+    "python": {
+      "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;": "parse_molecule",
+      "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;": "get_idcode",
+      "com.actelion.research.chem.ExtendedMolecule#getAtoms()I": "get_atoms",
+      "com.actelion.research.chem.Molecule#getAllAtoms()I": "get_all_atoms",
+      "com.actelion.research.chem.Molecule#getAtomicNo(I)I": "get_atomic_no",
+      "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V": "ensure_helper_arrays",
+      "com.actelion.research.chem.ExtendedMolecule#getHandleHydrogenMap()[I": "get_handle_hydrogen_map",
+      "com.actelion.research.chem.ExtendedMolecule#getHandleHydrogenBondMap()[I": "get_handle_hydrogen_bond_map",
+      "com.actelion.research.chem.ExtendedMolecule#isRingBond(I)Z": "is_ring_bond",
+      "com.actelion.research.chem.ExtendedMolecule#isAromaticBond(I)Z": "is_aromatic_bond",
+      "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;": "get_compact_molecule"
+    },
+    "mcp": "parse, identity and conversion",
+    "tests": [
+      "GraphStateTest",
+      "HydrogenHelperTest",
+      "StereoIdentityTest",
+      "RingStateTest",
+      "PilotTest",
+      "Runner",
+      "StateTrace",
+      "CanonicalOrbitTest"
+    ],
+    "expected": [
+      "validation/reference/provisional.json",
+      "validation/reference/states.provisional.jsonl"
+    ],
+    "independent": [
+      "validation/scientific/facts.json",
+      "validation/scientific/state-facts.json"
+    ],
+    "deviations": [
+      "validation/deviations/open.json"
+    ],
+    "benchmarks": [
+      "benchmarks/workload.json"
+    ]
   }
 }

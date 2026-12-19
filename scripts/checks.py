@@ -83,7 +83,7 @@ def science(results, assertions):
         require(dump(fields[k]) == dump(value), f"{i}.{k} {why}")
 
 
-def capture():
+def capture(agent=None):
     cases = read(spec)
     schema("specs").validate(cases)
     assertions = read(facts)
@@ -116,7 +116,12 @@ def capture():
         len(assertions),
         "facts",
     )
-    return rows, results
+    import states
+
+    command = java("StateTrace")
+    if agent:
+        command.insert(1, agent)
+    return rows, results, states.capture(path, command)
 
 
 def transport():
