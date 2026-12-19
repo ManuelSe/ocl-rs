@@ -93,3 +93,14 @@ validation files, benchmarks, reference lock and resource hashes in the
 [pending review index](../validation/review-inputs.json). The index supports
 change detection. An independently checked positive evaluator and reviewer
 record remain prerequisites. No scientific threshold or exception was approved.
+
+## 2026-12-19 · Independent challenges
+
+The search agent independently rendered the SVG case at 086f2de
+(DepictionTest.java SHA-256 023b20c3de582eef4a4d0aca3348b5c18cde976359f812e30de24cf6f11131d3).
+The formats agent reproduced both shape cases in an isolated build at
+effe319 (ShapeTest.java SHA-256 da854c622b87ee52cc3e7506f1503cd1aee17888faa845ce14383d238a751f0b).
+See the [review queue](upstream-review.md) for findings and limitations.
+These automated challenges confer no scientific acceptance. Extend the
+reaction negative controls after the map-zero counterexample and include
+smile and info packages in runtime instrumentation.

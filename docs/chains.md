@@ -48,3 +48,9 @@ the 4,991 structures sanitized by RDKit. No differences on those fields.
 RDKit rejected eight records at explicit valence checks involving N, Al,
 Si, O, Be or P. Retain all eight as unresolved toolkit differences.
 Successful parsing by Java alone implies no chemical acceptance.
+
+A separate diagnostic replay with RDKit sanitization disabled parsed all
+eight rejected strings. DetectChemistryProblems reported atom valence
+exceptions on each. Element multisets, net charges and bond counts of
+those raw graphs agreed with Java. This isolates the difference to
+sanitization in this panel and leaves chemical validity open.

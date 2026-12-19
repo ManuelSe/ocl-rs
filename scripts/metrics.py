@@ -40,7 +40,7 @@ def instrument():
         "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b",
     )
     execution.unlink(missing_ok=True)
-    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.*:org.openmolecules.*"
+    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.*:org.openmolecules.*:smile.*:info.*"
 
 
 def report():

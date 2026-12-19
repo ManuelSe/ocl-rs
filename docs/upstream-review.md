@@ -48,3 +48,23 @@ and record a decision with the [review input hashes](../validation/review-inputs
 Keep the expected chemistry and the exact historical observation separately.
 A merge requires replay on both revisions. It cannot promote an observation
 or change the reference lock on its own.
+
+## Additional challenges
+
+The first experimental change to the reaction upper bound exposed a second
+condition. If zero is allowed, both unmapped methane and a partial map
+with one shared zero are incorrectly accepted. SearchReactionTest now
+rejects both. A revised scratch guard also rejected zero. The combined
+overlay again passed 20 tests. Direct mapping probes rejected [0], [0,1]
+and [1,1] while accepting [1], [1,2] and [7,11]. Exclusion groups and
+hydrogen-specific semantics still require review.
+
+Independent headless rendering with librsvg 2.58.0 at 320 by 200 pixels
+confirmed that removing the highlighted C changed zero pixels. Recoloring
+only that C black changed 113. Removing O changed 148. This confirms the
+C was invisible in that rendering.
+
+A separate PheSA replay used two identical four-carbon volumes translated
+to their centers of mass. Both had empty point lists. All four fixed-pose
+outputs were zero at weights 0 and 0.5. A simple acceptor at (1,2,3) also
+lost its center via fromString even with a non-null molecule.

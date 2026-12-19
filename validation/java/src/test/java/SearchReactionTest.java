@@ -159,6 +159,19 @@ class SearchReactionTest {
   @Test
   void malformedAndSparseMappings() throws Exception {
     var e = cases().oxidation;
+    // Zero denotes an unmapped atom even when the same site is missing on both sides.
+    for (int missing : new int[] {1, 7}) {
+      var incomplete = reaction(e);
+      for (int side = 0; side < 2; side++)
+        for (int a = 0; a < 3; a++)
+          if ((missing & (1 << a)) != 0)
+            incomplete.getMolecule(side).setAtomMapNo(a, 0, false);
+      assertFalse(incomplete.isPerfectlyMapped());
+    }
+    var single = new Reaction();
+    single.addReactant(Runner.parse("C"));
+    single.addProduct(Runner.parse("C"));
+    assertFalse(single.isPerfectlyMapped());
     for (int i=0; i<2; i++) {
       var duplicate = reaction(e);
       duplicate.getMolecule(i).setAtomMapNo(1, 1, false);
