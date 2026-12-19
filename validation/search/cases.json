@@ -1,0 +1,14 @@
+{
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "protocol": "search-v1",
+  "queries": [
+    {"id":"path","query":"CC","target":"CCC","counts":[1,1,1,2,4,1],"pairs":["01","10","12","21"]},
+    {"id":"star","query":"CC","target":"CC(C)C","counts":[1,1,1,3,6,1],"pairs":["01","10","12","21","13","31"]},
+    {"id":"cycle","query":"CC","target":"C1CC1","counts":[1,1,1,3,6,1],"pairs":["01","10","12","21","02","20"]},
+    {"id":"split","query":"CC","target":"CC.CC","counts":[1,1,2,2,4,1],"pairs":["01","10","23","32"]},
+    {"id":"directed","query":"CO","target":"CCO","counts":[1,1,1,1,1,1],"pairs":["12"]},
+    {"id":"reversed","query":"OC","target":"OCC","counts":[1,1,1,1,1,1],"pairs":["01"]},
+    {"id":"wrong-order","query":"CO","target":"CC=O","counts":[0,0,0,0,0,0],"pairs":[]}
+  ],
+  "oxidation": {"id":"ethanol","reactant":"CCO","product":"CC=O","atomicNumbers":[6,6,8],"center":[2,3],"implicitHydrogens":[6,4]}
+}
