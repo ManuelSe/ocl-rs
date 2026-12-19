@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "synthetic": {
+      "const": true
+    },
+    "mode": {
+      "const": "collect"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+              },
+              "valid": {
+                "const": false
+              },
+              "error": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "const": "parse_null"
+                      },
+                      "javaReturn": {
+                        "const": null
+                      }
+                    },
+                    "required": [
+                      "code",
+                      "javaReturn"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "code": {
+                        "enum": [
+                          "request",
+                          "operation",
+                          "size",
+                          "utf8",
+                          "json",
+                          "chemistry"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "code"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "valid",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+              },
+              "valid": {
+                "const": true
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "id",
+              "valid",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema",
+    "synthetic",
+    "mode",
+    "rows"
+  ],
+  "additionalProperties": false
+}

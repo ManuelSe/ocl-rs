@@ -1,0 +1,3 @@
+[submodule "upstream/openchemlib"]
+	path = upstream/openchemlib
+	url = https://github.com/Actelion/openchemlib.git

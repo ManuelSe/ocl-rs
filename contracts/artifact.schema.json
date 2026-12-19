@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "handle": {
+      "type": "string",
+      "pattern": "^art_[a-zA-Z0-9]{16,64}$"
+    },
+    "mime": {
+      "enum": [
+        "chemical/x-mdl-sdfile",
+        "image/svg+xml",
+        "image/png"
+      ]
+    },
+    "ttlSeconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3600
+    }
+  },
+  "required": [
+    "handle",
+    "mime",
+    "ttlSeconds"
+  ],
+  "additionalProperties": false
+}

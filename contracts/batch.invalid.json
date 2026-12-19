@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "synthetic": true,
+  "mode": "collect",
+  "rows": [
+    {
+      "id": "a",
+      "valid": true,
+      "value": "C"
+    },
+    {
+      "id": "b",
+      "valid": true,
+      "error": {
+        "code": "parse_null",
+        "javaReturn": null
+      }
+    }
+  ]
+}

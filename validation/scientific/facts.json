@@ -1,0 +1,20 @@
+[
+ ["benzene","atoms",6,"Six vertices of the benzene hexagon"],
+ ["benzene","carbons",6,"All vertices are unsubstituted aromatic carbon"],
+ ["benzene","aromaticRingBonds",6,"All six cyclic edges belong to the conjugated six pi electron circuit"],
+ ["naphthalene","carbons",10,"Two six-carbon cycles share two vertices"],
+ ["naphthalene","bonds",11,"Two hexagons share one edge"],
+ ["salt","bonds",0,"Separated sodium and chloride ions have no specified edge"],
+ ["salt","net",0,"Monovalent counterions cancel"],
+ ["glycine","charged",2,"Protonated amine and deprotonated carboxyl oxygen"],
+ ["glycine","net",0,"Ammonium and carboxylate cancel"],
+ ["d","masses",[2,2],"Two explicitly marked deuteriums"],
+ ["label","masses",[13],"One explicitly marked carbon-13"],
+ ["neo","carbons",5,"Four methyl groups and central carbon"],
+ ["ammonium","net",1,"Proton addition to neutral ammonia"],
+ ["acetate","net",-1,"Loss of one proton from acetic acid"],
+ ["sulfur","bonds",6,"Six terminal fluorine ligands"],
+ ["spiro","atoms",9,"Six and four membered rings share one vertex"],
+ ["bridge","atoms",7,"Two bridgeheads joined by two two-carbon paths and one one-carbon path"],
+ ["water","atoms",1,"One oxygen with implicit hydrogens"]
+]

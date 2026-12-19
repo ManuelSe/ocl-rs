@@ -1,0 +1,409 @@
+#!/usr/bin/env python3
+import argparse, platform, re, shutil, sys, tempfile, venv, zipfile
+import xml.etree.ElementTree as ET
+from common import (
+    Path,
+    os,
+    subprocess,
+    hashlib,
+    root,
+    up,
+    local,
+    pilot,
+    source,
+    jar,
+    require,
+    read,
+    write,
+    sha,
+    run,
+    output,
+    git,
+    java,
+    lock,
+    loads,
+)
+import checks, maven, catalog
+
+commands = "setup doctor build-java inventory test-java reference-candidate verify benchmark-java upstream-check status port-component runner".split()
+env = Path(".cache/venv/bin/python")
+
+
+def doctor():
+    require(sys.version_info >= (3, 12), "install Python 3.12+ with venv")
+    for tool in ["git", "java", "javac"]:
+        require(shutil.which(tool), "install " + tool)
+    require((up / "pom.xml").exists(), "initialize with git submodule update --init")
+    require(
+        git("rev-parse", "HEAD")
+        == lock["sha"]
+        == output("git", "ls-files", "-s", up).split()[1],
+        "gitlink/pin mismatch",
+    )
+    require(
+        output(
+            "git", "config", "-f", ".gitmodules", "submodule.upstream/openchemlib.url"
+        )
+        == lock["url"],
+        "submodule URL",
+    )
+    require(not git("status", "--porcelain", "--untracked-files=all"), "dirty upstream")
+    require(
+        ET.parse(up / "pom.xml").findtext("{*}version") == lock["version"],
+        "POM mismatch",
+    )
+    require(maven.mvn.exists() and env.exists(), "run setup")
+    from importlib.metadata import version
+
+    for dep in Path("scripts/requirements.txt").read_text().splitlines():
+        package, expected = dep.split("==")
+        require(version(package) == expected, "rerun setup to install " + dep)
+    jdk = output("javac", "-version", stderr=subprocess.STDOUT)
+    mv = output(maven.mvn, "-v")
+    require(
+        jdk.startswith("javac 21.")
+        and "Java version: 21." in mv
+        and "Apache Maven 3.9.9" in mv
+        and 'version "21.' in output("java", "-version", stderr=subprocess.STDOUT),
+        "use JDK 21 and Maven 3.9.9",
+    )
+    print(
+        output("git", "--version"),
+        lock["sha"],
+        jdk,
+        "Maven 3.9.9",
+        platform.python_version(),
+        file=sys.stderr,
+    )
+
+
+def mvn(folder, *goals):
+    run(
+        maven.mvn,
+        "-B",
+        "-ntp",
+        "-q",
+        "-Dmaven.repo.local=" + str(root / ".cache/m2"),
+        "-f",
+        folder / "pom.xml",
+        *goals,
+        stdout=sys.stderr
+    )
+
+
+def build():
+    doctor()
+    inputs = dict(
+        pin=lock, recipe=sha("scripts/source.xml"), jdk=output("javac", "-version")
+    )
+    old = local / "build.json"
+    stamp = read(old) if old.exists() else {}
+    if not (
+        jar.exists()
+        and stamp.get("inputs") == inputs
+        and stamp.get("jar") == sha(jar)
+        and (source / "target/cp").exists()
+    ):
+        if source.exists():
+            shutil.rmtree(source)
+        source.mkdir()
+        # Export tracked sources only. Ignore local caches and ignored files.
+        with tempfile.TemporaryFile() as tmp:
+            run("git", "-C", up, "archive", "--format=zip", "HEAD", "src", stdout=tmp)
+            with zipfile.ZipFile(tmp) as z:
+                z.extractall(source)
+        shutil.copy("scripts/source.xml", source / "pom.xml")
+        mvn(
+            source,
+            "package",
+            "dependency:build-classpath",
+            "-Dmdep.outputFile=target/cp",
+        )
+    if (pilot / "target").exists():
+        shutil.rmtree(pilot / "target")
+    mvn(
+        pilot,
+        "test-compile",
+        "dependency:build-classpath",
+        "-Dmdep.outputFile=target/cp",
+    )
+    resources = {}
+    with zipfile.ZipFile(jar) as z:
+        for f in git("ls-files", "src/main/resources").splitlines():
+            key = f.removeprefix("src/main/resources/")
+            resources[key] = sha(up / f)
+            require(
+                hashlib.sha256(z.read(key)).hexdigest() == resources[key],
+                "resource mismatch " + key,
+            )
+    deps = {}
+    for d in (pilot, source):
+        for path in (d / "target/cp").read_text().strip().split(os.pathsep):
+            p = Path(path).resolve()
+            if p != jar.resolve():
+                deps[p.name] = sha(p)
+    require(
+        Path((pilot / "target/cp").read_text().split(os.pathsep)[0]).resolve()
+        == jar.resolve(),
+        "classpath",
+    )
+    write(
+        old,
+        dict(
+            inputs=inputs,
+            jar=sha(jar),
+            resources=resources,
+            dependencies=deps,
+            maven="3.9.9",
+            pilotPom=sha(pilot / "pom.xml"),
+            runtime=output("java", "-version", stderr=subprocess.STDOUT),
+        ),
+    )
+    print("jar", sha(jar), file=sys.stderr)
+
+
+def tests():
+    mvn(pilot, "test", "-DfailIfNoTests=true")
+    files = list((pilot / "target/surefire-reports").glob("TEST-*.xml"))
+    cases = [c for f in files for c in ET.parse(f).iter("testcase")]
+    require(
+        cases
+        and all(
+            not any(c.find(tag) is not None for tag in ("failure", "error", "skipped"))
+            for c in cases
+        ),
+        "zero or skipped tests",
+    )
+    require(
+        set(read("inventory/components.json")["pilot"]["tests"])
+        <= {c.get("name") for c in cases},
+        "orphan tests",
+    )
+    write(
+        local / "junit.json",
+        {"passed": sorted(c.get("name") for c in cases), "skipped": 0, "jar": sha(jar)},
+    )
+    print("JUnit", len(cases))
+    checks.contracts()
+    require(
+        read("contracts/request.jsonl") == read("contracts/request.json"),
+        "runner example",
+    )
+    checks.transport()
+    manifest = Path("validation/datasets/SHA256SUMS").read_text().splitlines()
+    require(
+        {line.split()[1] for line in manifest} >= {checks.spec, checks.facts},
+        "missing checksums",
+    )
+    for line in manifest:
+        digest, file = line.split()
+        require(sha(file) == digest, "input checksum " + file)
+    return checks.capture()
+
+
+def rules():
+    import yaml
+
+    for document in [
+        Path("README.md"),
+        *Path("docs").glob("*.md"),
+        Path("contracts/README.md"),
+    ]:
+        for link in re.findall(r"\]\(([^)]+)\)", document.read_text()):
+            if "://" not in link and (".md" in link or link.startswith("../")):
+                require(
+                    (document.parent / link.split("#")[0]).exists(),
+                    "broken link " + link,
+                )
+    for path in [
+        Path("inventory/generated.json"),
+        Path("inventory/coverage.md"),
+        checks.baseline,
+        local / "build.json",
+    ]:
+        data = path.read_text()
+        require(
+            str(root) not in data
+            and not re.search(
+                r"/(?:home|Users|tmp)/|20\d\d-\d\d-\d\dT\d\d:|BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{36}",
+                data,
+            ),
+            "machine-specific or sensitive output " + str(path),
+        )
+    names = set()
+    for path in Path(".agents/skills").glob("*/SKILL.md"):
+        start, header, body = path.read_text().split("---\n", 2)
+        meta = yaml.safe_load(header)
+        name = meta["name"]
+        require(
+            not start
+            and name == path.parent.name
+            and meta["description"]
+            and name not in names,
+            name,
+        )
+        names.add(name)
+        cmds = re.findall(r"python3 scripts/project.py ([\w-]+)", body)
+        require(cmds and set(cmds) <= set(commands), name)
+        for ref in re.findall(
+            r"(?:docs|inventory|validation|contracts|benchmarks|upstream|reports|scripts)/[\w./-]+",
+            body,
+        ):
+            require(Path(ref.rstrip(".")).exists(), ref)
+    brief = (
+        Path("docs/project-brief.md")
+        .read_text()
+        .split("## 4. Create")[1]
+        .split("Validate skill")[0]
+    )
+    require(
+        len(names) == 11 and names == set(re.findall(r"\| `([a-z-]+)` \|", brief)),
+        "skill names",
+    )
+    require(
+        output(sys.executable, "scripts/project.py", "status").find("CLOSED") >= 0,
+        "gate",
+    )
+    gate = subprocess.run(
+        [sys.executable, "scripts/project.py", "port-component"], capture_output=True
+    )
+    require(gate.returncode == 3 and b"CLOSED" in gate.stdout, "gate bypass")
+    files = output(
+        "git", "ls-files", "--cached", "--others", "--exclude-standard"
+    ).splitlines()
+    require(
+        not any(f.endswith((".rs", "Cargo.toml", "Cargo.lock")) for f in files),
+        "Rust blocked",
+    )
+    print("11 skills, closed gate and phase rules passed")
+
+
+def status():
+    print("Bootstrap | Rust CLOSED | Java 1.0 coverage and independent review absent")
+    try:
+        print(read("inventory/generated.json")["summary"])
+        print(
+            len(read(checks.spec)),
+            "cases",
+            len(read(checks.facts)),
+            "facts",
+            len(read("validation/deviations/open.json")),
+            "open discrepancies",
+        )
+    except (OSError, ValueError, KeyError):
+        print("Evidence unavailable")
+    print(
+        "Next: state and hydrogen, stereo and identity, historical geometry regression"
+    )
+
+
+def benchmark():
+    w = read("benchmarks/workload.json")
+    result = loads(
+        output(
+            *java(
+                "Bench",
+                *[str(w[k]) for k in ["smiles", "warmup", "iterations", "records"]]
+            ),
+            timeout=120
+        )
+    )
+    require(
+        result["idcode"] == read(checks.baseline)[0]["result"]["idcode"]
+        and len(result["ns"]) == w["iterations"],
+        "benchmark",
+    )
+    write(
+        local / "benchmark.json",
+        dict(
+            workload=w,
+            result=result,
+            platform=platform.platform(),
+            cpu=platform.machine(),
+            workers=1,
+            build=read(local / "build.json"),
+        ),
+    )
+    print(result)
+
+
+def upstream(ref):
+    import scan
+
+    scan.compare(ref)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=commands)
+    parser.add_argument("--local", help="upstream Git revision for offline comparison")
+    args = parser.parse_args()
+    cmd = args.command
+    if cmd == "status":
+        return status()
+    if cmd == "port-component":
+        status()
+        sys.exit(3)
+    local.mkdir(parents=True, exist_ok=True)
+    if cmd == "setup":
+        if not (up / ".git").exists():
+            run("git", "submodule", "update", "--init")
+        maven.install()
+        if not env.exists():
+            venv.create(env.parent.parent, with_pip=True)
+        run(
+            env,
+            "-m",
+            "pip",
+            "install",
+            "--disable-pip-version-check",
+            "-q",
+            "-r",
+            "scripts/requirements.txt",
+        )
+        cmd = "build-java"
+    if cmd == "upstream-check":
+        return upstream(args.local)
+    if sys.prefix != str(env.parent.parent.absolute()) and env.exists():
+        os.execv(env, [str(env), "scripts/project.py", cmd])
+    if cmd == "doctor":
+        return doctor()
+    build()
+    if cmd == "runner":
+        os.execvp("java", java("Runner"))
+    if cmd == "inventory":
+        catalog.generate(False)
+    if cmd == "benchmark-java":
+        benchmark()
+    if cmd == "reference-candidate":
+        checks.capture()
+    if cmd in ("test-java", "verify"):
+        rows, a = tests()
+        if cmd == "verify":
+            _, b = checks.capture()
+            checks.compare(rows, a, b)
+            checks.compare(rows, read(checks.baseline), a)
+            checks.controls(rows, a)
+            # A clean checkout has no prior scan. Exercise the offline path
+            # without replacing an existing remote comparison.
+            if not (local / "upstream.json").exists():
+                upstream("HEAD")
+                require(
+                    read(local / "upstream.json")["changes"] == [],
+                    "pin self-comparison",
+                )
+            rules()
+            catalog.generate(True)
+            print("verify passed")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (
+        ValueError,
+        OSError,
+        subprocess.CalledProcessError,
+        subprocess.TimeoutExpired,
+    ) as err:
+        sys.exit("project check failed: " + str(err))

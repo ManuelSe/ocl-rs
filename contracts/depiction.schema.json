@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "content": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "image"
+            },
+            "mimeType": {
+              "const": "image/png"
+            },
+            "data": {
+              "type": "string",
+              "pattern": "^iVBOR[a-zA-Z0-9+/]+=*$"
+            }
+          },
+          "required": [
+            "type",
+            "mimeType",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "text"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "structuredContent": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "synthetic": {
+          "const": true
+        },
+        "smiles": {
+          "type": "string",
+          "minLength": 1
+        },
+        "idcode": {
+          "type": "string",
+          "minLength": 1
+        },
+        "highlights": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "atomMap": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "algorithm": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "algorithm",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "artifact": {
+          "type": "object",
+          "properties": {
+            "handle": {
+              "type": "string",
+              "pattern": "^art_[a-zA-Z0-9]{16,64}$"
+            },
+            "mime": {
+              "enum": [
+                "chemical/x-mdl-sdfile",
+                "image/svg+xml",
+                "image/png"
+              ]
+            },
+            "ttlSeconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "handle",
+            "mime",
+            "ttlSeconds"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "synthetic",
+        "smiles",
+        "idcode",
+        "highlights",
+        "atomMap",
+        "provenance",
+        "artifact"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "content",
+    "structuredContent"
+  ],
+  "additionalProperties": false
+}

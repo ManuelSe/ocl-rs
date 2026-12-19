@@ -1,0 +1,56 @@
+name: Bootstrap
+on:
+  pull_request:
+  schedule:
+    - cron: '17 4 * * *'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          submodules: true
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Flag protected inputs for independent review
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if ! git diff --quiet "$BASE" HEAD -- validation inventory upstream scripts contracts .gitmodules; then
+            echo "::warning::Protected evidence or machinery changed. Require independent review before promotion."
+            git diff --name-status "$BASE" HEAD -- validation inventory upstream scripts contracts .gitmodules
+          fi
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00
+        with:
+          distribution: temurin
+          java-version: '21.0.10'
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/project.py setup
+          python3 scripts/project.py doctor
+          python3 scripts/project.py build-java
+          python3 scripts/project.py verify
+          python3 scripts/project.py inventory
+          git diff --exit-code -- inventory
+          python3 scripts/project.py test-java
+          python3 scripts/project.py reference-candidate
+          python3 scripts/project.py benchmark-java
+          python3 scripts/project.py upstream-check --local HEAD
+          python3 scripts/project.py status
+      - if: github.event_name == 'schedule'
+        run: python3 scripts/project.py upstream-check
+      - if: github.event_name == 'schedule'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: upstream-scan
+          path: reports/local/upstream.json
+          retention-days: 14

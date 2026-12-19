@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "b",
+  "op": "inspect",
+  "reference": {
+    "version": "2026.12.1",
+    "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+  },
+  "warnings": [],
+  "status": "error",
+  "error": {
+    "code": "parse_null",
+    "javaReturn": null
+  }
+}

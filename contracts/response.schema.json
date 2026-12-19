@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "single": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "id": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+                },
+                {
+                  "const": null
+                }
+              ]
+            },
+            "op": {
+              "enum": [
+                "inspect",
+                "decode",
+                "idcode",
+                "version",
+                "batch",
+                null
+              ]
+            },
+            "reference": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "error"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "error": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "const": "parse_null"
+                    },
+                    "javaReturn": {
+                      "const": null
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "javaReturn"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "enum": [
+                        "request",
+                        "operation",
+                        "size",
+                        "utf8",
+                        "json",
+                        "chemistry"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "code"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "op",
+            "reference",
+            "status",
+            "warnings",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+            },
+            "op": {
+              "const": "inspect"
+            },
+            "reference": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "ok"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "idcode": {
+                  "type": "string"
+                },
+                "atoms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "allAtoms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bonds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "aromaticRingBonds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "table": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "z": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "charge": {
+                        "type": "integer"
+                      },
+                      "mass": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "radical": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "z",
+                      "charge",
+                      "mass",
+                      "radical"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "idcode",
+                "atoms",
+                "allAtoms",
+                "bonds",
+                "aromaticRingBonds",
+                "table"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "op",
+            "reference",
+            "status",
+            "warnings",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+            },
+            "op": {
+              "const": "decode"
+            },
+            "reference": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "ok"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "idcode": {
+                  "type": "string"
+                },
+                "atoms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "allAtoms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bonds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "aromaticRingBonds": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "table": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "z": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "charge": {
+                        "type": "integer"
+                      },
+                      "mass": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "radical": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "z",
+                      "charge",
+                      "mass",
+                      "radical"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "idcode",
+                "atoms",
+                "allAtoms",
+                "bonds",
+                "aromaticRingBonds",
+                "table"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "op",
+            "reference",
+            "status",
+            "warnings",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+            },
+            "op": {
+              "const": "idcode"
+            },
+            "reference": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "ok"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "idcode": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "idcode"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "op",
+            "reference",
+            "status",
+            "warnings",
+            "result"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": 1
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+            },
+            "op": {
+              "const": "version"
+            },
+            "reference": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            },
+            "status": {
+              "const": "ok"
+            },
+            "warnings": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "2026.12.1"
+                },
+                "sha": {
+                  "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+                }
+              },
+              "required": [
+                "version",
+                "sha"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "schema",
+            "id",
+            "op",
+            "reference",
+            "status",
+            "warnings",
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/single"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.-]{1,64}$"
+        },
+        "op": {
+          "const": "batch"
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "const": "2026.12.1"
+            },
+            "sha": {
+              "const": "8b796f0e9e24d0e216baf42419806ed62f863ccf"
+            }
+          },
+          "required": [
+            "version",
+            "sha"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "const": "ok"
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "result": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/single"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "schema",
+        "id",
+        "op",
+        "reference",
+        "status",
+        "warnings",
+        "result"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

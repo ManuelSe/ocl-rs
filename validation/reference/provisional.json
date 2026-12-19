@@ -1,0 +1,1491 @@
+[
+  {
+    "id": "benzene",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 6,
+      "aromaticRingBonds": 6,
+      "atoms": 6,
+      "bonds": 6,
+      "idcode": "gFp@DiTt@@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "naphthalene",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 10,
+      "aromaticRingBonds": 11,
+      "atoms": 10,
+      "bonds": 11,
+      "idcode": "det@@DjYUX^d@@@@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "salt",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 2,
+      "aromaticRingBonds": 0,
+      "atoms": 2,
+      "bonds": 0,
+      "idcode": "eDARHm@zd@@",
+      "table": [
+        {
+          "charge": 1,
+          "mass": 0,
+          "radical": 0,
+          "z": 11
+        },
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 17
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "glycine",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 5,
+      "aromaticRingBonds": 0,
+      "atoms": 5,
+      "bonds": 4,
+      "idcode": "gJX`bDnLiMmP@",
+      "table": [
+        {
+          "charge": 1,
+          "mass": 0,
+          "radical": 0,
+          "z": 7
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "h",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fI@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "d",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 3,
+      "aromaticRingBonds": 0,
+      "atoms": 3,
+      "bonds": 2,
+      "idcode": "eMIB`F@chFFPE@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 2,
+          "radical": 0,
+          "z": 1
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 2,
+          "radical": 0,
+          "z": 1
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "r",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gCaHDIAIjiH@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "s",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gCaHDIAIjiD@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "e",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gC`DAHZPRVXRP",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "z",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gC`DAHZPRVXRH",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "label",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fH@FJp@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 13,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "neo",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 5,
+      "aromaticRingBonds": 0,
+      "atoms": 5,
+      "bonds": 4,
+      "idcode": "gJP@H~j@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "methyl",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fH@G}R",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 32,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "error": {
+      "code": "parse_null",
+      "javaReturn": null
+    },
+    "id": "invalid",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "schema": 1,
+    "status": "error",
+    "warnings": []
+  },
+  {
+    "id": "ethanol",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 3,
+      "aromaticRingBonds": 0,
+      "atoms": 3,
+      "bonds": 2,
+      "idcode": "eMHAIh@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "reverse",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 3,
+      "aromaticRingBonds": 0,
+      "atoms": 3,
+      "bonds": 2,
+      "idcode": "eMHAIh@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "pyridine",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 6,
+      "aromaticRingBonds": 6,
+      "atoms": 6,
+      "bonds": 6,
+      "idcode": "gFx@@eJf`@@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 7
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "furan",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 5,
+      "aromaticRingBonds": 5,
+      "atoms": 5,
+      "bonds": 5,
+      "idcode": "gKQ@@eKcRp@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "spiro",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 9,
+      "aromaticRingBonds": 0,
+      "atoms": 9,
+      "bonds": 10,
+      "idcode": "diT@@Dje\\nXZjjh@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "bridge",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 7,
+      "aromaticRingBonds": 0,
+      "atoms": 7,
+      "bonds": 8,
+      "idcode": "dnD@@DjUJbZjj`@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "cyclopropane",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 3,
+      "aromaticRingBonds": 0,
+      "atoms": 3,
+      "bonds": 3,
+      "idcode": "eO@Hyj@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "propane",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 3,
+      "aromaticRingBonds": 0,
+      "atoms": 3,
+      "bonds": 2,
+      "idcode": "eM@Hz@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "acetylene",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 2,
+      "aromaticRingBonds": 0,
+      "atoms": 2,
+      "bonds": 1,
+      "idcode": "eF@Hx@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "carbonyl",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 2,
+      "aromaticRingBonds": 0,
+      "atoms": 2,
+      "bonds": 1,
+      "idcode": "eFHBJ@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "ammonium",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fJRP@",
+      "table": [
+        {
+          "charge": 1,
+          "mass": 0,
+          "radical": 0,
+          "z": 7
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "acetate",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gC`a@erSM@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "co",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 2,
+      "aromaticRingBonds": 0,
+      "atoms": 2,
+      "bonds": 1,
+      "idcode": "eFHPfzN@",
+      "table": [
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 1,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "nitro",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 4,
+      "aromaticRingBonds": 0,
+      "atoms": 4,
+      "bonds": 3,
+      "idcode": "gCh`hEIWILt@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 1,
+          "mass": 0,
+          "radical": 0,
+          "z": 7
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "xenon",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fHcX@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 54
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "sulfur",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 7,
+      "aromaticRingBonds": 0,
+      "atoms": 7,
+      "bonds": 6,
+      "idcode": "gNpN@DRPTai@rEdGHQ\u007fUT@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 16
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 9
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "alanine",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 6,
+      "aromaticRingBonds": 0,
+      "atoms": 6,
+      "bonds": 5,
+      "idcode": "gGX`BDdwMUM@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 7
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "chloride",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fHtPx@",
+      "table": [
+        {
+          "charge": -1,
+          "mass": 0,
+          "radical": 0,
+          "z": 17
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "methane",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fH@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "water",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fI@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "phenol",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 7,
+      "aromaticRingBonds": 6,
+      "atoms": 7,
+      "bonds": 7,
+      "idcode": "gOq@@drm\\@@@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 8
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        },
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  },
+  {
+    "id": "broken",
+    "op": "inspect",
+    "reference": {
+      "sha": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "version": "2026.12.1"
+    },
+    "result": {
+      "allAtoms": 1,
+      "aromaticRingBonds": 0,
+      "atoms": 1,
+      "bonds": 0,
+      "idcode": "fH@@",
+      "table": [
+        {
+          "charge": 0,
+          "mass": 0,
+          "radical": 0,
+          "z": 6
+        }
+      ]
+    },
+    "schema": 1,
+    "status": "ok",
+    "warnings": []
+  }
+]

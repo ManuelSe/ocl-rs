@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "benzene",
+  "op": "inspect",
+  "input": {
+    "format": "smiles",
+    "value": "c1ccccc1"
+  },
+  "options": {}
+}

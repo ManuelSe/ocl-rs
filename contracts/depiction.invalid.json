@@ -1,0 +1,34 @@
+{
+  "content": [
+    {
+      "type": "image",
+      "mimeType": "text/plain",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII="
+    },
+    {
+      "type": "text",
+      "text": "{\"schema\":1,\"synthetic\":true,\"smiles\":\"C\",\"idcode\":\"synthetic-only\",\"highlights\":[0],\"atomMap\":[0],\"provenance\":{\"algorithm\":\"fixture\",\"version\":\"1\"},\"artifact\":{\"handle\":\"art_0123456789abcdef\",\"mime\":\"chemical/x-mdl-sdfile\",\"ttlSeconds\":300}}"
+    }
+  ],
+  "structuredContent": {
+    "schema": 1,
+    "synthetic": true,
+    "smiles": "C",
+    "idcode": "synthetic-only",
+    "highlights": [
+      0
+    ],
+    "atomMap": [
+      0
+    ],
+    "provenance": {
+      "algorithm": "fixture",
+      "version": "1"
+    },
+    "artifact": {
+      "handle": "art_0123456789abcdef",
+      "mime": "chemical/x-mdl-sdfile",
+      "ttlSeconds": 300
+    }
+  }
+}

@@ -1,0 +1,470 @@
+[
+  {
+    "category": "aromatic",
+    "request": {
+      "schema": 1,
+      "id": "benzene",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "c1ccccc1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "fused",
+    "request": {
+      "schema": 1,
+      "id": "naphthalene",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "c1ccc2ccccc2c1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "disconnected",
+    "request": {
+      "schema": 1,
+      "id": "salt",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[Na+].[Cl-]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "zwitterion",
+    "request": {
+      "schema": 1,
+      "id": "glycine",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[NH3+]CC(=O)[O-]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "hydrogen",
+    "request": {
+      "schema": 1,
+      "id": "h",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[H]O[H]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "isotope",
+    "request": {
+      "schema": 1,
+      "id": "d",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[2H]O[2H]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "tetrahedral",
+    "request": {
+      "schema": 1,
+      "id": "r",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C[C@H](O)F"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "tetrahedral",
+    "request": {
+      "schema": 1,
+      "id": "s",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C[C@@H](O)F"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "alkene",
+    "request": {
+      "schema": 1,
+      "id": "e",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "F/C=C/F"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "alkene",
+    "request": {
+      "schema": 1,
+      "id": "z",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "F/C=C\\F"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "isotope",
+    "request": {
+      "schema": 1,
+      "id": "label",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[13CH4]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "symmetry",
+    "request": {
+      "schema": 1,
+      "id": "neo",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "CC(C)(C)C"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "radical",
+    "request": {
+      "schema": 1,
+      "id": "methyl",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[CH3]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "malformed",
+    "request": {
+      "schema": 1,
+      "id": "invalid",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C1CC"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "traversal",
+    "request": {
+      "schema": 1,
+      "id": "ethanol",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "CCO"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "traversal",
+    "request": {
+      "schema": 1,
+      "id": "reverse",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "OCC"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "heterocycle",
+    "request": {
+      "schema": 1,
+      "id": "pyridine",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "n1ccccc1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "heterocycle",
+    "request": {
+      "schema": 1,
+      "id": "furan",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "o1cccc1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "spiro",
+    "request": {
+      "schema": 1,
+      "id": "spiro",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C1CCC2(CC1)CCC2"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "bridged",
+    "request": {
+      "schema": 1,
+      "id": "bridge",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C1CC2CCC1C2"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "ring",
+    "request": {
+      "schema": 1,
+      "id": "cyclopropane",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C1CC1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "chain",
+    "request": {
+      "schema": 1,
+      "id": "propane",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "CCC"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "triple",
+    "request": {
+      "schema": 1,
+      "id": "acetylene",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C#C"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "double",
+    "request": {
+      "schema": 1,
+      "id": "carbonyl",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C=O"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "ion",
+    "request": {
+      "schema": 1,
+      "id": "ammonium",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[NH4+]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "ion",
+    "request": {
+      "schema": 1,
+      "id": "acetate",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "CC(=O)[O-]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "dipole",
+    "request": {
+      "schema": 1,
+      "id": "co",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[C-]#[O+]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "charged",
+    "request": {
+      "schema": 1,
+      "id": "nitro",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C[N+](=O)[O-]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "noble",
+    "request": {
+      "schema": 1,
+      "id": "xenon",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[Xe]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "valence",
+    "request": {
+      "schema": 1,
+      "id": "sulfur",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "FS(F)(F)(F)(F)F"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "amino",
+    "request": {
+      "schema": 1,
+      "id": "alanine",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "N[C@@H](C)C(=O)O"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "ion",
+    "request": {
+      "schema": 1,
+      "id": "chloride",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "[Cl-]"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "chain",
+    "request": {
+      "schema": 1,
+      "id": "methane",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "simple",
+    "request": {
+      "schema": 1,
+      "id": "water",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "O"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "aromatic",
+    "request": {
+      "schema": 1,
+      "id": "phenol",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "Oc1ccccc1"
+      },
+      "options": {}
+    }
+  },
+  {
+    "category": "malformed",
+    "request": {
+      "schema": 1,
+      "id": "broken",
+      "op": "inspect",
+      "input": {
+        "format": "smiles",
+        "value": "C("
+      },
+      "options": {}
+    }
+  }
+]

@@ -1,0 +1,17 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "type":"object",
+ "required":["sources","api","compiledOnly","resources","components","summary","files","pin","failures","examples","tests"],
+ "additionalProperties":false,
+ "properties":{
+   "pin":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+   "failures":{"const":[]},
+   "examples":{"type":"array"},"tests":{"type":"array"},
+   "sources":{"type":"object","additionalProperties":{"type":"object","required":["references","dynamic","dependencies","component","link","notices"]}},
+   "api":{"type":"object","additionalProperties":{"type":"object","required":["kind","modifiers","source","signature"]}},
+   "compiledOnly":{"type":"object","additionalProperties":{"type":"integer"}},
+   "files":{"type":"object"},"resources":{"type":"object"},
+   "components":{"type":"object","additionalProperties":{"type":"object","required":["dependencies","sources","mapping","resources","public","covered"]}},
+   "summary":{"type":"object"}
+ }
+}

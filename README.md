@@ -1,0 +1,43 @@
+# OCL-RS
+
+Local Bootstrap for an independent future OpenChemLib port. Java validation
+pilot only. Rust is blocked until Java Reference Validation 1.0 passes.
+No upstream endorsement, release or desktop parity claim.
+
+## Quick start
+
+Use Linux, Git, Python 3.12 with venv and a full JDK 21 (tested on 21.0.10).
+First setup uses GitHub, Maven Central and PyPI. Run from the repository root.
+
+```sh
+python3 scripts/project.py setup
+python3 scripts/project.py verify
+python3 scripts/project.py status
+python3 scripts/project.py runner < contracts/request.jsonl
+```
+
+Setup initializes a missing submodule, verifies and extracts local Maven,
+installs pinned development requirements and builds Java. Repeat setup safely.
+Run commands serially in a worktree because they share local build outputs.
+Use the same prefix `python3 scripts/project.py` with these commands.
+
+| Command | Result |
+|---|---|
+| doctor | Verify tools, lock, POM and clean gitlink |
+| build-java | Build or check isolated jar, record reports/local/build.json |
+| inventory | Regenerate inventory/generated.json and coverage.md |
+| test-java | JUnit, transport, contracts and independent case checks |
+| reference-candidate | Isolated reports/local/candidate-*/observations.json |
+| verify | Tests, two captures, exact diff, mutations, inventory, skills and phase guard |
+| benchmark-java | Warmed harness samples in reports/local/benchmark.json |
+| upstream-check | Read-only default branch comparison in reports/local/upstream.json |
+| upstream-check --local HEAD | Offline pin self-comparison, accepts another local upstream revision |
+| status | Milestone, gaps, gate and next tasks |
+| port-component | Refuse implementation with exit 3 |
+
+Other successful commands exit zero. Any nonzero exit requires investigation.
+Keep private inputs in ignored .private/ and never commit caches or local reports.
+See [handoff](docs/handoff.md), [architecture](docs/architecture.md),
+[protocol](contracts/README.md), [coverage](inventory/coverage.md),
+[validation policy](docs/validation.md), [licensing](docs/licensing.md),
+[API guide](docs/api.md), [extensions](docs/extensions.md) and [brief](docs/project-brief.md).
