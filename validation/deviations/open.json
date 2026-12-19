@@ -84,7 +84,8 @@
     "control": "AxialTest.axialCollections",
     "evidence": "docs/axial.md",
     "observed": "Recalculation changes OR to ABS while preserving axial parity.",
-    "expected": "Preserve axial OR membership when rebuilding stereochemistry helpers."
+    "expected": "Preserve axial OR membership when rebuilding stereochemistry helpers.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/195"
   },
   {
     "id": "rxn-001",
@@ -94,6 +95,7 @@
     "control": "ReactionFileTest.independentFilesAndBom",
     "evidence": "docs/reaction-files.md",
     "observed": "Parsing succeeds with two reactants and no products when cut before BEGIN PRODUCT.",
-    "expected": "Reject a V3000 reaction missing its declared products."
+    "expected": "Reject a V3000 reaction missing its declared products.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/196"
   }
 ]

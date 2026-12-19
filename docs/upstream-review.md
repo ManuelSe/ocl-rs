@@ -13,8 +13,8 @@ be reviewed when its result changes.
 | shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [PR 192](https://github.com/Actelion/openchemlib/pull/192) open · [Controls](shape.md) |
 | shape-002 | A decoded simple donor loses its center and type. Preserve both. | [PR 193](https://github.com/Actelion/openchemlib/pull/193) open · [Controls](shape.md) |
 | depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [PR 194](https://github.com/Actelion/openchemlib/pull/194) open · [Controls](depiction.md) |
-| axial-001 | Recomputing helpers changes axial OR to ABS. Preserve group membership. | [Reproduction](axial.md) · local review |
-| rxn-001 | A truncated RXN V3000 record succeeds despite missing declared products. Reject incomplete input. | [Reproduction](reaction-files.md) · local review |
+| axial-001 | Recomputing helpers changes axial OR to ABS. Preserve group membership. | [PR 195](https://github.com/Actelion/openchemlib/pull/195) open · [Controls](axial.md) |
+| rxn-001 | A truncated RXN V3000 record succeeds despite missing declared products. Reject incomplete input. | [PR 196](https://github.com/Actelion/openchemlib/pull/196) open · [Controls](reaction-files.md) |
 
 ## Additional upstream check
 

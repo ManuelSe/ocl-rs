@@ -45,8 +45,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [RDKit comparison](../reports/charges.json) agreed on types, formal and
   partial charges at 72 atom indices across eight inputs.
 - [Axial OR loss](axial.md) and [incomplete RXN acceptance](reaction-files.md)
-  reproduced on the pin and 9cb9923f. Both are local findings pending review.
-  The original seven upstream PRs remain open.
+  reproduced on the pin and 9cb9923f. Both are pending upstream review.
+  All nine upstream PRs remain open.
 - Inventory and coverage initially overlapped in the same Maven target.
   Regenerate inventory before coverage and run project commands sequentially.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
@@ -66,7 +66,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 ## Next eligible work
 
 1. Obtain independent dispositions for the [review queue](upstream-review.md).
-   Track PRs 188–194, replay any merges against the pin and reconcile
+   Track PRs 188–196, replay any merges against the pin and reconcile
    the eight NCI valence differences. Keep provisional evidence separate.
 2. Classify unmapped signatures, group equivalent overloads with justification
    and extend high-risk cases for pseudoasymmetry, reaction catalysts, stochastic

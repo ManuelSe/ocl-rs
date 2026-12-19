@@ -134,3 +134,13 @@ Run the [charge comparison](parameters.md) in the existing isolated
 RDKit job. Reuse the Java test preparation path for explicit hydrogen
 placement. Check parent indices before comparing atomic charges. Keep
 tool agreement separate from hand calculations and parameter provenance.
+
+## 2026-12-20 · Axial stereochemistry and RXN tracking
+
+Record upstream PRs [195](https://github.com/Actelion/openchemlib/pull/195)
+and [196](https://github.com/Actelion/openchemlib/pull/196) in the daily
+local watcher and discrepancy registry. The isolated patches passed 24
+axial checks and 32 RXN checks respectively. With corresponding expectations
+changed only in a scratch suite, both isolated builds and the combined
+nine-patch build passed 99 portable tests. The pinned observations remain
+unchanged while review is pending.
