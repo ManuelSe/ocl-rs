@@ -1,0 +1,15 @@
+{
+  "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "units":"angstrom",
+  "format":"carbon pair on x axis, zero-based IDs 0 and 1",
+  "operations":["construct unit-weight atoms","overlap in both directions","translate and rotate","repeat"],
+  "expectation":"Independent 3D Gaussian product integral inside the official strict cutoff, otherwise zero",
+  "comparator":"relative-v1, linear exponential interpolation error bounded by exp(0.01)*0.01^2/8 plus roundoff",
+  "cases":[
+    {"id":"coincident","distance":0,"nonzero":true},
+    {"id":"interior","distance":1.5,"nonzero":true},
+    {"id":"inside","distance":3.199,"nonzero":true},
+    {"id":"threshold","distance":3.2,"nonzero":false},
+    {"id":"outside","distance":4,"nonzero":false}
+  ]
+}
