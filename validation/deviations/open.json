@@ -1,6 +1,7 @@
 [
   {
     "id":"graph-001",
+    "upstreamPR":"https://github.com/Actelion/openchemlib/pull/188",
     "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status":"pending-maintainer-review",
     "test":"GraphStateTest.duplicateBondUpgradeLeavesCachedSingle",
@@ -11,6 +12,7 @@
   },
   {
     "id":"graph-002",
+    "upstreamPR":"https://github.com/Actelion/openchemlib/pull/189",
     "pin":"8b796f0e9e24d0e216baf42419806ed62f863ccf",
     "status":"pending-maintainer-review",
     "test":"GraphStateTest.abnormalValenceLeavesCachedIdentity",

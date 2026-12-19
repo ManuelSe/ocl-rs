@@ -41,8 +41,10 @@ All results are local. See [gate record](../validation/gate.json).
 
 ## Next eligible work
 
-1. Review graph-001 and graph-002 with the maintainer. Extend setter and caller
-   impact checks and prepare a local upstream report before considering any fix.
+1. Check [graph-001 · PR 188](https://github.com/Actelion/openchemlib/pull/188)
+   and [graph-002 · PR 189](https://github.com/Actelion/openchemlib/pull/189)
+   at each upstream review. Both were open on 2026-12-19. If merged, record
+   the merge SHA and rerun both pinned and fixed regressions before updating evidence.
 2. Extend stereo and serialization to atropisomeric axes, complex CIP ties,
    query features and lossless V2000/V3000 and SDF round trips.
 3. Reproduce issue 183 and PR 184 on historical builds and compare independently
@@ -60,7 +62,6 @@ criteria, cleared discrepancy IDs, reordered traces and NaN. These checks
 do not qualify a future positive gate evaluator.
 
 Keep the original user brief outside the index. Its identical contents are
-tracked in docs/project-brief.md. All commits are local. The two cache
-findings require independent maintainer disposition before acceptance.
-The recommendation is to retain exact pinned characterization alongside
-correct recomputation, with no production decision or public filing yet.
+tracked in docs/project-brief.md. OCL-RS commits remain local. Only the two reviewed
+OpenChemLib branches were pushed to ManuelSe/openchemlib. Both PRs target
+Actelion/openchemlib master at submission. The validation pin remains unchanged.

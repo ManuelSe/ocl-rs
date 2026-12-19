@@ -57,3 +57,10 @@ These checks carry no human approval or baseline promotion.
   The agent independently counted five disjoint hexane orbits of sizes 360,
   360, 360, 120 and 90 for CanonicalOrbitTest
   (f37ddb688e6a56e93e924bb50c9ddda45e05918921c9d7cee042db88f6ef6542).
+
+## 2026-12-19 · Upstream review
+
+Submit graph-001 (PR 188, b6f5c061) and graph-002 (PR 189, a34a36ab)
+separately against OpenChemLib 9cb9923f. Track links in the
+[discrepancy register](../validation/deviations/open.json). Keep pinned
+observations and the Rust gate unchanged pending review and revalidation.
