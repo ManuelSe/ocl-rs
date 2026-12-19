@@ -1,0 +1,12 @@
+{
+  "id": "formats-formate-001",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "inputs": ["formate.mol","formate.v3.mol"],
+  "operations": ["parse","CIP helpers","write V2000 and V3000 without scaling","parse","CIP helpers"],
+  "rationale": "Carbon-13 formate has one carbon-bound H, two oxygens sharing a total bond order of three and a sodium counterion. This particular drawing fixes the resonance form.",
+  "comparator": "exact-v1",
+  "columns": ["atomicNo","mass","charge","map","x","y","z","implicitH"],
+  "frame": "OCL drawing units, file Y and Z inverted. Zero-based file order.",
+  "atoms": [[6,13,0,17,0,0,0,1],[8,0,0,8,1.25,0.5,0,0],[8,0,-1,42,-1.25,0.5,0,0],[11,0,1,5,-3,-1,0,0]],
+  "edges": [[0,1,2],[0,2,1]]
+}
