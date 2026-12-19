@@ -28,3 +28,23 @@ under RDKit canonical SMILES. Reject missing records and parse failures.
 The 265,719 inputs gave 133,587 classes. This includes unstable structures
 and tests graph conventions only. The sample has no rings, stereochemistry,
 branching, realistic distribution or experimental labels.
+
+## NCI development panel
+
+With the same environment, run `.cache/comparison/bin/python scripts/nci.py`
+after build-java. Use the entire unmodified NCI first_5K.smi shipped inside
+RDKit 2025.09.3. Acquired 2026-12-19 from the installed PyPI distribution.
+The original NCI release and standalone redistribution terms are unverified.
+Keep raw inputs and per-row Java captures local under reports/local/nci.
+No sampling, filtering, deduplication or holdout. The [aggregate report](../reports/nci.json)
+retains the file checksum, input IDs requiring review and atom count bins
+of width ten named by inclusive lower edge.
+
+The file contains 4,999 records with 4,900 distinct SMILES. All Java inspect
+responses matched on reversed input with batch size 13 after forward
+batches of 64. All IDCodes survived decoding and recoding in batches of 32.
+Compare sorted heavy atomic numbers, net charge and total bond count for
+the 4,991 structures sanitized by RDKit. No differences on those fields.
+RDKit rejected eight records at explicit valence checks involving N, Al,
+Si, O, Be or P. Retain all eight as unresolved toolkit differences.
+Successful parsing by Java alone implies no chemical acceptance.

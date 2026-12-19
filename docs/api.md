@@ -29,3 +29,19 @@ Map inherited availability via the declaring class. In particular validate()
 on StereoMolecule adds checks to the base implementation. A cache-refresh
 convenience method would need explicit review in view of graph-001 and graph-002.
 Record flags and nullable returns before defining any convenience contract.
+
+## Cross-domain coverage
+
+The [signature join](../reports/reach.json) counts public methods and
+constructors separately from types, fields and enum values. Names include
+erased JVM descriptors. Eight explicit targets belong to interfaces
+DescriptorHandler, EnergyTerm and IPharmacophorePoint. Calls execute
+implementations and give no JaCoCo entry for those declarations. A
+transitive runtime hit alone establishes neither input scope nor assertions.
+Use reports/local/unentered.json after coverage-java to select review targets.
+
+The named workstreams exercise both file format constructors, match and
+count flags, mapped reactions, model failure conventions, raw energy terms,
+conformer seeds, shape and rigid-pose scores, and headless rendering.
+See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
+overload grouping and failure contracts outside the pilot are pending.

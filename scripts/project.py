@@ -443,6 +443,9 @@ def main():
                     "pin self-comparison",
                 )
             rules()
+            import review
+
+            review.check()
             catalog.generate(True)
             print("verify passed")
 

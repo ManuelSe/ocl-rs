@@ -1,7 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-19
 
-**Rust CLOSED.** First workstream matrix exercised. Two cache discrepancies
-await disposition. No computational component has complete sign-off.
+**Rust CLOSED.** Seven [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -11,11 +10,16 @@ await disposition. No computational component has complete sign-off.
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Absolute axial assignment, atropisomers, higher-order CIP ties and 3D |
 | [Canonical labellings](state-traces.md) | 1 exhaustive hexane orbit test, 3,600 permutations, 1,290 labelled trees, 5 identities | No exhaustive bond ordering or extrapolation to other formulae |
 | Robustness | 4 ring and robustness tests together, 32 parser lengths, 100 independent concurrent calls | No shared-mutation safety claim or large fuzz corpus |
-| I/O and identity | SMILES, IDCode and coordinate probes | MOL/SDF, query and reaction formats pending |
-| Search, reactions, descriptors and prediction | No dedicated suite | Unvalidated |
-| PheSA, conformers, force fields, docking and depiction | No dedicated suite | Unvalidated, including historical issue 183 |
+| [File formats](formats.md) | 7 tests including V2000, V3000, SDF, ESR, second-sphere CIP and signed 3D | Atropisomers, query CTAB, reaction files |
+| [Search and reactions](search.md) | 8 tests, match counts, exclusions, mapping and transformation | search-001, reaction-001, multi-reactant stereo |
+| [Descriptors and prediction](numerical.md) | 3 tests, FFP512 packing, key predicates, model increments | Experimental accuracy and training domain |
+| [PheSA and receptor image](shape.md) | 7 tests, Gaussian integrals, donor direction, cage control | shape-001 and shape-002, flexible alignment |
+| [Conformers and MMFF94](numerical.md) | 3 tests, historical BCP replay, all seven term families | Broader parameters, distributions and geometric thresholds |
+| [Docking](docking.md) | 3 tests, pair scores, PLP derivatives and RMSD | Stochastic search, ranking and enrichment |
+| [Depiction](depiction.md) | 5 tests, SVG and headless raster | depiction-001, pinned font image review |
+| [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight RDKit valence rejections, no release holdout |
 
-The 43 JUnit methods include eight Bootstrap tests. Additional shared data
+The 79 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -23,28 +27,60 @@ controls detected their changes. [Six targeted source mutants](../reports/graph-
 were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
+
+[Five additional mutants](../reports/domain-mutations.json) reversed
+a bond derivative, a PLP score and fingerprint bit order, halved Gaussian
+overlap and zeroed angle estimates. Each named witness passed on the pin
+and caught its mutant with an assertion in an isolated JVM.
+
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 110 of 13,582 public entries,
-leaving 13,472 without explicit calls. The overall denominator includes public
+[Explicit calls](../inventory/test-api.json) reach 265 of 13,582 public
+declarations, leaving 13,317 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, two
-partial groups and no exclusions. Review the 61 unmatched non-public constructors,
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 36
+partial groups and no exclusions. Review 61 unmatched constructors,
 1,342 compiled-only entries, 45 potential dynamic expressions and 28 unlinked assets.
 
-| Top-level class | Explicit calls / public methods and constructors | Executed lines | Executed branches |
-|---|---:|---:|---:|
-| Molecule | 58 / 210 | 664 / 1667 | 412 / 1417 |
-| ExtendedMolecule | 30 / 113 | 755 / 1911 | 651 / 2043 |
-| StereoMolecule | 12 / 24 | 84 / 238 | 55 / 230 |
-| Canonizer | 4 / 31 | 1478 / 2388 | 1205 / 2220 |
-| SmilesParser | 2 / 18 | 388 / 820 | 350 / 814 |
-| RingCollection | 0 / 26 | 315 / 435 | 250 / 400 |
-| IDCodeParser | 2 / 3 | 11 / 14 | none |
-| IDCodeParserWithoutCoordinateInvention | 2 / 30 | 270 / 1231 | 164 / 820 |
+Of 10,268 public methods and constructors, [941 were entered](../reports/reach.json)
+and 257 were both entered and explicitly called. Eight interface targets
+are explained in [API coverage](api.md). No inference of scientific acceptance
+is made from internal execution.
 
-[JaCoCo 0.8.13 snapshot](../reports/graph-coverage.json) measures JUnit plus
-StateTrace, including internally invoked paths and private methods. Separate
-pilot CLI runs and nested classes are outside these rows. Regenerate with
-coverage-java. Raw XML stays in reports/local. Branch coverage is a diagnostic
-and may vary across builds. It does not certify scientific behaviour.
+| Selected class | Executed lines | Executed branches |
+|---|---:|---:|
+| AbstractDepictor | 631 / 1551 | 362 / 1086 |
+| Canonizer | 1527 / 2388 | 1232 / 2220 |
+| Depictor2D | 43 / 67 | 14 / 26 |
+| ExtendedMolecule | 835 / 1911 | 739 / 2043 |
+| IDCodeParser | 11 / 14 | none |
+| IDCodeParserWithoutCoordinateInvention | 340 / 1231 | 203 / 820 |
+| Molecule | 700 / 1667 | 439 / 1417 |
+| MolfileCreator | 156 / 360 | 104 / 291 |
+| MolfileParser | 347 / 793 | 180 / 586 |
+| MolfileV3Creator | 154 / 315 | 105 / 259 |
+| RingCollection | 323 / 435 | 264 / 400 |
+| SSSearcher | 573 / 899 | 416 / 822 |
+| SVGDepictor | 98 / 123 | 15 / 24 |
+| SmilesParser | 390 / 820 | 350 / 814 |
+| StereoMolecule | 116 / 238 | 86 / 230 |
+| BondAngleSet | 123 / 265 | 101 / 211 |
+| SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
+| DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |
+| ScoringTask | 28 / 29 | 11 / 12 |
+| NegativeReceptorImage | 162 / 322 | 70 / 181 |
+| PLPTerm | 73 / 73 | 9 / 10 |
+| ForceFieldMMFF94 | 77 / 93 | 28 / 62 |
+| SDFileParser | 81 / 179 | 50 / 106 |
+| PheSAAlignment | 68 / 176 | 20 / 47 |
+| ShapeVolume | 129 / 316 | 27 / 84 |
+| CLogPPredictor | 29 / 57 | 10 / 26 |
+| SolubilityPredictor | 16 / 40 | 5 / 18 |
+| Reaction | 165 / 357 | 113 / 296 |
+| ReactionEncoder | 123 / 410 | 68 / 358 |
+| ConformerGenerator | 132 / 441 | 65 / 297 |
+
+[JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
+on the pin. Standalone runner, historical and cross-toolkit JVMs are excluded.
+Regenerate with coverage-java. The initial [graph snapshot](../reports/graph-coverage.json)
+remains available for comparison.

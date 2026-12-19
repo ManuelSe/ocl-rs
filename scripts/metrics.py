@@ -40,7 +40,7 @@ def instrument():
         "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b",
     )
     execution.unlink(missing_ok=True)
-    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.chem.*:org.openmolecules.*"
+    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.*:org.openmolecules.*"
 
 
 def report():
@@ -70,6 +70,7 @@ def report():
         dict(jar=sha(jar), pin=lock["sha"], jacoco="0.8.13", classes=results),
     )
     print(results)
+    reach(xml)
 
 
 read_scope = {
@@ -134,3 +135,46 @@ def check_tests(cases):
             and d["status"] == "pending-maintainer-review",
             "unresolved deviation record",
         )
+
+
+def reach(xml):
+    """Relate runtime entry to source signatures without granting semantic coverage."""
+    from collections import defaultdict
+
+    inventory = read("inventory/generated.json")
+    require(inventory["pin"] == lock["sha"], "inventory pin")
+    methods = {
+        key
+        for key, entry in inventory["api"].items()
+        if "public" in entry["modifiers"] and entry["kind"] in {"METHOD", "CONSTRUCTOR"}
+    }
+    calls = set().union(*read("inventory/test-api.json").values())
+    hits = set()
+    for cls in ET.parse(xml).iter("class"):
+        owner = cls.get("name").replace("/", ".")
+        for method in cls.findall("method"):
+            counter = method.find("counter[@type='METHOD']")
+            if counter is not None and int(counter.get("covered")):
+                hits.add(owner + "#" + method.get("name") + method.get("desc"))
+    groups = defaultdict(lambda: dict(public=0, entered=0, explicit=0, both=0))
+    missing = []
+    for key in sorted(methods):
+        package = key.split("#")[0].rsplit(".", 1)[0]
+        row = groups[package]
+        row["public"] += 1
+        row["entered"] += key in hits
+        row["explicit"] += key in calls
+        row["both"] += key in calls and key in hits
+        if key not in hits:
+            missing.append(key)
+    totals = {
+        field: sum(v[field] for v in groups.values())
+        for field in ("public", "entered", "explicit", "both")
+    }
+    require(methods >= calls and totals["entered"] > 0, "coverage join")
+    write(
+        local / "reach.json",
+        dict(pin=lock["sha"], jar=sha(jar), totals=totals, packages=groups),
+    )
+    write(local / "unentered.json", missing)
+    print("Public method and constructor coverage", totals)

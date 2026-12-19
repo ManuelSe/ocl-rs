@@ -1,0 +1,51 @@
+{
+  "atom_bins": {
+    "0": 711,
+    "10": 3006,
+    "20": 993,
+    "30": 192,
+    "40": 66,
+    "50": 24,
+    "60": 2,
+    "70": 1,
+    "80": 1,
+    "90": 1,
+    "110": 1,
+    "120": 1
+  },
+  "counts": {
+    "rdkit_rejected": 8
+  },
+  "input": "91e71c015f14939837f2943dcc904f7c87e5a3a0124d82b05c28ad2f23004def",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "rdkit": "2025.09.3",
+  "records": 4999,
+  "review": {
+    "2110": [
+      "rdkit_rejected"
+    ],
+    "2917": [
+      "rdkit_rejected"
+    ],
+    "3249": [
+      "rdkit_rejected"
+    ],
+    "3402": [
+      "rdkit_rejected"
+    ],
+    "4563": [
+      "rdkit_rejected"
+    ],
+    "4650": [
+      "rdkit_rejected"
+    ],
+    "4651": [
+      "rdkit_rejected"
+    ],
+    "4844": [
+      "rdkit_rejected"
+    ]
+  },
+  "unique_raw": 4900
+}

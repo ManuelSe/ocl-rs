@@ -82,3 +82,14 @@ and [Refute.java](../validation/regression/Refute.java)
 All 16 switches between matching modes retained stale features and all
 16 bijections were rejected across four helper requests. No disposition
 or exception approval was granted.
+
+## 2026-12-19 · Review scope and corpora
+
+Keep the NCI example distribution local and retain only aggregate results and
+exception IDs. Use RDKit as an independent implementation for selected
+graph invariants. Repeat the complete CNO development panel and NCI check
+on master, manual and scheduled CI. Bind project scripts, inventory, contracts,
+validation files, benchmarks, reference lock and resource hashes in the
+[pending review index](../validation/review-inputs.json). The index supports
+change detection. An independently checked positive evaluator and reviewer
+record remain prerequisites. No scientific threshold or exception was approved.

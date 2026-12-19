@@ -44,3 +44,14 @@ See [dashboard](docs/dashboard.md), [handoff](docs/handoff.md), [architecture](d
 [protocol](contracts/README.md), [coverage](inventory/coverage.md),
 [validation policy](docs/validation.md), [licensing](docs/licensing.md),
 [API guide](docs/api.md), [extensions](docs/extensions.md) and [brief](docs/project-brief.md).
+
+## Review evidence
+
+See the [current dashboard](docs/dashboard.md), [handoff](docs/handoff.md)
+and [differential corpus instructions](docs/chains.md). After verify, run
+`python3 scripts/review.py` to recheck the pending review scope. For changed
+validation inputs, run setup and inventory as applicable, then
+`python3 scripts/review.py --candidate` and inspect
+`git diff --no-index validation/review-inputs.json reports/local/review-candidate.json`.
+Propose any reviewed scope change explicitly. This digest list records
+inputs awaiting independent review. It grants no approval.
