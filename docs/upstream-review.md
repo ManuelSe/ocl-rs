@@ -1,0 +1,50 @@
+# OpenChemLib review queue · 2026-12-19
+
+All [seven characterizations](../validation/deviations/open.json) remain
+pending. A passing characterization records what happened. Each must
+be reviewed when its result changes.
+
+| ID | Observation and expected result | Follow-up |
+|---|---|---|
+| graph-001 | Stale bond order after upgrading an existing bond. Count four H on ethene. | [PR 188](https://github.com/Actelion/openchemlib/pull/188) open |
+| graph-002 | Cached sulfur IDCode depends on when abnormal valence is set. Require fresh identity. | [PR 189](https://github.com/Actelion/openchemlib/pull/189) open |
+| search-001 | Switching isotope or charge mode on a reused searcher can retain earlier matches. Match the fresh result. | [Controls](search.md) |
+| reaction-001 | A validated atom bijection fails the perfect mapping predicate. Allow the highest assigned key. | [Controls](search.md) |
+| shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [Controls](shape.md) |
+| shape-002 | A decoded simple donor loses its center and type. Preserve both. | [Controls](shape.md) |
+| depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [Controls](depiction.md) |
+
+## Additional upstream check
+
+On [upstream master at 9cb9923f](https://github.com/Actelion/openchemlib/commit/9cb9923fa12d12cf5bf4cbf466fcb8e04b927f23)
+the unmodified build SHA-256 was
+f7ee077f46f31777583820544e8f0d2fa6c534a94f3c71b0eb14b87528d59017.
+Using this JAR in place of the pin in a separate headless JVM, all 20
+SearchReactionTest, DepictionTest and ShapeTest methods passed with no skips.
+This reproduces the five new findings. The independent Refute.java probe
+also reproduced 16 stale mode switches and 16 rejected bijections.
+
+Scratch copies of the five characterization tests were changed to require
+the expected behaviour. Exactly those five failed against master. All 20
+then passed with five experimental classes compiled into a temporary
+classpath overlay. The changes invalidated both search feature sets when
+the mode changed, allowed equality to the highest map number, reset the
+depictor color cache after setting RGB, skipped empty-point normalization
+and returned the static simple-point decoder result. These combined
+experiments establish plausible causes. No upstream fix has been submitted
+for these five. Isolate each change and check callers before proposing it.
+
+An initial byte equality check on the complete re-encoded volume failed.
+AtomicGaussian encodes coordinates at precision 13. The revised scratch
+probe retained exact donor encoding, type and center through two cycles
+and required atomic coordinate drift below 4/8192 Å over two encodings.
+This is exploratory evidence. The pinned tests and tolerances are unchanged.
+
+## Review required
+
+The maintainer or independent scientific reviewer should assess each
+contract, impact and scope against the pin, examine the paired controls,
+and record a decision with the [review input hashes](../validation/review-inputs.json).
+Keep the expected chemistry and the exact historical observation separately.
+A merge requires replay on both revisions. It cannot promote an observation
+or change the reference lock on its own.

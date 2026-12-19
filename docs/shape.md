@@ -51,6 +51,6 @@ ShapeVolume.decode routes through PharmacophorePointFactory and fromString.
 The private constructor discards the static decoder result. The center is
 null and reading functionality or re-encoding throws NullPointerException.
 
-Both cases intentionally flag unexpected fixes. Neither has been accepted
-or checked against a newer upstream version. See encodedVolumeAndFixedPose
+Both cases intentionally flag unexpected fixes. Neither has been accepted.
+See the [master replay](upstream-review.md) and encodedVolumeAndFixedPose
 for controls. No golden outputs or scientific exceptions are promoted.

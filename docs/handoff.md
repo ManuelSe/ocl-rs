@@ -1,67 +1,69 @@
 # Java Reference Validation 1.0 · 2026-12-19
 
-**Rust CLOSED.** The first molecular state and identity workstream exercises
-the requested matrix. Scientific acceptance remains open. Keep both
-[discrepancies](../validation/deviations/open.json) visible. See the
-[dashboard](dashboard.md), [decisions](decisions.md) and
-[Bootstrap handoff](bootstrap-handoff.md).
+**Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
+the domain matrix. Review the [seven open findings](upstream-review.md),
+[decision history](decisions.md), [gate](../validation/gate.json) and
+[Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
+reference has changed.
 
 ## Reproduce
 
-Use Linux x86_64, Python 3.12.3, Git 2.43.0, Maven 3.9.9, JDK 21.0.10 and
+Linux x86_64, Python 3.12.3, Git 2.43.0, Maven 3.9.9, JDK 21.0.10,
 OpenChemLib 2026.12.1 at 8b796f0e9e24d0e216baf42419806ed62f863ccf.
-Setup and coverage need network access for missing development dependencies.
+Use full submodule history for the historical comparison. First setup and
+coverage require network access for development dependencies.
 
 ```sh
 python3 scripts/project.py setup
 python3 scripts/project.py verify
+python3 scripts/project.py history-java
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
+python3 scripts/project.py benchmark-java
 python3 scripts/project.py status
 ```
 
-Verify compares two fresh captures with each other and provisional files.
-Candidate directories, provenance, JUnit summaries, JaCoCo XML and mutation
-results live under reports/local. The original pilot digest remains
+Run the separate [corpus comparison commands](chains.md) for RDKit and NCI.
+The local reports directory contains JUnit results, JaCoCo XML, unentered
+signature IDs, historical samples, raw corpus captures and warmed benchmark
+samples. Preserve the [replay protocol](state-traces.md) before proposing
+any observation changes. The pilot SHA-256 remains
 52a924a3e4d9628efab55d9dd83c32e00698761c281a58527cc24d34a9bf3ec8.
-New state trace SHA-256 is
+The state trace SHA-256 remains
 f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
-Read [the replay protocol](state-traces.md) before proposing any reference change.
 
-## Findings and limits
+## Results and boundaries
 
-43 JUnit tests, 36 pilot cases, 52 state sequences, 78 frames, 110 field
-assertions across both suites and 29 identity relations. No skipped tests.
-Both stale identity characterizations pass by reproducing the discrepancy.
-[Graph evidence](graph.md) pairs them with fresh reconstruction and correct
-science. Neither discrepancy has been approved. Unexpected fixes require
-review too. Preserve the permissive trailing parenthesis observation.
-No hosted CI, human sign-off, large held-out corpus or native work.
-All results are local. See [gate record](../validation/gate.json).
+- 79 JUnit methods passed, zero skipped. Two fresh captures reproduced
+  36 pilot cases, 52 state sequences and 78 frames. The independent checks
+  include 110 field assertions and 29 identity relations. Eleven targeted
+  mutants were caught. A working-directory error in the mutation harness
+  was corrected before the full rerun.
+- [Issue 183](numerical.md) reproduced before minimization with the historical
+  parent and merge, two JVM runs each. Numerical screens remain provisional.
+- Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
+  records, all replayed in Java. RDKit rejected eight on valence checks.
+  Preserve those records for review. These are development corpora.
+- 265 explicit public targets, 941 measured method or constructor entries,
+  36 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 86 inputs and the resource digest. Verify rejects nine damaged
+  evidence variants. An independent positive gate evaluator remains open.
+- [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
+  passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)
+  passed both the clean validation and differential jobs. No signed scientific exceptions,
+  held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work
 
-1. Check [graph-001 · PR 188](https://github.com/Actelion/openchemlib/pull/188)
-   and [graph-002 · PR 189](https://github.com/Actelion/openchemlib/pull/189)
-   at each upstream review. Both were open on 2026-12-19. If merged, record
-   the merge SHA and rerun both pinned and fixed regressions before updating evidence.
-2. Extend stereo and serialization to atropisomeric axes, complex CIP ties,
-   query features and lossless V2000/V3000 and SDF round trips.
-3. Reproduce issue 183 and PR 184 on historical builds and compare independently
-   justified pre-minimization geometry bounds. Keep the reference lock unchanged.
+1. Obtain independent dispositions for the [review queue](upstream-review.md).
+   Recheck PRs 188 and 189, isolate the other five candidates and reconcile
+   the eight NCI valence differences. Keep provisional evidence separate.
+2. Classify unmapped signatures, group equivalent overloads with justification
+   and extend high-risk cases for atropisomers, reaction files, stochastic
+   docking, force-field parameters and depiction with reviewed fonts.
+3. Validate release and held-out corpora, define powered stochastic comparisons,
+   run domain benchmarks, and challenge the complete positive gate against
+   missing or stale signed evidence. Keep Rust blocked until every criterion passes.
 
-## Local reproduction record
-
-At cfa3452 a disposable clean clone initialized the pinned submodule from
-the local Git object store and reused the Maven dependency download cache.
-A fresh source build, verify, coverage-java, mutation-java and status passed.
-The build provenance and both tracked measurement reports matched byte for
-byte. Git reported no changes in the clone. Scratch guards also rejected
-missing and duplicate test IDs, a stale pin, an OPEN flag, missing gate
-criteria, cleared discrepancy IDs, reordered traces and NaN. These checks
-do not qualify a future positive gate evaluator.
-
-Keep the original user brief outside the index. Its identical contents are
-tracked in docs/project-brief.md. OCL-RS commits remain local. Only the two reviewed
-OpenChemLib branches were pushed to ManuelSe/openchemlib. Both PRs target
-Actelion/openchemlib master at submission. The validation pin remains unchanged.
+OCL-RS changes are pushed to ManuelSe/ocl-rs. The original user brief stays
+outside the index. Its contents are tracked in docs/project-brief.md.
