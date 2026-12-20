@@ -62,3 +62,7 @@ All 316 methods passed in the integrated physical-font run. The Surefire
 report recorded both properties. Setting JAVA_TOOL_OPTIONS instead added
 a diagnostic to the toolchain version output and interrupted preflight.
 The Maven argument above avoids changing toolchain identification.
+
+The integrated run at 735296d passed all 325 tests with the same
+headless and physical font arguments. The historical regression and
+104-stream ensemble replay also passed on the same checkout.

@@ -16,6 +16,7 @@
 | [Electrostatic selection](electrostatics.md) | 108 derivatives, 11 shortest-path graphs and cutoff controls | Extreme separations and excluded pairs |
 | [Gradient scaling](scale-gradient-audit.md) | Ion pair, scalar quadratic and 72 default minimizations | force-003, effect of custom thresholds |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
+| [Substituted stereo chains](stereo-chains.md) | 47,988 inputs, 24,123 configurations, 129 meso | Absolute labels and pseudoasymmetry |
 | [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
 | [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
 | [MMFF94 parameters](parameters.md) | 6 tests, 9,900 lookup keys in both directions and 72 atoms compared to RDKit | Three unreachable rows and parameter provenance |

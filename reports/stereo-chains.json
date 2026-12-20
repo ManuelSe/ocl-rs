@@ -1,0 +1,29 @@
+{
+  "bySize": {
+    "2": {
+      "classes": 21,
+      "inputs": 36,
+      "meso": 3
+    },
+    "4": {
+      "classes": 666,
+      "inputs": 1296,
+      "meso": 18
+    },
+    "6": {
+      "classes": 23436,
+      "inputs": 46656,
+      "meso": 108
+    }
+  },
+  "capture": "5ff91959e8b9d777a8067a22ce93094a83a7f957f3d444ecd44bcf12feb29074",
+  "common": "2f83bd98854bbe2a7f0ac5343c72c7aec847edddf940cde058512123df63bb4e",
+  "comparator": "60ca7290a824a24e11ba884cdb0a6fd8c92da5c3b0daf73bcd3cffaa91f762ce",
+  "controls": 4,
+  "inputs": "2ff3af8bcd41a4f28b404542264c944a1104c2add5ef8dbf5356334b75eeef04",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "3eb8d09dc66aba1ee2ed2215f13a39410cf69c9df61166cfb0c49cd78439cb39",
+  "rdkit": "2025.09.3",
+  "stereo": "8c3b9a98341052fecf401f0bf799b817f45678552ca109ed659d20b0d21f4f2c"
+}

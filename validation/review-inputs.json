@@ -35,6 +35,7 @@
       "scripts/scope.py": "713838982db419d97cf3bb894d87f67facb4096ada6aec5df725a433446b79b4",
       "scripts/source.xml": "e4afd2c2c2f77a8456ef57d8dcd6abdc1a7192072f7e6f34b7d1f4c7ecb76eae",
       "scripts/states.py": "3cfac06be11d4a20a2231598d181e0e60833fdd4bed3e58e6c7b26fbf3e53b97",
+      "scripts/stereo_chains.py": "8c3b9a98341052fecf401f0bf799b817f45678552ca109ed659d20b0d21f4f2c",
       "scripts/test_inventory.py": "84d78d1722a54e21d03001365ff7c308869788b8f2cd627b23d7ee7bee7844ac",
       "scripts/test_release.py": "5a1ee717e8de33bc6dffc2e7cf5d40bd04e3aa0b479ea0cf02662de11c486d74"
     },
@@ -167,6 +168,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "0af339d7ffe1a87aac1f7eb948edd81ae8d7566c8cfc5a1b3a05e6dcd1d862cf",
+  "scope": "2152323798196ba96a468981ce34ff6ec78ead3dc77a65cd40e5af9e8f86e4bf",
   "status": "pending-independent-review"
 }

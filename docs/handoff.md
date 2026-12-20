@@ -20,6 +20,7 @@ python3 scripts/project.py history-java
 python3 scripts/project.py ensemble-java
 python3 scripts/project.py population-java
 python3 scripts/ring_corpus.py
+python3 scripts/stereo_chains.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
@@ -102,6 +103,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   the shared Maven target. Regenerate inventory before coverage.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
   parent and merge, two JVM runs each. Numerical screens remain provisional.
+- [Stereo chains](stereo-chains.md) matched all 24,123 predicted classes
+  in Java and RDKit. The mirror test found exactly 129 meso classes.
+  All 143,964 explicit hydrogen variants matched their predicted identities.
 - [Single rings](ring-corpus.md) gave 33,327 constitutional classes across
   488,250 inputs. Both Java captures agreed with symmetry and RDKit.
 - Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
@@ -110,7 +114,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 825 explicit public targets, 1,750 measured method or constructor entries,
   99 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 152 inputs and the resource digest. Verify rejects 17 damaged
+  binds 153 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -127,7 +131,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   mechanics variation recurred at f336ed0. The stale input failure at 9216857 was fixed by
   [e5f6cf2](https://github.com/ManuelSe/ocl-rs/actions/runs/50681283500).
   All eight downloaded reports matched there and at
-  [6713125](https://github.com/ManuelSe/ocl-rs/actions/runs/50682322643). No signed scientific exceptions,
+  [6713125](https://github.com/ManuelSe/ocl-rs/actions/runs/50682322643). At
+  [accfc1f](https://github.com/ManuelSe/ocl-rs/actions/runs/50682836117) all eight matched again, along with the ring summary. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

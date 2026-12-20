@@ -359,3 +359,8 @@ Follow full callable overlap with deliberate changes to the implementation.
 The [first five challenges](mutations.md) exposed missing assertions even in
 groups where all public callables were entered and explicitly targeted.
 Keep exact implementation observations separate from scientific expectations.
+
+Use even-length runs of CHX sites in the [stereo corpus](stereo-chains.md).
+Unequal carbon path lengths make each site stereogenic regardless of the
+other markers. Separate reversal equivalence from mirror equivalence.
+This allows exact meso counts without relying on assigned CIP labels.
