@@ -1,9 +1,11 @@
 """Compile independent source mutants outside the pin. Require specific scientific failures."""
 
 import os
+import re
 import tempfile
 from common import (
     Path,
+    pilot,
     local,
     jar,
     read,
@@ -105,8 +107,7 @@ def test():
 
 
 def domains():
-    from common import pilot
-
+    # Owner, source edit, witness and unique prefix of the intended assertion.
     changes = [
         (
             "conf/Conformer",
@@ -114,6 +115,7 @@ def domains():
             "return Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
             "EnsembleTest",
             "coordinateControls",
+            "assertEquals( determinant(rear, front, axis)",
         ),
         (
             "forcefield/mmff/table/Charge",
@@ -121,6 +123,7 @@ def domains():
             "return -sign * get_bci_f(a2lo, 3);",
             "ParameterTest",
             "exhaustiveBondChargeLookup",
+            "assertEquals(-delta, t.getPartial(kind,i,j)",
         ),
         (
             "forcefield/mmff/BondStretch",
@@ -128,6 +131,7 @@ def domains():
             "grad[3*a1 + i] -= dE_dr",
             "MechanicsTest",
             "individualEnergyTerms",
+            "assertEquals( numeric, g[i],",
         ),
         (
             "docking/scoring/plp/PLPTerm",
@@ -135,6 +139,7 @@ def domains():
             "return -energy;",
             "DockingTest",
             "piecewiseScoreAndLigandGradient",
+            "assertEquals(values[i], evaluate(term, r, grad)",
         ),
         (
             "phesa/Gaussian3D",
@@ -142,6 +147,7 @@ def domains():
             "return 0.5 * Vij;",
             "ShapeTest",
             "independentProductIntegral",
+            "assertEquals(expected, result, expected * 1.27e-5",
         ),
         (
             "SSSearcherWithIndex",
@@ -149,6 +155,7 @@ def domains():
             "1L << (i%64)",
             "FingerprintTest",
             "keyOrderAndTraversal",
+            "assertEquals(bits.get(i), (words[i / 64]",
         ),
         (
             "conf/BondAngleSet",
@@ -156,59 +163,216 @@ def domains():
             "return true ? 0 : (i1 < i2) ?",
             "BridgeTest",
             "unminimizedBridgeheads",
+            "assertEquals(angle, angles.getAngle(a,",
+        ),
+        (
+            "SSSearcher",
+            "addMatchIfQualifies(countMode);",
+            "addMatchIfQualifies(countMode == cCountModeRigorous ? cCountModeOverlapping : countMode);",
+            "SearchReactionTest",
+            "countModesAndEmbeddings",
+            "assertEquals(c.counts[i], s.findFragmentInMolecule(",
+        ),
+        (
+            "reaction/Reaction",
+            "reactant.getBondOrder(rBond) != product.getBondOrder(pBond)",
+            "false",
+            "SearchReactionTest",
+            "mappedRoundTripAndLostMappingControl",
+            "assertArrayEquals(e.center,",
+        ),
+        (
+            "reaction/Transformer",
+            "mMinFreeValence[k] > mTargetMolecule.getFreeValence(matchingAtom[k])",
+            "false",
+            "SearchReactionTest",
+            "bondTransformationAndValenceGuard",
+            'assertEquals(0, t.setMolecule(Runner.parse("CC(C)(C)O")',
+        ),
+        (
+            "io/RDFileParser",
+            "Reaction rxn = null;\n\t\tmDataMap.clear();",
+            "Reaction rxn = null;",
+            "ReactionFileTest",
+            "rdFieldsStayWithTheirRecord",
+            'assertEquals(i == 0 ? "β" : null, reader.getFieldData("label"))',
+        ),
+        (
+            "MolfileParser",
+            "mMol.setAtomMass(atom,value);",
+            "mMol.setAtomMass(atom,0);",
+            "FormatTest",
+            "handDrawnSalt",
+            "assertArrayEquals( c.atoms[i],",
+        ),
+        (
+            "AbstractDepictor",
+            "if ((mDisplayMode & cDModeNoImplicitHydrogen) == 0)",
+            "if (true)",
+            "DepictionTest",
+            "isotopeAndHydrogen",
+            'assertEquals(List.of("13", "C", "O"),',
+        ),
+        (
+            "ExtendedMolecule",
+            "return orthoSubstituentCount1 + orthoSubstituentCount2 > 2;",
+            "return orthoSubstituentCount1 + orthoSubstituentCount2 >= 2;",
+            "AxialTest",
+            "stericEligibilityAndSymmetry",
+            "assertFalse(free.isBINAPChiralityBond(",
+        ),
+        (
+            "conf/SymmetryCorrectedRMSDCalculator",
+            "rmsd/=assignments.length;",
+            "rmsd/=3*assignments.length;",
+            "DockingTest",
+            "assignmentCorrectsPermutationButPreservesPoseAndType",
+            'assertEquals(1.5, rmsd(points("CO",',
+        ),
+        (
+            "descriptor/DescriptorHandlerIntVector",
+            "matching += Math.min(d1[i], d2[i]);",
+            "matching += Math.max(d1[i], d2[i]);",
+            "DescriptorAuditTest",
+            "countControl",
+            "assertEquals(0f, h.getSimilarity(new int[] {0, 1},",
+        ),
+        (
+            "descriptor/DescriptorHandlerSkeletonSpheres",
+            "EXACT_SPHERE_COUNT = 4;",
+            "EXACT_SPHERE_COUNT = 3;",
+            "DescriptorAuditTest",
+            "sphereCountsFromGraphDistances",
+            "assertEquals(expected, observed);",
+        ),
+        (
+            "prediction/PolarSurfaceAreaPredictor",
+            "psa += count[i] * cTPSAIncrement[i];",
+            "psa += Math.min(count[i], 1) * cTPSAIncrement[i];",
+            "PredictionAuditTest",
+            "neutralPropertyPanel",
+            "assertEquals(expected, calc.getPolarSurfaceArea(),",
+        ),
+        (
+            "prediction/DrugScoreCalculator",
+            "drugScore *= 0.60;",
+            "drugScore *= 0.80;",
+            "PredictionAuditTest",
+            "scoreAndValuationBoundaries",
+            "assertEquals(center * 0.8 * 0.6,",
         ),
     ]
     measured = []
-    for owner, old, new, suite, method in changes:
-        with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory() as build:
+        cp = compile_witnesses(changes, build)
+        for owner, old, new, suite, method, assertion in changes:
+            test_id = suite + "." + method
+            line = assertion_line(suite, assertion)
             base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
-            mutant = Path(tmp) / base.name
             src = base.read_text()
-            require(src.count(old) == 1, "mutation precondition " + owner)
-            mutant.write_text(src.replace(old, new))
-            witness = Path(tmp) / "Witness.java"
-            witness.write_text(
-                f"""
-import org.opentest4j.AssertionFailedError;
-class Witness {{
-  public static void main(String[] args) throws Exception {{
-    try {{ new {suite}().{method}(); }}
-    catch (AssertionFailedError err) {{
-      if (args.length == 0) throw err;
-      System.out.println("caught");
-      return;
-    }}
-    if (args.length != 0) throw new AssertionError("survived");
-  }}
-}}"""
-            )
-            cp = os.pathsep.join(
-                [
-                    str((pilot / "target/test-classes").resolve()),
-                    os.pathsep.join(
-                        str(Path(p).resolve())
-                        for p in java("Witness")[-2].split(os.pathsep)
-                    ),
-                ]
-            )
-            run("javac", "-proc:none", "-cp", cp, "-d", tmp, witness)
-            cmd = ["java", "-ea", "-cp", tmp + os.pathsep + cp, "Witness"]
-            run(*cmd, cwd=pilot, timeout=40)
-            run(
-                "javac",
-                "-proc:none",
-                "-Xlint:-options",
-                "--release",
-                "8",
-                "-classpath",
-                jar,
-                "-d",
-                tmp,
-                mutant,
-            )
-            require(output(*cmd, "mutated", cwd=pilot, timeout=40) == "caught", owner)
-            measured.append(
-                dict(owner=owner, mutated=sha(mutant), test=suite + "." + method)
-            )
-            print("killed", owner, method)
+            require(src.count(old) == 1 and old != new, "mutation precondition " + owner)
+            with tempfile.TemporaryDirectory() as tmp:
+                mutant = Path(tmp) / base.name
+                mutant.write_text(src.replace(old, new))
+                args = ["Witness", test_id, suite, str(line)]
+                run("java", "-ea", "-cp", cp, *args, jar.resolve(), cwd=pilot, timeout=40)
+                run(
+                    "javac",
+                    "-proc:none",
+                    "-Xlint:-options",
+                    "--release",
+                    "8",
+                    "-classpath",
+                    jar,
+                    "-d",
+                    tmp,
+                    mutant,
+                    timeout=60,
+                )
+                result = output(
+                    "java",
+                    "-ea",
+                    "-cp",
+                    tmp + os.pathsep + cp,
+                    *args,
+                    tmp,
+                    "mutant",
+                    cwd=pilot,
+                    timeout=40,
+                )
+                require(result == "caught", "unverified failure " + test_id)
+                measured.append(
+                    dict(
+                        owner=owner,
+                        mutated=sha(mutant),
+                        test=test_id,
+                        assertion=assertion,
+                    )
+                )
+                print("killed", owner, test_id)
     write(local / "domain-mutations.json", dict(jar=sha(jar), killed=measured))
+
+
+def assertion_line(suite, assertion):
+    source = (pilot / "src/test/java" / (suite + ".java")).read_text()
+    # Resolve the assertion at run time. Avoid baking in offsets from test files.
+    pattern = r"\s+".join(re.escape(word) for word in assertion.split())
+    matches = list(re.finditer(pattern, source))
+    require(len(matches) == 1, "ambiguous or missing assertion " + suite + " " + assertion)
+    return 1 + source.count("\n", 0, matches[0].start())
+
+
+def compile_witnesses(changes, build):
+    # Compile a closed set of calls once. Each call still runs in its own JVM.
+    witness = Path(build) / "Witness.java"
+    calls = []
+    for owner, _, _, suite, method, _ in changes:
+        cls = "com.actelion.research.chem." + owner.replace("/", ".")
+        calls.append(
+            f'case "{suite}.{method}": verifyOrigin({cls}.class, args[3]); '
+            f"new {suite}().{method}(); break;"
+        )
+    witness.write_text(
+        """
+import java.nio.file.Path;
+import org.opentest4j.AssertionFailedError;
+
+class Witness {
+  static void verifyOrigin(Class<?> target, String expected) throws Exception {
+    var actual = Path.of(target.getProtectionDomain().getCodeSource().getLocation().toURI());
+    if (!actual.toRealPath().equals(Path.of(expected).toRealPath()))
+      throw new AssertionError("wrong source for " + target.getName());
+  }
+
+  public static void main(String[] args) throws Exception {
+    boolean mutant = args.length == 5 && args[4].equals("mutant");
+    try {
+      switch (args[0]) {
+        %s
+        default: throw new AssertionError("unknown witness");
+      }
+    } catch (AssertionFailedError err) {
+      if (!mutant || err.getCause() != null) throw err;
+      for (StackTraceElement frame : err.getStackTrace()) {
+        if (frame.getClassName().equals(args[1])) {
+          if (frame.getLineNumber() != Integer.parseInt(args[2])) throw err;
+          System.out.println("caught");
+          return;
+        }
+      }
+      throw err;
+    }
+    if (mutant) throw new AssertionError("survived " + args[0]);
+  }
+}
+""" % "\n        ".join(calls)
+    )
+    cp = os.pathsep.join(
+        [
+            build,
+            str((pilot / "target/test-classes").resolve()),
+            *(str(Path(p).resolve()) for p in java("Witness")[-2].split(os.pathsep)),
+        ]
+    )
+    run("javac", "-proc:none", "-cp", cp, "-d", build, witness, timeout=60)
+    return cp
