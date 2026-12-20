@@ -34,3 +34,14 @@ This is a consistency check for local execution. Digests do not establish
 who performed a run, the scientific adequacy of the tests or independence
 of a review. The larger corpora, benchmarks, upstream comparison builds
 and release approvals remain separate. No record grants permission to port.
+
+## Failure trials
+
+The first integrated run rejected a missing verification record. It
+succeeded after the documentation link was restored and verification ran
+again. An edit to the bound inputs then caused the earlier records to be
+rejected. In a separate scratch copy, each of seven changed reports was
+given a fresh digest before collection. The changes included an empty
+unentered list, impossible domain totals, a substituted witness, a changed
+graph mutant, missing signature rows, zero method entry and an empty class
+summary. All seven failed. Restoring the original reports restored success.

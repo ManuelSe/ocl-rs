@@ -44,9 +44,18 @@ Grouping by owner cannot replace case-level evidence of behavior.
 | Identity | 101 | 15 | 53 | 15 | 2,715 / 4,584 | 2,125 / 3,872 |
 | Interface | 1,792 | 1 | 13 | 1 | 30 / 13,901 | 7 / 7,307 |
 | Math | 2,015 | 31 | 46 | 31 | 495 / 18,603 | 331 / 9,863 |
-| Mechanics | 289 | 49 | 191 | 46 | 1,719 / 2,919 | 837 / 2,233 |
+| Mechanics | 289 | 49 | 191 | 46 | 1,717 / 2,919 | 835 / 2,233 |
 | Models | 1,498 | 110 | 130 | 106 | 1,263 / 14,651 | 702 / 7,856 |
 | Reactions | 292 | 23 | 37 | 23 | 465 / 8,574 | 301 / 6,922 |
 | Search | 402 | 17 | 28 | 17 | 834 / 5,840 | 609 / 3,244 |
 | Shape | 425 | 68 | 200 | 62 | 1,665 / 3,389 | 479 / 1,133 |
 | Support | 1,222 | 0 | 49 | 0 | 497 / 10,015 | 168 / 4,396 |
+
+Two successive coverage runs differed by two mechanics lines and two
+branches. The table records the later run. Public entries and assertions
+were identical. AbstractForceField checks a 20 ms listener timer during
+minimization. A separate test of the constrained methane minimum with
+notifications suppressed covered 154 lines and 69 branches in that class.
+Simulating both timer outcomes covered 156 lines and 71 branches.
+Both passed. This reproduces the size of the variation. The earlier raw
+XML was overwritten, so its precise line attribution remains uncertain.

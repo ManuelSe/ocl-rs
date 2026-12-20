@@ -38,7 +38,7 @@
 | [Flexible optimization](flexible-search-audit.md) | 4 tests, 50-move replays, objective, gradients and copy isolation | alignmentshape-005 and alignmentshape-006 |
 | [Atom types](atom-type-audit.md) | 10 tests including all 21,576 rows, training, ring bins and order permutations | atomtype-001, unseen distributions |
 | [Returned conformers](population-audit.md) | 5 tests, 2,186 frames across three protocols and 1,024 first returns | New seeds on known structures, no equilibrium claim |
-| [Alkanes](alkanes.md) | 103,447 constitutional skeletons, two replays of ten builds each | Acyclic saturated hydrocarbons, no stereo |
+| [Alkanes](alkanes.md) | 1,528,776 skeletons through C21, 315 degree profiles, two replays | Acyclic saturated hydrocarbons, no stereo |
 | [Batch execution](batch-audit.md) | 5 tests, 456 ordered comparisons, 8 damaged results and cancellation | Cooperative interruption, warm fingerprints |
 | [Linear algebra](linear-algebra-audit.md) | 8 tests, 154 solves, pivoting, reconstruction and spectra | linear-001, poorly conditioned systems |
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |

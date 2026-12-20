@@ -91,12 +91,12 @@
     },
     "mechanics": {
       "both": 46,
-      "branch": 837,
+      "branch": 835,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 191,
       "explicit": 49,
-      "line": 1719,
+      "line": 1717,
       "lineTotal": 2919,
       "public": 289
     },

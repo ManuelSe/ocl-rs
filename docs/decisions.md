@@ -279,3 +279,12 @@ independently of measured mass. Keep the proposed deuterium correction
 separate from formula equality. The existing oxygen-18 table differs
 slightly from the modern reference. Record the source-table difference
 and preserve the reference revision. See [formula evidence](formula-audit.md).
+
+## 2026-12-20 · Release-scale identity diagnostic
+
+Increase the synthetic carbon tree panel through C21. Keep the nightly
+C18 protocol and run the longer C21 protocol explicitly. Cross-check
+enumeration with labelled totals derived from Prüfer words, including
+the symmetry of equivalent halves. This is a size and identity study.
+Its narrow synthetic chemistry does not satisfy the diverse, independently
+held-out release corpus requirement.

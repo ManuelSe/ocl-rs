@@ -32,7 +32,7 @@ be reviewed when its result changes.
 | descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · [PR 210](https://github.com/Actelion/openchemlib/pull/210) merged |
 | interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
 | interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
-| smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · [PR 214](https://github.com/Actelion/openchemlib/pull/214) open |
+| smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · [PR 214](https://github.com/Actelion/openchemlib/pull/214) merged |
 | smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · [PR 213](https://github.com/Actelion/openchemlib/pull/213) merged |
 | smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · [PR 212](https://github.com/Actelion/openchemlib/pull/212) merged |
 | alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · [PR 221](https://github.com/Actelion/openchemlib/pull/221) open |
@@ -53,7 +53,7 @@ be reviewed when its result changes.
 | alignmentshape-002 | The weight-only constructor generates conformers and accepts planar input. The supplied 3D conformation should be used by all three single-conformation constructors. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · local review |
-| standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · local review |
+| standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · [PR 229](https://github.com/Actelion/openchemlib/pull/229) open |
 | standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) open |
 | standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · [PR 227](https://github.com/Actelion/openchemlib/pull/227) open |
 
@@ -194,7 +194,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–228 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–229 matched the reviewed titles, bodies and commits. The shortest
 interval was 84 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.

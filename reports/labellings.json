@@ -1,0 +1,133 @@
+{
+  "inputs": "9801c5352eef8ee796a1dc052ab8af7946a29897cd39319b31a60666f1ee5dc9",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "sizes": [
+    {
+      "carbons": 1,
+      "labelled": 1,
+      "profiles": 1,
+      "skeletons": 1
+    },
+    {
+      "carbons": 2,
+      "labelled": 1,
+      "profiles": 1,
+      "skeletons": 1
+    },
+    {
+      "carbons": 3,
+      "labelled": 3,
+      "profiles": 1,
+      "skeletons": 1
+    },
+    {
+      "carbons": 4,
+      "labelled": 16,
+      "profiles": 2,
+      "skeletons": 2
+    },
+    {
+      "carbons": 5,
+      "labelled": 125,
+      "profiles": 3,
+      "skeletons": 3
+    },
+    {
+      "carbons": 6,
+      "labelled": 1290,
+      "profiles": 4,
+      "skeletons": 5
+    },
+    {
+      "carbons": 7,
+      "labelled": 16590,
+      "profiles": 5,
+      "skeletons": 9
+    },
+    {
+      "carbons": 8,
+      "labelled": 255920,
+      "profiles": 7,
+      "skeletons": 18
+    },
+    {
+      "carbons": 9,
+      "labelled": 4609080,
+      "profiles": 8,
+      "skeletons": 35
+    },
+    {
+      "carbons": 10,
+      "labelled": 94978800,
+      "profiles": 10,
+      "skeletons": 75
+    },
+    {
+      "carbons": 11,
+      "labelled": 2204848800,
+      "profiles": 12,
+      "skeletons": 159
+    },
+    {
+      "carbons": 12,
+      "labelled": 56949631200,
+      "profiles": 14,
+      "skeletons": 355
+    },
+    {
+      "carbons": 13,
+      "labelled": 1620257238600,
+      "profiles": 16,
+      "skeletons": 802
+    },
+    {
+      "carbons": 14,
+      "labelled": 50353072770000,
+      "profiles": 19,
+      "skeletons": 1858
+    },
+    {
+      "carbons": 15,
+      "labelled": 1697293852254000,
+      "profiles": 21,
+      "skeletons": 4347
+    },
+    {
+      "carbons": 16,
+      "labelled": 61682913163872000,
+      "profiles": 24,
+      "skeletons": 10359
+    },
+    {
+      "carbons": 17,
+      "labelled": 2404329063248112000,
+      "profiles": 27,
+      "skeletons": 24894
+    },
+    {
+      "carbons": 18,
+      "labelled": 100063862555713056000,
+      "profiles": 30,
+      "skeletons": 60523
+    },
+    {
+      "carbons": 19,
+      "labelled": 4428789208130038752000,
+      "profiles": 33,
+      "skeletons": 148284
+    },
+    {
+      "carbons": 20,
+      "labelled": 207722713185360172800000,
+      "profiles": 37,
+      "skeletons": 366319
+    },
+    {
+      "carbons": 21,
+      "labelled": 10292152416527198337120000,
+      "profiles": 40,
+      "skeletons": 910726
+    }
+  ],
+  "source": "1a249f18eb9bdd68a16a325225ee25fec9dec6d43ff7f64ea729e3f0548db3b5"
+}

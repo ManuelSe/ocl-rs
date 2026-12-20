@@ -51,6 +51,7 @@ jobs:
           python3 scripts/project.py ensemble-java
           python3 scripts/chains.py
           python3 scripts/alkanes.py --carbons 14 --trials 4
+          python3 scripts/labellings.py reports/local/alkanes-14-4
           python3 scripts/project.py coverage-java
           python3 scripts/project.py mutation-java
           python3 scripts/project.py evidence-java
@@ -110,3 +111,4 @@ jobs:
         run: |
           python3 scripts/project.py population-java
           python3 scripts/alkanes.py --carbons 18 --trials 10
+          python3 scripts/labellings.py reports/local/alkanes-18-10

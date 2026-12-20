@@ -1,4 +1,4 @@
-# Carbon skeletons through C18
+# Carbon skeletons through C21
 
 Run `python3 scripts/project.py build-java` and then
 `python3 scripts/alkanes.py --carbons 18 --trials 10`. The scheduled run uses
@@ -40,3 +40,44 @@ seeded by 20261220 plus the zero-based record ordinal. All agreed, giving
 The checks distinguish both C4 connectivities and reject a changed isotope,
 charge or bond order. This panel concerns constitutional isomers only.
 It establishes neither stereoisomer coverage nor physical feasibility.
+
+## Extension through C21
+
+Run the longer study manually on the same pinned build.
+
+```sh
+python3 scripts/alkanes.py --carbons 21 --trials 3
+python3 scripts/labellings.py reports/local/alkanes-21-3
+```
+
+The [enumeration table](https://ntrs.nasa.gov/api/citations/19660004786/downloads/19660004786.pdf#page=35)
+and [OEIS A000602](https://oeis.org/A000602) give 148,284, 366,319 and
+910,726 isomers for C19, C20 and C21. Including the smaller sizes gives
+1,528,776 structures. Two fresh JVMs generated identical TSV streams
+without a collision. Each replay included the original and two shuffled
+builds per skeleton, 4,586,328 builds in total. The [aggregate](../reports/alkanes-21.json)
+records both input and observation hashes. End-to-end time was 23 minutes
+27 seconds on this shared host, including input generation and both runs.
+Keep this larger study opt-in. The scheduled C18 run uses more permutations.
+
+### Counting by degree
+
+Each tree with n vertices has n! / |Aut| distinct labellings.
+For each rooted branch, multiply the children's symmetry counts and
+the factorials of the multiplicities of indistinguishable children.
+At a two-centroid edge multiply by two if the rooted halves coincide.
+
+Independently, a vertex of degree i occurs i−1 times in a Prüfer word of
+length n−2. If dᵢ vertices have degree i, assigning the vertex labels to
+degree classes contributes n! / ∏dᵢ! possibilities. Arranging the word
+contributes (n−2)! / ∏((i−1)!)^dᵢ. Enumerate the profiles with degree at
+most four using d₁ = 2 + d₃ + 2d₄. Count methane separately. This
+calculation uses integer arithmetic throughout.
+
+The [labelled totals](../reports/labellings.json) agreed for all 315
+size and degree profiles. On the C1–C7 subset, replacing a C4 tree with
+a duplicate of the other, omitting a C7 tree, making a node its own
+parent and choosing a terminal root on a four-carbon chain all failed
+after the input digest was recomputed. Profile totals alone cannot rule
+out offsetting errors within a degree class. Retain the distinct tree
+codes and the independent size counts.

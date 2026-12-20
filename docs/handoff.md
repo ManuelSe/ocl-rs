@@ -54,7 +54,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–228, including 25 merged through #213.
+  The local watcher tracks PRs 188–229, including 26 merged through #214.
   All 55 discrepancies remain pending disposition on the unchanged pin.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
   [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)
@@ -69,7 +69,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Linear algebra](linear-algebra-audit.md) and [formulas](formula-audit.md)
   add three findings. [Batch tests](batch-audit.md) exercise 19 inputs
   under 24 schedules and check timeouts and retries.
-  [Alkane identities](alkanes.md) agreed across 103,447 trees and ten builds per tree.
+  [Alkane identities](alkanes.md) agreed across 1,528,776 trees through C21.
+  Two JVMs reproduced all IDs. Independent counting matched 315 degree profiles.
+  The smaller C18 study uses ten builds per tree.
 - All 267 portable methods, 52 traces and 36 pilot responses passed on
   ec326832, 56afe699 and a local build with proposed patches for all 55 findings.
   Each build used the corresponding assertions. See the
@@ -88,7 +90,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 636 explicit public targets, 1,623 measured method or constructor entries,
   90 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 133 inputs and the resource digest. Verify rejects 17 damaged
+  binds 134 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

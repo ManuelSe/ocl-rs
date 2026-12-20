@@ -16,6 +16,7 @@
       "scripts/domain_bench.py": "61428437d68a5da37abd4c4615c050fb9fcace16751fe887470b3ae3915609d1",
       "scripts/ensembles.py": "daf5b9fc2061973d35964c59fb273f16032b81511f8ff6020ee691fcdc4b8e7a",
       "scripts/history.py": "3f30f23f0c87ba18bfbdc77c49cad2a535825c684c3a18bcdae798547e300fff",
+      "scripts/labellings.py": "1a249f18eb9bdd68a16a325225ee25fec9dec6d43ff7f64ea729e3f0548db3b5",
       "scripts/maven.py": "eefa744897c290d4f2d08b4d838a15b77fe8607d381ccde3cdd7b4db2b8ad0ba",
       "scripts/metrics.py": "4db676e096c83853c70e81572afb744cbffbd1f8ff8a7ce5fee62478cd66655c",
       "scripts/mutations.py": "034b41e6c914f00a5b4b5d1dc2c6e83fea2f6bd83ff91961c71ed9b90853356a",
@@ -148,6 +149,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "108879f88c2a541b680a14f29f8e5c736ce2f8639916a8542a7d58aad612db98",
+  "scope": "87454e1092c34bb0185b4bbad6f816e8a21b7683c5d217907d62bd8ed1c5525c",
   "status": "pending-independent-review"
 }
