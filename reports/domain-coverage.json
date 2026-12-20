@@ -42,6 +42,20 @@
         8
       ]
     },
+    "com.actelion.research.calc.VectorSimilarity": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        44,
+        45
+      ],
+      "METHOD": [
+        8,
+        9
+      ]
+    },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
         362,
@@ -334,15 +348,15 @@
     },
     "com.actelion.research.chem.SSSearcherWithIndex": {
       "BRANCH": [
-        47,
+        75,
         178
       ],
       "LINE": [
-        91,
+        140,
         286
       ],
       "METHOD": [
-        15,
+        20,
         41
       ]
     },
@@ -436,25 +450,49 @@
         8
       ],
       "LINE": [
-        36,
+        40,
         40
       ],
       "METHOD": [
-        8,
+        10,
         10
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.Scaling": {
+      "LINE": [
+        20,
+        20
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.Transformation": {
+      "BRANCH": [
+        12,
+        12
+      ],
+      "LINE": [
+        12,
+        15
+      ],
+      "METHOD": [
+        3,
+        3
       ]
     },
     "com.actelion.research.chem.alignment3d.transformation.TransformationSequence": {
       "BRANCH": [
-        20,
+        23,
         24
       ],
       "LINE": [
-        67,
+        73,
         74
       ],
       "METHOD": [
-        12,
+        13,
         13
       ]
     },
@@ -1346,6 +1384,34 @@
       "METHOD": [
         13,
         15
+      ]
+    },
+    "com.actelion.research.util.BitUtils": {
+      "BRANCH": [
+        6,
+        6
+      ],
+      "LINE": [
+        42,
+        43
+      ],
+      "METHOD": [
+        7,
+        8
+      ]
+    },
+    "com.actelion.research.util.datamodel.IntVec": {
+      "BRANCH": [
+        22,
+        257
+      ],
+      "LINE": [
+        84,
+        754
+      ],
+      "METHOD": [
+        20,
+        120
       ]
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {

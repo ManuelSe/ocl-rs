@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [55 pinned findings](upstream-review.md),
+the domain matrix. Review the [60 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -39,7 +39,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 287 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 304 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Thirty-seven [targeted](mutations.md)
   mutants were caught.
@@ -54,8 +54,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–239, including 26 merged through #214.
-  All 55 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–241, including 26 merged through #214.
+  All 60 discrepancies remain pending disposition on the unchanged pin.
+- [Transformation sequences](transform-panel.md) and [bit vectors](bitvector-panel.md)
+  add five findings. The [combined replay](upstream-review.md#transformation-and-bit-vector-replays)
+  passed all 303 portable tests with corrected expectations.
 - [Ring topology](ring-panel.md) covers 968 builds. [Cartesian tests](coordinates.md)
   cover all 52 declared callables. The [MMFF panel](mmff-panel.md) includes
   9,900 bond keys and 18 directed water pairs. All 286 portable tests passed
@@ -79,7 +82,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Two JVMs reproduced all IDs. Independent counting matched 315 degree profiles.
   The smaller C18 study uses ten builds per tree.
 - All 267 portable methods, 52 traces and 36 pilot responses passed on
-  ec326832, 56afe699, 45b1a43f and a local build with proposed patches for all 55 findings.
+  ec326832, 56afe699, 45b1a43f and a local build with proposed patches for the first 55 findings.
   Each build used the corresponding assertions. See the
   [queue](upstream-review.md) for expectations and current status.
 - [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
@@ -94,9 +97,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 731 explicit public targets, 1,679 measured method or constructor entries,
-  92 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 138 inputs and the resource digest. Verify rejects 17 damaged
+- 791 explicit public targets, 1,730 measured method or constructor entries,
+  97 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 142 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -106,7 +109,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   passed both jobs at 6b9485c. The [232-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50673857884)
   passed both jobs at 9f0473c. The [246-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50675239537)
   passed both jobs at 115a009. Both [268-test jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/50676673715)
-  passed at 74a64d1. No signed scientific exceptions,
+  passed at 74a64d1. Both jobs also passed at
+  [f336ed0](https://github.com/ManuelSe/ocl-rs/actions/runs/50679804426)
+  and [9568a38](https://github.com/ManuelSe/ocl-rs/actions/runs/50680146070).
+  Eight hosted reports matched local bytes at 9568a38. The earlier
+  mechanics variation recurred at f336ed0. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

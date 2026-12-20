@@ -81,6 +81,7 @@
       "AtomTypeAuditTest",
       "AxialTest",
       "BatchAuditTest",
+      "BitVectorAuditTest",
       "BridgeTest",
       "CanonicalOrbitTest",
       "CatalystTest",
@@ -113,6 +114,7 @@
       "RingPanelTest",
       "RingStateTest",
       "Runner",
+      "ScaleAuditTest",
       "SearchReactionTest",
       "ShapeAlignmentAuditTest",
       "ShapeTest",
@@ -120,7 +122,9 @@
       "StandardizationAuditTest",
       "StateTrace",
       "StereoIdentityTest",
-      "SubstructureAuditTest"
+      "SubstructureAuditTest",
+      "TransformAuditTest",
+      "VectorSimilarityAuditTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

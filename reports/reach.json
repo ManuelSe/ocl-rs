@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 31,
-      "entered": 45,
-      "explicit": 31,
+      "both": 36,
+      "entered": 50,
+      "explicit": 36,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 270,
-      "entered": 540,
-      "explicit": 270,
+      "both": 278,
+      "entered": 545,
+      "explicit": 278,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -134,9 +134,9 @@
       "public": 36
     },
     "com.actelion.research.chem.alignment3d.transformation": {
-      "both": 19,
-      "entered": 44,
-      "explicit": 19,
+      "both": 37,
+      "entered": 51,
+      "explicit": 40,
       "public": 62
     },
     "com.actelion.research.chem.chemicalspaces": {
@@ -194,9 +194,9 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 49,
-      "entered": 59,
-      "explicit": 53,
+      "both": 55,
+      "entered": 68,
+      "explicit": 59,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 0,
-      "entered": 43,
-      "explicit": 0,
+      "both": 5,
+      "entered": 50,
+      "explicit": 5,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -584,9 +584,9 @@
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 15,
+      "entered": 18,
+      "explicit": 15,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 715,
-    "entered": 1679,
-    "explicit": 731,
+    "both": 772,
+    "entered": 1730,
+    "explicit": 791,
     "public": 10268
   }
 }

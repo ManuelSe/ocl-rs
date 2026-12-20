@@ -568,5 +568,55 @@
     "evidence": "docs/formula-audit.md",
     "observed": "The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value.",
     "expected": "Each deuterium should contribute 2.014102 Da when rounded to six decimal places."
+  },
+  {
+    "id": "transform-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformAuditTest.standaloneEncoding",
+    "control": "TransformAuditTest.payloadControl",
+    "evidence": "docs/transform-panel.md",
+    "observed": "Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode().",
+    "expected": "All three standalone transformations should decode and re-encode unchanged."
+  },
+  {
+    "id": "transform-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformAuditTest.emptyEncoding",
+    "control": "TransformAuditTest.nestedControl",
+    "evidence": "docs/transform-panel.md",
+    "observed": "An empty sequence is encoded as a single closing brace. A subsequent translation in a nested sequence is lost on decoding.",
+    "expected": "An empty sequence should encode as {} and leave subsequent operations intact."
+  },
+  {
+    "id": "transform-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformAuditTest.nonUnitRotor",
+    "control": "TransformAuditTest.unitRotorControl",
+    "evidence": "docs/transform-panel.md",
+    "observed": "A sequence constructed from quaternion (2,0,0,0) divides coordinates by four. The quarter turn (1,0,0,1) also changes direction incorrectly.",
+    "expected": "Nonzero scalar multiples of a unit rotor should preserve the same rotation, as before 4ddba5af."
+  },
+  {
+    "id": "bit-index-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BitVectorAuditTest.negativeOffset",
+    "control": "BitVectorAuditTest.boundsControl",
+    "evidence": "docs/bitvector-panel.md",
+    "observed": "BitUtils and IntVec both accept negative bit indices. Writing to −1 changes bit 31, and reading −32 throws.",
+    "expected": "Reject negative offsets before indexing, including −1 and Integer.MIN_VALUE."
+  },
+  {
+    "id": "similarity-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VectorSimilarityAuditTest.countOverflow",
+    "control": "VectorSimilarityAuditTest.countControl",
+    "evidence": "docs/bitvector-panel.md",
+    "observed": "The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN.",
+    "expected": "The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1."
   }
 ]

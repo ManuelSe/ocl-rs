@@ -177,6 +177,21 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "alignment3d.transformation.Scaling alignment3d.transformation.Transformation".split()
+)
+
+
+read_scope.update(
+    {
+        "com.actelion.research.util.BitUtils",
+        "com.actelion.research.util.datamodel.IntVec",
+        "com.actelion.research.calc.VectorSimilarity",
+    }
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -265,8 +280,13 @@ def check_tests(cases):
             "linear-001",
             "formula-001",
             "formula-002",
+            "transform-001",
+            "transform-002",
+            "transform-003",
+            "bit-index-001",
+            "similarity-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 55,
+        and len(deviations) == len(gate["unresolved"]) == 60,
         "review discrepancy registry",
     )
     for d in deviations:

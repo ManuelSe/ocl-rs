@@ -31,25 +31,41 @@ results. Several domains share classes, including StereoMolecule in graph.
 No classification here is an approved exclusion or an equivalence judgment.
 Grouping by owner cannot replace case-level evidence of behavior.
 
+## Dependency group review
+
+The components section of the [scope report](../reports/scope.json) uses
+the same declaration rows and measured entries. For every group with at
+least one public method or constructor, require both a resolved call and
+a JaCoCo hit on each such member before listing it in allCalledAndEntered.
+The two signals can come from different tests. This is a guide to the
+next review, without any claim of behavioral completeness.
+
+Count each transitive prerequisite once even when several paths reach
+it. Report how many lack the same overlap. Dependencies without public
+callables still require review. Check the order, edges and declared
+call counts against the inventory. Tests cover shared dependencies,
+invalid order, cycles, missing or duplicate edges, stale counts and
+field-only groups.
+
 ## Measured on the pinned build
 
 <!-- table -->
 | Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
 |---|---:|---:|---:|---:|---:|---:|
-| Coordinates | 657 | 133 | 392 | 132 | 5,788 / 9,525 | 3,240 / 5,867 |
+| Coordinates | 657 | 154 | 399 | 150 | 5,818 / 9,525 | 3,251 / 5,867 |
 | Depiction | 143 | 6 | 30 | 6 | 816 / 2,450 | 398 / 1,513 |
 | Docking | 243 | 14 | 38 | 14 | 899 / 3,265 | 350 / 1,558 |
 | Formats | 614 | 75 | 157 | 75 | 3,479 / 10,688 | 2,376 / 8,525 |
 | Graph | 575 | 145 | 287 | 145 | 3,244 / 8,400 | 2,716 / 7,611 |
 | Identity | 101 | 15 | 55 | 15 | 2,722 / 4,584 | 2,131 / 3,872 |
 | Interface | 1,792 | 1 | 13 | 1 | 30 / 13,901 | 7 / 7,307 |
-| Math | 2,015 | 31 | 46 | 31 | 495 / 18,603 | 331 / 9,863 |
-| Mechanics | 289 | 81 | 208 | 76 | 1,736 / 2,919 | 843 / 2,233 |
-| Models | 1,498 | 110 | 130 | 106 | 1,263 / 14,651 | 702 / 7,856 |
+| Math | 2,015 | 36 | 51 | 36 | 539 / 18,603 | 339 / 9,863 |
+| Mechanics | 289 | 81 | 208 | 76 | 1,738 / 2,919 | 845 / 2,233 |
+| Models | 1,498 | 116 | 139 | 112 | 1,283 / 14,651 | 721 / 7,856 |
 | Reactions | 292 | 35 | 46 | 35 | 599 / 8,574 | 399 / 6,922 |
-| Search | 402 | 17 | 28 | 17 | 834 / 5,840 | 609 / 3,244 |
+| Search | 402 | 25 | 33 | 25 | 883 / 5,840 | 637 / 3,244 |
 | Shape | 425 | 68 | 200 | 62 | 1,665 / 3,389 | 479 / 1,133 |
-| Support | 1,222 | 0 | 49 | 0 | 497 / 10,015 | 168 / 4,396 |
+| Support | 1,222 | 20 | 74 | 20 | 640 / 10,015 | 202 / 4,396 |
 
 Two successive coverage runs differed by two mechanics lines and two
 branches. The table records the later run. Public entries and assertions

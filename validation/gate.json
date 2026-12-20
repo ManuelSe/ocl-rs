@@ -58,7 +58,12 @@
     "atomtype-001",
     "linear-001",
     "formula-001",
-    "formula-002"
+    "formula-002",
+    "transform-001",
+    "transform-002",
+    "transform-003",
+    "bit-index-001",
+    "similarity-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

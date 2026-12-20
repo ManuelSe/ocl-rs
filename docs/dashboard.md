@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 55 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 60 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,8 @@
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
 | [Cartesian vectors](coordinates.md) | 52 public callables, rotations, signed torsion, formats and RMSD | Singular inputs and scale dependence |
+| [Transformations](transform-panel.md) | 8 methods, nested and standalone serialization, scaled quaternions | transform-001 through transform-003 |
+| [Bit vectors and counts](bitvector-panel.md) | 512 bits, 4,096 ordered similarities, 100 small count pairs | bit-index-001, similarity-001 |
 | [MMFF table and pair checks](mmff-panel.md) | 9,900 bond keys, 18 directed water pairs, variant controls | Parameter provenance and physical accuracy |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
 | [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
@@ -48,7 +50,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 287 JUnit methods include eight Bootstrap tests. Additional shared data
+The 304 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -67,20 +69,26 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
+The [component analysis](scope.md#dependency-group-review) found 155 groups with
+at least one measured entry. Ten have explicit calls and measured entries
+for every public callable. Eleven have no public callable declarations.
+Coordinates is the only one of the ten without a prerequisite missing
+this overlap. Independent review remains open.
+
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 731 of 13,582 public
-declarations, leaving 12,851 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 791 of 13,582 public
+declarations, leaving 12,791 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 92
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 97
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,679 were entered](../reports/reach.json)
-(16.4%), 731 were explicitly called (7.1%) and 715 were both entered and explicitly called. 16 targets without a measured entry
+Of 10,268 public methods and constructors, [1,730 were entered](../reports/reach.json)
+(16.8%), 791 were explicitly called (7.7%) and 772 were both entered and explicitly called. 19 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -90,8 +98,10 @@ is made from internal execution.
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
+| LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
 | SingularValueDecomposition | 249 / 279 | 182 / 235 |
+| VectorSimilarity | 44 / 45 | 8 / 8 |
 | AbstractDepictor | 631 / 1551 | 362 / 1086 |
 | AtomFunctionAnalyzer | 149 / 354 | 140 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
@@ -113,15 +123,17 @@ is made from internal execution.
 | MolfileV3Creator | 201 / 315 | 139 / 259 |
 | RingCollection | 339 / 435 | 282 / 400 |
 | SSSearcher | 743 / 899 | 562 / 822 |
-| SSSearcherWithIndex | 91 / 286 | 47 / 178 |
+| SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 454 / 820 | 425 / 814 |
 | StereoMolecule | 141 / 238 | 112 / 230 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |
-| Rotation | 36 / 40 | 7 / 8 |
-| TransformationSequence | 67 / 74 | 20 / 24 |
+| Rotation | 40 / 40 | 7 / 8 |
+| Scaling | 20 / 20 | 0 / 0 |
+| Transformation | 12 / 15 | 12 / 12 |
+| TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
 | BondAngleSet | 147 / 265 | 127 / 211 |
 | BondRotationHelper | 116 / 206 | 54 / 126 |
@@ -187,6 +199,8 @@ is made from internal execution.
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
 | Reaction | 215 / 357 | 148 / 296 |
 | ReactionEncoder | 297 / 410 | 209 / 358 |
+| BitUtils | 42 / 43 | 6 / 6 |
+| IntVec | 84 / 754 | 22 / 257 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
 | RotatableBond | 97 / 206 | 56 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |

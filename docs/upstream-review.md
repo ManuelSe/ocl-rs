@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [55 characterizations](../validation/deviations/open.json) remain
+All [60 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -56,18 +56,23 @@ be reviewed when its result changes.
 | standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · [PR 229](https://github.com/Actelion/openchemlib/pull/229) open |
 | standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) open |
 | standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · [PR 227](https://github.com/Actelion/openchemlib/pull/227) open |
-
-## Documentation only
-
-| ID | Observation | Follow-up |
-|---|---|---|
-| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
 | alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · [PR 235](https://github.com/Actelion/openchemlib/pull/235) open |
 | alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · [PR 234](https://github.com/Actelion/openchemlib/pull/234) open |
 | atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · [PR 236](https://github.com/Actelion/openchemlib/pull/236) open |
 | linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · [PR 237](https://github.com/Actelion/openchemlib/pull/237) open |
 | formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · [PR 239](https://github.com/Actelion/openchemlib/pull/239) open |
 | formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · [PR 238](https://github.com/Actelion/openchemlib/pull/238) open |
+| transform-001 | Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode(). All three standalone transformations should decode and re-encode unchanged. | [Controls](transform-panel.md) · local review |
+| transform-002 | An empty sequence is encoded as a single closing brace. A subsequent translation in a nested sequence is lost on decoding. An empty sequence should encode as {} and leave subsequent operations intact. | [Controls](transform-panel.md) · local review |
+| transform-003 | A sequence constructed from quaternion (2,0,0,0) divides coordinates by four. The quarter turn (1,0,0,1) also changes direction incorrectly. Nonzero scalar multiples of a unit rotor should preserve the same rotation, as before 4ddba5af. | [Controls](transform-panel.md) · local review |
+| bit-index-001 | BitUtils and IntVec both accept negative bit indices. Writing to −1 changes bit 31, and reading −32 throws. Reject negative offsets before indexing, including −1 and Integer.MIN_VALUE. | [Controls](bitvector-panel.md) · [PR 240](https://github.com/Actelion/openchemlib/pull/240) open |
+| similarity-001 | The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN. The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1. | [Controls](bitvector-panel.md) · [PR 241](https://github.com/Actelion/openchemlib/pull/241) open |
+
+## Documentation only
+
+| ID | Observation | Follow-up |
+|---|---|---|
+| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
 
 ## Additional upstream check
 
@@ -194,7 +199,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–239 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–241 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
@@ -228,7 +233,7 @@ JavaFX dependencies.
 
 ## Submitted patches through PR 239
 
-All 52 review cards have been submitted. The 32 approvals for PRs 208–239
+All 52 cards at this checkpoint were submitted. The 32 approvals for PRs 208–239
 matched the remote head commits, titles, bodies and changed files. The
 combined tree from PR 235 plus the four remaining approved changes
 built locally with JAR SHA-256
@@ -238,3 +243,29 @@ All 267 portable tests passed with corrected expectations. The original
 for [PR 238](https://github.com/Actelion/openchemlib/actions/runs/50678612463)
 and [PR 239](https://github.com/Actelion/openchemlib/actions/runs/50678944812)
 encountered HTTP 429 while resolving JavaFX from Maven Central.
+
+## Transformation and bit-vector replays
+
+The [transformation](transform-panel.md) and [bit-vector](bitvector-panel.md)
+panels add five independent fixes. The local build containing the submitted
+changes through PR 239 plus these five patches has JAR SHA-256
+`136b809873adcb40c7fb23d7703125482a11ea033cac9e7f2f6bd78c64865c93`.
+All 303 portable methods passed with the corresponding assertions.
+The 52 traces and 36 pilot payloads matched their provisional records.
+
+[ScaleAuditTest](../validation/java/src/test/java/ScaleAuditTest.java)
+replays Java Random seed 318004. Each of 4,096 trials draws four integer
+components from −50 through 50, then two counts from 1 through 1,000,000.
+No sampled quaternion was zero. Compute the Hamilton product q p q*
+for p = (0,3,4,−2) before dividing by the squared norm. At this scale
+intermediate products are exact. The 1e−13 component threshold allows
+rounding during normalization and matrix multiplication on coordinates
+of magnitude below 6. Compare one-dimensional Tanimoto using exact
+long products with one binary64 division. No product exceeds 10¹².
+
+All 4,096 rotations and 4,089 similarities disagreed on the pin and on
+the joint build through PR 239. These are counts for these generated
+inputs only. The five changes together yielded zero disagreements,
+with maximum rotation error 2.67e−15 or less. Counts are secondary to
+the minimal regression witnesses. They do not identify every failing
+input and cannot establish equivalence on their own.

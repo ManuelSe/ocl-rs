@@ -309,3 +309,14 @@ cycles from paths and the cycle space before consulting the helpers.
 For MMFF read source table keys independently of OCL and differentiate
 the buffered water-pair terms at the specified separation. These checks
 establish implementation properties within the tested regimes.
+
+## 2026-12-20 · Dependency groups and scaling controls
+
+Keep the component evidence under the same recomputed scope digest.
+A group with no public callable signatures receives no blanket credit.
+Count both an explicit call and observed execution for each signature,
+without treating the aggregate intersection as case-level attribution.
+List missing dependency overlap transitively. Separate nonnegative
+count similarity from bit-set similarity and check rotation scale
+invariance against quaternion multiplication. See the [comparison
+build](upstream-review.md#transformation-and-bit-vector-replays).
