@@ -188,7 +188,11 @@ def tests(agent=None):
     metrics.check_tests(cases)
     write(
         local / "junit.json",
-        {"passed": sorted(c.get("name") for c in cases), "skipped": 0, "jar": sha(jar)},
+        {
+            "passed": sorted(c.get("classname") + "." + c.get("name") for c in cases),
+            "skipped": 0,
+            "jar": sha(jar),
+        },
     )
     print("JUnit", len(cases))
     checks.contracts()

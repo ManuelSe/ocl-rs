@@ -31,7 +31,16 @@
     "interaction-002",
     "smiles-001",
     "smiles-002",
-    "smiles-003"
+    "smiles-003",
+    "alignment-001",
+    "alignment-002",
+    "alignment-003",
+    "pdb-001",
+    "pdb-002",
+    "pdb-003",
+    "pdb-004",
+    "prediction-001",
+    "prediction-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

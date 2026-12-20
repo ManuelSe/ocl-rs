@@ -121,6 +121,9 @@ def main():
     )
     write(folder / "summary.json", result)
     print(len(rows), counts)
+    from nci_validation import validate
+
+    validate(path, rows, failures, first)
     current = read(folder / "summary.json")
     prior = read("reports/nci.json")
     for key in (

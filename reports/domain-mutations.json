@@ -2,39 +2,118 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "killed": [
     {
+      "assertion": "assertEquals( determinant(rear, front, axis)",
       "mutated": "a12e6d211ee03fb6275c94870dfcd8fe2b21c69eddf7d81ac659e95f0768d218",
       "owner": "conf/Conformer",
       "test": "EnsembleTest.coordinateControls"
     },
     {
+      "assertion": "assertEquals(-delta, t.getPartial(kind,i,j)",
       "mutated": "b9646fd97d1e8fbf86164f32167ee229e35b953ccbcf710fda76c95932c48c26",
       "owner": "forcefield/mmff/table/Charge",
       "test": "ParameterTest.exhaustiveBondChargeLookup"
     },
     {
+      "assertion": "assertEquals( numeric, g[i],",
       "mutated": "9b97d64f30ce9e8baadd352bbbe0eac6b3d8c9cf1d3b170fcf2e891264c2608a",
       "owner": "forcefield/mmff/BondStretch",
       "test": "MechanicsTest.individualEnergyTerms"
     },
     {
+      "assertion": "assertEquals(values[i], evaluate(term, r, grad)",
       "mutated": "8303fb7a8a841442339588d925e513a9ca20ee520f1e9f0c4bc83b4115521c1b",
       "owner": "docking/scoring/plp/PLPTerm",
       "test": "DockingTest.piecewiseScoreAndLigandGradient"
     },
     {
+      "assertion": "assertEquals(expected, result, expected * 1.27e-5",
       "mutated": "563ee60dfaf2e09bed282e97fdd1cded81e34b2be0fe51ff4092b5fd7ac37b25",
       "owner": "phesa/Gaussian3D",
       "test": "ShapeTest.independentProductIntegral"
     },
     {
+      "assertion": "assertEquals(bits.get(i), (words[i / 64]",
       "mutated": "06632adc8bbbf7654a86264f7d2a1e6056fcb0681220869164bfe2d1f97f4c7a",
       "owner": "SSSearcherWithIndex",
       "test": "FingerprintTest.keyOrderAndTraversal"
     },
     {
+      "assertion": "assertEquals(angle, angles.getAngle(a,",
       "mutated": "36f96594d03c8a5de0bfb455b6b7b45b3102575ebb040d30775285f850c3a7dd",
       "owner": "conf/BondAngleSet",
       "test": "BridgeTest.unminimizedBridgeheads"
+    },
+    {
+      "assertion": "assertEquals(c.counts[i], s.findFragmentInMolecule(",
+      "mutated": "172414f7171c2e37039c026bd5aecb6f2a0045db6d4caa8379f5814fe739e88c",
+      "owner": "SSSearcher",
+      "test": "SearchReactionTest.countModesAndEmbeddings"
+    },
+    {
+      "assertion": "assertArrayEquals(e.center,",
+      "mutated": "fce7dd6192b8b2cc8bd239f227853c7fb97e24eef64742f00045cdcdcf585662",
+      "owner": "reaction/Reaction",
+      "test": "SearchReactionTest.mappedRoundTripAndLostMappingControl"
+    },
+    {
+      "assertion": "assertEquals(0, t.setMolecule(Runner.parse(\"CC(C)(C)O\")",
+      "mutated": "7ede775699ed450219c81d27485989ccf42ee41e56c5c92bcb16a74fc400c9ac",
+      "owner": "reaction/Transformer",
+      "test": "SearchReactionTest.bondTransformationAndValenceGuard"
+    },
+    {
+      "assertion": "assertEquals(i == 0 ? \"\u03b2\" : null, reader.getFieldData(\"label\"))",
+      "mutated": "8ef2c100d9da353701dee90559b9aeedfa37b0da3e96ce226d3513ddee020fce",
+      "owner": "io/RDFileParser",
+      "test": "ReactionFileTest.rdFieldsStayWithTheirRecord"
+    },
+    {
+      "assertion": "assertArrayEquals( c.atoms[i],",
+      "mutated": "f6a619c492ca15f09125c730077cccfa30da7f7a65998614721c74b6f972dfb0",
+      "owner": "MolfileParser",
+      "test": "FormatTest.handDrawnSalt"
+    },
+    {
+      "assertion": "assertEquals(List.of(\"13\", \"C\", \"O\"),",
+      "mutated": "fdb155111eb258b6b741d9498d582cc7322323dea4870a4dafcbf1cc9e57c84e",
+      "owner": "AbstractDepictor",
+      "test": "DepictionTest.isotopeAndHydrogen"
+    },
+    {
+      "assertion": "assertFalse(free.isBINAPChiralityBond(",
+      "mutated": "677a297113ec192d646a25edbff003988e1aaaab349653b9bde19ba06f6a3f16",
+      "owner": "ExtendedMolecule",
+      "test": "AxialTest.stericEligibilityAndSymmetry"
+    },
+    {
+      "assertion": "assertEquals(1.5, rmsd(points(\"CO\",",
+      "mutated": "8543bd26cee75f88af729d6de8f10223f7e40739111f28ef6b5b0cee06f6923a",
+      "owner": "conf/SymmetryCorrectedRMSDCalculator",
+      "test": "DockingTest.assignmentCorrectsPermutationButPreservesPoseAndType"
+    },
+    {
+      "assertion": "assertEquals(0f, h.getSimilarity(new int[] {0, 1},",
+      "mutated": "350b0b3efae8d937a52b330976f9cbef2b2f7bb297f3459c0cc12170f333098c",
+      "owner": "descriptor/DescriptorHandlerIntVector",
+      "test": "DescriptorAuditTest.countControl"
+    },
+    {
+      "assertion": "assertEquals(expected, observed);",
+      "mutated": "e0637eafe808b83cebb4a5b655ed817ca48d63c00427f7fc804572dabeeb7b79",
+      "owner": "descriptor/DescriptorHandlerSkeletonSpheres",
+      "test": "DescriptorAuditTest.sphereCountsFromGraphDistances"
+    },
+    {
+      "assertion": "assertEquals(expected, calc.getPolarSurfaceArea(),",
+      "mutated": "7d1f0a7d3d32e23c65e5fcd4bb986b55c9748363951774ed1a061e2290037660",
+      "owner": "prediction/PolarSurfaceAreaPredictor",
+      "test": "PredictionAuditTest.neutralPropertyPanel"
+    },
+    {
+      "assertion": "assertEquals(center * 0.8 * 0.6,",
+      "mutated": "6440ad924fa351c8a02eb2c7c344da8f894ca92a28d6ec7127b8ad5551f93d70",
+      "owner": "prediction/DrugScoreCalculator",
+      "test": "PredictionAuditTest.scoreAndValuationBoundaries"
     }
   ]
 }

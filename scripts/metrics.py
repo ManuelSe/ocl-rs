@@ -103,6 +103,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "alignment3d.KabschAlignment alignment3d.transformation.Quaternion alignment3d.transformation.TransformationSequence alignment3d.transformation.Rotation alignment3d.transformation.Translation prediction.PropertyCalculator prediction.MolecularPropertyHelper prediction.PolarSurfaceAreaPredictor prediction.TotalSurfaceAreaPredictor prediction.DrugScoreCalculator prediction.DruglikenessPredictor prediction.DruglikenessPredictorWithIndex prediction.GlobularityCalculator prediction.ParameterizedStringList io.pdb.calc.AminoAcids io.pdb.parser.AtomRecord io.pdb.parser.PDBFileEntry io.pdb.parser.PDBFileParser io.pdb.parser.ProteinSynthesizer io.pdb.parser.Residue io.pdb.parser.StructureAssembler".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -164,8 +170,17 @@ def check_tests(cases):
             "smiles-001",
             "smiles-002",
             "smiles-003",
+            "alignment-001",
+            "alignment-002",
+            "alignment-003",
+            "pdb-001",
+            "pdb-002",
+            "pdb-003",
+            "pdb-004",
+            "prediction-001",
+            "prediction-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 28,
+        and len(deviations) == len(gate["unresolved"]) == 37,
         "review discrepancy registry",
     )
     for d in deviations:

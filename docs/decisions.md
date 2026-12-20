@@ -184,3 +184,11 @@ and reproducible examples. Only explicit user approval of the exact revision
 and text authorizes submission by the local review service. Space submissions
 by at least 60 seconds. Track returned numbers in the local merge watcher.
 Record upstream decisions separately from validation sign-off.
+
+## 2026-12-20 · Evidence identity and validation order
+
+Bind the JUnit record to the exact class and method pair and the JAR
+actually inspected. Check the full method map and reject a missing,
+duplicated or substituted result. Keep parser success, toolkit sanitization
+and Java validation separate. The [seeded NCI checks](chains.md) retain
+order and the first validation failure even if more than one rule applies.

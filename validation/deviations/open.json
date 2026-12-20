@@ -298,5 +298,95 @@
     "evidence": "docs/smiles-audit.md",
     "observed": "A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two.",
     "expected": "The writer's existing unit-charge approximation must emit one sign."
+  },
+  {
+    "id": "alignment-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AlignmentAuditTest.unmappedCentroid",
+    "control": "AlignmentAuditTest.mappedFitControl",
+    "evidence": "docs/alignment-audit.md",
+    "observed": "One extra unmapped point shifts four already matching atoms by 1 Å.",
+    "expected": "The mapped RMSD should remain zero when an unmapped point is added."
+  },
+  {
+    "id": "alignment-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AlignmentAuditTest.overwrittenQuaternion",
+    "control": "AlignmentAuditTest.compositionControl",
+    "evidence": "docs/alignment-audit.md",
+    "observed": "Multiplying the identity by a 90° rotation gives squared norm 0.75.",
+    "expected": "The unit rotation should be unchanged by the identity."
+  },
+  {
+    "id": "alignment-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AlignmentAuditTest.oddHalfTurnsLost",
+    "control": "AlignmentAuditTest.signedAxisAndSequenceRoundTrip",
+    "evidence": "docs/alignment-audit.md",
+    "observed": "A 270° rotation around positive z sends the unit x vector to positive y.",
+    "expected": "A 270° rotation should send the unit x vector to negative y."
+  },
+  {
+    "id": "pdb-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAuditTest.terminalOxygen",
+    "control": "PdbAuditTest.backboneControl",
+    "evidence": "docs/pdb-audit.md",
+    "observed": "Both oxygen atoms in terminal glycine receive the name, serial and coordinates of O.",
+    "expected": "The single-bonded oxygen should use the supplied OXT record."
+  },
+  {
+    "id": "pdb-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAuditTest.partialAlternate",
+    "control": "PdbAuditTest.alternateControl",
+    "evidence": "docs/pdb-audit.md",
+    "observed": "Methanol with a shared carbon and alternate oxygen positions is reduced to carbon alone.",
+    "expected": "One oxygen position and the shared carbon should both be retained."
+  },
+  {
+    "id": "pdb-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAuditTest.cysteineTemplate",
+    "control": "PdbAuditTest.templateControl",
+    "evidence": "docs/pdb-audit.md",
+    "observed": "Cysteine lookup returns null and the peptide link after cysteine is missing in Cys–Gly.",
+    "expected": "The template should resolve for all three spellings and preserve SG, OXT and backbone connectivity."
+  },
+  {
+    "id": "pdb-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAuditTest.ligandOnly",
+    "control": "PdbAuditTest.ligandInput",
+    "evidence": "docs/pdb-audit.md",
+    "observed": "Extraction throws NoSuchElementException when only ligand or water records are present.",
+    "expected": "Ligand and water groups should be returned without requiring a protein."
+  },
+  {
+    "id": "prediction-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PredictionAuditTest.staleDrugDetails",
+    "control": "PredictionAuditTest.freshDrugDetails",
+    "evidence": "docs/prediction-audit.md",
+    "observed": "A reused predictor returns the previous molecule’s fragment details after a no-match result or cancellation.",
+    "expected": "No previous fragments should be returned when the latest calculation has no details."
+  },
+  {
+    "id": "prediction-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PredictionAuditTest.zeroExtent",
+    "control": "PredictionAuditTest.finiteExtent",
+    "evidence": "docs/prediction-audit.md",
+    "observed": "A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness.",
+    "expected": "The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness."
   }
 ]

@@ -2,15 +2,15 @@
   "classes": {
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        48,
+        73,
         900
       ],
       "LINE": [
-        96,
+        145,
         1661
       ],
       "METHOD": [
-        24,
+        29,
         207
       ]
     },
@@ -30,11 +30,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1424,
+        1432,
         2220
       ],
       "LINE": [
-        1735,
+        1739,
         2388
       ],
       "METHOD": [
@@ -58,15 +58,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        911,
+        1017,
         2043
       ],
       "LINE": [
-        1004,
+        1125,
         1911
       ],
       "METHOD": [
-        94,
+        102,
         142
       ]
     },
@@ -82,15 +82,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        220,
+        225,
         820
       ],
       "LINE": [
-        359,
+        367,
         1231
       ],
       "METHOD": [
-        16,
+        18,
         38
       ]
     },
@@ -110,15 +110,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        490,
+        506,
         1417
       ],
       "LINE": [
-        757,
+        772,
         1667
       ],
       "METHOD": [
-        151,
+        152,
         232
       ]
     },
@@ -166,11 +166,11 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        268,
+        281,
         400
       ],
       "LINE": [
-        328,
+        335,
         435
       ],
       "METHOD": [
@@ -180,15 +180,15 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        424,
+        440,
         822
       ],
       "LINE": [
-        582,
+        602,
         899
       ],
       "METHOD": [
-        32,
+        33,
         42
       ]
     },
@@ -208,11 +208,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        407,
+        411,
         814
       ],
       "LINE": [
-        434,
+        438,
         820
       ],
       "METHOD": [
@@ -232,6 +232,72 @@
       "METHOD": [
         18,
         28
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.KabschAlignment": {
+      "BRANCH": [
+        17,
+        18
+      ],
+      "LINE": [
+        61,
+        61
+      ],
+      "METHOD": [
+        12,
+        12
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.Quaternion": {
+      "BRANCH": [
+        4,
+        12
+      ],
+      "LINE": [
+        59,
+        94
+      ],
+      "METHOD": [
+        10,
+        16
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.Rotation": {
+      "BRANCH": [
+        7,
+        8
+      ],
+      "LINE": [
+        35,
+        40
+      ],
+      "METHOD": [
+        7,
+        10
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.TransformationSequence": {
+      "BRANCH": [
+        16,
+        24
+      ],
+      "LINE": [
+        59,
+        74
+      ],
+      "METHOD": [
+        10,
+        13
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.Translation": {
+      "LINE": [
+        21,
+        29
+      ],
+      "METHOD": [
+        5,
+        7
       ]
     },
     "com.actelion.research.chem.conf.BondAngleSet": {
@@ -558,11 +624,11 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        48,
+        52,
         196
       ],
       "LINE": [
-        66,
+        67,
         175
       ],
       "METHOD": [
@@ -640,6 +706,100 @@
         20
       ]
     },
+    "com.actelion.research.chem.io.pdb.calc.AminoAcids": {
+      "BRANCH": [
+        23,
+        36
+      ],
+      "LINE": [
+        45,
+        64
+      ],
+      "METHOD": [
+        5,
+        6
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.AtomRecord": {
+      "LINE": [
+        40,
+        50
+      ],
+      "METHOD": [
+        21,
+        26
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.PDBFileEntry": {
+      "BRANCH": [
+        3,
+        18
+      ],
+      "LINE": [
+        21,
+        221
+      ],
+      "METHOD": [
+        10,
+        112
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.PDBFileParser": {
+      "BRANCH": [
+        66,
+        148
+      ],
+      "LINE": [
+        118,
+        301
+      ],
+      "METHOD": [
+        4,
+        9
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.ProteinSynthesizer": {
+      "BRANCH": [
+        22,
+        28
+      ],
+      "LINE": [
+        35,
+        35
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.Residue": {
+      "BRANCH": [
+        23,
+        24
+      ],
+      "LINE": [
+        59,
+        71
+      ],
+      "METHOD": [
+        10,
+        11
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.StructureAssembler": {
+      "BRANCH": [
+        129,
+        266
+      ],
+      "LINE": [
+        225,
+        318
+      ],
+      "METHOD": [
+        16,
+        20
+      ]
+    },
     "com.actelion.research.chem.phesa.DescriptorHandlerShape": {
       "BRANCH": [
         16,
@@ -684,11 +844,39 @@
     },
     "com.actelion.research.chem.prediction.CLogPPredictor": {
       "BRANCH": [
-        10,
+        16,
         26
       ],
       "LINE": [
-        29,
+        46,
+        57
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.prediction.DrugScoreCalculator": {
+      "BRANCH": [
+        7,
+        8
+      ],
+      "LINE": [
+        11,
+        12
+      ],
+      "METHOD": [
+        1,
+        2
+      ]
+    },
+    "com.actelion.research.chem.prediction.DruglikenessPredictor": {
+      "BRANCH": [
+        13,
+        24
+      ],
+      "LINE": [
+        38,
         57
       ],
       "METHOD": [
@@ -696,9 +884,89 @@
         5
       ]
     },
+    "com.actelion.research.chem.prediction.DruglikenessPredictorWithIndex": {
+      "BRANCH": [
+        13,
+        18
+      ],
+      "LINE": [
+        31,
+        36
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.prediction.GlobularityCalculator": {
+      "BRANCH": [
+        25,
+        30
+      ],
+      "LINE": [
+        54,
+        61
+      ],
+      "METHOD": [
+        2,
+        4
+      ]
+    },
+    "com.actelion.research.chem.prediction.MolecularPropertyHelper": {
+      "BRANCH": [
+        53,
+        76
+      ],
+      "LINE": [
+        52,
+        79
+      ],
+      "METHOD": [
+        14,
+        22
+      ]
+    },
+    "com.actelion.research.chem.prediction.ParameterizedStringList": {
+      "LINE": [
+        8,
+        8
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.prediction.PolarSurfaceAreaPredictor": {
+      "BRANCH": [
+        67,
+        146
+      ],
+      "LINE": [
+        77,
+        137
+      ],
+      "METHOD": [
+        7,
+        9
+      ]
+    },
+    "com.actelion.research.chem.prediction.PropertyCalculator": {
+      "BRANCH": [
+        14,
+        14
+      ],
+      "LINE": [
+        19,
+        26
+      ],
+      "METHOD": [
+        7,
+        11
+      ]
+    },
     "com.actelion.research.chem.prediction.SolubilityPredictor": {
       "BRANCH": [
-        5,
+        6,
         18
       ],
       "LINE": [
@@ -708,6 +976,20 @@
       "METHOD": [
         3,
         4
+      ]
+    },
+    "com.actelion.research.chem.prediction.TotalSurfaceAreaPredictor": {
+      "BRANCH": [
+        24,
+        67
+      ],
+      "LINE": [
+        43,
+        86
+      ],
+      "METHOD": [
+        9,
+        12
       ]
     },
     "com.actelion.research.chem.reaction.Reaction": {
