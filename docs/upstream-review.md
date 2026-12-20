@@ -49,7 +49,7 @@ be reviewed when its result changes.
 | substructure-003 | A query with one absolute centre and an AND or OR pair throws while the relative group list is filled. The absolute centre must match and the two grouped centres must keep their relative configuration. | [Controls](substructure-audit.md) · [PR 224](https://github.com/Actelion/openchemlib/pull/224) open |
 | cip-001 | The heavier methyl carbon outranks a lighter hydroxymethyl carbon, reversing the R/S and E/Z assignments. The oxygen in the next sphere must decide priority before any carbon isotope masses are compared. | [Controls](cip-audit.md) · [PR 226](https://github.com/Actelion/openchemlib/pull/226) open |
 | cip-002 | A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen. Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass. | [Controls](cip-audit.md) · [PR 226](https://github.com/Actelion/openchemlib/pull/226) open |
-| alignmentshape-001 | The final flexible Tversky score matches a rescore with the two molecules reversed. The order of the rigid reference and flexible fit should be preserved in the final score. | [Controls](shape-alignment-audit.md) · local review |
+| alignmentshape-001 | The final flexible Tversky score matches a rescore with the two molecules reversed. The order of the rigid reference and flexible fit should be preserved in the final score. | [Controls](shape-alignment-audit.md) · [PR 233](https://github.com/Actelion/openchemlib/pull/233) open |
 | alignmentshape-002 | The weight-only constructor generates conformers and accepts planar input. The supplied 3D conformation should be used by all three single-conformation constructors. | [Controls](shape-alignment-audit.md) · [PR 232](https://github.com/Actelion/openchemlib/pull/232) open |
 | alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · [PR 231](https://github.com/Actelion/openchemlib/pull/231) open |
 | alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · [PR 230](https://github.com/Actelion/openchemlib/pull/230) open |
@@ -194,7 +194,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–232 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–233 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.

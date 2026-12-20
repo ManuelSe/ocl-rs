@@ -95,3 +95,8 @@ invention and use IsomericSmilesCreator to export SMILES. Parse that text
 with RDKit. Canonical RDKit SMILES and CalcMolFormula matched on both
 paths for all sampled inputs. This diagnostic used development data.
 It is outside the regular CI and release evidence.
+
+In a second direction, export each RDKit graph as canonical SMILES and
+then reverse the atom indices with RenumberAtoms and export with
+canonical=False. Reparse both texts with the pinned SmilesParser.
+All 18,932 returned IDCodes matched their original parent-list identities.
