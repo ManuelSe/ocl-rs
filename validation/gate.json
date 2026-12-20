@@ -40,7 +40,8 @@
     "pdb-003",
     "pdb-004",
     "prediction-001",
-    "prediction-002"
+    "prediction-002",
+    "pdb-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

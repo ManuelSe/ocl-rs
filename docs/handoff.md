@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [37 pinned findings](upstream-review.md),
+the domain matrix. Review the [38 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -51,16 +51,22 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The daily local watcher includes PRs 188–209. All 37 discrepancies remain
+  The daily local watcher includes PRs 188–211. All 38 discrepancies remain
   pending disposition on the unchanged pin.
 - A further 28 tests exercise [SMARTS](smiles-audit.md),
   [descriptor behavior](descriptor-audit.md) and [docking derivatives](interaction-audit.md).
-  Eight findings were reproduced on 2d39ecf3. Seven patches cover them, including PRs 208 and 209. On a combined Maven build, all 149 portable tests passed with
+  Eight findings were reproduced on 2d39ecf3. Seven patches cover them, including PRs 208–211. On a combined Maven build, all 149 portable tests passed with
   corrected expectations for the nine merged fixes and eight new findings.
   The pin location check was excluded. All 52 traces and 36 pilot cases matched.
 - [PDB](pdb-audit.md), [rigid alignment](alignment-audit.md) and
-  [prediction](prediction-audit.md) add 36 tests and nine local fixes.
+  [prediction](prediction-audit.md) add 36 tests and eight patches for ten findings.
   See the [queue](upstream-review.md) for the comparison revisions.
+- All 185 portable tests, pilot responses and state traces passed on
+  ba479e53 with the 17 merged changes accounted for, then on the combined
+  build with the proposed fixes. No pin location check on alternate JARs.
+- [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
+  expected outputs matched. All three workloads triggered a spread or
+  drift warning locally. Do not infer a stable speedup.
 - Inventory and coverage initially overlapped in the same Maven target.
   Regenerate inventory before coverage and run project commands sequentially.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
@@ -69,14 +75,15 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 531 explicit public targets, 1,443 measured method or constructor entries,
-  77 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+- 534 explicit public targets, 1,443 measured method or constructor entries,
+  78 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
   binds 112 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. An independent positive gate evaluator remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)
   passed both the clean validation and differential jobs. Both also passed
-  [at df88c01](https://github.com/ManuelSe/ocl-rs/actions/runs/50670322191). No signed scientific exceptions,
+  [at df88c01](https://github.com/ManuelSe/ocl-rs/actions/runs/50670322191). The [186-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50671312413)
+  passed both jobs at 6b9485c. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

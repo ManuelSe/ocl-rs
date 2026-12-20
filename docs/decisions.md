@@ -192,3 +192,14 @@ actually inspected. Check the full method map and reject a missing,
 duplicated or substituted result. Keep parser success, toolkit sanitization
 and Java validation separate. The [seeded NCI checks](chains.md) retain
 order and the first validation failure even if more than one rule applies.
+
+## 2026-12-20 · Joint PDB assembly review and timing controls
+
+A correction to the cysteine key alone exposed loss of sulfur. Resolving
+the OXT record alone still duplicated oxygen when OXT was missing. The
+coupling path depended on the duplicate. Review pdb-001, pdb-003 and
+pdb-005 together with the [template and chain controls](pdb-audit.md).
+
+The warmed [domain protocol](domain-benchmarks.md) now waits for JIT
+compilation and reports drift as well as fork spread. Correct results
+are mandatory in each sample. No timing threshold is a chemical criterion.

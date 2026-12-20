@@ -388,5 +388,15 @@
     "evidence": "docs/prediction-audit.md",
     "observed": "A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness.",
     "expected": "The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness."
+  },
+  {
+    "id": "pdb-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAuditTest.noOxtCompatibility",
+    "control": "PdbAuditTest.glycinePair",
+    "evidence": "docs/pdb-audit.md",
+    "observed": "A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen.",
+    "expected": "Each supplied atom should occur once, while internal residues should still support peptide bonds."
   }
 ]

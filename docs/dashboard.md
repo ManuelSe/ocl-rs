@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 37 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 38 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -20,7 +20,7 @@
 | [Docking terms](interaction-audit.md) | 7 tests including finite differences and simultaneous angle and distance changes | interaction-001 and interaction-002, pose rankings |
 | [Alignment](alignment-audit.md) | 9 tests for rigid fits, rotations, symmetry and assignments | alignment-001 through alignment-003 |
 | [Property models](prediction-audit.md) | 9 tests for fragment contributions, scores and geometric limits | prediction-001 and prediction-002 |
-| [PDB assembly](pdb-audit.md) | 18 tests including alternate sites, disulfides, peptide links and ligand-only inputs | pdb-001 through pdb-004 |
+| [PDB assembly](pdb-audit.md) | 18 tests including alternate sites, disulfides, peptide links and ligand-only inputs | pdb-001 through pdb-005 |
 | [Matrix reductions](matrix-audit.md) | 4 tests for maxima and subset means | matrix-001 and matrix-002 |
 | [Canonical labellings](state-traces.md) | 1 exhaustive hexane orbit test, 3,600 permutations, 1,290 labelled trees, 5 identities | No exhaustive bond ordering or extrapolation to other formulae |
 | Robustness | 4 ring and robustness tests together, 32 parser lengths, 100 independent concurrent calls | No shared-mutation safety claim or large fuzz corpus |
@@ -52,15 +52,15 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 531 of 13,582 public
-declarations, leaving 13,051 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 534 of 13,582 public
+declarations, leaving 13,048 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 77
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 78
 partial groups and no exclusions. Review 61 unmatched constructors,
 1,342 compiled-only entries, 45 potential dynamic expressions and 28 unlinked assets.
 
 Of 10,268 public methods and constructors, [1,443 were entered](../reports/reach.json)
-(14.1%), 531 were explicitly called (5.2%) and 519 were both entered and explicitly called. 12 interface targets
+(14.1%), 534 were explicitly called (5.2%) and 522 were both entered and explicitly called. 12 interface targets
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -121,7 +121,7 @@ is made from internal execution.
 | AtomRecord | 40 / 50 | 0 / 0 |
 | PDBFileEntry | 21 / 221 | 3 / 18 |
 | PDBFileParser | 118 / 301 | 66 / 148 |
-| ProteinSynthesizer | 35 / 35 | 22 / 28 |
+| ProteinSynthesizer | 35 / 35 | 25 / 28 |
 | Residue | 59 / 71 | 23 / 24 |
 | StructureAssembler | 225 / 318 | 129 / 266 |
 | DescriptorHandlerShape | 63 / 153 | 16 / 36 |

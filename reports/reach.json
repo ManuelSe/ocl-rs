@@ -362,9 +362,9 @@
       "public": 17
     },
     "com.actelion.research.chem.io.pdb.parser": {
-      "both": 28,
+      "both": 31,
       "entered": 54,
-      "explicit": 28,
+      "explicit": 31,
       "public": 174
     },
     "com.actelion.research.chem.mcs": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 519,
+    "both": 522,
     "entered": 1443,
-    "explicit": 531,
+    "explicit": 534,
     "public": 10268
   }
 }

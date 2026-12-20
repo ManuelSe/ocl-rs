@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [37 characterizations](../validation/deviations/open.json) remain
+All [38 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -29,9 +29,9 @@ be reviewed when its result changes.
 | matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [PR 203](https://github.com/Actelion/openchemlib/pull/203) merged · [Controls](matrix-audit.md) |
 | descriptor-001 | The similarity drops from 0.5 to 0.0 when both count vectors are scaled by 2^29. Scaling both vectors by the same positive factor should preserve 0.5. | [Controls](descriptor-audit.md) · [PR 208](https://github.com/Actelion/openchemlib/pull/208) open |
 | descriptor-002 | Changing the original handler also changes the score returned by an existing copy. A thread-safe copy should retain the correction factor it had when created. | [Controls](descriptor-audit.md) · [PR 209](https://github.com/Actelion/openchemlib/pull/209) open |
-| descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · local review |
-| interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · local review |
-| interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · local review |
+| descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · [PR 210](https://github.com/Actelion/openchemlib/pull/210) open |
+| interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) open |
+| interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) open |
 | smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · local review |
 | smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · local review |
 | smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · local review |
@@ -44,6 +44,7 @@ be reviewed when its result changes.
 | pdb-004 | Extraction throws NoSuchElementException when only ligand or water records are present. Ligand and water groups should be returned without requiring a protein. | [Controls](pdb-audit.md) · local review |
 | prediction-001 | A reused predictor returns the previous molecule’s fragment details after a no-match result or cancellation. No previous fragments should be returned when the latest calculation has no details. | [Controls](prediction-audit.md) · local review |
 | prediction-002 | A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness. The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness. | [Controls](prediction-audit.md) · local review |
+| pdb-005 | A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen. Each supplied atom should occur once, while internal residues should still support peptide bonds. | [Controls](pdb-audit.md) · local review |
 
 ## Additional upstream check
 
@@ -111,8 +112,10 @@ All 185 passed again. The test checking the pinned JAR path was excluded.
 Both runs reproduced the 36 pilot responses and 52 state traces. This
 comparison used local OpenJDK 21 Maven builds. Library changes also
 compiled against the Java 8 API. These overlays remain separate from
-the reference suite. The PDB changes for terminal oxygens and cysteine
-are undergoing a joint review for residues with missing records.
+the reference suite. After the missing OXT case was expanded to all 20 standard amino acids,
+a joint patch for pdb-001, pdb-003 and pdb-005 replaced the earlier
+two candidates. The same checks passed again on both builds. The joint
+build SHA-256 was 27eb549f88425c89c4441b82c2367e00f5837f5d8f5f72beb8639c88e902fa96.
 
 The first two approvals from the local review queue created PRs 208 and
 209, 84 seconds apart. The submitted titles, bodies, head commits,

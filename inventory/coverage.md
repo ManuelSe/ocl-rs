@@ -1,6 +1,6 @@
 # Dependency queue
 
-{"compiledOnly":1342,"complete":0,"components":748,"declarations":22178,"dynamicSites":45,"excluded":0,"mapped":531,"partial":77,"public":13582,"resources":85,"sources":911,"unlinked":28,"unmatched":61}
+{"compiledOnly":1342,"complete":0,"components":748,"declarations":22178,"dynamicSites":45,"excluded":0,"mapped":534,"partial":78,"public":13582,"resources":85,"sources":911,"unlinked":28,"unmatched":61}
 
 Counts include public types and fields. Mapped means an explicit validation call site. See [workstream evidence](../docs/dashboard.md). No component is complete.
 
@@ -497,7 +497,7 @@ Counts include public types and fields. Mapped means an explicit validation call
 | [com.actelion.research.chem.io.pdb.mmcif.MMCIFBlock](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/mmcif/MMCIFBlock.java) | 1 | 1 | 0 / 4 | 4 |
 | [com.actelion.research.chem.io.pdb.mmcif.MMCIFTable](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/mmcif/MMCIFTable.java) | 1 | 1 | 0 / 7 | 7 |
 | [com.actelion.research.chem.io.pdb.parser.Residue](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/parser/Residue.java) | 1 | 6 | 4 / 11 | 7 |
-| [com.actelion.research.chem.io.pdb.parser.ProteinSynthesizer](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/parser/ProteinSynthesizer.java) | 1 | 4 | 0 / 4 | 4 |
+| [com.actelion.research.chem.io.pdb.parser.ProteinSynthesizer](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/parser/ProteinSynthesizer.java) | 1 | 4 | 3 / 4 | 1 |
 | [com.actelion.research.chem.io.pdb.parser.StructureAssembler](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/parser/StructureAssembler.java) | 1 | 13 | 0 / 6 | 6 |
 | [com.actelion.research.chem.io.pdb.mmcif.MMCIFParser](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/mmcif/MMCIFParser.java) | 2 | 8 | 5 / 119 | 114 |
 | [com.actelion.research.chem.io.pdb.parser.FormulaParser](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/pdb/parser/FormulaParser.java) | 7 | 4 | 2 / 85 | 83 |
