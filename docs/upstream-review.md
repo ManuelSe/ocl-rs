@@ -1,31 +1,32 @@
 # OpenChemLib review queue · 2026-12-20
 
 All [20 characterizations](../validation/deviations/open.json) remain
-pending. A passing characterization records what happened. Each must
+pending on the reference pin. PRs 188–196 have merged upstream. PRs 197–207 are open.
+A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 | ID | Observation and expected result | Follow-up |
 |---|---|---|
-| graph-001 | Stale bond order after upgrading an existing bond. Count four H on ethene. | [PR 188](https://github.com/Actelion/openchemlib/pull/188) open |
-| graph-002 | Cached sulfur IDCode depends on when abnormal valence is set. Require fresh identity. | [PR 189](https://github.com/Actelion/openchemlib/pull/189) open |
-| search-001 | Switching isotope or charge mode on a reused searcher can retain earlier matches. Match the fresh result. | [PR 190](https://github.com/Actelion/openchemlib/pull/190) open · [Controls](search.md) |
-| reaction-001 | A validated atom bijection fails the perfect mapping predicate. Allow the highest assigned key. | [PR 191](https://github.com/Actelion/openchemlib/pull/191) open · [Controls](search.md) |
-| shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [PR 192](https://github.com/Actelion/openchemlib/pull/192) open · [Controls](shape.md) |
-| shape-002 | A decoded simple donor loses its center and type. Preserve both. | [PR 193](https://github.com/Actelion/openchemlib/pull/193) open · [Controls](shape.md) |
-| depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [PR 194](https://github.com/Actelion/openchemlib/pull/194) open · [Controls](depiction.md) |
-| axial-001 | Recomputing helpers changes axial OR to ABS. Preserve group membership. | [PR 195](https://github.com/Actelion/openchemlib/pull/195) open · [Controls](axial.md) |
-| rxn-001 | A truncated RXN V3000 record succeeds despite missing declared products. Reject incomplete input. | [PR 196](https://github.com/Actelion/openchemlib/pull/196) open · [Controls](reaction-files.md) |
-| reaction-002 | The maximum map remains 8 after compaction or removal. Recompute it as 2 or 0 respectively. | [Controls](reaction-audit.md) · local review |
-| reaction-003 | Swapping two ligands reverses retention and inversion flags. Compare configuration in mapped neighbor order. | [Controls](reaction-audit.md) · local review |
-| reaction-004 | An extracted reactant IDCode includes the first product. Stop at the side delimiter. | [Controls](reaction-audit.md) · local review |
-| force-001 | Two MMFF position gradients omit the spring constant. Scale the derivative by k. | [Controls](model-audit.md) · local review |
-| force-002 | The external restraint writes at offset a. Accumulate at offset 3a. | [Controls](model-audit.md) · local review |
-| shape-003 | A thread copy loses the single-pose mode and similarity settings. Preserve the configured behavior. | [Controls](model-audit.md) · local review |
-| io-001 | Both MOL writers lose the minimum of three hydrogens and V2000 shifts the map. Preserve the query and map. | [Controls](io-audit.md) · local review |
-| io-002 | V3000 input silently drops element 17 of an allowed list. Preserve the full list or reject unsupported input. | [Controls](io-audit.md) · local review |
-| io-003 | A V3000 DAT label moves from carbon to oxygen after atom IDs are permuted. Resolve file IDs for labels as for bonds. | [Controls](io-audit.md) · local review |
-| matrix-001 | A nonpositive matrix produces a positive maximum. Return the greatest input value. | [Controls](matrix-audit.md) · local review |
-| matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [Controls](matrix-audit.md) · local review |
+| graph-001 | Stale bond order after upgrading an existing bond. Count four H on ethene. | [PR 188](https://github.com/Actelion/openchemlib/pull/188) merged |
+| graph-002 | Cached sulfur IDCode depends on when abnormal valence is set. Require fresh identity. | [PR 189](https://github.com/Actelion/openchemlib/pull/189) merged |
+| search-001 | Switching isotope or charge mode on a reused searcher can retain earlier matches. Match the fresh result. | [PR 190](https://github.com/Actelion/openchemlib/pull/190) merged · [Controls](search.md) |
+| reaction-001 | A validated atom bijection fails the perfect mapping predicate. Allow the highest assigned key. | [PR 191](https://github.com/Actelion/openchemlib/pull/191) merged · [Controls](search.md) |
+| shape-001 | Pure shape Tanimoto is zero for identical carbon volumes without points. Expect one. | [PR 192](https://github.com/Actelion/openchemlib/pull/192) merged · [Controls](shape.md) |
+| shape-002 | A decoded simple donor loses its center and type. Preserve both. | [PR 193](https://github.com/Actelion/openchemlib/pull/193) merged · [Controls](shape.md) |
+| depiction-001 | Carbon foreground matches an opaque highlight. Require distinguishable fills. | [PR 194](https://github.com/Actelion/openchemlib/pull/194) merged · [Controls](depiction.md) |
+| axial-001 | Recomputing helpers changes axial OR to ABS. Preserve group membership. | [PR 195](https://github.com/Actelion/openchemlib/pull/195) merged · [Controls](axial.md) |
+| rxn-001 | A truncated RXN V3000 record succeeds despite missing declared products. Reject incomplete input. | [PR 196](https://github.com/Actelion/openchemlib/pull/196) merged · [Controls](reaction-files.md) |
+| reaction-002 | The maximum map remains 8 after compaction or removal. Recompute it as 2 or 0 respectively. | [PR 204](https://github.com/Actelion/openchemlib/pull/204) open · [Controls](reaction-audit.md) |
+| reaction-003 | Swapping two ligands reverses retention and inversion flags. Compare configuration in mapped neighbor order. | [PR 205](https://github.com/Actelion/openchemlib/pull/205) open · [Controls](reaction-audit.md) |
+| reaction-004 | An extracted reactant IDCode includes the first product. Stop at the side delimiter. | [PR 206](https://github.com/Actelion/openchemlib/pull/206) open · [Controls](reaction-audit.md) |
+| force-001 | Two MMFF position gradients omit the spring constant. Scale the derivative by k. | [PR 197](https://github.com/Actelion/openchemlib/pull/197) open · [Controls](model-audit.md) |
+| force-002 | The external restraint writes at offset a. Accumulate at offset 3a. | [PR 198](https://github.com/Actelion/openchemlib/pull/198) open · [Controls](model-audit.md) |
+| shape-003 | A thread copy loses the single-pose mode and similarity settings. Preserve the configured behavior. | [PR 207](https://github.com/Actelion/openchemlib/pull/207) open · [Controls](model-audit.md) |
+| io-001 | Both MOL writers lose the minimum of three hydrogens and V2000 shifts the map. Preserve the query and map. | [PR 199](https://github.com/Actelion/openchemlib/pull/199) open · [Controls](io-audit.md) |
+| io-002 | V3000 input silently drops element 17 of an allowed list. Preserve the full list or reject unsupported input. | [PR 200](https://github.com/Actelion/openchemlib/pull/200) open · [Controls](io-audit.md) |
+| io-003 | A V3000 DAT label moves from carbon to oxygen after atom IDs are permuted. Resolve file IDs for labels as for bonds. | [PR 201](https://github.com/Actelion/openchemlib/pull/201) open · [Controls](io-audit.md) |
+| matrix-001 | A nonpositive matrix produces a positive maximum. Return the greatest input value. | [PR 202](https://github.com/Actelion/openchemlib/pull/202) open · [Controls](matrix-audit.md) |
+| matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [PR 203](https://github.com/Actelion/openchemlib/pull/203) open · [Controls](matrix-audit.md) |
 
 ## Additional upstream check
 

@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [20 open findings](upstream-review.md),
+the domain matrix. Review the [20 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -45,14 +45,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [RDKit comparison](../reports/charges.json) agreed on types, formal and
   partial charges at 72 atom indices across eight inputs.
 - [Axial OR loss](axial.md) and [incomplete RXN acceptance](reaction-files.md)
-  reproduced on the pin and 9cb9923f. Both are pending upstream review.
-  All nine upstream PRs remain open.
-- Eleven new local findings have paired controls in [MOL I/O](io-audit.md),
+  reproduced on the pin and 9cb9923f. PRs 188–196 are now merged upstream.
+- Eleven further findings have paired controls in [MOL I/O](io-audit.md),
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
-  on both 8b796f0e and 9cb9923f. No additional upstream PRs were opened.
-  The daily local watcher covers PRs 188–196. All 20 discrepancies remain
-  unresolved. The original nine PRs are separate from these eleven findings.
+  on both 8b796f0e and 9cb9923f. PRs 197–207 are open upstream.
+  The daily local watcher covers PRs 188–207. All 20 discrepancies remain
+  pending disposition on the unchanged pin.
 - Inventory and coverage initially overlapped in the same Maven target.
   Regenerate inventory before coverage and run project commands sequentially.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
@@ -72,7 +71,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 ## Next eligible work
 
 1. Obtain independent dispositions for the [review queue](upstream-review.md).
-   Track PRs 188–196, replay any merges against the pin and reconcile
+   Track PRs 197–207, replay merges 188–196 against the pin and reconcile
    the eight NCI valence differences. Keep provisional evidence separate.
 2. Classify unmapped signatures, group equivalent overloads with justification
    and extend high-risk cases for pseudoasymmetry, reaction catalysts, stochastic

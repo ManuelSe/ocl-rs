@@ -160,3 +160,11 @@ Eleven record current behavior and eleven check the expected relationship
 on control inputs. Keep all findings pending independent disposition.
 The ordering problem in reaction-003 is already noted in upstream source.
 New means newly recorded here. No claim of first discovery is made.
+
+## 2026-12-20 · Upstream submissions and merge tracking
+
+[PRs 197–207](upstream-review.md) were submitted as eleven separate changes
+against master. Their titles, bodies, head commits and changed file contents
+were verified against the reviewed copies. PRs 188–196 were merged upstream.
+The daily watcher covers all 20 PRs. A merge does not change the pinned
+Java version or approve an exception.

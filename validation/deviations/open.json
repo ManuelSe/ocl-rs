@@ -106,7 +106,8 @@
     "control": "ReactionAuditTest.freshMapMaximum",
     "evidence": "docs/reaction-audit.md",
     "observed": "The maximum map remains 8 after compaction or removal.",
-    "expected": "Recompute it as 2 or 0 respectively."
+    "expected": "Recompute it as 2 or 0 respectively.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/204"
   },
   {
     "id": "reaction-003",
@@ -116,7 +117,8 @@
     "control": "ReactionAuditTest.sameOrderCenter",
     "evidence": "docs/reaction-audit.md",
     "observed": "Swapping two ligands reverses retention and inversion flags.",
-    "expected": "Compare configuration in mapped neighbor order."
+    "expected": "Compare configuration in mapped neighbor order.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/205"
   },
   {
     "id": "reaction-004",
@@ -126,7 +128,8 @@
     "control": "ReactionAuditTest.separateParticipantCodes",
     "evidence": "docs/reaction-audit.md",
     "observed": "An extracted reactant IDCode includes the first product.",
-    "expected": "Stop at the side delimiter."
+    "expected": "Stop at the side delimiter.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/206"
   },
   {
     "id": "force-001",
@@ -136,7 +139,8 @@
     "control": "ModelAuditTest.springEnergyDerivatives",
     "evidence": "docs/model-audit.md",
     "observed": "Two MMFF position gradients omit the spring constant.",
-    "expected": "Scale the derivative by k."
+    "expected": "Scale the derivative by k.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/197"
   },
   {
     "id": "force-002",
@@ -146,7 +150,8 @@
     "control": "ModelAuditTest.externalAtomControl",
     "evidence": "docs/model-audit.md",
     "observed": "The external restraint writes at offset a.",
-    "expected": "Accumulate at offset 3a."
+    "expected": "Accumulate at offset 3a.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/198"
   },
   {
     "id": "shape-003",
@@ -156,7 +161,8 @@
     "control": "ModelAuditTest.singlePoseControl",
     "evidence": "docs/model-audit.md",
     "observed": "A thread copy loses the single-pose mode and similarity settings.",
-    "expected": "Preserve the configured behavior."
+    "expected": "Preserve the configured behavior.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/207"
   },
   {
     "id": "io-001",
@@ -166,7 +172,8 @@
     "control": "IoAuditTest.hydrogenControl",
     "evidence": "docs/io-audit.md",
     "observed": "Both MOL writers lose the minimum of three hydrogens and V2000 shifts the map.",
-    "expected": "Preserve the query and map."
+    "expected": "Preserve the query and map.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/199"
   },
   {
     "id": "io-002",
@@ -176,7 +183,8 @@
     "control": "IoAuditTest.listControl",
     "evidence": "docs/io-audit.md",
     "observed": "V3000 input silently drops element 17 of an allowed list.",
-    "expected": "Preserve the full list or reject unsupported input."
+    "expected": "Preserve the full list or reject unsupported input.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/200"
   },
   {
     "id": "io-003",
@@ -186,7 +194,8 @@
     "control": "IoAuditTest.labelControl",
     "evidence": "docs/io-audit.md",
     "observed": "A V3000 DAT label moves from carbon to oxygen after atom IDs are permuted.",
-    "expected": "Resolve file IDs for labels as for bonds."
+    "expected": "Resolve file IDs for labels as for bonds.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/201"
   },
   {
     "id": "matrix-001",
@@ -196,7 +205,8 @@
     "control": "MatrixAuditTest.maximumControl",
     "evidence": "docs/matrix-audit.md",
     "observed": "A nonpositive matrix produces a positive maximum.",
-    "expected": "Return the greatest input value."
+    "expected": "Return the greatest input value.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/202"
   },
   {
     "id": "matrix-002",
@@ -206,6 +216,7 @@
     "control": "MatrixAuditTest.selectionControl",
     "evidence": "docs/matrix-audit.md",
     "observed": "Subset means use the full matrix height.",
-    "expected": "Divide by the number of selected rows."
+    "expected": "Divide by the number of selected rows.",
+    "upstreamPR": "https://github.com/Actelion/openchemlib/pull/203"
   }
 ]

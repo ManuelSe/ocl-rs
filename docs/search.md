@@ -38,7 +38,9 @@ to omitting mapping. Duplicate maps on either side must be rejected and
 sparse pairs compacted. The CO to C=O Transformer must reject a saturated
 tertiary carbon with no free valence for the extra bond order.
 
-## Pending upstream review
+## Pinned discrepancies after upstream merges
+
+[PRs 190 and 191](upstream-review.md) merged upstream. The tests retain the pinned behavior.
 
 - **search-001**. Switching cMatchAtomMass on or off between calls on one
   SSSearcher preserves the previous result in both directions. Calling

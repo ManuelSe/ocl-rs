@@ -36,7 +36,9 @@ distances in Å, overlaps in Å³ and scores dimensionless.
   real binding sites, polar probes, flexible optimization and docking
   performance remain unvalidated. No alternate pocket image was added.
 
-## Pending upstream discrepancies
+## Pinned discrepancies after upstream merges
+
+[PRs 192 and 193](upstream-review.md) merged upstream. The tests retain the pinned behavior.
 
 **shape-001**. In emptyPointIdentityDiscrepancy, the positive self overlap
 of two coincident carbon volumes gives Tanimoto 1 analytically. With an

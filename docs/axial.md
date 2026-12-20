@@ -49,7 +49,7 @@ This test explicitly expects the failure on the pin, so a fix needs review.
 Molecule's bond helper mask 0x02C0 overlaps the ESR type mask 0x0300
 at 0x0200, the OR bit. ExtendedMolecule.ensureHelperArrays clears this
 mask during ring recomputation at line 3692. AND uses 0x0100 and survives.
-Upstream disposition and broader impact remain open.
+[PR 195](https://github.com/Actelion/openchemlib/pull/195) merged upstream. Review of the pinned behavior remains open.
 
 A separate 2D SMILES probe reproduced this on the pin and upstream
 9cb9923f. Both parities, automatic and explicit groups, and four helper
