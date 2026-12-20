@@ -51,8 +51,8 @@ be reviewed when its result changes.
 | cip-002 | A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen. Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass. | [Controls](cip-audit.md) · [PR 226](https://github.com/Actelion/openchemlib/pull/226) open |
 | alignmentshape-001 | The final flexible Tversky score matches a rescore with the two molecules reversed. The order of the rigid reference and flexible fit should be preserved in the final score. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-002 | The weight-only constructor generates conformers and accepts planar input. The supplied 3D conformation should be used by all three single-conformation constructors. | [Controls](shape-alignment-audit.md) · local review |
-| alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · local review |
-| alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · local review |
+| alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · [PR 231](https://github.com/Actelion/openchemlib/pull/231) open |
+| alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · [PR 230](https://github.com/Actelion/openchemlib/pull/230) open |
 | standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · [PR 229](https://github.com/Actelion/openchemlib/pull/229) open |
 | standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) open |
 | standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · [PR 227](https://github.com/Actelion/openchemlib/pull/227) open |
@@ -194,7 +194,20 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–229 matched the reviewed titles, bodies and commits. The shortest
-interval was 84 seconds. The watcher now checks recent statuses in one
+PRs 208–231 matched the reviewed titles, bodies and commits. The shortest
+interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
+
+## PR 214 and hosted replay
+
+[45b1a43f](https://github.com/Actelion/openchemlib/commit/45b1a43f55c830e6ee7d9f9d1d558a2d7cdefe8a)
+included 26 merged PRs. The local JAR digest was
+`314e65ba870363519cf8675854a44e6cc19f207aa9aea33f2023fd5d84537547`.
+All 267 portable methods, 52 traces and 36 pilot cases passed with
+matching expectations. PR 205 remained open. On the pin the
+[hosted run](https://github.com/ManuelSe/ocl-rs/actions/runs/50676673715)
+passed both jobs. The downloaded artifact matched its committed input
+index and all output digests. Eight reports also matched local bytes,
+including the per-signature table, scope, reach, unentered signatures,
+selected class metrics, both mutation reports and JUnit method list.

@@ -54,7 +54,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–229, including 26 merged through #214.
+  The local watcher tracks PRs 188–231, including 26 merged through #214.
   All 55 discrepancies remain pending disposition on the unchanged pin.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
   [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)
@@ -73,7 +73,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Two JVMs reproduced all IDs. Independent counting matched 315 degree profiles.
   The smaller C18 study uses ten builds per tree.
 - All 267 portable methods, 52 traces and 36 pilot responses passed on
-  ec326832, 56afe699 and a local build with proposed patches for all 55 findings.
+  ec326832, 56afe699, 45b1a43f and a local build with proposed patches for all 55 findings.
   Each build used the corresponding assertions. See the
   [queue](upstream-review.md) for expectations and current status.
 - [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
@@ -99,7 +99,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [at df88c01](https://github.com/ManuelSe/ocl-rs/actions/runs/50670322191). The [186-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50671312413)
   passed both jobs at 6b9485c. The [232-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50673857884)
   passed both jobs at 9f0473c. The [246-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50675239537)
-  passed both jobs at 115a009. No signed scientific exceptions,
+  passed both jobs at 115a009. Both [268-test jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/50676673715)
+  passed at 74a64d1. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work
