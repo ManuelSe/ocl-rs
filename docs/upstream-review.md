@@ -63,7 +63,7 @@ be reviewed when its result changes.
 |---|---|---|
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
 | alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · local review |
-| alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · local review |
+| alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · [PR 234](https://github.com/Actelion/openchemlib/pull/234) open |
 | atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · local review |
 | linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · local review |
 | formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · local review |
@@ -194,7 +194,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–233 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–234 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
@@ -211,3 +211,17 @@ passed both jobs. The downloaded artifact matched its committed input
 index and all output digests. Eight reports also matched local bytes,
 including the per-signature table, scope, reach, unentered signatures,
 selected class metrics, both mutation reports and JUnit method list.
+
+## Submitted patches through PR 234
+
+Starting from 24c640de, merging PR 205 and the approved commits for
+208–233 produced the same tree as the local integration build.
+After adding PR 234, the JAR SHA-256 was
+`e8d62f90084f4b7dddd9616388738bd9a9b244fbc835e62ec0f293da27cc20be`.
+Both builds passed all 267 portable tests with matching expectations,
+52 traces and 36 pilot cases. The second build checked independent
+pose copies while retaining the original line search characterization.
+
+The [Java 21 job for PR 233](https://github.com/Actelion/openchemlib/actions/runs/50677665439)
+stopped before compilation when Maven Central returned HTTP 429 for
+JavaFX dependencies.
