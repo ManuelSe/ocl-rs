@@ -39,9 +39,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 271 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 287 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Thirty-five [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Thirty-seven [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -56,6 +56,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
   The local watcher tracks PRs 188–239, including 26 merged through #214.
   All 55 discrepancies remain pending disposition on the unchanged pin.
+- [Ring topology](ring-panel.md) covers 968 builds. [Cartesian tests](coordinates.md)
+  cover all 52 declared callables. The [MMFF panel](mmff-panel.md) includes
+  9,900 bond keys and 18 directed water pairs. All 286 portable tests passed
+  together with the submitted patches through PR 239 and corrected assertions.
 - [Catalyst tests](catalysts.md) cover 256 encoder combinations, separate
   byte and string fields and mutations of copied lists.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
@@ -90,9 +94,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 649 explicit public targets, 1,635 measured method or constructor entries,
-  90 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 135 inputs and the resource digest. Verify rejects 17 damaged
+- 731 explicit public targets, 1,679 measured method or constructor entries,
+  92 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 138 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -111,7 +115,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
    Track remaining PRs and review
    chemical interpretation of the eight NCI differences. Keep provisional evidence separate.
 2. Review the [inventory reconciliation](inventory-audit.md), classify unmapped signatures, group equivalent overloads with justification
-   and extend high-risk cases for pseudoasymmetry, reaction catalysts, stochastic
+   and extend high-risk cases for pseudoasymmetry, reaction catalyst stereochemistry, stochastic
    docking, force-field parameters and depiction with reviewed fonts.
 3. Validate release and held-out corpora, define powered stochastic comparisons,
    run domain benchmarks, and challenge the complete positive gate against

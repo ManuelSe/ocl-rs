@@ -7,6 +7,9 @@
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
+| [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
+| [Cartesian vectors](coordinates.md) | 52 public callables, rotations, signed torsion, formats and RMSD | Singular inputs and scale dependence |
+| [MMFF table and pair checks](mmff-panel.md) | 9,900 bond keys, 18 directed water pairs, variant controls | Parameter provenance and physical accuracy |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
 | [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
 | [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
@@ -45,7 +48,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 271 JUnit methods include eight Bootstrap tests. Additional shared data
+The 287 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -54,7 +57,7 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Twenty-nine domain mutants](../reports/domain-mutations.json) cover torsion,
+[Thirty-one domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
 properties, conformer geometry, flexible optimization and catalyst channels. Each [targeted check](mutations.md) requires a passing
@@ -68,21 +71,22 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 649 of 13,582 public
-declarations, leaving 12,933 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 731 of 13,582 public
+declarations, leaving 12,851 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 90
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 92
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,635 were entered](../reports/reach.json)
-(15.9%), 649 were explicitly called (6.3%) and 635 were both entered and explicitly called. 14 targets without a measured entry
+Of 10,268 public methods and constructors, [1,679 were entered](../reports/reach.json)
+(16.4%), 731 were explicitly called (7.1%) and 715 were both entered and explicitly called. 16 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
@@ -93,9 +97,9 @@ is made from internal execution.
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
 | Canonizer | 1897 / 2388 | 1561 / 2220 |
-| Coordinates | 72 / 190 | 10 / 78 |
+| Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 43 / 67 | 14 / 26 |
-| ExtendedMolecule | 1209 / 1911 | 1125 / 2043 |
+| ExtendedMolecule | 1231 / 1911 | 1141 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 374 / 1231 | 231 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
@@ -143,7 +147,12 @@ is made from internal execution.
 | ForceFieldMMFF94 | 82 / 93 | 35 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
 | MMFFPositionConstraint | 46 / 48 | 18 / 22 |
+| Search | 36 / 37 | 34 / 38 |
+| VanDerWaals | 83 / 84 | 31 / 34 |
+| Atom | 15 / 15 | 7 / 8 |
 | Charge | 25 / 26 | 20 / 22 |
+| Torsion | 47 / 139 | 25 / 175 |
+| VanDerWaals | 19 / 19 | 0 / 0 |
 | InteractionAtomTypeCalculator | 67 / 175 | 52 / 196 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 30 / 36 | 8 / 12 |

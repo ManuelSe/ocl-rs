@@ -114,15 +114,15 @@
     },
     "com.actelion.research.chem.Coordinates": {
       "BRANCH": [
-        10,
+        69,
         78
       ],
       "LINE": [
-        72,
+        183,
         190
       ],
       "METHOD": [
-        27,
+        52,
         52
       ]
     },
@@ -142,15 +142,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1125,
+        1141,
         2043
       ],
       "LINE": [
-        1209,
+        1231,
         1911
       ],
       "METHOD": [
-        106,
+        108,
         142
       ]
     },
@@ -804,6 +804,48 @@
         4
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.Search": {
+      "BRANCH": [
+        34,
+        38
+      ],
+      "LINE": [
+        36,
+        37
+      ],
+      "METHOD": [
+        4,
+        5
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.VanDerWaals": {
+      "BRANCH": [
+        31,
+        34
+      ],
+      "LINE": [
+        83,
+        84
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.Atom": {
+      "BRANCH": [
+        7,
+        8
+      ],
+      "LINE": [
+        15,
+        15
+      ],
+      "METHOD": [
+        12,
+        12
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.table.Charge": {
       "BRANCH": [
         20,
@@ -816,6 +858,30 @@
       "METHOD": [
         7,
         8
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.Torsion": {
+      "BRANCH": [
+        25,
+        175
+      ],
+      "LINE": [
+        47,
+        139
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.VanDerWaals": {
+      "LINE": [
+        19,
+        19
+      ],
+      "METHOD": [
+        10,
+        10
       ]
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {

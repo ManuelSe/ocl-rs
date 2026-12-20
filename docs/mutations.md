@@ -106,3 +106,11 @@ entry when bit 8 is set. The count must be one. Sharing a catalyst
 between a reaction and its copy changes the source atom from Ni to Pt
 on editing the copy. The source must retain atomic number 28.
 Both edits are separate [catalyst witnesses](catalysts.md).
+
+## Spatial signs and force-field scaling
+
+Reverse the signed torsion in Coordinates. A known rotation around +x
+then fails the four-point test. Separately omit the MMFF donor–acceptor
+depth multiplier. The mixed oxygen–hydrogen pair must fail at the
+predicted well depth. See [geometry](coordinates.md) and
+[force-field parameters](mmff-panel.md).

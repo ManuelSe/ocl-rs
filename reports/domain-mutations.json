@@ -174,6 +174,18 @@
       "mutated": "636f23333d447fc28c393736ea7fb59a143e0e6e86c76ef11cbad99db80be249",
       "owner": "reaction/Reaction",
       "test": "CatalystTest.copyEditAndRemove"
+    },
+    {
+      "assertion": "assertEquals(-angle, Coordinates.getDihedral(a, b, c, d), EPS);",
+      "mutated": "a62bd2226ef044285122c351a07ca9aee6792e10579098bc8e0852f87770dc16",
+      "owner": "Coordinates",
+      "test": "CoordinateTest.signedTorsionAndReflection"
+    },
+    {
+      "assertion": "assertEquals(depth[n], pair.well_depth, 1e-14);",
+      "mutated": "d0e4bb7cf005216618de505ad93ac58167b831767b82e1d79da5ac1a968e1813",
+      "owner": "forcefield/mmff/VanDerWaals",
+      "test": "MmffPanelTest.waterPairAtBufferedRadius"
     }
   ]
 }

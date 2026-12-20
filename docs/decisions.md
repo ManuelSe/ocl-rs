@@ -297,3 +297,15 @@ represent different API contracts. Use a fresh Canonizer to compare the
 coordinate-free case as documented by StereoMolecule. Retain direct
 atomic-number, charge and isotope checks independent of canonicalization.
 See [reaction catalyst evidence](catalysts.md).
+
+## 2026-12-20 · Component review of geometry, cycles and parameter lookup
+
+Report callable reach separately from completion. For Coordinates, track
+all declared methods and constructors, the three mutable fields and the
+class declaration. Check time-independent bounds for unseeded random
+points only. Keep scale-dependent degeneracy rules, comparison semantics
+and nonfinite inputs visible as review limits. For the ring panel derive
+cycles from paths and the cycle space before consulting the helpers.
+For MMFF read source table keys independently of OCL and differentiate
+the buffered water-pair terms at the specified separation. These checks
+establish implementation properties within the tested regimes.

@@ -171,6 +171,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem.forcefield.mmff." + name
+    for name in "Search VanDerWaals table.Torsion table.VanDerWaals table.Atom".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:

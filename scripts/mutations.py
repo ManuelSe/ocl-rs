@@ -341,6 +341,22 @@ def domain_specs():
             "copyEditAndRemove",
             "assertEquals(28, r.getCatalyst(0).getAtomicNo(0),",
         ),
+        (
+            "Coordinates",
+            "return -Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
+            "return Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
+            "CoordinateTest",
+            "signedTorsionAndReflection",
+            "assertEquals(-angle, Coordinates.getDihedral(a, b, c, d), EPS);",
+        ),
+        (
+            "forcefield/mmff/VanDerWaals",
+            "wd *= table.vdws.daeps;",
+            "wd *= 1.0;",
+            "MmffPanelTest",
+            "waterPairAtBufferedRadius",
+            "assertEquals(depth[n], pair.well_depth, 1e-14);",
+        ),
     ]
 
 
