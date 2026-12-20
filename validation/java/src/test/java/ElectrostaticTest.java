@@ -176,6 +176,17 @@ class ElectrostaticTest {
         set.add(p);
       }
     assertEquals(136, set.size());
+    var first = new SortedPair(2, 1);
+    var second = new SortedPair(3, 0);
+    // The XOR hash on the pin deliberately permits collisions.
+    assertEquals(3, first.hashCode());
+    assertEquals(first.hashCode(), second.hashCode());
+    assertNotEquals(first, second);
+    var map = new java.util.HashMap<SortedPair, String>();
+    map.put(first, "first");
+    map.put(second, "second");
+    assertEquals("first", map.get(new SortedPair(1, 2)));
+    assertEquals("second", map.get(new SortedPair(0, 3)));
     int rank = 0;
     for (var p : set) assertEquals(rank++, p.a * (p.a + 1) / 2 + p.b);
   }

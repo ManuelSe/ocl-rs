@@ -40,9 +40,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 324 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 325 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Forty-one [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Forty-six [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -61,7 +61,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Keep the result open until both complete captures pass comparison.
 - [Electrostatics](electrostatics.md) checks 108 raw derivatives and 11
   pair-selection graphs. The [MMFF scaling check](scale-gradient-audit.md)
-  isolates force-003. The comparison build passed all 323 portable tests.
+  isolates force-003. The comparison build passed all 324 portable tests.
 - [Descriptor initialization](publication-audit.md), [lookup checks](lookup-panel.md)
   and [headless drawing](draw-panel.md) add 12 methods. The submitted
   changes through PR 245 passed 315 portable methods with matching expectations.
@@ -110,7 +110,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 825 explicit public targets, 1,750 measured method or constructor entries,
   99 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 150 inputs and the resource digest. Verify rejects 17 damaged
+  binds 152 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -126,7 +126,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Eight hosted reports matched local bytes at 9568a38. The earlier
   mechanics variation recurred at f336ed0. The stale input failure at 9216857 was fixed by
   [e5f6cf2](https://github.com/ManuelSe/ocl-rs/actions/runs/50681283500).
-  All eight downloaded reports matched. No signed scientific exceptions,
+  All eight downloaded reports matched there and at
+  [6713125](https://github.com/ManuelSe/ocl-rs/actions/runs/50682322643). No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

@@ -815,6 +815,10 @@
     "com.actelion.research.chem.Coordinates#getAngle(Lcom/actelion/research/chem/Coordinates;)D",
     "com.actelion.research.chem.Coordinates#getAngleXY(Lcom/actelion/research/chem/Coordinates;)D"
   ],
+  "CoordinateTest.mirrorThreshold": [
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#getMirror(Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;"
+  ],
   "CoordinateTest.orderedRmsd": [
     "com.actelion.research.chem.Coordinates#<init>(DDD)V",
     "com.actelion.research.chem.Coordinates#getRmsd([Lcom/actelion/research/chem/Coordinates;[Lcom/actelion/research/chem/Coordinates;)D",

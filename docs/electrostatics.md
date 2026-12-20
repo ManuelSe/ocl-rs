@@ -54,3 +54,7 @@ when the pair was already present. The supplied array leaves stored
 coordinates unchanged. Disabling electrostatics as well gives zero.
 These checks isolate raw energy and its derivative from [optimizer
 gradient scaling](scale-gradient-audit.md).
+
+The XOR hashes of (2,1) and (3,0) are both 3 on the pin. The pairs
+remain unequal. A hash map containing both retrieves the corresponding
+entries separately with the endpoints reversed.

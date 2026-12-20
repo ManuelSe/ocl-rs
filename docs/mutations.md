@@ -130,3 +130,25 @@ buffered distance. Require failure on the accumulated gradient.
 Change the strict cutoff to inclusive. Require failure at 5 Å,
 separate from the neighboring binary64 inputs. See the
 [pair checks](electrostatics.md).
+
+## Challenge after full callable overlap
+
+At 6713125, five deliberate edits escaped a focused review of 17 tests
+across five dependency groups with full callable overlap. Rerunning the
+four affected suites after strengthening the checks gave 19 passing tests
+on the pin and exactly the five failures below with the edits combined.
+The regular mutation command isolates each edit. It restricts the missing
+mass edit to the mass accessor, while the combined challenge changed
+both mass and abundance.
+
+| Deliberate change | Detection |
+|---|---|
+| Lower the mirror cutoff to 0.001 | A normal just below the old threshold changes sign |
+| Force at least three value bits in a ragged array | The two-row fixture changes from `46N` to `4DH0` |
+| Replace the pair hash with zero | The pair (2,1) loses its pinned hash of 3 |
+| Keep only the two low bits of a tag | The opaque value 4 becomes zero |
+| Return zero for missing mass number 999 | Carbon with mass number 999 loses its NaN sentinel |
+
+The hash value, tag preservation and near-degenerate plane threshold
+characterize implementation behavior. A different hash can satisfy the
+Java equality contract. These controls carry no upstream defect claim.

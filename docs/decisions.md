@@ -354,3 +354,8 @@ Use [cycle symmetry](ring-corpus.md) to predict constitutional equivalence
 independently of both cheminformatics libraries. Include every traversal
 through size six in CI. Run sizes seven and eight and the RDKit comparison
 on schedule to limit the cost of individual pushes.
+
+Follow full callable overlap with deliberate changes to the implementation.
+The [first five challenges](mutations.md) exposed missing assertions even in
+groups where all public callables were entered and explicitly targeted.
+Keep exact implementation observations separate from scientific expectations.

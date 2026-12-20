@@ -389,6 +389,46 @@ def domain_specs():
             "constructorAndCutoffs",
             "assertEquals(cutoff > 5 ? 1 : 0, terms.size());",
         ),
+        (
+            "Coordinates",
+            "c.distSq()<0.05",
+            "c.distSq()<0.001",
+            "CoordinateTest",
+            "mirrorThreshold",
+            "assertEquals(sign * y, image.z, EPS);",
+        ),
+        (
+            "descriptor/DescriptorEncoder",
+            "int valueBits = getNeededBits(maxValue);",
+            "int valueBits = Math.max(3,getNeededBits(maxValue));",
+            "CodecPanelTest",
+            "variableWidths",
+            'assertArrayEquals("46N".getBytes(US_ASCII), codec.encodeIntArray2D(tiny));',
+        ),
+        (
+            "forcefield/mmff/SortedPair",
+            "return Integer.hashCode(a) ^ Integer.hashCode(b);",
+            "return 0;",
+            "ElectrostaticTest",
+            "pairKeys",
+            "assertEquals(3, first.hashCode());",
+        ),
+        (
+            "prediction/ParameterizedStringList",
+            "mType = t;",
+            "mType = t & 3;",
+            "LookupPanelTest",
+            "orderedPredictionDetails",
+            "assertEquals(tag, list.getStringTypeAt(list.getSize() - 1));",
+        ),
+        (
+            "IsotopeHelper",
+            "absoluteMass;\n\t\treturn Double.NaN;",
+            "absoluteMass;\n\t\treturn mass == 999 ? 0 : Double.NaN;",
+            "LookupPanelTest",
+            "lookupOwnershipAndMissingMass",
+            "assertTrue(Double.isNaN(getAbsoluteMass(6, 999)));",
+        ),
     ]
 
 

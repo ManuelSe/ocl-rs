@@ -57,7 +57,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 324 JUnit methods include eight Bootstrap tests. Additional shared data
+The 325 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -66,10 +66,10 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Thirty-five domain mutants](../reports/domain-mutations.json) cover torsion,
+[Forty domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths and electrostatic cutoffs. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds and electrostatic cutoffs. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
@@ -101,12 +101,6 @@ is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
-| LUDecomposition | 86 / 86 | 70 / 70 |
-| LUDecomposition | 86 / 86 | 70 / 70 |
-| LUDecomposition | 86 / 86 | 70 / 70 |
-| LUDecomposition | 86 / 86 | 70 / 70 |
-| LUDecomposition | 86 / 86 | 70 / 70 |
-| LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
 | SingularValueDecomposition | 249 / 279 | 182 / 235 |

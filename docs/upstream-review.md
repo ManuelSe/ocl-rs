@@ -294,3 +294,8 @@ responses and 52 state traces matched. The [stopping comparison](scale-gradient-
 can change even when an individual step is identical.
 
 The [hosted build for PR 246](https://github.com/Actelion/openchemlib/actions/runs/50682180055) passed.
+
+After the five additional [mutation checks](mutations.md), the same
+combined JAR passed 324 portable tests with corrected expectations.
+The pin-specific origin test is intentionally excluded from this
+comparison. All 36 pilot cases and 52 state traces still matched.

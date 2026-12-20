@@ -63,6 +63,18 @@ class LookupPanelTest {
       a[0] = -1;
       assertArrayEquals(b, getIsotopeList(z));
     }
+    assertTrue(Double.isNaN(getAbsoluteMass(6, 999)));
+    assertTrue(Double.isNaN(getNaturalPercentage(6, 999)));
+    int populated = 0;
+    for (int z = 1; z <= 109; z++) {
+      double peak = 0;
+      for (int mass : getIsotopeList(z)) peak = Math.max(peak, getNaturalPercentage(z, mass));
+      if (peak > 0) {
+        assertEquals(100.0, peak);
+        populated++;
+      }
+    }
+    assertEquals(83, populated);
     assertEquals(12.0, getAbsoluteMass(6, 12));
     assertEquals(100.0, getNaturalPercentage(6, 12));
     assertTrue(getNaturalPercentage(6, 13) > 0);
@@ -72,6 +84,9 @@ class LookupPanelTest {
 
   @Test
   void orderedPredictionDetails() {
+    assertEquals(1, cStringTypeIDCode);
+    assertEquals(2, cStringTypeText);
+    assertEquals(3, cStringTypeDouble);
     var list = new ParameterizedStringList();
     assertEquals(0, list.getSize());
     assertThrows(IndexOutOfBoundsException.class, () -> list.getStringAt(0));
@@ -91,6 +106,11 @@ class LookupPanelTest {
         assertEquals(content[j], list.getStringAt(j));
         assertEquals(types[j], list.getStringTypeAt(j));
       }
+    }
+    // Characterize opaque stored tags outside the documented constants.
+    for (int tag : new int[] {4, -1}) {
+      list.add("opaque", tag);
+      assertEquals(tag, list.getStringTypeAt(list.getSize() - 1));
     }
     assertThrows(IndexOutOfBoundsException.class, () -> list.getStringTypeAt(-1));
     assertThrows(IndexOutOfBoundsException.class, () -> list.getStringTypeAt(list.getSize()));

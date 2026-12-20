@@ -134,6 +134,21 @@ class CoordinateTest {
   }
 
   @Test
+  void mirrorThreshold() {
+    // A normal of squared length exactly 0.05 is reflected on this pin.
+    double y = .125, z = sqrt(.05 - y * y);
+    assertEquals(.05, y * y + z * z);
+    for (double h : new double[] {Math.nextDown(z), z, Math.nextUp(z)}) {
+      var normal = v(0, -h, y);
+      var image = Coordinates.getMirror(normal, v(0, 0, 0), v(1, 0, 0), v(0, y, h));
+      assertNotSame(normal, image);
+      int sign = h < z ? 1 : -1;
+      assertEquals(sign * y, image.z, EPS);
+      xyz(image, 0, -sign * h, sign * y);
+    }
+  }
+
+  @Test
   void centersAndExtrema() {
     var a = v(2, -4, 1);
     var b = v(-2, 8, 5);

@@ -42,3 +42,21 @@ over the 2n symmetries gives the expected number of classes.
 
 No splits, collisions or graph discrepancies appeared. Seven corrupt
 controls were rejected. Fused rings and aromaticity require separate checks.
+
+## Follow-up with different starting atoms
+
+For each IDCode retain the first line of `first.tsv` in encounter order.
+Parse its SMILES with RDKit 2025.09.3. Emit `Chem.MolToSmiles(mol)`
+followed by `Chem.MolToSmiles(mol, canonical=False, rootedAtAtom=mol.GetNumAtoms()-1)`.
+Use one ASCII SMILES per line with LF terminators. Pipe these through
+the same probe twice and require the first and fourth columns to equal
+the submitted string and the original class IDCode respectively.
+
+All 66,654 rows passed. There were 56,432 distinct strings and 66,274
+rows differed from the corresponding original spelling. Both captures
+matched. This tests alternative traversals of the same 33,327 graphs.
+
+| SHA-256 | File |
+|---|---|
+| `10bfe4267f5b41e5da24135154740508756e23c5314301c9ff93e172b0ee9681` | Rewritten input |
+| `2aaec4f22fdafcf30b9c648d67128d938a55d145c8c74d9df77d78921c11b782` | Java TSV |

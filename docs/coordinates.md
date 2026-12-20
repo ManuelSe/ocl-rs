@@ -35,3 +35,12 @@ is scale dependent. Avoid extrapolating these results to near-degenerate
 frames, extreme values or nonfinite input. Approximate equality is
 unsuitable for grouping or deduplication. The suite leaves such choices
 and the general error contract open for review.
+
+## Reflection threshold
+
+Use the origin, (1,0,0) and (0,y,h) with y = 1/8. Their normal
+(0,−h,y) is also the point under test. Set z = sqrt(0.05 − y²).
+Verify that y² + z² equals 0.05 in binary64. For h immediately below
+z the pin returns a fresh copy of the point. At z and immediately
+above, the image equals its negative. This records a scale-dependent
+cutoff. The squared norm of this cross product scales as length⁴.

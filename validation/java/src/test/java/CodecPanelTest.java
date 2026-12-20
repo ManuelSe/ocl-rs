@@ -89,6 +89,12 @@ class CodecPanelTest {
   @Test
   void variableWidths() {
     var codec = new DescriptorEncoder();
+    // Count and value widths, then the row count and each length and value.
+    // 00010 00001 10 01 1 00, followed by one pad bit.
+    int[][] tiny = {{1}, {}};
+    assertArrayEquals("46N".getBytes(US_ASCII), codec.encodeIntArray2D(tiny));
+    assertArrayEquals(tiny, codec.decodeIntArray2D("46N".getBytes(US_ASCII)));
+    assertArrayEquals("!".getBytes(US_ASCII), codec.encodeIntArray2D(new int[0][]));
     var random = new Random(12891);
     for (int n = 0; n <= 64; n++) {
       int[] data = new int[n];
@@ -109,9 +115,27 @@ class CodecPanelTest {
       assertArrayEquals(data, codec.decodeIntArray(expected));
       assertArrayEquals(data, codec.decodeIntArray(expected.getBytes(US_ASCII)));
       int[][] rows = {data, {}, new int[] {1, Integer.MAX_VALUE}, data};
-      assertArrayEquals(rows, codec.decodeIntArray2D(codec.encodeIntArray2D(rows)));
+      checkRows(codec, rows);
+      checkRows(codec, new int[][] {data, {}, {0}});
     }
     assertNull(codec.decodeIntArray((String) null));
+  }
+
+  private static void checkRows(DescriptorEncoder codec, int[][] rows) {
+    int longest = rows.length, largest = 0;
+    for (int[] row : rows) {
+      longest = Math.max(longest, row.length);
+      for (int x : row) largest = Math.max(largest, x);
+    }
+    int c = width(longest), v = width(largest);
+    var wire = new StringBuilder(bits(c, 5)).append(bits(v, 5)).append(bits(rows.length, c));
+    for (int[] row : rows) {
+      wire.append(bits(row.length, c));
+      for (int x : row) wire.append(bits(x, v));
+    }
+    byte[] expected = compressed(wire.toString()).getBytes(US_ASCII);
+    assertArrayEquals(expected, codec.encodeIntArray2D(rows));
+    assertArrayEquals(rows, codec.decodeIntArray2D(expected));
   }
 
   @Test

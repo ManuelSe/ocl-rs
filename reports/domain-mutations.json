@@ -210,6 +210,36 @@
       "mutated": "9e4b946681c2ad04159d7db35cc0ac46b44b5ed0fd777013d0ce597324f2869a",
       "owner": "forcefield/mmff/Electrostatic",
       "test": "ElectrostaticTest.constructorAndCutoffs"
+    },
+    {
+      "assertion": "assertEquals(sign * y, image.z, EPS);",
+      "mutated": "2e3e235429c4255eceaf80cea7847029ecaba2c0a3385a3b22d6a74913bf3ff9",
+      "owner": "Coordinates",
+      "test": "CoordinateTest.mirrorThreshold"
+    },
+    {
+      "assertion": "assertArrayEquals(\"46N\".getBytes(US_ASCII), codec.encodeIntArray2D(tiny));",
+      "mutated": "8890ed69dce55cdc484caa98ff2e1ec64b9ca9341e131e3b42062b9ad10b80d8",
+      "owner": "descriptor/DescriptorEncoder",
+      "test": "CodecPanelTest.variableWidths"
+    },
+    {
+      "assertion": "assertEquals(3, first.hashCode());",
+      "mutated": "e9edf967dfff45a42bea698ac60eb7afa3e73b45d2e20239cd0a9317920de8cf",
+      "owner": "forcefield/mmff/SortedPair",
+      "test": "ElectrostaticTest.pairKeys"
+    },
+    {
+      "assertion": "assertEquals(tag, list.getStringTypeAt(list.getSize() - 1));",
+      "mutated": "44d2526a3f84d6f83b4508446de72f0fb3ba1924893672c3b2b5dd32a9711675",
+      "owner": "prediction/ParameterizedStringList",
+      "test": "LookupPanelTest.orderedPredictionDetails"
+    },
+    {
+      "assertion": "assertTrue(Double.isNaN(getAbsoluteMass(6, 999)));",
+      "mutated": "8969dbbec51d20fa47a29a471ac4cda9e476726520c9af98a6aea113976e2f00",
+      "owner": "IsotopeHelper",
+      "test": "LookupPanelTest.lookupOwnershipAndMissingMass"
     }
   ]
 }

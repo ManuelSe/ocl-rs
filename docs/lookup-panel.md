@@ -57,3 +57,18 @@ does not certify modern mass values. See [formula checks](formula-audit.md).
 The metadata list test checks append order, duplicate entries, Unicode,
 null, empty strings, type tags and bounds failures. Contents are opaque
 strings to this container, including the illustrative IDCode field.
+
+## Additional independent checks
+
+For each of the 65 sizes, pack two ragged matrices independently.
+The five-bit count width must accommodate both the row count and
+the longest row. The next five bits encode the width required by the
+largest value. Then write the row count and each row length followed
+by its values. For rows [1] and [] the bits are
+`00010 00001 10 01 1 00` before padding, giving `46N`. An empty outer
+array gives ten zero bits, padded to twelve and compressed to `!`.
+
+Across the isotope blocks, 83 peak at exactly 100 and the other 26
+contain only zeros. Both carbon lookups at mass number 999 return NaN.
+The three declared tags for IDCode, text and double have values 1, 2
+and 3. The pin also stores 4 and −1 unchanged as opaque integers.
