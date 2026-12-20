@@ -1,8 +1,32 @@
-import hashlib, tarfile, urllib.request
+import hashlib, sys, tarfile, time, urllib.error, urllib.request
 from pathlib import Path
 
 home = Path(".cache/apache-maven-3.9.9")
 mvn = home.absolute() / "bin/mvn"
+
+
+def download(url, archive):
+    for attempt in range(4):
+        try:
+            urllib.request.urlretrieve(url, archive)
+            return
+        except urllib.error.HTTPError as error:
+            error.close()
+            if error.code not in (429, 502, 503, 504) or attempt == 3:
+                raise
+            delay = 5 * 2**attempt
+            retry = error.headers.get("Retry-After")
+            if retry is not None:
+                # Do not retry early on an absolute date or an excessive delay.
+                if not retry.isascii() or not retry.isdigit() or len(retry) > 3:
+                    raise
+                delay = max(delay, int(retry))
+                if delay > 120:
+                    raise
+            print(
+                f"Maven download HTTP {error.code}, retry in {delay}s", file=sys.stderr
+            )
+            time.sleep(delay)
 
 
 def install():
@@ -10,7 +34,7 @@ def install():
         return
     home.parent.mkdir(exist_ok=True)
     archive = home.with_suffix(".9.tar.gz")
-    urllib.request.urlretrieve(
+    download(
         "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz",
         archive,
     )

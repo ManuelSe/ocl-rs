@@ -88,3 +88,15 @@ reproduced the complete local metrics, scope, reach, API records,
 unentered signatures, JUnit inventory, both mutation reports and both
 corpus summaries byte for byte. The separate differential job encountered
 HTTP 429 during setup on its first attempt.
+
+The failed differential job passed on a rerun of the same commit.
+The [bootstrap downloader](../scripts/maven.py) now makes at most four
+attempts for HTTP 429, 502, 503 or 504. Delays start at 5, 10 and 20
+seconds, extended for numeric Retry-After values up to 120 seconds.
+A longer or unrecognized delay stops the run. The URL and SHA-512
+check are unchanged. A separate local HTTP server returned 429 and
+then either a damaged file or the pinned archive. Only the verified
+archive was installed. A second setup reused it without another request.
+The [offline controls](../scripts/test_maven.py) run under verify.
+This covers the Maven binary download in this repository. Dependency
+requests made by Maven itself use its own settings.

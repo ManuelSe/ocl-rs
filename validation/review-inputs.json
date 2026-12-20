@@ -17,14 +17,14 @@
       "scripts/ensembles.py": "daf5b9fc2061973d35964c59fb273f16032b81511f8ff6020ee691fcdc4b8e7a",
       "scripts/history.py": "3f30f23f0c87ba18bfbdc77c49cad2a535825c684c3a18bcdae798547e300fff",
       "scripts/labellings.py": "1a249f18eb9bdd68a16a325225ee25fec9dec6d43ff7f64ea729e3f0548db3b5",
-      "scripts/maven.py": "eefa744897c290d4f2d08b4d838a15b77fe8607d381ccde3cdd7b4db2b8ad0ba",
+      "scripts/maven.py": "e714c14a5530a847aea38c5bbb050c397a567374a358c499d01e5099b60a1ebd",
       "scripts/metrics.py": "4aeff72fa91947c9c0f911544b3ba5e7c9c2de7942b107c2a3a444364bb7c338",
       "scripts/mutations.py": "0a3dae6ede56e45aa45ac8a91bdbac7278f3b44ce62b7abacb79ee957416c210",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
       "scripts/populations.py": "21aa8f5b59ffd0a0e4bf8e323fcb475a28f66a99a9d7f68804d338092511f03c",
       "scripts/powered.py": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
-      "scripts/project.py": "28b711eff810f457b6c2f704793b1dff552fb549ed509665346156d4442e797b",
+      "scripts/project.py": "c32a1b9935793df983edf884ff0108b6520e93f9442cdd3f5fe1b202fcc4f6b1",
       "scripts/release.py": "c4666d7a5c9cd04a05581f5dc635f82c356d17a59ccdcc54df66d47147d9ed5d",
       "scripts/requirements.txt": "eeee65f69622878f48408f368aa5a70563a97cfcea0594116d957df6b5521929",
       "scripts/resource_inventory.py": "dfc515d2b19e875070d08469fcc16df9c39eeaf3f864073207d003f8240fdfb3",
@@ -37,6 +37,7 @@
       "scripts/states.py": "3cfac06be11d4a20a2231598d181e0e60833fdd4bed3e58e6c7b26fbf3e53b97",
       "scripts/stereo_chains.py": "8c3b9a98341052fecf401f0bf799b817f45678552ca109ed659d20b0d21f4f2c",
       "scripts/test_inventory.py": "84d78d1722a54e21d03001365ff7c308869788b8f2cd627b23d7ee7bee7844ac",
+      "scripts/test_maven.py": "cfbc9233a28f3ecc53db6f7a3bfa8d3217047ca7b4aedfadaa9a978d03211d61",
       "scripts/test_release.py": "5a1ee717e8de33bc6dffc2e7cf5d40bd04e3aa0b479ea0cf02662de11c486d74"
     },
     "contracts": {
@@ -170,6 +171,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "9485ce4bd043b91346e12c1b48b7603824d4d673092bbb89dc4effcb53d4f0d6",
+  "scope": "7f0ce9b548c9b289a32bc83c550fda810f0eb2ee3667085675935d942b3e49bc",
   "status": "pending-independent-review"
 }
