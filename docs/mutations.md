@@ -61,6 +61,27 @@ Twelve additional changes probe the following behaviours.
 | PolarSurfaceAreaPredictor | Count each occupied bin only once | Both carbonyl oxygens contribute to aspirin's polar surface. |
 | DrugScoreCalculator | Substitute the low-risk penalty for the high-risk penalty | The four midpoint factors give (3/4)⁴ before the two distinct penalties. |
 
+Eight further changes target conformer geometry, alignment and flexible
+search. They use the passing controls in the [population](population-audit.md),
+[rigid alignment](alignment-audit.md), [PheSA](shape-alignment-audit.md) and
+[flexible search](flexible-search-audit.md) audits. Each edit is run in
+isolation, including edits with the same target class.
+
+| Target | Deliberate error | Required observation |
+|---|---|---|
+| Conformer | Keep z unchanged when mirroring | The signed tetrahedral volume of 2-butanol must reverse. |
+| Coordinates | Exchange the operands of the cross product | The ideal +60° butane torsion must enter its designated gauche basin. |
+| Quaternion | Negate the z component of the rotation axis | Rotation about z must agree with the signed sine and cosine formula. |
+| PheSAAlignment | Exchange the two Tversky self-overlaps | Direct Gaussian integration fixes the directional denominator for unequal volumes. |
+| PheSAAlignment | Give shape the requested pharmacophore weight | The reported total must use the actual contributions with pharmacophore weight 0.25. |
+| EvaluableFlexibleOverlap | Skip torsion updates | In the fixed butanol refinement the terminal carbon distance must exceed 3.7 Å. |
+| EvaluableFlexibleOverlap | Drop the y translation | Moving only the second evaluator by 0.8 Å along y must change its objective. |
+| MCHelper | Multiply the acceptance temperature by 1,000 | With seed 12345 the decrease from 1 to 0.95 must be rejected. |
+
+The geometry checks distinguish handedness and rotation direction even
+when distances or norms are preserved. The last three rows exercise
+specific trajectories or states. They do not estimate success rates.
+
 These are selected changes on one source revision. Several tests check
 internal consistency, and detecting these changes does not establish model
 accuracy or a library-wide mutation score. Independent scientific review
@@ -68,8 +89,10 @@ and mutation coverage of remaining methods are still pending.
 
 ## Local verification
 
-On 8b796f0e two consecutive runs detected all six graph and nineteen
+On 8b796f0e two consecutive runs detected all six graph and twenty-seven
 domain changes with byte-identical reports. All baseline witnesses passed.
+The eight new records also matched a separate run of those edits alone.
+The graph report and the first nineteen domain records were unchanged.
 Scratch checks with the drug-score witness rejected an unchanged class
 presented as a mutant, a wrong origin, an off-by-one assertion line,
 a failing baseline, an injected runtime exception and both ambiguous
