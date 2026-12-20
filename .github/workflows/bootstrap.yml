@@ -53,8 +53,28 @@ jobs:
           python3 scripts/alkanes.py --carbons 14 --trials 4
           python3 scripts/project.py coverage-java
           python3 scripts/project.py mutation-java
+          python3 scripts/project.py evidence-java
           python3 scripts/project.py upstream-check --local HEAD
           python3 scripts/project.py status
+      - if: github.event_name != 'schedule'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: java-evidence
+          if-no-files-found: error
+          path: |
+            reports/local/run-evidence.json
+            reports/local/completed-*.json
+            reports/local/api-scope.jsonl
+            reports/local/scope.json
+            reports/local/metrics.json
+            reports/local/reach.json
+            reports/local/unentered.json
+            reports/local/mutations.json
+            reports/local/domain-mutations.json
+            reports/local/junit.json
+            reports/local/jacoco.xml
+            reports/local/build.json
+          retention-days: 14
       - if: github.event_name == 'schedule'
         run: python3 scripts/project.py upstream-check
       - if: github.event_name == 'schedule'

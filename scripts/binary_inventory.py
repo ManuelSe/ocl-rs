@@ -68,7 +68,8 @@ def reconcile(api, binary):
             name = member.partition("(")[0]
             inherited = api.get(owner, {}).get("inherited", [])
             require(
-                owner + "#" + name in methods or any("#" + name + "(" in m for m in inherited),
+                owner + "#" + name in methods
+                or any("#" + name + "(" in m for m in inherited),
                 "orphan bridge " + key,
             )
         groups[kind] += 1
@@ -111,4 +112,6 @@ def reconcile(api, binary):
             "conflicting binary constructor " + key,
         )
         resolved.add(expanded)
-    return dict(capturedConstructors=len(resolved), binaryKinds=dict(sorted(groups.items())))
+    return dict(
+        capturedConstructors=len(resolved), binaryKinds=dict(sorted(groups.items()))
+    )

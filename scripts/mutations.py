@@ -106,9 +106,9 @@ def test():
     write(local / "mutations.json", dict(jar=sha(jar), killed=measured))
 
 
-def domains():
+def domain_specs():
     # Owner, source edit, witness and unique prefix of the intended assertion.
-    changes = [
+    return [
         (
             "conf/Conformer",
             "return -Math.atan2(v2.getLength() * v1.dot(n2), n1.dot(n2));",
@@ -326,6 +326,10 @@ def domains():
             "assertFalse(mc.accept(1.0,0.95));",
         ),
     ]
+
+
+def domains():
+    changes = domain_specs()
     measured = []
     with tempfile.TemporaryDirectory() as build:
         cp = compile_witnesses(changes, build)
@@ -334,12 +338,23 @@ def domains():
             line = assertion_line(suite, assertion)
             base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
             src = base.read_text()
-            require(src.count(old) == 1 and old != new, "mutation precondition " + owner)
+            require(
+                src.count(old) == 1 and old != new, "mutation precondition " + owner
+            )
             with tempfile.TemporaryDirectory() as tmp:
                 mutant = Path(tmp) / base.name
                 mutant.write_text(src.replace(old, new))
                 args = ["Witness", test_id, suite, str(line)]
-                run("java", "-ea", "-cp", cp, *args, jar.resolve(), cwd=pilot, timeout=40)
+                run(
+                    "java",
+                    "-ea",
+                    "-cp",
+                    cp,
+                    *args,
+                    jar.resolve(),
+                    cwd=pilot,
+                    timeout=40,
+                )
                 run(
                     "javac",
                     "-proc:none",
@@ -382,7 +397,9 @@ def assertion_line(suite, assertion):
     # Resolve the assertion at run time. Avoid baking in offsets from test files.
     pattern = r"\s+".join(re.escape(word) for word in assertion.split())
     matches = list(re.finditer(pattern, source))
-    require(len(matches) == 1, "ambiguous or missing assertion " + suite + " " + assertion)
+    require(
+        len(matches) == 1, "ambiguous or missing assertion " + suite + " " + assertion
+    )
     return 1 + source.count("\n", 0, matches[0].start())
 
 
@@ -429,7 +446,8 @@ class Witness {
     if (mutant) throw new AssertionError("survived " + args[0]);
   }
 }
-""" % "\n        ".join(calls)
+"""
+        % "\n        ".join(calls)
     )
     cp = os.pathsep.join(
         [

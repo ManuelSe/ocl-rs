@@ -250,3 +250,32 @@ Resolve dynamic call targets with javac. Classify loaders separately
 from verified reads. Optional atom type inputs remain classpath resources.
 Test the actual tables, then use valid positive counts at the 32-bit sum
 boundary to exercise the accumulator without modifying packaged resources.
+
+## 2026-12-20 · Review scope and evidence freshness
+
+Use [owner groups](scope.md) to prioritize individual API reviews without
+assigning coverage to untested overloads. Include all five namespaces from
+the pinned JAR in JaCoCo and reject any new namespace until it is classified.
+The [batch checks](batch-audit.md) compare IDs, errors, chemical output
+and fingerprints under bounded cooperative scheduling.
+
+A [run record](run-evidence.md) now joins verification, coverage and mutation
+outputs. The first trial correctly rejected collection after a broken
+documentation link stopped verification. Restoring the scope summary
+allowed the rerun to finish. A separate review demonstrated that a source
+package named target and linked source directories could escape the
+earlier digest scan. Exclude only the pilot output tree and Python cache
+artifacts. Reject symlinks. Recheck phase rules during collection.
+Serialize commands that share the Maven target, re-read completion records
+and reconstruct coverage and mutations before accepting a local aggregate.
+Review and authorization remain separate.
+
+## 2026-12-20 · Wide matrices and isotope conventions
+
+Check both rectangular LU factors against row-pivoted reconstruction.
+Underdetermined solves remain outside the square solver's contract.
+Check formula equality against elemental composition including D and T,
+independently of measured mass. Keep the proposed deuterium correction
+separate from formula equality. The existing oxygen-18 table differs
+slightly from the modern reference. Record the source-table difference
+and preserve the reference revision. See [formula evidence](formula-audit.md).

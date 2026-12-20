@@ -538,5 +538,35 @@
     "evidence": "docs/atom-type-audit.md",
     "observed": "Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit.",
     "expected": "Two equal positive counts should each give a weight of 1."
+  },
+  {
+    "id": "linear-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LinearAlgebraAuditTest.wideFactors",
+    "control": "LinearAlgebraAuditTest.pivotedFactors",
+    "evidence": "docs/linear-algebra-audit.md",
+    "observed": "The LU constructor reads past the last row for an input with more columns than rows.",
+    "expected": "A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input."
+  },
+  {
+    "id": "formula-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FormulaAuditTest.formulaEquality",
+    "control": "FormulaAuditTest.equalityControl",
+    "evidence": "docs/formula-audit.md",
+    "observed": "Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other.",
+    "expected": "The same elements and counts must match in both directions, and equal formulas must have equal hashes."
+  },
+  {
+    "id": "formula-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FormulaAuditTest.deuteriumMass",
+    "control": "FormulaAuditTest.hydrogenMassControl",
+    "evidence": "docs/formula-audit.md",
+    "observed": "The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value.",
+    "expected": "Each deuterium should contribute 2.014102 Da when rounded to six decimal places."
   }
 ]

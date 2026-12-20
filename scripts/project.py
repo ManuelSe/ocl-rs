@@ -25,7 +25,7 @@ from common import (
 )
 import checks, maven, catalog, states, metrics
 
-commands = "population-java ensemble-java history-java setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
+commands = "evidence-java population-java ensemble-java history-java setup doctor build-java inventory test-java reference-candidate verify benchmark-java coverage-java mutation-java upstream-check status port-component runner".split()
 env = Path(".cache/venv/bin/python")
 
 
@@ -393,7 +393,24 @@ def main():
         os.execv(env, [str(env), "scripts/project.py", cmd])
     if cmd == "doctor":
         return doctor()
+    import run_evidence
+    import fcntl
+
+    # Maven recreates the pilot target. Serialize commands sharing this workspace.
+    guard = (local / "project.lock").open("a")
+    fcntl.flock(guard, fcntl.LOCK_EX)
+
+    if cmd == "evidence-java":
+        run_evidence.invalidate(cmd)
+        doctor()
+        rules()
+        return run_evidence.collect()
+    measured = cmd in run_evidence.outputs
+    if measured:
+        run_evidence.invalidate(cmd)
     build()
+    if measured:
+        start = run_evidence.binding()
     if cmd == "population-java":
         import populations
 
@@ -461,7 +478,10 @@ def main():
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_inventory.py")
             catalog.generate(True)
-            print("verify passed")
+    if measured:
+        run_evidence.finish(cmd, start)
+    if cmd == "verify":
+        print("verify passed")
 
 
 if __name__ == "__main__":

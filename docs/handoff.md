@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [52 pinned findings](upstream-review.md),
+the domain matrix. Review the [55 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -22,6 +22,7 @@ python3 scripts/project.py population-java
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
+python3 scripts/project.py evidence-java
 python3 scripts/project.py benchmark-java
 python3 scripts/domain_bench.py
 python3 scripts/project.py status
@@ -38,7 +39,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 246 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 268 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Thirty-three [targeted](mutations.md)
   mutants were caught.
@@ -53,8 +54,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–224, including 22 merged through #210.
-  All 52 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–228, including 25 merged through #213.
+  All 55 discrepancies remain pending disposition on the unchanged pin.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
   [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)
   cover 18 further discrepancies.
@@ -65,25 +66,29 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   frames and 1,024 first returns twice and rejected 13 damaged streams.
   [Atom types](atom-type-audit.md) and [flexible optimization](flexible-search-audit.md)
   add 14 tests and three further findings. All 21,576 table rows were checked.
+- [Linear algebra](linear-algebra-audit.md) and [formulas](formula-audit.md)
+  add three findings. [Batch tests](batch-audit.md) exercise 19 inputs
+  under 24 schedules and check timeouts and retries.
   [Alkane identities](alkanes.md) agreed across 103,447 trees and ten builds per tree.
-- All 245 portable methods, 52 traces and 36 pilot responses passed on
-  ec326832 and on a local build with proposed patches for all 52 findings.
+- All 267 portable methods, 52 traces and 36 pilot responses passed on
+  ec326832, 56afe699 and a local build with proposed patches for all 55 findings.
   Each build used the corresponding assertions. See the
   [queue](upstream-review.md) for expectations and current status.
 - [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
   expected outputs matched. All three workloads triggered a spread or
   drift warning locally. Do not infer a stable speedup.
-- Inventory and coverage initially overlapped in the same Maven target.
-  Regenerate inventory before coverage and run project commands sequentially.
+- The [run record](run-evidence.md) rechecks the [area totals](scope.md)
+  against the raw XML. Linux project commands now serialize access to
+  the shared Maven target. Regenerate inventory before coverage.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
   parent and merge, two JVM runs each. Numerical screens remain provisional.
 - Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 612 explicit public targets, 1,606 measured method or constructor entries,
-  87 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 128 inputs and the resource digest. Verify rejects 17 damaged
+- 636 explicit public targets, 1,623 measured method or constructor entries,
+  90 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 133 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -91,7 +96,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   passed both the clean validation and differential jobs. Both also passed
   [at df88c01](https://github.com/ManuelSe/ocl-rs/actions/runs/50670322191). The [186-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50671312413)
   passed both jobs at 6b9485c. The [232-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50673857884)
-  passed both jobs at 9f0473c. No signed scientific exceptions,
+  passed both jobs at 9f0473c. The [246-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50675239537)
+  passed both jobs at 115a009. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

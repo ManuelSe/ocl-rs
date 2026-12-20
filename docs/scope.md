@@ -1,0 +1,52 @@
+# Public API evidence by area
+
+Run `python3 scripts/project.py coverage-java` after setup and inventory.
+The [summary](../reports/scope.json) includes the digest of
+`reports/local/api-scope.jsonl`. Each of its 13,582 rows records the
+public declaration ID, kind, dependency group and proposed review area.
+The 10,268 method and constructor rows include test or runner entry points
+that call the signature and a separate flag for measured execution.
+Look up a signature in [the inventory](../inventory/generated.json) to
+obtain its source, location, declaring type and modifiers.
+
+## Interpreting the columns
+
+- Explicit counts a signature named by a resolved test or runner call,
+  including calls through local helpers. Static analysis can include
+  untaken paths. No credit is transferred between overloads.
+- Entered counts signatures with a covered method counter in the pinned
+  JaCoCo run. Both counts their intersection. A hit on an implementation
+  need not yield a hit on the interface. See [the exceptions](api.md).
+- The last two columns cover all visibility levels in each selected
+  class, including private methods. Two classes can share a source line.
+  Branches add up to the totals in the JaCoCo report. Line totals count
+  class and line pairs and can exceed a source-file count.
+
+The [classifier](../scripts/scope.py) assigns an area by package and
+outer class name. For example, search includes chemical spaces, and
+coordinates includes transformations. Interface covers GUI, layout and
+drag-and-drop code. Support includes utilities and contribution packages.
+All groups remain in scope for review. A utility can affect chemical
+results. Several domains share classes, including StereoMolecule in graph.
+No classification here is an approved exclusion or an equivalence judgment.
+Grouping by owner cannot replace case-level evidence of behavior.
+
+## Measured on the pinned build
+
+<!-- table -->
+| Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
+|---|---:|---:|---:|---:|---:|---:|
+| Coordinates | 657 | 96 | 367 | 95 | 5,677 / 9,525 | 3,181 / 5,867 |
+| Depiction | 143 | 6 | 29 | 6 | 813 / 2,450 | 397 / 1,513 |
+| Docking | 243 | 14 | 38 | 14 | 899 / 3,265 | 350 / 1,558 |
+| Formats | 614 | 75 | 157 | 75 | 3,479 / 10,688 | 2,376 / 8,525 |
+| Graph | 575 | 131 | 285 | 131 | 3,222 / 8,400 | 2,699 / 7,611 |
+| Identity | 101 | 15 | 53 | 15 | 2,715 / 4,584 | 2,125 / 3,872 |
+| Interface | 1,792 | 1 | 13 | 1 | 30 / 13,901 | 7 / 7,307 |
+| Math | 2,015 | 31 | 46 | 31 | 495 / 18,603 | 331 / 9,863 |
+| Mechanics | 289 | 49 | 191 | 46 | 1,719 / 2,919 | 837 / 2,233 |
+| Models | 1,498 | 110 | 130 | 106 | 1,263 / 14,651 | 702 / 7,856 |
+| Reactions | 292 | 23 | 37 | 23 | 465 / 8,574 | 301 / 6,922 |
+| Search | 402 | 17 | 28 | 17 | 834 / 5,840 | 609 / 3,244 |
+| Shape | 425 | 68 | 200 | 62 | 1,665 / 3,389 | 479 / 1,133 |
+| Support | 1,222 | 0 | 49 | 0 | 497 / 10,015 | 168 / 4,396 |

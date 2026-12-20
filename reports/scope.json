@@ -1,0 +1,165 @@
+{
+  "classification": "bbc3db7412fba4628c6c9bce7dfaf3a30f3905af41af06a26bb43e56495a89f4",
+  "groups": {
+    "coordinates": {
+      "both": 95,
+      "branch": 3181,
+      "branchTotal": 5867,
+      "declarations": 805,
+      "entered": 367,
+      "explicit": 96,
+      "line": 5677,
+      "lineTotal": 9525,
+      "public": 657
+    },
+    "depiction": {
+      "both": 6,
+      "branch": 397,
+      "branchTotal": 1513,
+      "declarations": 201,
+      "entered": 29,
+      "explicit": 6,
+      "line": 813,
+      "lineTotal": 2450,
+      "public": 143
+    },
+    "docking": {
+      "both": 14,
+      "branch": 350,
+      "branchTotal": 1558,
+      "declarations": 358,
+      "entered": 38,
+      "explicit": 14,
+      "line": 899,
+      "lineTotal": 3265,
+      "public": 243
+    },
+    "formats": {
+      "both": 75,
+      "branch": 2376,
+      "branchTotal": 8525,
+      "declarations": 1009,
+      "entered": 157,
+      "explicit": 75,
+      "line": 3479,
+      "lineTotal": 10688,
+      "public": 614
+    },
+    "graph": {
+      "both": 131,
+      "branch": 2699,
+      "branchTotal": 7611,
+      "declarations": 880,
+      "entered": 285,
+      "explicit": 131,
+      "line": 3222,
+      "lineTotal": 8400,
+      "public": 575
+    },
+    "identity": {
+      "both": 15,
+      "branch": 2125,
+      "branchTotal": 3872,
+      "declarations": 137,
+      "entered": 53,
+      "explicit": 15,
+      "line": 2715,
+      "lineTotal": 4584,
+      "public": 101
+    },
+    "interface": {
+      "both": 1,
+      "branch": 7,
+      "branchTotal": 7307,
+      "declarations": 2392,
+      "entered": 13,
+      "explicit": 1,
+      "line": 30,
+      "lineTotal": 13901,
+      "public": 1792
+    },
+    "math": {
+      "both": 31,
+      "branch": 331,
+      "branchTotal": 9863,
+      "declarations": 2409,
+      "entered": 46,
+      "explicit": 31,
+      "line": 495,
+      "lineTotal": 18603,
+      "public": 2015
+    },
+    "mechanics": {
+      "both": 46,
+      "branch": 837,
+      "branchTotal": 2233,
+      "declarations": 439,
+      "entered": 191,
+      "explicit": 49,
+      "line": 1719,
+      "lineTotal": 2919,
+      "public": 289
+    },
+    "models": {
+      "both": 106,
+      "branch": 702,
+      "branchTotal": 7856,
+      "declarations": 1955,
+      "entered": 130,
+      "explicit": 110,
+      "line": 1263,
+      "lineTotal": 14651,
+      "public": 1498
+    },
+    "reactions": {
+      "both": 23,
+      "branch": 301,
+      "branchTotal": 6922,
+      "declarations": 421,
+      "entered": 37,
+      "explicit": 23,
+      "line": 465,
+      "lineTotal": 8574,
+      "public": 292
+    },
+    "search": {
+      "both": 17,
+      "branch": 609,
+      "branchTotal": 3244,
+      "declarations": 524,
+      "entered": 28,
+      "explicit": 17,
+      "line": 834,
+      "lineTotal": 5840,
+      "public": 402
+    },
+    "shape": {
+      "both": 62,
+      "branch": 479,
+      "branchTotal": 1133,
+      "declarations": 488,
+      "entered": 200,
+      "explicit": 68,
+      "line": 1665,
+      "lineTotal": 3389,
+      "public": 425
+    },
+    "support": {
+      "both": 0,
+      "branch": 168,
+      "branchTotal": 4396,
+      "declarations": 1564,
+      "entered": 49,
+      "explicit": 0,
+      "line": 497,
+      "lineTotal": 10015,
+      "public": 1222
+    }
+  },
+  "inventory": "6080ebf2de3f17a69cd7c8d2e755d752d41a0ea7844c4bb4b79872c1a2930a53",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "records": "cfcd94db01c6eea354c516c3936e85483f12223fb36bb66285e9b3a9af432d30",
+  "status": "pending-independent-review",
+  "tests": "9d8456f376817311f2df52f166540a77e86fecbd8a6572fffd530cdf3a803098"
+}

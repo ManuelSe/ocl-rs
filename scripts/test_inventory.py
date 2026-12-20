@@ -4,6 +4,7 @@ from copy import deepcopy
 import unittest
 from binary_inventory import reconcile
 from common import read
+from scope import targets, domain
 from resource_inventory import audit, classify
 
 
@@ -14,6 +15,41 @@ class InventoryTest(unittest.TestCase):
         cls.api = cls.data["api"]
         cls.binary = cls.data["compiledOnly"]
         cls.key = next(k for k, r in cls.api.items() if len(r.get("captures", [])) == 5)
+
+    def test_measured_inputs(self):
+        from pathlib import Path
+        from review import generated
+        from metrics import includes
+
+        self.assertTrue(generated(Path("validation/java/target/classes/Test.class")))
+        self.assertTrue(generated(Path("scripts/__pycache__/tool.cpython-312.pyc")))
+        for folder in ("target", "__pycache__"):
+            self.assertFalse(
+                generated(Path("validation/java/src/test/java") / folder / "Test.java")
+            )
+        self.assertFalse(generated(Path("validation/target/inputs.json")))
+        self.assertIn(
+            "org.machinelearning.*", includes(["org.machinelearning.svm.libsvm.svm"])
+        )
+        with self.assertRaisesRegex(ValueError, "uninstrumented class"):
+            includes(["unlisted.Owner"])
+
+    def test_linked_source(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from review import tracked_inputs
+
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            src = root / "sources"
+            src.mkdir()
+            path = src / "target" / "Test.java"
+            path.parent.mkdir()
+            path.write_text("class Test {}")
+            self.assertEqual(list(tracked_inputs(src)), [path])
+            (src / "fixtures").symlink_to(path.parent, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "linked review input"):
+                list(tracked_inputs(src))
 
     def test_reconcile(self):
         result = reconcile(self.api, self.binary)
@@ -50,7 +86,9 @@ class InventoryTest(unittest.TestCase):
             ("lambda$bogus()V", 0x1002),
             ("<init>(I)V", 0x1001),
         ]:
-            with self.subTest(member=member, flags=flags), self.assertRaises(ValueError):
+            with self.subTest(member=member, flags=flags), self.assertRaises(
+                ValueError
+            ):
                 reconcile(self.api, self.binary | {owner + "#" + member: flags})
 
     def test_resolved_calls(self):
@@ -77,6 +115,27 @@ class InventoryTest(unittest.TestCase):
                 audit(sources, copy)
         with self.assertRaisesRegex(ValueError, "atom type tables"):
             audit(sources, resources | {"bad.typ": {}})
+
+    def test_scope(self):
+        calls = read("inventory/test-api.json")
+        name = next(name for names in calls.values() for name in names)
+        rows = targets(self.data, calls, {name})
+        self.assertEqual(self.data["summary"]["public"], len(rows))
+        self.assertTrue(rows[name]["entered"])
+        self.assertTrue(rows[name]["calls"])
+        self.assertEqual(1, sum(bool(row.get("entered")) for row in rows.values()))
+        for change in [
+            ["missing"],
+            [name, name],
+            [next(k for k in rows if "#" not in k)],
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                targets(self.data, {"bad": change}, set())
+        with self.assertRaises(ValueError):
+            domain("com.actelion.research.chem.future.Type")
+        altered = dict(self.data, pin="other")
+        with self.assertRaisesRegex(ValueError, "scope pin"):
+            targets(altered, calls, set())
 
     def test_missing_target(self):
         resources = deepcopy(self.data["resources"])

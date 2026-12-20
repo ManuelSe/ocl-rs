@@ -55,7 +55,10 @@
     "standardization-003",
     "alignmentshape-005",
     "alignmentshape-006",
-    "atomtype-001"
+    "atomtype-001",
+    "linear-001",
+    "formula-001",
+    "formula-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

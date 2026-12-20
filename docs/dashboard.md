@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 52 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 55 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -39,9 +39,12 @@
 | [Atom types](atom-type-audit.md) | 10 tests including all 21,576 rows, training, ring bins and order permutations | atomtype-001, unseen distributions |
 | [Returned conformers](population-audit.md) | 5 tests, 2,186 frames across three protocols and 1,024 first returns | New seeds on known structures, no equilibrium claim |
 | [Alkanes](alkanes.md) | 103,447 constitutional skeletons, two replays of ten builds each | Acyclic saturated hydrocarbons, no stereo |
+| [Batch execution](batch-audit.md) | 5 tests, 456 ordered comparisons, 8 damaged results and cancellation | Cooperative interruption, warm fingerprints |
+| [Linear algebra](linear-algebra-audit.md) | 8 tests, 154 solves, pivoting, reconstruction and spectra | linear-001, poorly conditioned systems |
+| [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 246 JUnit methods include eight Bootstrap tests. Additional shared data
+The 268 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -60,22 +63,29 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 612 of 13,582 public
-declarations, leaving 12,970 without explicit calls. The denominator includes
+The [area breakdown](scope.md) links the call and runtime evidence to
+the full public signature list. The [run check](run-evidence.md) verifies
+that these reports and mutation results share the same inputs.
+
+[Explicit calls](../inventory/test-api.json) reach 636 of 13,582 public
+declarations, leaving 12,946 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 87
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 90
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,606 were entered](../reports/reach.json)
-(15.6%), 612 were explicitly called (6.0%) and 598 were both entered and explicitly called. 14 targets without a measured entry
+Of 10,268 public methods and constructors, [1,623 were entered](../reports/reach.json)
+(15.8%), 636 were explicitly called (6.2%) and 622 were both entered and explicitly called. 14 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
-| Matrix | 145 / 1661 | 73 / 900 |
+| LUDecomposition | 86 / 86 | 70 / 70 |
+| LUDecomposition | 86 / 86 | 70 / 70 |
+| Matrix | 152 / 1661 | 77 / 900 |
+| SingularValueDecomposition | 249 / 279 | 182 / 235 |
 | AbstractDepictor | 631 / 1551 | 362 / 1086 |
 | AtomFunctionAnalyzer | 149 / 354 | 140 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
@@ -87,6 +97,8 @@ is made from internal execution.
 | IDCodeParser | 11 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 369 / 1231 | 226 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
+| IsotopeHelper | 6 / 16 | 4 / 10 |
+| MolecularFormula | 78 / 181 | 48 / 72 |
 | Molecule | 803 / 1667 | 526 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -97,8 +109,8 @@ is made from internal execution.
 | SSSearcher | 743 / 899 | 562 / 822 |
 | SSSearcherWithIndex | 91 / 286 | 47 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 451 / 820 | 424 / 814 |
-| StereoMolecule | 132 / 238 | 99 / 230 |
+| SmilesParser | 454 / 820 | 425 / 814 |
+| StereoMolecule | 141 / 238 | 112 / 230 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |

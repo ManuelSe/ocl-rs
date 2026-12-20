@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [52 characterizations](../validation/deviations/open.json) remain
+All [55 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -33,8 +33,8 @@ be reviewed when its result changes.
 | interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
 | interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
 | smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · [PR 214](https://github.com/Actelion/openchemlib/pull/214) open |
-| smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · [PR 213](https://github.com/Actelion/openchemlib/pull/213) open |
-| smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · [PR 212](https://github.com/Actelion/openchemlib/pull/212) open |
+| smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · [PR 213](https://github.com/Actelion/openchemlib/pull/213) merged |
+| smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · [PR 212](https://github.com/Actelion/openchemlib/pull/212) merged |
 | alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · [PR 221](https://github.com/Actelion/openchemlib/pull/221) open |
 | alignment-002 | Multiplying the identity by a 90° rotation gives squared norm 0.75. The unit rotation should be unchanged by the identity. | [Controls](alignment-audit.md) · [PR 220](https://github.com/Actelion/openchemlib/pull/220) open |
 | alignment-003 | A 270° rotation around positive z sends the unit x vector to positive y. A 270° rotation should send the unit x vector to negative y. | [Controls](alignment-audit.md) · [PR 219](https://github.com/Actelion/openchemlib/pull/219) open |
@@ -45,17 +45,17 @@ be reviewed when its result changes.
 | prediction-001 | A reused predictor returns the previous molecule’s fragment details after a no-match result or cancellation. No previous fragments should be returned when the latest calculation has no details. | [Controls](prediction-audit.md) · [PR 216](https://github.com/Actelion/openchemlib/pull/216) open |
 | prediction-002 | A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness. The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness. | [Controls](prediction-audit.md) · [PR 215](https://github.com/Actelion/openchemlib/pull/215) open |
 | pdb-005 | A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen. Each supplied atom should occur once, while internal residues should still support peptide bonds. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
-| substructure-001 | Switching from overlapping to unique matches loses one bond class in butane or throws on manually built graphs. Both terminal and central bond classes should be counted regardless of the preceding count mode. | [Controls](substructure-audit.md) · local review |
+| substructure-001 | Switching from overlapping to unique matches loses one bond class in butane or throws on manually built graphs. Both terminal and central bond classes should be counted regardless of the preceding count mode. | [Controls](substructure-audit.md) · [PR 225](https://github.com/Actelion/openchemlib/pull/225) open |
 | substructure-003 | A query with one absolute centre and an AND or OR pair throws while the relative group list is filled. The absolute centre must match and the two grouped centres must keep their relative configuration. | [Controls](substructure-audit.md) · [PR 224](https://github.com/Actelion/openchemlib/pull/224) open |
-| cip-001 | The heavier methyl carbon outranks a lighter hydroxymethyl carbon, reversing the R/S and E/Z assignments. The oxygen in the next sphere must decide priority before any carbon isotope masses are compared. | [Controls](cip-audit.md) · local review |
-| cip-002 | A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen. Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass. | [Controls](cip-audit.md) · local review |
+| cip-001 | The heavier methyl carbon outranks a lighter hydroxymethyl carbon, reversing the R/S and E/Z assignments. The oxygen in the next sphere must decide priority before any carbon isotope masses are compared. | [Controls](cip-audit.md) · [PR 226](https://github.com/Actelion/openchemlib/pull/226) open |
+| cip-002 | A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen. Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass. | [Controls](cip-audit.md) · [PR 226](https://github.com/Actelion/openchemlib/pull/226) open |
 | alignmentshape-001 | The final flexible Tversky score matches a rescore with the two molecules reversed. The order of the rigid reference and flexible fit should be preserved in the final score. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-002 | The weight-only constructor generates conformers and accepts planar input. The supplied 3D conformation should be used by all three single-conformation constructors. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · local review |
 | alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · local review |
 | standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · local review |
-| standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · local review |
-| standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · local review |
+| standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) open |
+| standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · [PR 227](https://github.com/Actelion/openchemlib/pull/227) open |
 
 ## Documentation only
 
@@ -65,6 +65,9 @@ be reviewed when its result changes.
 | alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · local review |
 | alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · local review |
 | atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · local review |
+| linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · local review |
+| formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · local review |
+| formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · local review |
 
 ## Additional upstream check
 
@@ -178,3 +181,20 @@ and `ce0aa93f95f475f6c966a010292760aaf5ebd50d12669cbcafab77cd868ffb22`.
 The three additional patches were tested individually against 24c640de
 and compiled with the Java 8 API. All other draft records remain local
 until approved. Merge status does not change the locked reference.
+
+## Replay through PR 212
+
+The 267 portable tests passed on ec326832, on [56afe699](https://github.com/Actelion/openchemlib/commit/56afe699208910d002a6fad4ef1944faac17ad61)
+with 24 merged changes, and on a combined local build covering all 55
+findings. Each run used the corresponding corrected assertions. All three
+matched the pilot and state replays. The latter two build SHA-256 values
+were `b5b9c281c4732d0c9cf8416adec6546216395107c39b17be5cd863c730381013`
+and `0a4627b6729562173405684665c7139e7b6f2b721eadbf8d2e7b2c052730fa2c`.
+The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/50675830686)
+passed five Java builds. Its deployment step failed while extracting
+the version. The log did not identify the cause.
+
+PRs 208–228 matched the reviewed titles, bodies and commits. The shortest
+interval was 84 seconds. The watcher now checks recent statuses in one
+authenticated request after a series of individual anonymous requests
+hit the API limit. Merge status is recorded separately from pin disposition.

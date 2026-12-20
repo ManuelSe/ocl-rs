@@ -33,14 +33,37 @@ def jacoco(name, kind, digest):
 execution = local / "jacoco.exec"
 
 
+prefixes = (
+    "com.actelion.research.",
+    "org.openmolecules.",
+    "org.machinelearning.",
+    "smile.",
+    "info.",
+)
+
+
+def includes(classes):
+    for name in classes:
+        require(name.startswith(prefixes), "uninstrumented class " + name)
+    return ":".join(p + "*" for p in prefixes)
+
+
 def instrument():
+    import zipfile
+
+    with zipfile.ZipFile(jar) as archive:
+        selected = includes(
+            name[:-6].replace("/", ".")
+            for name in archive.namelist()
+            if name.endswith(".class")
+        )
     agent = jacoco(
         "agent",
         "runtime",
         "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b",
     )
     execution.unlink(missing_ok=True)
-    return f"-javaagent:{agent}=destfile={execution.absolute()},includes=com.actelion.research.*:org.openmolecules.*:smile.*:info.*"
+    return f"-javaagent:{agent}=destfile={execution.absolute()},includes={selected}"
 
 
 def report():
@@ -51,6 +74,10 @@ def report():
     )
     xml = local / "jacoco.xml"
     run("java", "-jar", cli, "report", execution, "--classfiles", jar, "--xml", xml)
+    summarize(xml, local)
+
+
+def summarize(xml, folder):
     results = {}
     for c in ET.parse(xml).iter("class"):
         name = c.get("name").replace("/", ".")
@@ -66,11 +93,10 @@ def report():
         results[name] = counters
     require(set(results) == read_scope, "missing class")
     write(
-        local / "metrics.json",
+        folder / "metrics.json",
         dict(jar=sha(jar), pin=lock["sha"], jacoco="0.8.13", classes=results),
     )
-    print(results)
-    reach(xml)
+    reach(xml, folder)
 
 
 read_scope = {
@@ -91,6 +117,12 @@ read_scope.update(
 
 
 read_scope.add("com.actelion.research.calc.Matrix")
+read_scope.update(
+    {
+        "com.actelion.research.calc.LUDecomposition",
+        "com.actelion.research.calc.SingularValueDecomposition",
+    }
+)
 read_scope.update(
     "com.actelion.research.chem." + name
     for name in "forcefield.mmff.MMFFPositionConstraint forcefield.mmff.MMFFExternalPositionConstraint phesa.DescriptorHandlerShape".split()
@@ -130,6 +162,12 @@ read_scope.update(
 read_scope.update(
     "com.actelion.research.chem." + name
     for name in "AtomTypeList AtomTypeCalculator".split()
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "MolecularFormula IsotopeHelper".split()
 )
 
 
@@ -218,8 +256,11 @@ def check_tests(cases):
             "alignmentshape-005",
             "alignmentshape-006",
             "atomtype-001",
+            "linear-001",
+            "formula-001",
+            "formula-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 52,
+        and len(deviations) == len(gate["unresolved"]) == 55,
         "review discrepancy registry",
     )
     for d in deviations:
@@ -233,7 +274,7 @@ def check_tests(cases):
         )
 
 
-def reach(xml):
+def reach(xml, folder=local):
     """Relate runtime entry to source signatures without granting semantic coverage."""
     from collections import defaultdict
 
@@ -244,7 +285,8 @@ def reach(xml):
         for key, entry in inventory["api"].items()
         if "public" in entry["modifiers"] and entry["kind"] in {"METHOD", "CONSTRUCTOR"}
     }
-    calls = set().union(*read("inventory/test-api.json").values())
+    witnesses = read("inventory/test-api.json")
+    calls = set().union(*witnesses.values())
     hits = set()
     for cls in ET.parse(xml).iter("class"):
         owner = cls.get("name").replace("/", ".")
@@ -269,8 +311,11 @@ def reach(xml):
     }
     require(methods >= calls and totals["entered"] > 0, "coverage join")
     write(
-        local / "reach.json",
+        folder / "reach.json",
         dict(pin=lock["sha"], jar=sha(jar), totals=totals, packages=groups),
     )
-    write(local / "unentered.json", missing)
+    write(folder / "unentered.json", missing)
+    import scope
+
+    scope.capture(inventory, witnesses, hits, xml, totals, folder)
     print("Public method and constructor coverage", totals)

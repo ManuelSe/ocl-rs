@@ -1,17 +1,45 @@
 {
   "classes": {
+    "com.actelion.research.calc.LUDecomposition": {
+      "BRANCH": [
+        70,
+        70
+      ],
+      "LINE": [
+        86,
+        86
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        73,
+        77,
         900
       ],
       "LINE": [
-        145,
+        152,
         1661
       ],
       "METHOD": [
-        29,
+        30,
         207
+      ]
+    },
+    "com.actelion.research.calc.SingularValueDecomposition": {
+      "BRANCH": [
+        182,
+        235
+      ],
+      "LINE": [
+        249,
+        279
+      ],
+      "METHOD": [
+        8,
+        8
       ]
     },
     "com.actelion.research.chem.AbstractDepictor": {
@@ -164,6 +192,34 @@
         30
       ]
     },
+    "com.actelion.research.chem.IsotopeHelper": {
+      "BRANCH": [
+        4,
+        10
+      ],
+      "LINE": [
+        6,
+        16
+      ],
+      "METHOD": [
+        2,
+        5
+      ]
+    },
+    "com.actelion.research.chem.MolecularFormula": {
+      "BRANCH": [
+        48,
+        72
+      ],
+      "LINE": [
+        78,
+        181
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
         526,
@@ -306,25 +362,25 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        424,
+        425,
         814
       ],
       "LINE": [
-        451,
+        454,
         820
       ],
       "METHOD": [
-        21,
+        22,
         34
       ]
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        99,
+        112,
         230
       ],
       "LINE": [
-        132,
+        141,
         238
       ],
       "METHOD": [

@@ -10,6 +10,29 @@ def digest(value):
     return hashlib.sha256(dump(value).encode()).hexdigest()
 
 
+def generated(path):
+    # Java source packages may themselves be called target or __pycache__.
+    return path.is_relative_to("validation/java/target") or (
+        path.is_relative_to("scripts")
+        and path.parent.name == "__pycache__"
+        and path.suffix == ".pyc"
+    )
+
+
+def tracked_inputs(path):
+    # Refuse linked directories as well as files. A build may follow links
+    # which a recursive file listing would silently omit.
+    require(not path.is_symlink(), "linked review input " + str(path))
+    if generated(path) or path == manifest:
+        return
+    if path.is_dir():
+        for child in path.iterdir():
+            yield from tracked_inputs(child)
+    else:
+        require(path.is_file(), "missing review input " + str(path))
+        yield path
+
+
 def inputs():
     groups = {
         "validation": ["validation"],
@@ -21,19 +44,8 @@ def inputs():
     }
     hashes = {}
     for key, roots in groups.items():
-        paths = []
-        for root in roots:
-            p = Path(root)
-            paths.extend([p] if p.is_file() else p.rglob("*"))
-        hashes[key] = {
-            str(p): sha(p)
-            for p in sorted(paths)
-            if p.is_file()
-            and p != manifest
-            and "target" not in p.parts
-            and "__pycache__" not in p.parts
-            and p.suffix != ".pyc"
-        }
+        paths = (file for root in roots for file in tracked_inputs(Path(root)))
+        hashes[key] = {str(p): sha(p) for p in sorted(paths)}
     return dict(
         pin=lock["sha"],
         resources=digest(read(local / "build.json")["resources"]),

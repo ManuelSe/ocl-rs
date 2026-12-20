@@ -28,9 +28,13 @@ def link(resources, target, via, kind, consumers):
 
 def link_indirect(resources, sources):
     prefix = "src/main/resources/"
-    required = {prefix + "images/" + name + "@2x.png" for name in ("closeButton", "maxButton")}
-    tables = {prefix + "resources/" + name + ".typ"
-              for name in ("derep", "drugbank510", "drugbank_nosugar")}
+    required = {
+        prefix + "images/" + name + "@2x.png" for name in ("closeButton", "maxButton")
+    }
+    tables = {
+        prefix + "resources/" + name + ".typ"
+        for name in ("derep", "drugbank510", "drugbank_nosugar")
+    }
     require(required <= resources.keys(), "missing HiDPI image")
     require(tables == {p for p in resources if p.endswith(".typ")}, "atom type tables")
     for path, row in resources.items():
@@ -39,7 +43,9 @@ def link_indirect(resources, sources):
             links.feed((up / path).read_text())
             links.close()
             for name in sorted(links.links):
-                target = posixpath.normpath(posixpath.join(posixpath.dirname(path), name))
+                target = posixpath.normpath(
+                    posixpath.join(posixpath.dirname(path), name)
+                )
                 link(resources, target, path, "HTML", row["consumers"])
         if path.endswith("@2x.png"):
             base = path.removesuffix("@2x.png") + ".png"
@@ -47,7 +53,8 @@ def link_indirect(resources, sources):
         if path.endswith(".typ"):
             loader = "src/main/java/com/actelion/research/chem/AtomTypeList.java"
             require(
-                "this.getClass().getResourceAsStream(filename)" in sources[loader]["dynamic"],
+                "this.getClass().getResourceAsStream(filename)"
+                in sources[loader]["dynamic"],
                 "atom type loader changed",
             )
             link(resources, path, loader, "explicit filename", [loader])

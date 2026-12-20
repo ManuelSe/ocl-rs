@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 14,
-      "entered": 35,
-      "explicit": 14,
+      "both": 31,
+      "entered": 45,
+      "explicit": 31,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 212,
-      "entered": 503,
-      "explicit": 212,
+      "both": 219,
+      "entered": 510,
+      "explicit": 219,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 598,
-    "entered": 1606,
-    "explicit": 612,
+    "both": 622,
+    "entered": 1623,
+    "explicit": 636,
     "public": 10268
   }
 }
