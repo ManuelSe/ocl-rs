@@ -4,7 +4,7 @@ from copy import deepcopy
 import unittest
 from binary_inventory import reconcile
 from common import read
-from scope import targets, domain
+from scope import component_reach, targets, domain
 from resource_inventory import audit, classify
 
 
@@ -136,6 +136,44 @@ class InventoryTest(unittest.TestCase):
         altered = dict(self.data, pin="other")
         with self.assertRaisesRegex(ValueError, "scope pin"):
             targets(altered, calls, set())
+
+    def test_component_reach(self):
+        groups = {
+            "a": dict(order=0, dependencies=[], covered=0),
+            "b": dict(order=1, dependencies=["a"], covered=1),
+            "c": dict(order=2, dependencies=["a", "b"], covered=1),
+            "d": dict(order=3, dependencies=[], covered=0),
+        }
+        rows = {
+            "x": dict(component="a", calls=[], entered=True),
+            "y": dict(component="b", calls=["test"], entered=False),
+            "z": dict(component="c", calls=["test"], entered=True),
+            "field": dict(component="d"),
+        }
+        result = component_reach(groups, rows)
+        self.assertEqual(2, result["withCalls"])
+        self.assertEqual(2, result["withEntries"])
+        self.assertEqual(["d"], result["withoutCallables"])
+        self.assertEqual(
+            [
+                dict(
+                    component="c",
+                    signatures=1,
+                    dependencies=2,
+                    dependenciesMissingOverlap=2,
+                )
+            ],
+            result["allCalledAndEntered"],
+        )
+        for change in [
+            dict(order=1),
+            dict(dependencies=["missing"]),
+            dict(dependencies=["c"]),
+            dict(dependencies=["a", "a"]),
+            dict(covered=0),
+        ]:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                component_reach(groups | {"c": groups["c"] | change}, rows)
 
     def test_missing_target(self):
         resources = deepcopy(self.data["resources"])

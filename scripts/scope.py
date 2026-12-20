@@ -133,6 +133,52 @@ def summary(rows, xml, totals):
     return dict(sorted(stats.items()))
 
 
+def component_reach(components, rows):
+    """Count exact callable overlaps without assigning scientific completion."""
+    counts = {name: Counter() for name in components}
+    for record in rows.values():
+        if "calls" in record:
+            bucket = counts[record["component"]]
+            bucket["callable"] += 1
+            bucket["explicit"] += bool(record["calls"])
+            bucket["entered"] += record["entered"]
+            bucket["both"] += bool(record["calls"]) and record["entered"]
+    order = sorted(components, key=lambda name: components[name]["order"])
+    full = []
+    no_calls = []
+    dependencies = {}
+    for number, name in enumerate(order):
+        group = components[name]
+        require(group["order"] == number, "component order " + name)
+        direct = group["dependencies"]
+        require(
+            len(direct) == len(set(direct)) and all(d in dependencies for d in direct),
+            "component dependencies " + name,
+        )
+        dependencies[name] = set(direct).union(*(dependencies[d] for d in direct))
+        count = counts[name]
+        require(count["explicit"] == group["covered"], "component calls " + name)
+        if not count["callable"]:
+            no_calls.append(name)
+        elif count["both"] == count["callable"]:
+            full.append(name)
+    return dict(
+        total=len(order),
+        withCalls=sum(c["explicit"] > 0 for c in counts.values()),
+        withEntries=sum(c["entered"] > 0 for c in counts.values()),
+        withoutCallables=no_calls,
+        allCalledAndEntered=[
+            dict(
+                component=name,
+                signatures=counts[name]["callable"],
+                dependencies=len(dependencies[name]),
+                dependenciesMissingOverlap=len(dependencies[name].difference(full)),
+            )
+            for name in full
+        ],
+    )
+
+
 def capture(inventory, calls, hits, xml, totals, folder=local):
     rows = targets(inventory, calls, hits)
     groups = summary(rows, xml, totals)
@@ -151,5 +197,6 @@ def capture(inventory, calls, hits, xml, totals, folder=local):
             classification=sha(__file__),
             records=sha(table),
             groups=groups,
+            components=component_reach(inventory["components"], rows),
         ),
     )
