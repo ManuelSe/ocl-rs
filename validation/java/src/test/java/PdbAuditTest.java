@@ -153,6 +153,7 @@ class PdbAuditTest {
 
   @Test
   void terminalOxygen() throws Exception {
+    templateRecords(true, true, false);
     var e = read(gly());
     for (var m :
         List.of(
@@ -267,18 +268,20 @@ class PdbAuditTest {
     }
   }
 
+  private static String nextGly() {
+    return line(false, 5, " N  ", "", "GLY", "A", 8, "", 3.33, 1.4, 1, 1, "N")
+        + line(false, 6, " CA ", "", "GLY", "A", 8, "", 4, 2.68, 1, 1, "C")
+        + line(false, 7, " C  ", "", "GLY", "A", 8, "", 5.5, 2.55, 1, 1, "C")
+        + line(false, 8, " O  ", "", "GLY", "A", 8, "", 6, 1.4, 1, 1, "O")
+        + line(false, 9, " OXT", "", "GLY", "A", 8, "", 6.25, 3.53, 1, 1, "O")
+        + "TER      10      GLY A   8\n";
+  }
+
   @Test
   void glycinePair() throws Exception {
     String first = gly().substring(0, gly().indexOf("ATOM      5"));
     // The first residue has no OXT record. Its C to the following N is 1.33 angstrom.
-    String second =
-        line(false, 5, " N  ", "", "GLY", "A", 8, "", 3.33, 1.4, 1, 1, "N")
-            + line(false, 6, " CA ", "", "GLY", "A", 8, "", 4, 2.68, 1, 1, "C")
-            + line(false, 7, " C  ", "", "GLY", "A", 8, "", 5.5, 2.55, 1, 1, "C")
-            + line(false, 8, " O  ", "", "GLY", "A", 8, "", 6, 1.4, 1, 1, "O")
-            + line(false, 9, " OXT", "", "GLY", "A", 8, "", 6.25, 3.53, 1, 1, "O")
-            + "TER      10      GLY A   8\n";
-    var m = read(first + second).extractMols().get(PROTEIN_GROUP).get(0);
+    var m = read(first + nextGly()).extractMols().get(PROTEIN_GROUP).get(0);
     m.ensureHelperArrays(Molecule3D.cHelperNeighbours);
     assertEquals(9, m.getAllAtoms());
     assertEquals(8, m.getAllBonds());
@@ -441,17 +444,134 @@ class PdbAuditTest {
     }
   }
 
+  // These side-chain names are independent of the template encoding. The synthetic
+  // coordinates tag individual records for a mapping check, not a geometry test.
+  private static final String[] RESIDUES = {
+    "ALA CB",
+    "ARG CB CG CD NE CZ NH1 NH2",
+    "ASN CB CG OD1 ND2",
+    "ASP CB CG OD1 OD2",
+    "GLN CB CG CD OE1 NE2",
+    "GLU CB CG CD OE1 OE2",
+    "GLY",
+    "HIS CB CG ND1 CD2 CE1 NE2",
+    "ILE CB CG1 CG2 CD1",
+    "LEU CB CG CD1 CD2",
+    "LYS CB CG CD CE NZ",
+    "MET CB CG SD CE",
+    "PHE CB CG CD1 CD2 CE1 CE2 CZ",
+    "PRO CB CG CD",
+    "SER CB OG",
+    "THR CB OG1 CG2",
+    "TRP CB CG CD1 CD2 NE1 CE2 CE3 CZ2 CZ3 CH2",
+    "TYR CB CG CD1 CD2 CE1 CE2 CZ OH",
+    "VAL CB CG1 CG2",
+    "CYS CB SG"
+  };
+
+  private static void templateRecords(boolean oxt, boolean duplicate, boolean cysteine)
+      throws Exception {
+    for (String row : RESIDUES) {
+      String[] fields = row.split(" ");
+      String code = fields[0];
+      if (!cysteine && code.equals("CYS")) continue;
+      var records = new ArrayList<>(read(gly().replace("GLY", code)).getAtomRecords());
+      if (!oxt) records.remove(4);
+      for (int i = 1; i < fields.length; i++) {
+        String name = fields[i];
+        records.add(
+            new AtomRecord(
+                false,
+                20 + i,
+                name,
+                "",
+                7,
+                code,
+                "A",
+                7,
+                "",
+                i,
+                -i,
+                0,
+                1,
+                18,
+                name.substring(0, 1)));
+      }
+      var m = AminoAcids.createResidue(code, records);
+      assertNotNull(m, code);
+      m.ensureHelperArrays(Molecule3D.cHelperNeighbours);
+      assertEquals(records.size() + (duplicate && !oxt ? 1 : 0), m.getAllAtoms(), code);
+      for (var r : records) {
+        if (duplicate && r.getSerialId() == 5) continue;
+        int matches = 0;
+        for (int a = 0; a < m.getAllAtoms(); a++) {
+          if (m.getAtomSequence(a) != r.getSerialId()) continue;
+          matches++;
+          assertEquals(r.getLabelAtomName(), m.getAtomName(a), code);
+          assertEquals(r.getAtomicNo(), m.getAtomicNo(a), code);
+          assertEquals(r.getX(), m.getAtomX(a));
+          assertEquals(r.getY(), m.getAtomY(a));
+          assertEquals(r.getZ(), m.getAtomZ(a));
+        }
+        assertEquals(duplicate && r.getSerialId() == 4 ? 2 : 1, matches, row);
+      }
+      if (!duplicate) {
+        int c = serial(m, 3);
+        assertEquals(2, m.getBondOrder(m.getBond(c, serial(m, 4))), code);
+        if (oxt) assertEquals(1, m.getBondOrder(m.getBond(c, serial(m, 5))), code);
+      }
+      if (!oxt) {
+        var next = AminoAcids.createResidue("GLY", read(nextGly()).getAtomRecords());
+        next.ensureHelperArrays(Molecule3D.cHelperNeighbours);
+        var chain = new ProteinSynthesizer();
+        assertTrue(chain.addResidue(m), code);
+        assertTrue(chain.addResidue(next), code);
+        var pair = chain.getProtein();
+        assertEquals(records.size() + 5, pair.getAllAtoms(), code);
+        assertEquals(1, pair.getBondOrder(pair.getBond(serial(pair, 3), serial(pair, 5))), code);
+        assertEquals(2, pair.getBondOrder(pair.getBond(serial(pair, 3), serial(pair, 4))), code);
+      }
+    }
+  }
+
+  private static void glycineBreaks(boolean original) throws Exception {
+    String next = nextGly().replace("TER      10", "TER      20");
+    for (int id = 5; id <= 9; id++) next = next.replace("ATOM      " + id, "ATOM     1" + id);
+    for (boolean oxt : new boolean[] {false, true}) {
+      String first = gly().substring(0, gly().indexOf(oxt ? "TER" : "ATOM      5"));
+      for (boolean ter : new boolean[] {false, true}) {
+        String ending = ter ? "TER       6      GLY A   7\n" : "";
+        // Keep the C–N distance of the positive peptide control even across chains.
+        var m = protein(first + ending + next.replace("GLY A", "GLY B"));
+        int link = m.getBond(serial(m, 3), serial(m, 15));
+        assertEquals(original && !ter, link >= 0);
+        assertEquals(original ? (ter ? 10 : 9) : (oxt ? 10 : 9), m.getAllAtoms());
+        assertEquals(original || oxt ? 8 : 7, m.getAllBonds());
+        if (ter) {
+          var same = protein(first + ending + next);
+          assertEquals(-1, same.getBond(serial(same, 3), serial(same, 15)));
+        }
+      }
+    }
+  }
+
   @Test
   void noOxtCompatibility() throws Exception {
-    // Existing glycine template duplicates O as a placeholder before coupling.
+    // pdb-005. An absent terminal OXT should not cause O to be copied twice.
     String input =
         gly().substring(0, gly().indexOf("ATOM      5")) + "TER       5      GLY A   7\n";
-    var m = protein(input);
-    assertEquals(5, m.getAllAtoms());
-    assertEquals(4, m.getAllBonds());
-    int copies = 0;
-    for (int i = 0; i < m.getAllAtoms(); i++) if (m.getAtomSequence(i) == 4) copies++;
-    assertEquals(2, copies);
+    var records = read(input).getAtomRecords();
+    assertEquals(4, records.size());
+    assertTrue(records.get(3).isTerminalC());
+    for (var m : List.of(AminoAcids.createResidue("GLY", records), protein(input))) {
+      assertEquals(5, m.getAllAtoms());
+      assertEquals(4, m.getAllBonds());
+      int copies = 0;
+      for (int i = 0; i < m.getAllAtoms(); i++) if (m.getAtomSequence(i) == 4) copies++;
+      assertEquals(2, copies);
+    }
+    templateRecords(false, true, false);
+    glycineBreaks(true);
   }
 
   @Test

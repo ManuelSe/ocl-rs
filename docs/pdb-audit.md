@@ -69,8 +69,7 @@ At 2.03 Å the 14 atoms have 13 bonds including a single S–S bond. At
 Gly–Cys, chain changes, TER breaks and the OG position in serine.
 The pdb-001 comparison preserves nonterminal glycine coupling. When a
 terminal glycine has no OXT record, the existing duplicate O placeholder
-and serial persist. The noOxtCompatibility check records that behavior
-without treating it as a scientific expectation.
+and serial persist. The combined comparison below removes the placeholder.
 
 **pdb-004 · ligandOnly / ligandInput.** Both PDBFileParser and ModelParser
 accept an initial HETATM. StructureAssembler describes ligand grouping
@@ -81,15 +80,39 @@ reduction. The comparison skips protein building for an empty residue
 map. Tests cover methanol with and without water, both extraction
 overloads, water alone and a protein-containing control.
 
+**pdb-005 · noOxtCompatibility / glycinePair.** With only N, CA, C and O
+and an explicit TER, glycine has four input records. Both createResidue
+and full extraction produce five atoms, four bonds and two copies of
+serial 4. The createResidue contract ties atoms to supplied records and
+takes bonds from the template. Only one carbonyl oxygen is supplied.
+The same duplication occurs across all 19 templates reachable on the pin.
+
+The combined comparison for pdb-001, pdb-003 and pdb-005 matches the
+single-bonded backbone oxygen only to OXT. It permits direct peptide
+coupling at an open backbone carbonyl instead of relying on deletion of
+the duplicate. At a C–N spacing of 1.33 Å between distinct chains without
+TER, the original coupling also spans the chain change, with or without
+OXT. This is a boundary probe using an omitted separator. The comparison
+checks chain identity on both coupling paths. With TER, the break is
+respected on both builds even if the chain ID is reused.
+
+The mapping checks use independently specified side-chain names and
+synthetic coordinate tags. They exercise the 19 reachable templates
+before correction and all 20 after correction with OXT present and
+absent. Each no-OXT residue is then paired with glycine. The atom
+count, C–N single bond and C=O double bond are checked. These probes
+do not establish side-chain geometry or stereochemistry.
+
 ## Evidence and limits
 
-On pin 8b796f0e and clean snapshot 2d39ecf3, all 18 methods passed with
-no skips, explicitly reproducing four discrepancies. A separate local copy
-required correct outcomes. It passed 14 methods on each unmodified JAR,
-15 with each individual fix, 16 with pdb-001 and pdb-003 together and 18
-with all four fixes. Only the corresponding regression changed for each
-individual fix. The comparison used JUnit Platform with the changed classes
-compiled separately ahead of each JAR. Snapshot SHA-256 was
+On pin 8b796f0e and clean snapshot 2d39ecf3, all 18 project methods
+passed with no skips, explicitly reproducing five discrepancies.
+The expanded comparison requiring correct outcomes passed 13 methods
+on each unmodified JAR, 16 with the combined template and peptide change
+and 18 when pdb-002 and pdb-004 were also applied. The two independent
+remaining failures after the combined change were partialAlternate and
+ligandOnly. JUnit Platform was used with the changed classes compiled
+separately ahead of each JAR. Snapshot SHA-256 was
 `a7e5a3e6b892b1958384072eb8ee9dacaa92b258d3f3a56c124f1a079c7ece73`.
 
 Multi-model ensembles, covalent ligand detachment, real coordinate corpora
