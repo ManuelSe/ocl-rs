@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 20 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 28 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -15,6 +15,9 @@
 | [MOL queries and labels](io-audit.md) | 6 tests for H counts, atom lists, label ownership | io-001 through io-003 |
 | [Reaction operations](reaction-audit.md) | 6 tests for mapping edits, ligand permutations, participant boundaries | reaction-002 through reaction-004 |
 | [MMFF and PheSA](model-audit.md) | 6 tests for restraint derivatives, offsets and thread copies | force-001, force-002, shape-003 |
+| [Mapped SMILES and SMARTS](smiles-audit.md) | 11 tests including isotope, stereo, query and match controls | smiles-001 through smiles-003, recursive queries |
+| [Descriptor encodings](descriptor-audit.md) | 10 tests for counts, copies, codecs and fingerprint collisions | descriptor-001 through descriptor-003 |
+| [Docking terms](interaction-audit.md) | 7 tests including finite differences and simultaneous angle and distance changes | interaction-001 and interaction-002, pose rankings |
 | [Matrix reductions](matrix-audit.md) | 4 tests for maxima and subset means | matrix-001 and matrix-002 |
 | [Canonical labellings](state-traces.md) | 1 exhaustive hexane orbit test, 3,600 permutations, 1,290 labelled trees, 5 identities | No exhaustive bond ordering or extrapolation to other formulae |
 | Robustness | 4 ring and robustness tests together, 32 parser lengths, 100 independent concurrent calls | No shared-mutation safety claim or large fuzz corpus |
@@ -27,7 +30,7 @@
 | [Depiction](depiction.md) | 5 tests, SVG and headless raster | depiction-001, pinned font image review |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight RDKit valence rejections, no release holdout |
 
-The 122 JUnit methods include eight Bootstrap tests. Additional shared data
+The 150 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -43,15 +46,15 @@ and caught its mutant with an assertion in an isolated JVM.
 
 ## Static and measured coverage
 
-[Explicit calls](../inventory/test-api.json) reach 367 of 13,582 public
-declarations, leaving 13,215 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 423 of 13,582 public
+declarations, leaving 13,159 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 44
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 58
 partial groups and no exclusions. Review 61 unmatched constructors,
 1,342 compiled-only entries, 45 potential dynamic expressions and 28 unlinked assets.
 
-Of 10,268 public methods and constructors, [1,192 were entered](../reports/reach.json)
-(11.6%), 367 were explicitly called (3.6%) and 359 were both entered and explicitly called. Eight interface targets
+Of 10,268 public methods and constructors, [1,261 were entered](../reports/reach.json)
+(12.3%), 423 were explicitly called (4.1%) and 411 were both entered and explicitly called. Twelve interface targets
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -59,32 +62,45 @@ is made from internal execution.
 |---|---:|---:|
 | Matrix | 96 / 1661 | 48 / 900 |
 | AbstractDepictor | 631 / 1551 | 362 / 1086 |
-| Canonizer | 1722 / 2388 | 1410 / 2220 |
+| Canonizer | 1735 / 2388 | 1424 / 2220 |
 | Depictor2D | 43 / 67 | 14 / 26 |
-| ExtendedMolecule | 941 / 1911 | 840 / 2043 |
-| IDCodeParser | 11 / 14 | none |
+| ExtendedMolecule | 1004 / 1911 | 911 / 2043 |
+| IDCodeParser | 11 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 359 / 1231 | 220 / 820 |
-| Molecule | 738 / 1667 | 472 / 1417 |
+| IsomericSmilesCreator | 371 / 577 | 342 / 598 |
+| Molecule | 757 / 1667 | 490 / 1417 |
 | MolfileCreator | 175 / 360 | 126 / 291 |
 | MolfileParser | 451 / 793 | 248 / 586 |
 | MolfileV3Creator | 201 / 315 | 139 / 259 |
 | RingCollection | 328 / 435 | 268 / 400 |
-| SSSearcher | 573 / 899 | 416 / 822 |
+| SSSearcher | 582 / 899 | 424 / 822 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 390 / 820 | 350 / 814 |
+| SmilesParser | 434 / 820 | 407 / 814 |
 | StereoMolecule | 119 / 238 | 91 / 230 |
 | BondAngleSet | 123 / 265 | 104 / 211 |
 | Conformer | 95 / 121 | 33 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
+| DescriptorEncoder | 267 / 276 | 114 / 128 |
+| DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
+| DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |
+| DescriptorHandlerSkeletonSpheres | 66 / 75 | 37 / 54 |
+| SimilarityCalculatorDoubleArray | 4 / 6 | 2 / 4 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 162 / 322 | 70 / 181 |
+| ChemPLP | 21 / 372 | 17 / 186 |
+| HBTerm | 128 / 133 | 52 / 60 |
+| MetalTerm | 94 / 98 | 30 / 34 |
+| SimpleMetalTerm | 94 / 95 | 30 / 34 |
+| InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
+| REPTerm | 28 / 28 | 4 / 4 |
 | Electrostatic | 42 / 47 | 29 / 36 |
 | ForceFieldMMFF94 | 77 / 93 | 30 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
 | MMFFPositionConstraint | 44 / 48 | 15 / 22 |
 | Charge | 25 / 26 | 20 / 22 |
+| InteractionAtomTypeCalculator | 66 / 175 | 48 / 196 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 30 / 36 | 8 / 12 |
 | RXNFileParser | 110 / 117 | 56 / 70 |

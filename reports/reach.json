@@ -21,7 +21,7 @@
     },
     "com.actelion.research.calc.distance": {
       "both": 0,
-      "entered": 0,
+      "entered": 1,
       "explicit": 0,
       "public": 3
     },
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 153,
-      "entered": 412,
-      "explicit": 153,
+      "both": 160,
+      "entered": 424,
+      "explicit": 160,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -194,9 +194,9 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 10,
-      "entered": 19,
-      "explicit": 11,
+      "both": 49,
+      "entered": 59,
+      "explicit": 53,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
@@ -272,27 +272,27 @@
       "public": 8
     },
     "com.actelion.research.chem.docking.scoring": {
-      "both": 0,
+      "both": 1,
       "entered": 2,
-      "explicit": 0,
+      "explicit": 1,
       "public": 33
     },
     "com.actelion.research.chem.docking.scoring.chemscore": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 3,
+      "entered": 6,
+      "explicit": 3,
       "public": 8
     },
     "com.actelion.research.chem.docking.scoring.idoscore": {
-      "both": 0,
+      "both": 1,
       "entered": 2,
-      "explicit": 0,
+      "explicit": 1,
       "public": 4
     },
     "com.actelion.research.chem.docking.scoring.plp": {
-      "both": 2,
-      "entered": 2,
-      "explicit": 2,
+      "both": 3,
+      "entered": 4,
+      "explicit": 3,
       "public": 4
     },
     "com.actelion.research.chem.docking.shape": {
@@ -405,7 +405,7 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
       "both": 8,
-      "entered": 40,
+      "entered": 42,
       "explicit": 13,
       "public": 180
     },
@@ -418,7 +418,7 @@
     "com.actelion.research.chem.potentialenergy": {
       "both": 0,
       "entered": 0,
-      "explicit": 0,
+      "explicit": 1,
       "public": 11
     },
     "com.actelion.research.chem.prediction": {
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 0,
-      "entered": 37,
+      "entered": 43,
       "explicit": 0,
       "public": 715
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 359,
-    "entered": 1192,
-    "explicit": 367,
+    "both": 411,
+    "entered": 1261,
+    "explicit": 423,
     "public": 10268
   }
 }

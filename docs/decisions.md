@@ -168,3 +168,19 @@ against master. Their titles, bodies, head commits and changed file contents
 were verified against the reviewed copies. PRs 188–196 were merged upstream.
 The daily watcher covers all 20 PRs. A merge does not change the pinned
 Java version or approve an exception.
+
+## 2026-12-20 · Review of new Java discrepancies
+
+Reproduce each candidate on both the pin and current upstream. Challenge
+the contract, preconditions, caller expectations and alternative explanations.
+Retain a control and a failing regression with corrected expectations in a
+separate overlay. Check the isolated patch, then rerun the combined build.
+Keep characterization tests and accepted references unchanged by patch trials.
+The two metal gradient errors require a joint fix because the angle change
+alone worsens the two-neighbour case. See [fixed poses](interaction-audit.md).
+
+For confirmed defects prepare local review drafts with passive descriptions
+and reproducible examples. Only explicit user approval of the exact revision
+and text authorizes submission by the local review service. Space submissions
+by at least 60 seconds. Track returned numbers in the local merge watcher.
+Record upstream decisions separately from validation sign-off.

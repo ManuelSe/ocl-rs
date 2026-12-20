@@ -97,6 +97,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "IsomericSmilesCreator descriptor.DescriptorHandlerIntVector descriptor.DescriptorEncoder descriptor.DescriptorHandlerLongCFP descriptor.DescriptorHandlerSkeletonSpheres descriptor.SimilarityCalculatorDoubleArray docking.scoring.ChemPLP docking.scoring.chemscore.HBTerm docking.scoring.chemscore.MetalTerm docking.scoring.chemscore.SimpleMetalTerm docking.scoring.idoscore.InteractionTerm docking.scoring.plp.REPTerm interactions.statistics.InteractionAtomTypeCalculator".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -150,8 +156,16 @@ def check_tests(cases):
             "io-003",
             "matrix-001",
             "matrix-002",
+            "descriptor-001",
+            "descriptor-002",
+            "descriptor-003",
+            "interaction-001",
+            "interaction-002",
+            "smiles-001",
+            "smiles-002",
+            "smiles-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 20,
+        and len(deviations) == len(gate["unresolved"]) == 28,
         "review discrepancy registry",
     )
     for d in deviations:

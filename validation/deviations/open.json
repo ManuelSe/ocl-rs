@@ -218,5 +218,85 @@
     "observed": "Subset means use the full matrix height.",
     "expected": "Divide by the number of selected rows.",
     "upstreamPR": "https://github.com/Actelion/openchemlib/pull/203"
+  },
+  {
+    "id": "descriptor-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorAuditTest.countOverflow",
+    "control": "DescriptorAuditTest.countControl",
+    "evidence": "docs/descriptor-audit.md",
+    "observed": "The similarity drops from 0.5 to 0.0 when both count vectors are scaled by 2^29.",
+    "expected": "Scaling both vectors by the same positive factor should preserve 0.5."
+  },
+  {
+    "id": "descriptor-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorAuditTest.sharedCorrection",
+    "control": "DescriptorAuditTest.copyControl",
+    "evidence": "docs/descriptor-audit.md",
+    "observed": "Changing the original handler also changes the score returned by an existing copy.",
+    "expected": "A thread-safe copy should retain the correction factor it had when created."
+  },
+  {
+    "id": "descriptor-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorAuditTest.failedMarker",
+    "control": "DescriptorAuditTest.encodingControl",
+    "evidence": "docs/descriptor-audit.md",
+    "observed": "Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker.",
+    "expected": "The decoded marker should be recognized by calculationFailed()."
+  },
+  {
+    "id": "interaction-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InteractionAuditTest.repeatedScoreWeight",
+    "control": "InteractionAuditTest.radialScoreControls",
+    "evidence": "docs/interaction-audit.md",
+    "observed": "The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours.",
+    "expected": "The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences."
+  },
+  {
+    "id": "interaction-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InteractionAuditTest.metalAngleBypassesProduct",
+    "control": "InteractionAuditTest.angularScoreControls",
+    "evidence": "docs/interaction-audit.md",
+    "observed": "At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72.",
+    "expected": "The carbon x derivative of the metal score should be approximately −28.30."
+  },
+  {
+    "id": "smiles-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmilesAuditTest.excludedElements",
+    "control": "SmilesAuditTest.atomListControl",
+    "evidence": "docs/smiles-audit.md",
+    "observed": "The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list.",
+    "expected": "The query must match carbon and reject nitrogen and oxygen after a round trip."
+  },
+  {
+    "id": "smiles-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmilesAuditTest.combinedBondModes",
+    "control": "SmilesAuditTest.bondControl",
+    "evidence": "docs/smiles-audit.md",
+    "observed": "Mapped SMARTS output drops bond order alternatives and ring restrictions.",
+    "expected": "Atom maps must be preserved without changing which bonds match."
+  },
+  {
+    "id": "smiles-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmilesAuditTest.chargeSigns",
+    "control": "SmilesAuditTest.chargeControl",
+    "evidence": "docs/smiles-audit.md",
+    "observed": "A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two.",
+    "expected": "The writer's existing unit-charge approximation must emit one sign."
   }
 ]

@@ -23,7 +23,15 @@
     "io-002",
     "io-003",
     "matrix-001",
-    "matrix-002"
+    "matrix-002",
+    "descriptor-001",
+    "descriptor-002",
+    "descriptor-003",
+    "interaction-001",
+    "interaction-002",
+    "smiles-001",
+    "smiles-002",
+    "smiles-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

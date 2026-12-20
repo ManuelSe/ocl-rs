@@ -193,6 +193,22 @@ class InteractionAuditTest {
   }
 
   @Test
+  void mixedMetalDerivatives() {
+    // Both factors vary. A second neighbour exposes repeated score weighting.
+    for (boolean simple : new boolean[] {true, false}) {
+      double r = simple ? 2.8 : 2.9;
+      var p = metal(simple, r, 95, true);
+      double angle = Math.toRadians(155);
+      p.ligand.getCoordinates(2).set(r - 1.43 * Math.cos(angle), -1.43 * Math.sin(angle), 0);
+      assertEquals(-1.5, p.value(), 1e-12);
+      double carbon = -3 * 18 / Math.PI * Math.sin(Math.toRadians(95)) / 1.43;
+      assertEquals(carbon, p.difference(1e-5)[3], 1e-7);
+      assertEquals(carbon, p.difference(1e-6)[3], 1e-7);
+      assertEquals(-carbon / 3, p.gradient()[3], 1e-7);
+    }
+  }
+
+  @Test
   void repulsiveAndKnowledgeBasedPairs() {
     var receptor = explicit("C");
     var ligand = explicit("C");

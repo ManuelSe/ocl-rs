@@ -78,7 +78,7 @@ the corresponding defect expectations to require the numerical gradient.
 No fixed-pose score formula changed. The impact on optimized pose quality,
 rankings, enrichment and experimental data has not been assessed.
 
-An additional scratch check combined a half-strength distance term with
+A seventh test, mixedMetalDerivatives, combined a half-strength distance term with
 ether angles of 95° and 155° (C–O–C 110°). With 1.43 Å C–O bonds,
 Mg at 2.8 Å or Zn at 2.9 Å, the score stayed −1.5. The first carbon x
 gradient was +3.99145 on the snapshot and after the weighting fix alone.

@@ -34,8 +34,9 @@ Record flags and nullable returns before defining any convenience contract.
 
 The [signature join](../reports/reach.json) counts public methods and
 constructors separately from types, fields and enum values. Names include
-erased JVM descriptors. Eight explicit targets belong to interfaces
-DescriptorHandler, EnergyTerm and IPharmacophorePoint. Calls execute
+erased JVM descriptors. Twelve explicit targets belong to interfaces
+DescriptorHandler, ISimilarityCalculator, PotentialEnergyTerm, EnergyTerm
+and IPharmacophorePoint. Calls execute
 implementations and give no JaCoCo entry for those declarations. A
 transitive runtime hit alone establishes neither input scope nor assertions.
 Use reports/local/unentered.json after coverage-java to select review targets.
@@ -46,9 +47,15 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 1,192 of 10,268
-public methods and constructors. Of 367 explicit targets, 359 were entered.
+Current [measured coverage](../reports/reach.json) spans 1,261 of 10,268
+public methods and constructors. Of 423 explicit targets, 411 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen
 order, and distinguish a null return at exhaustion from a populated frame.
+
+The new signatures include the integer vector string and byte decoders,
+the mutable correction factor and thread copies. Treat the SMARTS writer
+mode as a bit mask. Keep atom maps distinct from array offsets. For
+fixed-pose scoring, getFGValue adds to a caller-supplied gradient with
+three entries per ligand atom. Test the scalar and gradient separately.

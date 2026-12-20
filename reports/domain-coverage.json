@@ -30,15 +30,15 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1410,
+        1424,
         2220
       ],
       "LINE": [
-        1722,
+        1735,
         2388
       ],
       "METHOD": [
-        81,
+        84,
         105
       ]
     },
@@ -58,15 +58,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        840,
+        911,
         2043
       ],
       "LINE": [
-        941,
+        1004,
         1911
       ],
       "METHOD": [
-        91,
+        94,
         142
       ]
     },
@@ -94,17 +94,31 @@
         38
       ]
     },
+    "com.actelion.research.chem.IsomericSmilesCreator": {
+      "BRANCH": [
+        342,
+        598
+      ],
+      "LINE": [
+        371,
+        577
+      ],
+      "METHOD": [
+        26,
+        30
+      ]
+    },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        472,
+        490,
         1417
       ],
       "LINE": [
-        738,
+        757,
         1667
       ],
       "METHOD": [
-        150,
+        151,
         232
       ]
     },
@@ -166,11 +180,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        416,
+        424,
         822
       ],
       "LINE": [
-        573,
+        582,
         899
       ],
       "METHOD": [
@@ -194,15 +208,15 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        350,
+        407,
         814
       ],
       "LINE": [
-        390,
+        434,
         820
       ],
       "METHOD": [
-        15,
+        17,
         34
       ]
     },
@@ -262,6 +276,48 @@
         5
       ]
     },
+    "com.actelion.research.chem.descriptor.DescriptorEncoder": {
+      "BRANCH": [
+        114,
+        128
+      ],
+      "LINE": [
+        267,
+        276
+      ],
+      "METHOD": [
+        29,
+        30
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerIntVector": {
+      "BRANCH": [
+        19,
+        20
+      ],
+      "LINE": [
+        23,
+        25
+      ],
+      "METHOD": [
+        11,
+        13
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerLongCFP": {
+      "BRANCH": [
+        26,
+        34
+      ],
+      "LINE": [
+        46,
+        53
+      ],
+      "METHOD": [
+        6,
+        8
+      ]
+    },
     "com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512": {
       "BRANCH": [
         14,
@@ -274,6 +330,34 @@
       "METHOD": [
         8,
         9
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerSkeletonSpheres": {
+      "BRANCH": [
+        37,
+        54
+      ],
+      "LINE": [
+        66,
+        75
+      ],
+      "METHOD": [
+        11,
+        13
+      ]
+    },
+    "com.actelion.research.chem.descriptor.SimilarityCalculatorDoubleArray": {
+      "BRANCH": [
+        2,
+        4
+      ],
+      "LINE": [
+        4,
+        6
+      ],
+      "METHOD": [
+        3,
+        4
       ]
     },
     "com.actelion.research.chem.docking.ScoringTask": {
@@ -304,6 +388,76 @@
         14
       ]
     },
+    "com.actelion.research.chem.docking.scoring.ChemPLP": {
+      "BRANCH": [
+        17,
+        186
+      ],
+      "LINE": [
+        21,
+        372
+      ],
+      "METHOD": [
+        2,
+        28
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.chemscore.HBTerm": {
+      "BRANCH": [
+        52,
+        60
+      ],
+      "LINE": [
+        128,
+        133
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.chemscore.MetalTerm": {
+      "BRANCH": [
+        30,
+        34
+      ],
+      "LINE": [
+        94,
+        98
+      ],
+      "METHOD": [
+        5,
+        7
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.chemscore.SimpleMetalTerm": {
+      "BRANCH": [
+        30,
+        34
+      ],
+      "LINE": [
+        94,
+        95
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.idoscore.InteractionTerm": {
+      "BRANCH": [
+        6,
+        10
+      ],
+      "LINE": [
+        29,
+        30
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
     "com.actelion.research.chem.docking.scoring.plp.PLPTerm": {
       "BRANCH": [
         9,
@@ -316,6 +470,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.plp.REPTerm": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        28,
+        28
+      ],
+      "METHOD": [
+        3,
+        3
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.Electrostatic": {
@@ -386,6 +554,20 @@
       "METHOD": [
         7,
         8
+      ]
+    },
+    "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
+      "BRANCH": [
+        48,
+        196
+      ],
+      "LINE": [
+        66,
+        175
+      ],
+      "METHOD": [
+        9,
+        20
       ]
     },
     "com.actelion.research.chem.io.RDFileParser": {

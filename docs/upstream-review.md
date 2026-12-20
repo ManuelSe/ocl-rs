@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [20 characterizations](../validation/deviations/open.json) remain
+All [28 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. PRs 188–196 have merged upstream. PRs 197–207 are open.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -27,6 +27,14 @@ be reviewed when its result changes.
 | io-003 | A V3000 DAT label moves from carbon to oxygen after atom IDs are permuted. Resolve file IDs for labels as for bonds. | [PR 201](https://github.com/Actelion/openchemlib/pull/201) open · [Controls](io-audit.md) |
 | matrix-001 | A nonpositive matrix produces a positive maximum. Return the greatest input value. | [PR 202](https://github.com/Actelion/openchemlib/pull/202) open · [Controls](matrix-audit.md) |
 | matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [PR 203](https://github.com/Actelion/openchemlib/pull/203) open · [Controls](matrix-audit.md) |
+| descriptor-001 | The similarity drops from 0.5 to 0.0 when both count vectors are scaled by 2^29. Scaling both vectors by the same positive factor should preserve 0.5. | [Controls](descriptor-audit.md) · local review |
+| descriptor-002 | Changing the original handler also changes the score returned by an existing copy. A thread-safe copy should retain the correction factor it had when created. | [Controls](descriptor-audit.md) · local review |
+| descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · local review |
+| interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · local review |
+| interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · local review |
+| smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · local review |
+| smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · local review |
+| smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · local review |
 
 ## Additional upstream check
 
