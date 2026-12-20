@@ -14,6 +14,7 @@
 | [Seeded ensembles](ensembles.md) | 3 tests plus 4,096 proposals and 104 streams replayed twice | Final populations, energy ranking and macrocycles |
 | [MOL queries and labels](io-audit.md) | 6 tests for H counts, atom lists, label ownership | io-001 through io-003 |
 | [Reaction operations](reaction-audit.md) | 6 tests for mapping edits, ligand permutations, participant boundaries | reaction-002 through reaction-004 |
+| [Catalyst channels](catalysts.md) | 256 encoder combinations, separate byte and string fields, removal and copy edits | Absolute coordinate accuracy, catalyst stereo |
 | [MMFF and PheSA](model-audit.md) | 6 tests for restraint derivatives, offsets and thread copies | force-001, force-002, shape-003 |
 | [Mapped SMILES and SMARTS](smiles-audit.md) | 11 tests including isotope, stereo, query and match controls | smiles-001 through smiles-003, recursive queries |
 | [Descriptor encodings](descriptor-audit.md) | 10 tests for counts, copies, codecs and fingerprint collisions | descriptor-001 through descriptor-003 |
@@ -44,7 +45,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 268 JUnit methods include eight Bootstrap tests. Additional shared data
+The 271 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -53,10 +54,10 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Twenty-seven domain mutants](../reports/domain-mutations.json) cover torsion,
+[Twenty-nine domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry and flexible optimization. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization and catalyst channels. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
@@ -67,21 +68,22 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 636 of 13,582 public
-declarations, leaving 12,946 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 649 of 13,582 public
+declarations, leaving 12,933 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 90
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,623 were entered](../reports/reach.json)
-(15.8%), 636 were explicitly called (6.2%) and 622 were both entered and explicitly called. 14 targets without a measured entry
+Of 10,268 public methods and constructors, [1,635 were entered](../reports/reach.json)
+(15.9%), 649 were explicitly called (6.3%) and 635 were both entered and explicitly called. 14 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
@@ -90,16 +92,16 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 149 / 354 | 140 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1895 / 2388 | 1560 / 2220 |
+| Canonizer | 1897 / 2388 | 1561 / 2220 |
 | Coordinates | 72 / 190 | 10 / 78 |
 | Depictor2D | 43 / 67 | 14 / 26 |
 | ExtendedMolecule | 1209 / 1911 | 1125 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 369 / 1231 | 226 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 374 / 1231 | 231 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 6 / 16 | 4 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 803 / 1667 | 526 / 1417 |
+| Molecule | 803 / 1667 | 527 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 180 / 360 | 130 / 291 |
@@ -174,8 +176,8 @@ is made from internal execution.
 | PropertyCalculator | 19 / 26 | 14 / 14 |
 | SolubilityPredictor | 16 / 40 | 6 / 18 |
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
-| Reaction | 201 / 357 | 142 / 296 |
-| ReactionEncoder | 177 / 410 | 117 / 358 |
+| Reaction | 215 / 357 | 148 / 296 |
+| ReactionEncoder | 297 / 410 | 209 / 358 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
 | RotatableBond | 97 / 206 | 56 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |

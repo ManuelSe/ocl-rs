@@ -288,3 +288,12 @@ enumeration with labelled totals derived from Prüfer words, including
 the symmetry of equivalent halves. This is a size and identity study.
 Its narrow synthetic chemistry does not satisfy the diverse, independently
 held-out release corpus requirement.
+
+## 2026-12-20 · Reaction catalyst representation
+
+Treat participant count and catalyst count separately. Extractor null,
+an empty catalyst list in a decoded reaction and an omitted writer field
+represent different API contracts. Use a fresh Canonizer to compare the
+coordinate-free case as documented by StereoMolecule. Retain direct
+atomic-number, charge and isotope checks independent of canonicalization.
+See [reaction catalyst evidence](catalysts.md).

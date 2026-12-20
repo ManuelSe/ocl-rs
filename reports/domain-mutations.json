@@ -162,6 +162,18 @@
       "mutated": "326389bf0a4e525e6a3cb27541c9a3e6aab1f6ed2a0c3afa15f596312730d64a",
       "owner": "optimization/MCHelper",
       "test": "FlexibleSearchAuditTest.metropolisControl"
+    },
+    {
+      "assertion": "assertEquals(expected, complete.getCatalysts(), text);",
+      "mutated": "ee9c1aea4d9b29db2571dd217d7b6fd56ab5e29e987414f80530f0e60c2dce1b",
+      "owner": "reaction/ReactionEncoder",
+      "test": "CatalystTest.catalystChannels"
+    },
+    {
+      "assertion": "assertEquals(28, r.getCatalyst(0).getAtomicNo(0),",
+      "mutated": "636f23333d447fc28c393736ea7fb59a143e0e6e86c76ef11cbad99db80be249",
+      "owner": "reaction/Reaction",
+      "test": "CatalystTest.copyEditAndRemove"
     }
   ]
 }

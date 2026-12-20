@@ -98,3 +98,11 @@ presented as a mutant, a wrong origin, an off-by-one assertion line,
 a failing baseline, an injected runtime exception and both ambiguous
 and missing source prefixes. Only the designated penalty change was
 accepted in that challenge.
+
+## Catalyst channels
+
+Inverting the catalyst bit in the combined writer drops the sole Pd
+entry when bit 8 is set. The count must be one. Sharing a catalyst
+between a reaction and its copy changes the source atom from Ni to Pt
+on editing the copy. The source must retain atomic number 28.
+Both edits are separate [catalyst witnesses](catalysts.md).

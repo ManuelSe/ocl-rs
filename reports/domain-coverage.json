@@ -100,11 +100,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1560,
+        1561,
         2220
       ],
       "LINE": [
-        1895,
+        1897,
         2388
       ],
       "METHOD": [
@@ -166,15 +166,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        226,
+        231,
         820
       ],
       "LINE": [
-        369,
+        374,
         1231
       ],
       "METHOD": [
-        18,
+        20,
         38
       ]
     },
@@ -222,7 +222,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        526,
+        527,
         1417
       ],
       "LINE": [
@@ -1256,29 +1256,29 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        142,
+        148,
         296
       ],
       "LINE": [
-        201,
+        215,
         357
       ],
       "METHOD": [
-        23,
+        28,
         41
       ]
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        117,
+        209,
         358
       ],
       "LINE": [
-        177,
+        297,
         410
       ],
       "METHOD": [
-        6,
+        13,
         15
       ]
     },

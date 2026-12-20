@@ -83,6 +83,7 @@
       "BatchAuditTest",
       "BridgeTest",
       "CanonicalOrbitTest",
+      "CatalystTest",
       "CipAuditTest",
       "DepictionTest",
       "DescriptorAuditTest",

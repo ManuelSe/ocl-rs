@@ -14,12 +14,12 @@
     },
     "depiction": {
       "both": 6,
-      "branch": 397,
+      "branch": 398,
       "branchTotal": 1513,
       "declarations": 201,
-      "entered": 29,
+      "entered": 30,
       "explicit": 6,
-      "line": 813,
+      "line": 816,
       "lineTotal": 2450,
       "public": 143
     },
@@ -46,24 +46,24 @@
       "public": 614
     },
     "graph": {
-      "both": 131,
-      "branch": 2699,
+      "both": 132,
+      "branch": 2700,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 285,
-      "explicit": 131,
+      "explicit": 132,
       "line": 3222,
       "lineTotal": 8400,
       "public": 575
     },
     "identity": {
       "both": 15,
-      "branch": 2125,
+      "branch": 2131,
       "branchTotal": 3872,
       "declarations": 137,
-      "entered": 53,
+      "entered": 55,
       "explicit": 15,
-      "line": 2715,
+      "line": 2722,
       "lineTotal": 4584,
       "public": 101
     },
@@ -91,12 +91,12 @@
     },
     "mechanics": {
       "both": 46,
-      "branch": 835,
+      "branch": 837,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 191,
       "explicit": 49,
-      "line": 1717,
+      "line": 1719,
       "lineTotal": 2919,
       "public": 289
     },
@@ -112,13 +112,13 @@
       "public": 1498
     },
     "reactions": {
-      "both": 23,
-      "branch": 301,
+      "both": 35,
+      "branch": 399,
       "branchTotal": 6922,
       "declarations": 421,
-      "entered": 37,
-      "explicit": 23,
-      "line": 465,
+      "entered": 46,
+      "explicit": 35,
+      "line": 599,
       "lineTotal": 8574,
       "public": 292
     },
@@ -156,10 +156,10 @@
       "public": 1222
     }
   },
-  "inventory": "6080ebf2de3f17a69cd7c8d2e755d752d41a0ea7844c4bb4b79872c1a2930a53",
+  "inventory": "af9128413cedd3a392ea139613f727733981e4a5d2f9ec4aba66514d4e64f4d7",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "cfcd94db01c6eea354c516c3936e85483f12223fb36bb66285e9b3a9af432d30",
+  "records": "2d45b9788d0a58e37d7da6297d196922821182e1a3a9bb4e3ec06f84d4a246bd",
   "status": "pending-independent-review",
-  "tests": "9d8456f376817311f2df52f166540a77e86fecbd8a6572fffd530cdf3a803098"
+  "tests": "bea0172376248cd100c537ff0845bb692ae1586897d1b00bb09e0558e6130dd6"
 }

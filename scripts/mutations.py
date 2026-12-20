@@ -325,6 +325,22 @@ def domain_specs():
             "metropolisControl",
             "assertFalse(mc.accept(1.0,0.95));",
         ),
+        (
+            "reaction/ReactionEncoder",
+            "if ((mode & INCLUDE_CATALYSTS) != 0",
+            "if ((mode & INCLUDE_CATALYSTS) == 0",
+            "CatalystTest",
+            "catalystChannels",
+            "assertEquals(expected, complete.getCatalysts(), text);",
+        ),
+        (
+            "reaction/Reaction",
+            "mCatalyst.add(new StereoMolecule(rxn.getCatalyst(i)));",
+            "mCatalyst.add(rxn.getCatalyst(i));",
+            "CatalystTest",
+            "copyEditAndRemove",
+            "assertEquals(28, r.getCatalyst(0).getAtomicNo(0),",
+        ),
     ]
 
 
