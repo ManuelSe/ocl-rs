@@ -1,0 +1,163 @@
+{
+  "bins": {
+    "C(C)CC": [
+      2742,
+      2728,
+      2722
+    ],
+    "CCCC": [
+      2742,
+      2728,
+      2722
+    ],
+    "CCCCl": [
+      2742,
+      2728,
+      2722
+    ],
+    "ClCCC": [
+      2742,
+      2728,
+      2722
+    ]
+  },
+  "blocks": 8192,
+  "build": "2a621de13d21a25fb5a0040f549a47d034ef98d54101c082c97d374e53b2afd1",
+  "capture": "1d687818a4aa7a9107ebf4344afe03aa7c557a79d02a9d562ee030c3fa11a59c",
+  "common": "2f83bd98854bbe2a7f0ac5343c72c7aec847edddf940cde058512123df63bb4e",
+  "comparator": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+  "comparisons": [
+    {
+      "basin": "anti",
+      "case": "CCCC",
+      "effect": 0.0013834635416666852,
+      "interval": [
+        -0.02041218496820387,
+        0.02317911205153724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "anti",
+      "case": "C(C)CC",
+      "effect": 0.0013834635416666852,
+      "interval": [
+        -0.02041218496820387,
+        0.02317911205153724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "anti",
+      "case": "CCCC minus C(C)CC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    },
+    {
+      "basin": "anti",
+      "case": "CCCCl minus ClCCC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    },
+    {
+      "basin": "positive",
+      "case": "CCCC",
+      "effect": -0.00032552083333331483,
+      "interval": [
+        -0.02212116934320387,
+        0.02147012767653724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "positive",
+      "case": "C(C)CC",
+      "effect": -0.00032552083333331483,
+      "interval": [
+        -0.02212116934320387,
+        0.02147012767653724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "positive",
+      "case": "CCCC minus C(C)CC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    },
+    {
+      "basin": "positive",
+      "case": "CCCCl minus ClCCC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    },
+    {
+      "basin": "negative",
+      "case": "CCCC",
+      "effect": -0.0010579427083333148,
+      "interval": [
+        -0.02285359121820387,
+        0.02073770580153724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "negative",
+      "case": "C(C)CC",
+      "effect": -0.0010579427083333148,
+      "interval": [
+        -0.02285359121820387,
+        0.02073770580153724
+      ],
+      "margin": 0.05
+    },
+    {
+      "basin": "negative",
+      "case": "CCCC minus C(C)CC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    },
+    {
+      "basin": "negative",
+      "case": "CCCCl minus ClCCC",
+      "effect": 0.0,
+      "interval": [
+        -0.04359129701974111,
+        0.04359129701974111
+      ],
+      "margin": 0.09
+    }
+  ],
+  "discordant": {
+    "CCCC": 0,
+    "CCCCl": 0
+  },
+  "familyError": 0.01,
+  "frames": 32768,
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerLowerBound": 0.9982040284331801,
+  "probe": "03131f4f87ac715d00128bdb5104c83475201daf4a99a2257744071aa3d7cce4",
+  "rejected": 13,
+  "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)"
+}

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 62 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 63 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -17,11 +17,12 @@
 | [Gradient scaling](scale-gradient-audit.md) | Ion pair, scalar quadratic and 72 default minimizations | force-003, effect of custom thresholds |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
 | [Substituted stereo chains](stereo-chains.md) | 47,988 inputs, 24,123 configurations, 129 meso | Absolute labels and pseudoasymmetry |
+| [Canonical rank fields](canonical-audit.md) | Split fields, rank comparisons and boundaries | canonical-001, IDCode split in a 2,048-atom query |
 | [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
 | [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
 | [MMFF94 parameters](parameters.md) | 6 tests, 9,900 lookup keys in both directions and 72 atoms compared to RDKit | Three unreachable rows and parameter provenance |
 | [Seeded ensembles](ensembles.md) | 3 tests plus 4,096 proposals and 104 streams replayed twice | Final populations, energy ranking and macrocycles |
-| [Paired sampling](powered.md) | Two compounds and four traversals with common seeds | Replays pending, validation limited to the first return |
+| [Paired sampling](powered.md) | 8,192 seed blocks, 32,768 poses replayed twice, 12 contrasts | Two compounds, first return only |
 | [MOL queries and labels](io-audit.md) | 6 tests for H counts, atom lists, label ownership | io-001 through io-003 |
 | [Reaction operations](reaction-audit.md) | 6 tests for mapping edits, ligand permutations, participant boundaries | reaction-002 through reaction-004 |
 | [Catalyst channels](catalysts.md) | 256 encoder combinations, separate byte and string fields, removal and copy edits | Absolute coordinate accuracy, catalyst stereo |
@@ -58,7 +59,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 325 JUnit methods include eight Bootstrap tests. Additional shared data
+The 327 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -78,25 +79,25 @@ FFP512 and rigid fits with one and two workers.
 ## Static and measured coverage
 
 The [component analysis](scope.md#dependency-group-review) found 157 groups with
-at least one measured entry. Fourteen have explicit calls and measured entries
+at least one measured entry. Fifteen have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
-Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
+CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 825 of 13,582 public
-declarations, leaving 12,757 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 832 of 13,582 public
+declarations, leaving 12,750 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 99
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 100
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
 Of 10,268 public methods and constructors, [1,750 were entered](../reports/reach.json)
-(17.0%), 825 were explicitly called (8.0%) and 805 were both entered and explicitly called. 20 targets without a measured entry
+(17.0%), 832 were explicitly called (8.1%) and 812 were both entered and explicitly called. 20 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -110,7 +111,8 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 149 / 354 | 140 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1897 / 2388 | 1561 / 2220 |
+| Canonizer | 1907 / 2388 | 1568 / 2220 |
+| CanonizerBaseValue | 35 / 35 | 17 / 18 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1265 / 1911 | 1168 / 2043 |

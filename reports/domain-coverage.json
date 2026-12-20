@@ -114,16 +114,30 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1561,
+        1568,
         2220
       ],
       "LINE": [
-        1897,
+        1907,
         2388
       ],
       "METHOD": [
         95,
         105
+      ]
+    },
+    "com.actelion.research.chem.CanonizerBaseValue": {
+      "BRANCH": [
+        17,
+        18
+      ],
+      "LINE": [
+        35,
+        35
+      ],
+      "METHOD": [
+        7,
+        7
       ]
     },
     "com.actelion.research.chem.Coordinates": {

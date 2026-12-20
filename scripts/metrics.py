@@ -210,6 +210,9 @@ read_scope.update(
 )
 
 
+read_scope.add("com.actelion.research.chem.CanonizerBaseValue")
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -305,8 +308,9 @@ def check_tests(cases):
             "similarity-001",
             "descriptor-004",
             "force-003",
+            "canonical-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 62,
+        and len(deviations) == len(gate["unresolved"]) == 63,
         "review discrepancy registry",
     )
     for d in deviations:

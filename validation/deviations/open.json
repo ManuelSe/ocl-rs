@@ -638,5 +638,15 @@
     "evidence": "docs/scale-gradient-audit.md",
     "observed": "An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early.",
     "expected": "Return the full factor 0.01 and apply it in the convergence test."
+  },
+  {
+    "id": "canonical-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonicalAuditTest.longRemainder",
+    "control": "CanonicalAuditTest.shortRemainder",
+    "evidence": "docs/canonical-audit.md",
+    "observed": "When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue.",
+    "expected": "Keep all 32 trailing bits and rank 2 above 0."
   }
 ]

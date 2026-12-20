@@ -65,7 +65,8 @@
     "bit-index-001",
     "similarity-001",
     "descriptor-004",
-    "force-003"
+    "force-003",
+    "canonical-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

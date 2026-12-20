@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [62 pinned findings](upstream-review.md),
+the domain matrix. Review the [63 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -19,6 +19,7 @@ python3 scripts/project.py verify
 python3 scripts/project.py history-java
 python3 scripts/project.py ensemble-java
 python3 scripts/project.py population-java
+python3 scripts/powered.py
 python3 scripts/ring_corpus.py
 python3 scripts/stereo_chains.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
@@ -41,7 +42,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 325 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 327 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Forty-six [targeted](mutations.md)
   mutants were caught.
@@ -56,10 +57,15 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–246, including 26 merged through #214.
-  All 62 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–247, including 26 merged through #214.
+  All 63 discrepancies remain pending disposition on the unchanged pin.
+- [Canonical rank packing](canonical-audit.md) loses wide field bits in
+  496 of 3,969 width pairs. Exchanging two query fragments split one
+  IDCode at 2,048 atoms. The corrected class passed the sweep and
+  326 portable tests on the combined comparison build.
 - [Paired conformer protocol](powered.md) prespecifies 8,192 seed blocks.
-  Keep the result open until both complete captures pass comparison.
+  Both passes matched on 32,768 first returns. All twelve intervals
+  fell inside the specified margins. Thirteen corrupt controls failed.
 - [Electrostatics](electrostatics.md) checks 108 raw derivatives and 11
   pair-selection graphs. The [MMFF scaling check](scale-gradient-audit.md)
   isolates force-003. The comparison build passed all 324 portable tests.
@@ -112,9 +118,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 825 explicit public targets, 1,750 measured method or constructor entries,
-  99 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 153 inputs and the resource digest. Verify rejects 17 damaged
+- 832 explicit public targets, 1,750 measured method or constructor entries,
+  100 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 154 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -132,7 +138,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [e5f6cf2](https://github.com/ManuelSe/ocl-rs/actions/runs/50681283500).
   All eight downloaded reports matched there and at
   [6713125](https://github.com/ManuelSe/ocl-rs/actions/runs/50682322643). At
-  [accfc1f](https://github.com/ManuelSe/ocl-rs/actions/runs/50682836117) all eight matched again, along with the ring summary. No signed scientific exceptions,
+  [accfc1f](https://github.com/ManuelSe/ocl-rs/actions/runs/50682836117) all eight matched again, along with the ring summary.
+  [735296d](https://github.com/ManuelSe/ocl-rs/actions/runs/50683286399) reproduced all nine as well. At
+  [08e0719](https://github.com/ManuelSe/ocl-rs/actions/runs/50683748161) both corpus summaries matched. Scope and class metrics varied only by the two timer-dependent lines and branches of AbstractForceField.
+  No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work
@@ -143,7 +152,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 2. Review the [inventory reconciliation](inventory-audit.md), classify unmapped signatures, group equivalent overloads with justification
    and extend high-risk cases for pseudoasymmetry, reaction catalyst stereochemistry, stochastic
    docking, force-field parameters and depiction with reviewed fonts.
-3. Validate release and held-out corpora, define powered stochastic comparisons,
+3. Validate release and held-out corpora, extend powered comparisons beyond first returns,
    run domain benchmarks, and challenge the complete positive gate against
    missing or stale signed evidence. Keep Rust blocked until every criterion passes.
 

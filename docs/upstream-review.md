@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [62 characterizations](../validation/deviations/open.json) remain
+All [63 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -69,6 +69,7 @@ be reviewed when its result changes.
 | similarity-001 | The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN. The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1. | [Controls](bitvector-panel.md) · [PR 241](https://github.com/Actelion/openchemlib/pull/241) open |
 | descriptor-004 | A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws. Separate encoders must decode 9 on both threads, including at first use. | [Controls](publication-audit.md) · [PR 245](https://github.com/Actelion/openchemlib/pull/245) open |
 | force-003 | An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early. Return the full factor 0.01 and apply it in the convergence test. | [Controls](scale-gradient-audit.md) · [PR 246](https://github.com/Actelion/openchemlib/pull/246) open |
+| canonical-001 | When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue. Keep all 32 trailing bits and rank 2 above 0. | [Controls](canonical-audit.md) · [PR 247](https://github.com/Actelion/openchemlib/pull/247) open |
 
 ## Documentation only
 
@@ -201,7 +202,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–246 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–247 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
@@ -299,3 +300,12 @@ After the five additional [mutation checks](mutations.md), the same
 combined JAR passed 324 portable tests with corrected expectations.
 The pin-specific origin test is intentionally excluded from this
 comparison. All 36 pilot cases and 52 state traces still matched.
+
+## Canonical ranking
+
+[PR 247](https://github.com/Actelion/openchemlib/pull/247) changes one
+shift in the ranking mask. The [molecular example](canonical-audit.md)
+was added to the description after submission. The patch stayed at
+`31038983667670269b01deadd282ed759dd9c2d8`. All five
+[Java builds](https://github.com/Actelion/openchemlib/actions/runs/50684286819)
+passed. The live and offline review views were checked on all 60 cards.

@@ -91,3 +91,54 @@ apply only to these traversals and settings. They cannot establish
 equilibrium occupancies, equivalence of energies, matching structures
 within each basin, independent scientific sign-off or general validity
 of the pseudorandom model.
+
+## First pass and follow-up diagnostic on 2026-12-20
+
+The first capture on 8b796f0e contains 32,768 poses (SHA-256
+`1d687818a4aa7a9107ebf4344afe03aa7c557a79d02a9d562ee030c3fa11a59c`).
+All twelve intervals fit inside their margins. The largest absolute
+butane deviation was 0.001384 or less. Both traversal contrasts were
+zero in all three basins. All four inputs gave 2,742 anti, 2,728
+positive gauche and 2,722 negative gauche labels. All 13 required
+rejections succeeded. No pose was dropped. Short interrupted timing
+runs were discarded before the four-worker collection. The decision
+criteria and seeds were fixed before those timing runs.
+
+A separate exploratory check explains the identical labels within
+every seed block. The [random sampler](../upstream/openchemlib/src/main/java/org/openmolecules/chem/conf/gen/TorsionSetStrategyRandom.java)
+draws fragment indices before torsion indices. On each seed construct
+a fresh `java.util.Random(seed)`, consume two `nextInt(1)` calls for
+the two rigid fragments and compare the following `nextInt(3)` with
+the geometric label. The index-to-label association was estimated
+after collection. Columns below are anti, positive, negative.
+
+| Index | Third draw | Fourth draw as a control |
+|---|---|---|
+| 0 | 0, 0, 2722 | 916, 903, 878 |
+| 1 | 2742, 0, 0 | 919, 921, 880 |
+| 2 | 0, 2728, 0 | 907, 904, 964 |
+
+The one-to-one correspondence disappears with one extra draw.
+Pairing controls random choices tightly here. It does not establish
+independence between traversals or quadruple the effective sample size.
+
+## Replay
+
+The second four-worker pass reproduced the entire first capture byte
+for byte. The [development report](../reports/powered.json) records
+each effect, the simultaneous intervals, control count and file digests.
+These two passes used the same 8,192 seed blocks, so only one pass
+contributes to the interval calculation.
+
+## Independent angle check
+
+Order the four positions as above. For consecutive bond vectors a, b, c
+use the plane normals a×b and b×c. Evaluate the signed angle with
+atan2(|b| a·(b×c), (a×b)·(b×c)). This second calculation on both captures
+puts all torsions within 8° of a staggered position for butane and 5°
+for chloropropane, to the nearest degree. Each signed basin count
+matches the projected-angle calculation. Pairing the second butane
+traversal with the previous block, wrapping at the first, gives 5,477
+discordances instead of zero. Mean terminal bond lengths were 1.553 Å
+for butane and 1.771 Å for chloropropane. Shared labels alone say
+little about agreement of the Cartesian coordinates.

@@ -364,3 +364,17 @@ Use even-length runs of CHX sites in the [stereo corpus](stereo-chains.md).
 Unequal carbon path lengths make each site stereogenic regardless of the
 other markers. Separate reversal equivalence from mirror equivalence.
 This allows exact meso counts without relying on assigned CIP labels.
+
+Accept the [paired screen](powered.md) as development evidence on its
+prespecified endpoints only. The shared-seed analysis and separate
+angle calculation are exploratory. Count 8,192 blocks once, even after
+exact replay. Further work must address later returns and energies.
+
+Track [canonical-001](canonical-audit.md) at the level where information
+loss was reproduced. A field packing error is sufficient for a focused
+fix. Claims about whole-molecule identity require separate witnesses.
+Preserve the pin's result alongside the corrected expectation.
+
+The follow-up [query experiment](canonical-audit.md) demonstrated a split
+between orderings of the same molecular query. Track that result
+separately from the simpler comparison of two packed rank keys.
