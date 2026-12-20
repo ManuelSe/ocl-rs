@@ -42,7 +42,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 327 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 330 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Forty-six [targeted](mutations.md)
   mutants were caught.
@@ -66,6 +66,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Paired conformer protocol](powered.md) prespecifies 8,192 seed blocks.
   Both passes matched on 32,768 first returns. All twelve intervals
   fell inside the specified margins. Thirteen corrupt controls failed.
+- [Minimizer state](force-field-events.md) covers both outcomes of the
+  notification timer, interrupted state and four local challenges.
+  The combined comparison passed all 329 portable tests and reproduced
+  all 36 pilot cases and 52 state sequences.
 - [Electrostatics](electrostatics.md) checks 108 raw derivatives and 11
   pair-selection graphs. The [MMFF scaling check](scale-gradient-audit.md)
   isolates force-003. The comparison build passed all 324 portable tests.
@@ -118,9 +122,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 832 explicit public targets, 1,750 measured method or constructor entries,
+- 837 explicit public targets, 1,754 measured method or constructor entries,
   100 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 154 inputs and the resource digest. Verify rejects 17 damaged
+  binds 155 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

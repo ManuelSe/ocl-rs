@@ -302,9 +302,9 @@
       "public": 3
     },
     "com.actelion.research.chem.forcefield": {
-      "both": 6,
-      "entered": 8,
-      "explicit": 6,
+      "both": 11,
+      "entered": 12,
+      "explicit": 11,
       "public": 22
     },
     "com.actelion.research.chem.forcefield.mmff": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 812,
-    "entered": 1750,
-    "explicit": 832,
+    "both": 817,
+    "entered": 1754,
+    "explicit": 837,
     "public": 10268
   }
 }

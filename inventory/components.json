@@ -97,6 +97,7 @@
       "EnsembleTest",
       "FingerprintTest",
       "FlexibleSearchAuditTest",
+      "ForceFieldEventsTest",
       "FormatTest",
       "FormulaAuditTest",
       "GraphStateTest",

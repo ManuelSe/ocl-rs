@@ -60,18 +60,22 @@ field-only groups.
 | Identity | 101 | 21 | 55 | 21 | 2,734 / 4,584 | 2,139 / 3,872 |
 | Interface | 1,792 | 1 | 13 | 1 | 30 / 13,901 | 7 / 7,307 |
 | Math | 2,015 | 36 | 51 | 36 | 539 / 18,603 | 339 / 9,863 |
-| Mechanics | 289 | 95 | 212 | 89 | 1,760 / 2,919 | 870 / 2,233 |
+| Mechanics | 289 | 100 | 216 | 94 | 1,787 / 2,919 | 883 / 2,233 |
 | Models | 1,498 | 129 | 145 | 125 | 1,299 / 14,651 | 741 / 7,856 |
 | Reactions | 292 | 35 | 46 | 35 | 599 / 8,574 | 399 / 6,922 |
 | Search | 402 | 25 | 33 | 25 | 883 / 5,840 | 637 / 3,244 |
 | Shape | 425 | 68 | 200 | 62 | 1,665 / 3,389 | 479 / 1,133 |
 | Support | 1,222 | 20 | 76 | 20 | 694 / 10,015 | 236 / 4,396 |
 
-Two successive coverage runs differed by two mechanics lines and two
-branches. The table records the later run. Public entries and assertions
+Two earlier coverage runs differed by two mechanics lines and two
+branches. Public entries and assertions
 were identical. AbstractForceField checks a 20 ms listener timer during
 minimization. A separate test of the constrained methane minimum with
 notifications suppressed covered 154 lines and 69 branches in that class.
 Simulating both timer outcomes covered 156 lines and 71 branches.
 Both passed. This reproduces the size of the variation. The earlier raw
 XML was overwritten, so its precise line attribution remains uncertain.
+
+The [notification tests](force-field-events.md) now exercise both timer
+paths on every run. They leave the default interval of production instances
+unchanged. Continue to compare the raw counters across environments.

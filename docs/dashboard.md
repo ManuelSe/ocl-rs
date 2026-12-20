@@ -15,6 +15,7 @@
 | [MMFF table and pair checks](mmff-panel.md) | 9,900 bond keys, 18 directed water pairs, variant controls | Parameter provenance and physical accuracy |
 | [Electrostatic selection](electrostatics.md) | 108 derivatives, 11 shortest-path graphs and cutoff controls | Extreme separations and excluded pairs |
 | [Gradient scaling](scale-gradient-audit.md) | Ion pair, scalar quadratic and 72 default minimizations | force-003, effect of custom thresholds |
+| [Minimizer callbacks](force-field-events.md) | Deterministic timer paths, interruption, coordinate ownership and variance | Background-thread scheduling |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
 | [Substituted stereo chains](stereo-chains.md) | 47,988 inputs, 24,123 configurations, 129 meso | Absolute labels and pseudoasymmetry |
 | [Canonical rank fields](canonical-audit.md) | Split fields, rank comparisons and boundaries | canonical-001, IDCode split in a 2,048-atom query |
@@ -59,7 +60,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 327 JUnit methods include eight Bootstrap tests. Additional shared data
+The 330 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -88,16 +89,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 832 of 13,582 public
-declarations, leaving 12,750 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 837 of 13,582 public
+declarations, leaving 12,745 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 100
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,750 were entered](../reports/reach.json)
-(17.0%), 832 were explicitly called (8.1%) and 812 were both entered and explicitly called. 20 targets without a measured entry
+Of 10,268 public methods and constructors, [1,754 were entered](../reports/reach.json)
+(17.1%), 837 were explicitly called (8.2%) and 817 were both entered and explicitly called. 20 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -162,7 +163,7 @@ is made from internal execution.
 | InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
-| AbstractForceField | 173 / 210 | 83 / 111 |
+| AbstractForceField | 200 / 210 | 96 / 111 |
 | Electrostatic | 46 / 47 | 33 / 36 |
 | ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |

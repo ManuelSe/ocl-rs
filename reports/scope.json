@@ -200,13 +200,13 @@
       "public": 2015
     },
     "mechanics": {
-      "both": 89,
-      "branch": 870,
+      "both": 94,
+      "branch": 883,
       "branchTotal": 2233,
       "declarations": 439,
-      "entered": 212,
-      "explicit": 95,
-      "line": 1760,
+      "entered": 216,
+      "explicit": 100,
+      "line": 1787,
       "lineTotal": 2919,
       "public": 289
     },
@@ -266,10 +266,10 @@
       "public": 1222
     }
   },
-  "inventory": "1df10f13ae0f078001117a13df4bbe2511743391184af74a79ccdef25cceeea5",
+  "inventory": "016dcfcf8f349b527e3b8c6b57e88ce2df91795d7ac28df6174a5cd06ec4884a",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "83cd1bc9785bc0c35668bea79178af0815d8ba41f60ee6cc0cdbc15d14ac6049",
+  "records": "36ceeda7510b6356e209fa0d9247ca407405cc4b54cf668b38670edaafb1aa00",
   "status": "pending-independent-review",
-  "tests": "e5b0d559bf952137b7f9d04740305bc44a91642def7397d8a8f7117b2d5a5f6f"
+  "tests": "29f3d28f46758a9cce85ec32a526ea1f26dead3da83a74bf288ebc62925ec96c"
 }

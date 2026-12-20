@@ -1392,6 +1392,37 @@
     "com.actelion.research.chem.phesaflex.FlexibleShapeAlignment#getSettings()Lcom/actelion/research/chem/alignment3d/PheSAAlignmentOptimizer$PheSASetting;",
     "com.actelion.research.chem.phesaflex.FlexibleShapeAlignment#restrainedRelaxation(Lcom/actelion/research/chem/StereoMolecule;D)V"
   ],
+  "ForceFieldEventsTest.interruptLeavesMoleculeUntouched": [
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#addListener(Lcom/actelion/research/chem/forcefield/ForceFieldChangeListener;)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#getState([D)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#interrupt()V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#minimise()I",
+    "com.actelion.research.chem.forcefield.AbstractForceField#setState([D)V"
+  ],
+  "ForceFieldEventsTest.notificationsAndCommit": [
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#addListener(Lcom/actelion/research/chem/forcefield/ForceFieldChangeListener;)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#minimise()I"
+  ],
+  "ForceFieldEventsTest.populationVariance": [
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#coordVariance(I)D"
+  ],
   "FormatTest.enhancedStereoCollections": [
     "com.actelion.research.chem.Molecule#getAtomESRGroup(I)I",
     "com.actelion.research.chem.Molecule#getAtomESRType(I)I",

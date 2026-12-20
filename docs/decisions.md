@@ -378,3 +378,8 @@ Preserve the pin's result alongside the corrected expectation.
 The follow-up [query experiment](canonical-audit.md) demonstrated a split
 between orderings of the same molecular query. Track that result
 separately from the simpler comparison of two packed rank keys.
+
+Exercise both outcomes of the [notification timer](force-field-events.md)
+with a synthetic field. Use the protected interval in the fixture so the
+production clock and default MMFF behavior stay intact. Retain raw coverage
+counts across runs, including earlier timer-dependent variation.
