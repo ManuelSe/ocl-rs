@@ -1,0 +1,24 @@
+{
+  "protocol": "domain-bench-v1",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "forks": 3,
+  "workers": [1, 2],
+  "warmupMs": 1200,
+  "measureMs": 800,
+  "minBatches": 12,
+  "operationsPerWorkerBatch": {"ffp512": 64, "carbonyl": 4096, "rigidFit": 2048},
+  "molecules": [
+    {"smiles":"CCO","carbonyl":0},
+    {"smiles":"c1ccccc1","carbonyl":0},
+    {"smiles":"N[C@@H](C)C(=O)O","carbonyl":1},
+    {"smiles":"CC(=O)Nc1ccc(O)cc1","carbonyl":1},
+    {"smiles":"CC(=O)Oc1ccccc1C(=O)O","carbonyl":2},
+    {"smiles":"O=C(O)CC(O)(CC(=O)O)C(=O)O","carbonyl":3},
+    {"smiles":"CCN(CC)C(=O)c1ccc(Cl)cc1","carbonyl":1},
+    {"smiles":"CC(C)Cc1ccc(C(C)C(=O)O)cc1","carbonyl":1}
+  ],
+  "rigidReferenceAngstrom": [
+    [-0.51, 1.36, 0.13], [0,0,0], [-0.47,-0.69,-1.28],
+    [1.52,0.01,0.04], [2.12,1.04,0.28], [2.15,-1.12,-0.19]
+  ]
+}

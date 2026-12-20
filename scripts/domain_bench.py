@@ -1,0 +1,181 @@
+"""Warmed Java domain benchmarks. See docs/domain-benchmarks.md."""
+
+import argparse
+import hashlib
+import itertools
+import math
+import os
+import platform
+import re
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from common import dump, jar, loads, local, lock, output, read, require, run, sha, write
+
+PLAN = Path("benchmarks/domains.json")
+JAVA = Path("benchmarks/DomainBench.java")
+GSON = Path(".cache/m2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar")
+OPTIONS = ["-ea", "-Xms128m", "-Xmx512m", "-XX:ActiveProcessorCount=2", "-XX:+UseG1GC"]
+
+
+def digest(obj):
+    return hashlib.sha256(dump(obj).encode()).hexdigest()
+
+
+def workload():
+    plan = read(PLAN)
+    require(plan["protocol"] == "domain-bench-v1" and plan["pin"] == lock["sha"], "plan pin")
+    require(plan["workers"] == [1, 2] and plan["forks"] >= 3, "fork/worker plan")
+    ops = plan["operationsPerWorkerBatch"]
+    require(set(ops) == {"ffp512", "carbonyl", "rigidFit"}, "missing domain")
+    require(len(plan["molecules"]) == 8 and len(plan["rigidReferenceAngstrom"]) == 6, "corpus")
+    for count in ops.values():
+        require(type(count) is int and count > 0 and count % 8 == 0, "partial batch")
+    require(min(plan["warmupMs"], plan["measureMs"]) >= 500 and plan["minBatches"] >= 10,
+            "short measurement")
+    return plan
+
+
+def provenance():
+    build = read(local / "build.json")
+    require(build["inputs"]["pin"] == lock and build["jar"] == sha(jar), "stale OCL jar")
+    require(build["inputs"]["recipe"] == sha("scripts/source.xml"), "build recipe")
+    require(build["dependencies"][GSON.name] == sha(GSON), "Gson digest")
+    return {
+        "sourceSha256": {str(p): sha(p) for p in (PLAN, JAVA, Path("scripts/domain_bench.py"),
+                                                  Path("scripts/common.py"))},
+        "jarSha256": build["jar"],
+        "gsonSha256": sha(GSON),
+        "resourcesSha256": digest(build["resources"]),
+        "buildInputs": build["inputs"],
+        "jvmOptions": OPTIONS,
+    }
+
+
+def environment():
+    cpu = Path("/proc/cpuinfo").read_text().splitlines()
+    gov = Path("/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor")
+    return {
+        "platform": platform.platform(),
+        "python": platform.python_version(),
+        "jvm": output("java", "-version", stderr=subprocess.STDOUT),
+        "cpu": next((s.split(":", 1)[1].strip() for s in cpu if s.startswith("model name")),
+                    platform.machine()),
+        "governor": gov.read_text().strip() if gov.exists() else None,
+        "affinity": sorted(os.sched_getaffinity(0)),
+        "memTotal": Path("/proc/meminfo").read_text().splitlines()[0],
+        "loadAverage": os.getloadavg(),
+        "commit": output("git", "rev-parse", "HEAD"),
+        "dirty": bool(output("git", "status", "--porcelain", "--", PLAN, JAVA,
+                             "scripts/domain_bench.py", "scripts/common.py")),
+        "utc": datetime.now(timezone.utc).isoformat(),
+    }
+
+
+def order(plan):
+    # Interleave domains and alternate worker order to reduce ordering bias.
+    domains = sorted(plan["operationsPerWorkerBatch"])
+    for fork in range(plan["forks"]):
+        rotated = domains[fork % len(domains):] + domains[:fork % len(domains)]
+        for index, domain in enumerate(rotated):
+            workers = plan["workers"]
+            for w in workers[::-1] if (fork + index) % 2 else workers:
+                yield fork, domain, w
+
+
+def summarize(plan, rows):
+    groups = {}
+    checksums = {}
+    for (fork, domain, w), row in zip(order(plan), rows, strict=True):
+        require((fork, domain, w) == (row["fork"], row["domain"], row["workers"]), "fork order")
+        count = row["operationsPerBatch"]
+        require(count == plan["operationsPerWorkerBatch"][domain] * w, "batch count")
+        oracle = row["oracleSha256"]
+        require(re.fullmatch("[0-9a-f]{64}", oracle)
+                and checksums.setdefault(domain, oracle) == oracle, "oracle mismatch")
+        for key, duration in [("warmupNs", "warmupMs"), ("measuredNs", "measureMs")]:
+            ns = row[key]
+            require(len(ns) >= plan["minBatches"] and all(type(t) is int and t > 0 for t in ns)
+                    and sum(ns) >= plan[duration] * 1_000_000, "incomplete " + key)
+        require(row["peakRssKiB"] > 0 and row["preflightNs"] > 0
+                and row["processNs"] >= sum(row["warmupNs"]) + sum(row["measuredNs"]), "timing")
+        groups.setdefault((domain, w), []).append(row)
+
+    summaries = {}
+    for (domain, w), group in groups.items():
+        batches = sorted(itertools.chain.from_iterable(r["measuredNs"] for r in group))
+        rates = [r["operationsPerBatch"] * 1e9 * len(r["measuredNs"]) / sum(r["measuredNs"])
+                 for r in group]
+        mid = statistics.median(rates)
+        result = {
+            "forkOpsPerSec": rates,
+            "medianOpsPerSec": mid,
+            "madOpsPerSec": statistics.median(abs(r - mid) for r in rates),
+            "minOpsPerSec": min(rates),
+            "maxOpsPerSec": max(rates),
+            "peakRssKiB": max(r["peakRssKiB"] for r in group),
+            "batchNs": {f"p{p}": batches[math.ceil(len(batches) * p / 100) - 1]
+                        for p in (50, 95, 99)},
+        }
+        summaries.setdefault(domain, {})[str(w)] = result
+    for summary in summaries.values():
+        summary["scale2over1"] = summary["2"]["medianOpsPerSec"] / summary["1"]["medianOpsPerSec"]
+    return summaries
+
+
+def measure(plan, provenance_data):
+    require(sys.platform.startswith("linux"), "requires Linux /proc")
+    require(not any(os.environ.get(k) for k in ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS",
+                                               "JDK_JAVA_OPTIONS", "JDK_JAVAC_OPTIONS")),
+            "unset JVM/compiler option overrides for benchmarking")
+    start = time.monotonic_ns()
+    result = {"environment": environment(), "plan": plan, "provenance": provenance_data, "runs": []}
+    with tempfile.TemporaryDirectory(dir=local) as tmp:
+        cp = os.pathsep.join(map(str, [tmp, jar, GSON]))
+        run("javac", "-encoding", "UTF-8", "-cp", cp, "-d", tmp, JAVA, timeout=30)
+        for fork, domain, workers in order(plan):
+            print(f"Fork {fork + 1}  {domain}  workers={workers}", flush=True)
+            then = time.monotonic_ns()
+            raw = output("java", *OPTIONS, "-cp", cp, "DomainBench", PLAN, domain,
+                         str(workers), timeout=45)
+            elapsed = time.monotonic_ns() - then
+            result["runs"].append(dict(loads(raw), fork=fork, processNs=elapsed))
+    result["wallNs"] = time.monotonic_ns() - start
+    result["summary"] = summarize(plan, result["runs"])
+    require(provenance() == provenance_data, "inputs changed during run")
+    return result
+
+
+def verify(report):
+    result = report["result"]
+    require(report["sha256"] == digest(result), "report checksum")
+    require(result["plan"] == workload() and result["provenance"] == provenance(), "stale report")
+    require(result["summary"] == summarize(result["plan"], result["runs"]), "summary mismatch")
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", type=Path, help="verify an existing local report")
+    args = parser.parse_args()
+    run(sys.executable, "scripts/project.py", "doctor", timeout=60)
+    path = args.check
+    if path is None:
+        result = measure(workload(), provenance())
+        path = Path(tempfile.mkdtemp(prefix="domain-bench-", dir=local)) / "report.json"
+        write(path, {"result": result, "sha256": digest(result)})
+    result = verify(read(path))
+    for name, data in result["summary"].items():
+        print(f'{name}  {data["1"]["medianOpsPerSec"]:.1f} / '
+              f'{data["2"]["medianOpsPerSec"]:.1f} ops/s (1 / 2 workers)  '
+              f'{data["scale2over1"]:.2f}x')
+    print(f'{result["wallNs"] / 1e9:.1f}s  {path}')
+
+
+if __name__ == "__main__":
+    main()
