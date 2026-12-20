@@ -29,6 +29,7 @@
       "scripts/requirements.txt": "eeee65f69622878f48408f368aa5a70563a97cfcea0594116d957df6b5521929",
       "scripts/resource_inventory.py": "dfc515d2b19e875070d08469fcc16df9c39eeaf3f864073207d003f8240fdfb3",
       "scripts/review.py": "ff2cffd67565a9f6e891c65b798f3bcdd95c004640f425d144dba02083e413ce",
+      "scripts/ring_corpus.py": "60ca7290a824a24e11ba884cdb0a6fd8c92da5c3b0daf73bcd3cffaa91f762ce",
       "scripts/run_evidence.py": "61f48f1605c584116257546e2d59065cf55d7b1df08254f9b3fc1d48807d2956",
       "scripts/scan.py": "e1ceb6f2bcf4bdea552b3848d114271671f4093b198bd4707f4b8e9adecf977d",
       "scripts/scope.py": "713838982db419d97cf3bb894d87f67facb4096ada6aec5df725a433446b79b4",
@@ -153,6 +154,7 @@
       "validation/regression/HistoryProbe.java": "ddc3579e327acbf3c0b781956496c8ab1df6f4238d73a78804f7bd8a39593894",
       "validation/regression/README.md": "7157efc08e4fe52327f0c601fa45cc78bc814d5650e5ec071e5dbd483b3c93de",
       "validation/regression/Refute.java": "d3aab57bd243d6e715e908ec49760f06e3ca598140cf04e9cafd4118c16cef83",
+      "validation/regression/RingCorpus.java": "3eb8d09dc66aba1ee2ed2215f13a39410cf69c9df61166cfb0c49cd78439cb39",
       "validation/rxn/substitution.rxn": "76632a6e06e27acf61f1a89c022a0cc96fb92a109412c4627df00500bf0affa1",
       "validation/rxn/substitution.v3.rxn": "67fdceeeb8a0499e83dff1266438b35cea41130b9724c5935f3f68633a38751e",
       "validation/scientific/facts.json": "d2bdaf1cd20b2bc0c607cfafbc5ab9ef1c11ecbe10e6aef55918e49f61adbc67",
@@ -165,6 +167,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "18e92bdae67e8f56b7c07716aad0b0e316f66b5ef357f7e336ce31385b546ae5",
+  "scope": "eefff1dd2ee1dd23baf35ab73369fc85db32358ecf27e88b892b65a288142650",
   "status": "pending-independent-review"
 }

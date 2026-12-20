@@ -292,3 +292,5 @@ The build containing PRs 188–245 and the force-003 patch had JAR SHA-256
 With corresponding assertions, 323 portable tests passed. The 36 pilot
 responses and 52 state traces matched. The [stopping comparison](scale-gradient-audit.md)
 can change even when an individual step is identical.
+
+The [hosted build for PR 246](https://github.com/Actelion/openchemlib/actions/runs/50682180055) passed.

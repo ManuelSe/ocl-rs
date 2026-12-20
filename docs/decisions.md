@@ -349,3 +349,8 @@ the two replays. Treat a common seed as one block across conditions.
 Compare mean differences across independent blocks, retaining all
 returns and refusing a change in the input or executable during a run.
 The screen is development evidence only.
+
+Use [cycle symmetry](ring-corpus.md) to predict constitutional equivalence
+independently of both cheminformatics libraries. Include every traversal
+through size six in CI. Run sizes seven and eight and the RDKit comparison
+on schedule to limit the cost of individual pushes.

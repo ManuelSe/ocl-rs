@@ -19,6 +19,7 @@ python3 scripts/project.py verify
 python3 scripts/project.py history-java
 python3 scripts/project.py ensemble-java
 python3 scripts/project.py population-java
+python3 scripts/ring_corpus.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
@@ -101,6 +102,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   the shared Maven target. Regenerate inventory before coverage.
 - [Issue 183](numerical.md) reproduced before minimization with the historical
   parent and merge, two JVM runs each. Numerical screens remain provisional.
+- [Single rings](ring-corpus.md) gave 33,327 constitutional classes across
+  488,250 inputs. Both Java captures agreed with symmetry and RDKit.
 - Two Java passes and RDKit agreed on 265,719 synthetic chains. Of 4,999 NCI
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with

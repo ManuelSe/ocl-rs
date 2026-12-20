@@ -8,6 +8,7 @@
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
+| [Substituted rings](ring-corpus.md) | 488,250 traversals, 33,327 classes, RDKit and symmetry checks | Single neutral cycles without specified stereo |
 | [Cartesian vectors](coordinates.md) | 52 public callables, rotations, signed torsion, formats and RMSD | Singular inputs and scale dependence |
 | [Transformations](transform-panel.md) | 8 methods, nested and standalone serialization, scaled quaternions | transform-001 through transform-003 |
 | [Bit vectors and counts](bitvector-panel.md) | 512 bits, 4,096 ordered similarities, 100 small count pairs | bit-index-001, similarity-001 |
