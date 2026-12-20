@@ -52,7 +52,10 @@
     "alignmentshape-004",
     "standardization-001",
     "standardization-002",
-    "standardization-003"
+    "standardization-003",
+    "alignmentshape-005",
+    "alignmentshape-006",
+    "atomtype-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

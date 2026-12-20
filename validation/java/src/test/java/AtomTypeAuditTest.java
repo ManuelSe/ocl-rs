@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class AtomTypeAuditTest {
+  @TempDir Path dir;
   private static final int MODE = 32190;
   private static final String DEREP = "/resources/derep.typ";
 
@@ -25,7 +26,7 @@ class AtomTypeAuditTest {
             "cb8c52e55b8591d0212750bfd4f4438231ab12e406ccb6c14ec1dc2703d90684"));
   }
 
-  @Test void bundledTables(@TempDir Path dir) throws Exception {
+  @Test void bundledTables() throws Exception {
     assertEquals(MODE, cPropertiesForMutator);
     for (var table : tables()) {
       byte[] bytes;
@@ -191,7 +192,7 @@ class AtomTypeAuditTest {
       assertEquals((r < 3 ? 0 : r == 6 ? 2 : 1) / 6f, list.getRingSizeAdjust(r));
   }
 
-  @Test void sdfAndText(@TempDir Path dir) throws Exception {
+  @Test void sdfAndText() throws Exception {
     Path sdf = dir.resolve("training.sdf");
     var records = new StringBuilder();
     for (int n : new int[]{9,10,10,11})

@@ -508,5 +508,35 @@
     "evidence": "docs/standardization-audit.md",
     "observed": "An acidic oxygen is given charge −1 while its explicit proton remains bonded.",
     "expected": "Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon."
+  },
+  {
+    "id": "alignmentshape-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleSearchAuditTest.initialScoreDiscrepancy",
+    "control": "FlexibleSearchAuditTest.metropolisControl",
+    "evidence": "docs/flexible-search-audit.md",
+    "observed": "The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation.",
+    "expected": "Both sides of the first acceptance decision should be similarity scores."
+  },
+  {
+    "id": "alignmentshape-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleSearchAuditTest.evaluatorCopyDiscrepancy",
+    "control": "FlexibleSearchAuditTest.independentStateControl",
+    "evidence": "docs/flexible-search-audit.md",
+    "observed": "Both the copy constructor and clone() throw a NullPointerException during force-field setup.",
+    "expected": "A working evaluator should have a working copy in the same pose, with independently movable coordinates."
+  },
+  {
+    "id": "atomtype-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomTypeAuditTest.countSumOverflow",
+    "control": "AtomTypeAuditTest.integerMeanControl",
+    "evidence": "docs/atom-type-audit.md",
+    "observed": "Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit.",
+    "expected": "Two equal positive counts should each give a weight of 1."
   }
 ]

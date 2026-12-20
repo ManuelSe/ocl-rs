@@ -30,16 +30,44 @@
     },
     "com.actelion.research.chem.AtomFunctionAnalyzer": {
       "BRANCH": [
-        134,
+        140,
         408
       ],
       "LINE": [
-        139,
+        149,
         354
       ],
       "METHOD": [
         8,
         21
+      ]
+    },
+    "com.actelion.research.chem.AtomTypeCalculator": {
+      "BRANCH": [
+        126,
+        229
+      ],
+      "LINE": [
+        158,
+        232
+      ],
+      "METHOD": [
+        6,
+        12
+      ]
+    },
+    "com.actelion.research.chem.AtomTypeList": {
+      "BRANCH": [
+        51,
+        56
+      ],
+      "LINE": [
+        106,
+        113
+      ],
+      "METHOD": [
+        12,
+        12
       ]
     },
     "com.actelion.research.chem.Canonizer": {
@@ -86,15 +114,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1119,
+        1125,
         2043
       ],
       "LINE": [
-        1208,
+        1209,
         1911
       ],
       "METHOD": [
-        105,
+        106,
         142
       ]
     },
@@ -180,15 +208,15 @@
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        126,
+        130,
         291
       ],
       "LINE": [
-        175,
+        180,
         360
       ],
       "METHOD": [
-        7,
+        8,
         8
       ]
     },
@@ -292,15 +320,15 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        92,
+        99,
         230
       ],
       "LINE": [
-        120,
+        132,
         238
       ],
       "METHOD": [
-        19,
+        20,
         28
       ]
     },
@@ -396,6 +424,20 @@
       "METHOD": [
         9,
         10
+      ]
+    },
+    "com.actelion.research.chem.conf.BondRotationHelper": {
+      "BRANCH": [
+        54,
+        126
+      ],
+      "LINE": [
+        116,
+        206
+      ],
+      "METHOD": [
+        11,
+        23
       ]
     },
     "com.actelion.research.chem.conf.Conformer": {
@@ -792,15 +834,15 @@
     },
     "com.actelion.research.chem.io.SDFileParser": {
       "BRANCH": [
-        50,
+        54,
         106
       ],
       "LINE": [
-        81,
+        94,
         179
       ],
       "METHOD": [
-        9,
+        11,
         20
       ]
     },
@@ -898,6 +940,20 @@
         20
       ]
     },
+    "com.actelion.research.chem.optimization.OptimizerLBFGS": {
+      "BRANCH": [
+        35,
+        38
+      ],
+      "LINE": [
+        93,
+        97
+      ],
+      "METHOD": [
+        4,
+        5
+      ]
+    },
     "com.actelion.research.chem.phesa.DescriptorHandlerShape": {
       "BRANCH": [
         21,
@@ -966,21 +1022,21 @@
     },
     "com.actelion.research.chem.phesaflex.EvaluableFlexibleOverlap": {
       "BRANCH": [
-        96,
+        98,
         134
       ],
       "LINE": [
-        296,
+        303,
         339
       ],
       "METHOD": [
-        19,
+        20,
         22
       ]
     },
     "com.actelion.research.chem.phesaflex.FlexibleShapeAlignment": {
       "BRANCH": [
-        36,
+        37,
         48
       ],
       "LINE": [

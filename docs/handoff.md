@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [49 pinned findings](upstream-review.md),
+the domain matrix. Review the [52 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -38,9 +38,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 232 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 246 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Twenty-five [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Thirty-three [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -53,8 +53,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–220, including 22 merged through #210.
-  All 49 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–224, including 22 merged through #210.
+  All 52 discrepancies remain pending disposition on the unchanged pin.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
   [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)
   cover 18 further discrepancies.
@@ -63,10 +63,12 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   and [returned conformers](population-audit.md) added 46 tests, 11 findings
   and one documentation correction. The separate replay reproduced 2,186
   frames and 1,024 first returns twice and rejected 13 damaged streams.
+  [Atom types](atom-type-audit.md) and [flexible optimization](flexible-search-audit.md)
+  add 14 tests and three further findings. All 21,576 table rows were checked.
   [Alkane identities](alkanes.md) agreed across 103,447 trees and ten builds per tree.
-- All 231 portable methods, 52 traces and 36 pilot responses passed on
-  24c640de and on a local build with proposed patches for 48 of 49 findings.
-  PR 205 was still outstanding and its pinned assertion retained. See the
+- All 245 portable methods, 52 traces and 36 pilot responses passed on
+  ec326832 and on a local build with proposed patches for all 52 findings.
+  Each build used the corresponding assertions. See the
   [queue](upstream-review.md) for expectations and current status.
 - [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
   expected outputs matched. All three workloads triggered a spread or
@@ -79,16 +81,17 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 581 explicit public targets, 1,585 measured method or constructor entries,
-  83 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 123 inputs and the resource digest. Verify rejects 17 damaged
+- 612 explicit public targets, 1,606 measured method or constructor entries,
+  87 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 128 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)
   passed both the clean validation and differential jobs. Both also passed
   [at df88c01](https://github.com/ManuelSe/ocl-rs/actions/runs/50670322191). The [186-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50671312413)
-  passed both jobs at 6b9485c. No signed scientific exceptions,
+  passed both jobs at 6b9485c. The [232-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50673857884)
+  passed both jobs at 9f0473c. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work
@@ -96,7 +99,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 1. Obtain independent dispositions for the [review queue](upstream-review.md).
    Track remaining PRs and review
    chemical interpretation of the eight NCI differences. Keep provisional evidence separate.
-2. Classify unmapped signatures, group equivalent overloads with justification
+2. Review the [inventory reconciliation](inventory-audit.md), classify unmapped signatures, group equivalent overloads with justification
    and extend high-risk cases for pseudoasymmetry, reaction catalysts, stochastic
    docking, force-field parameters and depiction with reviewed fonts.
 3. Validate release and held-out corpora, define powered stochastic comparisons,

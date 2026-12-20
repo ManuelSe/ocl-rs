@@ -78,6 +78,7 @@
     "mcp": "parse, identity and conversion",
     "tests": [
       "AlignmentAuditTest",
+      "AtomTypeAuditTest",
       "AxialTest",
       "BridgeTest",
       "CanonicalOrbitTest",
@@ -87,6 +88,7 @@
       "DockingTest",
       "EnsembleTest",
       "FingerprintTest",
+      "FlexibleSearchAuditTest",
       "FormatTest",
       "GraphStateTest",
       "HydrogenHelperTest",

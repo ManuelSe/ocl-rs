@@ -237,3 +237,16 @@ cached IDCodes. Run the C14 subset on changes and C18 on schedule.
 For [conformer streams](population-audit.md), reserve separate seeds and
 repeat entire JVM invocations. The returned frames share search history.
 Do not treat frames within a stream as independent draws.
+
+## 2026-12-20 · Constructor aliases and indirect resources
+
+Retain all source IDs. Replacing implicit constructor keys caused the
+inventory guard to reject vanished declarations. Keep the exact compiled
+signature as an alias with the ordered captures. Match the public API
+directly and account for compiler additions separately. The
+[inventory audit](inventory-audit.md) records the independent checks.
+
+Resolve dynamic call targets with javac. Classify loaders separately
+from verified reads. Optional atom type inputs remain classpath resources.
+Test the actual tables, then use valid positive counts at the 32-bit sum
+boundary to exercise the accumulator without modifying packaged resources.

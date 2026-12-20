@@ -121,6 +121,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "optimization.OptimizerLBFGS conf.BondRotationHelper".split()
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "AtomTypeList AtomTypeCalculator".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -203,8 +215,11 @@ def check_tests(cases):
             "standardization-001",
             "standardization-002",
             "standardization-003",
+            "alignmentshape-005",
+            "alignmentshape-006",
+            "atomtype-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 49,
+        and len(deviations) == len(gate["unresolved"]) == 52,
         "review discrepancy registry",
     )
     for d in deviations:

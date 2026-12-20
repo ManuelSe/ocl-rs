@@ -46,6 +46,8 @@ def groups(edges):
 
 
 def generate(check):
+    from binary_inventory import reconcile
+    from resource_inventory import audit
     from jsonschema import Draft202012Validator
 
     x = loads(
@@ -103,6 +105,7 @@ def generate(check):
         for file, resource in res.items():
             if Path(file).name in text:
                 resource["consumers"].append(f)
+    dynamic = audit(src, res)
     if not check and Path("inventory/generated.json").exists():
         previous = read("inventory/generated.json")
         require(
@@ -199,6 +202,9 @@ def generate(check):
         resources=len(res),
         unlinked=sum(not v["consumers"] for v in res.values()),
         dynamicSites=sum(len(r["dynamic"]) for r in src.values()),
+        dynamicKinds=dynamic,
+        indirectResources=sum("indirect" in r for r in res.values()),
+        **reconcile(api, x["compiledOnly"]),
         compiledOnly=len(x["compiledOnly"]),
         unmatched=sum("unmatched" in a for a in api.values()),
     )

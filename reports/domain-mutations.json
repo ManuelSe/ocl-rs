@@ -114,6 +114,54 @@
       "mutated": "6440ad924fa351c8a02eb2c7c344da8f894ca92a28d6ec7127b8ad5551f93d70",
       "owner": "prediction/DrugScoreCalculator",
       "test": "PredictionAuditTest.scoreAndValuationBoundaries"
+    },
+    {
+      "assertion": "assertTrue(c.hand * a.dot(b.cross(d))",
+      "mutated": "88461d3131b81fb7d7e8fff382e04387ab7e7722388962857995aad93b5428dd",
+      "owner": "conf/Conformer",
+      "test": "PopulationAuditTest.mirrorPreservesIntramolecularEnergy"
+    },
+    {
+      "assertion": "assertEquals(1, state(frame));",
+      "mutated": "e15107b259c44599d5fea19482ceb2f993c4fcb395b8aef46ceda287000724a2",
+      "owner": "Coordinates",
+      "test": "PopulationAuditTest.idealButaneBasinLabels"
+    },
+    {
+      "assertion": "assertEquals(0, turn(q,v).distance(expected), EPS);",
+      "mutated": "9db2eacafc9fd792463c6712a2bf5d43a9b6b098383e40298f6105313dd83cdb",
+      "owner": "alignment3d/transformation/Quaternion",
+      "test": "AlignmentAuditTest.signedAxisAndSequenceRoundTrip"
+    },
+    {
+      "assertion": "assertEquals(shape(a,b,mode), r[2], 5e-5);",
+      "mutated": "24f0c5385a7bdbeb1c6da0c93fdfb7c9c36f28694996b2619e40220975b3e57d",
+      "owner": "phesa/PheSAAlignment",
+      "test": "ShapeAlignmentAuditTest.centeredGaussianControl"
+    },
+    {
+      "assertion": "assertEquals(weight*r[1] + (1-weight)*r[2],",
+      "mutated": "175537afa940cb83105c77ce0bb6aa5e99e72bb5e73ca5d282ce20746bb57dfc",
+      "owner": "phesa/PheSAAlignment",
+      "test": "ShapeAlignmentAuditTest.explicitWeightControl"
+    },
+    {
+      "assertion": "assertTrue(fit.getAtomCoordinates(1).distance(fit.getAtomCoordinates(4)) > 3.7);",
+      "mutated": "dd995de692ec70a81da1a4a453bfac38ebb70d3a24d3e7b8a07e518534b99515",
+      "owner": "phesaflex/EvaluableFlexibleOverlap",
+      "test": "ShapeAlignmentAuditTest.flexibleTorsionControl"
+    },
+    {
+      "assertion": "assertNotEquals(original[v.length],moved[v.length],1e-5);",
+      "mutated": "d9f37fbfa5c44b7739250d824a3debe0dcd79c8e73f7d128af649968d3f8f70d",
+      "owner": "phesaflex/EvaluableFlexibleOverlap",
+      "test": "FlexibleSearchAuditTest.independentStateControl"
+    },
+    {
+      "assertion": "assertFalse(mc.accept(1.0,0.95));",
+      "mutated": "326389bf0a4e525e6a3cb27541c9a3e6aab1f6ed2a0c3afa15f596312730d64a",
+      "owner": "optimization/MCHelper",
+      "test": "FlexibleSearchAuditTest.metropolisControl"
     }
   ]
 }

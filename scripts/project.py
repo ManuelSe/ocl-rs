@@ -459,6 +459,7 @@ def main():
 
             review.check()
             run(sys.executable, "scripts/test_release.py")
+            run(sys.executable, "scripts/test_inventory.py")
             catalog.generate(True)
             print("verify passed")
 

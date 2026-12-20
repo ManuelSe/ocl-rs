@@ -24,6 +24,9 @@ counts = (
     10359,
     24894,
     60523,
+    148284,
+    366319,
+    910726,
 )
 probe = Path("validation/regression/AlkaneCorpus.java")
 
@@ -92,24 +95,26 @@ def validate(maximum, trials):
         and read(local / "build.json")["jar"] == sha(jar),
         "run build-java",
     )
+    # An independently built input list is checked before OCL is invoked.
     folder = local / f"alkanes-{maximum}-{trials}"
     folder.mkdir(exist_ok=True)
     raw = folder / "parents.csv"
     generate(raw, maximum)
     identities = {}
+    print("Enumerated", maximum, "carbon sizes", flush=True)
     for name in ("first", "repeat"):
         path = folder / (name + ".tsv")
         with raw.open() as source, path.open("w") as destination:
             run(
                 "java",
-                "-Xmx512m",
+                "-Xmx1g",
                 "-cp",
                 jar,
                 probe,
                 str(trials),
                 stdin=source,
                 stdout=destination,
-                timeout=1200,
+                timeout=3600,
             )
         if name == "first":
             with raw.open() as source, path.open() as results:
@@ -125,6 +130,7 @@ def validate(maximum, trials):
                     )
                     identities[code] = i
             first = sha(path)
+            print(len(identities), "distinct identities", flush=True)
         else:
             require(sha(path) == first, "unstable stream")
     require(len(identities) == sum(counts[: maximum + 1]), "identity count")

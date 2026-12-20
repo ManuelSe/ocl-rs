@@ -17,22 +17,35 @@ public class Inventory {
   static Map<String, Object> declarations = new TreeMap<>();
   static Map<String, Object> sources = new TreeMap<>();
 
+  // javac emits captured fields in constructor argument order within each group.
+  // Only accept the resulting descriptor if it exists in the same class file.
+  static final Map<String, Map<String, String>> captures = new TreeMap<>();
+
+  static void register(String key, int access) {
+    if (binary.putIfAbsent(key, access) != null)
+      throw new IllegalStateException("duplicate binary ID " + key);
+  }
+
   static void compiled(Path jar) throws Exception {
     try (var file = new JarFile(jar.toFile())) {
       for (var entry : Collections.list(file.entries())) {
         if (!entry.getName().endsWith(".class")) continue;
         var reader = new ClassReader(file.getInputStream(entry));
         String owner = reader.getClassName().replace('/', '.');
-        binary.put(owner, reader.getAccess());
+        register(owner, reader.getAccess());
         reader.accept(
             new ClassVisitor(Opcodes.ASM9) {
               public MethodVisitor visitMethod(int a, String n, String d, String s, String[] e) {
-                binary.put(owner + "#" + n + d, a);
+                register(owner + "#" + n + d, a);
                 return null;
               }
 
               public FieldVisitor visitField(int a, String n, String d, String s, Object v) {
-                binary.put(owner + "#" + n + ":" + d, a);
+                if ((a & (Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC | Opcodes.ACC_STATIC))
+                        == (Opcodes.ACC_FINAL | Opcodes.ACC_SYNTHETIC)
+                    && (n.matches("this[$][0-9]+") || n.startsWith("val$")))
+                  captures.computeIfAbsent(owner, k -> new LinkedHashMap<>()).put(n, d);
+                register(owner + "#" + n + ":" + d, a);
                 return null;
               }
             },
@@ -120,7 +133,25 @@ public class Inventory {
         if (member(m) && !m.getEnclosingElement().equals(t)) inherited.add(id(m));
       row.put("inherited", inherited);
     }
-    var access = binary.remove(key);
+    if (e.getKind() == ElementKind.CONSTRUCTOR
+        && e.getEnclosingElement() instanceof TypeElement owner
+        && (owner.getNestingKind() == NestingKind.ANONYMOUS
+            || owner.getNestingKind() == NestingKind.LOCAL)
+        && Boolean.TRUE.equals(row.get("implicit"))
+        && !e.getModifiers().contains(Modifier.PUBLIC)
+        && !binary.containsKey(key)) {
+      var fields = captures.getOrDefault(name(owner), Map.of());
+      var outer = new StringBuilder();
+      var locals = new StringBuilder();
+      fields.forEach((field, type) -> (field.startsWith("this$") ? outer : locals).append(type));
+      String descriptor = key.substring(key.indexOf('(') + 1, key.indexOf(')'));
+      String expanded = name(owner) + "#<init>(" + outer + descriptor + locals + ")V";
+      if (!fields.isEmpty() && Integer.valueOf(0).equals(binary.get(expanded))) {
+        row.put("binaryConstructor", expanded);
+        row.put("captures", new ArrayList<>(fields.keySet()));
+      }
+    }
+    var access = binary.remove(row.getOrDefault("binaryConstructor", key));
     if (e.getModifiers().contains(Modifier.PUBLIC) && (access == null || (access & 1) == 0))
       throw new IllegalStateException("unmatched public signature " + key);
     if (access == null) row.put("unmatched", true);
@@ -130,7 +161,7 @@ public class Inventory {
   static void scan(CompilationUnitTree unit, Path root) {
     String src = root.relativize(Path.of(unit.getSourceFile().toUri())).toString();
     var dependencies = new TreeSet<String>();
-    var calls = new TreeSet<String>();
+    var calls = new TreeMap<String, String>();
     new TreePathScanner<Void, Void>() {
       void dependency() {
         var e = trees.getElement(getCurrentPath());
@@ -149,10 +180,17 @@ public class Inventory {
       }
 
       public Void visitMethodInvocation(MethodInvocationTree node, Void p) {
-        String call = node.getMethodSelect().toString();
+        var method = trees.getElement(getCurrentPath());
+        String call = method.getSimpleName().toString();
         if (call.matches(
-            ".*(getResource(AsStream)?|forName|loadClass|loadLibrary|newInstance|load)$"))
-          calls.add(node.toString().replaceAll("\\s+", " "));
+            "getResource(AsStream)?|forName|loadClass|loadLibrary|newInstance|load"
+                + "|get(Declared)?(Method|Field|Constructor)s?|invoke|setAccessible")) {
+          String expression = node.toString().replaceAll("\\s+", " ");
+          String target = id(method);
+          String previous = calls.putIfAbsent(expression, target);
+          if (previous != null && !target.equals(previous))
+            throw new IllegalStateException("ambiguous call " + expression);
+        }
         return super.visitMethodInvocation(node, p);
       }
 
@@ -164,7 +202,11 @@ public class Inventory {
         return super.visitClass(node, p);
       }
     }.scan(unit, null);
-    sources.put(src, Map.of("references", dependencies, "dynamic", calls));
+    var row = new TreeMap<String, Object>();
+    row.put("references", dependencies);
+    row.put("dynamic", calls.keySet());
+    if (!calls.isEmpty()) row.put("dynamicTargets", calls);
+    sources.put(src, row);
   }
 
   public static void main(String[] args) throws Exception {

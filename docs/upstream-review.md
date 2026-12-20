@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [49 characterizations](../validation/deviations/open.json) remain
+All [52 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -29,24 +29,24 @@ be reviewed when its result changes.
 | matrix-002 | Subset means use the full matrix height. Divide by the number of selected rows. | [PR 203](https://github.com/Actelion/openchemlib/pull/203) merged · [Controls](matrix-audit.md) |
 | descriptor-001 | The similarity drops from 0.5 to 0.0 when both count vectors are scaled by 2^29. Scaling both vectors by the same positive factor should preserve 0.5. | [Controls](descriptor-audit.md) · [PR 208](https://github.com/Actelion/openchemlib/pull/208) merged |
 | descriptor-002 | Changing the original handler also changes the score returned by an existing copy. A thread-safe copy should retain the correction factor it had when created. | [Controls](descriptor-audit.md) · [PR 209](https://github.com/Actelion/openchemlib/pull/209) merged |
-| descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · [PR 210](https://github.com/Actelion/openchemlib/pull/210) open |
-| interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) open |
-| interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) open |
+| descriptor-003 | Both decode overloads throw ArrayIndexOutOfBoundsException on the handler’s own failure marker. The decoded marker should be recognized by calculationFailed(). | [Controls](descriptor-audit.md) · [PR 210](https://github.com/Actelion/openchemlib/pull/210) merged |
+| interaction-001 | The HBTerm oxygen x gradient at 2.3 Å is −22.5 and metal gradients also reverse for two neighbours. The oxygen x derivative is +7.5 and each metal gradient must agree with finite differences. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
+| interaction-002 | At 95 degrees both metal terms give an unweighted carbon x derivative of about +4.72. The carbon x derivative of the metal score should be approximately −28.30. | [Controls](interaction-audit.md) · [PR 211](https://github.com/Actelion/openchemlib/pull/211) merged |
 | smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · [PR 214](https://github.com/Actelion/openchemlib/pull/214) open |
 | smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · [PR 213](https://github.com/Actelion/openchemlib/pull/213) open |
 | smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · [PR 212](https://github.com/Actelion/openchemlib/pull/212) open |
-| alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · local review |
+| alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · [PR 221](https://github.com/Actelion/openchemlib/pull/221) open |
 | alignment-002 | Multiplying the identity by a 90° rotation gives squared norm 0.75. The unit rotation should be unchanged by the identity. | [Controls](alignment-audit.md) · [PR 220](https://github.com/Actelion/openchemlib/pull/220) open |
 | alignment-003 | A 270° rotation around positive z sends the unit x vector to positive y. A 270° rotation should send the unit x vector to negative y. | [Controls](alignment-audit.md) · [PR 219](https://github.com/Actelion/openchemlib/pull/219) open |
-| pdb-001 | Both oxygen atoms in terminal glycine receive the name, serial and coordinates of O. The single-bonded oxygen should use the supplied OXT record. | [Controls](pdb-audit.md) · local review |
+| pdb-001 | Both oxygen atoms in terminal glycine receive the name, serial and coordinates of O. The single-bonded oxygen should use the supplied OXT record. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
 | pdb-002 | Methanol with a shared carbon and alternate oxygen positions is reduced to carbon alone. One oxygen position and the shared carbon should both be retained. | [Controls](pdb-audit.md) · [PR 218](https://github.com/Actelion/openchemlib/pull/218) open |
-| pdb-003 | Cysteine lookup returns null and the peptide link after cysteine is missing in Cys–Gly. The template should resolve for all three spellings and preserve SG, OXT and backbone connectivity. | [Controls](pdb-audit.md) · local review |
+| pdb-003 | Cysteine lookup returns null and the peptide link after cysteine is missing in Cys–Gly. The template should resolve for all three spellings and preserve SG, OXT and backbone connectivity. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
 | pdb-004 | Extraction throws NoSuchElementException when only ligand or water records are present. Ligand and water groups should be returned without requiring a protein. | [Controls](pdb-audit.md) · [PR 217](https://github.com/Actelion/openchemlib/pull/217) open |
 | prediction-001 | A reused predictor returns the previous molecule’s fragment details after a no-match result or cancellation. No previous fragments should be returned when the latest calculation has no details. | [Controls](prediction-audit.md) · [PR 216](https://github.com/Actelion/openchemlib/pull/216) open |
 | prediction-002 | A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness. The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness. | [Controls](prediction-audit.md) · [PR 215](https://github.com/Actelion/openchemlib/pull/215) open |
-| pdb-005 | A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen. Each supplied atom should occur once, while internal residues should still support peptide bonds. | [Controls](pdb-audit.md) · local review |
+| pdb-005 | A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen. Each supplied atom should occur once, while internal residues should still support peptide bonds. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
 | substructure-001 | Switching from overlapping to unique matches loses one bond class in butane or throws on manually built graphs. Both terminal and central bond classes should be counted regardless of the preceding count mode. | [Controls](substructure-audit.md) · local review |
-| substructure-003 | A query with one absolute centre and an AND or OR pair throws while the relative group list is filled. The absolute centre must match and the two grouped centres must keep their relative configuration. | [Controls](substructure-audit.md) · local review |
+| substructure-003 | A query with one absolute centre and an AND or OR pair throws while the relative group list is filled. The absolute centre must match and the two grouped centres must keep their relative configuration. | [Controls](substructure-audit.md) · [PR 224](https://github.com/Actelion/openchemlib/pull/224) open |
 | cip-001 | The heavier methyl carbon outranks a lighter hydroxymethyl carbon, reversing the R/S and E/Z assignments. The oxygen in the next sphere must decide priority before any carbon isotope masses are compared. | [Controls](cip-audit.md) · local review |
 | cip-002 | A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen. Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass. | [Controls](cip-audit.md) · local review |
 | alignmentshape-001 | The final flexible Tversky score matches a rescore with the two molecules reversed. The order of the rigid reference and flexible fit should be preserved in the final score. | [Controls](shape-alignment-audit.md) · local review |
@@ -61,7 +61,10 @@ be reviewed when its result changes.
 
 | ID | Observation | Follow-up |
 |---|---|---|
-| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · local review |
+| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
+| alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · local review |
+| alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · local review |
+| atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · local review |
 
 ## Additional upstream check
 
@@ -161,3 +164,17 @@ starting another. The merge timer tracks newly created numbers. CI on
 [211](https://github.com/Actelion/openchemlib/pull/211) and
 [218](https://github.com/Actelion/openchemlib/actions/runs/50673224420)
 reported HTTP 429 for JavaFX from Maven Central before Java 25 compilation.
+
+## Full comparison through the atom type audit
+
+At [ec326832](https://github.com/Actelion/openchemlib/commit/ec3268328c93dc07c2ffbc76df6033afe5ca2cf4)
+22 patches were merged. All 245 portable methods passed with expectations
+for those merges. A separate local build combined patches addressing all
+52 findings, including PR 205. All 245 tests passed again with corrected
+expectations. Both replays reproduced 52 traces and 36 pilot payloads.
+Local build hashes were
+`95f38a85cdc2bf4eda6a676f602f3cc57da654d52785f9cec9ffb661c9bb1665`
+and `ce0aa93f95f475f6c966a010292760aaf5ebd50d12669cbcafab77cd868ffb22`.
+The three additional patches were tested individually against 24c640de
+and compiled with the Java 8 API. All other draft records remain local
+until approved. Merge status does not change the locked reference.
