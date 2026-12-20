@@ -334,3 +334,18 @@ The hosted check for 9216857 rejected a stale review index. Two locally
 verified comparator files were missing from that commit. Follow-up
 e5f6cf2 supplied both, with all 142 indexed input digests intact.
 Check the committed objects against the review index before pushing.
+
+## 2026-12-20 · Raw pair derivatives and convergence
+
+Use the derivative of the pair energy for raw MMFF electrostatics.
+Check the reported gradient multiplier separately from the vector
+used by the optimizer. Keep the existing threshold and the two
+multiplications unchanged in the proposed upstream patch. Record
+the loose stopping example even though the default minimization
+comparisons produced identical results.
+
+Freeze the [paired conformer design](powered.md) before collecting
+the two replays. Treat a common seed as one block across conditions.
+Compare mean differences across independent blocks, retaining all
+returns and refusing a change in the input or executable during a run.
+The screen is development evidence only.

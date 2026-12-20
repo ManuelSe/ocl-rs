@@ -302,15 +302,15 @@
       "public": 3
     },
     "com.actelion.research.chem.forcefield": {
-      "both": 4,
+      "both": 6,
       "entered": 8,
-      "explicit": 4,
+      "explicit": 6,
       "public": 22
     },
     "com.actelion.research.chem.forcefield.mmff": {
-      "both": 36,
-      "entered": 96,
-      "explicit": 40,
+      "both": 47,
+      "entered": 100,
+      "explicit": 52,
       "public": 132
     },
     "com.actelion.research.chem.forcefield.mmff.table": {
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 5,
-      "entered": 50,
+      "entered": 52,
       "explicit": 5,
       "public": 715
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 792,
-    "entered": 1744,
-    "explicit": 811,
+    "both": 805,
+    "entered": 1750,
+    "explicit": 825,
     "public": 10268
   }
 }

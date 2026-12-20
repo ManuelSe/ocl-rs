@@ -45,6 +45,12 @@
         "signatures": 4
       },
       {
+        "component": "com.actelion.research.chem.forcefield.mmff.SortedPair",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 5
+      },
+      {
         "component": "com.actelion.research.chem.conf.BondAngleSet",
         "dependencies": 22,
         "dependenciesMissingOverlap": 20,
@@ -82,8 +88,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 98,
-    "withEntries": 156,
+    "withCalls": 99,
+    "withEntries": 157,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -188,13 +194,13 @@
       "public": 2015
     },
     "mechanics": {
-      "both": 76,
-      "branch": 843,
+      "both": 89,
+      "branch": 870,
       "branchTotal": 2233,
       "declarations": 439,
-      "entered": 208,
-      "explicit": 81,
-      "line": 1736,
+      "entered": 212,
+      "explicit": 95,
+      "line": 1760,
       "lineTotal": 2919,
       "public": 289
     },
@@ -244,20 +250,20 @@
     },
     "support": {
       "both": 20,
-      "branch": 202,
+      "branch": 236,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 74,
+      "entered": 76,
       "explicit": 20,
-      "line": 640,
+      "line": 694,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "dd81bfc55b0981ee25396f42c90845373215a976a1c30b6a47f4bed8c33d85c7",
+  "inventory": "c9f6833561bacfb3fbf300ea94fffc408e39eba476fbc363ea0233d741e6c410",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "82c76671fa68d99990162e0d7343332d4713fa6e63edbb6c01c0ec93c6d16a8c",
+  "records": "73077e89883101ea530b611c4a0361e5a4114b965a06ec8271f1590982e966f5",
   "status": "pending-independent-review",
-  "tests": "22757374d080a94234ecd2c49de1157b8ebee306da274a04d629f66a69e3dcad"
+  "tests": "9045f448f609763c851876ffe3e5ca4b20c92d9b3d616b758b69ce58fc99a21a"
 }

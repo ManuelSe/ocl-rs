@@ -198,6 +198,18 @@
       "mutated": "136ca1ee5f1de538349b1032fa4318955d6794080f40069eac15249847ed3031",
       "owner": "IsotopeHelper",
       "test": "LookupPanelTest.sourceToIsotopeIndex"
+    },
+    {
+      "assertion": "assertArrayEquals(want, gradient, 3e-13);",
+      "mutated": "768447beba5f61aa49761db82796ce24a5759a7a51bca6dd4d8b94053f56f439",
+      "owner": "forcefield/mmff/Electrostatic",
+      "test": "ElectrostaticTest.bufferedPair"
+    },
+    {
+      "assertion": "assertEquals(cutoff > 5 ? 1 : 0, terms.size());",
+      "mutated": "9e4b946681c2ad04159d7db35cc0ac46b44b5ed0fd777013d0ce597324f2869a",
+      "owner": "forcefield/mmff/Electrostatic",
+      "test": "ElectrostaticTest.constructorAndCutoffs"
     }
   ]
 }

@@ -198,6 +198,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem.forcefield.mmff." + name
+    for name in ("Electrostatic", "Separation", "SortedPair")
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "forcefield.AbstractForceField".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -292,8 +304,9 @@ def check_tests(cases):
             "bit-index-001",
             "similarity-001",
             "descriptor-004",
+            "force-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 61,
+        and len(deviations) == len(gate["unresolved"]) == 62,
         "review discrepancy registry",
     )
     for d in deviations:

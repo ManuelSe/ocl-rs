@@ -628,5 +628,15 @@
     "evidence": "docs/publication-audit.md",
     "observed": "A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws.",
     "expected": "Separate encoders must decode 9 on both threads, including at first use."
+  },
+  {
+    "id": "force-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScaleGradientAuditTest.highGradientScale",
+    "control": "ScaleGradientAuditTest.ordinaryScale",
+    "evidence": "docs/scale-gradient-audit.md",
+    "observed": "An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early.",
+    "expected": "Return the full factor 0.01 and apply it in the convergence test."
   }
 ]

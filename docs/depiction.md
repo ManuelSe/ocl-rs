@@ -2,7 +2,7 @@
 
 [DepictionTest](../validation/java/src/test/java/DepictionTest.java) exercises
 SVGDepictor and Depictor2D at pin 8b796f0e. Run the integrated Java suite
-with `JAVA_TOOL_OPTIONS=-Djava.awt.headless=true python3 scripts/project.py test-java`.
+with `MAVEN_ARGS=-Djava.awt.headless=true python3 scripts/project.py test-java`.
 The isolated headless Maven run passed all five methods in a 55-test branch
 suite with zero skips.
 

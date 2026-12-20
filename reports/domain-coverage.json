@@ -800,31 +800,45 @@
         3
       ]
     },
+    "com.actelion.research.chem.forcefield.AbstractForceField": {
+      "BRANCH": [
+        83,
+        111
+      ],
+      "LINE": [
+        173,
+        210
+      ],
+      "METHOD": [
+        10,
+        14
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.Electrostatic": {
       "BRANCH": [
-        29,
+        33,
         36
       ],
       "LINE": [
-        42,
+        46,
         47
       ],
       "METHOD": [
-        6,
+        7,
         7
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94": {
       "BRANCH": [
-        35,
+        45,
         62
       ],
       "LINE": [
-        82,
+        88,
         93
       ],
       "METHOD": [
-        16,
+        17,
         17
       ]
     },
@@ -867,6 +881,34 @@
       ],
       "METHOD": [
         4,
+        5
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.Separation": {
+      "BRANCH": [
+        16,
+        16
+      ],
+      "LINE": [
+        22,
+        22
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.SortedPair": {
+      "BRANCH": [
+        18,
+        20
+      ],
+      "LINE": [
+        20,
+        21
+      ],
+      "METHOD": [
+        5,
         5
       ]
     },

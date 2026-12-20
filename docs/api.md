@@ -34,12 +34,12 @@ Record flags and nullable returns before defining any convenience contract.
 
 The [signature join](../reports/reach.json) counts public methods and
 constructors separately from types, fields and enum values. Names include
-erased JVM descriptors. Seventeen explicit targets belong to interfaces
+erased JVM descriptors. Eighteen explicit targets belong to interfaces
 DescriptorHandler, ISimilarityCalculator, PotentialEnergyTerm, EnergyTerm, Searchable, Transformation
 and IPharmacophorePoint. Calls execute
-implementations and give no JaCoCo entry for those declarations. An eighteenth target,
+implementations and give no JaCoCo entry for those declarations. A nineteenth target,
 SimilarityMode.values(), is compiler-generated and has no reported entry.
-The nineteenth, EvaluableFlexibleOverlap.clone(), throws inside the copy
+The twentieth, EvaluableFlexibleOverlap.clone(), throws inside the copy
 constructor on the pin before JaCoCo records a successful return. See the
 [copy check](flexible-search-audit.md). A
 transitive runtime hit alone establishes neither input scope nor assertions.
@@ -51,8 +51,8 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 1,744 of 10,268
-public methods and constructors. Of 811 explicit targets, 792 were entered.
+Current [measured coverage](../reports/reach.json) spans 1,750 of 10,268
+public methods and constructors. Of 825 explicit targets, 805 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 61 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 62 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -12,11 +12,14 @@
 | [Transformations](transform-panel.md) | 8 methods, nested and standalone serialization, scaled quaternions | transform-001 through transform-003 |
 | [Bit vectors and counts](bitvector-panel.md) | 512 bits, 4,096 ordered similarities, 100 small count pairs | bit-index-001, similarity-001 |
 | [MMFF table and pair checks](mmff-panel.md) | 9,900 bond keys, 18 directed water pairs, variant controls | Parameter provenance and physical accuracy |
+| [Electrostatic selection](electrostatics.md) | 108 derivatives, 11 shortest-path graphs and cutoff controls | Extreme separations and excluded pairs |
+| [Gradient scaling](scale-gradient-audit.md) | Ion pair, scalar quadratic and 72 default minimizations | force-003, effect of custom thresholds |
 | [Stereo and identity](stereo.md) | 8 stereo tests including 48 tetrahedral traversals, allene, meso, E/Z, ESR and coordinate recovery | Higher-order CIP ties and stereogenic ligands |
 | [Axial stereo and CIP](axial.md) | 7 tests including hindered biphenyl and branch swaps | axial-001, pseudoasymmetric centers |
 | [Reaction files](reaction-files.md) | 5 tests including two RXN versions and RD data | rxn-001, query reactions, catalysts |
 | [MMFF94 parameters](parameters.md) | 6 tests, 9,900 lookup keys in both directions and 72 atoms compared to RDKit | Three unreachable rows and parameter provenance |
 | [Seeded ensembles](ensembles.md) | 3 tests plus 4,096 proposals and 104 streams replayed twice | Final populations, energy ranking and macrocycles |
+| [Paired sampling](powered.md) | Two compounds and four traversals with common seeds | Replays pending, validation limited to the first return |
 | [MOL queries and labels](io-audit.md) | 6 tests for H counts, atom lists, label ownership | io-001 through io-003 |
 | [Reaction operations](reaction-audit.md) | 6 tests for mapping edits, ligand permutations, participant boundaries | reaction-002 through reaction-004 |
 | [Catalyst channels](catalysts.md) | 256 encoder combinations, separate byte and string fields, removal and copy edits | Absolute coordinate accuracy, catalyst stereo |
@@ -53,7 +56,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 316 JUnit methods include eight Bootstrap tests. Additional shared data
+The 324 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -62,41 +65,42 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Thirty-three domain mutants](../reports/domain-mutations.json) cover torsion,
+[Thirty-five domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization and catalyst channels. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths and electrostatic cutoffs. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 156 groups with
-at least one measured entry. Thirteen have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 157 groups with
+at least one measured entry. Fourteen have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
-Coordinates, DescriptorEncoder, IsotopeHelper and ParameterizedStringList have no prerequisites missing
+Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 811 of 13,582 public
-declarations, leaving 12,771 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 825 of 13,582 public
+declarations, leaving 12,757 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 98
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 99
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,744 were entered](../reports/reach.json)
-(17.0%), 811 were explicitly called (7.9%) and 792 were both entered and explicitly called. 19 targets without a measured entry
+Of 10,268 public methods and constructors, [1,750 were entered](../reports/reach.json)
+(17.0%), 825 were explicitly called (8.0%) and 805 were both entered and explicitly called. 20 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
@@ -160,11 +164,14 @@ is made from internal execution.
 | InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
-| Electrostatic | 42 / 47 | 29 / 36 |
-| ForceFieldMMFF94 | 82 / 93 | 35 / 62 |
+| AbstractForceField | 173 / 210 | 83 / 111 |
+| Electrostatic | 46 / 47 | 33 / 36 |
+| ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
 | MMFFPositionConstraint | 46 / 48 | 18 / 22 |
 | Search | 36 / 37 | 34 / 38 |
+| Separation | 22 / 22 | 16 / 16 |
+| SortedPair | 20 / 21 | 18 / 20 |
 | VanDerWaals | 83 / 84 | 31 / 34 |
 | Atom | 15 / 15 | 7 / 8 |
 | Charge | 25 / 26 | 20 / 22 |

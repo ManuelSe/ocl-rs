@@ -60,12 +60,12 @@ field-only groups.
 | Identity | 101 | 15 | 55 | 15 | 2,722 / 4,584 | 2,131 / 3,872 |
 | Interface | 1,792 | 1 | 13 | 1 | 30 / 13,901 | 7 / 7,307 |
 | Math | 2,015 | 36 | 51 | 36 | 539 / 18,603 | 339 / 9,863 |
-| Mechanics | 289 | 81 | 208 | 76 | 1,736 / 2,919 | 843 / 2,233 |
+| Mechanics | 289 | 95 | 212 | 89 | 1,760 / 2,919 | 870 / 2,233 |
 | Models | 1,498 | 129 | 145 | 125 | 1,299 / 14,651 | 741 / 7,856 |
 | Reactions | 292 | 35 | 46 | 35 | 599 / 8,574 | 399 / 6,922 |
 | Search | 402 | 25 | 33 | 25 | 883 / 5,840 | 637 / 3,244 |
 | Shape | 425 | 68 | 200 | 62 | 1,665 / 3,389 | 479 / 1,133 |
-| Support | 1,222 | 20 | 74 | 20 | 640 / 10,015 | 202 / 4,396 |
+| Support | 1,222 | 20 | 76 | 20 | 694 / 10,015 | 236 / 4,396 |
 
 Two successive coverage runs differed by two mechanics lines and two
 branches. The table records the later run. Public entries and assertions

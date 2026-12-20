@@ -373,6 +373,22 @@ def domain_specs():
             "sourceToIsotopeIndex",
             "assertEquals(Double.parseDouble(row.group(3)), abundance);",
         ),
+        (
+            "forcefield/mmff/Electrostatic",
+            "-332.0716 * (distModel ? 2.0 : 1.0)",
+            "-332.0716 * (distModel ? 1.0 : 1.0)",
+            "ElectrostaticTest",
+            "bufferedPair",
+            "assertArrayEquals(want, gradient, 3e-13);",
+        ),
+        (
+            "forcefield/mmff/Electrostatic",
+            "length() < nonbondedCutoff",
+            "length() <= nonbondedCutoff",
+            "ElectrostaticTest",
+            "constructorAndCutoffs",
+            "assertEquals(cutoff > 5 ? 1 : 0, terms.size());",
+        ),
     ]
 
 

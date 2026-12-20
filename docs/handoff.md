@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [61 pinned findings](upstream-review.md),
+the domain matrix. Review the [62 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -39,9 +39,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 316 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 324 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Thirty-nine [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Forty-one [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -54,8 +54,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–245, including 26 merged through #214.
-  All 61 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–246, including 26 merged through #214.
+  All 62 discrepancies remain pending disposition on the unchanged pin.
+- [Paired conformer protocol](powered.md) prespecifies 8,192 seed blocks.
+  Keep the result open until both complete captures pass comparison.
+- [Electrostatics](electrostatics.md) checks 108 raw derivatives and 11
+  pair-selection graphs. The [MMFF scaling check](scale-gradient-audit.md)
+  isolates force-003. The comparison build passed all 323 portable tests.
 - [Descriptor initialization](publication-audit.md), [lookup checks](lookup-panel.md)
   and [headless drawing](draw-panel.md) add 12 methods. The submitted
   changes through PR 245 passed 315 portable methods with matching expectations.
@@ -100,9 +105,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 811 explicit public targets, 1,744 measured method or constructor entries,
-  98 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 146 inputs and the resource digest. Verify rejects 17 damaged
+- 825 explicit public targets, 1,750 measured method or constructor entries,
+  99 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 150 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -116,7 +121,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [f336ed0](https://github.com/ManuelSe/ocl-rs/actions/runs/50679804426)
   and [9568a38](https://github.com/ManuelSe/ocl-rs/actions/runs/50680146070).
   Eight hosted reports matched local bytes at 9568a38. The earlier
-  mechanics variation recurred at f336ed0. No signed scientific exceptions,
+  mechanics variation recurred at f336ed0. The stale input failure at 9216857 was fixed by
+  [e5f6cf2](https://github.com/ManuelSe/ocl-rs/actions/runs/50681283500).
+  All eight downloaded reports matched. No signed scientific exceptions,
   held-out release suite, comprehensive benchmark or Rust implementation.
 
 ## Next eligible work

@@ -122,3 +122,11 @@ The independent textual encoder must reject the bytes. Divide the
 relative isotope percentage by 100. The direct comparison to the
 source decimals must fail. The [lookup controls](lookup-panel.md)
 keep both changes separate.
+
+## Electrostatic selection and derivatives
+
+Omit the factor of two when differentiating the inverse squared
+buffered distance. Require failure on the accumulated gradient.
+Change the strict cutoff to inclusive. Require failure at 5 Å,
+separate from the neighboring binary64 inputs. See the
+[pair checks](electrostatics.md).
