@@ -618,5 +618,15 @@
     "evidence": "docs/bitvector-panel.md",
     "observed": "The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN.",
     "expected": "The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1."
+  },
+  {
+    "id": "descriptor-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PublicationAuditTest.firstReader",
+    "control": "PublicationAuditTest.initializedTables",
+    "evidence": "docs/publication-audit.md",
+    "observed": "A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws.",
+    "expected": "Separate encoders must decode 9 on both threads, including at first use."
   }
 ]

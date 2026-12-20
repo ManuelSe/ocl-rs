@@ -320,3 +320,17 @@ List missing dependency overlap transitively. Separate nonnegative
 count similarity from bit-set similarity and check rotation scale
 invariance against quaternion multiplication. See the [comparison
 build](upstream-review.md#transformation-and-bit-vector-replays).
+
+## 2026-12-20 · Table publication, lookups and raster evidence
+
+Use separate encoders and an unmodified two-thread watchpoint replay
+to check first-use visibility. Use an isolated class copy only for the
+deterministic regression. Check packed bytes independently before
+round trips. Distinguish peak-relative abundance from isotope fractions.
+Compare Java2D primitives within a host and pin the physical font by
+digest for the separate repeat. No font is bundled.
+
+The hosted check for 9216857 rejected a stale review index. Two locally
+verified comparator files were missing from that commit. Follow-up
+e5f6cf2 supplied both, with all 142 indexed input digests intact.
+Check the committed objects against the review index before pushing.

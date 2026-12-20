@@ -9,6 +9,12 @@
         "signatures": 52
       },
       {
+        "component": "com.actelion.research.chem.descriptor.DescriptorEncoder",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 18
+      },
+      {
         "component": "com.actelion.research.calc.SingularValueDecomposition",
         "dependencies": 2,
         "dependenciesMissingOverlap": 2,
@@ -17,55 +23,67 @@
       {
         "component": "com.actelion.research.chem.AtomTypeList",
         "dependencies": 81,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 11
+      },
+      {
+        "component": "com.actelion.research.chem.IsotopeHelper",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.MolecularFormula",
         "dependencies": 17,
-        "dependenciesMissingOverlap": 16,
+        "dependenciesMissingOverlap": 14,
         "signatures": 5
       },
       {
         "component": "com.actelion.research.chem.alignment3d.KabschAlignment",
         "dependencies": 30,
-        "dependenciesMissingOverlap": 28,
+        "dependenciesMissingOverlap": 27,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.conf.BondAngleSet",
         "dependencies": 22,
-        "dependenciesMissingOverlap": 21,
+        "dependenciesMissingOverlap": 20,
         "signatures": 3
       },
       {
         "component": "com.actelion.research.chem.conf.SymmetryCorrectedRMSDCalculator",
         "dependencies": 23,
-        "dependenciesMissingOverlap": 22,
+        "dependenciesMissingOverlap": 21,
         "signatures": 2
       },
       {
         "component": "com.actelion.research.chem.docking.scoring.plp.PLPTerm",
         "dependencies": 21,
-        "dependenciesMissingOverlap": 20,
+        "dependenciesMissingOverlap": 19,
         "signatures": 2
       },
       {
         "component": "com.actelion.research.chem.io.pdb.parser.ProteinSynthesizer",
         "dependencies": 37,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 3
+      },
+      {
+        "component": "com.actelion.research.chem.prediction.ParameterizedStringList",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 5
       },
       {
         "component": "com.actelion.research.chem.prediction.DruglikenessPredictorWithIndex",
         "dependencies": 51,
-        "dependenciesMissingOverlap": 50,
+        "dependenciesMissingOverlap": 49,
         "signatures": 2
       }
     ],
     "total": 748,
-    "withCalls": 97,
-    "withEntries": 155,
+    "withCalls": 98,
+    "withEntries": 156,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -93,13 +111,13 @@
       "public": 657
     },
     "depiction": {
-      "both": 6,
-      "branch": 398,
+      "both": 10,
+      "branch": 476,
       "branchTotal": 1513,
       "declarations": 201,
-      "entered": 30,
-      "explicit": 6,
-      "line": 816,
+      "entered": 32,
+      "explicit": 10,
+      "line": 965,
       "lineTotal": 2450,
       "public": 143
     },
@@ -126,13 +144,13 @@
       "public": 614
     },
     "graph": {
-      "both": 145,
-      "branch": 2716,
+      "both": 148,
+      "branch": 2755,
       "branchTotal": 7611,
       "declarations": 880,
-      "entered": 287,
-      "explicit": 145,
-      "line": 3244,
+      "entered": 293,
+      "explicit": 148,
+      "line": 3294,
       "lineTotal": 8400,
       "public": 575
     },
@@ -171,23 +189,23 @@
     },
     "mechanics": {
       "both": 76,
-      "branch": 845,
+      "branch": 843,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 208,
       "explicit": 81,
-      "line": 1738,
+      "line": 1736,
       "lineTotal": 2919,
       "public": 289
     },
     "models": {
-      "both": 112,
-      "branch": 721,
+      "both": 125,
+      "branch": 741,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 139,
-      "explicit": 116,
-      "line": 1283,
+      "entered": 145,
+      "explicit": 129,
+      "line": 1299,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -236,10 +254,10 @@
       "public": 1222
     }
   },
-  "inventory": "58d8e3642231451d8d1f1161ad37c5a906ebc5431cc601acf9929c4b19b29ffb",
+  "inventory": "dd81bfc55b0981ee25396f42c90845373215a976a1c30b6a47f4bed8c33d85c7",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "f52b78343cead9b83e25e81b15ea3e3c4318b8b8a13ea9ed406536c9b7e26547",
+  "records": "82c76671fa68d99990162e0d7343332d4713fa6e63edbb6c01c0ec93c6d16a8c",
   "status": "pending-independent-review",
-  "tests": "0ae90338196366ff8b4c3deef75c779a87718ed5b1f74177c8322d2141205728"
+  "tests": "22757374d080a94234ecd2c49de1157b8ebee306da274a04d629f66a69e3dcad"
 }

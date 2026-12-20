@@ -58,15 +58,15 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        362,
+        437,
         1086
       ],
       "LINE": [
-        631,
+        769,
         1551
       ],
       "METHOD": [
-        53,
+        57,
         88
       ]
     },
@@ -142,29 +142,29 @@
     },
     "com.actelion.research.chem.Depictor2D": {
       "BRANCH": [
-        14,
+        17,
         26
       ],
       "LINE": [
-        43,
+        54,
         67
       ],
       "METHOD": [
-        11,
+        13,
         15
       ]
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1141,
+        1168,
         2043
       ],
       "LINE": [
-        1231,
+        1265,
         1911
       ],
       "METHOD": [
-        108,
+        109,
         142
       ]
     },
@@ -208,15 +208,15 @@
     },
     "com.actelion.research.chem.IsotopeHelper": {
       "BRANCH": [
-        4,
+        10,
         10
       ],
       "LINE": [
-        6,
+        16,
         16
       ],
       "METHOD": [
-        2,
+        5,
         5
       ]
     },
@@ -320,15 +320,15 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        282,
+        288,
         400
       ],
       "LINE": [
-        339,
+        345,
         435
       ],
       "METHOD": [
-        28,
+        30,
         37
       ]
     },
@@ -564,16 +564,30 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {
       "BRANCH": [
-        114,
+        119,
         128
       ],
       "LINE": [
-        267,
+        270,
         276
       ],
       "METHOD": [
-        29,
+        30,
         30
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerFunctionalGroups": {
+      "BRANCH": [
+        15,
+        52
+      ],
+      "LINE": [
+        13,
+        58
+      ],
+      "METHOD": [
+        6,
+        13
       ]
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerIntVector": {

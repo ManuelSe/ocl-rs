@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [60 pinned findings](upstream-review.md),
+the domain matrix. Review the [61 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -39,9 +39,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 304 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 316 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Thirty-seven [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Thirty-nine [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -54,8 +54,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–241, including 26 merged through #214.
-  All 60 discrepancies remain pending disposition on the unchanged pin.
+  The local watcher tracks PRs 188–245, including 26 merged through #214.
+  All 61 discrepancies remain pending disposition on the unchanged pin.
+- [Descriptor initialization](publication-audit.md), [lookup checks](lookup-panel.md)
+  and [headless drawing](draw-panel.md) add 12 methods. The submitted
+  changes through PR 245 passed 315 portable methods with matching expectations.
 - [Transformation sequences](transform-panel.md) and [bit vectors](bitvector-panel.md)
   add five findings. The [combined replay](upstream-review.md#transformation-and-bit-vector-replays)
   passed all 303 portable tests with corrected expectations.
@@ -97,9 +100,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 791 explicit public targets, 1,730 measured method or constructor entries,
-  97 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 142 inputs and the resource digest. Verify rejects 17 damaged
+- 811 explicit public targets, 1,744 measured method or constructor entries,
+  98 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 146 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
-**Rust CLOSED.** 60 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 61 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -37,6 +37,9 @@
 | [Conformers and MMFF94](numerical.md) | 3 tests, historical BCP replay, all seven term families | Broader parameters, distributions and geometric thresholds |
 | [Docking](docking.md) | 3 tests, pair scores, PLP derivatives and RMSD | Stochastic search, ranking and enrichment |
 | [Depiction](depiction.md) | 5 tests, SVG and headless raster | depiction-001, pinned font image review |
+| [Headless drawing](draw-panel.md) | 21 Java2D images, label and wedge ink, pixel translations and alpha | Independent image review |
+| [Descriptor startup](publication-audit.md) | Two-thread watchpoint and isolated reader | descriptor-004 |
+| [Wire format and lookup](lookup-panel.md) | Pair widths, run compression and 2,922 nuclide rows | Table vintage and malformed input |
 | [Substructure](substructure-audit.md) | 11 tests, embedding orbits, search reuse, exclusion and mixed stereo | substructure-001 and substructure-003 |
 | [CIP priority](cip-audit.md) | 10 tests, isotope labels, pseudoasymmetric centers, E/Z and mixed ESR | cip-001 and cip-002, Rule 4b |
 | [Standardization](standardization-audit.md) | 12 tests for ionic fragments, hydrogen removal, protonation and charge sums | standardization-001 through standardization-003 |
@@ -50,7 +53,7 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 304 JUnit methods include eight Bootstrap tests. Additional shared data
+The 316 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -59,7 +62,7 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Thirty-one domain mutants](../reports/domain-mutations.json) cover torsion,
+[Thirty-three domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
 properties, conformer geometry, flexible optimization and catalyst channels. Each [targeted check](mutations.md) requires a passing
@@ -69,26 +72,26 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 155 groups with
-at least one measured entry. Ten have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 156 groups with
+at least one measured entry. Thirteen have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
-Coordinates is the only one of the ten without a prerequisite missing
+Coordinates, DescriptorEncoder, IsotopeHelper and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 791 of 13,582 public
-declarations, leaving 12,791 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 811 of 13,582 public
+declarations, leaving 12,771 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 97
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 98
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,730 were entered](../reports/reach.json)
-(16.8%), 791 were explicitly called (7.7%) and 772 were both entered and explicitly called. 19 targets without a measured entry
+Of 10,268 public methods and constructors, [1,744 were entered](../reports/reach.json)
+(17.0%), 811 were explicitly called (7.9%) and 792 were both entered and explicitly called. 19 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -99,21 +102,22 @@ is made from internal execution.
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
+| LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
 | SingularValueDecomposition | 249 / 279 | 182 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
-| AbstractDepictor | 631 / 1551 | 362 / 1086 |
+| AbstractDepictor | 769 / 1551 | 437 / 1086 |
 | AtomFunctionAnalyzer | 149 / 354 | 140 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
 | Canonizer | 1897 / 2388 | 1561 / 2220 |
 | Coordinates | 183 / 190 | 69 / 78 |
-| Depictor2D | 43 / 67 | 14 / 26 |
-| ExtendedMolecule | 1231 / 1911 | 1141 / 2043 |
+| Depictor2D | 54 / 67 | 17 / 26 |
+| ExtendedMolecule | 1265 / 1911 | 1168 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 374 / 1231 | 231 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
-| IsotopeHelper | 6 / 16 | 4 / 10 |
+| IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
 | Molecule | 803 / 1667 | 527 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
@@ -121,7 +125,7 @@ is made from internal execution.
 | MolfileCreator | 180 / 360 | 130 / 291 |
 | MolfileParser | 451 / 793 | 248 / 586 |
 | MolfileV3Creator | 201 / 315 | 139 / 259 |
-| RingCollection | 339 / 435 | 282 / 400 |
+| RingCollection | 345 / 435 | 288 / 400 |
 | SSSearcher | 743 / 899 | 562 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
@@ -139,7 +143,8 @@ is made from internal execution.
 | BondRotationHelper | 116 / 206 | 54 / 126 |
 | Conformer | 96 / 121 | 34 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| DescriptorEncoder | 267 / 276 | 114 / 128 |
+| DescriptorEncoder | 270 / 276 | 119 / 128 |
+| DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
 | DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |

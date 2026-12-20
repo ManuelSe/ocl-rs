@@ -63,7 +63,8 @@
     "transform-002",
     "transform-003",
     "bit-index-001",
-    "similarity-001"
+    "similarity-001",
+    "descriptor-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

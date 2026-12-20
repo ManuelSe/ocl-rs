@@ -114,3 +114,11 @@ then fails the four-point test. Separately omit the MMFF donor–acceptor
 depth multiplier. The mixed oxygen–hydrogen pair must fail at the
 predicted well depth. See [geometry](coordinates.md) and
 [force-field parameters](mmff-panel.md).
+
+## Descriptor headers and isotope units
+
+Replace the ID width in the encoded pair header with the count width.
+The independent textual encoder must reject the bytes. Divide the
+relative isotope percentage by 100. The direct comparison to the
+source decimals must fail. The [lookup controls](lookup-panel.md)
+keep both changes separate.

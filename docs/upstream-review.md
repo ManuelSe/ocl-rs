@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-20
 
-All [60 characterizations](../validation/deviations/open.json) remain
+All [61 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -62,11 +62,12 @@ be reviewed when its result changes.
 | linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · [PR 237](https://github.com/Actelion/openchemlib/pull/237) open |
 | formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · [PR 239](https://github.com/Actelion/openchemlib/pull/239) open |
 | formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · [PR 238](https://github.com/Actelion/openchemlib/pull/238) open |
-| transform-001 | Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode(). All three standalone transformations should decode and re-encode unchanged. | [Controls](transform-panel.md) · local review |
-| transform-002 | An empty sequence is encoded as a single closing brace. A subsequent translation in a nested sequence is lost on decoding. An empty sequence should encode as {} and leave subsequent operations intact. | [Controls](transform-panel.md) · local review |
-| transform-003 | A sequence constructed from quaternion (2,0,0,0) divides coordinates by four. The quarter turn (1,0,0,1) also changes direction incorrectly. Nonzero scalar multiples of a unit rotor should preserve the same rotation, as before 4ddba5af. | [Controls](transform-panel.md) · local review |
+| transform-001 | Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode(). All three standalone transformations should decode and re-encode unchanged. | [Controls](transform-panel.md) · [PR 244](https://github.com/Actelion/openchemlib/pull/244) open |
+| transform-002 | An empty sequence is encoded as a single closing brace. A subsequent translation in a nested sequence is lost on decoding. An empty sequence should encode as {} and leave subsequent operations intact. | [Controls](transform-panel.md) · [PR 243](https://github.com/Actelion/openchemlib/pull/243) open |
+| transform-003 | A sequence constructed from quaternion (2,0,0,0) divides coordinates by four. The quarter turn (1,0,0,1) also changes direction incorrectly. Nonzero scalar multiples of a unit rotor should preserve the same rotation, as before 4ddba5af. | [Controls](transform-panel.md) · [PR 242](https://github.com/Actelion/openchemlib/pull/242) open |
 | bit-index-001 | BitUtils and IntVec both accept negative bit indices. Writing to −1 changes bit 31, and reading −32 throws. Reject negative offsets before indexing, including −1 and Integer.MIN_VALUE. | [Controls](bitvector-panel.md) · [PR 240](https://github.com/Actelion/openchemlib/pull/240) open |
 | similarity-001 | The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN. The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1. | [Controls](bitvector-panel.md) · [PR 241](https://github.com/Actelion/openchemlib/pull/241) open |
+| descriptor-004 | A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws. Separate encoders must decode 9 on both threads, including at first use. | [Controls](publication-audit.md) · [PR 245](https://github.com/Actelion/openchemlib/pull/245) open |
 
 ## Documentation only
 
@@ -199,7 +200,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–241 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–245 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
@@ -269,3 +270,16 @@ inputs only. The five changes together yielded zero disagreements,
 with maximum rotation error 2.67e−15 or less. Counts are secondary to
 the minimal regression witnesses. They do not identify every failing
 input and cannot establish equivalence on their own.
+
+## Concurrent decoding
+
+The [first-use watchpoint](publication-audit.md) reproduced a null second
+lookup table on three original builds. The submitted changes through
+PR 245 compiled together. Local JAR SHA-256 was
+`d5d7e4acc7b1f7238a943ae966e90d7adef6d848642ee17db2385977cdc386ab`.
+With corrected expectations all 315 portable tests passed. All 52 state
+sequences and 36 pilot cases still matched. The first 38 approvals from
+the app matched their reviewed commits, titles and descriptions.
+
+PRs 240–244 passed their hosted builds. The [Java 17 job on PR 245](https://github.com/Actelion/openchemlib/actions/runs/50681430297)
+received HTTP 429 from Maven Central for JavaFX before compilation.

@@ -186,6 +186,18 @@
       "mutated": "d0e4bb7cf005216618de505ad93ac58167b831767b82e1d79da5ac1a968e1813",
       "owner": "forcefield/mmff/VanDerWaals",
       "test": "MmffPanelTest.waterPairAtBufferedRadius"
+    },
+    {
+      "assertion": "assertArrayEquals(expected.getBytes(US_ASCII), codec.encodePairs(pairs));",
+      "mutated": "51f049ad3842366c1264905a8e24a3f825a975d1232fc644318478879052c585",
+      "owner": "descriptor/DescriptorEncoder",
+      "test": "CodecPanelTest.pairHeader"
+    },
+    {
+      "assertion": "assertEquals(Double.parseDouble(row.group(3)), abundance);",
+      "mutated": "136ca1ee5f1de538349b1032fa4318955d6794080f40069eac15249847ed3031",
+      "owner": "IsotopeHelper",
+      "test": "LookupPanelTest.sourceToIsotopeIndex"
     }
   ]
 }

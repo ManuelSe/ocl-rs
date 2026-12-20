@@ -192,6 +192,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "descriptor.DescriptorHandlerFunctionalGroups".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -285,8 +291,9 @@ def check_tests(cases):
             "transform-003",
             "bit-index-001",
             "similarity-001",
+            "descriptor-004",
         }
-        and len(deviations) == len(gate["unresolved"]) == 60,
+        and len(deviations) == len(gate["unresolved"]) == 61,
         "review discrepancy registry",
     )
     for d in deviations:

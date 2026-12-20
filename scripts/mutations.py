@@ -357,6 +357,22 @@ def domain_specs():
             "waterPairAtBufferedRadius",
             "assertEquals(depth[n], pair.well_depth, 1e-14);",
         ),
+        (
+            "descriptor/DescriptorEncoder",
+            "encodeBits(idBits, PAIR_BITS);",
+            "encodeBits(countBits, PAIR_BITS);",
+            "CodecPanelTest",
+            "pairHeader",
+            "assertArrayEquals(expected.getBytes(US_ASCII), codec.encodePairs(pairs));",
+        ),
+        (
+            "IsotopeHelper",
+            "return sIsotope[atomicNo][i].percentage;",
+            "return sIsotope[atomicNo][i].percentage / 100.0;",
+            "LookupPanelTest",
+            "sourceToIsotopeIndex",
+            "assertEquals(Double.parseDouble(row.group(3)), abundance);",
+        ),
     ]
 
 
