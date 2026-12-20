@@ -54,7 +54,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–231, including 26 merged through #214.
+  The local watcher tracks PRs 188–232, including 26 merged through #214.
   All 55 discrepancies remain pending disposition on the unchanged pin.
 - [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
   [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)

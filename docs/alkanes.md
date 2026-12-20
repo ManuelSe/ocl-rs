@@ -81,3 +81,17 @@ parent and choosing a terminal root on a four-carbon chain all failed
 after the input digest was recomputed. Profile totals alone cannot rule
 out offsetting errors within a degree class. Retain the distinct tree
 codes and the independent size counts.
+
+### Independent toolkit spot check
+
+A local diagnostic used RDKit 2025.09.3 on 9,466 distinct structures.
+Start Python's random.Random at seed 20261220. For each carbon count
+in ascending order, sample without replacement up to 1,000 global row
+ordinals from that size's range. Include the smaller sizes in the random
+draws even when every record is selected. Use the parent lists directly
+to construct neutral carbon atoms and single bonds in an RDKit RWMol
+and sanitize. In a second path, decode each Java IDCode without coordinate
+invention and use IsomericSmilesCreator to export SMILES. Parse that text
+with RDKit. Canonical RDKit SMILES and CalcMolFormula matched on both
+paths for all sampled inputs. This diagnostic used development data.
+It is outside the regular CI and release evidence.
