@@ -49,27 +49,48 @@ comparison also exercises dot and question-mark placeholders via
 AtomRecord. No occupancy maximization, other alternate-selection policy
 or full mmCIF compliance is implied.
 
-**pdb-003 · cysteineTemplate / templateControl.** Cysteine is present
-in the template array but registered as Cys. Lookup lowercases its key.
-CYS, Cys and cys therefore all return null. All other 19 standard codes
-resolve and an unknown code returns null. With the key corrected, the
-template has seven heavy atoms including one sulfur. Downstream effects
-on disulfide handling require further review.
+**pdb-003 · cysteineTemplate / templateControl.** Cysteine is registered
+as Cys. Lookup lowercases its key, so CYS, Cys and cys all return null.
+All other 19 standard codes resolve and an unknown code returns null.
+Geometry fallback leaves Cys–Gly and Gly–Cys–Gly without the single
+bond from the cysteine carbonyl to the next nitrogen at 1.33 Å.
+
+Changing only the key exposed a second problem. The template refers to
+sulfur as SC instead of SG. In a pair of cysteines, both sulfurs and
+the disulfide disappeared. The comparison now supplies SG and OXT labels
+without changing the template topology. For internal cysteine, no OXT
+is present to delete. The comparison permits coupling at a same-chain
+backbone C with only CA and a double-bonded oxygen attached, subject to
+the existing C–N distance test.
+
+The two-cysteine control checks sulfur serials, coordinates and bonds.
+At 2.03 Å the 14 atoms have 13 bonds including a single S–S bond. At
+3 and 6 Å only the 12 intra-residue bonds remain. Other controls cover
+Gly–Cys, chain changes, TER breaks and the OG position in serine.
+The pdb-001 comparison preserves nonterminal glycine coupling. When a
+terminal glycine has no OXT record, the existing duplicate O placeholder
+and serial persist. The noOxtCompatibility check records that behavior
+without treating it as a scientific expectation.
+
+**pdb-004 · ligandOnly / ligandInput.** Both PDBFileParser and ModelParser
+accept an initial HETATM. StructureAssembler describes ligand grouping
+by connectivity without requiring a protein. Its caller PDBFileEntry
+checks for a missing protein before assigning a name. Despite this,
+extractMols throws NoSuchElementException on an empty protein fragment
+reduction. The comparison skips protein building for an empty residue
+map. Tests cover methanol with and without water, both extraction
+overloads, water alone and a protein-containing control.
 
 ## Evidence and limits
 
-On pin 8b796f0e and clean snapshot 2d39ecf3, the ten methods passed with
-no skips, explicitly reproducing the three discrepancies. A separate
-local copy required correct outcomes. It passed seven methods on each
-unmodified JAR, eight with each individual fix and ten with all three.
-Only the corresponding regression changed for each individual fix.
-The comparison used JUnit Platform with the changed classes compiled
-separately ahead of each JAR. Snapshot SHA-256 was
+On pin 8b796f0e and clean snapshot 2d39ecf3, all 18 methods passed with
+no skips, explicitly reproducing four discrepancies. A separate local copy
+required correct outcomes. It passed 14 methods on each unmodified JAR,
+15 with each individual fix, 16 with pdb-001 and pdb-003 together and 18
+with all four fixes. Only the corresponding regression changed for each
+individual fix. The comparison used JUnit Platform with the changed classes
+compiled separately ahead of each JAR. Snapshot SHA-256 was
 `a7e5a3e6b892b1958384072eb8ee9dacaa92b258d3f3a56c124f1a079c7ece73`.
 
-A separate exploratory probe with only the methanol HETATM and CONECT
-records read both atoms but raised NoSuchElementException during
-extractMols on both builds. StructureAssembler.buildProtein reduces an
-empty residue list. The intended contract for files without a protein
-needs separate investigation. Multi-model ensembles, covalent ligand
-detachment, real coordinate corpora and placement energies remain open.
+Multi-model ensembles, covalent ligand detachment, real coordinate corpora
+and placement energies remain open.

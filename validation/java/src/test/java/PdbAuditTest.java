@@ -258,7 +258,8 @@ class PdbAuditTest {
   }
 
   @Test
-  void cysteineTemplate() {
+  void cysteineTemplate() throws Exception {
+    cysteinePeptide();
     // pdb-003. The Cys key cannot be found by lowercase lookup.
     for (String label : List.of("CYS", "Cys", "cys")) {
       var t = AminoAcids.getStructure(label);
@@ -303,5 +304,212 @@ class PdbAuditTest {
     assertEquals(2, m.getAllAtoms());
     assertEquals(6, m.getAtomicNo(serial(m, 7)));
     assertEquals(8, m.getAtomicNo(serial(m, 8)));
+  }
+
+  private static String cys(int base, double gap, boolean terminal, boolean oxt) {
+    StringBuilder s = new StringBuilder();
+    String chain = base == 0 ? "A" : "B";
+    String[] names = {" N  ", " CA ", " CB ", " SG ", " C  ", " O  ", " OXT"};
+    double[][] xyz = {
+      {-2.58, -3.22, 1.14},
+      {-1.80, -2.65, .08},
+      {-1.80, -1.13, .08},
+      {0, -1.13, .08},
+      {-2.4, -3.24, -1.18},
+      {-1.65, -3.6, -2.08},
+      {-3.65, -3.34, -1.26}
+    };
+    for (int i = 0; i < (oxt ? 7 : 6); i++) {
+      double x = xyz[i][0], y = xyz[i][1], z = xyz[i][2];
+      // Half-turn around Z and translation keep the same handedness in chain B.
+      if (base > 0) {
+        x = gap - x;
+        y = -2.26 - y;
+      }
+      s.append(
+          line(
+              false,
+              base + i + 1,
+              names[i],
+              "",
+              "CYS",
+              chain,
+              1,
+              "",
+              x,
+              y,
+              z,
+              1,
+              names[i].trim().substring(0, 1)));
+    }
+    if (terminal)
+      s.append(String.format(Locale.ROOT, "TER   %5d      CYS %s   1\n", base + 8, chain));
+    return s.toString();
+  }
+
+  private static Molecule3D protein(String fragment) throws Exception {
+    var m = read(fragment).extractMols().get(PROTEIN_GROUP).get(0);
+    m.ensureHelperArrays(Molecule3D.cHelperNeighbours);
+    return m;
+  }
+
+  private static void checkCys(Molecule3D m, int base, double x, boolean oxt) {
+    int sulfur = serial(m, base + 4);
+    assertEquals("CYS", m.getAtomAmino(sulfur));
+    assertEquals(base == 0 ? "A" : "B", m.getAtomChainId(sulfur));
+    assertEquals(16, m.getAtomicNo(sulfur));
+    assertEquals("SG", m.getAtomName(sulfur));
+    assertEquals(x, m.getAtomX(sulfur));
+    assertEquals(1.13, m.getAtomY(sulfur));
+    assertEquals(-.08, m.getAtomZ(sulfur));
+    for (int[] edge :
+        new int[][] {{1, 2, 1}, {2, 3, 1}, {3, 4, 1}, {2, 5, 1}, {5, 6, 2}, {5, 7, 1}}) {
+      if (edge[1] == 7 && !oxt) continue;
+      int b = m.getBond(serial(m, base + edge[0]), serial(m, base + edge[1]));
+      assertTrue(b >= 0);
+      assertEquals(edge[2], m.getBondOrder(b));
+    }
+    assertEquals("O", m.getAtomName(serial(m, base + 6)));
+    if (oxt) assertEquals("OXT", m.getAtomName(serial(m, base + 7)));
+  }
+
+  @Test
+  void cysteineSideChain() throws Exception {
+    for (boolean oxt : new boolean[] {false, true}) {
+      var m = protein(cys(0, 0, true, oxt));
+      assertEquals(oxt ? 7 : 6, m.getAllAtoms());
+      assertEquals(oxt ? 6 : 5, m.getAllBonds());
+      checkCys(m, 0, 0.0, oxt);
+    }
+  }
+
+  @Test
+  void disulfide() throws Exception {
+    for (double gap : new double[] {2.03, 3.0, 6.0}) {
+      String input = cys(0, 0, true, true) + cys(10, gap, true, true);
+      var m = protein(input);
+      assertEquals(14, m.getAllAtoms());
+      checkCys(m, 0, 0, true);
+      checkCys(m, 10, gap, true);
+      int bridge = m.getBond(serial(m, 4), serial(m, 14));
+      if (gap == 2.03) {
+        assertEquals(13, m.getAllBonds());
+        assertTrue(bridge >= 0);
+        assertEquals(1, m.getBondOrder(bridge));
+      } else {
+        assertEquals(12, m.getAllBonds());
+        assertEquals(-1, bridge);
+      }
+    }
+  }
+
+  private static String glyAfterCys(String chain) {
+    return line(false, 11, " N  ", "", "GLY", chain, 2, "", -3.73, -3.24, -1.18, 1, "N")
+        + line(false, 12, " CA ", "", "GLY", chain, 2, "", -4.40, -4.52, -1.18, 1, "C")
+        + line(false, 13, " C  ", "", "GLY", chain, 2, "", -5.90, -4.39, -1.18, 1, "C")
+        + line(false, 14, " O  ", "", "GLY", chain, 2, "", -6.40, -3.24, -1.18, 1, "O")
+        + line(false, 15, " OXT", "", "GLY", chain, 2, "", -6.65, -5.37, -1.18, 1, "O")
+        + "TER      16      GLY "
+        + chain
+        + "   2\n";
+  }
+
+  @Test
+  void chainBreaks() throws Exception {
+    for (String input :
+        List.of(
+            cys(0, 0, true, false) + glyAfterCys("A"),
+            cys(0, 0, false, false) + glyAfterCys("B"),
+            cys(0, 0, true, false) + glyAfterCys("B"))) {
+      var m = protein(input);
+      assertEquals(-1, m.getBond(serial(m, 5), serial(m, 11)));
+      assertEquals(9, m.getAllBonds());
+      checkCys(m, 0, 0, false);
+    }
+  }
+
+  private static void cysteinePeptide() throws Exception {
+    for (boolean tripeptide : new boolean[] {false, true}) {
+      var m =
+          protein((tripeptide ? precedingGly() : "") + cys(0, 0, false, false) + glyAfterCys("A"));
+      assertEquals(tripeptide ? 15 : 11, m.getAllAtoms());
+      if (tripeptide) assertEquals(1, m.getBondOrder(m.getBond(serial(m, 103), serial(m, 1))));
+      checkCys(m, 0, 0, false);
+      int link = m.getBond(serial(m, 5), serial(m, 11));
+      assertEquals(-1, link);
+      assertEquals(tripeptide ? 13 : 9, m.getAllBonds());
+    }
+  }
+
+  @Test
+  void noOxtCompatibility() throws Exception {
+    // Existing glycine template duplicates O as a placeholder before coupling.
+    String input =
+        gly().substring(0, gly().indexOf("ATOM      5")) + "TER       5      GLY A   7\n";
+    var m = protein(input);
+    assertEquals(5, m.getAllAtoms());
+    assertEquals(4, m.getAllBonds());
+    int copies = 0;
+    for (int i = 0; i < m.getAllAtoms(); i++) if (m.getAtomSequence(i) == 4) copies++;
+    assertEquals(2, copies);
+  }
+
+  @Test
+  void ligandInput() throws Exception {
+    var e = read(ligand(false) + bonds());
+    assertEquals(2, e.getAtomRecords().size());
+    assertTrue(e.getAtomRecords().stream().allMatch(AtomRecord::isHetAtom));
+    assertEquals("MOH", e.getAtomRecords().get(0).getResName());
+    methanol(read(gly() + ligand(false) + bonds()).extractMols().get(LIGAND_GROUP).get(0));
+  }
+
+  @Test
+  void ligandOnly() throws Exception {
+    // pdb-004. Already parsed ligand records should not require an unrelated protein.
+    for (boolean water : new boolean[] {false, true}) {
+      String input = ligand(false) + (water ? solvent() : "") + bonds();
+      var e = read(input);
+      assertThrows(NoSuchElementException.class, () -> e.extractMols());
+      assertThrows(NoSuchElementException.class, () -> e.extractMols(true, false));
+    }
+    var waterOnly = read(solvent());
+    assertThrows(NoSuchElementException.class, () -> waterOnly.extractMols());
+  }
+
+  private static String precedingGly() {
+    return line(false, 101, " N  ", "", "GLY", "A", 0, "", -2.58, -6.69, 2.71, 1, "N")
+        + line(false, 102, " CA ", "", "GLY", "A", 0, "", -2.58, -5.24, 2.48, 1, "C")
+        + line(false, 103, " C  ", "", "GLY", "A", 0, "", -2.58, -4.55, 1.14, 1, "C")
+        + line(false, 104, " O  ", "", "GLY", "A", 0, "", -2.58, -5.00, 0.02, 1, "O");
+  }
+
+  @Test
+  void glycineToCysteine() throws Exception {
+    var m = protein(precedingGly() + cys(0, 0, true, true));
+    assertEquals(11, m.getAllAtoms());
+    assertEquals(10, m.getAllBonds());
+    checkCys(m, 0, 0, true);
+    assertEquals(1, m.getBondOrder(m.getBond(serial(m, 103), serial(m, 1))));
+    assertEquals(2, m.getBondOrder(m.getBond(serial(m, 103), serial(m, 104))));
+  }
+
+  @Test
+  void sideChainOxygen() throws Exception {
+    String backbone = gly().substring(0, gly().indexOf("TER")).replace("GLY", "SER");
+    var m =
+        protein(
+            backbone
+                + line(false, 6, " CB ", "", "SER", "A", 7, "", 1.9, -.7, 2.28, 1, "C")
+                + line(false, 7, " OG ", "", "SER", "A", 7, "", 3.3, -.6, 2.58, 1, "O")
+                + "TER       8      SER A   7\n");
+    int oxygen = serial(m, 7);
+    assertEquals("OG", m.getAtomName(oxygen));
+    assertEquals(8, m.getAtomicNo(oxygen));
+    assertEquals(3.3, m.getAtomX(oxygen));
+    assertEquals(.6, m.getAtomY(oxygen));
+    assertEquals(-2.58, m.getAtomZ(oxygen));
+    assertEquals(1, m.getBondOrder(m.getBond(serial(m, 6), oxygen)));
+    assertEquals(7, m.getAllAtoms());
+    assertEquals(6, m.getAllBonds());
   }
 }
