@@ -66,3 +66,6 @@ The Maven argument above avoids changing toolchain identification.
 The integrated run at 735296d passed all 325 tests with the same
 headless and physical font arguments. The historical regression and
 104-stream ensemble replay also passed on the same checkout.
+
+At a88a891 all 330 tests passed under OpenJDK 21 with the physical
+font. Both properties were verified in every Surefire suite report.

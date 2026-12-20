@@ -58,3 +58,14 @@ A separate challenge used 64 isolated class loaders and a barrier for
 round-tripped exactly with Java Random seed 4208. The public declarations
 reported by `javap -public` matched. Shared use of a single mutable encoder
 remains outside these tests.
+
+## Java 17 follow-up
+
+The hosted Java 17 job on [PR 245](https://github.com/Actelion/openchemlib/pull/245)
+received HTTP 429 while resolving JavaFX. On commit a2b9507c, the
+Maven wrapper built all 911 sources offline with cached dependencies
+using Ubuntu OpenJDK 17.0.21.1. Both corrected PublicationAuditTest
+methods passed under that runtime. The local JAR SHA-256 was
+`62f32f5e4bc1febadd7d8f6d47382db8332df6541fee086a4e870955d7415025`.
+This checks Java 17 compatibility independently of the hosted Zulu
+download path. The original CI failure remains on GitHub.

@@ -69,3 +69,37 @@ Of 24 comparisons, only the four constrained cases at 2,048 atoms and
 degree six split on the pin and 45b1a43f. All 24 matched on the patch
 and with the patched class loaded ahead of 45b1a43f. The committed
 witness retains the ring requirement with normal symmetry ranking.
+
+## Public IDCode path and helper settings
+
+In a separate local check, replace the explicit Canonizer in the fixture
+with two consecutive calls to `StereoMolecule.getIDCode()`. Compare the
+results for the two component orders using a fresh molecule each time.
+Before the first call, either request no helpers or call
+`ensureHelperArrays` with one of `cHelperNeighbours`, `cHelperRingsSimple`,
+`cHelperRings`, `cHelperParities`, `cHelperCIP`, `cHelperSymmetrySimple` or
+`cHelperSymmetryStereoHeterotopicity`. Keep SF₆, both atom counts and
+three choices of bond constraint (none, ring and non-ring).
+
+All 48 comparisons per build gave repeatable IDs within each input.
+The 16 constrained comparisons at 2,048 atoms split on both 8b796f0e
+and 45b1a43f, regardless of helper preparation. No other comparison
+split. All 48 matched on both the isolated patch and the combined
+comparison build. The source of the split is rank packing even when
+helper preparation is left to the public entry point.
+
+## Second boundary with maximum degree four
+
+Replace SF₆ by CF₄ and grow the same random chain to reach 8,191
+and 8,192 total atoms. Leave helper preparation to `getIDCode()`.
+Use the same three choices of bond constraint. At 8,191 atoms, the
+13-bit rank and four 36-bit fields occupy 157 bits, leaving 31 in
+the third word. With one extra atom the 14-bit rank and four 37-bit
+fields occupy 162 bits, leaving 36 in that word.
+
+The ring and non-ring cases both split at 8,192 atoms on 8b796f0e
+and 45b1a43f. The other four cases matched. All six matched on
+the patch. On all three builds `new IDCodeParser(false).getCompactMolecule(id)`
+preserved the atom and bond counts, fragment flag and count and value of
+bond constraints in each ordering. These artificial boundary cases do
+not estimate how often such queries occur.

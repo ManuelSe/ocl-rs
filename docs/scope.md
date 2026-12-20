@@ -79,3 +79,12 @@ XML was overwritten, so its precise line attribution remains uncertain.
 The [notification tests](force-field-events.md) now exercise both timer
 paths on every run. They leave the default interval of production instances
 unchanged. Continue to compare the raw counters across environments.
+
+At [02a6b78](https://github.com/ManuelSe/ocl-rs/actions/runs/50684539638)
+the two extra lines and branches were attributed to AbstractForceField
+in the downloaded class metrics. After the deterministic callback tests,
+the [a88a891 Java check](https://github.com/ManuelSe/ocl-rs/actions/runs/50684902099)
+reproduced the complete local metrics, scope, reach, API records,
+unentered signatures, JUnit inventory, both mutation reports and both
+corpus summaries byte for byte. The separate differential job encountered
+HTTP 429 during setup on its first attempt.

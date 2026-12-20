@@ -63,6 +63,8 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   496 of 3,969 width pairs. Exchanging two query fragments split one
   IDCode at 2,048 atoms. The corrected class passed the sweep and
   326 portable tests on the combined comparison build.
+  The same error was confirmed with eight helper settings and separately
+  on a four-neighbor query at 8,192 atoms.
 - [Paired conformer protocol](powered.md) prespecifies 8,192 seed blocks.
   Both passes matched on 32,768 first returns. All twelve intervals
   fell inside the specified margins. Thirteen corrupt controls failed.
