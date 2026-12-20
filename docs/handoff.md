@@ -77,8 +77,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 534 explicit public targets, 1,443 measured method or constructor entries,
   78 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 112 inputs and the resource digest. Verify rejects 17 damaged
-  evidence variants. An independent positive gate evaluator remains open.
+  binds 114 inputs and the resource digest. Verify rejects 17 damaged
+  evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
+  Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
   passed at ec8bc9b. The [subsequent workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50544335838)
   passed both the clean validation and differential jobs. Both also passed

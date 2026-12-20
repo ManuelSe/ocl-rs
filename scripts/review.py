@@ -57,7 +57,8 @@ def validate(index, current, suite, calls, gate, deviations):
     )
     require(
         digest(calls) == digest(read("inventory/test-api.json"))
-        and sha("inventory/test-api.json") == current["files"]["inventory"]["inventory/test-api.json"],
+        and sha("inventory/test-api.json")
+        == current["files"]["inventory"]["inventory/test-api.json"],
         "different method map",
     )
     expected = set(calls) - {"Runner.main", "StateTrace.main"}
@@ -121,7 +122,9 @@ def check():
         lambda a: a[5].pop(),
         lambda a: a[5][0].update(status="approved"),
         lambda a: a[2].update(jar="wrong"),
-        lambda a: a[2]["passed"].__setitem__(0, "WrongClass." + a[2]["passed"][0].split(".")[-1]),
+        lambda a: a[2]["passed"].__setitem__(
+            0, "WrongClass." + a[2]["passed"][0].split(".")[-1]
+        ),
         lambda a: a[2]["passed"].append(a[2]["passed"][0]),
         lambda a: a[3]["BridgeTest.unminimizedBridgeheads"].clear(),
         lambda a: a[5][0].update(control=a[5][0]["test"]),
@@ -137,7 +140,9 @@ def check():
         except ValueError:
             continue
         raise ValueError("review guard accepted damaged evidence")
-    print(f"Review inputs matched, {len(changes)} evidence controls rejected. Rust CLOSED.")
+    print(
+        f"Review inputs matched, {len(changes)} evidence controls rejected. Rust CLOSED."
+    )
 
 
 if __name__ == "__main__":

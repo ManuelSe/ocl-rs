@@ -203,3 +203,14 @@ pdb-005 together with the [template and chain controls](pdb-audit.md).
 The warmed [domain protocol](domain-benchmarks.md) now waits for JIT
 compilation and reports drift as well as fork spread. Correct results
 are mandatory in each sample. No timing threshold is a chemical criterion.
+
+## 2026-12-20 · Rehearsal of release checks
+
+Separate the [packet consistency exercise](release-checks.md) from real
+authorization. Negative tests regenerate digests after malformed changes.
+An independent challenge found that string membership could masquerade as
+a list of executed methods and a missing identifier could compare equal to
+another missing identifier. Enforce exact container types, complete role
+sets, canonical labels, valid digest shapes and distinct review identity.
+The production scope, scientific judgments and trusted reviewer binding
+remain unapproved.

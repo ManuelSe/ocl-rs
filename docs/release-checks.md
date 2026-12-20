@@ -1,0 +1,50 @@
+# Java release evidence checks
+
+The [live gate](../validation/gate.json) is closed. The project status
+and port commands do not accept a release packet. No reviewer identity,
+approval key or trust anchor is configured. Passing a regression check,
+merging a patch or approving a PR does not authorize a Rust implementation.
+
+## Checks available today
+
+Run `python3 scripts/project.py verify` on a prepared checkout. The
+[review index](../validation/review-inputs.json) binds the pin, resources
+and hashes of the validation, benchmark, inventory, contract, comparator
+and reference inputs. The [review checks](../scripts/review.py) compare
+test classes and method names, JAR identity, the attributed method map
+and the unresolved registry. They reject seventeen damaged variants.
+Java observations and scientific judgments remain separate.
+
+Run `python3 scripts/test_release.py` to rehearse the
+[consistency check](../scripts/release.py) with synthetic data. This also
+runs during verify. The exercise checks the following responsibilities.
+
+| Source | Required contents |
+|---|---|
+| Independent scope | Input digests, authors, required tests, operations and behavior witnesses, component classifications, domains, discrepancies and expected measurement inputs |
+| Executed runs | Identical bindings, complete named results, calls per test, successful replay, release corpus, stochastic, benchmark and CI measurements and per-domain line, branch and mutation evidence |
+| Candidate packet | Scope and run digests, classification reasons, a tested target per behavior, rationales for grouping, independent and boundary evidence, negative controls, bounded dispositions |
+| External review | Exact packet and scope digests, independent reviewer, review date, findings and decision. Its digest must be authenticated outside the packet. |
+
+The [fixtures](../scripts/test_release.py) exercise both direct and grouped
+operations. Some negative tests preserve a prior review and alter evidence.
+Others recompute every digest after the change. The second group tests the
+claims themselves, including contradictory or missing observations, invalid
+call maps, mislabeled witnesses and open discrepancies. The dummy digest
+produced by the fixture is used only in the rehearsal.
+
+## Before production use
+
+1. Reconcile unresolved inventory entries, compiled-only declarations,
+   resource lookups and deliberate scope exclusions. Derive the complete
+   behavior and witness requirements from reviewed source and case labels.
+2. Obtain immutable reports from actual runs, verify their contents and
+   recompute input and output digests. A well-formed hash alone says nothing
+   about the underlying scientific evidence or adequacy of a measurement.
+3. Have maintainers and independent reviewers evaluate the scope, generated
+   mappings, equivalence reasons, thresholds and bounded exceptions.
+   Establish how reviewer identities and the trusted review digest are
+   authenticated. Normalize identities at that boundary.
+4. Independently test the complete production path against missing, stale
+   and substituted evidence before connecting it to the port command.
+   Never derive trust from a value supplied by a candidate.

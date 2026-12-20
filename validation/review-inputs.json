@@ -18,13 +18,15 @@
       "scripts/metrics.py": "f99e1f397c551c7e93e524d6f7bf109f6b0c4f39a6c3d1ef61e0ccef8d761332",
       "scripts/mutations.py": "2fb10938436046680a61f4b41780d4e32c3be00bf3adf04ef82a239c9e8cbfbc",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
-      "scripts/nci_validation.py": "67ce6d1d77ca11aba4015233ba86c5e6407ce68ff84e9bb604a0ead37adb0d13",
-      "scripts/project.py": "18b922920b694da7936be5765f0f7142a616930a106bf66751bde746e9feb37a",
+      "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
+      "scripts/project.py": "287f72880a326607db8422aa07bbfd9559a008c9014779a688fb7ce42f679956",
+      "scripts/release.py": "c4666d7a5c9cd04a05581f5dc635f82c356d17a59ccdcc54df66d47147d9ed5d",
       "scripts/requirements.txt": "eeee65f69622878f48408f368aa5a70563a97cfcea0594116d957df6b5521929",
-      "scripts/review.py": "ae6038841d7aa2adf873049f9718fbdf80ba05b21dd1ed79aaf57f55b0704d9f",
+      "scripts/review.py": "3ef8c50110374191701ccb64da9ee2335372934d8356362465d49b8b7c6fbfa2",
       "scripts/scan.py": "e1ceb6f2bcf4bdea552b3848d114271671f4093b198bd4707f4b8e9adecf977d",
       "scripts/source.xml": "e4afd2c2c2f77a8456ef57d8dcd6abdc1a7192072f7e6f34b7d1f4c7ecb76eae",
-      "scripts/states.py": "3cfac06be11d4a20a2231598d181e0e60833fdd4bed3e58e6c7b26fbf3e53b97"
+      "scripts/states.py": "3cfac06be11d4a20a2231598d181e0e60833fdd4bed3e58e6c7b26fbf3e53b97",
+      "scripts/test_release.py": "5a1ee717e8de33bc6dffc2e7cf5d40bd04e3aa0b479ea0cf02662de11c486d74"
     },
     "contracts": {
       "contracts/README.md": "d3efd5b14b0c915a40190291cff9b7a2b23db4ce92db31b4f255b74df38d0c7d",
@@ -127,6 +129,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "8c4968cc27258bd1ad2a7998ecf6c7a9de42daf32ed08a779ac36ee364ab7a99",
+  "scope": "3ae18f3a60529de1cbbdf48feecd6c1f450d44f956f22a30992403687b8e35b2",
   "status": "pending-independent-review"
 }

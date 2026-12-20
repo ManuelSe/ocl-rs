@@ -1,0 +1,158 @@
+"""Check consistency of a release evidence packet. This module cannot authorize a port."""
+
+from datetime import date
+import re
+from common import require
+from review import digest
+
+
+def label(value):
+    require(
+        isinstance(value, str) and value.strip() == value and value,
+        "empty or padded label",
+    )
+
+
+def names(values, empty=False):
+    require(isinstance(values, list) and (empty or values), "invalid list")
+    for item in values:
+        label(item)
+    require(len(values) == len(set(values)), "duplicates")
+    return set(values)
+
+
+def fields(obj, expected):
+    require(
+        isinstance(obj, dict) and set(obj) == set(expected),
+        "unexpected or missing fields",
+    )
+
+
+def keys(obj, empty=False):
+    require(isinstance(obj, dict), "expected object")
+    return names(list(obj), empty)
+
+
+def check_packet(scope, runs, packet, review, trusted):
+    """Validate an externally authenticated review against independently supplied scope and runs.
+
+    The caller must obtain the trusted digest separately. No value read
+    from the packet or review supplies that trust. Production has no anchor.
+    """
+    require(trusted and digest(review) == trusted, "untrusted review")
+    fields(review, "decision reviewer date findings scope packet".split())
+    fields(
+        packet, "scope observations components operations domains dispositions".split()
+    )
+    fields(
+        scope,
+        "binding authors components signatures domains tests unknowns artifacts discrepancies".split(),
+    )
+    fields(runs, "binding passed skipped failed calls artifacts".split())
+    require(review["decision"] == "accepted", "pending review")
+    require(review["packet"] == digest(packet), "unreviewed packet revision")
+    require(review["scope"] == digest(scope) == packet["scope"], "different scope")
+    require(packet["observations"] == digest(runs), "different observations")
+    label(review["findings"])
+    label(review["reviewer"])
+    require(date.fromisoformat(review["date"]) <= date.today(), "future review")
+    authors = names(scope["authors"])
+    require(
+        review["reviewer"].casefold() not in {a.casefold() for a in authors},
+        "self review",
+    )
+    require(scope["unknowns"] == [], "unclassified inventory")
+
+    binding = scope["binding"]
+    fields(binding, "pin jar resources corpus tests comparators inventory".split())
+    for role, value in binding.items():
+        size = 40 if role == "pin" else 64
+        require(re.fullmatch(r"[0-9a-f]{%d}" % size, value), "invalid " + role)
+    require(runs["binding"] == binding, "different execution inputs")
+    tests = names(scope["tests"])
+    require(names(runs["passed"]) == tests, "suite")
+    require(runs["skipped"] == [] and runs["failed"] == [], "unsuccessful tests")
+    signatures = keys(scope["signatures"])
+    fields(runs["calls"], tests)
+    for called in runs["calls"].values():
+        require(names(called, empty=True) <= signatures, "unclassified call")
+
+    domains = keys(scope["domains"])
+    issues = keys(scope["discrepancies"], empty=True)
+    roles = {"benchmark", "replay", "release", "stochastic", "ci"}
+    roles.update(f"{d}/{r}" for d in domains for r in ("branches", "lines", "mutation"))
+    roles.update(i + "/scientific" for i in issues)
+    fields(scope["artifacts"], roles)
+    fields(runs["artifacts"], roles)
+    for role, result in runs["artifacts"].items():
+        fields(result, ["input", "output", "passed"])
+        require(result["input"] == scope["artifacts"][role], "wrong input " + role)
+        require(result["passed"] is True, "unsuccessful " + role)
+        for key in ("input", "output"):
+            require(
+                re.fullmatch(r"[0-9a-f]{64}", result[key]), "missing digest " + role
+            )
+
+    components = keys(scope["components"])
+    fields(packet["components"], components)
+    for component, record in packet["components"].items():
+        fields(record, ["classification", "rationale"])
+        require(
+            record["classification"] == scope["components"][component]
+            and record["classification"] in {"compute", "noncomputational"},
+            "classification",
+        )
+        label(record["rationale"])
+
+    fields(packet["operations"], signatures)
+    for signature, evidence in packet["operations"].items():
+        required = scope["signatures"][signature]
+        fields(evidence, keys(required))
+        for behavior, witness in evidence.items():
+            test, target = witness["test"], witness["target"]
+            require(test in names(required[behavior]) <= tests, "wrong witness")
+            require(target in runs["calls"][test], "unexercised target")
+            if target == signature:
+                fields(witness, ["test", "target"])
+            else:
+                fields(witness, ["test", "target", "equivalence"])
+                label(witness["equivalence"])
+                require(
+                    behavior in scope["signatures"][target]
+                    and packet["operations"][target][behavior]["target"] == target,
+                    "unresolved group representative",
+                )
+
+    fields(packet["domains"], domains)
+    for name, domain in packet["domains"].items():
+        required = scope["domains"][name]
+        fields(required, ["independent", "boundary", "negative"])
+        fields(domain, [*required, "limitations"])
+        for role in required:
+            require(domain[role] in names(required[role]) <= tests, "wrong " + role)
+        require(domain["negative"] != domain["independent"], "missing negative control")
+        label(domain["limitations"])
+
+    fields(packet["dispositions"], issues)
+    for issue, decision in packet["dispositions"].items():
+        fields(decision, ["status", "bounds", "reason"])
+        require(decision["status"] in {"resolved", "bounded-exception"}, "open finding")
+        label(decision["bounds"])
+        label(decision["reason"])
+        pair = names(scope["discrepancies"][issue])
+        require(len(pair) == 2 and pair <= tests, "missing reproduction or control")
+
+
+def consistent(scope, runs, packet, review, trusted):
+    try:
+        check_packet(scope, runs, packet, review, trusted)
+    except (
+        KeyError,
+        TypeError,
+        AttributeError,
+        ValueError,
+        OverflowError,
+        RecursionError,
+    ):
+        return False
+    return True

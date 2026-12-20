@@ -70,10 +70,17 @@ def validate(path, inputs, failures, answers):
         raw = Chem.MolFromSmiles(smiles, sanitize=False)
         require(raw is not None, "raw parse " + key)
         problems = Chem.DetectChemistryProblems(raw)
-        require(problems and all(e.GetType() == "AtomValenceException" for e in problems), key)
-        elements = sorted(raw.GetAtomWithIdx(e.GetAtomIdx()).GetSymbol() for e in problems)
+        require(
+            problems and all(e.GetType() == "AtomValenceException" for e in problems),
+            key,
+        )
+        elements = sorted(
+            raw.GetAtomWithIdx(e.GetAtomIdx()).GetSymbol() for e in problems
+        )
         r = panel[key]
-        require(elements == sorted(a["element"] for a in r["unusual"]), "element " + key)
+        require(
+            elements == sorted(a["element"] for a in r["unusual"]), "element " + key
+        )
         graph = answer["result"]
         require(
             sorted(a.GetAtomicNum() for a in raw.GetAtoms() if a.GetAtomicNum() > 1)
@@ -86,8 +93,16 @@ def validate(path, inputs, failures, answers):
     write(folder / "sanitization.json", details)
     require(
         {k: d["status"] for k, d in details.items()}
-        == {"2110": "ok", "2917": VALENCE, "3249": VALENCE, "3402": "ok",
-            "4563": VALENCE, "4650": VALENCE, "4651": VALENCE, "4844": CHARGE},
+        == {
+            "2110": "ok",
+            "2917": VALENCE,
+            "3249": VALENCE,
+            "3402": "ok",
+            "4563": VALENCE,
+            "4650": VALENCE,
+            "4651": VALENCE,
+            "4844": CHARGE,
+        },
         "toolkit differences changed",
     )
     print(len(panel), "seeded validations, two layout probes, three controls rejected")

@@ -454,6 +454,7 @@ def main():
             import review
 
             review.check()
+            run(sys.executable, "scripts/test_release.py")
             catalog.generate(True)
             print("verify passed")
 
