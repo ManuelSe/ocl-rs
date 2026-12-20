@@ -45,6 +45,9 @@ especially partial correspondences, large targets and new query classes.
 Three fresh JVMs per kernel and worker count give 18 processes. The
 kernel order rotates and the worker order alternates. Each JVM uses G1,
 128 MiB initial heap, 512 MiB maximum heap and two active processors.
+Protocol v2 uses HotSpot's `-Xbatch` to wait for requested compilation.
+This reduces overlap with background compilation. A later compilation
+during measurement still contributes to elapsed time.
 The worker counts refer to application threads. Compiler and GC threads
 are separate. Each worker processes a full batch, so two workers double
 the submitted operations. Inputs and checks per worker remain fixed.
@@ -70,12 +73,23 @@ more samples to those percentiles. With three forks the range and MAD
 describe observed variability only. They do not establish a confidence
 interval or prove steady-state compilation.
 
+The report includes a late-to-early timing ratio per fork using the median
+of the last and first complete thirds of measured batches. A warning is
+printed if this ratio leaves [0.8, 1.25] or the fastest fork exceeds
+1.25 times the slowest. These reciprocal bounds flag variation worth
+investigating. They are a reporting convention only. No observations
+are removed and the flag is unrelated to the scientific gate.
+
 ## Initial checks and limits
 
-A local Linux x86-64 run on 2026-12-20 with JDK 21.0.10 and Ryzen 7 8845HS
+An initial v1 Linux x86-64 run on 2026-12-20 with JDK 21.0.10 and Ryzen 7 8845HS
 completed all 18 JVM runs in about 42 seconds plus the doctor check.
 The CPU governor was powersave and cores were shared. Relative MAD of
-the two-worker carbonyl rates reached 21%. Retain slow runs. Before
+the two-worker carbonyl rates reached 21%. A repeat agreed on all 18
+oracle digests yet the single-worker rigid fit median rate fell by about
+78%. Several forks became much faster late in measurement. This prompted
+the v2 compiler setting and drift indicator. Keep v1 and v2 timing
+results separate. Retain slow runs. Before
 comparing implementations repeat the protocol with matched CPU affinity,
 governor, memory, compiler settings, corpus, precision and correctness
 checks on otherwise idle hardware. Consider longer windows and more
@@ -90,3 +104,10 @@ For the last eight, the outer checksum was recomputed first. Changing
 ethanol's expected carbonyl count from zero to one in a scratch plan
 also stopped Java preflight. The preflight is limited to these inputs
 and does not replace the broader Java correctness suite.
+
+The first v2 run on the same machine took 65.4 seconds plus doctor.
+All 18 oracle digests matched v1 and the nine altered reports were
+rejected again. The two-worker search rates spanned 2.36–3.18 million
+operations/s and triggered the instability warning. No other group
+crossed the warning threshold in this one run. This does not isolate
+the effect of compiler policy from external load.

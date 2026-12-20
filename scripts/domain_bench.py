@@ -20,7 +20,7 @@ from common import dump, jar, loads, local, lock, output, read, require, run, sh
 PLAN = Path("benchmarks/domains.json")
 JAVA = Path("benchmarks/DomainBench.java")
 GSON = Path(".cache/m2/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar")
-OPTIONS = ["-ea", "-Xms128m", "-Xmx512m", "-XX:ActiveProcessorCount=2", "-XX:+UseG1GC"]
+OPTIONS = ["-ea", "-Xbatch", "-Xms128m", "-Xmx512m", "-XX:ActiveProcessorCount=2", "-XX:+UseG1GC"]
 
 
 def digest(obj):
@@ -29,7 +29,7 @@ def digest(obj):
 
 def workload():
     plan = read(PLAN)
-    require(plan["protocol"] == "domain-bench-v1" and plan["pin"] == lock["sha"], "plan pin")
+    require(plan["protocol"] == "domain-bench-v2" and plan["pin"] == lock["sha"], "plan pin")
     require(plan["workers"] == [1, 2] and plan["forks"] >= 3, "fork/worker plan")
     ops = plan["operationsPerWorkerBatch"]
     require(set(ops) == {"ffp512", "carbonyl", "rigidFit"}, "missing domain")
@@ -112,10 +112,20 @@ def summarize(plan, rows):
         rates = [r["operationsPerBatch"] * 1e9 * len(r["measuredNs"]) / sum(r["measuredNs"])
                  for r in group]
         mid = statistics.median(rates)
+        # Early/late batch times are correlated. Keep all samples and flag drift.
+        drift = []
+        for row in group:
+            times = row["measuredNs"]
+            third = len(times) // 3
+            drift.append(statistics.median(times[-third:]) / statistics.median(times[:third]))
         result = {
+            "lateOverEarlyBatchNs": drift,
             "forkOpsPerSec": rates,
             "medianOpsPerSec": mid,
             "madOpsPerSec": statistics.median(abs(r - mid) for r in rates),
+            "volatile": max(rates) / min(rates) > 1.25 or any(
+                not 0.8 <= ratio <= 1.25 for ratio in drift
+            ),
             "minOpsPerSec": min(rates),
             "maxOpsPerSec": max(rates),
             "peakRssKiB": max(r["peakRssKiB"] for r in group),
@@ -171,6 +181,8 @@ def main():
         write(path, {"result": result, "sha256": digest(result)})
     result = verify(read(path))
     for name, data in result["summary"].items():
+        if any(data[w]["volatile"] for w in ("1", "2")):
+            print(f"Warning: high fork spread or time drift for {name}.")
         print(f'{name}  {data["1"]["medianOpsPerSec"]:.1f} / '
               f'{data["2"]["medianOpsPerSec"]:.1f} ops/s (1 / 2 workers)  '
               f'{data["scale2over1"]:.2f}x')
