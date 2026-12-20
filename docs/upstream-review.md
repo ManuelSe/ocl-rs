@@ -62,12 +62,12 @@ be reviewed when its result changes.
 | ID | Observation | Follow-up |
 |---|---|---|
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
-| alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · local review |
+| alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · [PR 235](https://github.com/Actelion/openchemlib/pull/235) open |
 | alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · [PR 234](https://github.com/Actelion/openchemlib/pull/234) open |
-| atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · local review |
-| linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · local review |
-| formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · local review |
-| formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · local review |
+| atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · [PR 236](https://github.com/Actelion/openchemlib/pull/236) open |
+| linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · [PR 237](https://github.com/Actelion/openchemlib/pull/237) open |
+| formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · [PR 239](https://github.com/Actelion/openchemlib/pull/239) open |
+| formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · [PR 238](https://github.com/Actelion/openchemlib/pull/238) open |
 
 ## Additional upstream check
 
@@ -194,7 +194,7 @@ The [upstream workflow](https://github.com/Actelion/openchemlib/actions/runs/506
 passed five Java builds. Its deployment step failed while extracting
 the version. The log did not identify the cause.
 
-PRs 208–234 matched the reviewed titles, bodies and commits. The shortest
+PRs 208–239 matched the reviewed titles, bodies and commits. The shortest
 interval was 74 seconds. The watcher now checks recent statuses in one
 authenticated request after a series of individual anonymous requests
 hit the API limit. Merge status is recorded separately from pin disposition.
@@ -225,3 +225,16 @@ pose copies while retaining the original line search characterization.
 The [Java 21 job for PR 233](https://github.com/Actelion/openchemlib/actions/runs/50677665439)
 stopped before compilation when Maven Central returned HTTP 429 for
 JavaFX dependencies.
+
+## Submitted patches through PR 239
+
+All 52 review cards have been submitted. The 32 approvals for PRs 208–239
+matched the remote head commits, titles, bodies and changed files. The
+combined tree from PR 235 plus the four remaining approved changes
+built locally with JAR SHA-256
+`eb7bdba90fa5f514a80cba9d032c3c2a9b1ee6363c34e2648047a8690209c93a`.
+All 267 portable tests passed with corrected expectations. The original
+52 state traces and 36 pilot responses still matched. The upstream jobs
+for [PR 238](https://github.com/Actelion/openchemlib/actions/runs/50678612463)
+and [PR 239](https://github.com/Actelion/openchemlib/actions/runs/50678944812)
+encountered HTTP 429 while resolving JavaFX from Maven Central.
