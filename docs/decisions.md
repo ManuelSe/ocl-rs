@@ -214,3 +214,26 @@ another missing identifier. Enforce exact container types, complete role
 sets, canonical labels, valid digest shapes and distinct review identity.
 The production scope, scientific judgments and trusted reviewer binding
 remain unapproved.
+
+## 2026-12-20 · Approval and regression boundaries
+
+Bind an upstream approval to one diff, parent, commit, title and body.
+Keep publication local to the review service. Check upstream and the
+existing branch before creating a PR, record its number, and serialize
+submissions with a persisted 65-second pause. No approval is inferred from
+a successful test, a file export or a previous submission.
+
+Keep the paired [isotope cases](cip-audit.md) together because both
+hydrogen counting and deferred mass comparison are needed for the mixed
+fixture. Keep the four [alignment changes](shape-alignment-audit.md)
+separate. Score direction can be checked independently of the pivot.
+Only use the corrected pivot for the absolute score comparison.
+
+## 2026-12-20 · Independent identity and population checks
+
+Check [alkane identities](alkanes.md) by independent tree codes as well
+as enumeration counts. Keep coordinate-free decoding separate from
+cached IDCodes. Run the C14 subset on changes and C18 on schedule.
+For [conformer streams](population-audit.md), reserve separate seeds and
+repeat entire JVM invocations. The returned frames share search history.
+Do not treat frames within a stream as independent draws.

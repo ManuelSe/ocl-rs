@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-20
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [38 pinned findings](upstream-review.md),
+the domain matrix. Review the [49 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -18,6 +18,8 @@ python3 scripts/project.py setup
 python3 scripts/project.py verify
 python3 scripts/project.py history-java
 python3 scripts/project.py ensemble-java
+python3 scripts/project.py population-java
+python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
 python3 scripts/project.py benchmark-java
@@ -36,7 +38,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 186 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 232 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Twenty-five [targeted](mutations.md)
   mutants were caught.
@@ -51,19 +53,21 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The daily local watcher includes PRs 188–211. All 38 discrepancies remain
-  pending disposition on the unchanged pin.
-- A further 28 tests exercise [SMARTS](smiles-audit.md),
-  [descriptor behavior](descriptor-audit.md) and [docking derivatives](interaction-audit.md).
-  Eight findings were reproduced on 2d39ecf3. Seven patches cover them, including PRs 208–211. On a combined Maven build, all 149 portable tests passed with
-  corrected expectations for the nine merged fixes and eight new findings.
-  The pin location check was excluded. All 52 traces and 36 pilot cases matched.
-- [PDB](pdb-audit.md), [rigid alignment](alignment-audit.md) and
-  [prediction](prediction-audit.md) add 36 tests and eight patches for ten findings.
-  See the [queue](upstream-review.md) for the comparison revisions.
-- All 185 portable tests, pilot responses and state traces passed on
-  ba479e53 with the 17 merged changes accounted for, then on the combined
-  build with the proposed fixes. No pin location check on alternate JARs.
+  The local watcher tracks PRs 188–220, including 22 merged through #210.
+  All 49 discrepancies remain pending disposition on the unchanged pin.
+- [SMARTS](smiles-audit.md), [descriptors](descriptor-audit.md), [docking](interaction-audit.md),
+  [PDB](pdb-audit.md), [alignment](alignment-audit.md) and [prediction](prediction-audit.md)
+  cover 18 further discrepancies.
+- [Substructure](substructure-audit.md), [CIP](cip-audit.md),
+  [standardization](standardization-audit.md), [shape alignment](shape-alignment-audit.md)
+  and [returned conformers](population-audit.md) added 46 tests, 11 findings
+  and one documentation correction. The separate replay reproduced 2,186
+  frames and 1,024 first returns twice and rejected 13 damaged streams.
+  [Alkane identities](alkanes.md) agreed across 103,447 trees and ten builds per tree.
+- All 231 portable methods, 52 traces and 36 pilot responses passed on
+  24c640de and on a local build with proposed patches for 48 of 49 findings.
+  PR 205 was still outstanding and its pinned assertion retained. See the
+  [queue](upstream-review.md) for expectations and current status.
 - [Domain benchmarks](domain-benchmarks.md) ran across 18 JVMs. All
   expected outputs matched. All three workloads triggered a spread or
   drift warning locally. Do not infer a stable speedup.
@@ -75,9 +79,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 534 explicit public targets, 1,443 measured method or constructor entries,
-  78 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 114 inputs and the resource digest. Verify rejects 17 damaged
+- 581 explicit public targets, 1,585 measured method or constructor entries,
+  83 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 123 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

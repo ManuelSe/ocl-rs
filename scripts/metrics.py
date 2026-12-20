@@ -109,6 +109,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "SSSearcherWithIndex Coordinates".split()
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "MoleculeStandardizer MoleculeNeutralizer AtomFunctionAnalyzer docking.DockingUtils phesa.DescriptorHandlerShapeOneConf phesa.EvaluableOverlap phesaflex.EvaluableFlexibleOverlap phesaflex.FlexibleShapeAlignment alignment3d.PheSAAlignmentOptimizer".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -180,8 +192,19 @@ def check_tests(cases):
             "prediction-001",
             "prediction-002",
             "pdb-005",
+            "substructure-001",
+            "substructure-003",
+            "cip-001",
+            "cip-002",
+            "alignmentshape-001",
+            "alignmentshape-002",
+            "alignmentshape-003",
+            "alignmentshape-004",
+            "standardization-001",
+            "standardization-002",
+            "standardization-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 38,
+        and len(deviations) == len(gate["unresolved"]) == 49,
         "review discrepancy registry",
     )
     for d in deviations:

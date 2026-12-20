@@ -1,0 +1,55 @@
+{
+  "holdout": {
+    "byStructure": {
+      "alcohol-a": 256,
+      "alcohol-b": 192
+    },
+    "firstReturnBins": null,
+    "frames": 448,
+    "rejected": 4,
+    "sha256": "0ef11d1ba3dbd1926a13d4da524a41710ae9d5689d726ad475840a624fac6f52",
+    "streams": 128
+  },
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "population": {
+    "byStructure": {
+      "E-pentene": 18,
+      "Z-pentene": 18,
+      "acetanilide": 12,
+      "alcohol-a": 12,
+      "alcohol-b": 9,
+      "branched-ether": 18,
+      "butane": 9,
+      "cyclododecane": 18,
+      "ethyl-acetate": 9,
+      "methylcyclohexane": 6,
+      "phenetole": 9
+    },
+    "firstReturnBins": [
+      349,
+      355,
+      320
+    ],
+    "frames": 138,
+    "rejected": 5,
+    "sha256": "3db7a7c54adc428d033deba1bc127034626d5d19a7e725190c8641e5a26398d0",
+    "streams": 33
+  },
+  "probe": "a964f3d154e92f9deb59965416f2361d016de1880a47f8dd172f2c9943a1301d",
+  "stress": {
+    "byStructure": {
+      "E-pentene": 384,
+      "Z-pentene": 384,
+      "alcohol-a": 256,
+      "alcohol-b": 192,
+      "cyclododecane": 384
+    },
+    "firstReturnBins": null,
+    "frames": 1600,
+    "rejected": 4,
+    "sha256": "103d45998ce76f8817d22faecbf75e4b773392f59106f4fc8773e6bd596dca0d",
+    "streams": 320
+  },
+  "suite": "288fbcb7009cc2e8a54e59ae4f59cc119a9463c692e2a4a116ca4a6002feb5ba"
+}

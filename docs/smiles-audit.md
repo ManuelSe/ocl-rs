@@ -45,8 +45,8 @@ The pinned Canonizer.cipComparePriority compares direct carbon masses
 before expanding ligand shells. On `[C@@H]` with the traversal N,
 methyl, carboxylate, H, OCL therefore assigns S with a carbon-13
 carboxylate but R with a carbon-13 methyl. Both placements are checked
-as OCL observations. The isotope priority convention still needs
-independent scientific assessment. Graph, map and handedness preservation
+as OCL observations. The [priority audit](cip-audit.md) shows why the
+carboxylate must take priority in both placements. Graph, map and handedness preservation
 are tested separately from that convention.
 
 Naphthalene initially yields `c1ccc(cccc2)c2c1`. After writing Kekulé

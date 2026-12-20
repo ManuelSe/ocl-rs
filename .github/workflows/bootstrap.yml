@@ -50,6 +50,7 @@ jobs:
           python3 scripts/project.py history-java
           python3 scripts/project.py ensemble-java
           python3 scripts/chains.py
+          python3 scripts/alkanes.py --carbons 14 --trials 4
           python3 scripts/project.py coverage-java
           python3 scripts/project.py mutation-java
           python3 scripts/project.py upstream-check --local HEAD
@@ -85,3 +86,7 @@ jobs:
           .cache/comparison/bin/python scripts/nci.py
           .cache/comparison/bin/python scripts/charges.py
           .cache/comparison/bin/python scripts/chains.py --max-atoms 11 --rdkit
+      - if: github.event_name == 'schedule'
+        run: |
+          python3 scripts/project.py population-java
+          python3 scripts/alkanes.py --carbons 18 --trials 10

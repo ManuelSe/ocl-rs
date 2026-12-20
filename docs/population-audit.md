@@ -11,24 +11,10 @@ gross geometry, stereochemistry and selected force-field symmetries.
 Run from the repository root after setup on Linux with JDK 21. The ordinary
 Java suite includes five tests in `PopulationAuditTest`. Three longer protocols
 use the same code in separate JVMs. Each launch must exit successfully.
-Compare streams byte for byte on the same runtime.
-
-```bash
-set -e
-python3 scripts/project.py build-java
-mkdir -p reports/local
-cp="validation/java/target/test-classes:$(cat validation/java/target/cp)"
-for mode in population stress holdout
-do
-  for run in 1 2
-  do
-    java -ea -Xmx512m -cp "$cp" validation/ensembles/PopulationProbe.java "$mode" \
-      >"reports/local/$mode-$run.jsonl"
-  done
-  cmp "reports/local/$mode-1.jsonl" "reports/local/$mode-2.jsonl"
-  sha256sum "reports/local/$mode-1.jsonl"
-done
-```
+Run `python3 scripts/project.py population-java` to compare each pair of
+streams byte for byte and challenge the validator with 13 damaged variants.
+See the [aggregate](../reports/populations.json) for the run hashes and counts.
+The holdout uses additional seeds on known alcohols.
 
 Each observation object stores the structure ID, signed 64-bit seed, zero-based
 ordinal, raw and relaxed coordinate triples flattened in atom order (Å),

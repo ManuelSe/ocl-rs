@@ -398,5 +398,115 @@
     "evidence": "docs/pdb-audit.md",
     "observed": "A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen.",
     "expected": "Each supplied atom should occur once, while internal residues should still support peptide bonds."
+  },
+  {
+    "id": "substructure-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubstructureAuditTest.uniqueAfterOverlap",
+    "control": "SubstructureAuditTest.symmetryControls",
+    "evidence": "docs/substructure-audit.md",
+    "observed": "Switching from overlapping to unique matches loses one bond class in butane or throws on manually built graphs.",
+    "expected": "Both terminal and central bond classes should be counted regardless of the preceding count mode."
+  },
+  {
+    "id": "substructure-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubstructureAuditTest.mixedStereo",
+    "control": "SubstructureAuditTest.relativeOnly",
+    "evidence": "docs/substructure-audit.md",
+    "observed": "A query with one absolute centre and an AND or OR pair throws while the relative group list is filled.",
+    "expected": "The absolute centre must match and the two grouped centres must keep their relative configuration."
+  },
+  {
+    "id": "cip-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CipAuditTest.isotopeBeforeConstitution",
+    "control": "CipAuditTest.isotopeControls",
+    "evidence": "docs/cip-audit.md",
+    "observed": "The heavier methyl carbon outranks a lighter hydroxymethyl carbon, reversing the R/S and E/Z assignments.",
+    "expected": "The oxygen in the next sphere must decide priority before any carbon isotope masses are compared."
+  },
+  {
+    "id": "cip-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CipAuditTest.hydrogenAsChild",
+    "control": "CipAuditTest.hydrogenControls",
+    "evidence": "docs/cip-audit.md",
+    "observed": "A CD2CH3 branch outranks CH2CH2OH because explicit D atoms are counted before plain hydrogen.",
+    "expected": "Both branches start with C,H,H, so the next oxygen must decide priority before isotope mass."
+  },
+  {
+    "id": "alignmentshape-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeAlignmentAuditTest.flexibleOrderDiscrepancy",
+    "control": "ShapeAlignmentAuditTest.flexibleTorsionControl",
+    "evidence": "docs/shape-alignment-audit.md",
+    "observed": "The final flexible Tversky score matches a rescore with the two molecules reversed.",
+    "expected": "The order of the rigid reference and flexible fit should be preserved in the final score."
+  },
+  {
+    "id": "alignmentshape-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeAlignmentAuditTest.singlePoseDiscrepancy",
+    "control": "ShapeAlignmentAuditTest.singlePoseControl",
+    "evidence": "docs/shape-alignment-audit.md",
+    "observed": "The weight-only constructor generates conformers and accepts planar input.",
+    "expected": "The supplied 3D conformation should be used by all three single-conformation constructors."
+  },
+  {
+    "id": "alignmentshape-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeAlignmentAuditTest.constructorWeightDiscrepancy",
+    "control": "ShapeAlignmentAuditTest.explicitWeightControl",
+    "evidence": "docs/shape-alignment-audit.md",
+    "observed": "A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring.",
+    "expected": "The supplied weight should be applied to the pharmacophore contribution."
+  },
+  {
+    "id": "alignmentshape-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeAlignmentAuditTest.rigidCenterDiscrepancy",
+    "control": "ShapeAlignmentAuditTest.centeredGaussianControl",
+    "evidence": "docs/shape-alignment-audit.md",
+    "observed": "An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced.",
+    "expected": "A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose."
+  },
+  {
+    "id": "standardization-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StandardizationAuditTest.chargedFragmentOrder",
+    "control": "StandardizationAuditTest.chargeSumControls",
+    "evidence": "docs/standardization-audit.md",
+    "observed": "Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon.",
+    "expected": "The return value should equal the sum of the final atom charges in either atom order."
+  },
+  {
+    "id": "standardization-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StandardizationAuditTest.strictAzide",
+    "control": "StandardizationAuditTest.azideControls",
+    "evidence": "docs/standardization-audit.md",
+    "observed": "Standardising azide leaves a net positive charge even when residual charge is prohibited.",
+    "expected": "A single proton should bring the charge from −1 to zero."
+  },
+  {
+    "id": "standardization-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StandardizationAuditTest.explicitAcidProton",
+    "control": "StandardizationAuditTest.acidControls",
+    "evidence": "docs/standardization-audit.md",
+    "observed": "An acidic oxygen is given charge −1 while its explicit proton remains bonded.",
+    "expected": "Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon."
   }
 ]

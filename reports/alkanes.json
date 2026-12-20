@@ -1,0 +1,31 @@
+{
+  "buildsPerReplay": 1034470,
+  "counts": [
+    1,
+    1,
+    1,
+    2,
+    3,
+    5,
+    9,
+    18,
+    35,
+    75,
+    159,
+    355,
+    802,
+    1858,
+    4347,
+    10359,
+    24894,
+    60523
+  ],
+  "inputs": "a7a6d855132ad8b013e6abd591cdb89e55044bac00dd46ef4fb6d2c2e65e1970",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "observations": "8a05c02c96cf5692472b31559ef1a06ea612c15503ae59a21664eb70d6b2dc68",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "6fd4568303138c07bfc4a5b8b295e7229fe68574575a728aae476f016edb702d",
+  "source": "c25f9a3e0fe1784d8b0629883293615424a0c1f80f09af42635fe298b8a8c102",
+  "structures": 103447,
+  "trials": 10
+}

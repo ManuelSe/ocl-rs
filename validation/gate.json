@@ -41,7 +41,18 @@
     "pdb-004",
     "prediction-001",
     "prediction-002",
-    "pdb-005"
+    "pdb-005",
+    "substructure-001",
+    "substructure-003",
+    "cip-001",
+    "cip-002",
+    "alignmentshape-001",
+    "alignmentshape-002",
+    "alignmentshape-003",
+    "alignmentshape-004",
+    "standardization-001",
+    "standardization-002",
+    "standardization-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",
