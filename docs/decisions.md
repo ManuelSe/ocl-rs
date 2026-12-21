@@ -429,3 +429,10 @@ as the energy change. Keep the ordinary-angle MMFF branch unchanged.
 The mirror tests distinguish incompatible pairs from repeated use of
 the same chiral arm. Changes in encoded stereochemistry require
 explicit review even when corrected codes survive round trips.
+
+Use one patch for chirality-002 and chirality-003. A balance check alone
+still permits multiple assignments to the same mirror partner in the
+two-pair case. Require the balanced round trip separately and restrict
+the proposed choice of partners to interchangeable terminal arms. In
+the synthetic panel 91 of 168 IDCodes changed. This makes compatibility
+with stored codes a material review question.

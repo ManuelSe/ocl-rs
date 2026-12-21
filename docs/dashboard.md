@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 74 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 75 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,7 +9,7 @@
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
 | [Substituted rings](ring-corpus.md) | 488,250 traversals, 33,327 classes, RDKit and symmetry checks | Single neutral cycles without specified stereo |
-| [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 and chirality-002, normalization of balanced arms |
+| [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 through chirality-003, compatibility with stored codes |
 | [Fixed docking poses](dock-ranking.md) | Contact ranking, state vectors, torque and restraints | docking-001 to docking-003, optimized rankings |
 | [Torsion parameters](torsion-parameters.md) | 120 directed lookups, energy derivatives and 540 full minimizations | force-004, other parameters and larger systems |
 | [Assignment](assignment-panel.md) | 24,628 exhaustive matrices, CF₄ distances and 36 star pairs | assignment-001, heuristic tree pruning |
@@ -67,11 +67,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 81 differences across
-74 focused regressions and seven related methods. All 73 distinct paired
+time with proposed expectations. The pin produced 82 differences across
+75 focused regressions and seven related methods. All 73 distinct paired
 controls passed.
 
-The 373 JUnit methods include eight Bootstrap tests. Additional shared data
+The 374 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -123,9 +123,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1955 / 2388 | 1629 / 2220 |
+| Canonizer | 1957 / 2388 | 1630 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 17 / 18 |
-| CanonizerMesoHelper | 242 / 338 | 189 / 306 |
+| CanonizerMesoHelper | 243 / 338 | 190 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1266 / 1911 | 1176 / 2043 |

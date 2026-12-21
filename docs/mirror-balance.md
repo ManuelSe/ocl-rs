@@ -29,12 +29,38 @@ configurations and constitutionally distinct substituents at each of
 those neighbors. Fragment input and dependent configurations remain
 outside this check.
 
-The pin and 8172df5a each passed the two observation methods. With the
-comparison, both passed the corrected expectations. The ten CIP, five
-pseudoasymmetry and three two-pair chirality methods passed in both
-states. A separate sweep added Br, I, NH₂ and SH. Of 168 drawings, 49
-IDCodes changed, all in unbalanced populations. The check compared
-the original code against both a decoded copy and the same graph after
-swapping atoms 0 and 4. It failed on 28 original drawings and passed
-on all 168 with the comparison. Code stability does not certify ESR
-or chirality after decoding a balanced population.
+## Balanced populations and encoding
+
+The six permutations with two R and two S arms reproduce **chirality-003**
+for each X. The input has four absolute configurations. The pin reports
+two meso diastereomers and encodes one arm in an AND group. Both default
+[IDCodeParser](../upstream/openchemlib/src/main/java/com/actelion/research/chem/IDCodeParser.java)
+decoding and decoding with the encoded coordinates report a racemate
+after all helpers are prepared. The IDCode itself is stable but loses
+the absolute specification. A single meso form with four ABS arms is
+required. The combined comparison pairs the two lists once in parallel
+for four equivalent neighbors with only terminal substituents and no
+central parity. It avoids choosing partners for coupled or cyclic arms.
+
+## Verification
+
+The pin and 8172df5a passed the three observation methods. Both passed
+the corrected expectations with the combined comparison. The ten CIP,
+five pseudoasymmetry and three two-pair chirality methods passed in both
+states. A separate sweep added Br, I, NH₂ and SH. The table covers all
+168 drawings across the seven X choices.
+
+| Arms | S arms | Drawings | Changed IDCodes |
+|---|---|---|---|
+| 3 | 0, 1 or 3 | 35 | 0 |
+| 3 | 2 | 21 | 21 |
+| 4 | 0, 1 or 4 | 42 | 0 |
+| 4 | 2 | 42 | 42 |
+| 4 | 3 | 28 | 28 |
+
+The check compared the original code against both a decoded copy and
+the same graph after swapping atoms 0 and 4. It failed on 28 original
+drawings and passed on all 168 with the comparison. All corrected
+classifications agreed before and after decoding. No stability claim
+is made for other encodings or for data already stored with changed
+stereo groups.

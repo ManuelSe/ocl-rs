@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1629,
+        1630,
         2220
       ],
       "LINE": [
-        1955,
+        1957,
         2388
       ],
       "METHOD": [
@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        189,
+        190,
         306
       ],
       "LINE": [
-        242,
+        243,
         338
       ],
       "METHOD": [

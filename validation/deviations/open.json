@@ -758,5 +758,15 @@
     "evidence": "docs/mirror-balance.md",
     "observed": "With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted.",
     "expected": "Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical."
+  },
+  {
+    "id": "chirality-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MirrorBalanceTest.balancedRoundTrip",
+    "control": "MirrorBalanceTest.controls",
+    "evidence": "docs/mirror-balance.md",
+    "observed": "Four absolute groups are encoded as three ABS and one AND. The decoded molecule is reported as a racemate.",
+    "expected": "The single meso form keeps all four absolute assignments."
   }
 ]

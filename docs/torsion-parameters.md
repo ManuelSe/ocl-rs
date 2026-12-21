@@ -122,3 +122,6 @@ The worst aligned all-atom RMSD was below 0.0005 Å. Final raw gradient
 errors above 10⁻⁶ kcal/(mol Å) fell from 254 cases to zero. The largest
 final gradient magnitude increased slightly. More accurate derivatives
 do not guarantee a tighter or global minimum.
+
+The [reproduction guide](torsion-sweep.md) includes the full input list,
+observer controls and alignment calculation.

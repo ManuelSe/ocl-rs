@@ -36,6 +36,7 @@
   "LinearAlgebraAuditTest.wideFactors": "java.lang.ArrayIndexOutOfBoundsException factors:61",
   "MatrixAuditTest.nonpositiveMaximum": "org.opentest4j.AssertionFailedError nonpositiveMaximum:27",
   "MatrixAuditTest.selectedRowDivisor": "org.opentest4j.AssertionFailedError selectedRowDivisor:49",
+  "MirrorBalanceTest.balancedRoundTrip": "org.opentest4j.AssertionFailedError balancedRoundTrip:78",
   "MirrorBalanceTest.unbalancedArms": "org.opentest4j.AssertionFailedError verify:48",
   "ModelAuditTest.externalGradientOffset": "org.opentest4j.AssertionFailedError externalGradientOffset:99",
   "ModelAuditTest.missingSpringFactor": "org.opentest4j.AssertionFailedError missingSpringFactor:81",

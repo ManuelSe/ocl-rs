@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [74 characterizations](../validation/deviations/open.json) remain
+All [75 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -79,8 +79,9 @@ be reviewed when its result changes.
 | docking-002 | ChemPLP reports a z rotation derivative of +0.8 for a contact unchanged by rotation. Zero torque for a central carbon contact at the ligand rotation center. | [Controls](dock-ranking.md) · [PR 255](https://github.com/Actelion/openchemlib/pull/255) open |
 | docking-003 | The restraint gradient omits the spring constant and starts at index atom. The slope is k times the excess displacement and the three components start at index 3 * atom. | [Controls](dock-ranking.md) · [PR 254](https://github.com/Actelion/openchemlib/pull/254) open |
 | force-004 | At π − 0.000005 radians the projected butane torsion gradient gives +7.27 × 10⁻¹¹ kcal/mol per radian. Both the analytic energy derivative and finite differences give −1.45375 × 10⁻⁵ kcal/mol per radian. | [Controls](torsion-parameters.md) · [PR 253](https://github.com/Actelion/openchemlib/pull/253) open |
-| chirality-001 | The two mirror images have different IDCodes, but both are classified as meso. Each fully specified molecule is a known enantiomer. | [Controls](pseudo-stereo.md) · local review |
-| chirality-002 | With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted. Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical. | [Controls](mirror-balance.md) · local review |
+| chirality-001 | The two mirror images have different IDCodes, but both are classified as meso. Each fully specified molecule is a known enantiomer. | [Controls](pseudo-stereo.md) · [PR 257](https://github.com/Actelion/openchemlib/pull/257) open |
+| chirality-002 | With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted. Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
+| chirality-003 | Four absolute groups are encoded as three ABS and one AND. The decoded molecule is reported as a racemate. The single meso form keeps all four absolute assignments. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
 
 ## Documentation only
 
@@ -364,3 +365,16 @@ under the [correction check](correction-checks.md). Local JAR SHA-256
 `7a4510e36fc0b25a4d8aeb5b90b7bf86eb0529fec5105541d3f2c453ec78b2b8`.
 This experimental build combines classes from multiple patch branches.
 It has no release or reference status.
+
+The additional balanced-arm round trip exposed chirality-003. The same
+one-to-one matching patch addresses both findings in PR 258. The expanded
+comparison passed 373 portable methods. The [whole-molecule check](torsion-sweep.md)
+covers force-004 separately.
+
+PRs 248–258 were submitted after individual approvals. GitHub timestamps
+across PRs 208–258 were at least 74 seconds apart. Three CI runs encountered
+HTTP 429 while downloading the JavaFX controls POM from Maven Central,
+before compilation on the affected JDK. See the jobs for
+[251](https://github.com/Actelion/openchemlib/actions/runs/50898141367),
+[252](https://github.com/Actelion/openchemlib/actions/runs/50898381130)
+and [258](https://github.com/Actelion/openchemlib/actions/runs/50899917578).

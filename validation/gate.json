@@ -77,7 +77,8 @@
     "docking-003",
     "force-004",
     "chirality-001",
-    "chirality-002"
+    "chirality-002",
+    "chirality-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

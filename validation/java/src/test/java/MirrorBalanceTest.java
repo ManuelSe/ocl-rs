@@ -66,4 +66,36 @@ class MirrorBalanceTest {
   void controls() {
     verify(false);
   }
+
+  @Test
+  void balancedRoundTrip() {
+    // chirality-003. Four fully absolute centers become three ABS and one AND.
+    for (String x : List.of("F", "Cl", "O")) {
+      var ids = new HashSet<String>();
+      for (int mask = 0; mask < 16; mask++) {
+        if (Integer.bitCount(mask) != 2) continue;
+        var m = read(x, 4, mask);
+        assertEquals(cChiralityMeso + (PIN ? 2 : 1), m.getChirality());
+        String id = m.getIDCode();
+        ids.add(id);
+        for (var d :
+            List.of(
+                new IDCodeParser().getCompactMolecule(id),
+                new IDCodeParser().getCompactMolecule(id, m.getIDCoordinates()))) {
+          d.ensureHelperArrays(cHelperAll);
+          assertEquals(id, d.getIDCode());
+          assertEquals(PIN ? cChiralityRacemic : cChiralityMeso + 1, d.getChirality());
+          int andCount = 0;
+          for (int atom = 0; atom < d.getAtoms(); atom++)
+            if (d.getAtomESRType(atom) == cESRTypeAnd) andCount++;
+            else assertEquals(cESRTypeAbs, d.getAtomESRType(atom));
+          assertEquals(PIN ? 1 : 0, andCount);
+        }
+        m.swapAtoms(0, 4);
+        m.ensureHelperArrays(cHelperAll);
+        assertEquals(id, m.getIDCode());
+      }
+      assertEquals(1, ids.size());
+    }
+  }
 }
