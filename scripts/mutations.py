@@ -3,6 +3,7 @@
 import os
 import re
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from common import (
     Path,
     pilot,
@@ -509,71 +510,101 @@ def domain_specs():
             "freeAndLockedTorsion",
             "assertEquals(0, Math.IEEEremainder(after[6] - before[6] - step, 2 * Math.PI), 1e-12);",
         ),
+        (
+            "Molecule",
+            "return addMolecule(mol, 0, atoms, 0, bonds, includeExcludeGroups);",
+            "return addMolecule(mol, 0, atoms, 0, bonds, true);",
+            "GraphOverloadTest",
+            "queryAndDirection",
+            "assertEquals(include ? 5 : 4, dst.getAllAtoms());",
+        ),
+        (
+            "ExtendedMolecule",
+            "&& !neglectBond[mConnBond[graphAtom[current]][i]]",
+            "&& true",
+            "GraphOverloadTest",
+            "virtualCuts",
+            "assertEquals(1 + Integer.bitCount(mask), m.getFragmentNumbers(actual, ignored, false));",
+        ),
+        (
+            "Canonizer",
+            "mEncodedCoords = null;",
+            "return;",
+            "GraphOverloadTest",
+            "coordinateEncodings",
+            "assertEquals(!absolute, standard.equals(can.getEncodedCoordinates(absolute, shifted)));",
+        ),
     ]
 
 
 def domains():
     changes = domain_specs()
-    measured = []
+    workers = int(os.environ.get("OCL_MUTATION_JOBS", "1"))
+    require(1 <= workers <= 8, "OCL_MUTATION_JOBS must be in 1..8")
     with tempfile.TemporaryDirectory() as build:
         cp = compile_witnesses(changes, build)
-        for owner, old, new, suite, method, assertion in changes:
-            test_id = suite + "." + method
-            line = assertion_line(suite, assertion)
-            base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
-            src = base.read_text()
-            require(
-                src.count(old) == 1 and old != new, "mutation precondition " + owner
-            )
-            with tempfile.TemporaryDirectory() as tmp:
-                mutant = Path(tmp) / base.name
-                mutant.write_text(src.replace(old, new))
-                args = ["Witness", test_id, suite, str(line)]
-                run(
-                    "java",
-                    "-ea",
-                    "-cp",
-                    cp,
-                    *args,
-                    jar.resolve(),
-                    cwd=pilot,
-                    timeout=40,
-                )
-                run(
-                    "javac",
-                    "-proc:none",
-                    "-Xlint:-options",
-                    "--release",
-                    "8",
-                    "-classpath",
-                    jar,
-                    "-d",
-                    tmp,
-                    mutant,
-                    timeout=60,
-                )
-                result = output(
-                    "java",
-                    "-ea",
-                    "-cp",
-                    tmp + os.pathsep + cp,
-                    *args,
-                    tmp,
-                    "mutant",
-                    cwd=pilot,
-                    timeout=40,
-                )
-                require(result == "caught", "unverified failure " + test_id)
-                measured.append(
-                    dict(
-                        owner=owner,
-                        mutated=sha(mutant),
-                        test=test_id,
-                        assertion=assertion,
-                    )
-                )
-                print("killed", owner, test_id)
+        # Each worker owns its scratch directory and both JVMs. Consume in
+        # specification order to make the report independent of scheduling.
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            jobs = [pool.submit(domain_mutant, cp, *spec) for spec in changes]
+            measured = []
+            for job in jobs:
+                record = job.result()
+                measured.append(record)
+                print("killed", record["owner"], record["test"])
     write(local / "domain-mutations.json", dict(jar=sha(jar), killed=measured))
+
+
+def domain_mutant(cp, owner, old, new, suite, method, assertion):
+    test_id = suite + "." + method
+    line = assertion_line(suite, assertion)
+    base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
+    src = base.read_text()
+    require(
+        src.count(old) == 1 and old != new, "mutation precondition " + owner
+    )
+    with tempfile.TemporaryDirectory() as tmp:
+        mutant = Path(tmp) / base.name
+        mutant.write_text(src.replace(old, new))
+        args = ["Witness", test_id, suite, str(line)]
+        run(
+            "java",
+            "-ea",
+            "-cp",
+            cp,
+            *args,
+            jar.resolve(),
+            cwd=pilot,
+            timeout=40,
+        )
+        run(
+            "javac",
+            "-proc:none",
+            "-Xlint:-options",
+            "--release",
+            "8",
+            "-classpath",
+            jar,
+            "-d",
+            tmp,
+            mutant,
+            timeout=60,
+        )
+        result = output(
+            "java",
+            "-ea",
+            "-cp",
+            tmp + os.pathsep + cp,
+            *args,
+            tmp,
+            "mutant",
+            cwd=pilot,
+            timeout=40,
+        )
+        require(result == "caught", "unverified failure " + test_id)
+        return dict(
+            owner=owner, mutated=sha(mutant), test=test_id, assertion=assertion
+        )
 
 
 def assertion_line(suite, assertion):

@@ -182,3 +182,25 @@ scores to remain strictly increasing for the selected butane fixture.
 Separately increment the LigandPose seed and check the resulting torsion
 step against the expected random sequence modulo 2π. See the
 [search panel](docking-engine.md) for the locked and free cases.
+
+## Graph overloads and parallel execution
+
+For the [overload panel](graph-overloads.md), force the copy operation
+to include excluded groups, remove the ignored-bond check and suppress
+explicit coordinate cache invalidation. Check the resulting atom count,
+fragment count and absolute translation response respectively.
+
+By default the domain mutations run one at a time. Use
+`OCL_MUTATION_JOBS=4 python3 scripts/project.py mutation-java` to run up
+to four concurrently. The supported range is one to eight. Each worker
+uses a temporary compilation directory, a fresh baseline JVM and a
+separate mutant JVM. Only the compiled witness launcher and dependencies
+are shared. The parent collects results in specification order and
+writes a report after every witness succeeds. The six graph trace
+mutations remain sequential.
+
+The 53 domain results matched byte for byte between the default serial
+run using the same compiled classes in a separate directory and the
+four-worker project check. Both used the validation module as the JVM
+working directory to resolve relative fixtures. Values 0, 9 and a
+non-integer worker setting were rejected.

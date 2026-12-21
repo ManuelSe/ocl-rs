@@ -487,3 +487,13 @@ to reversed insertion. Class counts alone cannot detect every lost input.
 Test fallback parameters in both directions and compare isolated energy
 terms with independently calculated values. Keep these checks separate
 from claims about the scientific accuracy of the parameterization.
+
+## 2026-12-21 · Overloads and mutation scheduling
+
+Exercise overloads with matched inputs and independent index predictions.
+Keep explicit cache invalidation in coordinate tests. Restrict the claim
+to translation response under the selected 2D encoding.
+
+Allow opt-in parallelism for independent source mutations. Keep the
+default at one worker, maintain JVM isolation and preserve report order.
+Compare the serial and parallel reports before relying on parallel runs.

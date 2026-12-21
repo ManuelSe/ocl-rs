@@ -300,6 +300,24 @@
       "mutated": "b06a500082b423a614f250d88d84d825fd0d4365915a565a824cc4a266492e14",
       "owner": "docking/LigandPose",
       "test": "DockingEngineTest.freeAndLockedTorsion"
+    },
+    {
+      "assertion": "assertEquals(include ? 5 : 4, dst.getAllAtoms());",
+      "mutated": "aadef0333e2ff342df7a056fdb3bc7659a97894733cf1c0cfb5bd82707c637a7",
+      "owner": "Molecule",
+      "test": "GraphOverloadTest.queryAndDirection"
+    },
+    {
+      "assertion": "assertEquals(1 + Integer.bitCount(mask), m.getFragmentNumbers(actual, ignored, false));",
+      "mutated": "0321955b9a9c22b78d52300c1e94a82da4e503efe098cc806405fce920f2db7e",
+      "owner": "ExtendedMolecule",
+      "test": "GraphOverloadTest.virtualCuts"
+    },
+    {
+      "assertion": "assertEquals(!absolute, standard.equals(can.getEncodedCoordinates(absolute, shifted)));",
+      "mutated": "86adcd42fbb97fe6005a2a3c48668139a88c37dec79cdd9b27f27e25d3ef2355",
+      "owner": "Canonizer",
+      "test": "GraphOverloadTest.coordinateEncodings"
     }
   ]
 }

@@ -106,6 +106,7 @@
       "ForceFieldEventsTest",
       "FormatTest",
       "FormulaAuditTest",
+      "GraphOverloadTest",
       "GraphStateTest",
       "HydrogenHelperTest",
       "InteractionAuditTest",
