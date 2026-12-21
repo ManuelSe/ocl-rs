@@ -23,12 +23,16 @@ class MavenDownloadTest(unittest.TestCase):
         ):
             if expected:
                 with self.assertRaises(HTTPError) as raised:
-                    maven.download("url", "archive")
+                    maven.download("archive")
                 self.assertIs(raised.exception, expected)
             else:
-                maven.download("url", "archive")
+                maven.download("archive")
             self.assertEqual(
-                get.call_args_list, [call("url", "archive")] * len(outcomes)
+                get.call_args_list,
+                [
+                    call(url, "archive")
+                    for url in ([maven.central] * 3 + [maven.fallback])[: len(outcomes)]
+                ],
             )
             self.assertEqual(sleep.call_args_list, [call(t) for t in delays])
 
@@ -37,6 +41,9 @@ class MavenDownloadTest(unittest.TestCase):
         self.run_download(
             [failure(429, "8"), failure(502), failure(503), None], [8, 10, 20]
         )
+
+    def test_central_throttling(self):
+        self.run_download([failure(429) for _ in range(3)] + [None], [5, 10, 20])
 
     def test_exhaustion(self):
         errors = [failure(504) for _ in range(4)]
