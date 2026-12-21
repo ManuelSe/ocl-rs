@@ -72,15 +72,15 @@
     },
     "com.actelion.research.chem.AtomFunctionAnalyzer": {
       "BRANCH": [
-        140,
+        178,
         408
       ],
       "LINE": [
-        149,
+        196,
         354
       ],
       "METHOD": [
-        8,
+        9,
         21
       ]
     },
@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1568,
+        1587,
         2220
       ],
       "LINE": [
-        1907,
+        1920,
         2388
       ],
       "METHOD": [
@@ -170,11 +170,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1168,
+        1170,
         2043
       ],
       "LINE": [
-        1265,
+        1266,
         1911
       ],
       "METHOD": [
@@ -194,11 +194,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        231,
+        242,
         820
       ],
       "LINE": [
-        374,
+        385,
         1231
       ],
       "METHOD": [
@@ -390,7 +390,7 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        425,
+        426,
         814
       ],
       "LINE": [
@@ -404,11 +404,11 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        112,
+        113,
         230
       ],
       "LINE": [
-        141,
+        143,
         238
       ],
       "METHOD": [
@@ -672,6 +672,48 @@
       "METHOD": [
         3,
         4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator": {
+      "BRANCH": [
+        30,
+        30
+      ],
+      "LINE": [
+        45,
+        45
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.HungarianAlgorithm": {
+      "BRANCH": [
+        129,
+        148
+      ],
+      "LINE": [
+        181,
+        211
+      ],
+      "METHOD": [
+        17,
+        21
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.IonizableGroupDetector2D": {
+      "BRANCH": [
+        91,
+        108
+      ],
+      "LINE": [
+        110,
+        112
+      ],
+      "METHOD": [
+        6,
+        6
       ]
     },
     "com.actelion.research.chem.docking.DockingUtils": {
@@ -994,11 +1036,11 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        52,
+        53,
         196
       ],
       "LINE": [
-        67,
+        68,
         175
       ],
       "METHOD": [
@@ -1250,6 +1292,34 @@
         37
       ]
     },
+    "com.actelion.research.chem.phesa.pharmacophore.IonizableGroupDetector": {
+      "BRANCH": [
+        93,
+        144
+      ],
+      "LINE": [
+        114,
+        152
+      ],
+      "METHOD": [
+        5,
+        6
+      ]
+    },
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint": {
+      "BRANCH": [
+        12,
+        20
+      ],
+      "LINE": [
+        56,
+        83
+      ],
+      "METHOD": [
+        12,
+        27
+      ]
+    },
     "com.actelion.research.chem.phesaflex.EvaluableFlexibleOverlap": {
       "BRANCH": [
         98,
@@ -1434,21 +1504,21 @@
         296
       ],
       "LINE": [
-        215,
+        217,
         357
       ],
       "METHOD": [
-        28,
+        29,
         41
       ]
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        209,
+        222,
         358
       ],
       "LINE": [
-        297,
+        308,
         410
       ],
       "METHOD": [

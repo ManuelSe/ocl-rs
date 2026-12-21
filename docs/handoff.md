@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [63 pinned findings](upstream-review.md),
+the domain matrix. Review the [68 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -42,7 +42,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
-- 330 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 350 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Forty-six [targeted](mutations.md)
   mutants were caught.
@@ -59,8 +59,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
   The local watcher tracks PRs 188–247, including 38 merged through #247.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
-  passed 329 portable tests with separate expectations for merged changes.
-  All 63 discrepancies remain pending disposition on the unchanged pin.
+  passed 349 portable tests with separate expectations for merged changes.
+  All 68 discrepancies remain pending disposition on the unchanged pin.
+- Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
+  [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
+  Five isolated fixes passed their controls and the combined replay.
+  At [0e8e0d0](https://github.com/ManuelSe/ocl-rs/actions/runs/50895671816)
+  eight reports and both corpus summaries matched local output byte for byte.
 - [Canonical rank packing](canonical-audit.md) loses wide field bits in
   496 of 3,969 width pairs. Exchanging two query fragments split one
   IDCode at 2,048 atoms. The corrected class passed the sweep and
@@ -126,9 +131,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 837 explicit public targets, 1,754 measured method or constructor entries,
-  100 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 156 inputs and the resource digest. Verify rejects 17 damaged
+- 884 explicit public targets, 1,817 measured method or constructor entries,
+  106 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 160 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -158,7 +163,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
    Track remaining PRs and review
    chemical interpretation of the eight NCI differences. Keep provisional evidence separate.
 2. Review the [inventory reconciliation](inventory-audit.md), classify unmapped signatures, group equivalent overloads with justification
-   and extend high-risk cases for pseudoasymmetry, reaction catalyst stereochemistry, stochastic
+   and extend high-risk cases for pseudoasymmetry, stereo in external reaction records, stochastic
    docking, force-field parameters and depiction with reviewed fonts.
 3. Validate release and held-out corpora, extend powered comparisons beyond first returns,
    run domain benchmarks, and challenge the complete positive gate against

@@ -396,3 +396,16 @@ passed. Use the Apache archive on the final attempt for this binary.
 A local simulation of three 429s followed by the actual fallback
 installed Maven 3.9.9. Both downloads had identical bytes and the
 same pinned SHA-512. All four offline download tests passed.
+
+## 2026-12-21 · Assignment, charge features and reaction fields
+
+Use a bounded sequence of public Hungarian algorithm steps to show
+nonprogress. A separate JVM timeout corroborates the loop. Keep signed
+costs separate from the nonnegative inputs used in the two chemical
+examples. Start the proposed minimum search at positive infinity to
+preserve the prior fallback for empty covers and skip NaN comparisons.
+
+Check potential ionization sites against the detector rules. No pKa
+estimate is inferred. Separate framing of 3D reaction fields from
+preservation of catalyst stereochemistry. Test both with synthetic
+records so chemical feasibility is outside the comparison.

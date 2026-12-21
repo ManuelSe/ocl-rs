@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [63 characterizations](../validation/deviations/open.json) remain
+All [68 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -70,6 +70,11 @@ be reviewed when its result changes.
 | descriptor-004 | A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws. Separate encoders must decode 9 on both threads, including at first use. | [Controls](publication-audit.md) · [PR 245](https://github.com/Actelion/openchemlib/pull/245) open |
 | force-003 | An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early. Return the full factor 0.01 and apply it in the convergence test. | [Controls](scale-gradient-audit.md) · [PR 246](https://github.com/Actelion/openchemlib/pull/246) open |
 | canonical-001 | When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue. Keep all 32 trailing bits and rank 2 above 0. | [Controls](canonical-audit.md) · [PR 247](https://github.com/Actelion/openchemlib/pull/247) merged |
+| assignment-001 | Minimum assignment for rows [-2,0] and [-1,0] repeats the same two steps indefinitely. Select columns 0 and 1 for a total cost of −2. | [Controls](assignment-panel.md) · local review |
+| ionization-001 | With implicit H, both ionizable group detectors read a third carbon neighbour in formic acid and throw. Return one negative feature at the carboxyl carbon. | [Controls](ionization-panel.md) · local review |
+| ionization-002 | The 2D detector reads neighbour zero of a water oxygen with implicit H and throws. Skip the acid search for an unconnected oxygen and retain the formal charge check. | [Controls](ionization-panel.md) · local review |
+| ionization-003 | The 2D detector marks the saturated carbon in C=NCN as an amidine. Reversing the traversal marks both nitrogens. Count C=N bonds separately at each candidate carbon. | [Controls](ionization-panel.md) · local review |
+| reaction-005 | A combined reaction record loses 3D coordinates or throws when a coordinate prefix is read as a field separator. Preserve the same geometry and catalyst as the separate fields. | [Controls](reaction-3d.md) · local review |
 
 ## Documentation only
 
@@ -328,3 +333,16 @@ PR 242 is open. With this distinction the portable replay passed 329
 tests without skips. The JAR origin assertion applies only to the pin.
 The 52 state sequences and 36 pilot cases matched. The accepted pin
 and disposition requirements remain unchanged.
+
+## Assignment, ionization and reaction coordinates
+
+Five isolated patches were built on 8172df5a. For each corrected pair,
+the regression failed and its control passed on the pin and the parent.
+Both passed on the corresponding patch. The five changes together
+produced a local JAR with SHA-256
+`ca58309e3f48b85ae2680444bbf64b83e5276e55a8ffb14707060085dc28fc81`.
+The expanded replay on the parent and on this build passed 349 portable
+methods each with the appropriate expectations. Both reproduced 52 state
+sequences and 36 pilot payloads. Checks include
+[assignment](assignment-panel.md), [ionization](ionization-panel.md),
+[catalyst stereo](catalyst-stereo.md) and [reaction fields](reaction-3d.md).

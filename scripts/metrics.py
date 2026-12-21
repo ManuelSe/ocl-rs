@@ -213,6 +213,12 @@ read_scope.update(
 read_scope.add("com.actelion.research.chem.CanonizerBaseValue")
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "descriptor.pharmacophoretree.FeatureCalculator descriptor.pharmacophoretree.IonizableGroupDetector2D phesa.pharmacophore.IonizableGroupDetector phesa.pharmacophore.pp.ChargePoint descriptor.pharmacophoretree.HungarianAlgorithm".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -309,8 +315,13 @@ def check_tests(cases):
             "descriptor-004",
             "force-003",
             "canonical-001",
+            "assignment-001",
+            "ionization-001",
+            "ionization-002",
+            "ionization-003",
+            "reaction-005",
         }
-        and len(deviations) == len(gate["unresolved"]) == 63,
+        and len(deviations) == len(gate["unresolved"]) == 68,
         "review discrepancy registry",
     )
     for d in deviations:

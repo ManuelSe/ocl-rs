@@ -648,5 +648,55 @@
     "evidence": "docs/canonical-audit.md",
     "observed": "When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue.",
     "expected": "Keep all 32 trailing bits and rank 2 above 0."
+  },
+  {
+    "id": "assignment-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AssignmentPanelTest.signedMinimum",
+    "control": "AssignmentPanelTest.shiftedMinimum",
+    "evidence": "docs/assignment-panel.md",
+    "observed": "Minimum assignment for rows [-2,0] and [-1,0] repeats the same two steps indefinitely.",
+    "expected": "Select columns 0 and 1 for a total cost of −2."
+  },
+  {
+    "id": "ionization-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IonizationAuditTest.formicAcid",
+    "control": "IonizationAuditTest.carboxylControls",
+    "evidence": "docs/ionization-panel.md",
+    "observed": "With implicit H, both ionizable group detectors read a third carbon neighbour in formic acid and throw.",
+    "expected": "Return one negative feature at the carboxyl carbon."
+  },
+  {
+    "id": "ionization-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IonizationAuditTest.isolatedOxygen",
+    "control": "IonizationAuditTest.oxygenControls",
+    "evidence": "docs/ionization-panel.md",
+    "observed": "The 2D detector reads neighbour zero of a water oxygen with implicit H and throws.",
+    "expected": "Skip the acid search for an unconnected oxygen and retain the formal charge check."
+  },
+  {
+    "id": "ionization-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IonizationAuditTest.separatedImine",
+    "control": "IonizationAuditTest.amidineControls",
+    "evidence": "docs/ionization-panel.md",
+    "observed": "The 2D detector marks the saturated carbon in C=NCN as an amidine. Reversing the traversal marks both nitrogens.",
+    "expected": "Count C=N bonds separately at each candidate carbon."
+  },
+  {
+    "id": "reaction-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Reaction3dAuditTest.coordinatePrefix",
+    "control": "Reaction3dAuditTest.emptyAndOmitted",
+    "evidence": "docs/reaction-3d.md",
+    "observed": "A combined reaction record loses 3D coordinates or throws when a coordinate prefix is read as a field separator.",
+    "expected": "Preserve the same geometry and catalyst as the separate fields."
   }
 ]

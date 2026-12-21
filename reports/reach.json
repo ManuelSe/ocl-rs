@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 292,
-      "entered": 553,
-      "explicit": 292,
+      "both": 294,
+      "entered": 555,
+      "explicit": 294,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -248,9 +248,9 @@
       "public": 4
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree": {
-      "both": 0,
-      "entered": 7,
-      "explicit": 0,
+      "both": 35,
+      "entered": 58,
+      "explicit": 35,
       "public": 116
     },
     "com.actelion.research.chem.dnd": {
@@ -398,15 +398,15 @@
       "public": 194
     },
     "com.actelion.research.chem.phesa.pharmacophore": {
-      "both": 1,
-      "entered": 10,
-      "explicit": 1,
+      "both": 4,
+      "entered": 12,
+      "explicit": 4,
       "public": 19
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
-      "both": 8,
-      "entered": 54,
-      "explicit": 13,
+      "both": 15,
+      "entered": 61,
+      "explicit": 20,
       "public": 180
     },
     "com.actelion.research.chem.phesaflex": {
@@ -441,7 +441,7 @@
     },
     "com.actelion.research.chem.reaction": {
       "both": 35,
-      "entered": 46,
+      "entered": 47,
       "explicit": 35,
       "public": 225
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 817,
-    "entered": 1754,
-    "explicit": 837,
+    "both": 864,
+    "entered": 1817,
+    "explicit": 884,
     "public": 10268
   }
 }
