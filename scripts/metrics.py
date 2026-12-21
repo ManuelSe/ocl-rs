@@ -255,6 +255,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem.forcefield.mmff.table." + name
+    for name in ("Def", "Dfsb", "Bndk", "CovRad", "HerschbachLaurie")
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:

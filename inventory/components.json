@@ -116,6 +116,7 @@
       "MatrixAuditTest",
       "MechanicsTest",
       "MirrorBalanceTest",
+      "MmffDefaultsAuditTest",
       "MmffPanelTest",
       "MmpFragmentPanelTest",
       "MmpMassPanelTest",

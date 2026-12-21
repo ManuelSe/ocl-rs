@@ -183,4 +183,28 @@ class DockingEngineTest {
     r.ensureHelperArrays(Molecule.cHelperCIP);
     assertThrows(DockingFailedException.class, () -> new DockingEngine(r, reference()));
   }
+
+  @Test void defaultSearchOverloads() throws Exception {
+    var receptor = shell();
+    var ref = reference();
+    var beforeR = xyz(receptor);
+    var beforeRef = xyz(ref);
+    assertEquals(6.0, DockingEngine.GRID_DIMENSION);
+    DockingResult first = null;
+    for (var engine : List.of(
+        new DockingEngine(receptor, ref, 50, 10, 6.0, ScoringFunction.CHEMPLP),
+        new DockingEngine(receptor, ref, 6.0),
+        new DockingEngine(receptor, ref))) {
+      engine.setMCSReference(ref);
+      engine.setThreadMaster(() -> true);
+      var query = new SmilesParser().parseMolecule("CCCC");
+      var results = engine.dockMolecule(query, 3);
+      assertEquals(1, results.length);
+      assertSame(query, results[0].getInput());
+      if (first == null) first = results[0];
+      else replay(first, results[0]);
+      assertArrayEquals(beforeR, xyz(receptor));
+      assertArrayEquals(beforeRef, xyz(ref));
+    }
+  }
 }

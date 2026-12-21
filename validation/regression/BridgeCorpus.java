@@ -1,5 +1,6 @@
 import com.actelion.research.chem.*;
 import java.io.*;
+import java.util.Random;
 import java.nio.charset.StandardCharsets;
 
 /**
@@ -46,19 +47,35 @@ class BridgeCorpus {
     if (atom != n || bond != n + 1) throw new IllegalArgumentException(line);
   }
 
-  private StereoMolecule build(boolean reverse, int[] map) {
+  private enum Order { ORIGINAL, REVERSED, SHUFFLED }
+
+  private static int[] positions(int n, Order order, Random rng) {
+    int[] result = new int[n];
+    for (int i = 0; i < n; i++) {
+      if (order == Order.SHUFFLED) {
+        int j = rng.nextInt(i + 1);
+        result[i] = result[j];
+        result[j] = i;
+      } else {
+        result[i] = order == Order.REVERSED ? n - 1 - i : i;
+      }
+    }
+    return result;
+  }
+
+  private StereoMolecule build(Order order, int[] map) {
     int n = colors.length;
     var m = new StereoMolecule(n, n + 1);
-    for (int i = 0; i < n; i++) {
-      int source = reverse ? n - 1 - i : i;
+    var rng = new Random(3890021L + line.hashCode());
+    for (int source : positions(n, order, rng)) {
       int color = colors[source];
       map[source] = m.addAtom(ELEMENT[color]);
       if (color == 3) m.setAtomMass(map[source], 13);
     }
-    // Reverse insertion order as well as the two endpoints of every edge.
-    for (int i = 0; i <= n; i++) {
-      int a = reverse ? to[n - i] : from[i];
-      int b = reverse ? from[n - i] : to[i];
+    for (int i : positions(n + 1, order, rng)) {
+      boolean flip = order == Order.REVERSED || (order == Order.SHUFFLED && rng.nextBoolean());
+      int a = flip ? to[i] : from[i];
+      int b = flip ? from[i] : to[i];
       m.addBond(map[a], map[b], Molecule.cBondTypeSingle);
     }
     return m;
@@ -106,15 +123,17 @@ class BridgeCorpus {
 
   private String observe(IDCodeParser decoder) {
     var map = new int[colors.length];
-    var m = build(false, map);
+    var m = build(Order.ORIGINAL, map);
     var values = measure(m, map);
     var encoder = new Canonizer(m, MODE);
     String id = encoder.getIDCode();
     if (id == null || id.isEmpty()) throw new AssertionError("IDCode " + line);
-    var reversed = build(true, map);
-    if (!values.equals(measure(reversed, map))
-        || !id.equals(new Canonizer(reversed, MODE).getIDCode()))
-      throw new AssertionError("permutation " + line);
+    for (var order : new Order[] {Order.REVERSED, Order.SHUFFLED}) {
+      var permuted = build(order, map);
+      if (!values.equals(measure(permuted, map))
+          || !id.equals(new Canonizer(permuted, MODE).getIDCode()))
+        throw new AssertionError(order + " permutation " + line);
+    }
     var decoded = decoder.getCompactMolecule(id);
     if (!values.equals(measure(decoded, encoder.getGraphIndexes()))
         || !id.equals(new Canonizer(decoded, MODE).getIDCode()))

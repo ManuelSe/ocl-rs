@@ -8,7 +8,7 @@
     "comparators": {
       "scripts/alkanes.py": "9756e42e530dad760879719006bb8316fd687cea7bc26d474f24209972178eff",
       "scripts/binary_inventory.py": "1a22ae52ca65d898568ca03e9aba331996dab744cc8436121842b6af0f81fae8",
-      "scripts/bridges.py": "d770adbc0b22f31d5cb669d9e61dbdfc448af18647a3c3e1cf988e8520948fa1",
+      "scripts/bridges.py": "a7e42af8ca84deb957a8624e258d7f2c30dba94a7e47453fd6c8724fcf7b3b41",
       "scripts/catalog.py": "bd390b0ed23e3c805e1e30446ac4737677c953f0f6cad7cf00e3d4f3bdec6873",
       "scripts/ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
       "scripts/chains.py": "30bdf6b639feb0aa49b283e5825d75327e090bfbe188352dac9d0f0167b72b16",
@@ -22,7 +22,7 @@
       "scripts/history.py": "3f30f23f0c87ba18bfbdc77c49cad2a535825c684c3a18bcdae798547e300fff",
       "scripts/labellings.py": "1a249f18eb9bdd68a16a325225ee25fec9dec6d43ff7f64ea729e3f0548db3b5",
       "scripts/maven.py": "6ea2340c3041d7a554b7aeab0176244c73b156b259e4b54b9ec549d5410cb2ae",
-      "scripts/metrics.py": "f751318b6b5f03204758639e5f636f1a4e9bbb92faf1727872e20e0582285bcd",
+      "scripts/metrics.py": "9cf0e1a5505c19a697ea94a82e288f5ca907af54f1ca7c8e64a8ae0e139b817c",
       "scripts/mutations.py": "4f83568ac3e6b675e91797703aec9db4288c3b700e1901cdf49cdd0427a81530",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
@@ -70,11 +70,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "02bc6009bb05f26a3ccf51955345766532a61a676aa847b057a931c9e64fe388",
-      "inventory/coverage.md": "d9874426e640c4b7ebb891f445035b4e41da662785dd77d635470924420b2c94",
-      "inventory/generated.json": "84bec159221ef81636db7a9a92ae68d133b2d2d84bc022951b5e3d78b5ab40e2",
+      "inventory/components.json": "05c58df1ed92db9fd10a29228ff637963413f5dd3a6e1a627033c7c720102064",
+      "inventory/coverage.md": "3813be9735028d2ffe5575204004acc1bffb7b0c43226b430b59aee6dc4d7228",
+      "inventory/generated.json": "b605892f28357b3332310fb9757e07a67191aa20c54098d540a3457ddc890591",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "f99306b9d75adec2a5bb99e6b586e62787e1b5899f79495afaa3fd18622cb6eb"
+      "inventory/test-api.json": "d435fc2f1cec01a8636598ea3cdec82dd5101fc7c8aeb4cc8ff9fdfa19128d59"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -125,7 +125,7 @@
       "validation/java/src/test/java/DepictionTest.java": "023b20c3de582eef4a4d0aca3348b5c18cde976359f812e30de24cf6f11131d3",
       "validation/java/src/test/java/DescriptorAuditTest.java": "b9fd763eed156b32fd69e9143604229cf921f39ab621ea8cca0dc78edcb3552d",
       "validation/java/src/test/java/DockRankingAuditTest.java": "c64fb6a14a3dd600d282d8053ee84dbb6b081f9e66795a7c3f036bf416df1619",
-      "validation/java/src/test/java/DockingEngineTest.java": "943ac03cb64934e1cf3a534a90ffa7b2420c817799af242ddfc772ab00548819",
+      "validation/java/src/test/java/DockingEngineTest.java": "59bf818e64ccf00b39b52ac52ed7ee4d86d1801450e865fdf0f0b9e47af6770c",
       "validation/java/src/test/java/DockingTest.java": "daff2ed49d43029b48fd1eccfd3ad2bf85759510916e88478e66b48518764156",
       "validation/java/src/test/java/DrawPanelTest.java": "50ca87d128be5cc0f3a01f0691040ae92871ddebf60b63e486b69a9acd46323e",
       "validation/java/src/test/java/ElectrostaticTest.java": "422f21bcb7c1e26255f95a584a773d1026267566a2ac9fd379f8dfdae8d82d2b",
@@ -145,6 +145,7 @@
       "validation/java/src/test/java/MatrixAuditTest.java": "dff3b5652c4288baae91ea922178d1cb5b9d46c5650ea1b87034e2e13c64865c",
       "validation/java/src/test/java/MechanicsTest.java": "ef979315a073df8e74206d825dbc8d4f9da34210b066c0be713d947a7b9d90dc",
       "validation/java/src/test/java/MirrorBalanceTest.java": "1706b53ed88bde4d61eee3838cdbbc16b7532e73927f0b7ee5b9afdf256d5521",
+      "validation/java/src/test/java/MmffDefaultsAuditTest.java": "38396c6c71563869a0d2719aef03d4531074c55ce07768945ab1278f0fee79e4",
       "validation/java/src/test/java/MmffPanelTest.java": "40e51c94d7307f010f68ababb1b5b984073413e339db2b786599275a297d3b75",
       "validation/java/src/test/java/MmpFragmentPanelTest.java": "2c2a4f071c7f7a04cde57b478248b6dc07336be76be2a5b17e9743acf9390de0",
       "validation/java/src/test/java/MmpMassPanelTest.java": "f151e58b761b1ddbd8be4a694cabf7a66d84d47002eaf450e48cd0aeb6d62bfb",
@@ -180,7 +181,7 @@
       "validation/reference/provisional.json": "52a924a3e4d9628efab55d9dd83c32e00698761c281a58527cc24d34a9bf3ec8",
       "validation/reference/states.provisional.jsonl": "f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a",
       "validation/regression/AlkaneCorpus.java": "6fd4568303138c07bfc4a5b8b295e7229fe68574575a728aae476f016edb702d",
-      "validation/regression/BridgeCorpus.java": "cc3e1712668823a8521c8aa02361a45bfd67b2cbfca92815cbc29e0875f2141d",
+      "validation/regression/BridgeCorpus.java": "998abedfbe7f8565db61b9ceb7a0862589ff6278699fca28b22694148730b68a",
       "validation/regression/ChainCorpus.java": "90acd1ef35f3455b52b6616d4e8de2e62a44e99c274aef9999929a5cd6c97d53",
       "validation/regression/HistoryProbe.java": "ddc3579e327acbf3c0b781956496c8ab1df6f4238d73a78804f7bd8a39593894",
       "validation/regression/README.md": "7157efc08e4fe52327f0c601fa45cc78bc814d5650e5ec071e5dbd483b3c93de",
@@ -198,6 +199,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "9479731043a390611d184cf7c2b3e3f299113861848b92b5bf8d87067804c8b3",
+  "scope": "89c792a328cd39be55bacf6c1525526d671d9c6d5799e421b4cd35c89b70e609",
   "status": "pending-independent-review"
 }

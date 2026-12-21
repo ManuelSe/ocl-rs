@@ -118,12 +118,21 @@ def analyze(folder, shape, seen):
     atom, bond = sizes(shape)
     heads = str.maketrans("01", "10")
     rest = str.maketrans("0123", "2102")
+    # Check the output independently of the input product generator. A
+    # strictly increasing sequence spanning the finite alphabet is exhaustive.
+    n = sum(map(int, shape)) - 1
+    previous = ""
     count = 0
     with (folder / (shape + "-0.tsv")).open("r", encoding="ascii") as stream:
-        for word, line in zip(words(shape), stream, strict=True):
+        for line in stream:
             top, w, code, h, x, y = line.rstrip("\n").split("\t")
             require(
-                top == shape and word == w and code,
+                top == shape
+                and code
+                and len(w) == n
+                and w > previous
+                and set(w[:2]) <= {"0", "1"}
+                and set(w[2:]) <= {"0", "1", "2", "3"},
                 "missing, reordered or empty record",
             )
             require(x == atom and y == bond, "ring sizes " + shape + " " + w)
@@ -131,7 +140,9 @@ def analyze(folder, shape, seen):
                 h == w[:2].translate(heads) + w[2:].translate(rest), "hydrogens " + w
             )
             register(by_key, by_code, canonical(shape, w), code)
+            previous = w
             count += 1
+    require(count == 4 ** (n - 1), "incomplete coloring space " + shape)
     require(len(by_key) == burnside(shape), "Burnside " + shape)
     require(seen.isdisjoint(by_code), "cross-topology collision " + shape)
     seen.update(by_code)
@@ -167,6 +178,9 @@ def reject_damage(folder):
             rows[:-1],
             rows + rows[:1],
             rows[::-1],
+            rows[:4] + rows[5:],  # 0010 and 0001 share a class
+            rows[:4] + rows[3:4] + rows[5:],
+            rows[:-1] + [rows[-1].replace("1133", "1134")],
             *[
                 "\t".join(fields) + "\n" + "\n".join(rows[1:])
                 for fields in (
@@ -191,7 +205,14 @@ def reject_damage(folder):
 def summarize(folder, limit, records):
     controls()
     seen = set()
-    for top in profiles(limit):
+    expected = {
+        f"{a}{b}{c}"
+        for a in range(1, limit)
+        for b in range(max(a, 2), limit)
+        for c in range(b, limit + 2 - a - b)
+    }
+    require(set(records) == expected, "incomplete path profiles")
+    for top in sorted(expected):
         records[top].update(analyze(folder, top, seen))
     return dict(
         pin=lock["sha"],

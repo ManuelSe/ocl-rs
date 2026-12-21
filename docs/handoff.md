@@ -56,7 +56,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - The [408-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50904562448)
   matched all nine local reports and three corpus summaries. Dispatch
   results agreed, with a separate run-specific coverage receipt.
-- 418 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [MMFF fallback tables](mmff-defaults.md) and default docking constructors
+  added seven tests. The [bridge corpus](bridges.md) now checks three
+  insertion orders and independently counts the input space. All 424
+  portable comparisons passed with the combined local corrections.
+- 425 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Fifty-six [targeted](mutations.md)
   mutants were caught.
@@ -160,9 +164,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1098 explicit public targets, 2,018 measured method or constructor entries,
-  120 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 183 inputs and the resource digest. Verify rejects 17 damaged
+- 1126 explicit public targets, 2,021 measured method or constructor entries,
+  121 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 184 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

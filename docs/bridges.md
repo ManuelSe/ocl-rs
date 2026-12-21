@@ -69,3 +69,19 @@ orientation preserves a control identity. Reversing a single asymmetric
 path or removing its isotope label changes it. This result does not cover
 stereo, unsaturated rings, metal coordination, spiro centers or arbitrary
 polycyclic systems.
+
+## Generator and order controls
+
+Counting classes alone would miss loss of a labeling with another
+representative. The reader independently checks word length, allowed
+digits at each position, strict lexical order and 4ⁿ⁻¹ words per profile.
+The expected set of path lengths is derived from nested bounds on the
+three lengths. Ten damaged streams are rejected, including loss or
+replacement of 0010 when 0001 still represents its class on profile 122.
+
+Every input has a third construction in addition to forward and reverse.
+An inside-out Fisher–Yates shuffle uses a Java Random seeded with
+3890021 plus the input line's Java hash. The atom and bond permutations
+are drawn separately, then a separate bit selects each bond orientation.
+The same mapped graph, ring, hydrogen and identity checks apply. Both
+full runs reproduced all original per-profile input and output digests.

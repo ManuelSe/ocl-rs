@@ -477,3 +477,13 @@ Treat a rounded cosine outside the trigonometric domain as a numerical
 problem. Test the equality contract separately. Changing approximate
 equality affects public callers even when the checked calculations agree.
 Keep both proposed changes separate from the pinned reference.
+
+## 2026-12-21 · Independent input checks and MMFF defaults
+
+Verify completeness of path profiles and their labelings separately from
+the generator. Require an independently shuffled construction in addition
+to reversed insertion. Class counts alone cannot detect every lost input.
+
+Test fallback parameters in both directions and compare isolated energy
+terms with independently calculated values. Keep these checks separate
+from claims about the scientific accuracy of the parameterization.

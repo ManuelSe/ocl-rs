@@ -28,10 +28,10 @@ This diagnostic changes no coverage counts or validation gates.
 
 ## Observed split
 
-On pin `8b796f0e9e24d0e216baf42419806ed62f863ccf`, 22 explicitly
+On pin `8b796f0e9e24d0e216baf42419806ed62f863ccf`, 21 explicitly
 referenced signatures lacked a positive JaCoCo method counter. Eighteen
 are abstract interface methods and one is an abstract class method. The
-other three require separate interpretation.
+other two require separate interpretation.
 
 - [ShapeAlignmentAuditTest](../validation/java/src/test/java/ShapeAlignmentAuditTest.java)
   iterates `SimilarityMode.values()` in `centeredGaussianControl`.
@@ -44,9 +44,6 @@ other three require separate interpretation.
   constructor interrupts the single return expression. A zero counter
   alone cannot distinguish this case from a method never called.
   See [alignmentshape-006](flexible-search-audit.md).
-- [DockingEngineTest](../validation/java/src/test/java/DockingEngineTest.java)
-  exercises the two-argument constructor with a receptor lacking explicit
-  hydrogen. The delegated constructor throws before control returns.
 
 For each abstract declaration the table counts compatible concrete
 receiver types, distinct candidate implementation bodies, and the bodies

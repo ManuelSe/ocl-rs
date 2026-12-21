@@ -802,15 +802,15 @@
     },
     "com.actelion.research.chem.docking.DockingEngine": {
       "BRANCH": [
-        81,
+        88,
         138
       ],
       "LINE": [
-        266,
+        273,
         368
       ],
       "METHOD": [
-        13,
+        15,
         18
       ]
     },
@@ -1164,6 +1164,16 @@
         12
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.table.Bndk": {
+      "LINE": [
+        7,
+        7
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.table.Charge": {
       "BRANCH": [
         20,
@@ -1176,6 +1186,50 @@
       "METHOD": [
         7,
         8
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.CovRad": {
+      "LINE": [
+        7,
+        7
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.Def": {
+      "LINE": [
+        3,
+        3
+      ],
+      "METHOD": [
+        1,
+        1
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.Dfsb": {
+      "BRANCH": [
+        6,
+        6
+      ],
+      "LINE": [
+        16,
+        16
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.HerschbachLaurie": {
+      "LINE": [
+        6,
+        6
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.table.Torsion": {

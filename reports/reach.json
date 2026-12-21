@@ -260,9 +260,9 @@
       "public": 3
     },
     "com.actelion.research.chem.docking": {
-      "both": 32,
-      "entered": 40,
-      "explicit": 33,
+      "both": 34,
+      "entered": 42,
+      "explicit": 34,
       "public": 52
     },
     "com.actelion.research.chem.docking.receptorpharmacophore": {
@@ -308,15 +308,15 @@
       "public": 22
     },
     "com.actelion.research.chem.forcefield.mmff": {
-      "both": 84,
-      "entered": 110,
-      "explicit": 89,
+      "both": 87,
+      "entered": 111,
+      "explicit": 92,
       "public": 132
     },
     "com.actelion.research.chem.forcefield.mmff.table": {
-      "both": 29,
+      "both": 53,
       "entered": 83,
-      "explicit": 29,
+      "explicit": 53,
       "public": 86
     },
     "com.actelion.research.chem.forcefield.mmff.type": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1076,
-    "entered": 2018,
-    "explicit": 1098,
+    "both": 1105,
+    "entered": 2021,
+    "explicit": 1126,
     "public": 10268
   }
 }

@@ -60,3 +60,13 @@ DockingTest, DockRankingAuditTest and InteractionAuditTest. Twelve used
 randomized class and method orders. All 1,152 test executions passed,
 including 240 runs of the new checks across ten method orders. These
 checks cover ordering and CPU sensitivity for the fixed fixture only.
+
+## Constructor controls
+
+Run the same MCS search with the two-argument and grid-size constructors,
+and explicitly with 50 steps, 10 starts, 6 Å padding and ChemPLP. The
+callback cancels after the first completed pose. Check the initial result,
+score contributions, input identity and original coordinates across all
+three overloads. This tests the first result only. It cannot establish
+that the full search would consider the same number of candidates.
+The original implicit hydrogen rejection case is retained.

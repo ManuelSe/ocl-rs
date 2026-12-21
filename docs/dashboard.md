@@ -26,6 +26,7 @@
 | [Transformations](transform-panel.md) | 8 methods, nested and standalone serialization, scaled quaternions | transform-001 through transform-003 |
 | [Bit vectors and counts](bitvector-panel.md) | 512 bits, 4,096 ordered similarities, 100 small count pairs | bit-index-001, similarity-001 |
 | [MMFF table and pair checks](mmff-panel.md) | 9,900 bond keys, 18 directed water pairs, variant controls | Parameter provenance and physical accuracy |
+| [MMFF fallback selection](mmff-defaults.md) | 495 equivalence cells, 30 directional rows, 216 energy comparisons | Unseen chemical environments and physical accuracy |
 | [Electrostatic selection](electrostatics.md) | 108 derivatives, 11 shortest-path graphs and cutoff controls | Extreme separations and excluded pairs |
 | [Gradient scaling](scale-gradient-audit.md) | Ion pair, scalar quadratic and 72 default minimizations | force-003, effect of custom thresholds |
 | [Minimizer callbacks](force-field-events.md) | Deterministic timer paths, interruption, coordinate ownership and variance | Background-thread scheduling |
@@ -78,7 +79,7 @@ time with proposed expectations. The pin produced 96 differences across
 88 focused regressions and eight related methods. All 86 distinct paired
 controls passed.
 
-The 418 JUnit methods include eight Bootstrap tests. Additional shared data
+The 425 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -98,25 +99,25 @@ FFP512 and rigid fits with one and two workers.
 ## Static and measured coverage
 
 The [component analysis](scope.md#dependency-group-review) found 176 groups with
-at least one measured entry. Twenty-three have explicit calls and measured entries
+at least one measured entry. Twenty-four have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
-CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
+CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, PeriodicTable, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1098 of 13,582 public
-declarations, leaving 12,484 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1126 of 13,582 public
+declarations, leaving 12,456 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 120
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 121
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,018 were entered](../reports/reach.json)
-(19.7%), 1098 were explicitly called (10.7%) and 1076 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,021 were entered](../reports/reach.json)
+(19.7%), 1126 were explicitly called (11.0%) and 1105 were both entered and explicitly called. 21 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -180,7 +181,7 @@ is made from internal execution.
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
-| DockingEngine | 266 / 368 | 81 / 138 |
+| DockingEngine | 273 / 368 | 88 / 138 |
 | DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
 | DockingUtils | 23 / 96 | 14 / 38 |
 | LigandPose | 141 / 142 | 39 / 42 |
@@ -206,7 +207,12 @@ is made from internal execution.
 | VanDerWaals | 83 / 84 | 31 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
 | Atom | 15 / 15 | 7 / 8 |
+| Bndk | 7 / 7 | 0 / 0 |
 | Charge | 25 / 26 | 20 / 22 |
+| CovRad | 7 / 7 | 0 / 0 |
+| Def | 3 / 3 | 0 / 0 |
+| Dfsb | 16 / 16 | 6 / 6 |
+| HerschbachLaurie | 6 / 6 | 0 / 0 |
 | Torsion | 83 / 139 | 60 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
 | Torsion | 35 / 37 | 31 / 40 |
