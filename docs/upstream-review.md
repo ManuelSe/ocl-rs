@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [75 characterizations](../validation/deviations/open.json) remain
+All [79 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -82,6 +82,10 @@ be reviewed when its result changes.
 | chirality-001 | The two mirror images have different IDCodes, but both are classified as meso. Each fully specified molecule is a known enantiomer. | [Controls](pseudo-stereo.md) · [PR 257](https://github.com/Actelion/openchemlib/pull/257) open |
 | chirality-002 | With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted. Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
 | chirality-003 | Four absolute groups are encoded as three ABS and one AND. The decoded molecule is reported as a racemate. The single meso form keeps all four absolute assignments. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
+| molfile-001 | The V2000 reader and direct parity preparation throw ArrayIndexOutOfBoundsException when an explicit H follows two tied F neighbors of phosphorus. The six-atom graph passes validation. Equal F ligands preclude E/Z and either drawing has the same identity as the implicit-H form. | [Controls](molfile-parity.md) · local review |
+| torsion-001 | With both torsion flags and a span of 15°, two equally frequent peaks at 4° and 6° stay separate. The pair should be merged at 5°, just as when the flags are requested separately. | [Controls](conformer-api.md) · local review |
+| torsion-002 | An inverted lookup between two mode loads leads to a NullPointerException in get72BinCounts or mergeTorsions. A 71° inverted peak and 72 bins should be available after both modes are loaded, regardless of the earlier lookup. | [Controls](conformer-api.md) · local review |
+| torsion-003 | Inverted peaks can reach 534°. A peak at 0° can become 360°. All peaks should lie in [0°, 360°) with their reflected ranges and frequencies. | [Controls](conformer-api.md) · local review |
 
 ## Documentation only
 

@@ -231,6 +231,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "conf.TorsionDB conf.TorsionDetail conf.TorsionDescriptorHelper conf.TorsionDescriptor conf.TorsionRelevanceHelper".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -339,8 +345,12 @@ def check_tests(cases):
             "chirality-001",
             "chirality-002",
             "chirality-003",
+            "molfile-001",
+            "torsion-001",
+            "torsion-002",
+            "torsion-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 75,
+        and len(deviations) == len(gate["unresolved"]) == 79,
         "review discrepancy registry",
     )
     for d in deviations:

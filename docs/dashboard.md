@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 75 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 79 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -12,6 +12,8 @@
 | [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 through chirality-003, compatibility with stored codes |
 | [Fixed docking poses](dock-ranking.md) | Contact ranking, state vectors, torque and restraints | docking-001 to docking-003, optimized rankings |
 | [Torsion parameters](torsion-parameters.md) | 120 directed lookups, energy derivatives and 540 full minimizations | force-004, other parameters and larger systems |
+| [Conformer and torsion tables](conformer-api.md) | 72 explicit targets, 7,382 COD records and 323 generated inverses | torsion-001 through torsion-003, bin convention |
+| [CCD development set](ccd.md) | 41,857 inputs twice, 2,000,101 atoms and 2,082,017 bonds compared | [molfile-001](molfile-parity.md), 10,569 records reserved |
 | [Assignment](assignment-panel.md) | 24,628 exhaustive matrices, CF₄ distances and 36 star pairs | assignment-001, heuristic tree pruning |
 | [Ionization](ionization-panel.md) | 594 permutation checks and helper controls | ionization-001 through ionization-003, no pKa claim |
 | [Catalysts](catalyst-stereo.md) and [reaction fields](reaction-3d.md) | Tetrahedral ligand permutations and 1,600 combinations of channels and coordinates | reaction-005, external writers |
@@ -67,11 +69,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 82 differences across
-75 focused regressions and seven related methods. All 73 distinct paired
+time with proposed expectations. The pin produced 86 differences across
+79 focused regressions and seven related methods. All 77 distinct paired
 controls passed.
 
-The 374 JUnit methods include eight Bootstrap tests. Additional shared data
+The 387 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -91,7 +93,7 @@ FFP512 and rigid fits with one and two workers.
 ## Static and measured coverage
 
 The [component analysis](scope.md#dependency-group-review) found 164 groups with
-at least one measured entry. Nineteen have explicit calls and measured entries
+at least one measured entry. Twenty-one have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
@@ -100,16 +102,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 922 of 13,582 public
-declarations, leaving 12,660 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 981 of 13,582 public
+declarations, leaving 12,601 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 111
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 114
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,862 were entered](../reports/reach.json)
-(18.1%), 922 were explicitly called (9.0%) and 901 were both entered and explicitly called. 21 targets without a measured entry
+Of 10,268 public methods and constructors, [1,889 were entered](../reports/reach.json)
+(18.4%), 981 were explicitly called (9.6%) and 960 were both entered and explicitly called. 21 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -123,7 +125,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1957 / 2388 | 1630 / 2220 |
+| Canonizer | 1963 / 2388 | 1645 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 17 / 18 |
 | CanonizerMesoHelper | 243 / 338 | 190 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
@@ -134,11 +136,11 @@ is made from internal execution.
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 803 / 1667 | 527 / 1417 |
+| Molecule | 810 / 1667 | 532 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 180 / 360 | 130 / 291 |
-| MolfileParser | 451 / 793 | 248 / 586 |
+| MolfileParser | 455 / 793 | 254 / 586 |
 | MolfileV3Creator | 201 / 315 | 139 / 259 |
 | RingCollection | 345 / 435 | 288 / 400 |
 | SSSearcher | 743 / 899 | 562 / 822 |
@@ -156,8 +158,13 @@ is made from internal execution.
 | Translation | 29 / 29 | 0 / 0 |
 | BondAngleSet | 147 / 265 | 127 / 211 |
 | BondRotationHelper | 118 / 206 | 55 / 126 |
-| Conformer | 96 / 121 | 34 / 52 |
+| Conformer | 121 / 121 | 52 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
+| TorsionDB | 241 / 271 | 184 / 227 |
+| TorsionDescriptor | 35 / 38 | 21 / 26 |
+| TorsionDescriptorHelper | 129 / 192 | 75 / 152 |
+| TorsionDetail | 191 / 242 | 151 / 236 |
+| TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
 | DescriptorEncoder | 270 / 276 | 119 / 128 |
 | DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |

@@ -1,0 +1,98 @@
+# Chemical Component Dictionary development comparison
+
+The [wwPDB Chemical Component Dictionary](https://www.wwpdb.org/data/ccd)
+provides a paired SDF and mmCIF collection. The [archive terms](https://www.wwpdb.org/about/usage-policies)
+specify CC0 1.0. Both downloads were retrieved on 2026-12-21. The server
+reported 2026-12-13 13:39:36 UTC as the last modification time for both.
+The [pin report](../reports/ccd.json) includes both SHA-256 values.
+Keep the original compressed archives. The URLs rotate and a newer
+snapshot requires a fresh review. Raw records, partition manifest,
+transformed input, reference data and Java captures stay local.
+
+## Reproduce
+
+Run setup and test-java first. The optional Python environment needs Gemmi
+0.7.3 for reading mmCIF. The two compressed files total about 154 MB.
+Reserve several GB for the expanded dictionary and independent runs.
+Use a new output directory each time.
+
+```sh
+mkdir -p .cache/ccd
+base=https://files.wwpdb.org/pub/pdb/data/monomers
+for name in components.cif.gz components-pub.sdf.gz
+do
+    test -e ".cache/ccd/$name" || curl -fSL "$base/$name" -o ".cache/ccd/$name"
+done
+python3 -m venv .cache/ccd/env
+.cache/ccd/env/bin/python -m pip install gemmi==0.7.3
+.cache/ccd/env/bin/python scripts/ccd.py .cache/ccd reports/local/ccd-pin
+```
+
+To check a locally built repair, add `--candidate /path/to/openchemlib.jar`
+and use another output directory. The [candidate report](../reports/ccd-molfile-001.json)
+uses the isolated molfile-001 fix on 8172df5a. The candidate mode requires
+successful parsing of WUX as well.
+
+## Partition before OCL evaluation
+
+Pair records by the component ID. All 52,426 dictionary and SDF keys must
+agree one to one. Retain duplicate structures and every input in source
+order. Hash the string `ocl-rs-ccd-v1/` followed by the alphabetically
+sorted heavy element counts in uppercase with commas, e.g. `C2,O3`.
+Exclude H, D and T only from this grouping step. Use the SHA-256 integer
+modulo five. Remainder zero reserves the entire family for a later holdout.
+This keeps the same heavy atom composition together even across charge
+states and isomers. It cannot prevent shared scaffolds or overlap with
+other development corpora.
+
+| Partition | Composition groups | Records |
+|---|---:|---:|
+| Development | 15,345 | 41,857 |
+| Reserved | 3,842 | 10,569 |
+
+Only membership and composition were needed from the reserved set. No
+reserved molecule was sent to OCL. The split is internal to this source
+and does not constitute independent release authorization.
+
+## Independent checks and results
+
+[The comparator](../scripts/ccd.py) reconstructs the graph from mmCIF
+atom names, element symbols, D or T masses, charge, ordered atom rows and
+bond endpoints. It checks SDF fixed columns and M CHG entries before
+comparison. The [Java reader](../validation/differential/CcdReader.java)
+restores original indices using the hydrogen map. The graph comparison
+requires all atoms including explicit H, numeric bond orders and the
+undirected endpoints. The comparison covers the following counts.
+
+| Check | Pinned | With molfile-001 |
+|---|---:|---:|
+| Input records in each of two JVMs | 41,857 | 41,857 |
+| Parsed, including one empty record | 41,856 | 41,857 |
+| Atoms compared | 2,000,101 | 2,000,194 |
+| Bonds compared | 2,082,017 | 2,082,114 |
+| Complete ideal coordinates | 41,538 | 41,539 |
+| Other supplied coordinates | 114 | 114 |
+| Missing ideal coordinates and all-zero SDF | 204 | 204 |
+
+For 666 records a missing mmCIF charge was distinguished from a numeric
+zero. Require the SDF charge in every case, including defaults. Every
+specified mmCIF charge agreed. The 114 records with partial or absent ideal
+coordinates and nonzero SDF positions use the SDF values. Positions are
+checked in Å exactly after binary32 conversion and OCL's Y and Z sign
+changes. These are format checks, not measurements of geometry quality.
+
+For the 204 all-zero records without complete ideal coordinates, OCL
+may invent a planar layout. The first exploratory run found 103 records
+with different coordinates across two JVMs. The repeated pin run found
+108. All changes were confined to this stratum. Preserve both raw outputs
+and the changed flags in audit.jsonl. Check finite coordinates and zero Z,
+omit only these generated positions from the stable digest and continue
+to require the full atom and bond checks. The two pin runs agreed on
+the digest of compared fields. Other coordinate variation fails the run.
+
+The single pin exception was [WUX](molfile-parity.md). Its four excessive
+carbon valences are independent of the tied-ligand bug. No source record
+was silently removed. The reader has six synthetic cases. Nine comparator
+controls challenge ID, parsing status, atom loss, element, isotope, charge,
+coordinate sign, endpoint and order. This panel does not validate chemical
+feasibility or assign reference stereochemistry.

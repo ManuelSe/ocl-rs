@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1630,
+        1645,
         2220
       ],
       "LINE": [
-        1957,
+        1963,
         2388
       ],
       "METHOD": [
@@ -264,15 +264,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        527,
+        532,
         1417
       ],
       "LINE": [
-        803,
+        810,
         1667
       ],
       "METHOD": [
-        157,
+        158,
         232
       ]
     },
@@ -320,15 +320,15 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        248,
+        254,
         586
       ],
       "LINE": [
-        451,
+        455,
         793
       ],
       "METHOD": [
-        42,
+        43,
         55
       ]
     },
@@ -564,15 +564,15 @@
     },
     "com.actelion.research.chem.conf.Conformer": {
       "BRANCH": [
-        34,
+        52,
         52
       ],
       "LINE": [
-        96,
+        121,
         121
       ],
       "METHOD": [
-        31,
+        38,
         38
       ]
     },
@@ -588,6 +588,76 @@
       "METHOD": [
         5,
         5
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionDB": {
+      "BRANCH": [
+        184,
+        227
+      ],
+      "LINE": [
+        241,
+        271
+      ],
+      "METHOD": [
+        25,
+        26
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionDescriptor": {
+      "BRANCH": [
+        21,
+        26
+      ],
+      "LINE": [
+        35,
+        38
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionDescriptorHelper": {
+      "BRANCH": [
+        75,
+        152
+      ],
+      "LINE": [
+        129,
+        192
+      ],
+      "METHOD": [
+        16,
+        18
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionDetail": {
+      "BRANCH": [
+        151,
+        236
+      ],
+      "LINE": [
+        191,
+        242
+      ],
+      "METHOD": [
+        14,
+        14
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionRelevanceHelper": {
+      "BRANCH": [
+        18,
+        20
+      ],
+      "LINE": [
+        24,
+        26
+      ],
+      "METHOD": [
+        2,
+        3
       ]
     },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {

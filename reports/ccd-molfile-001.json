@@ -1,0 +1,36 @@
+{
+  "atomCounts": {
+    "1-20": 3472,
+    "101+": 1484,
+    "21-50": 22833,
+    "51-100": 14067,
+    "empty": 1
+  },
+  "candidate": true,
+  "comparator": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+  "compared": "daf10f6b97c0b9df3209b14ecf257c83fe9152a2284fe16faed0a66a3348f684",
+  "controls": 9,
+  "failures": {},
+  "gemmi": "0.7.3",
+  "inputs": {
+    "reference.jsonl": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+    "requests.jsonl": "55cd5e72212414fadb1d099e5a36c5c0dc382d8f4ef211f017bd57bab8f61655",
+    "split.tsv": "6a9f6283b5675082aad3d931366a7c7adc02638bf12183e14cf8a74450582035"
+  },
+  "jar": "ae05480cb0600b66b97c164200d25617699063e9d9871c38829f4a7064ecdbc9",
+  "reader": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+  "sources": {
+    "components-pub.sdf.gz": "b6f3364633fb4d92489fcf1ac09e8e462024ed528a72698793215504972fa9bd",
+    "components.cif.gz": "c6f5d899d8d87d7a51256ce35c67329fe14a9c39e69ab4be137e67598c6da729"
+  },
+  "stats": {
+    "atoms": 2000194,
+    "bonds": 2082114,
+    "idealComplete": 41539,
+    "layout": 204,
+    "missingCharge": 666,
+    "otherCoordinates": 114,
+    "parsed": 41857,
+    "records": 41857
+  }
+}

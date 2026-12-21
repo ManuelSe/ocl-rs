@@ -436,3 +436,20 @@ two-pair case. Require the balanced round trip separately and restrict
 the proposed choice of partners to interchangeable terminal arms. In
 the synthetic panel 91 of 168 IDCodes changed. This makes compatibility
 with stored codes a material review question.
+
+## 2026-12-21 · CCD partition and angle tables
+
+Partition the [CCD](ccd.md) by heavy element counts before sending
+development records to Java. This prevents formula-equivalent entries
+from crossing the split without asking either canonicalizer to define
+a family. Keep failures and an empty structure. Missing mmCIF values
+are distinct from zero. Do not compare invented coordinates as fixed
+input data. Use only the SDF and mmCIF source values to decide which
+positions are absent. Compare the graph on all successful reads.
+
+The WUX exception also occurs with a synthetic phosphorus example within
+the valence limits. Keep the tied ligands paired. A broader guard based on
+the total number of neighbors suppressed previously assigned E/Z values.
+Treat mixed torsion flags, cache state and angular periods separately.
+Use a concurrent cache for inverse entries populated by parallel lookups.
+Do not infer safe concurrent reinitialization from that test.

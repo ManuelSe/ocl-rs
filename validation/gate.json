@@ -78,7 +78,11 @@
     "force-004",
     "chirality-001",
     "chirality-002",
-    "chirality-003"
+    "chirality-003",
+    "molfile-001",
+    "torsion-001",
+    "torsion-002",
+    "torsion-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

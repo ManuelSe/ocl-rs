@@ -768,5 +768,45 @@
     "evidence": "docs/mirror-balance.md",
     "observed": "Four absolute groups are encoded as three ABS and one AND. The decoded molecule is reported as a racemate.",
     "expected": "The single meso form keeps all four absolute assignments."
+  },
+  {
+    "id": "molfile-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolfileParityTest.tiedLigands",
+    "control": "MolfileParityTest.controls",
+    "evidence": "docs/molfile-parity.md",
+    "observed": "The V2000 reader and direct parity preparation throw ArrayIndexOutOfBoundsException when an explicit H follows two tied F neighbors of phosphorus.",
+    "expected": "The six-atom graph passes validation. Equal F ligands preclude E/Z and either drawing has the same identity as the implicit-H form."
+  },
+  {
+    "id": "torsion-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ConformerApiTest.combinedModes",
+    "control": "ConformerApiTest.mergedPeaks",
+    "evidence": "docs/conformer-api.md",
+    "observed": "With both torsion flags and a span of 15°, two equally frequent peaks at 4° and 6° stay separate.",
+    "expected": "The pair should be merged at 5°, just as when the flags are requested separately."
+  },
+  {
+    "id": "torsion-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ConformerApiTest.stagedInversion",
+    "control": "ConformerApiTest.stagedControl",
+    "evidence": "docs/conformer-api.md",
+    "observed": "An inverted lookup between two mode loads leads to a NullPointerException in get72BinCounts or mergeTorsions.",
+    "expected": "A 71° inverted peak and 72 bins should be available after both modes are loaded, regardless of the earlier lookup."
+  },
+  {
+    "id": "torsion-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ConformerApiTest.inversePeriod",
+    "control": "ConformerApiTest.inverseControl",
+    "evidence": "docs/conformer-api.md",
+    "observed": "Inverted peaks can reach 534°. A peak at 0° can become 360°.",
+    "expected": "All peaks should lie in [0°, 360°) with their reflected ranges and frequencies."
   }
 ]

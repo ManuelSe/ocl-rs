@@ -168,6 +168,42 @@
 +    int direct = cAtomCIPParityProblem;
      for (String[] pair :
          List.of(
+--- a/ConformerApiTest.java
++++ b/ConformerApiTest.java
+@@ -220,5 +220,5 @@
+     try (var db = new Tables()) {
+       db.load(ANGLES | BINS, 15);
+-      assertArrayEquals(new short[]{4,6}, db.angles(PEAKS));
++      assertArrayEquals(new short[]{5}, db.angles(PEAKS));
+       assertEquals(72, db.bins(PEAKS).length);
+     }
+@@ -249,14 +249,11 @@
+       assertArrayEquals(new short[]{71}, db.angles(INVERSE));
+       db.load(BINS, 15);
+-      var ex = assertThrows(InvocationTargetException.class, () -> db.bins(INVERSE));
+-      assertInstanceOf(NullPointerException.class, ex.getCause());
+-      assertEquals("get72BinCounts", ex.getCause().getStackTrace()[0].getMethodName());
++      assertEquals(72, db.bins(INVERSE).length);
+     }
+     try (var db = new Tables()) {
+       db.load(BINS, 15);
+       assertEquals(72, db.bins(INVERSE).length);
+-      var ex = assertThrows(InvocationTargetException.class, () -> db.load(ANGLES, 15));
+-      assertInstanceOf(NullPointerException.class, ex.getCause());
+-      assertEquals("mergeTorsions", ex.getCause().getStackTrace()[0].getMethodName());
++      db.load(ANGLES, 15);
++      assertArrayEquals(new short[]{71}, db.angles(INVERSE));
+     }
+   }
+@@ -280,6 +277,6 @@
+     assertArrayEquals(new short[]{6,114,160,186,294,340},
+         TorsionDB.getTorsions(TorsionDB.normalizeID(HALF)));
+-    assertArrayEquals(new short[]{200,246,354,380,426,534}, TorsionDB.getTorsions(HALF));
+-    assertArrayEquals(new short[]{360}, TorsionDB.getTorsions("gJQAAIRYjPNcENbwVB^`<"));
++    assertArrayEquals(new short[]{20,66,174,200,246,354}, TorsionDB.getTorsions(HALF));
++    assertArrayEquals(new short[]{0}, TorsionDB.getTorsions("gJQAAIRYjPNcENbwVB^`<"));
+   }
+ }
 --- a/DepictionTest.java
 +++ b/DepictionTest.java
 @@ -119,5 +119,5 @@
@@ -579,6 +615,15 @@
 +    }
    }
  }
+--- a/MolfileParityTest.java
++++ b/MolfileParityTest.java
+@@ -8,5 +8,5 @@
+ class MolfileParityTest {
+   // molfile-001. A plain H displaces one of two tied F neighbors during pro-parity ranking.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final String INPUT =
 --- a/PdbAuditTest.java
 +++ b/PdbAuditTest.java
 @@ -154,5 +154,5 @@
