@@ -170,9 +170,9 @@
       "public": 6
     },
     "com.actelion.research.chem.conf": {
-      "both": 85,
-      "entered": 118,
-      "explicit": 85,
+      "both": 87,
+      "entered": 122,
+      "explicit": 87,
       "public": 160
     },
     "com.actelion.research.chem.conf.torsionstrain": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1126,
-    "entered": 2034,
-    "explicit": 1147,
+    "both": 1128,
+    "entered": 2038,
+    "explicit": 1149,
     "public": 10268
   }
 }

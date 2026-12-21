@@ -52,7 +52,7 @@ field-only groups.
 <!-- table -->
 | Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
 |---|---:|---:|---:|---:|---:|---:|
-| Coordinates | 657 | 212 | 429 | 208 | 6,047 / 9,525 | 3,431 / 5,867 |
+| Coordinates | 657 | 214 | 433 | 210 | 6,097 / 9,525 | 3,455 / 5,867 |
 | Depiction | 143 | 10 | 33 | 10 | 971 / 2,450 | 479 / 1,513 |
 | Docking | 243 | 53 | 94 | 52 | 1,609 / 3,265 | 560 / 1,558 |
 | Formats | 614 | 105 | 185 | 105 | 3,847 / 10,688 | 2,594 / 8,525 |

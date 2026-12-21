@@ -261,6 +261,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "conf.ConformerSet".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -383,8 +389,9 @@ def check_tests(cases):
             "force-005",
             "force-006",
             "idcoords-001",
+            "conformerset-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 89,
+        and len(deviations) == len(gate["unresolved"]) == 90,
         "review discrepancy registry",
     )
     for d in deviations:

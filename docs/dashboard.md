@@ -1,12 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 89 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 90 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Graph overloads](graph-overloads.md) | 15 copy ranges, 32 deletion subsets and 16 virtual cuts | 3D encoding, incomplete edge selections |
 | [Conformer decoding](coordinate-decoding.md) | 144 coordinate comparisons and 1,500 layouts | idcoords-001, canonical order required |
+| [Conformer sets](conformer-set.md) | 24 suffix and count cases, 960 combined sets | conformerset-001, optional torsion deduplication |
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
@@ -77,11 +78,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 97 differences across
-89 focused regressions and eight related methods. All 87 distinct paired
+time with proposed expectations. The pin produced 98 differences across
+90 focused regressions and eight related methods. All 88 distinct paired
 controls passed.
 
-The 432 JUnit methods include eight Bootstrap tests. Additional shared data
+The 434 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -110,16 +111,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1147 of 13,582 public
-declarations, leaving 12,435 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1149 of 13,582 public
+declarations, leaving 12,433 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 121
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,034 were entered](../reports/reach.json)
-(19.8%), 1147 were explicitly called (11.2%) and 1126 were both entered and explicitly called. 21 targets without a measured entry
+Of 10,268 public methods and constructors, [2,038 were entered](../reports/reach.json)
+(19.8%), 1149 were explicitly called (11.2%) and 1128 were both entered and explicitly called. 21 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -167,6 +168,7 @@ is made from internal execution.
 | BondAngleSet | 147 / 265 | 127 / 211 |
 | BondRotationHelper | 118 / 206 | 55 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
+| ConformerSet | 62 / 89 | 33 / 48 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | TorsionDB | 241 / 271 | 184 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |

@@ -908,5 +908,15 @@
     "evidence": "docs/coordinate-decoding.md",
     "observed": "A horizontal F–Cl bond of relative length 1.5 is decoded by parseCoordinates() with length 1.26316 and a nonzero y difference.",
     "expected": "The coordinate-only path should reproduce the full decoder on the same canonical graph."
+  },
+  {
+    "id": "conformerset-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ConformerSetAuditTest.byteArrayEnd",
+    "control": "ConformerSetAuditTest.suffixControl",
+    "evidence": "docs/conformer-set.md",
+    "observed": "The byte-array ConformerSet constructor uses index −1 after the last pose in a multi-pose record and after a single pose with the enantiomer suffix.",
+    "expected": "Read the same poses and reflected copies as the String constructor."
   }
 ]

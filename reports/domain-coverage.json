@@ -576,6 +576,20 @@
         38
       ]
     },
+    "com.actelion.research.chem.conf.ConformerSet": {
+      "BRANCH": [
+        33,
+        48
+      ],
+      "LINE": [
+        62,
+        89
+      ],
+      "METHOD": [
+        8,
+        10
+      ]
+    },
     "com.actelion.research.chem.conf.SymmetryCorrectedRMSDCalculator": {
       "BRANCH": [
         22,
