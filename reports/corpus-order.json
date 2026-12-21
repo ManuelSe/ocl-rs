@@ -1,0 +1,26 @@
+{
+  "controls": 7,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "rings": {
+    "counts": {
+      "3": 125,
+      "4": 625,
+      "5": 3125,
+      "6": 15625,
+      "7": 78125,
+      "8": 390625
+    },
+    "summary": "a4a616fb3d99be64c05fe3814b0f1bf16556f5610328628ab423e04eb5021420",
+    "total": 488250
+  },
+  "script": "280ca8c4cc9365879ed95bc06427caf57e11cbd9faa90a25b22bf026f1a8ccce",
+  "stereo": {
+    "counts": {
+      "2": 36,
+      "4": 1296,
+      "6": 46656
+    },
+    "summary": "61109e5a4ac5d8c91b5ca8e70364205c404002e4181031a5fe8f0d62bf6d23a2",
+    "total": 47988
+  }
+}

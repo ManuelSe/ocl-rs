@@ -497,3 +497,10 @@ to translation response under the selected 2D encoding.
 Allow opt-in parallelism for independent source mutations. Keep the
 default at one worker, maintain JVM isolation and preserve report order.
 Compare the serial and parallel reports before relying on parallel runs.
+
+## 2026-12-21 · Input order
+
+Check each generated ring and stereo record by independently reconstructing
+its position in the input space. Require complete replay digests in
+addition to class counts. Keep performance measurements provisional
+when concurrent workloads or fork variation affect timings.

@@ -60,3 +60,15 @@ matched. This tests alternative traversals of the same 33,327 graphs.
 |---|---|
 | `10bfe4267f5b41e5da24135154740508756e23c5314301c9ff93e172b0ee9681` | Rewritten input |
 | `2aaec4f22fdafcf30b9c648d67128d938a55d145c8c74d9df77d78921c11b782` | Java TSV |
+
+## Independent check of input streams
+
+After running this suite and the [stereochemical chains](stereo-chains.md),
+run `python3 scripts/corpus_order.py`. For the extended RDKit runs append
+`--full`. The [checker](../scripts/corpus_order.py) uses successive
+integer divisions by five or six to reconstruct the expected traversal
+at every position. It compares each input and Java row with that string
+and verifies both capture digests and the generating sources. Seven
+controls include joint omissions that leave an equivalent representative.
+The [full report](../reports/corpus-order.json) covers 488,250 ring
+traversals and 47,988 stereo records.

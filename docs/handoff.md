@@ -23,6 +23,7 @@ python3 scripts/powered.py
 python3 scripts/ring_corpus.py
 python3 scripts/bridges.py 7
 python3 scripts/stereo_chains.py
+python3 scripts/corpus_order.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java
 python3 scripts/project.py mutation-java
@@ -64,6 +65,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   signatures. All 429 portable checks passed with the combined proposed
   changes. The 53 domain mutations gave identical reports with one and
   four workers.
+- The [418-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/50906104654) matched all nine reports, three corpus summaries and dispatch targets.
+  The [stream audit](ring-corpus.md) reproduced all 536,238 full inputs.
+  The [benchmark repeat](domain-benchmarks.md) showed timing variation on two workloads.
 - 430 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Fifty-nine [targeted](mutations.md)
@@ -170,7 +174,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 1142 explicit public targets, 2,028 measured method or constructor entries,
   121 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 185 inputs and the resource digest. Verify rejects 17 damaged
+  binds 186 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

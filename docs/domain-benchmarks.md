@@ -111,3 +111,24 @@ rejected again. The two-worker search rates spanned 2.36–3.18 million
 operations/s and triggered the instability warning. No other group
 crossed the warning threshold in this one run. This does not isolate
 the effect of compiler policy from external load.
+
+## Development repeat on 2026-12-21
+
+The v2 run took 64.7 s. Both the saved report and its recomputed
+summaries passed verification. A changed checksum was rejected. The
+separate single-worker benzene pilot returned the expected identity.
+Seven batches of 1,000 took 27.45–54.49 ms with a median of 31.35 ms.
+
+| Domain | Workers | Median ops/s | Fork range | Batch p95 ms | Peak KiB |
+|---|---:|---:|---:|---:|---:|
+| Carbonyl | 1 | 1701759 | 1693950–1721864 | 3.01 | 154860 |
+| Carbonyl | 2 | 3173436 | 3044251–3201439 | 3.55 | 171992 |
+| FFP512 | 1 | 3538 | 3380–3557 | 24.45 | 154500 |
+| FFP512 | 2 | 6784 | 6781–7081 | 21.40 | 155172 |
+| Rigid fit | 1 | 452521 | 373900–471526 | 6.90 | 151660 |
+| Rigid fit | 2 | 853433 | 552862–888364 | 8.67 | 151676 |
+
+Two-worker rates were 1.86, 1.92 and 1.89 times the corresponding
+one-worker rates. Fingerprinting and rigid fitting triggered drift or
+spread warnings. The host was shared. Treat the results as development
+measurements only. Raw samples remain in the local reports directory.

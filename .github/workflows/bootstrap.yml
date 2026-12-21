@@ -53,6 +53,7 @@ jobs:
           python3 scripts/ring_corpus.py
           python3 scripts/bridges.py 7
           python3 scripts/stereo_chains.py
+          python3 scripts/corpus_order.py
           python3 scripts/alkanes.py --carbons 14 --trials 4
           python3 scripts/labellings.py reports/local/alkanes-14-4
           python3 scripts/project.py coverage-java
@@ -72,6 +73,7 @@ jobs:
             reports/local/api-scope.jsonl
             reports/local/scope.json
             reports/local/dispatch.json
+            reports/local/order.json
             reports/local/rings-6/summary.json
             reports/local/bridges-7/summary.json
             reports/local/stereo-chains-4/summary.json
@@ -122,5 +124,6 @@ jobs:
           python3 scripts/bridges.py 10
           .cache/comparison/bin/python scripts/ring_corpus.py --max-size 8 --rdkit
           .cache/comparison/bin/python scripts/stereo_chains.py --max-sites 6 --rdkit
+          python3 scripts/corpus_order.py --full
           python3 scripts/alkanes.py --carbons 18 --trials 10
           python3 scripts/labellings.py reports/local/alkanes-18-10
