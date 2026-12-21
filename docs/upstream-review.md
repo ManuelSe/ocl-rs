@@ -1,4 +1,4 @@
-# OpenChemLib review queue · 2026-12-20
+# OpenChemLib review queue · 2026-12-21
 
 All [63 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
@@ -35,13 +35,13 @@ be reviewed when its result changes.
 | smiles-001 | The SMARTS writer changes a nitrogen and oxygen exclusion into an inclusion list. The query must match carbon and reject nitrogen and oxygen after a round trip. | [Controls](smiles-audit.md) · [PR 214](https://github.com/Actelion/openchemlib/pull/214) merged |
 | smiles-002 | Mapped SMARTS output drops bond order alternatives and ring restrictions. Atom maps must be preserved without changing which bonds match. | [Controls](smiles-audit.md) · [PR 213](https://github.com/Actelion/openchemlib/pull/213) merged |
 | smiles-003 | A sign-only SMARTS query is written with two charge signs and read as a charge of magnitude two. The writer's existing unit-charge approximation must emit one sign. | [Controls](smiles-audit.md) · [PR 212](https://github.com/Actelion/openchemlib/pull/212) merged |
-| alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · [PR 221](https://github.com/Actelion/openchemlib/pull/221) open |
+| alignment-001 | One extra unmapped point shifts four already matching atoms by 1 Å. The mapped RMSD should remain zero when an unmapped point is added. | [Controls](alignment-audit.md) · [PR 221](https://github.com/Actelion/openchemlib/pull/221) merged |
 | alignment-002 | Multiplying the identity by a 90° rotation gives squared norm 0.75. The unit rotation should be unchanged by the identity. | [Controls](alignment-audit.md) · [PR 220](https://github.com/Actelion/openchemlib/pull/220) open |
-| alignment-003 | A 270° rotation around positive z sends the unit x vector to positive y. A 270° rotation should send the unit x vector to negative y. | [Controls](alignment-audit.md) · [PR 219](https://github.com/Actelion/openchemlib/pull/219) open |
+| alignment-003 | A 270° rotation around positive z sends the unit x vector to positive y. A 270° rotation should send the unit x vector to negative y. | [Controls](alignment-audit.md) · [PR 219](https://github.com/Actelion/openchemlib/pull/219) merged |
 | pdb-001 | Both oxygen atoms in terminal glycine receive the name, serial and coordinates of O. The single-bonded oxygen should use the supplied OXT record. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
 | pdb-002 | Methanol with a shared carbon and alternate oxygen positions is reduced to carbon alone. One oxygen position and the shared carbon should both be retained. | [Controls](pdb-audit.md) · [PR 218](https://github.com/Actelion/openchemlib/pull/218) open |
 | pdb-003 | Cysteine lookup returns null and the peptide link after cysteine is missing in Cys–Gly. The template should resolve for all three spellings and preserve SG, OXT and backbone connectivity. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
-| pdb-004 | Extraction throws NoSuchElementException when only ligand or water records are present. Ligand and water groups should be returned without requiring a protein. | [Controls](pdb-audit.md) · [PR 217](https://github.com/Actelion/openchemlib/pull/217) open |
+| pdb-004 | Extraction throws NoSuchElementException when only ligand or water records are present. Ligand and water groups should be returned without requiring a protein. | [Controls](pdb-audit.md) · [PR 217](https://github.com/Actelion/openchemlib/pull/217) merged |
 | prediction-001 | A reused predictor returns the previous molecule’s fragment details after a no-match result or cancellation. No previous fragments should be returned when the latest calculation has no details. | [Controls](prediction-audit.md) · [PR 216](https://github.com/Actelion/openchemlib/pull/216) open |
 | prediction-002 | A single point is assigned globularity 1, and an exactly collinear unit pair has positive thickness. The existing zero-width guard should return NaN for a point, and a unit line should have zero thickness. | [Controls](prediction-audit.md) · [PR 215](https://github.com/Actelion/openchemlib/pull/215) open |
 | pdb-005 | A terminal glycine with four records and no OXT is assembled with five atoms and two copies of the same oxygen. Each supplied atom should occur once, while internal residues should still support peptide bonds. | [Controls](pdb-audit.md) · [PR 222](https://github.com/Actelion/openchemlib/pull/222) open |
@@ -54,28 +54,28 @@ be reviewed when its result changes.
 | alignmentshape-003 | A requested weight of 0.25 is reported by the handler, while a weight of 0.5 is used in scoring. The supplied weight should be applied to the pharmacophore contribution. | [Controls](shape-alignment-audit.md) · [PR 231](https://github.com/Actelion/openchemlib/pull/231) open |
 | alignmentshape-004 | An identity transform moves the fit volume by 2.295 Å. A separate rigid search reports a near-perfect match while the returned atoms are displaced. A fixed identity pose should remain unchanged and the returned transformation should reproduce the scored pose. | [Controls](shape-alignment-audit.md) · [PR 230](https://github.com/Actelion/openchemlib/pull/230) open |
 | standardization-001 | Neutralisation returns +1 for a neutral product when the negative oxygen is visited before the negative carbon. The return value should equal the sum of the final atom charges in either atom order. | [Controls](standardization-audit.md) · [PR 229](https://github.com/Actelion/openchemlib/pull/229) open |
-| standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) open |
+| standardization-002 | Standardising azide leaves a net positive charge even when residual charge is prohibited. A single proton should bring the charge from −1 to zero. | [Controls](standardization-audit.md) · [PR 228](https://github.com/Actelion/openchemlib/pull/228) merged |
 | standardization-003 | An acidic oxygen is given charge −1 while its explicit proton remains bonded. Deprotonating the oxygen should remove one hydrogen and leave a single bond to carbon. | [Controls](standardization-audit.md) · [PR 227](https://github.com/Actelion/openchemlib/pull/227) open |
 | alignmentshape-005 | The first trial is compared with a translation in Å. The final coordinates match a 50-step replay initialized with that translation. Both sides of the first acceptance decision should be similarity scores. | [Controls](flexible-search-audit.md) · [PR 235](https://github.com/Actelion/openchemlib/pull/235) open |
 | alignmentshape-006 | Both the copy constructor and clone() throw a NullPointerException during force-field setup. A working evaluator should have a working copy in the same pose, with independently movable coordinates. | [Controls](flexible-search-audit.md) · [PR 234](https://github.com/Actelion/openchemlib/pull/234) open |
-| atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · [PR 236](https://github.com/Actelion/openchemlib/pull/236) open |
+| atomtype-001 | Positive atom type counts yield negative weights when their sum crosses the signed 32-bit limit. Two equal positive counts should each give a weight of 1. | [Controls](atom-type-audit.md) · [PR 236](https://github.com/Actelion/openchemlib/pull/236) merged |
 | linear-001 | The LU constructor reads past the last row for an input with more columns than rows. A 2 × 3 input should give a 2 × 2 lower factor and a 2 × 3 upper factor whose product reconstructs the pivoted input. | [Controls](linear-algebra-audit.md) · [PR 237](https://github.com/Actelion/openchemlib/pull/237) open |
-| formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · [PR 239](https://github.com/Actelion/openchemlib/pull/239) open |
-| formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · [PR 238](https://github.com/Actelion/openchemlib/pull/238) open |
-| transform-001 | Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode(). All three standalone transformations should decode and re-encode unchanged. | [Controls](transform-panel.md) · [PR 244](https://github.com/Actelion/openchemlib/pull/244) open |
+| formula-001 | Water equals hydrogen sulfide. Methane equals methanol in one direction and an array exception is thrown in the other. The same elements and counts must match in both directions, and equal formulas must have equal hashes. | [Controls](formula-audit.md) · [PR 239](https://github.com/Actelion/openchemlib/pull/239) merged |
+| formula-002 | The absolute mass contribution of deuterium is 2.0140 Da, over 0.0001 Da below the NIST value. Each deuterium should contribute 2.014102 Da when rounded to six decimal places. | [Controls](formula-audit.md) · [PR 238](https://github.com/Actelion/openchemlib/pull/238) merged |
+| transform-001 | Transformation.decode throws IllegalArgumentException for each standalone rotation, scaling and translation emitted by encode(). All three standalone transformations should decode and re-encode unchanged. | [Controls](transform-panel.md) · [PR 244](https://github.com/Actelion/openchemlib/pull/244) merged |
 | transform-002 | An empty sequence is encoded as a single closing brace. A subsequent translation in a nested sequence is lost on decoding. An empty sequence should encode as {} and leave subsequent operations intact. | [Controls](transform-panel.md) · [PR 243](https://github.com/Actelion/openchemlib/pull/243) open |
 | transform-003 | A sequence constructed from quaternion (2,0,0,0) divides coordinates by four. The quarter turn (1,0,0,1) also changes direction incorrectly. Nonzero scalar multiples of a unit rotor should preserve the same rotation, as before 4ddba5af. | [Controls](transform-panel.md) · [PR 242](https://github.com/Actelion/openchemlib/pull/242) open |
-| bit-index-001 | BitUtils and IntVec both accept negative bit indices. Writing to −1 changes bit 31, and reading −32 throws. Reject negative offsets before indexing, including −1 and Integer.MIN_VALUE. | [Controls](bitvector-panel.md) · [PR 240](https://github.com/Actelion/openchemlib/pull/240) open |
-| similarity-001 | The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN. The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1. | [Controls](bitvector-panel.md) · [PR 241](https://github.com/Actelion/openchemlib/pull/241) open |
+| bit-index-001 | BitUtils and IntVec both accept negative bit indices. Writing to −1 changes bit 31, and reading −32 throws. Reject negative offsets before indexing, including −1 and Integer.MIN_VALUE. | [Controls](bitvector-panel.md) · [PR 240](https://github.com/Actelion/openchemlib/pull/240) merged |
+| similarity-001 | The integer Tanimoto score for [65536] and [16384] is −4/3. The first vector compared with itself gives NaN. The score must remain 4/13 after both inputs are scaled by 16384. Self-similarity must remain 1. | [Controls](bitvector-panel.md) · [PR 241](https://github.com/Actelion/openchemlib/pull/241) merged |
 | descriptor-004 | A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws. Separate encoders must decode 9 on both threads, including at first use. | [Controls](publication-audit.md) · [PR 245](https://github.com/Actelion/openchemlib/pull/245) open |
 | force-003 | An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early. Return the full factor 0.01 and apply it in the convergence test. | [Controls](scale-gradient-audit.md) · [PR 246](https://github.com/Actelion/openchemlib/pull/246) open |
-| canonical-001 | When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue. Keep all 32 trailing bits and rank 2 above 0. | [Controls](canonical-audit.md) · [PR 247](https://github.com/Actelion/openchemlib/pull/247) open |
+| canonical-001 | When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue. Keep all 32 trailing bits and rank 2 above 0. | [Controls](canonical-audit.md) · [PR 247](https://github.com/Actelion/openchemlib/pull/247) merged |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
-| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) open |
+| substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) merged |
 
 ## Additional upstream check
 
@@ -309,3 +309,22 @@ was added to the description after submission. The patch stayed at
 `31038983667670269b01deadd282ed759dd9c2d8`. All five
 [Java builds](https://github.com/Actelion/openchemlib/actions/runs/50684286819)
 passed. The live and offline review views were checked on all 60 cards.
+
+## Upstream replay on 2026-12-21
+
+Twelve more PRs were merged after 45b1a43f. At
+[8172df5a](https://github.com/Actelion/openchemlib/commit/8172df5a5735afac3e97c3195ffe722b7f9ec5f7) the tracker listed 38 merged and 22 open.
+The new merges were 217, 219, 221, 223, 228, 236, 238, 239, 240, 241,
+244 and 247. Build the clean upstream revision separately from the pin
+with the Maven wrapper under JDK 21. Local JAR SHA-256 was
+`5f58f6a3e743a46612dbb46653f8c594443f8ff03c33a17392da98845bdd5ce9`.
+
+Use the corrected assertions from the corresponding review cards only
+for merged fixes. Retain the other characterizations. PR 223 changes
+documentation. In ScaleAuditTest the Tanimoto mismatch count changed
+from 4,089 to zero after PR 241. All 4,096 non-unit quaternion examples
+still differed on this revision. The mixed result is expected while
+PR 242 is open. With this distinction the portable replay passed 329
+tests without skips. The JAR origin assertion applies only to the pin.
+The 52 state sequences and 36 pilot cases matched. The accepted pin
+and disposition requirements remain unchanged.

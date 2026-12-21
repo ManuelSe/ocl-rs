@@ -383,3 +383,16 @@ Exercise both outcomes of the [notification timer](force-field-events.md)
 with a synthetic field. Use the protected interval in the fixture so the
 production clock and default MMFF behavior stay intact. Retain raw coverage
 counts across runs, including earlier timer-dependent variation.
+
+## 2026-12-21 · Upstream merges and Maven availability
+
+Retain the pin and isolate expected changes in a [comparison build](upstream-review.md#upstream-replay-on-2026-12-21).
+A single method may exercise multiple PRs with different merge states.
+Review the individual assertions in those methods.
+
+The [f5ed5e7 workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50685769859)
+received four HTTP 429 responses for the Maven archive. Its rerun
+passed. Use the Apache archive on the final attempt for this binary.
+A local simulation of three 429s followed by the actual fallback
+installed Maven 3.9.9. Both downloads had identical bytes and the
+same pinned SHA-512. All four offline download tests passed.

@@ -1,4 +1,4 @@
-# Java Reference Validation 1.0 · 2026-12-20
+# Java Reference Validation 1.0 · 2026-12-21
 
 **Rust CLOSED.** 63 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 

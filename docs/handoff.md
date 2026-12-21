@@ -1,4 +1,4 @@
-# Java Reference Validation 1.0 · 2026-12-20
+# Java Reference Validation 1.0 · 2026-12-21
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
 the domain matrix. Review the [63 pinned findings](upstream-review.md),
@@ -57,7 +57,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–247, including 26 merged through #214.
+  The local watcher tracks PRs 188–247, including 38 merged through #247.
+  On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
+  passed 329 portable tests with separate expectations for merged changes.
   All 63 discrepancies remain pending disposition on the unchanged pin.
 - [Canonical rank packing](canonical-audit.md) loses wide field bits in
   496 of 3,969 width pairs. Exchanging two query fragments split one
