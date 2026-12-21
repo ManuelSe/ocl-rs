@@ -219,6 +219,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "docking.scoring.IdoScore docking.LigandPose potentialenergy.PositionConstraint forcefield.mmff.TorsionAngle forcefield.mmff.type.Torsion".split()
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "CanonizerMesoHelper".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -320,8 +332,14 @@ def check_tests(cases):
             "ionization-002",
             "ionization-003",
             "reaction-005",
+            "docking-001",
+            "docking-002",
+            "docking-003",
+            "force-004",
+            "chirality-001",
+            "chirality-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 68,
+        and len(deviations) == len(gate["unresolved"]) == 74,
         "review discrepancy registry",
     )
     for d in deviations:

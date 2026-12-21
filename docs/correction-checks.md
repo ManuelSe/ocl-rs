@@ -1,0 +1,68 @@
+# Checking proposed corrections
+
+Run `python3 scripts/project.py verify` after setup. The first run uses
+the unchanged [Java characterizations](../validation/java/src/test/java).
+A second JVM checks what happens when the proposed outcomes are required.
+Every named regression in the [register](../validation/deviations/open.json)
+must disagree with the pin in the recorded way. Every linked control must
+still pass. An unexpected success requires investigation just as an
+unexpected failure does.
+
+## What is compared
+
+The [patch](../validation/deviations/expectations.patch) changes test
+expectations in a temporary directory. Only those test files are recompiled.
+Their classes come first on the comparison classpath. The project uses
+the JUnit Platform launcher for the same JUnit release as Surefire.
+This test dependency does not change the OpenChemLib build.
+
+[Challenge.java](../validation/deviations/Challenge.java) runs every
+inventoried test method. It checks actual completion by class and method,
+including failures in containers, duplicates, omissions, aborted cases and
+skips. It records the exception type and the first frame in the test class
+for failures. [Observed sites](../validation/deviations/observations.json)
+are provisional, pinned to the line numbers **after** the patch. After a
+source edit inspect the failing predicate before updating any line number.
+A site match alone cannot show that an expectation is scientifically correct.
+An independent reviewer still needs to inspect both the assertion and its
+basis. None of these sites authorizes a scientific exception.
+
+Seven additional methods exercise consequences of the same findings.
+
+| Method | Reason |
+|---|---|
+| CipAuditTest.roundedMassLimit | Explicit unresolved isotope tie after removing the premature mass comparison |
+| PseudoStereoTest.terminalMethylPriority | Isotope comparison on another ligand arrangement |
+| SmilesAuditTest.mappedAlanine | Isotope ordering in mapped SMILES |
+| ScaleAuditTest.integerProducts | Scaled quaternions and integer Tanimoto |
+| InteractionAuditTest.mixedMetalDerivatives | Coupled metal distance and angle corrections |
+| ScaleGradientAuditTest.ionPairScale | Gradient scaling for an electrostatic pair |
+| ScaleGradientAuditTest.oneStepConvergence | Reported convergence after a single step |
+
+A shared witness may stop at its first incorrect predicate. Each issue also
+has its own focused regression. The rounded isotope tie remains unresolved
+as detailed in the [CIP panel](cip-audit.md).
+
+Five negative controls remove a failure, add an unknown null entry, turn
+a regression into a pass, alter a failure location and break a control.
+The [collector](../scripts/run_evidence.py) checks the report digest,
+library and outcomes again. CI archives `challenge.json` with the other
+reports. The ordinary JaCoCo and mutation numbers use the original suite.
+
+## Testing a candidate
+
+After building the pin and its tests locally, run the following with a
+trusted candidate containing all the proposed fixes.
+
+```sh
+python3 scripts/challenge.py /absolute/path/to/openchemlib.jar
+```
+
+The candidate replaces the pinned JAR on the comparison classpath.
+Only PilotTest.origin, which requires the path of the pinned JAR, is
+omitted on a different JAR. A clean result requires every other test to
+pass. A partially updated upstream build should report the remaining
+differences. The command does not update the pin, approved references,
+or receipts from verification. The comparison checks behavior within the
+tested examples. A candidate passing all these assertions can still have
+unrelated regressions.

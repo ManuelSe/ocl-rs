@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1587,
+        1629,
         2220
       ],
       "LINE": [
-        1920,
+        1955,
         2388
       ],
       "METHOD": [
@@ -138,6 +138,20 @@
       "METHOD": [
         7,
         7
+      ]
+    },
+    "com.actelion.research.chem.CanonizerMesoHelper": {
+      "BRANCH": [
+        189,
+        306
+      ],
+      "LINE": [
+        242,
+        338
+      ],
+      "METHOD": [
+        16,
+        19
       ]
     },
     "com.actelion.research.chem.Coordinates": {
@@ -170,7 +184,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1170,
+        1176,
         2043
       ],
       "LINE": [
@@ -194,15 +208,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        242,
+        247,
         820
       ],
       "LINE": [
-        385,
+        396,
         1231
       ],
       "METHOD": [
-        20,
+        21,
         38
       ]
     },
@@ -390,11 +404,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        426,
+        429,
         814
       ],
       "LINE": [
-        454,
+        456,
         820
       ],
       "METHOD": [
@@ -536,15 +550,15 @@
     },
     "com.actelion.research.chem.conf.BondRotationHelper": {
       "BRANCH": [
-        54,
+        55,
         126
       ],
       "LINE": [
-        116,
+        118,
         206
       ],
       "METHOD": [
-        11,
+        12,
         23
       ]
     },
@@ -730,6 +744,20 @@
         10
       ]
     },
+    "com.actelion.research.chem.docking.LigandPose": {
+      "BRANCH": [
+        25,
+        42
+      ],
+      "LINE": [
+        108,
+        142
+      ],
+      "METHOD": [
+        17,
+        20
+      ]
+    },
     "com.actelion.research.chem.docking.ScoringTask": {
       "BRANCH": [
         11,
@@ -760,16 +788,30 @@
     },
     "com.actelion.research.chem.docking.scoring.ChemPLP": {
       "BRANCH": [
-        17,
+        58,
         186
       ],
       "LINE": [
-        21,
+        143,
         372
       ],
       "METHOD": [
-        2,
+        10,
         28
+      ]
+    },
+    "com.actelion.research.chem.docking.scoring.IdoScore": {
+      "BRANCH": [
+        12,
+        16
+      ],
+      "LINE": [
+        44,
+        53
+      ],
+      "METHOD": [
+        7,
+        9
       ]
     },
     "com.actelion.research.chem.docking.scoring.chemscore.HBTerm": {
@@ -858,7 +900,7 @@
     },
     "com.actelion.research.chem.forcefield.AbstractForceField": {
       "BRANCH": [
-        96,
+        97,
         111
       ],
       "LINE": [
@@ -968,6 +1010,20 @@
         5
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.TorsionAngle": {
+      "BRANCH": [
+        31,
+        34
+      ],
+      "LINE": [
+        79,
+        81
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.VanDerWaals": {
       "BRANCH": [
         31,
@@ -1012,11 +1068,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.table.Torsion": {
       "BRANCH": [
-        25,
+        60,
         175
       ],
       "LINE": [
-        47,
+        83,
         139
       ],
       "METHOD": [
@@ -1032,6 +1088,20 @@
       "METHOD": [
         10,
         10
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.type.Torsion": {
+      "BRANCH": [
+        31,
+        40
+      ],
+      "LINE": [
+        35,
+        37
+      ],
+      "METHOD": [
+        2,
+        3
       ]
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
@@ -1346,6 +1416,20 @@
       "METHOD": [
         10,
         10
+      ]
+    },
+    "com.actelion.research.chem.potentialenergy.PositionConstraint": {
+      "BRANCH": [
+        2,
+        2
+      ],
+      "LINE": [
+        25,
+        25
+      ],
+      "METHOD": [
+        2,
+        2
       ]
     },
     "com.actelion.research.chem.prediction.CLogPPredictor": {

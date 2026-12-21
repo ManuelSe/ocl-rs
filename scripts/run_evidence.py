@@ -10,7 +10,7 @@ import review
 import scope
 
 outputs = {
-    "verify": ["junit.json"],
+    "verify": ["junit.json", "challenge.json"],
     "coverage-java": [
         "junit.json",
         "metrics.json",
@@ -67,6 +67,7 @@ def check(actual, expected):
 def controls(stages):
     changes = [
         lambda s: s.pop("verify"),
+        lambda s: s["verify"]["outputs"].pop("challenge.json"),
         lambda s: s["verify"]["binding"].update(jar="0" * 64),
         lambda s: s["coverage-java"]["outputs"].pop("jacoco.xml"),
         lambda s: s["coverage-java"]["outputs"].update(extra="0" * 64),
@@ -141,6 +142,11 @@ def collect():
     gate = read("validation/gate.json")
     issues = read("validation/deviations/open.json")
     review.validate(read(review.manifest), review.inputs(), suite, calls, gate, issues)
+    import challenge
+
+    comparison = read(challenge.report)
+    require(comparison["jar"] == sha(jar), "wrong comparison library")
+    challenge.validate(comparison["outcomes"])
     measured = read(local / "scope.json")
     require(
         measured["records"] == sha(local / "api-scope.jsonl")

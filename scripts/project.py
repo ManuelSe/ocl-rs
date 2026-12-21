@@ -442,6 +442,9 @@ def main():
     if cmd in ("test-java", "verify"):
         rows, a, first = tests()
         if cmd == "verify":
+            import challenge
+
+            challenge.check()
             _, b, second = checks.capture()
             states.compare(first, second)
             states.compare(

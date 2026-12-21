@@ -698,5 +698,65 @@
     "evidence": "docs/reaction-3d.md",
     "observed": "A combined reaction record loses 3D coordinates or throws when a coordinate prefix is read as a field separator.",
     "expected": "Preserve the same geometry and catalyst as the separate fields."
+  },
+  {
+    "id": "docking-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockRankingAuditTest.idoStateDiscrepancy",
+    "control": "DockRankingAuditTest.cartesianControl",
+    "evidence": "docs/dock-ranking.md",
+    "observed": "IdoScore.updateState throws an AssertionError with assertions enabled and an ArrayIndexOutOfBoundsException otherwise.",
+    "expected": "Copy all 15 Cartesian coordinates of the translated methane ligand into the force field."
+  },
+  {
+    "id": "docking-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockRankingAuditTest.rotationPivotDiscrepancy",
+    "control": "DockRankingAuditTest.rotationControl",
+    "evidence": "docs/dock-ranking.md",
+    "observed": "ChemPLP reports a z rotation derivative of +0.8 for a contact unchanged by rotation.",
+    "expected": "Zero torque for a central carbon contact at the ligand rotation center."
+  },
+  {
+    "id": "docking-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockRankingAuditTest.positionGradientDiscrepancy",
+    "control": "DockRankingAuditTest.positionControl",
+    "evidence": "docs/dock-ranking.md",
+    "observed": "The restraint gradient omits the spring constant and starts at index atom.",
+    "expected": "The slope is k times the excess displacement and the three components start at index 3 * atom."
+  },
+  {
+    "id": "force-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionParameterAuditTest.nearlyPlanar",
+    "control": "TorsionParameterAuditTest.ordinaryAngles",
+    "evidence": "docs/torsion-parameters.md",
+    "observed": "At π − 0.000005 radians the projected butane torsion gradient gives +7.27 × 10⁻¹¹ kcal/mol per radian.",
+    "expected": "Both the analytic energy derivative and finite differences give −1.45375 × 10⁻⁵ kcal/mol per radian."
+  },
+  {
+    "id": "chirality-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChiralityAuditTest.twoPairs",
+    "control": "ChiralityAuditTest.fewerPairs",
+    "evidence": "docs/pseudo-stereo.md",
+    "observed": "The two mirror images have different IDCodes, but both are classified as meso.",
+    "expected": "Each fully specified molecule is a known enantiomer."
+  },
+  {
+    "id": "chirality-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MirrorBalanceTest.unbalancedArms",
+    "control": "MirrorBalanceTest.controls",
+    "evidence": "docs/mirror-balance.md",
+    "observed": "With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted.",
+    "expected": "Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical."
   }
 ]

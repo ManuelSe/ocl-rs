@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 68 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 74 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,9 @@
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
 | [Substituted rings](ring-corpus.md) | 488,250 traversals, 33,327 classes, RDKit and symmetry checks | Single neutral cycles without specified stereo |
+| [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 and chirality-002, normalization of balanced arms |
+| [Fixed docking poses](dock-ranking.md) | Contact ranking, state vectors, torque and restraints | docking-001 to docking-003, optimized rankings |
+| [Torsion parameters](torsion-parameters.md) | 120 directed lookups, energy derivatives and 540 full minimizations | force-004, other parameters and larger systems |
 | [Assignment](assignment-panel.md) | 24,628 exhaustive matrices, CF₄ distances and 36 star pairs | assignment-001, heuristic tree pruning |
 | [Ionization](ionization-panel.md) | 594 permutation checks and helper controls | ionization-001 through ionization-003, no pKa claim |
 | [Catalysts](catalyst-stereo.md) and [reaction fields](reaction-3d.md) | Tetrahedral ligand permutations and 1,600 combinations of channels and coordinates | reaction-005, external writers |
@@ -63,7 +66,12 @@
 | [Molecular formula](formula-audit.md) | 9 tests, composition, labels, equality and isotope masses | formula-001 and formula-002, reference data vintage |
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
-The 350 JUnit methods include eight Bootstrap tests. Additional shared data
+The [correction check](correction-checks.md) runs the full suite a second
+time with proposed expectations. The pin produced 81 differences across
+74 focused regressions and seven related methods. All 73 distinct paired
+controls passed.
+
+The 373 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -82,8 +90,8 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 160 groups with
-at least one measured entry. Eighteen have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 164 groups with
+at least one measured entry. Nineteen have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
@@ -92,16 +100,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 884 of 13,582 public
-declarations, leaving 12,698 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 922 of 13,582 public
+declarations, leaving 12,660 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 106
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 111
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,817 were entered](../reports/reach.json)
-(17.7%), 884 were explicitly called (8.6%) and 864 were both entered and explicitly called. 20 targets without a measured entry
+Of 10,268 public methods and constructors, [1,862 were entered](../reports/reach.json)
+(18.1%), 922 were explicitly called (9.0%) and 901 were both entered and explicitly called. 21 targets without a measured entry
 are explained in [API coverage](api.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -115,13 +123,14 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1920 / 2388 | 1587 / 2220 |
+| Canonizer | 1955 / 2388 | 1629 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 17 / 18 |
+| CanonizerMesoHelper | 242 / 338 | 189 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1266 / 1911 | 1170 / 2043 |
+| ExtendedMolecule | 1266 / 1911 | 1176 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 385 / 1231 | 242 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 396 / 1231 | 247 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -135,7 +144,7 @@ is made from internal execution.
 | SSSearcher | 743 / 899 | 562 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 454 / 820 | 426 / 814 |
+| SmilesParser | 456 / 820 | 429 / 814 |
 | StereoMolecule | 143 / 238 | 113 / 230 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
@@ -146,7 +155,7 @@ is made from internal execution.
 | TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
 | BondAngleSet | 147 / 265 | 127 / 211 |
-| BondRotationHelper | 116 / 206 | 54 / 126 |
+| BondRotationHelper | 118 / 206 | 55 / 126 |
 | Conformer | 96 / 121 | 34 / 52 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | DescriptorEncoder | 270 / 276 | 119 / 128 |
@@ -160,16 +169,18 @@ is made from internal execution.
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
 | DockingUtils | 23 / 96 | 14 / 38 |
+| LigandPose | 108 / 142 | 25 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 162 / 322 | 70 / 181 |
-| ChemPLP | 21 / 372 | 17 / 186 |
+| ChemPLP | 143 / 372 | 58 / 186 |
+| IdoScore | 44 / 53 | 12 / 16 |
 | HBTerm | 128 / 133 | 52 / 60 |
 | MetalTerm | 94 / 98 | 30 / 34 |
 | SimpleMetalTerm | 94 / 95 | 30 / 34 |
 | InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
-| AbstractForceField | 200 / 210 | 96 / 111 |
+| AbstractForceField | 200 / 210 | 97 / 111 |
 | Electrostatic | 46 / 47 | 33 / 36 |
 | ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
@@ -177,11 +188,13 @@ is made from internal execution.
 | Search | 36 / 37 | 34 / 38 |
 | Separation | 22 / 22 | 16 / 16 |
 | SortedPair | 20 / 21 | 18 / 20 |
+| TorsionAngle | 79 / 81 | 31 / 34 |
 | VanDerWaals | 83 / 84 | 31 / 34 |
 | Atom | 15 / 15 | 7 / 8 |
 | Charge | 25 / 26 | 20 / 22 |
-| Torsion | 47 / 139 | 25 / 175 |
+| Torsion | 83 / 139 | 60 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
+| Torsion | 35 / 37 | 31 / 40 |
 | InteractionAtomTypeCalculator | 68 / 175 | 53 / 196 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 30 / 36 | 8 / 12 |
@@ -205,6 +218,7 @@ is made from internal execution.
 | ChargePoint | 56 / 83 | 12 / 20 |
 | EvaluableFlexibleOverlap | 303 / 339 | 98 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
+| PositionConstraint | 25 / 25 | 2 / 2 |
 | CLogPPredictor | 46 / 57 | 16 / 26 |
 | DrugScoreCalculator | 11 / 12 | 7 / 8 |
 | DruglikenessPredictor | 38 / 57 | 13 / 24 |

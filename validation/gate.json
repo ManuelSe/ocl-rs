@@ -71,7 +71,13 @@
     "ionization-001",
     "ionization-002",
     "ionization-003",
-    "reaction-005"
+    "reaction-005",
+    "docking-001",
+    "docking-002",
+    "docking-003",
+    "force-004",
+    "chirality-001",
+    "chirality-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

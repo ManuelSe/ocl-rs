@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [68 characterizations](../validation/deviations/open.json) remain
+All [74 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -70,11 +70,17 @@ be reviewed when its result changes.
 | descriptor-004 | A second encoder can see the first decoding table while the other table is still null. Decoding the count 9 then throws. Separate encoders must decode 9 on both threads, including at first use. | [Controls](publication-audit.md) · [PR 245](https://github.com/Actelion/openchemlib/pull/245) open |
 | force-003 | An MMFF gradient component of 200 becomes 2, yet the reported scale is 0.1. A one-step quadratic example reports convergence too early. Return the full factor 0.01 and apply it in the convergence test. | [Controls](scale-gradient-audit.md) · [PR 246](https://github.com/Actelion/openchemlib/pull/246) open |
 | canonical-001 | When a 33-bit field starts after 62 bits, the values 0 and 2 compare equal in CanonizerBaseValue. Keep all 32 trailing bits and rank 2 above 0. | [Controls](canonical-audit.md) · [PR 247](https://github.com/Actelion/openchemlib/pull/247) merged |
-| assignment-001 | Minimum assignment for rows [-2,0] and [-1,0] repeats the same two steps indefinitely. Select columns 0 and 1 for a total cost of −2. | [Controls](assignment-panel.md) · local review |
-| ionization-001 | With implicit H, both ionizable group detectors read a third carbon neighbour in formic acid and throw. Return one negative feature at the carboxyl carbon. | [Controls](ionization-panel.md) · local review |
-| ionization-002 | The 2D detector reads neighbour zero of a water oxygen with implicit H and throws. Skip the acid search for an unconnected oxygen and retain the formal charge check. | [Controls](ionization-panel.md) · local review |
-| ionization-003 | The 2D detector marks the saturated carbon in C=NCN as an amidine. Reversing the traversal marks both nitrogens. Count C=N bonds separately at each candidate carbon. | [Controls](ionization-panel.md) · local review |
-| reaction-005 | A combined reaction record loses 3D coordinates or throws when a coordinate prefix is read as a field separator. Preserve the same geometry and catalyst as the separate fields. | [Controls](reaction-3d.md) · local review |
+| assignment-001 | Minimum assignment for rows [-2,0] and [-1,0] repeats the same two steps indefinitely. Select columns 0 and 1 for a total cost of −2. | [Controls](assignment-panel.md) · [PR 252](https://github.com/Actelion/openchemlib/pull/252) open |
+| ionization-001 | With implicit H, both ionizable group detectors read a third carbon neighbour in formic acid and throw. Return one negative feature at the carboxyl carbon. | [Controls](ionization-panel.md) · [PR 251](https://github.com/Actelion/openchemlib/pull/251) open |
+| ionization-002 | The 2D detector reads neighbour zero of a water oxygen with implicit H and throws. Skip the acid search for an unconnected oxygen and retain the formal charge check. | [Controls](ionization-panel.md) · [PR 250](https://github.com/Actelion/openchemlib/pull/250) open |
+| ionization-003 | The 2D detector marks the saturated carbon in C=NCN as an amidine. Reversing the traversal marks both nitrogens. Count C=N bonds separately at each candidate carbon. | [Controls](ionization-panel.md) · [PR 249](https://github.com/Actelion/openchemlib/pull/249) open |
+| reaction-005 | A combined reaction record loses 3D coordinates or throws when a coordinate prefix is read as a field separator. Preserve the same geometry and catalyst as the separate fields. | [Controls](reaction-3d.md) · [PR 248](https://github.com/Actelion/openchemlib/pull/248) open |
+| docking-001 | IdoScore.updateState throws an AssertionError with assertions enabled and an ArrayIndexOutOfBoundsException otherwise. Copy all 15 Cartesian coordinates of the translated methane ligand into the force field. | [Controls](dock-ranking.md) · [PR 256](https://github.com/Actelion/openchemlib/pull/256) open |
+| docking-002 | ChemPLP reports a z rotation derivative of +0.8 for a contact unchanged by rotation. Zero torque for a central carbon contact at the ligand rotation center. | [Controls](dock-ranking.md) · [PR 255](https://github.com/Actelion/openchemlib/pull/255) open |
+| docking-003 | The restraint gradient omits the spring constant and starts at index atom. The slope is k times the excess displacement and the three components start at index 3 * atom. | [Controls](dock-ranking.md) · [PR 254](https://github.com/Actelion/openchemlib/pull/254) open |
+| force-004 | At π − 0.000005 radians the projected butane torsion gradient gives +7.27 × 10⁻¹¹ kcal/mol per radian. Both the analytic energy derivative and finite differences give −1.45375 × 10⁻⁵ kcal/mol per radian. | [Controls](torsion-parameters.md) · [PR 253](https://github.com/Actelion/openchemlib/pull/253) open |
+| chirality-001 | The two mirror images have different IDCodes, but both are classified as meso. Each fully specified molecule is a known enantiomer. | [Controls](pseudo-stereo.md) · local review |
+| chirality-002 | With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted. Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical. | [Controls](mirror-balance.md) · local review |
 
 ## Documentation only
 
@@ -346,3 +352,15 @@ methods each with the appropriate expectations. Both reproduced 52 state
 sequences and 36 pilot payloads. Checks include
 [assignment](assignment-panel.md), [ionization](ionization-panel.md),
 [catalyst stereo](catalyst-stereo.md) and [reaction fields](reaction-3d.md).
+
+## Docking, torsions and stereochemistry
+
+The [dock ranking](dock-ranking.md), [near-planar torsion](torsion-parameters.md),
+[pseudoasymmetry](pseudo-stereo.md) and [mirror matching](mirror-balance.md)
+panels use 8172df5a as their separate upstream parent. Each isolated
+comparison passed its corrected witness and paired control. A local
+combination including the earlier fixes passed all 372 portable methods
+under the [correction check](correction-checks.md). Local JAR SHA-256
+`7a4510e36fc0b25a4d8aeb5b90b7bf86eb0529fec5105541d3f2c453ec78b2b8`.
+This experimental build combines classes from multiple patch branches.
+It has no release or reference status.

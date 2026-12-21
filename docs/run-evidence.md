@@ -20,7 +20,9 @@ corresponding record absent.
 Collection recomputes the file digests and rejects incomplete stages,
 missing controls, a changed call map or mixed input versions. It checks
 the JUnit list against the declared mapping and keeps the two runner
-entry points separate. The coverage record includes the full JaCoCo XML,
+entry points separate. The verify record includes the
+[second run with proposed expectations](correction-checks.md). Removing
+its report is one of seven negative controls on the stage receipts. The coverage record includes the full JaCoCo XML,
 the [per-signature table](scope.md), aggregate method entry and coverage
 counts. Each domain mutation must have a passing witness. The six graph
 mutants use state-trace predicates. See [mutation checks](mutations.md).

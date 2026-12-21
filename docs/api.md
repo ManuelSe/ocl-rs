@@ -41,7 +41,9 @@ implementations and give no JaCoCo entry for those declarations. A nineteenth ta
 SimilarityMode.values(), is compiler-generated and has no reported entry.
 The twentieth, EvaluableFlexibleOverlap.clone(), throws inside the copy
 constructor on the pin before JaCoCo records a successful return. See the
-[copy check](flexible-search-audit.md). A
+[copy check](flexible-search-audit.md). The twenty-first target is
+AbstractScoringEngine.updateState(). Its implementations are checked in
+the [docking panel](dock-ranking.md). The abstract declaration has no body. A
 transitive runtime hit alone establishes neither input scope nor assertions.
 Use reports/local/unentered.json after coverage-java to select review targets.
 
@@ -51,8 +53,8 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 1,817 of 10,268
-public methods and constructors. Of 884 explicit targets, 864 were entered.
+Current [measured coverage](../reports/reach.json) spans 1,862 of 10,268
+public methods and constructors. Of 922 explicit targets, 901 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen

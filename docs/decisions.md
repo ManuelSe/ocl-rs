@@ -409,3 +409,23 @@ Check potential ionization sites against the detector rules. No pKa
 estimate is inferred. Separate framing of 3D reaction fields from
 preservation of catalyst stereochemistry. Test both with synthetic
 records so chemical feasibility is outside the comparison.
+
+## 2026-12-21 · Separate runs for proposed corrections
+
+Keep all original characterizations in place and compile
+[alternative test expectations](correction-checks.md) in isolation.
+A second agent identified five additional affected methods outside
+the focused registry pairs during development. It also demonstrated
+that an extra null outcome could escape a comparison using dictionary
+defaults. Run the entire inventory, match the exact key set, require
+actual per-method completion and reject the extra null in a negative
+control. A broader run also caught the two assertions in the shared
+scale panel, which require both the quaternion and Tanimoto fixes.
+
+Separate the public IdoScore update failure from the normal scoring
+path. Use finite differences to test the raw restraint and rotational
+gradients. Report final minimizer displacement after alignment as well
+as the energy change. Keep the ordinary-angle MMFF branch unchanged.
+The mirror tests distinguish incompatible pairs from repeated use of
+the same chiral arm. Changes in encoded stereochemistry require
+explicit review even when corrected codes survive round trips.

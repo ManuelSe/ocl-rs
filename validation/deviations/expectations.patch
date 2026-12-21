@@ -1,0 +1,1116 @@
+--- a/AlignmentAuditTest.java
++++ b/AlignmentAuditTest.java
+@@ -149,5 +149,5 @@
+       assertEquals(0, rms(a,b,pairs(4)));
+       fit(a,b,pairs(4));
+-      assertEquals(1, rms(a,b,pairs(4)), EPS);
++      assertEquals(0, rms(a,b,pairs(4)), EPS);
+     }
+     var m = new SmilesParser().parseMolecule("FC(Cl)Br");
+@@ -168,5 +168,5 @@
+     new KabschAlignment(ref, fit).align();
+     double error = rms(ref.getCoordinates(), fit.getCoordinates(), pairs(4));
+-    assertTrue(error >= bound - EPS, "review the heavy-atom mapping");
++    assertEquals(0, error, EPS);
+   }
+
+@@ -210,6 +210,6 @@
+     for (double a : new double[] {1.5*Math.PI, -1.5*Math.PI, 3*Math.PI, -3*Math.PI}) {
+       var v = turn(z(a), new Coordinates(1,0,0));
+-      assertEquals(-Math.cos(a), v.x, EPS);
+-      assertEquals(-Math.sin(a), v.y, EPS);
++      assertEquals(Math.cos(a), v.x, EPS);
++      assertEquals(Math.sin(a), v.y, EPS);
+     }
+   }
+@@ -234,9 +234,9 @@
+     var rhs = z(Math.PI/2);
+     q.multiply(rhs);
+-    assertEquals(0.75, q.normSquared(), EPS);
+-    assertEquals(0.5, q.getQ3(), EPS);
++    assertEquals(1, q.normSquared(), EPS);
++    assertEquals(Math.sqrt(0.5), q.getQ3(), EPS);
+     assertEquals(1, rhs.normSquared(), EPS);
+     rhs.multiply(rhs);
+-    assertEquals(0, rhs.normSquared(), EPS);
++    assertEquals(1, rhs.normSquared(), EPS);
+     var x = new Quaternion(new Coordinates(1,0,0), Math.PI/2);
+     var y = new Quaternion(new Coordinates(0,1,0), Math.PI/2);
+@@ -244,6 +244,6 @@
+     assertEquals(0.5, x.getQ0(), EPS);
+     assertEquals(0.5, x.getQ1(), EPS);
+-    assertEquals(Math.sqrt(0.125), x.getQ2(), EPS);
+-    assertEquals(Math.sqrt(0.125), x.getQ3(), EPS);
++    assertEquals(0.5, x.getQ2(), EPS);
++    assertEquals(0.5, x.getQ3(), EPS);
+   }
+
+--- a/AssignmentPanelTest.java
++++ b/AssignmentPanelTest.java
+@@ -142,7 +142,8 @@
+   @Test
+   void signedMinimum() {
+-    // assignment-001. Bound the loop by calling steps directly on this pin.
+-    reduction(0, 0);
+-    reduction(-1, 0);
++    // assignment-001. Require a positive step before calling the complete solver.
++    reduction(0, 1);
++    reduction(-1, 1);
++    assertEquals(-2, check(new double[][] {{-2, 0}, {-1, 0}}, false));
+   }
+
+--- a/AtomTypeAuditTest.java
++++ b/AtomTypeAuditTest.java
+@@ -230,5 +230,5 @@
+   @Test void countSumOverflow() throws Exception {
+     var limit = twoRows(1 << 30, 1 << 30);
+-    assertEquals(-1.0, limit.getProbabilityFromType(pack(2, 0x52))); // atomtype-001
++    assertEquals(1.0, limit.getProbabilityFromType(pack(2, 0x52))); // atomtype-001
+     var large = new AtomTypeList(DEREP, MODE);
+     large.getAtomTypeList().replaceAll((key, value) -> Math.multiplyExact(value, 1000));
+@@ -237,5 +237,5 @@
+     large.calculateProbabilities();
+     for (var e : large.getAtomTypeList().entrySet()) {
+-      long denominator = (int)sum / large.getAtomTypeList().size(); // atomtype-001
++      long denominator = sum / large.getAtomTypeList().size(); // atomtype-001
+       assertEquals((double)e.getValue() / denominator, large.getProbabilityFromType(e.getKey()));
+     }
+--- a/AxialTest.java
++++ b/AxialTest.java
+@@ -208,8 +208,7 @@
+       m.ensureHelperArrays(required);
+       assertEquals(parity, m.getBondParity(b));
+-      // axial-001. Preserve the pinned failure until a fix has been reviewed.
+-      assertEquals(cESRTypeAbs, m.getBondESRType(b));
+-      assertEquals(-1, m.getBondESRGroup(b));
+-      assertEquals(abs, m.getIDCode());
++      assertEquals(cESRTypeOr, m.getBondESRType(b));
++      assertEquals(0, m.getBondESRGroup(b));
++      assertNotEquals(abs, m.getIDCode());
+     }
+   }
+--- a/BitVectorAuditTest.java
++++ b/BitVectorAuditTest.java
+@@ -13,19 +13,12 @@
+   @Test
+   void negativeOffset() {
+-    // bit-index-001. The pinned guards both accept negative indices.
++    // bit-index-001. Both guards must reject negative indices.
+     for (int count : new int[] {1, 2, 16}) {
+       var words = new int[count];
+       var v = new IntVec(count);
+       for (int i : new int[] {-1, -2, -31, -32, -33, -64, Integer.MIN_VALUE}) {
+-        assertTrue(BitUtils.isValidBitIndex(words, i));
+-        assertTrue(v.isValidBitIndex(i));
++        assertFalse(BitUtils.isValidBitIndex(words, i));
++        assertFalse(v.isValidBitIndex(i));
+       }
+-      // What can happen if a caller trusts the guard.
+-      BitUtils.setBit(words, -1);
+-      v.setBit(-1);
+-      assertTrue(BitUtils.isBitSet(words, 31));
+-      assertTrue(v.isBitSet(31));
+-      assertThrows(IndexOutOfBoundsException.class, () -> BitUtils.isBitSet(words, -32));
+-      assertThrows(IndexOutOfBoundsException.class, () -> v.isBitSet(-32));
+     }
+   }
+--- a/CanonicalAuditTest.java
++++ b/CanonicalAuditTest.java
+@@ -49,14 +49,13 @@
+   @Test
+   void longRemainder() {
+-    assertNotEquals(queryIdentity(2048, false), queryIdentity(2048, true));
++    assertEquals(queryIdentity(2048, false), queryIdentity(2048, true));
+     var low = pack(62, 33, 0);
+     var high = pack(62, 33, 2);
+-    // canonical-001. The pin masks with an int when at least 32 bits remain.
+-    assertArrayEquals(new long[] {0, 0}, high.mValue);
+-    assertEquals(0, low.compareTo(high));
+-    assertEquals(0, query(2).compareTo(query(0)));
++    assertArrayEquals(new long[] {0, 2}, high.mValue);
++    assertTrue(low.compareTo(high) < 0);
++    assertTrue(query(2).compareTo(query(0)) > 0);
+     for (int remaining = 32; remaining <= 62; remaining++) {
+       long mask = Long.MAX_VALUE >>> (63 - remaining);
+-      assertEquals((1L << (remaining - 32)) - 1, pack(62, remaining + 1, mask).mValue[1]);
++      assertEquals(mask, pack(62, remaining + 1, mask).mValue[1]);
+     }
+   }
+--- a/ChiralityAuditTest.java
++++ b/ChiralityAuditTest.java
+@@ -8,5 +8,5 @@
+ class ChiralityAuditTest {
+   // chirality-001. The pin accepts incompatible local reflections.
+-  private static final int TWO_PAIRS = cChiralityMeso;
++  private static final int TWO_PAIRS = cChiralityKnownEnantiomer;
+
+   private static String arm(String x, boolean invert) {
+--- a/CipAuditTest.java
++++ b/CipAuditTest.java
+@@ -82,5 +82,5 @@
+   void isotopeBeforeConstitution() {
+     // cip-001. O,H,H beats H,H,H under Rule 1a. The pin prematurely applies Rule 2.
+-    int atom = R, bond = E;
++    int atom = S, bond = Z;
+     assertEquals(geometry(12, atom), tetra("[12CH2]O", "[13CH3]", atom));
+     tetra("CO", "[13CH3]", atom);
+@@ -122,5 +122,5 @@
+   void hydrogenAsChild() {
+     // cip-002. D and T are hydrogen during the atomic-number comparison.
+-    int atom = R, bond = E;
++    int atom = S, bond = Z;
+     for (String heavy : List.of(D2, T2)) {
+       tetra("CCO", heavy + "C", atom);
+@@ -137,5 +137,5 @@
+     assertEquals(12, cRoundedMass[6]);
+     assertEquals(79, cRoundedMass[35]);
+-    int direct = R;
++    int direct = cAtomCIPParityProblem;
+     for (String[] pair :
+         List.of(
+--- a/DepictionTest.java
++++ b/DepictionTest.java
+@@ -119,5 +119,5 @@
+     assertNotEquals(fill, label(doc, "O").getAttribute("fill"));
+     // depiction-001. A change in the pinned failure requires review.
+-    assertEquals(fill, label(doc, "C").getAttribute("fill"));
++    assertNotEquals(fill, label(doc, "C").getAttribute("fill"));
+   }
+
+--- a/DescriptorAuditTest.java
++++ b/DescriptorAuditTest.java
+@@ -38,6 +38,6 @@
+     int[] b = {1 << 29, 3 << 29};
+     assertArrayEquals(b, h.decode(h.encode(b)));
+-    assertEquals(0f, h.getSimilarity(a, b));
+-    assertEquals(0f, h.getSimilarity(b, a));
++    assertEquals(0.5f, h.getSimilarity(a, b));
++    assertEquals(0.5f, h.getSimilarity(b, a));
+   }
+
+@@ -67,5 +67,5 @@
+     h.setCorrectionFactor(0.5);
+     assertEquals((float) (Math.sqrt(2) - 0.5), h.getSimilarity(a, b));
+-    assertEquals((float) (Math.sqrt(2) - 0.5), worker.getSimilarity(a, b));
++    assertEquals(0.5f, worker.getSimilarity(a, b));
+   }
+
+@@ -93,6 +93,6 @@
+     assertEquals(DescriptorHandler.FAILED_STRING, marker);
+     assertEquals(marker, h.encode(null));
+-    assertThrows(ArrayIndexOutOfBoundsException.class, () -> h.decode(marker));
+-    assertThrows(ArrayIndexOutOfBoundsException.class, () -> h.decode(marker.getBytes(UTF_8)));
++    assertTrue(h.calculationFailed(h.decode(marker)));
++    assertTrue(h.calculationFailed(h.decode(marker.getBytes(UTF_8))));
+     assertArrayEquals(new int[] {1}, h.decode(h.encode(new int[] {1})));
+   }
+--- a/DockRankingAuditTest.java
++++ b/DockRankingAuditTest.java
+@@ -127,5 +127,5 @@
+
+   @Test
+-  void idoStateDiscrepancy() {
++  void idoStateDiscrepancy() throws Exception {
+     var e = engine(false, 2, 0);
+     var p = e.getCandidatePose();
+@@ -134,8 +134,10 @@
+     assertEquals(15, cart.length);
+     double score = p.getScore();
+-    if (AbstractForceField.class.desiredAssertionStatus())
+-      assertThrows(AssertionError.class, e::updateState);
+-    else
+-      assertThrows(ArrayIndexOutOfBoundsException.class, e::updateState);
++    e.updateState();
++    var field = IdoScore.class.getDeclaredField("ff");
++    field.setAccessible(true);
++    double[] actual = new double[cart.length];
++    ((AbstractForceField) field.get(e)).getState(actual);
++    assertArrayEquals(cart, actual);
+     assertArrayEquals(cart, p.getCartState());
+     assertEquals(score, p.getFGValue(new double[6]), 1e-12);
+@@ -186,6 +188,7 @@
+       assertTrue(Math.abs(g[0]) > .1);
+       for (double h : new double[]{1e-5, 1e-6}) assertEquals(0, derivative(p, 5, h), 1e-8);
+-      assertEquals(-2*g[0], g[5], 1e-12);
+-    }
++      assertEquals(0., g[5], 1e-12);
++    }
++    linearPotential(2);
+   }
+
+@@ -209,5 +212,5 @@
+     var gradient = new double[6];
+     p.getFGValue(gradient);
+-    assertEquals(.5, gradient[0], 1e-12);
++    assertEquals(25, gradient[0], 1e-12);
+     for (int atom : new int[]{0, 1})
+       for (double k : new double[]{1, 50}) {
+@@ -221,6 +224,6 @@
+         c.getCoordinates(atom).add(0, -.6, .8);
+         assertEquals(.125*k, term.getFGValue(g), 1e-12);
+-        expected[atom+1] -= .3;
+-        expected[atom+2] += .4;
++        expected[3*atom+1] -= .3*k;
++        expected[3*atom+2] += .4*k;
+         assertArrayEquals(expected, g, 1e-12);
+       }
+--- a/FlexibleSearchAuditTest.java
++++ b/FlexibleSearchAuditTest.java
+@@ -145,5 +145,5 @@
+       assertTrue(java.util.stream.IntStream.range(0,wrong.length)
+           .anyMatch(i -> Math.abs(wrong[i]-expected[i]) > 0.5));
+-      assertArrayEquals(wrong,observed,1e-9);
++      assertArrayEquals(expected,observed,1e-9);
+     }
+   }
+@@ -214,6 +214,17 @@
+     assertTrue(before[before.length-1] > 0);
+     var coordinates = source.getCartState();
+-    assertThrows(NullPointerException.class,source::clone);
+-    assertThrows(NullPointerException.class,() -> new EvaluableFlexibleOverlap(source));
++    for (var copy : List.of(source.clone(),new EvaluableFlexibleOverlap(source))) {
++      assertNotSame(source.getFitConf(),copy.getFitConf());
++      assertNotSame(source.getAlignment().getMolGauss(),copy.getAlignment().getMolGauss());
++      assertArrayEquals(source.getState(),copy.getState(),1e-12);
++      assertArrayEquals(coordinates,copy.getCartState(),1e-10);
++      assertArrayEquals(before,evaluate(copy),1e-10);
++      var state = copy.getState();
++      state[0] += 0.8;
++      copy.setState(state);
++      assertNotEquals(before[state.length],evaluate(copy)[state.length],1e-5);
++      assertArrayEquals(coordinates,source.getCartState());
++      assertArrayEquals(before,evaluate(source),1e-10);
++    }
+     assertArrayEquals(coordinates,source.getCartState());
+     assertArrayEquals(before,evaluate(source),1e-10);
+--- a/FormulaAuditTest.java
++++ b/FormulaAuditTest.java
+@@ -170,6 +170,5 @@
+     // formula-002. Isolating the contribution per D removes oxygen rounding from the comparison.
+     double measured = formula("[2H][2H]").getAbsoluteWeight() / 2;
+-    assertEquals(2.0140, measured);
+-    assertTrue(D - measured > 0.0001);
++    assertEquals(D, measured, 5e-7);
+     double h = formula("[H][H]").getAbsoluteWeight() / 2;
+     double water = formula("O").getAbsoluteWeight();
+@@ -208,13 +207,14 @@
+     assertEquals("CH4", methane.getFormula());
+     assertEquals("CH4O", methanol.getFormula());
+-    // formula-001. Counts alone also conflate different elements and matching prefixes.
+-    assertTrue(water.equals(sulfide));
+-    assertTrue(sulfide.equals(water));
+-    assertTrue(formula("[2H][2H]").equals(formula("[H][H]")));
+-    assertTrue(methane.equals(methanol));
+-    assertThrows(ArrayIndexOutOfBoundsException.class, () -> methanol.equals(methane));
+-    assertTrue(empty.equals(water));
+-    assertThrows(ArrayIndexOutOfBoundsException.class, () -> water.equals(empty));
+-    assertEquals(Object.class, MolecularFormula.class.getMethod("hashCode").getDeclaringClass());
++    assertFalse(water.equals(sulfide));
++    assertFalse(sulfide.equals(water));
++    assertFalse(formula("[2H][2H]").equals(formula("[H][H]")));
++    assertFalse(methane.equals(methanol));
++    assertFalse(methanol.equals(methane));
++    assertFalse(empty.equals(water));
++    assertFalse(water.equals(empty));
++    assertEquals(formula("CCO").hashCode(), formula("COC").hashCode());
++    assertEquals(formula("CCO").hashCode(), formula("[13CH3]CO").hashCode());
++    assertEquals(3, new HashSet<>(List.of(formula("CCO"), formula("COC"), water, sulfide)).size());
+   }
+ }
+--- a/GraphStateTest.java
++++ b/GraphStateTest.java
+@@ -234,7 +234,7 @@
+     assertEquals(2, m.getBondOrder(0));
+     m.ensureHelperArrays(cHelperCIP);
+-    assertEquals(1, m.getConnBondOrder(0, 0));
+-    assertEquals(6, m.getImplicitHydrogens());
+-    assertEquals(ethane, m.getIDCode());
++    assertEquals(2, m.getConnBondOrder(0, 0));
++    assertEquals(4, m.getImplicitHydrogens());
++    assertNotEquals(ethane, m.getIDCode());
+     m.invalidateHelperArrays(cHelperCIP);
+     fresh(m, "C=C");
+@@ -267,5 +267,5 @@
+     m.setAtomAbnormalValence(0, 4);
+     assertEquals(4, m.getImplicitHydrogens());
+-    assertEquals(original, m.getIDCode());
++    assertNotEquals(original, m.getIDCode());
+     var rebuilt = new StereoMolecule();
+     rebuilt.addAtom(16);
+--- a/InteractionAuditTest.java
++++ b/InteractionAuditTest.java
+@@ -145,5 +145,5 @@
+   @Test
+   void repeatedScoreWeight() {
+-    // interaction-001. The extra factors characterize the defect on the pin.
++    // interaction-001. Check the full score derivative.
+     for (boolean donor : new boolean[] {true, false}) {
+       for (double scale : new double[] {1, 1.5}) {
+@@ -151,5 +151,5 @@
+           var hb = hydrogen(r, donor, scale);
+           assertEquals(-1.5 * scale, hb.value(), 1e-12);
+-          hb.check(-3 * scale * scale);
++          hb.check(1);
+         }
+       }
+@@ -160,9 +160,9 @@
+     bent.ligand.getCoordinates(0).set(Math.cos(theta), Math.sin(theta), 0);
+     assertEquals(-0.9, bent.value(), 1e-12);
+-    bent.check(-3);
++    bent.check(1);
+     for (boolean simple : new boolean[] {true, false}) {
+       var pose = metal(simple, simple ? 2.8 : 2.9, 125, true);
+       assertEquals(-3, pose.value(), 1e-12);
+-      pose.check(-6);
++      pose.check(1);
+     }
+   }
+@@ -189,5 +189,5 @@
+       var p = metal(simple, 2.2, 95, false);
+       assertEquals(-3, p.value(), 1e-12);
+-      p.check(-1.0 / 6);
++      p.check(1);
+     }
+   }
+@@ -205,5 +205,5 @@
+       assertEquals(carbon, p.difference(1e-5)[3], 1e-7);
+       assertEquals(carbon, p.difference(1e-6)[3], 1e-7);
+-      assertEquals(-carbon / 3, p.gradient()[3], 1e-7);
++      p.check(1);
+     }
+   }
+--- a/IoAuditTest.java
++++ b/IoAuditTest.java
+@@ -65,14 +65,16 @@
+       String encoded = write(version, THREE);
+       var m = read(encoded);
+-      // io-001. Both writers omit the query. V2000 also shifts later fields left.
+-      assertEquals(0, m.getAtomQueryFeatures(0) & cAtomQFHydrogen);
+-      assertEquals(version == 2 ? 0 : 17, m.getAtomMapNo(0));
++      assertEquals(THREE, m.getAtomQueryFeatures(0) & cAtomQFHydrogen);
++      assertEquals(17, m.getAtomMapNo(0));
++      assertTrue(matches(m, "CC"));
++      assertFalse(matches(m, "C=C"));
+       if (version == 2) {
+         String row = encoded.lines().skip(4).findFirst().orElseThrow();
+-        assertEquals(
+-            write(2, TWO).lines().skip(4).findFirst().orElseThrow().length() - 3, row.length());
+-        assertEquals("17", row.substring(57, 60).trim());
+-      } else assertFalse(encoded.contains("HCOUNT="));
++        assertEquals(write(2, TWO).lines().skip(4).findFirst().orElseThrow().length(), row.length());
++        assertEquals("4", row.substring(42, 45).trim());
++        assertEquals("17", row.substring(60, 63).trim());
++      } else assertTrue(encoded.contains("HCOUNT=3"));
+     }
++    assertEquals(17, read(write(2, cAtomQFNot3Hydrogen)).getAtomMapNo(0));
+   }
+
+@@ -103,8 +105,11 @@
+     assertTrue(encoded.contains("[B,C,N,O,F,Na,Mg,Al,Si,P,S,Cl,K,Ca,Fe,Br,I]"));
+     var m = read(encoded);
+-    // io-002. The seventeenth allowed element disappears on input.
+-    assertArrayEquals(Arrays.copyOf(ELEMENTS, 16), m.getAtomList(0));
++    assertArrayEquals(ELEMENTS, m.getAtomList(0));
+     assertTrue(matches(m, "Br"));
+-    assertFalse(matches(m, "I"));
++    assertTrue(matches(m, "I"));
++    var excluded = read(encoded.replace(" [B,C", " NOT[B,C"));
++    assertArrayEquals(ELEMENTS, excluded.getAtomList(0));
++    assertFalse(matches(excluded, "I"));
++    assertTrue(matches(excluded, "[Se]"));
+   }
+
+@@ -155,7 +160,6 @@
+   void labelRemapping() {
+     var m = labeled(2, 1);
+-    // io-003. ATOMS references carbon by file ID 2, but O gets the label.
+-    assertNull(m.getAtomCustomLabel(0));
+-    assertEquals("tag", m.getAtomCustomLabel(1));
++    assertEquals("tag", m.getAtomCustomLabel(0));
++    assertNull(m.getAtomCustomLabel(1));
+   }
+ }
+--- a/IonizationAuditTest.java
++++ b/IonizationAuditTest.java
+@@ -75,11 +75,10 @@
+         assertTrue(AtomFunctionAnalyzer.isAcidicOxygen(m, acid, false));
+         var three = new IonizableGroupDetector(m);
+-        // ionization-001. A third carbon neighbour is read before checking the first two.
+-        assertThrows(ArrayIndexOutOfBoundsException.class, three::detect);
+-        if (m.getAtomCharge(acid) == 0) {
+-          assertThrows(
+-              ArrayIndexOutOfBoundsException.class, new IonizableGroupDetector2D(m)::detect);
+-          assertThrows(ArrayIndexOutOfBoundsException.class, new FeatureCalculator(m)::calculate);
+-        } else features(m, Set.of(), Set.of(acid));
++        var result = three.detect();
++        assertEquals(1, result.size());
++        assertEquals(-1, result.get(0).getCharge());
++        assertEquals(carbon, result.get(0).getCenterID());
++        assertEquals(Set.of(0, 1, 2), Set.copyOf(three.getIonizableGroups().get(0)));
++        features(m, Set.of(), Set.of(m.getAtomCharge(acid) == 0 ? carbon : acid));
+       }
+   }
+@@ -110,7 +109,6 @@
+         int oxygen = s.startsWith("CN") ? 2 : 0;
+         assertEquals(0, m.getAllConnAtoms(oxygen));
+-        // ionization-002. No heavy atom or hydrogen is present in the neighbour list.
+-        assertThrows(ArrayIndexOutOfBoundsException.class, new IonizableGroupDetector2D(m)::detect);
+-        assertThrows(ArrayIndexOutOfBoundsException.class, new FeatureCalculator(m)::calculate);
++        features(
++            m, s.contains("N") ? Set.of(1) : Set.of(), s.equals("[OH-]") ? Set.of(0) : Set.of());
+       }
+   }
+@@ -148,7 +146,5 @@
+           assertEquals(2, nitrogen.size());
+           points(m, nitrogen, Set.of());
+-          // ionization-003. The double bond on the first carbon is counted on the next one.
+-          boolean falseAmidine = s.equals("C=NCN") || s.equals("N(=C)CN");
+-          features(m, falseAmidine ? Set.of(2) : nitrogen, Set.of());
++          features(m, nitrogen, Set.of());
+           if (identity == null) identity = m.getIDCode();
+           assertEquals(identity, m.getIDCode());
+--- a/LinearAlgebraAuditTest.java
++++ b/LinearAlgebraAuditTest.java
+@@ -106,7 +106,9 @@
+     for (double[][] a : new double[][][]{
+         {{1,2,3}}, {{1,2,3},{4,5,6}}, {{0,2,1,5},{3,4,8,-1}}, {{1,2,3},{1,2,3}}}) {
+-      var input = new Matrix(copy(a));
+-      assertThrows(ArrayIndexOutOfBoundsException.class, () -> new LUDecomposition(input)); // linear-001
+-      assertTrue(Arrays.deepEquals(a, input.getArray()));
++      var lu = factors(a); // linear-001
++      assertFalse(lu.isNonsingular());
++      assertThrows(IllegalArgumentException.class, lu::det);
++      assertEquals("Matrix is singular.", assertThrows(RuntimeException.class,
++          () -> lu.solve(new Matrix(identity(a.length)))).getMessage());
+     }
+   }
+--- a/MatrixAuditTest.java
++++ b/MatrixAuditTest.java
+@@ -22,10 +22,10 @@
+   @Test
+   void nonpositiveMaximum() {
+-    // matrix-001. The observed sentinel is never a member of either input.
++    // matrix-001. The maximum must occur in the input.
+     for (Matrix m : new Matrix[] {sample(), new Matrix(new double[][] {{-1, 0}})}) {
+       double actual = m.getMaximumValue();
+-      assertEquals(Double.MIN_VALUE, actual);
+-      assertEquals(0, m.getNumElementsEqual(actual));
+-      assertNotEquals(m.getMax(), actual);
++      assertEquals(m.cols() == 2 && m.rows() == 1 ? 0 : -2, actual);
++      assertEquals(1, m.getNumElementsEqual(actual));
++      assertEquals(m.getMax(), actual);
+     }
+   }
+@@ -47,13 +47,11 @@
+     for (int[] rows : new int[][] {{0, 2}, {2, 0}}) {
+       Matrix m = sample();
+-      assertEquals(-4, m.getMeanCol(0, rows));
++      assertEquals(-6, m.getMeanCol(0, rows));
+       Matrix means = m.getMeanCols(rows);
+-      assertEquals(-4, means.get(0, 0));
+-      assertEquals(-3, means.get(0, 1));
+-      assertNotEquals(-6, means.get(0, 0));
+-      assertNotEquals(-4.5, means.get(0, 1));
++      assertEquals(-6, means.get(0, 0));
++      assertEquals(-4.5, means.get(0, 1));
+     }
+     Matrix constant = new Matrix(new double[][] {{9}, {9}, {9}});
+-    assertEquals(3, constant.getMeanCol(0, new int[] {1}));
++    assertEquals(9, constant.getMeanCol(0, new int[] {1}));
+     assertEquals(9, constant.getMeanCol(0));
+   }
+--- a/MirrorBalanceTest.java
++++ b/MirrorBalanceTest.java
+@@ -8,5 +8,5 @@
+ class MirrorBalanceTest {
+   // chirality-002. Local mirror matches can reuse the lone opposite arm.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(String x, int arms, int mask) {
+--- a/ModelAuditTest.java
++++ b/ModelAuditTest.java
+@@ -79,6 +79,6 @@
+       var all = new MMFFPositionConstraint(m, k, 0.5);
+       var external = new MMFFExternalPositionConstraint(m, 0, new double[3], k, 0.5);
+-      assertArrayEquals(analytic(0, 1), gradient(all, 0), 1e-12, "review changed gradient");
+-      assertArrayEquals(analytic(0, 1), gradient(external, 0), 1e-12, "review changed gradient");
++      assertArrayEquals(analytic(0, k), gradient(all, 0), 1e-12);
++      assertArrayEquals(analytic(0, k), gradient(external, 0), 1e-12);
+     }
+   }
+@@ -97,6 +97,5 @@
+     // force-002. Unit k eliminates the independent spring factor error.
+     var external = new MMFFExternalPositionConstraint(pair(), 1, new double[] {3, 0, 0}, 1, 0.5);
+-    assertArrayEquals(new double[] {0, 0, 2.7, 3.6, 0, 0}, gradient(external, 1), 1e-12,
+-        "review changed gradient offsets");
++    assertArrayEquals(analytic(1, 1), gradient(external, 1), 1e-12);
+   }
+
+@@ -125,13 +124,22 @@
+   @Test
+   void threadCopyDropsSettings() {
+-    // shape-003. A future deep copy must preserve both mode and settings.
+-    var h = configured();
+-    var copy = h.getThreadSafeCopy();
+-    assertNotSame(h, copy);
+-    assertNotSame(h.getPhesaSetting(), copy.getPhesaSetting());
+-    assertEquals(0.5, copy.getPhesaSetting().getPpWeight());
+-    assertEquals(SimilarityMode.TANIMOTO, copy.getPhesaSetting().getSimMode());
+-    assertFalse(rejectsPlanarEthanol(copy), "review changed thread copy");
+-    assertTrue(rejectsPlanarEthanol(h));
++    for (var h : new DescriptorHandlerShape[] {
++        configured(), new com.actelion.research.chem.phesa.DescriptorHandlerShapeOneConf()}) {
++      h.getPhesaSetting().setPpWeight(0.25);
++      h.getPhesaSetting().setSimMode(SimilarityMode.TVERSKY);
++      h.getPhesaSetting().setUseDirectionality(false);
++      h.getPhesaSetting().setUseTriangle(false);
++      h.getPhesaSetting().setNrOptimizationsPMI(5);
++      h.getPhesaSetting().setNrOptimizationsTriangle(7);
++      var copy = h.getThreadSafeCopy();
++      assertNotSame(h, copy);
++      assertEquals(h.getClass(), copy.getClass());
++      assertNotSame(h.getPhesaSetting(), copy.getPhesaSetting());
++      assertEquals(h.getPhesaSetting().toString(), copy.getPhesaSetting().toString());
++      assertTrue(rejectsPlanarEthanol(copy));
++      assertTrue(rejectsPlanarEthanol(h));
++      copy.getPhesaSetting().setPpWeight(0.75);
++      assertEquals(0.25, h.getPhesaSetting().getPpWeight());
++    }
+   }
+ }
+--- a/PdbAuditTest.java
++++ b/PdbAuditTest.java
+@@ -154,5 +154,5 @@
+   @Test
+   void terminalOxygen() throws Exception {
+-    templateRecords(true, true, false);
++    templateRecords(true, false, true);
+     var e = read(gly());
+     for (var m :
+@@ -170,5 +170,5 @@
+           orderSum += order;
+           // pdb-001. The two template oxygens are both populated from O.
+-          boolean terminal = false;
++          boolean terminal = order == 1;
+           assertEquals(terminal ? "OXT" : "O", m.getAtomName(i));
+           assertEquals(terminal ? 5 : 4, m.getAtomSequence(i));
+@@ -235,6 +235,5 @@
+     var assembled = read(gly() + ligand(true) + bonds()).extractMols().get(LIGAND_GROUP).get(0);
+     // pdb-002. Only records matching the first location, even blank, survive.
+-    assertEquals(1, assembled.getAllAtoms());
+-    assertEquals(0, assembled.getAllBonds());
++    methanol(assembled);
+     for (String shared : List.of("", ".", "?")) {
+       var c =
+@@ -242,6 +241,7 @@
+       for (var group : List.of(List.of(c, r.get(1), r.get(2)), List.of(r.get(1), r.get(2), c))) {
+         var m = build(group, false);
+-        assertEquals(1, m.getAllAtoms());
+-        assertEquals(group.get(0).getSerialId(), m.getAtomSequence(0));
++        assertEquals(2, m.getAllAtoms());
++        assertEquals(6, m.getAtomicNo(serial(m, 7)));
++        assertEquals(8, m.getAtomicNo(serial(m, 8)));
+       }
+     }
+@@ -265,5 +265,10 @@
+     for (String label : List.of("CYS", "Cys", "cys")) {
+       var t = AminoAcids.getStructure(label);
+-      assertNull(t);
++      assertNotNull(t);
++      assertEquals("Cysteine", t.getName());
++      assertEquals(7, t.getAllAtoms());
++      int sulfur = 0;
++      for (int i = 0; i < t.getAllAtoms(); i++) if (t.getAtomicNo(i) == 16) sulfur++;
++      assertEquals(1, sulfur);
+     }
+   }
+@@ -440,6 +445,7 @@
+       checkCys(m, 0, 0, false);
+       int link = m.getBond(serial(m, 5), serial(m, 11));
+-      assertEquals(-1, link);
+-      assertEquals(tripeptide ? 13 : 9, m.getAllBonds());
++      assertTrue(link >= 0);
++      assertEquals(1, m.getBondOrder(link));
++      assertEquals(tripeptide ? 14 : 10, m.getAllBonds());
+     }
+   }
+@@ -565,12 +571,12 @@
+     assertTrue(records.get(3).isTerminalC());
+     for (var m : List.of(AminoAcids.createResidue("GLY", records), protein(input))) {
+-      assertEquals(5, m.getAllAtoms());
+-      assertEquals(4, m.getAllBonds());
++      assertEquals(4, m.getAllAtoms());
++      assertEquals(3, m.getAllBonds());
+       int copies = 0;
+       for (int i = 0; i < m.getAllAtoms(); i++) if (m.getAtomSequence(i) == 4) copies++;
+-      assertEquals(2, copies);
+-    }
+-    templateRecords(false, true, false);
+-    glycineBreaks(true);
++      assertEquals(1, copies);
++    }
++    templateRecords(false, false, true);
++    glycineBreaks(false);
+   }
+
+@@ -590,9 +596,18 @@
+       String input = ligand(false) + (water ? solvent() : "") + bonds();
+       var e = read(input);
+-      assertThrows(NoSuchElementException.class, () -> e.extractMols());
+-      assertThrows(NoSuchElementException.class, () -> e.extractMols(true, false));
++      for (var groups : List.of(e.extractMols(), e.extractMols(true, false))) {
++        assertFalse(groups.containsKey(PROTEIN_GROUP));
++        assertEquals(water ? 1 : 0, groups.get(SOLVENT_GROUP).size());
++        assertEquals(1, groups.get(LIGAND_GROUP).size());
++        methanol(groups.get(LIGAND_GROUP).get(0));
++      }
+     }
+     var waterOnly = read(solvent());
+-    assertThrows(NoSuchElementException.class, () -> waterOnly.extractMols());
++    var groups = waterOnly.extractMols();
++    assertFalse(groups.containsKey(PROTEIN_GROUP));
++    assertEquals(0, groups.get(LIGAND_GROUP).size());
++    assertEquals(1, groups.get(SOLVENT_GROUP).size());
++    var waterMol = groups.get(SOLVENT_GROUP).get(0);
++    assertEquals(8, waterMol.getAtomicNo(serial(waterMol, 11)));
+   }
+
+--- a/PredictionAuditTest.java
++++ b/PredictionAuditTest.java
+@@ -208,5 +208,5 @@
+     assertNotNull(previous);
+     assertEquals(-1, p.assessDruglikeness(standard("C"), null));
+-    assertSame(previous, p.getDetail());
++    assertNull(p.getDetail());
+     p.assessDruglikeness(standard(ASPIRIN), null);
+     previous = p.getDetail();
+@@ -214,5 +214,5 @@
+     assertEquals(DruglikenessPredictor.cDruglikenessUnknown,
+         p.assessDruglikeness(standard(PARACETAMOL), () -> true));
+-    assertSame(previous, p.getDetail());
++    assertNull(p.getDetail());
+   }
+
+@@ -246,6 +246,6 @@
+     line.setCoordinates(0, new Coordinates(0, 0, 0));
+     line.setCoordinates(1, new Coordinates(1, 0, 0));
+-    assertEquals(1, GlobularityCalculator.assessGlobularityFromSVD(point));
+-    assertEquals(Double.MIN_VALUE, GlobularityCalculator.assessGlobularityFromSVD(line));
++    assertTrue(Double.isNaN(GlobularityCalculator.assessGlobularityFromSVD(point)));
++    assertEquals(0, GlobularityCalculator.assessGlobularityFromSVD(line));
+   }
+ }
+--- a/PseudoStereoTest.java
++++ b/PseudoStereoTest.java
+@@ -120,5 +120,5 @@
+     // cip-001. The pin promotes a labelled methyl above the inward carbon.
+     // Rule 1a requires the inward carbon to win for both arms, giving R and S.
+-    int labelledR = S, labelledS = R;
++    int labelledR = R, labelledS = S;
+     for (int n : List.of(0, 1, 3, 8)) {
+       var m = read("[C@](Br)(Cl)(" + arm(n, R) + ")" + arm(n, S));
+--- a/PublicationAuditTest.java
++++ b/PublicationAuditTest.java
+@@ -3,5 +3,4 @@
+
+ import com.actelion.research.chem.descriptor.DescriptorEncoder;
+-import java.lang.reflect.InvocationTargetException;
+ import java.nio.charset.StandardCharsets;
+ import org.junit.jupiter.api.Test;
+@@ -79,7 +78,7 @@
+     assertArrayEquals(new byte[] {9}, new DescriptorEncoder().decodeCounts("9"));
+     var ctor = new Isolated().encoder().getConstructor();
+-    var failure = assertThrows(InvocationTargetException.class, ctor::newInstance);
+-    var cause = assertInstanceOf(NullPointerException.class, failure.getCause());
+-    assertEquals("decodeDuplicateBytes", cause.getStackTrace()[0].getMethodName());
++    Object result = ctor.newInstance();
++    var decode = result.getClass().getMethod("decodeCounts", String.class);
++    assertArrayEquals(new byte[] {9}, (byte[]) decode.invoke(result, "9"));
+   }
+ }
+--- a/Reaction3dAuditTest.java
++++ b/Reaction3dAuditTest.java
+@@ -53,11 +53,9 @@
+       String coords = encode(r, absolute, INCLUDE_COORDS);
+       String all = encode(r, absolute, INCLUDE_ALL);
+-      // reaction-005. The coordinate prefix is consumed as the drawing-object separator.
+-      assertFalse(decode(coords, false).getReactant(0).is3D());
+-      assertFalse(decode(coords, INCLUDE_COORDS, null).getReactant(0).is3D());
+-      assertThrows(ArrayIndexOutOfBoundsException.class, () -> decode(all, false));
+-      assertThrows(ArrayIndexOutOfBoundsException.class, () -> decode(all, INCLUDE_ALL, null));
+-      assertThrows(
+-          ArrayIndexOutOfBoundsException.class, () -> decodeCatalysts(all.getBytes(UTF_8)));
++      assertTrue(decode(coords, false).getReactant(0).is3D());
++      assertTrue(decode(coords, INCLUDE_COORDS, null).getReactant(0).is3D());
++      palladium(decode(all, false));
++      palladium(decode(all, INCLUDE_ALL, null));
++      assertEquals(46, decodeCatalysts(all.getBytes(UTF_8))[0].getAtomicNo(0));
+     }
+   }
+--- a/ReactionAuditTest.java
++++ b/ReactionAuditTest.java
+@@ -60,11 +60,11 @@
+     compact.validateMapping();
+     checkMaps(compact, 1, 2);
+-    assertEquals(8, compact.getHighestMapNo());
++    assertEquals(2, compact.getHighestMapNo());
+     var erased = oxidation();
+     assertEquals(8, erased.getHighestMapNo());
+     erased.removeAtomMapping(false);
+     checkMaps(erased, 0, 0);
+-    assertEquals(8, erased.getHighestMapNo());
+-    assertArrayEquals(new boolean[9], erased.getReactionCenterMapNos());
++    assertEquals(0, erased.getHighestMapNo());
++    assertNull(erased.getReactionCenterMapNos());
+   }
+
+@@ -103,6 +103,6 @@
+   void permutedCenter() throws Exception {
+     // reaction-003. Swapping F and Cl reverses the SMILES winding convention.
+-    center("Cl[C@@](F)(Br)I", true, false, true);
+-    center("Cl[C@](F)(Br)I", true, true, false);
++    center("Cl[C@@](F)(Br)I", true, false, false);
++    center("Cl[C@](F)(Br)I", true, true, true);
+   }
+
+@@ -145,10 +145,9 @@
+   @Test
+   void crossedParticipantBoundary() {
+-    // reaction-004. Even reactants-only extraction includes a product.
++    // reaction-004. Reactants-only extraction must exclude all products.
+     String s = substitution(true);
+     String[] fields = s.split("[ !]");
+-    String joined = fields[1] + "!" + fields[2];
+-    assertEquals(List.of(fields[0], joined), codes(s, true, false));
+-    assertEquals(List.of(fields[0], joined, fields[2], fields[3]), codes(s, true, true));
++    assertEquals(List.of(fields[0], fields[1]), codes(s, true, false));
++    assertEquals(List.of(fields[0], fields[1], fields[2], fields[3]), codes(s, true, true));
+   }
+ }
+--- a/ReactionFileTest.java
++++ b/ReactionFileTest.java
+@@ -138,13 +138,8 @@
+     String countsOnly = complete.substring(0, complete.indexOf("M  V30 BEGIN REACTANT"));
+     for (boolean ignoreIdCode : new boolean[] {false, true}) {
+-      var partial = new Reaction();
+-      assertTrue(p.parse(partial, cut, ignoreIdCode));
+-      assertEquals(2, partial.getReactants());
+-      assertEquals(0, partial.getProducts());
+-      assertThrows(AssertionError.class, () -> substitution(partial));
+-      var empty = new Reaction();
+-      assertTrue(p.parse(empty, countsOnly, ignoreIdCode));
+-      assertEquals(0, empty.getMolecules());
+-      assertThrows(AssertionError.class, () -> substitution(empty));
++      var product = assertThrows(Exception.class, () -> p.parse(new Reaction(), cut, ignoreIdCode));
++      assertEquals("'M  V30 BEGIN PRODUCT' not found", product.getMessage());
++      var reactant = assertThrows(Exception.class, () -> p.parse(new Reaction(), countsOnly, ignoreIdCode));
++      assertEquals("'M  V30 BEGIN REACTANT' not found", reactant.getMessage());
+       substitution(p.getReaction(complete, ignoreIdCode));
+     }
+--- a/ScaleAuditTest.java
++++ b/ScaleAuditTest.java
+@@ -49,6 +49,6 @@
+     }
+     // Pinned deviations transform-003 and similarity-001. Neither count is a tolerance.
+-    assertEquals(4096, bad);
+-    assertEquals(4089, badT);
++    assertEquals(0, bad);
++    assertEquals(0, badT);
+   }
+ }
+--- a/ScaleGradientAuditTest.java
++++ b/ScaleGradientAuditTest.java
+@@ -56,8 +56,8 @@
+   @Test
+   void highGradientScale() throws Exception {
+-    // force-003. Pin returns the second multiplier alone.
+-    for (double x : new double[] {10.01, 20, 100}) check(x, 0.01, 0.1);
+-    check(101, 0.005, 0.05);
+-    check(201, 0.0025, 0.025);
++    // force-003. Both multipliers contribute to the scale.
++    for (double x : new double[] {10.01, 20, 100}) check(x, 0.01, 0.01);
++    check(101, 0.005, 0.005);
++    check(201, 0.0025, 0.0025);
+   }
+
+@@ -65,5 +65,5 @@
+   void oneStepConvergence() throws Exception {
+     var f = quadratic(20);
+-    assertEquals(0, f.run_minimiser(1, 0.5, 1e-8));
++    assertEquals(1, f.run_minimiser(1, 0.5, 1e-8));
+     assertEquals(1620, f.getTotalEnergy(), 1e-10);
+     assertArrayEquals(new double[] {18, 0, 0}, f.getCurrentPositions(), 1e-12);
+@@ -83,5 +83,5 @@
+     f.addGradient(g);
+     assertArrayEquals(new double[] {-0.01 * slope, 0, 0, 0.01 * slope, 0, 0}, g, 1e-12);
+-    assertEquals(0.1, scale, 1e-15);
++    assertEquals(0.01, scale, 1e-15);
+   }
+ }
+--- a/SearchReactionTest.java
++++ b/SearchReactionTest.java
+@@ -212,5 +212,5 @@
+       s.setMol(q, target);
+       assertEquals(!strictFirst, s.isFragmentInMolecule(strictFirst ? strict : cDefaultMatchMode));
+-      assertEquals(!strictFirst, s.isFragmentInMolecule(second), "stale features");
++      assertEquals(strictFirst, s.isFragmentInMolecule(second), "stale features");
+       s.setMol(q, target);
+       assertEquals(strictFirst, s.isFragmentInMolecule(second), "fresh features");
+@@ -227,5 +227,5 @@
+     verifyEdit(e, r.getProduct(0), 1);
+     assertEquals(3, r.getHighestMapNo());
+-    assertFalse(r.isPerfectlyMapped(), "unexpected fix requires review");
++    assertTrue(r.isPerfectlyMapped(), "unexpected fix requires review");
+   }
+ }
+--- a/ShapeAlignmentAuditTest.java
++++ b/ShapeAlignmentAuditTest.java
+@@ -145,5 +145,5 @@
+       double[] reverse = pose(fit,ref,mode,0.5);
+       assertNotEquals(forward[2],reverse[2],0.05);
+-      assertArrayEquals(reverse,result,1e-12);
++      assertArrayEquals(forward,result,1e-12);
+     }
+   }
+@@ -187,7 +187,5 @@
+   void singlePoseDiscrepancy() {
+     var h = new DescriptorHandlerShapeOneConf(0.25);
+-    assertTrue(h.createDescriptor(alcohol(4,true)).getVolumes().size() > 1);
+-    var flat = new SmilesParser().parseMolecule("OCCCC");
+-    assertFalse(h.calculationFailed(h.createDescriptor(flat)));
++    fixedInput(h);
+   }
+
+@@ -220,5 +218,5 @@
+     var h = new DescriptorHandlerShape(true,0.25);
+     assertEquals(0.25,h.getPpWeight());
+-    similarity(h,0.5);
++    similarity(h,0.25);
+   }
+
+@@ -234,7 +232,7 @@
+     double atomShift = atom.distance(vol.getAtomicGaussians().getFirst().getCenter());
+     double pointShift = point.distance(vol.getPPGaussians().getFirst().getCenter());
+-    assertTrue(atomShift > 1);
++    assertEquals(0,atomShift);
+     assertEquals(atomShift, pointShift, 1e-12);
+-    assertTrue(score[0] < 0.9);
++    assertArrayEquals(new double[]{1,1,1,0},score,1e-12);
+
+     // Rotations about a nonzero pivot must be reproduced by the returned sequence.
+@@ -245,5 +243,5 @@
+     var r = new PheSAAlignment(ref,fit,0.0).findAlignment(transform,move,false);
+     move.apply(rotated);
+-    assertNotEquals(shape(ref,rotated,SimilarityMode.TANIMOTO),r[2],0.05);
++    assertEquals(shape(ref,rotated,SimilarityMode.TANIMOTO),r[2],5e-5);
+
+     double[] fixed = xyz(ref);
+@@ -256,8 +254,8 @@
+     assertArrayEquals(fixed,xyz(ref));
+     assertEquals(1,best,1e-5);
+-    assertTrue(shape(ref,fit,SimilarityMode.TANIMOTO) < best - 0.005);
++    assertEquals(best,shape(ref,fit,SimilarityMode.TANIMOTO),5e-5);
+     for (int i = 0; i < ref.getAllAtoms(); i++) {
+       double error = fit.getAtomCoordinates(i).distance(ref.getAtomCoordinates(i));
+-      assertTrue(error > 0.1);
++      assertEquals(0,error,1e-4);
+     }
+   }
+--- a/ShapeTest.java
++++ b/ShapeTest.java
+@@ -91,7 +91,7 @@
+     assertEquals(1, decoded.getPPGaussians().size());
+     var p = decoded.getPPGaussians().getFirst().getPharmacophorePoint();
+-    assertNull(p.getCenter(), "Review unexpected upstream fix");
+-    assertThrows(NullPointerException.class, p::getFunctionalityIndex);
+-    assertThrows(NullPointerException.class, decoded::encode);
++    assertEquals(0,p.getCenter().distance(new Coordinates(1,0,0)));
++    assertEquals(Functionality.DONOR.getIndex(),p.getFunctionalityIndex());
++    assertEquals(original.encode(),p.encode()); var second=ShapeVolume.decode(decoded.encode()); assertEquals(original.encode(),second.getPPGaussians().getFirst().getPharmacophorePoint().encode()); assertTrue(second.getAtomicGaussians().getFirst().getCenter().distance(new Coordinates(1,0,0)) < 4.0/8192);
+   }
+
+@@ -103,7 +103,7 @@
+     assertTrue(overlap > 0);
+     assertEquals(1, overlap / (a.getSelfAtomOverlap() + b.getSelfAtomOverlap() - overlap), 1e-12);
+-    assertArrayEquals(new double[4], score(a,b,0), "Review unexpected upstream fix");
++    assertEquals(1,score(a,b,0)[0],1e-12);
+     assertEquals(1, score(volume(0,true), b, 0)[0], 1e-12);
+-    assertEquals(0, score(b, volume(0,true), 0)[0]);
++    assertEquals(1, score(b, volume(0,true), 0)[0],1e-12);
+   }
+
+--- a/SmilesAuditTest.java
++++ b/SmilesAuditTest.java
+@@ -71,6 +71,6 @@
+     for (boolean methyl : new boolean[] {false, true})
+       for (String marker : List.of("@@", "@")) {
+-        // OCL compares immediate carbon masses before expanding the ligand shells.
+-        int parity = marker.equals("@@") != methyl ? cAtomCIPParitySorP : cAtomCIPParityRorM;
++        // The carboxylate outranks methyl regardless of isotope location.
++        int parity = marker.equals("@@") ? cAtomCIPParitySorP : cAtomCIPParityRorM;
+         String tail = methyl ? "([13CH3:42])[C:73]" : "([CH3:42])[13C:73]";
+         var m = parse("[NH3+:11][C" + marker + "H:31]" + tail + "(=[O:17])[O-:5]", false);
+@@ -173,14 +173,14 @@
+       assertArrayEquals(new int[] {7, 8}, q.getAtomList(0));
+       assertEquals(mode == MODE_CREATE_SMARTS ? 0 : 11, q.getAtomMapNo(0));
+-      assertEquals(0, q.getAtomQueryFeatures(0) & cAtomQFAny);
+-      assertFalse(match(q, "C"));
+-      assertTrue(match(q, "N"));
+-      assertTrue(match(q, "O"));
++      assertEquals(cAtomQFAny, q.getAtomQueryFeatures(0) & cAtomQFAny);
++      assertTrue(match(q, "C"));
++      assertFalse(match(q, "N"));
++      assertFalse(match(q, "O"));
+       var single = parse(encode(parse("[!#6]", true), mode), true);
+-      assertTrue(match(single, "C"));
+-      assertFalse(match(single, "O"));
++      assertFalse(match(single, "C"));
++      assertTrue(match(single, "O"));
+       var h = parse(encode(parse("[!#7;!#8;H2]", true), mode), true);
+-      assertFalse(match(h, "C=C"));
+-      assertTrue(match(h, "O"));
++      assertTrue(match(h, "C=C"));
++      assertFalse(match(h, "O"));
+       assertFalse(match(h, "CC"));
+     }
+@@ -221,11 +221,11 @@
+       var order = mappedQuery(ORDER, mode);
+       assertTrue(match(order, "CO"));
+-      assertFalse(match(order, "C=O"));
++      assertTrue(match(order, "C=O"));
+       assertFalse(match(order, "CC"));
+       var ring = mappedQuery(RING, mode);
+       assertTrue(match(ring, "C1CC1"));
+-      assertTrue(match(ring, "CC"));
++      assertFalse(match(ring, "CC"));
+       var chain = mappedQuery(CHAIN, mode);
+-      assertTrue(match(chain, "C1CC1"));
++      assertFalse(match(chain, "C1CC1"));
+       assertTrue(match(chain, "CC"));
+     }
+@@ -267,6 +267,6 @@
+         var q = parse(encode(source, MODE_CREATE_SMARTS | extra), true);
+         assertEquals(extra == 0 ? 0 : 42, q.getAtomMapNo(0));
+-        assertEquals(2 * sign, q.getAtomCharge(0));
+-        assertFalse(match(q, target));
++        assertEquals(sign, q.getAtomCharge(0));
++        assertTrue(match(q, target));
+         assertFalse(match(q, "N"));
+       }
+--- a/StandardizationAuditTest.java
++++ b/StandardizationAuditTest.java
+@@ -232,8 +232,8 @@
+       assertEquals(3, hydrogenCount(m));
+       assertEquals(graph, skeleton(m));
+-      assertEquals(1, reported); // standardization-001
++      assertEquals(0, reported); // standardization-001
+       var mixture = Runner.parse("[O-][N+](=O)[CH2-].CC(=O)O");
+       assertEquals(0, neutralizeChargedMolecule(mixture));
+-      assertEquals(-1, charge(mixture)); // standardization-001
++      assertEquals(0, charge(mixture)); // standardization-001
+     }
+   }
+@@ -258,7 +258,7 @@
+       standardize(m, mode);
+       assertEquals(graph, skeleton(m));
+-      charges(m, 1,1,-1); // standardization-002
+-      assertEquals(1, charge(m)); // standardization-002
+-      assertEquals(2, hydrogenCount(m)); // standardization-002
++      charges(m, 0,1,-1); // standardization-002
++      assertEquals(0, charge(m)); // standardization-002
++      assertEquals(1, hydrogenCount(m)); // standardization-002
+     }
+   }
+@@ -298,7 +298,7 @@
+       assertEquals(0, charge(m));
+       assertEquals(-1, m.getAtomCharge(7));
+-      assertEquals(2, m.getOccupiedValence(7)); // standardization-003
+-      assertEquals(1, m.getExplicitHydrogens(7)); // standardization-003
+-      assertEquals(h, hydrogenCount(m)); // standardization-003
++      assertEquals(1, m.getOccupiedValence(7)); // standardization-003
++      assertEquals(0, m.getExplicitHydrogens(7)); // standardization-003
++      assertEquals(h - 1, hydrogenCount(m)); // standardization-003
+       if (text.contains(".")) {
+         int alcohol = m.getAtomicNo(8) == 8 ? 8 : 9;
+--- a/SubstructureAuditTest.java
++++ b/SubstructureAuditTest.java
+@@ -138,5 +138,5 @@
+       var s = butane(helper);
+       assertEquals(3, s.findFragmentInMolecule());
+-      assertEquals(1, count(s, cCountModeUnique)); // substructure-001
++      assertEquals(2, count(s, cCountModeUnique)); // substructure-001
+     }
+     var q = carbons(2);
+@@ -147,5 +147,5 @@
+     var s = search(q, t);
+     assertEquals(3, s.findFragmentInMolecule());
+-    assertThrows(NullPointerException.class, () -> count(s, cCountModeUnique));
++    assertEquals(2, count(s, cCountModeUnique));
+   }
+
+@@ -326,5 +326,5 @@
+         for (int invert : new int[]{0,2,4,6}) {
+           var s = relative(type, true, invert, helper);
+-          assertThrows(ArrayIndexOutOfBoundsException.class, s::findFragmentInMolecule); // substructure-003
++          assertEquals(invert == 0 || invert == 6 ? 1 : 0, s.findFragmentInMolecule()); // substructure-003
+         }
+   }
+--- a/TorsionParameterAuditTest.java
++++ b/TorsionParameterAuditTest.java
+@@ -217,7 +217,5 @@
+       double actual = q.projected(term, n, x);
+       assertEquals(expected, difference, 3e-11);
+-      // force-004: retain the observed magnitude loss and sign until the pin changes.
+-      assertTrue(abs(actual) < 1e-5 * abs(expected));
+-      assertEquals(signum(expected * cos(x)), signum(actual));
++      assertEquals(expected, actual, 3e-13);
+     }
+   }
+--- a/TransformAuditTest.java
++++ b/TransformAuditTest.java
+@@ -62,5 +62,5 @@
+   void standaloneEncoding() {
+     for (Transformation op : List.of(SHIFT, TURN, DOUBLE)) {
+-      assertThrows(IllegalArgumentException.class, () -> Transformation.decode(op.encode()));
++      assertEquals(op.encode(), Transformation.decode(op.encode()).encode());
+     }
+   }
+@@ -94,7 +94,8 @@
+     var mixed = sequence(empty, SHIFT);
+     point(mixed, 4, 1, 0);
+-    assertEquals("}", empty.encode());
+-    assertNull(Transformation.decode(empty.encode()));
+-    point(Transformation.decode(mixed.encode()), 3, 4, -2);
++    assertEquals("{}", empty.encode());
++    point(Transformation.decode(empty.encode()), 3, 4, -2);
++    point(Transformation.decode(mixed.encode()), 4, 1, 0);
++    assertEquals(mixed.encode(), Transformation.decode(mixed.encode()).encode());
+   }
+
+@@ -177,8 +178,8 @@
+   @Test
+   void nonUnitRotor() {
+-    rotor(2, 0, 0.75, 1, -0.5);
+-    rotor(1, 1, -5.5, 1, -1);
+-    rotor(2, 2, -6.625, -0.5, -0.25);
+-    rotor(-1, -1, -5.5, 1, -1);
++    rotor(2, 0, 3, 4, -2);
++    rotor(1, 1, -4, 3, -2);
++    rotor(2, 2, -4, 3, -2);
++    rotor(-1, -1, -4, 3, -2);
+   }
+ }
+--- a/VectorSimilarityAuditTest.java
++++ b/VectorSimilarityAuditTest.java
+@@ -11,7 +11,7 @@
+     assertEquals(4.0 / 13, getTanimotoSimilarity(new double[] {65536}, new double[] {16384}));
+     assertEquals(4.0 / 13, getTanimotoSimilarity(new float[] {65536}, new float[] {16384}));
+-    assertEquals(-4.0 / 3, getTanimotoSimilarity(x, y));
+-    assertEquals(-4.0 / 3, getTanimotoSimilarity(y, x));
+-    assertTrue(Double.isNaN(getTanimotoSimilarity(x, x)));
++    assertEquals(4.0 / 13, getTanimotoSimilarity(x, y));
++    assertEquals(4.0 / 13, getTanimotoSimilarity(y, x));
++    assertEquals(1.0, getTanimotoSimilarity(x, x));
+     assertEquals(1.0, getMinMaxSimilarity(x, x));
+     assertEquals(0.25, getMinMaxSimilarity(x, y));
