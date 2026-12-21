@@ -1,11 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 88 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 89 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Graph overloads](graph-overloads.md) | 15 copy ranges, 32 deletion subsets and 16 virtual cuts | 3D encoding, incomplete edge selections |
+| [Conformer decoding](coordinate-decoding.md) | 144 coordinate comparisons and 1,500 layouts | idcoords-001, canonical order required |
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
@@ -76,11 +77,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 96 differences across
-88 focused regressions and eight related methods. All 86 distinct paired
+time with proposed expectations. The pin produced 97 differences across
+89 focused regressions and eight related methods. All 87 distinct paired
 controls passed.
 
-The 430 JUnit methods include eight Bootstrap tests. Additional shared data
+The 432 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -109,16 +110,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1142 of 13,582 public
-declarations, leaving 12,440 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1147 of 13,582 public
+declarations, leaving 12,435 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 121
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,028 were entered](../reports/reach.json)
-(19.8%), 1142 were explicitly called (11.1%) and 1121 were both entered and explicitly called. 21 targets without a measured entry
+Of 10,268 public methods and constructors, [2,034 were entered](../reports/reach.json)
+(19.8%), 1147 were explicitly called (11.2%) and 1126 were both entered and explicitly called. 21 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -132,14 +133,14 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1980 / 2388 | 1655 / 2220 |
+| Canonizer | 1987 / 2388 | 1662 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 17 / 18 |
 | CanonizerMesoHelper | 243 / 338 | 190 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1288 / 1911 | 1194 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 406 / 1231 | 253 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 437 / 1231 | 292 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |

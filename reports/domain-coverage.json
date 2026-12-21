@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1655,
+        1662,
         2220
       ],
       "LINE": [
-        1980,
+        1987,
         2388
       ],
       "METHOD": [
@@ -208,15 +208,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        253,
+        292,
         820
       ],
       "LINE": [
-        406,
+        437,
         1231
       ],
       "METHOD": [
-        23,
+        29,
         38
       ]
     },

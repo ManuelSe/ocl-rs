@@ -382,8 +382,9 @@ def check_tests(cases):
             "sd-003",
             "force-005",
             "force-006",
+            "idcoords-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 88,
+        and len(deviations) == len(gate["unresolved"]) == 89,
         "review discrepancy registry",
     )
     for d in deviations:

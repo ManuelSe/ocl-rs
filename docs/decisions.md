@@ -504,3 +504,11 @@ Check each generated ring and stereo record by independently reconstructing
 its position in the input space. Require complete replay digests in
 addition to class counts. Keep performance measurements provisional
 when concurrent workloads or fork variation affect timings.
+
+## 2026-12-21 · Coordinate decoding
+
+Use an independent horizontal-bond constraint and compare complete
+conformer coordinates with the full decoder. Treat origin, displacement,
+scaling and reversed tree edges as one correction to the same method.
+Check the byte-array record separator independently since its failure
+persists with corrected coordinates.

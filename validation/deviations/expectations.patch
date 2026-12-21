@@ -204,6 +204,15 @@
 +    assertArrayEquals(new short[]{0}, TorsionDB.getTorsions("gJQAAIRYjPNcENbwVB^`<"));
    }
  }
+--- a/CoordinateDecodeAuditTest.java
++++ b/CoordinateDecodeAuditTest.java
+@@ -7,5 +7,5 @@
+
+ class CoordinateDecodeAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static byte[] bytes(String s) {
 --- a/DepictionTest.java
 +++ b/DepictionTest.java
 @@ -119,5 +119,5 @@

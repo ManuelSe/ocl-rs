@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [88 characterizations](../validation/deviations/open.json) remain
+All [89 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -95,6 +95,7 @@ be reviewed when its result changes.
 | sd-003 | SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close. Expose the actual parser state and close the underlying reader when close() is called. | [Controls](sd-reader.md) · [PR 269](https://github.com/Actelion/openchemlib/pull/269) open |
 | force-005 | For opposite vectors (1,1,1) and (−1,−1,−1) the cosine rounds to −1.0000000000000002 and the angle becomes NaN. The angle should be π radians and the MMFF linear C–C≡N angle-bend energy should be zero. | [Controls](vector-geometry.md) · [PR 270](https://github.com/Actelion/openchemlib/pull/270) open |
 | force-006 | MMFF Vector3.equals can declare two vectors equal while their hash codes differ. The comparison also fails transitivity. Use a transitive equality relation compatible with hashCode and preserve the documented tolerance in an explicit proximity comparison. | [Controls](vector-geometry.md) · [PR 271](https://github.com/Actelion/openchemlib/pull/271) open |
+| idcoords-001 | A horizontal F–Cl bond of relative length 1.5 is decoded by parseCoordinates() with length 1.26316 and a nonzero y difference. The coordinate-only path should reproduce the full decoder on the same canonical graph. | [Controls](coordinate-decoding.md) · local review |
 
 ## Documentation only
 

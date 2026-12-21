@@ -91,7 +91,8 @@
     "sd-002",
     "sd-003",
     "force-005",
-    "force-006"
+    "force-006",
+    "idcoords-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

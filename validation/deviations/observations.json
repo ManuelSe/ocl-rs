@@ -14,6 +14,7 @@
   "ConformerApiTest.combinedModes": "org.opentest4j.AssertionFailedError combinedModes:222",
   "ConformerApiTest.inversePeriod": "org.opentest4j.AssertionFailedError inversePeriod:279",
   "ConformerApiTest.stagedInversion": "java.lang.NullPointerException stagedInversion:251",
+  "CoordinateDecodeAuditTest.separateCoordinates": "org.opentest4j.AssertionFailedError separateCoordinates:45",
   "DepictionTest.highlightContrast": "org.opentest4j.AssertionFailedError highlightContrast:121",
   "DescriptorAuditTest.countOverflow": "org.opentest4j.AssertionFailedError countOverflow:40",
   "DescriptorAuditTest.failedMarker": "java.lang.ArrayIndexOutOfBoundsException failedMarker:95",

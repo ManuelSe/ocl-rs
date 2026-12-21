@@ -92,6 +92,7 @@
       "CipAuditTest",
       "CodecPanelTest",
       "ConformerApiTest",
+      "CoordinateDecodeAuditTest",
       "CoordinateTest",
       "DepictionTest",
       "DescriptorAuditTest",
