@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [86 characterizations](../validation/deviations/open.json) remain
+All [88 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -90,9 +90,11 @@ be reviewed when its result changes.
 | mmp-002 | A one-carbon linker between two four-carbon keys is counted as two. A three-carbon key also passes the four-heavy-atom threshold when D or T is attached. The linker contributes one heavy atom. The three fragments account for the nine original carbons. Hydrogen isotopes have atomic number one. | [Controls](mmp-fragments.md) · [PR 266](https://github.com/Actelion/openchemlib/pull/266) open |
 | mmp-003 | After renumbering the terminal atoms or the cut bonds, the C–N linker reconstructs FCCCNCCCCCl. Reattaching the two keys should recover FCCCCNCCCCl regardless of atom and bond order. | [Controls](mmp-fragments.md) · [PR 264](https://github.com/Actelion/openchemlib/pull/264) open |
 | mmp-004 | Reading an MMP file with four required molecule columns and no numeric properties throws ArrayIndexOutOfBoundsException. Read all molecule rows with an empty property array. | [Controls](mmp-reader.md) · [PR 265](https://github.com/Actelion/openchemlib/pull/265) open |
-| sd-001 | CompoundFileParser.createParser throws NullPointerException for valid .sdf.gz and .sdf.zip inputs and unsupported file types. Open both compressed SD formats and return null when no appropriate reader can be opened. | [Controls](sd-reader.md) · local review |
-| sd-002 | When a descriptor factory returns null, calculation or decoding can throw NullPointerException. Return null when a descriptor handler is unavailable. | [Controls](sd-reader.md) · local review |
-| sd-003 | SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close. Expose the actual parser state and close the underlying reader when close() is called. | [Controls](sd-reader.md) · local review |
+| sd-001 | CompoundFileParser.createParser throws NullPointerException for valid .sdf.gz and .sdf.zip inputs and unsupported file types. Open both compressed SD formats and return null when no appropriate reader can be opened. | [Controls](sd-reader.md) · [PR 267](https://github.com/Actelion/openchemlib/pull/267) open |
+| sd-002 | When a descriptor factory returns null, calculation or decoding can throw NullPointerException. Return null when a descriptor handler is unavailable. | [Controls](sd-reader.md) · [PR 268](https://github.com/Actelion/openchemlib/pull/268) open |
+| sd-003 | SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close. Expose the actual parser state and close the underlying reader when close() is called. | [Controls](sd-reader.md) · [PR 269](https://github.com/Actelion/openchemlib/pull/269) open |
+| force-005 | For opposite vectors (1,1,1) and (−1,−1,−1) the cosine rounds to −1.0000000000000002 and the angle becomes NaN. The angle should be π radians and the MMFF linear C–C≡N angle-bend energy should be zero. | [Controls](vector-geometry.md) · [PR 270](https://github.com/Actelion/openchemlib/pull/270) open |
+| force-006 | MMFF Vector3.equals can declare two vectors equal while their hash codes differ. The comparison also fails transitivity. Use a transitive equality relation compatible with hashCode and preserve the documented tolerance in an explicit proximity comparison. | [Controls](vector-geometry.md) · [PR 271](https://github.com/Actelion/openchemlib/pull/271) open |
 
 ## Documentation only
 
@@ -392,7 +394,7 @@ and [258](https://github.com/Actelion/openchemlib/actions/runs/50899917578).
 
 ### Draft examples checked on 2026-12-21
 
-The Java snippets in the four pending drafts were compiled on JDK 21 and
+The Java snippets in the four drafts below were compiled on JDK 21 and
 run against 8172df5a and each isolated correction. The rendered code and
 Markdown were compared with the executed excerpts in both review previews.
 
@@ -402,3 +404,21 @@ Markdown were compared with the executed excerpts in both review previews.
 | sd-001 | NullPointerException opening gzip SD | First record read |
 | sd-002 | NullPointerException for an unknown descriptor | null |
 | sd-003 | isOpen() true after close | false |
+
+After approval the snippets in PRs 266–269 were compared with the tested
+text on GitHub and matched exactly. Further Maven Central HTTP 429 errors
+were seen while downloading JavaFX before compilation on
+[260](https://github.com/Actelion/openchemlib/actions/runs/50902183080),
+[265](https://github.com/Actelion/openchemlib/actions/runs/50903737235)
+[267](https://github.com/Actelion/openchemlib/actions/runs/50904640394),
+and [270](https://github.com/Actelion/openchemlib/actions/runs/50905344694).
+
+The standalone examples for force-005 and force-006 were compiled with
+`javac --release 8` and run against 8172df5a and the individual patches.
+The angle changed from NaN to π. Equality of three vector pairs changed
+from true, true, false to false, false, false. The latter change affects
+external callers relying on tolerance. See [vector checks](vector-geometry.md).
+
+PRs 259–271 were submitted after approval. Their GitHub titles, bodies,
+commit IDs, file lists and blobs were checked against the reviewed changes.
+The minimum interval across PRs 208–271 was 74 seconds.

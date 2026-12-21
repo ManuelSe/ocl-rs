@@ -1271,6 +1271,46 @@
 +    rotor(-1, -1, -4, 3, -2);
    }
  }
+--- a/VectorGeometryAuditTest.java
++++ b/VectorGeometryAuditTest.java
+@@ -117,12 +117,12 @@
+     stretch.getGradient(p, g);
+     oop.getGradient(q, h);
+-    assertEquals(Math.nextUp(1.0), v.cosAngle(v));
+-    assertTrue(Double.isNaN(v.angle(v)));
+-    assertTrue(Double.isNaN(v.angle(v.negate())));
+-    assertTrue(Double.isNaN(bend.getEnergy(p)));
+-    assertTrue(Double.isNaN(stretch.getEnergy(p)));
+-    assertTrue(Double.isNaN(oop.getEnergy(q)));
+-    assertTrue(Arrays.stream(g).anyMatch(Double::isNaN));
+-    assertTrue(Arrays.stream(h).anyMatch(Double::isNaN));
++    assertEquals(1, v.cosAngle(v));
++    assertEquals(0, v.angle(v));
++    assertEquals(PI, v.angle(v.negate()));
++    assertEquals(0, bend.getEnergy(p));
++    assertTrue(Double.isFinite(stretch.getEnergy(p)));
++    assertTrue(Double.isFinite(oop.getEnergy(q)));
++    assertTrue(Arrays.stream(g).allMatch(Double::isFinite));
++    assertTrue(Arrays.stream(h).allMatch(Double::isFinite));
+   }
+
+@@ -145,12 +145,11 @@
+     var set = new HashSet<Vector3>();
+     set.add(a);
+-    assertTrue(a.equals(b));
+-    assertTrue(b.equals(c));
++    assertFalse(a.equals(b));
++    assertFalse(b.equals(c));
+     assertFalse(a.equals(c));
+-    assertNotEquals(a.hashCode(), b.hashCode());
+     assertFalse(set.contains(b));
++    assertTrue(set.contains(new Vector3(a)));
+     var signed = new Vector3(-0.0, 0, 0);
+-    assertTrue(a.equals(signed));
+-    assertNotEquals(a.hashCode(), signed.hashCode());
++    assertFalse(a.equals(signed));
+   }
+ }
 --- a/VectorSimilarityAuditTest.java
 +++ b/VectorSimilarityAuditTest.java
 @@ -11,7 +11,7 @@

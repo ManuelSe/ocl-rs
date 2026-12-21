@@ -122,14 +122,14 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 302,
-      "entered": 567,
-      "explicit": 302,
+      "both": 303,
+      "entered": 569,
+      "explicit": 303,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
       "both": 9,
-      "entered": 20,
+      "entered": 23,
       "explicit": 10,
       "public": 36
     },
@@ -171,7 +171,7 @@
     },
     "com.actelion.research.chem.conf": {
       "both": 85,
-      "entered": 117,
+      "entered": 118,
       "explicit": 85,
       "public": 160
     },
@@ -260,14 +260,14 @@
       "public": 3
     },
     "com.actelion.research.chem.docking": {
-      "both": 22,
-      "entered": 27,
-      "explicit": 22,
+      "both": 32,
+      "entered": 40,
+      "explicit": 33,
       "public": 52
     },
     "com.actelion.research.chem.docking.receptorpharmacophore": {
       "both": 2,
-      "entered": 4,
+      "entered": 5,
       "explicit": 2,
       "public": 8
     },
@@ -297,7 +297,7 @@
     },
     "com.actelion.research.chem.docking.shape": {
       "both": 0,
-      "entered": 0,
+      "entered": 1,
       "explicit": 0,
       "public": 3
     },
@@ -308,9 +308,9 @@
       "public": 22
     },
     "com.actelion.research.chem.forcefield.mmff": {
-      "both": 51,
-      "entered": 100,
-      "explicit": 56,
+      "both": 84,
+      "entered": 110,
+      "explicit": 89,
       "public": 132
     },
     "com.actelion.research.chem.forcefield.mmff.table": {
@@ -369,7 +369,7 @@
     },
     "com.actelion.research.chem.mcs": {
       "both": 0,
-      "entered": 0,
+      "entered": 7,
       "explicit": 0,
       "public": 146
     },
@@ -387,13 +387,13 @@
     },
     "com.actelion.research.chem.optimization": {
       "both": 5,
-      "entered": 8,
+      "entered": 10,
       "explicit": 5,
       "public": 16
     },
     "com.actelion.research.chem.phesa": {
       "both": 40,
-      "entered": 113,
+      "entered": 114,
       "explicit": 40,
       "public": 194
     },
@@ -585,7 +585,7 @@
     },
     "com.actelion.research.util.datamodel": {
       "both": 15,
-      "entered": 18,
+      "entered": 20,
       "explicit": 15,
       "public": 349
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1032,
-    "entered": 1975,
-    "explicit": 1053,
+    "both": 1076,
+    "entered": 2018,
+    "explicit": 1098,
     "public": 10268
   }
 }

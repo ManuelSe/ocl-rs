@@ -174,3 +174,11 @@ These are deliberate changes to the implementation. The score definition,
 coordinate encoding and minimum key size are compatibility requirements.
 The controls make no claims about measured affinities or a preferred
 threshold for matched molecular pair studies.
+
+## Docking search
+
+Reverse the ranking comparison in DockingEngine and require the returned
+scores to remain strictly increasing for the selected butane fixture.
+Separately increment the LigandPose seed and check the resulting torsion
+step against the expected random sequence modulo 2π. See the
+[search panel](docking-engine.md) for the locked and free cases.

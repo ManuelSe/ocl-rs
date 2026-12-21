@@ -878,5 +878,25 @@
     "evidence": "docs/sd-reader.md",
     "observed": "SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close.",
     "expected": "Expose the actual parser state and close the underlying reader when close() is called."
+  },
+  {
+    "id": "force-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VectorGeometryAuditTest.roundedCosines",
+    "control": "VectorGeometryAuditTest.bendControl",
+    "evidence": "docs/vector-geometry.md",
+    "observed": "For opposite vectors (1,1,1) and (−1,−1,−1) the cosine rounds to −1.0000000000000002 and the angle becomes NaN.",
+    "expected": "The angle should be π radians and the MMFF linear C–C≡N angle-bend energy should be zero."
+  },
+  {
+    "id": "force-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VectorGeometryAuditTest.equalityContract",
+    "control": "VectorGeometryAuditTest.equalityControl",
+    "evidence": "docs/vector-geometry.md",
+    "observed": "MMFF Vector3.equals can declare two vectors equal while their hash codes differ. The comparison also fails transitivity.",
+    "expected": "Use a transitive equality relation compatible with hashCode and preserve the documented tolerance in an explicit proximity comparison."
   }
 ]

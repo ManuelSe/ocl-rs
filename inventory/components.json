@@ -96,6 +96,7 @@
       "DepictionTest",
       "DescriptorAuditTest",
       "DockRankingAuditTest",
+      "DockingEngineTest",
       "DockingTest",
       "DrawPanelTest",
       "ElectrostaticTest",
@@ -147,6 +148,7 @@
       "SubstructureAuditTest",
       "TorsionParameterAuditTest",
       "TransformAuditTest",
+      "VectorGeometryAuditTest",
       "VectorSimilarityAuditTest"
     ],
     "expected": [

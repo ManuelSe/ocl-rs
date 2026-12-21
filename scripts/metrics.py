@@ -249,6 +249,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "forcefield.mmff.Vector3 docking.DockingEngine docking.DockingEngine$DockingResult".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -368,8 +374,10 @@ def check_tests(cases):
             "sd-001",
             "sd-002",
             "sd-003",
+            "force-005",
+            "force-006",
         }
-        and len(deviations) == len(gate["unresolved"]) == 86,
+        and len(deviations) == len(gate["unresolved"]) == 88,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 86 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 88 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -14,6 +14,8 @@
 | [Substituted rings](ring-corpus.md) | 488,250 traversals, 33,327 classes, RDKit and symmetry checks | Single neutral cycles without specified stereo |
 | [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 through chirality-003, compatibility with stored codes |
 | [Fixed docking poses](dock-ranking.md) | Contact ranking, state vectors, torque and restraints | docking-001 to docking-003, optimized rankings |
+| [Docking search](docking-engine.md) | 104 pair contributions per pose, ranking and locked torsion controls | Larger ligands and stochastic rankings |
+| [MMFF vectors](vector-geometry.md) | 24 public callables and 540 minimization comparisons | force-005, force-006 and external equality callers |
 | [Torsion parameters](torsion-parameters.md) | 120 directed lookups, energy derivatives and 540 full minimizations | force-004, other parameters and larger systems |
 | [Conformer and torsion tables](conformer-api.md) | 72 explicit targets, 7,382 COD records and 323 generated inverses | torsion-001 through torsion-003, bin convention |
 | [CCD development set](ccd.md) | 41,857 inputs twice, 2,000,101 atoms and 2,082,017 bonds compared | [molfile-001](molfile-parity.md), 10,569 records reserved |
@@ -72,11 +74,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 94 differences across
-86 focused regressions and eight related methods. All 84 distinct paired
+time with proposed expectations. The pin produced 96 differences across
+88 focused regressions and eight related methods. All 86 distinct paired
 controls passed.
 
-The 408 JUnit methods include eight Bootstrap tests. Additional shared data
+The 418 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -85,18 +87,18 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Forty-eight domain mutants](../reports/domain-mutations.json) cover torsion,
+[Fifty domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds and electrostatic cutoffs. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking and torsion steps. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 172 groups with
-at least one measured entry. Twenty-two have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 176 groups with
+at least one measured entry. Twenty-three have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
@@ -105,16 +107,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1053 of 13,582 public
-declarations, leaving 12,529 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1098 of 13,582 public
+declarations, leaving 12,484 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 119
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 120
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,975 were entered](../reports/reach.json)
-(19.2%), 1053 were explicitly called (10.3%) and 1032 were both entered and explicitly called. 21 targets without a measured entry
+Of 10,268 public methods and constructors, [2,018 were entered](../reports/reach.json)
+(19.7%), 1098 were explicitly called (10.7%) and 1076 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -133,7 +135,7 @@ is made from internal execution.
 | CanonizerMesoHelper | 243 / 338 | 190 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1267 / 1911 | 1177 / 2043 |
+| ExtendedMolecule | 1288 / 1911 | 1194 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 406 / 1231 | 253 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
@@ -178,10 +180,12 @@ is made from internal execution.
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
+| DockingEngine | 266 / 368 | 81 / 138 |
+| DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
 | DockingUtils | 23 / 96 | 14 / 38 |
-| LigandPose | 108 / 142 | 25 / 42 |
+| LigandPose | 141 / 142 | 39 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
-| NegativeReceptorImage | 162 / 322 | 70 / 181 |
+| NegativeReceptorImage | 163 / 322 | 76 / 181 |
 | ChemPLP | 143 / 372 | 58 / 186 |
 | IdoScore | 44 / 53 | 12 / 16 |
 | HBTerm | 128 / 133 | 52 / 60 |
@@ -200,6 +204,7 @@ is made from internal execution.
 | SortedPair | 20 / 21 | 18 / 20 |
 | TorsionAngle | 79 / 81 | 31 / 34 |
 | VanDerWaals | 83 / 84 | 31 / 34 |
+| Vector3 | 63 / 64 | 9 / 12 |
 | Atom | 15 / 15 | 7 / 8 |
 | Charge | 25 / 26 | 20 / 22 |
 | Torsion | 83 / 139 | 60 / 175 |
@@ -226,7 +231,7 @@ is made from internal execution.
 | MMPReader | 138 / 925 | 71 / 522 |
 | MMPUniqueFragments | 19 / 71 | 6 / 28 |
 | OptimizerLBFGS | 93 / 97 | 35 / 38 |
-| DescriptorHandlerShape | 90 / 153 | 21 / 36 |
+| DescriptorHandlerShape | 92 / 153 | 21 / 36 |
 | DescriptorHandlerShapeOneConf | 6 / 11 | 0 / 0 |
 | EvaluableOverlap | 152 / 196 | 38 / 50 |
 | PheSAAlignment | 116 / 176 | 33 / 47 |
@@ -250,7 +255,7 @@ is made from internal execution.
 | Reaction | 217 / 357 | 148 / 296 |
 | ReactionEncoder | 308 / 410 | 222 / 358 |
 | BitUtils | 42 / 43 | 6 / 6 |
-| IntVec | 84 / 754 | 22 / 257 |
+| IntVec | 90 / 754 | 26 / 257 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
 | RotatableBond | 97 / 206 | 56 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |

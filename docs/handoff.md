@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [86 pinned findings](upstream-review.md),
+the domain matrix. Review the [88 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -49,9 +49,16 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   407 portable comparisons. The jar origin check applies only to the pin.
   The [387-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/50901963429)
   matched the local evidence.
-- 408 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [MMFF vectors](vector-geometry.md) and [docking](docking-engine.md) added
+  ten tests. The two new vector discrepancies were the only additional
+  differences with proposed expectations on the pin. The combined local
+  changes on 8172df5a passed all 417 portable checks.
+- The [408-test workflow](https://github.com/ManuelSe/ocl-rs/actions/runs/50904562448)
+  matched all nine local reports and three corpus summaries. Dispatch
+  results agreed, with a separate run-specific coverage receipt.
+- 418 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Fifty-four [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Fifty-six [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -64,10 +71,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–266, including 38 merged.
+  The local watcher tracks PRs 188–271, including 38 merged.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 86 discrepancies remain pending disposition on the unchanged pin.
+  All 88 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -153,9 +160,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1053 explicit public targets, 1,975 measured method or constructor entries,
-  119 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 181 inputs and the resource digest. Verify rejects 17 damaged
+- 1098 explicit public targets, 2,018 measured method or constructor entries,
+  120 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 183 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

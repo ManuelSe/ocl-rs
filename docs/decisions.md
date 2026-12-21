@@ -466,3 +466,14 @@ Keep the bridge enumeration separate from the fast suite. Run through seven
 atoms on changes and ten on scheduled builds. Count a dispatch candidate as
 an explanation to investigate, without awarding coverage to an abstract
 declaration or treating a covered body as proof of a particular call path.
+
+## 2026-12-21 · Docking replay and MMFF vectors
+
+Use a translated receptor and a hand-placed ligand to detect mistakes in
+the coordinate frame. Limit replay claims to the tested starts. Keep the
+independent pair sum separate from strain terms evaluated using OCL.
+
+Treat a rounded cosine outside the trigonometric domain as a numerical
+problem. Test the equality contract separately. Changing approximate
+equality affects public callers even when the checked calculations agree.
+Keep both proposed changes separate from the pinned reference.

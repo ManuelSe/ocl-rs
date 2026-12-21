@@ -184,15 +184,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1177,
+        1194,
         2043
       ],
       "LINE": [
-        1267,
+        1288,
         1911
       ],
       "METHOD": [
-        109,
+        111,
         142
       ]
     },
@@ -800,6 +800,34 @@
         6
       ]
     },
+    "com.actelion.research.chem.docking.DockingEngine": {
+      "BRANCH": [
+        81,
+        138
+      ],
+      "LINE": [
+        266,
+        368
+      ],
+      "METHOD": [
+        13,
+        18
+      ]
+    },
+    "com.actelion.research.chem.docking.DockingEngine$DockingResult": {
+      "BRANCH": [
+        10,
+        18
+      ],
+      "LINE": [
+        58,
+        61
+      ],
+      "METHOD": [
+        8,
+        9
+      ]
+    },
     "com.actelion.research.chem.docking.DockingUtils": {
       "BRANCH": [
         14,
@@ -816,15 +844,15 @@
     },
     "com.actelion.research.chem.docking.LigandPose": {
       "BRANCH": [
-        25,
+        39,
         42
       ],
       "LINE": [
-        108,
+        141,
         142
       ],
       "METHOD": [
-        17,
+        20,
         20
       ]
     },
@@ -844,11 +872,11 @@
     },
     "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImage": {
       "BRANCH": [
-        70,
+        76,
         181
       ],
       "LINE": [
-        162,
+        163,
         322
       ],
       "METHOD": [
@@ -1106,6 +1134,20 @@
       "METHOD": [
         7,
         7
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.Vector3": {
+      "BRANCH": [
+        9,
+        12
+      ],
+      "LINE": [
+        63,
+        64
+      ],
+      "METHOD": [
+        24,
+        24
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.table.Atom": {
@@ -1470,11 +1512,11 @@
         36
       ],
       "LINE": [
-        90,
+        92,
         153
       ],
       "METHOD": [
-        22,
+        23,
         32
       ]
     },
@@ -1794,15 +1836,15 @@
     },
     "com.actelion.research.util.datamodel.IntVec": {
       "BRANCH": [
-        22,
+        26,
         257
       ],
       "LINE": [
-        84,
+        90,
         754
       ],
       "METHOD": [
-        20,
+        22,
         120
       ]
     },

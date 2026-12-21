@@ -92,5 +92,7 @@
   "TransformAuditTest.emptyEncoding": "org.opentest4j.AssertionFailedError emptyEncoding:96",
   "TransformAuditTest.nonUnitRotor": "org.opentest4j.AssertionFailedError rotor:163",
   "TransformAuditTest.standaloneEncoding": "java.lang.IllegalArgumentException standaloneEncoding:64",
+  "VectorGeometryAuditTest.equalityContract": "org.opentest4j.AssertionFailedError equalityContract:147",
+  "VectorGeometryAuditTest.roundedCosines": "org.opentest4j.AssertionFailedError roundedCosines:119",
   "VectorSimilarityAuditTest.countOverflow": "org.opentest4j.AssertionFailedError countOverflow:13"
 }

@@ -493,6 +493,22 @@ def domain_specs():
             "exhaustiveChainCuts",
             "assertEquals(expected, actual);",
         ),
+        (
+            "docking/DockingEngine",
+            "if(energy < resultList.get(index).energy)",
+            "if(energy > resultList.get(index).energy)",
+            "DockingEngineTest",
+            "rankedSearchAndReplay",
+            "if (i > 0) assertTrue(results[i-1].getScore() < results[i].getScore());",
+        ),
+        (
+            "docking/LigandPose",
+            "new Random(SEED)",
+            "new Random(SEED + 1)",
+            "DockingEngineTest",
+            "freeAndLockedTorsion",
+            "assertEquals(0, Math.IEEEremainder(after[6] - before[6] - step, 2 * Math.PI), 1e-12);",
+        ),
     ]
 
 
