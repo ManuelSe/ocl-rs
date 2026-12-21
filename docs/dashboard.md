@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-21
 
-**Rust CLOSED.** 79 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 86 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -8,6 +8,9 @@
 | [Hydrogen and helpers](hydrogen.md) | 9 tests, 144 atom and edge orderings | More complex queries and isotope-dependent stereo |
 | [Rings and aromaticity](state-traces.md) | 22 cycle sizes, fused, bridged, spiro, macrocyclic, charged and heteroaromatic examples | Alternative aromatic systems, metal cycles |
 | [Ring topology](ring-panel.md) | 242 synthetic graphs, 968 builds, cuts and index permutations | Aromaticity and noncarbon graphs |
+| [Bridged graphs](bridges.md) | 2,936,384 labelings across 32 profiles, 1,178,270 classes | Bounded theta graphs |
+| [MMP fragments](mmp-fragments.md) and [files](mmp-reader.md) | Cut limits, isotope counts, linker identity and table reading | mmp-001 through mmp-004 |
+| [SD readers](sd-reader.md) | Compressed records, descriptor handling and close state | sd-001 through sd-003 |
 | [Substituted rings](ring-corpus.md) | 488,250 traversals, 33,327 classes, RDKit and symmetry checks | Single neutral cycles without specified stereo |
 | [Pseudoasymmetry](pseudo-stereo.md) and [mirror matches](mirror-balance.md) | 680 chain inputs, two pairs of enantiomorphic arms and unbalanced repeated groups | chirality-001 through chirality-003, compatibility with stored codes |
 | [Fixed docking poses](dock-ranking.md) | Contact ranking, state vectors, torque and restraints | docking-001 to docking-003, optimized rankings |
@@ -69,11 +72,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 86 differences across
-79 focused regressions and seven related methods. All 77 distinct paired
+time with proposed expectations. The pin produced 94 differences across
+86 focused regressions and eight related methods. All 84 distinct paired
 controls passed.
 
-The 387 JUnit methods include eight Bootstrap tests. Additional shared data
+The 408 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -82,7 +85,7 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Forty domain mutants](../reports/domain-mutations.json) cover torsion,
+[Forty-eight domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
 properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds and electrostatic cutoffs. Each [targeted check](mutations.md) requires a passing
@@ -92,8 +95,8 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 164 groups with
-at least one measured entry. Twenty-one have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 172 groups with
+at least one measured entry. Twenty-two have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
@@ -102,17 +105,17 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 981 of 13,582 public
-declarations, leaving 12,601 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1053 of 13,582 public
+declarations, leaving 12,529 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 114
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 119
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [1,889 were entered](../reports/reach.json)
-(18.4%), 981 were explicitly called (9.6%) and 960 were both entered and explicitly called. 21 targets without a measured entry
-are explained in [API coverage](api.md). No inference of scientific acceptance
+Of 10,268 public methods and constructors, [1,975 were entered](../reports/reach.json)
+(19.2%), 1053 were explicitly called (10.3%) and 1032 were both entered and explicitly called. 21 targets without a measured entry
+are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
@@ -125,29 +128,29 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1963 / 2388 | 1645 / 2220 |
+| Canonizer | 1974 / 2388 | 1654 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 17 / 18 |
 | CanonizerMesoHelper | 243 / 338 | 190 / 306 |
 | Coordinates | 183 / 190 | 69 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1266 / 1911 | 1176 / 2043 |
+| ExtendedMolecule | 1267 / 1911 | 1177 / 2043 |
 | IDCodeParser | 11 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 396 / 1231 | 247 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 406 / 1231 | 253 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 810 / 1667 | 532 / 1417 |
+| Molecule | 821 / 1667 | 538 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 180 / 360 | 130 / 291 |
-| MolfileParser | 455 / 793 | 254 / 586 |
+| MolfileParser | 457 / 793 | 254 / 586 |
 | MolfileV3Creator | 201 / 315 | 139 / 259 |
 | RingCollection | 345 / 435 | 288 / 400 |
 | SSSearcher | 743 / 899 | 562 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 456 / 820 | 429 / 814 |
-| StereoMolecule | 143 / 238 | 113 / 230 |
+| StereoMolecule | 180 / 238 | 137 / 230 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |
@@ -169,7 +172,7 @@ is made from internal execution.
 | DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
 | DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
-| DescriptorHandlerLongFFP512 | 17 / 18 | 14 / 20 |
+| DescriptorHandlerLongFFP512 | 17 / 18 | 15 / 20 |
 | DescriptorHandlerSkeletonSpheres | 66 / 75 | 37 / 54 |
 | SimilarityCalculatorDoubleArray | 4 / 6 | 2 / 4 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
@@ -203,11 +206,15 @@ is made from internal execution.
 | VanDerWaals | 19 / 19 | 0 / 0 |
 | Torsion | 35 / 37 | 31 / 40 |
 | InteractionAtomTypeCalculator | 68 / 175 | 53 / 196 |
+| CompoundFileHelper | 39 / 364 | 48 / 297 |
+| CompoundFileParser | 44 / 57 | 20 / 28 |
+| DWARFileParser | 145 / 374 | 71 / 286 |
+| ODEFileParser | 59 / 144 | 31 / 118 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 30 / 36 | 8 / 12 |
 | RXNFileParser | 110 / 117 | 56 / 70 |
 | RXNFileV3Creator | 40 / 46 | 12 / 18 |
-| SDFileParser | 94 / 179 | 54 / 106 |
+| SDFileParser | 163 / 179 | 87 / 106 |
 | AminoAcids | 45 / 64 | 23 / 36 |
 | AtomRecord | 40 / 50 | 0 / 0 |
 | PDBFileEntry | 21 / 221 | 3 / 18 |
@@ -215,6 +222,9 @@ is made from internal execution.
 | ProteinSynthesizer | 35 / 35 | 25 / 28 |
 | Residue | 59 / 71 | 23 / 24 |
 | StructureAssembler | 225 / 318 | 129 / 266 |
+| MMPFragmenter | 181 / 188 | 102 / 134 |
+| MMPReader | 138 / 925 | 71 / 522 |
+| MMPUniqueFragments | 19 / 71 | 6 / 28 |
 | OptimizerLBFGS | 93 / 97 | 35 / 38 |
 | DescriptorHandlerShape | 90 / 153 | 21 / 36 |
 | DescriptorHandlerShapeOneConf | 6 / 11 | 0 / 0 |

@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Seven additional methods exercise consequences of the same findings.
+Eight additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -38,6 +38,7 @@ Seven additional methods exercise consequences of the same findings.
 | InteractionAuditTest.mixedMetalDerivatives | Coupled metal distance and angle corrections |
 | ScaleGradientAuditTest.ionPairScale | Gradient scaling for an electrostatic pair |
 | ScaleGradientAuditTest.oneStepConvergence | Reported convergence after a single step |
+| MmpMassPanelTest.isotopeThreshold | Deuterium and tritium excluded from MMP cut eligibility and size |
 
 A shared witness may stop at its first incorrect predicate. Each issue also
 has its own focused regression. The rounded isotope tie remains unresolved

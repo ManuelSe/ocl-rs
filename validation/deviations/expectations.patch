@@ -564,6 +564,70 @@
 +  private static final boolean PIN = false;
 
    private static StereoMolecule read(String x, int arms, int mask) {
+--- a/MmpFragmentPanelTest.java
++++ b/MmpFragmentPanelTest.java
+@@ -169,10 +169,13 @@
+         var f = fragments(smiles);
+         var rows = f.getMoleculeIndexesID(hydrogen);
+-        if (rows.isEmpty() || f.getRotBondsIndex().isEmpty())
+-          assertTrue(f.getMoleculeIndexesIDByte(hydrogen).isEmpty());
+-        else
+-          assertThrows(ArrayIndexOutOfBoundsException.class, () -> f.getMoleculeIndexesIDByte(hydrogen));
++        var bytes = f.getMoleculeIndexesIDByte(hydrogen);
++        assertEquals(rows.size(), bytes.size());
++        for (int i=0; i<rows.size(); i++) compare(rows.get(i), bytes.get(i));
+       }
+-    assertThrows(ArrayIndexOutOfBoundsException.class, () -> fragments("CCCCC").getMoleculeIndexesIDByte());
++    var f = fragments("CCCCC");
++    assertEquals(2, f.getMoleculeIndexesIDByte(false).size());
++    f.generateWholeMoleculeVariations();
++    assertEquals(5, f.getMoleculeIndexesIDByte().size());
++    assertEquals(5, fragments("CCCCC").getMoleculeIndexesIDByte().size());
+   }
+
+@@ -197,11 +200,11 @@
+           int expected = n - Arrays.stream(row.getKeysIDAtoms()).sum();
+           assertEquals(expected, size(row.getValueID(),2));
+-          assertEquals(expected + 1, row.getValueIDAtoms());
++          assertEquals(expected, row.getValueIDAtoms());
+           table.addFragment(row.getValueID());
+-          assertEquals(expected + 1, table.getFragmentAtoms(row.getValueID()));
++          assertEquals(expected, table.getFragmentAtoms(row.getValueID()));
+         }
+     String h = MMPFragmenter.createR1HMoleculeID();
+     table.addFragment(h);
+-    assertEquals(1, table.getFragmentAtoms(h));
++    assertEquals(0, table.getFragmentAtoms(h));
+   }
+
+@@ -248,6 +251,6 @@
+   @Test
+   void swappedAttachments() {
+-    assertEquals("FCCCNCCCCX", rejoin(true,false));
+-    assertEquals("FCCCNCCCCX", rejoin(false,true));
++    assertEquals("FCCCCNCCCX", rejoin(true,false));
++    assertEquals("FCCCCNCCCX", rejoin(false,true));
+   }
+ }
+--- a/MmpMassPanelTest.java
++++ b/MmpMassPanelTest.java
+@@ -8,5 +8,5 @@
+ class MmpMassPanelTest {
+   // mmp-002. The pin also includes D and T in both fragment size and cut eligibility.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static MMPFragmenter fragments(String s) {
+--- a/MmpReaderAuditTest.java
++++ b/MmpReaderAuditTest.java
+@@ -57,6 +57,5 @@
+   @Test
+   void noProperties() throws Exception {
+-    var ex = assertThrows(ArrayIndexOutOfBoundsException.class, () -> read(List.of()));
+-    assertEquals("readMolecules", ex.getStackTrace()[0].getMethodName());
++    read(List.of());
+   }
+ }
 --- a/ModelAuditTest.java
 +++ b/ModelAuditTest.java
 @@ -79,6 +79,6 @@
@@ -853,6 +917,67 @@
 +      assertEquals("'M  V30 BEGIN REACTANT' not found", reactant.getMessage());
        substitution(p.getReaction(complete, ignoreIdCode));
      }
+--- a/SDReaderAuditTest.java
++++ b/SDReaderAuditTest.java
+@@ -172,10 +172,16 @@
+     for (String suffix : List.of(".sdf.gz", ".sdf.zip")) {
+       Path p = archive(suffix);
+-      assertThrows(NullPointerException.class, () -> CompoundFileParser.createParser(p.toString()));
++      var reader =
++          assertInstanceOf(SDFileParser.class, CompoundFileParser.createParser(p.toString()));
++      assertTrue(reader.next());
++      graph(reader.getMolecule(), true);
++      assertTrue(reader.next());
++      graph(reader.getMolecule(), false);
++      assertFalse(reader.next());
+     }
+     for (String name :
+         List.of("missing.sdf.gz", "missing.sdf.zip", "unknown", "bad.xyz", "sample.csv")) {
+       String path = dir.resolve(name).toString();
+-      assertThrows(NullPointerException.class, () -> CompoundFileParser.createParser(path));
++      assertNull(CompoundFileParser.createParser(path));
+     }
+   }
+@@ -250,6 +256,6 @@
+           }
+         });
+-    assertThrows(NullPointerException.class, () -> stored.getDescriptor("FragFp"));
+-    assertThrows(NullPointerException.class, () -> stored.getDescriptor(null));
++    assertNull(stored.getDescriptor("FragFp"));
++    assertNull(stored.getDescriptor(null));
+     stored.close();
+     var p = new SDFileParser(new StringReader(DATA), FIELDS);
+@@ -260,5 +266,5 @@
+       for (String name : new String[] {"unknown", null}) {
+         assertNull(f.getDefaultDescriptorHandler(name));
+-        assertThrows(NullPointerException.class, () -> p.getDescriptor(name));
++        assertNull(p.getDescriptor(name));
+       }
+       assertNotNull(p.getDescriptor("FragFp"));
+@@ -282,5 +288,5 @@
+         }
+         assertEquals(1, stream.closes);
+-        assertTrue(p.isOpen()); // closed SD or DWAR
++        assertFalse(p.isOpen());
+         assertFalse(p.next());
+         p.close();
+@@ -290,12 +296,12 @@
+     var scan = new SDFileParser(new StringReader(DATA));
+     scan.getFieldNames();
+-    assertTrue(scan.isOpen()); // closed after scan
++    assertFalse(scan.isOpen());
+     var stream = new Tracker(TEXT);
+     var legacy = new ODEFileParser(stream);
+-    assertFalse(legacy.isOpen()); // open ODE
++    assertTrue(legacy.isOpen());
+     assertTrue(legacy.next());
+     legacy.close();
+-    assertEquals(0, stream.closes); // ignored ODE close
+-    assertTrue(legacy.next()); // reads after close
++    assertEquals(1, stream.closes);
++    assertFalse(legacy.isOpen());
+     assertFalse(legacy.next());
+     assertEquals(1, stream.closes);
 --- a/ScaleAuditTest.java
 +++ b/ScaleAuditTest.java
 @@ -49,6 +49,6 @@

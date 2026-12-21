@@ -808,5 +808,75 @@
     "evidence": "docs/conformer-api.md",
     "observed": "Inverted peaks can reach 534°. A peak at 0° can become 360°.",
     "expected": "All peaks should lie in [0°, 360°) with their reflected ranges and frequencies."
+  },
+  {
+    "id": "mmp-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpFragmentPanelTest.byteExport",
+    "control": "MmpFragmentPanelTest.byteControl",
+    "evidence": "docs/mmp-fragments.md",
+    "observed": "Byte export throws ArrayIndexOutOfBoundsException for pentane and skips a benzene hydrogen replacement.",
+    "expected": "Every key and value should match the UTF-8 bytes of the corresponding string row."
+  },
+  {
+    "id": "mmp-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpFragmentPanelTest.variableSize",
+    "control": "MmpFragmentPanelTest.singleCutCounts",
+    "evidence": "docs/mmp-fragments.md",
+    "observed": "A one-carbon linker between two four-carbon keys is counted as two. A three-carbon key also passes the four-heavy-atom threshold when D or T is attached.",
+    "expected": "The linker contributes one heavy atom. The three fragments account for the nine original carbons. Hydrogen isotopes have atomic number one."
+  },
+  {
+    "id": "mmp-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpFragmentPanelTest.swappedAttachments",
+    "control": "MmpFragmentPanelTest.orientationControl",
+    "evidence": "docs/mmp-fragments.md",
+    "observed": "After renumbering the terminal atoms or the cut bonds, the C–N linker reconstructs FCCCNCCCCCl.",
+    "expected": "Reattaching the two keys should recover FCCCCNCCCCl regardless of atom and bond order."
+  },
+  {
+    "id": "mmp-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpReaderAuditTest.noProperties",
+    "control": "MmpReaderAuditTest.propertyColumns",
+    "evidence": "docs/mmp-reader.md",
+    "observed": "Reading an MMP file with four required molecule columns and no numeric properties throws ArrayIndexOutOfBoundsException.",
+    "expected": "Read all molecule rows with an empty property array."
+  },
+  {
+    "id": "sd-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SDReaderAuditTest.compressedFactory",
+    "control": "SDReaderAuditTest.fileControls",
+    "evidence": "docs/sd-reader.md",
+    "observed": "CompoundFileParser.createParser throws NullPointerException for valid .sdf.gz and .sdf.zip inputs and unsupported file types.",
+    "expected": "Open both compressed SD formats and return null when no appropriate reader can be opened."
+  },
+  {
+    "id": "sd-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SDReaderAuditTest.missingHandler",
+    "control": "SDReaderAuditTest.knownDescriptor",
+    "evidence": "docs/sd-reader.md",
+    "observed": "When a descriptor factory returns null, calculation or decoding can throw NullPointerException.",
+    "expected": "Return null when a descriptor handler is unavailable."
+  },
+  {
+    "id": "sd-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SDReaderAuditTest.closeState",
+    "control": "SDReaderAuditTest.discovery",
+    "evidence": "docs/sd-reader.md",
+    "observed": "SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close.",
+    "expected": "Expose the actual parser state and close the underlying reader when close() is called."
   }
 ]

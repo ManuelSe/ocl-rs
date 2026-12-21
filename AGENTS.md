@@ -31,6 +31,12 @@ status flag to bypass missing evidence.
 
 ## Engineering
 
+- For upstream PR drafts, use natural passive prose and Markdown. Include a
+  minimal fenced Java example wherever practical. Run it on the unchanged
+  parent and the isolated fix, and state the observed and expected results.
+  If a short example would hide required setup, give precise reproduction
+  steps. Preserve approved revisions.
+
 - Preserve class names and map public methods to predictable snake_case.
   Document overloads, inheritance, nulls, errors, defaults and convenience aliases.
 - Keep core chemistry independent of Python and MCP. Design scalar and batch

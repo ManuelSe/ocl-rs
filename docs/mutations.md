@@ -152,3 +152,25 @@ both mass and abundance.
 The hash value, tag preservation and near-degenerate plane threshold
 characterize implementation behavior. A different hash can satisfy the
 Java equality contract. These controls carry no upstream defect claim.
+## Eight controls for conformers, docking and fragment identity
+
+Each mutation below is checked separately. The unmodified pin must pass
+the same method first. The required failure is identified by its unique
+assertion text in [the runner](../scripts/mutations.py), including when
+the assertion is inside a test helper.
+
+| Mutation | Required observation |
+|---|---|
+| Cap the final ChemPLP strain subtraction at 10 | [Docking](dock-ranking.md) requires −10.2 at 5 Å when the reference energy is lowered by 20. |
+| Normalize torsion dissimilarity by a full turn | [Butane](conformer-api.md) requires the shortest rotation divided by 180°. |
+| Add the weight when converting a maximum assignment to minimum costs | [Enumeration](assignment-panel.md) must give the same optimum as the selected assignment. |
+| Omit the central atom from the centroid divisor | [Tetrazole](ionization-panel.md) places the four nitrogens at x = 1, 2, 3, 4. Their mean must be 2.5. |
+| Reverse the second harmonic in the MMFF torsion energy | The [Fourier energy](torsion-parameters.md) must agree at the prescribed dihedral angles. |
+| Clear the low bit of the encoded isotope mass | [Stereo round trips](pseudo-stereo.md) must restore carbon-13 on the mapped arm. |
+| Store relative catalyst coordinates when absolute coordinates are requested | The [tetrahedral catalyst](catalyst-stereo.md) must retain its x translation within 0.056 Å. |
+| Raise the minimum MMP key size from four to five | [Chain fragmentation](mmp-fragments.md) must include both terminal cuts of pentane with four-carbon keys. |
+
+These are deliberate changes to the implementation. The score definition,
+coordinate encoding and minimum key size are compatibility requirements.
+The controls make no claims about measured affinities or a preferred
+threshold for matched molecular pair studies.

@@ -453,3 +453,16 @@ the total number of neighbors suppressed previously assigned E/Z values.
 Treat mixed torsion flags, cache state and angular periods separately.
 Use a concurrent cache for inverse entries populated by parallel lookups.
 Do not infer safe concurrent reinitialization from that test.
+
+## 2026-12-21 · Reproducible upstream reports
+
+Include a small Java reproducer in the PR body whenever practical. Verify
+the exact example on the parent and the isolated patch. Use a short procedure
+when a fixture, multiple processes or timing constraints would make a snippet
+misleading. Keep previously approved text intact. The review preview and the
+submitted Markdown must carry the same example.
+
+Keep the bridge enumeration separate from the fast suite. Run through seven
+atoms on changes and ten on scheduled builds. Count a dispatch candidate as
+an explanation to investigate, without awarding coverage to an abstract
+declaration or treating a covered body as proof of a particular call path.

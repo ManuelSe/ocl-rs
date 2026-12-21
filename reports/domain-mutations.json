@@ -240,6 +240,54 @@
       "mutated": "8969dbbec51d20fa47a29a471ac4cda9e476726520c9af98a6aea113976e2f00",
       "owner": "IsotopeHelper",
       "test": "LookupPanelTest.lookupOwnershipAndMissingMass"
+    },
+    {
+      "assertion": "assertEquals(-10.2, p.getScore(), 1e-12);",
+      "mutated": "600ef1ce8fd7c1ea387cb5e38e1d353fb0e5216ded0e54d61e6ce4e7255b8ab2",
+      "owner": "docking/scoring/ChemPLP",
+      "test": "DockRankingAuditTest.strainAndRankingAreDistinct"
+    },
+    {
+      "assertion": "assertEquals(Math.abs(d) / 180., exact.getDissimilarity(zero.getTorsionDescriptor()), 2e-7);",
+      "mutated": "d4d836cc57e18214d19c3136e2363a5d6896e083590023beaddccc79def05289",
+      "owner": "conf/TorsionDescriptor",
+      "test": "ConformerApiTest.circularDistance"
+    },
+    {
+      "assertion": "assertEquals(optimum(saved, 0, 0, max), score);",
+      "mutated": "214dee2f2c2aaff416887da13414ec89d652cad44e166c25c1d844b2ee2ce82d",
+      "owner": "descriptor/pharmacophoretree/HungarianAlgorithm",
+      "test": "AssignmentPanelTest.exhaustiveSmallMatrices"
+    },
+    {
+      "assertion": "assertEquals(2.5, c.x);",
+      "mutated": "0bdaf6f1d048a59b90f7ec0706f4b3b5c8fabb7aac7e3fe1bc7adc52af120b9f",
+      "owner": "phesa/pharmacophore/pp/ChargePoint",
+      "test": "IonizationAuditTest.tetrazoleCenter"
+    },
+    {
+      "assertion": "assertEquals(v.energy(x), term.getEnergy(q.positions(n, x)), 3e-13, label);",
+      "mutated": "77118261ee3df4b7deccad00854d7a78b625273a155b47aef7316ba321965359",
+      "owner": "forcefield/mmff/TorsionAngle",
+      "test": "TorsionParameterAuditTest.ordinaryAngles"
+    },
+    {
+      "assertion": "assertEquals(13, restored.getAtomMass(map[site]));",
+      "mutated": "0f03f41f62354f72e9394798da9d4e3b37a169e14d935dc804b4680e7de68389",
+      "owner": "Canonizer",
+      "test": "PseudoStereoTest.isotopeBreaksMirrorSymmetry"
+    },
+    {
+      "assertion": "assertEquals(3 + v[0], m.getAtomX(a), 0.056);",
+      "mutated": "29a816a2096e4355686f147d7973c7428eb296e22741f6d054aedeeb8b64f273",
+      "owner": "reaction/ReactionEncoder",
+      "test": "CatalystStereoTest.absoluteCatalystGeometry"
+    },
+    {
+      "assertion": "assertEquals(expected, actual);",
+      "mutated": "83fc00ee4cef363d6264c477d93fba8f339e9a07fd1daff57c6e43c028341970",
+      "owner": "mmp/MMPFragmenter",
+      "test": "MmpFragmentPanelTest.exhaustiveChainCuts"
     }
   ]
 }

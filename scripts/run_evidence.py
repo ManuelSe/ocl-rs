@@ -173,7 +173,7 @@ def collect():
         owner = scope.chem + row["owner"].replace("/", ".")
         groups[scope.domain(owner)] += 1
     # These six have state-trace witnesses. Keep their own record format.
-    require(len(graph) == 6 and len(mutations) == 40, "unexpected mutation inventory")
+    require(len(graph) == 6 and len(mutations) == 48, "unexpected mutation inventory")
     require(binding() == bound, "changed during collection")
     check(stages, {name: read(path(name)) for name in outputs})
     check(stages, {name: receipt(name, bound) for name in outputs})

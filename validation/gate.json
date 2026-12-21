@@ -82,7 +82,14 @@
     "molfile-001",
     "torsion-001",
     "torsion-002",
-    "torsion-003"
+    "torsion-003",
+    "mmp-001",
+    "mmp-002",
+    "mmp-003",
+    "mmp-004",
+    "sd-001",
+    "sd-002",
+    "sd-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

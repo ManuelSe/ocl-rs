@@ -114,11 +114,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1645,
+        1654,
         2220
       ],
       "LINE": [
-        1963,
+        1974,
         2388
       ],
       "METHOD": [
@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1176,
+        1177,
         2043
       ],
       "LINE": [
-        1266,
+        1267,
         1911
       ],
       "METHOD": [
@@ -208,15 +208,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        247,
+        253,
         820
       ],
       "LINE": [
-        396,
+        406,
         1231
       ],
       "METHOD": [
-        21,
+        23,
         38
       ]
     },
@@ -264,15 +264,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        532,
+        538,
         1417
       ],
       "LINE": [
-        810,
+        821,
         1667
       ],
       "METHOD": [
-        158,
+        160,
         232
       ]
     },
@@ -324,11 +324,11 @@
         586
       ],
       "LINE": [
-        455,
+        457,
         793
       ],
       "METHOD": [
-        43,
+        44,
         55
       ]
     },
@@ -418,15 +418,15 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        113,
+        137,
         230
       ],
       "LINE": [
-        143,
+        180,
         238
       ],
       "METHOD": [
-        20,
+        23,
         28
       ]
     },
@@ -718,7 +718,7 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512": {
       "BRANCH": [
-        14,
+        15,
         20
       ],
       "LINE": [
@@ -1188,6 +1188,62 @@
         20
       ]
     },
+    "com.actelion.research.chem.io.CompoundFileHelper": {
+      "BRANCH": [
+        48,
+        297
+      ],
+      "LINE": [
+        39,
+        364
+      ],
+      "METHOD": [
+        2,
+        22
+      ]
+    },
+    "com.actelion.research.chem.io.CompoundFileParser": {
+      "BRANCH": [
+        20,
+        28
+      ],
+      "LINE": [
+        44,
+        57
+      ],
+      "METHOD": [
+        12,
+        13
+      ]
+    },
+    "com.actelion.research.chem.io.DWARFileParser": {
+      "BRANCH": [
+        71,
+        286
+      ],
+      "LINE": [
+        145,
+        374
+      ],
+      "METHOD": [
+        9,
+        38
+      ]
+    },
+    "com.actelion.research.chem.io.ODEFileParser": {
+      "BRANCH": [
+        31,
+        118
+      ],
+      "LINE": [
+        59,
+        144
+      ],
+      "METHOD": [
+        4,
+        14
+      ]
+    },
     "com.actelion.research.chem.io.RDFileParser": {
       "BRANCH": [
         45,
@@ -1246,15 +1302,15 @@
     },
     "com.actelion.research.chem.io.SDFileParser": {
       "BRANCH": [
-        54,
+        87,
         106
       ],
       "LINE": [
-        94,
+        163,
         179
       ],
       "METHOD": [
-        11,
+        20,
         20
       ]
     },
@@ -1350,6 +1406,48 @@
       "METHOD": [
         16,
         20
+      ]
+    },
+    "com.actelion.research.chem.mmp.MMPFragmenter": {
+      "BRANCH": [
+        102,
+        134
+      ],
+      "LINE": [
+        181,
+        188
+      ],
+      "METHOD": [
+        19,
+        19
+      ]
+    },
+    "com.actelion.research.chem.mmp.MMPReader": {
+      "BRANCH": [
+        71,
+        522
+      ],
+      "LINE": [
+        138,
+        925
+      ],
+      "METHOD": [
+        11,
+        36
+      ]
+    },
+    "com.actelion.research.chem.mmp.MMPUniqueFragments": {
+      "BRANCH": [
+        6,
+        28
+      ],
+      "LINE": [
+        19,
+        71
+      ],
+      "METHOD": [
+        4,
+        9
       ]
     },
     "com.actelion.research.chem.optimization.OptimizerLBFGS": {

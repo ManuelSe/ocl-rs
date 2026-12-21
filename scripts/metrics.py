@@ -237,6 +237,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "mmp.MMPFragmenter mmp.MMPUniqueFragments".split()
+)
+
+
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "io.CompoundFileParser io.CompoundFileHelper io.DWARFileParser io.ODEFileParser mmp.MMPReader".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -349,8 +361,15 @@ def check_tests(cases):
             "torsion-001",
             "torsion-002",
             "torsion-003",
+            "mmp-001",
+            "mmp-002",
+            "mmp-003",
+            "mmp-004",
+            "sd-001",
+            "sd-002",
+            "sd-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 79,
+        and len(deviations) == len(gate["unresolved"]) == 86,
         "review discrepancy registry",
     )
     for d in deviations:

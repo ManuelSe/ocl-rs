@@ -53,8 +53,8 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 1,889 of 10,268
-public methods and constructors. Of 981 explicit targets, 960 were entered.
+Current [measured coverage](../reports/reach.json) spans 1,975 of 10,268
+public methods and constructors. Of 1053 explicit targets, 1032 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen
@@ -71,3 +71,7 @@ the moving array in place. Quaternion multiplication may alias its operand.
 PDB extraction distinguishes shared atoms from named alternate locations.
 Keep prediction details associated with the invocation and distinguish
 a cancelled result from an ordinary negative score.
+
+The [dispatch audit](dispatch.md) found possible entered implementations
+for 19 of the 21 targets. These are candidates for inspection. A method
+counter alone cannot identify the calling test or the receiver.

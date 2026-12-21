@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-21
 
-All [79 characterizations](../validation/deviations/open.json) remain
+All [86 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -82,10 +82,17 @@ be reviewed when its result changes.
 | chirality-001 | The two mirror images have different IDCodes, but both are classified as meso. Each fully specified molecule is a known enantiomer. | [Controls](pseudo-stereo.md) · [PR 257](https://github.com/Actelion/openchemlib/pull/257) open |
 | chirality-002 | With two R arms and one S arm the molecule is called meso. With one R and two S arms an extra center with unknown parity is counted. Both are known enantiomers. The shared carbon has no stereochemistry because two of its arms are identical. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
 | chirality-003 | Four absolute groups are encoded as three ABS and one AND. The decoded molecule is reported as a racemate. The single meso form keeps all four absolute assignments. | [Controls](mirror-balance.md) · [PR 258](https://github.com/Actelion/openchemlib/pull/258) open |
-| molfile-001 | The V2000 reader and direct parity preparation throw ArrayIndexOutOfBoundsException when an explicit H follows two tied F neighbors of phosphorus. The six-atom graph passes validation. Equal F ligands preclude E/Z and either drawing has the same identity as the implicit-H form. | [Controls](molfile-parity.md) · local review |
-| torsion-001 | With both torsion flags and a span of 15°, two equally frequent peaks at 4° and 6° stay separate. The pair should be merged at 5°, just as when the flags are requested separately. | [Controls](conformer-api.md) · local review |
-| torsion-002 | An inverted lookup between two mode loads leads to a NullPointerException in get72BinCounts or mergeTorsions. A 71° inverted peak and 72 bins should be available after both modes are loaded, regardless of the earlier lookup. | [Controls](conformer-api.md) · local review |
-| torsion-003 | Inverted peaks can reach 534°. A peak at 0° can become 360°. All peaks should lie in [0°, 360°) with their reflected ranges and frequencies. | [Controls](conformer-api.md) · local review |
+| molfile-001 | The V2000 reader and direct parity preparation throw ArrayIndexOutOfBoundsException when an explicit H follows two tied F neighbors of phosphorus. The six-atom graph passes validation. Equal F ligands preclude E/Z and either drawing has the same identity as the implicit-H form. | [Controls](molfile-parity.md) · [PR 262](https://github.com/Actelion/openchemlib/pull/262) open |
+| torsion-001 | With both torsion flags and a span of 15°, two equally frequent peaks at 4° and 6° stay separate. The pair should be merged at 5°, just as when the flags are requested separately. | [Controls](conformer-api.md) · [PR 261](https://github.com/Actelion/openchemlib/pull/261) open |
+| torsion-002 | An inverted lookup between two mode loads leads to a NullPointerException in get72BinCounts or mergeTorsions. A 71° inverted peak and 72 bins should be available after both modes are loaded, regardless of the earlier lookup. | [Controls](conformer-api.md) · [PR 260](https://github.com/Actelion/openchemlib/pull/260) open |
+| torsion-003 | Inverted peaks can reach 534°. A peak at 0° can become 360°. All peaks should lie in [0°, 360°) with their reflected ranges and frequencies. | [Controls](conformer-api.md) · [PR 259](https://github.com/Actelion/openchemlib/pull/259) open |
+| mmp-001 | Byte export throws ArrayIndexOutOfBoundsException for pentane and skips a benzene hydrogen replacement. Every key and value should match the UTF-8 bytes of the corresponding string row. | [Controls](mmp-fragments.md) · [PR 263](https://github.com/Actelion/openchemlib/pull/263) open |
+| mmp-002 | A one-carbon linker between two four-carbon keys is counted as two. A three-carbon key also passes the four-heavy-atom threshold when D or T is attached. The linker contributes one heavy atom. The three fragments account for the nine original carbons. Hydrogen isotopes have atomic number one. | [Controls](mmp-fragments.md) · [PR 266](https://github.com/Actelion/openchemlib/pull/266) open |
+| mmp-003 | After renumbering the terminal atoms or the cut bonds, the C–N linker reconstructs FCCCNCCCCCl. Reattaching the two keys should recover FCCCCNCCCCl regardless of atom and bond order. | [Controls](mmp-fragments.md) · [PR 264](https://github.com/Actelion/openchemlib/pull/264) open |
+| mmp-004 | Reading an MMP file with four required molecule columns and no numeric properties throws ArrayIndexOutOfBoundsException. Read all molecule rows with an empty property array. | [Controls](mmp-reader.md) · [PR 265](https://github.com/Actelion/openchemlib/pull/265) open |
+| sd-001 | CompoundFileParser.createParser throws NullPointerException for valid .sdf.gz and .sdf.zip inputs and unsupported file types. Open both compressed SD formats and return null when no appropriate reader can be opened. | [Controls](sd-reader.md) · local review |
+| sd-002 | When a descriptor factory returns null, calculation or decoding can throw NullPointerException. Return null when a descriptor handler is unavailable. | [Controls](sd-reader.md) · local review |
+| sd-003 | SD and DWAR report open after closing. The legacy ODE reader reports closed while reading and ignores an explicit close. Expose the actual parser state and close the underlying reader when close() is called. | [Controls](sd-reader.md) · local review |
 
 ## Documentation only
 
@@ -382,3 +389,16 @@ before compilation on the affected JDK. See the jobs for
 [251](https://github.com/Actelion/openchemlib/actions/runs/50898141367),
 [252](https://github.com/Actelion/openchemlib/actions/runs/50898381130)
 and [258](https://github.com/Actelion/openchemlib/actions/runs/50899917578).
+
+### Draft examples checked on 2026-12-21
+
+The Java snippets in the four pending drafts were compiled on JDK 21 and
+run against 8172df5a and each isolated correction. The rendered code and
+Markdown were compared with the executed excerpts in both review previews.
+
+| Draft | Parent | Isolated change |
+|---|---|---|
+| mmp-002 | Nonane linker size 2 | 1 |
+| sd-001 | NullPointerException opening gzip SD | First record read |
+| sd-002 | NullPointerException for an unknown descriptor | null |
+| sd-003 | isOpen() true after close | false |
