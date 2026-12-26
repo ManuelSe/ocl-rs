@@ -2,15 +2,15 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 36,
-      "entered": 50,
-      "explicit": 36,
+      "both": 41,
+      "entered": 55,
+      "explicit": 41,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 20,
+      "entered": 20,
+      "explicit": 20,
       "public": 23
     },
     "com.actelion.research.calc.combinatorics": {
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 324,
-      "entered": 582,
-      "explicit": 324,
+      "both": 348,
+      "entered": 597,
+      "explicit": 348,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -189,7 +189,7 @@
     },
     "com.actelion.research.chem.coords": {
       "both": 0,
-      "entered": 17,
+      "entered": 18,
       "explicit": 0,
       "public": 26
     },
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 5,
-      "entered": 52,
-      "explicit": 5,
+      "both": 20,
+      "entered": 63,
+      "explicit": 20,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -584,9 +584,9 @@
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
-      "both": 15,
-      "entered": 20,
-      "explicit": 15,
+      "both": 42,
+      "entered": 50,
+      "explicit": 42,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1128,
-    "entered": 2038,
-    "explicit": 1149,
+    "both": 1219,
+    "entered": 2120,
+    "explicit": 1240,
     "public": 10268
   }
 }

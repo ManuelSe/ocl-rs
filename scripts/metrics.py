@@ -267,6 +267,17 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    {
+        "com.actelion.research.calc.CorrelationCalculator",
+        "com.actelion.research.calc.classification.PrecisionAndRecall",
+        "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.util.SortedList",
+        "com.actelion.research.util.datamodel.DoubleArray",
+    }
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -390,8 +401,15 @@ def check_tests(cases):
             "force-006",
             "idcoords-001",
             "conformerset-001",
+            "correlation-001",
+            "doublearray-001",
+            "doublearray-002",
+            "doublearray-003",
+            "doublearray-004",
+            "graph-003",
+            "graph-004",
         }
-        and len(deviations) == len(gate["unresolved"]) == 90,
+        and len(deviations) == len(gate["unresolved"]) == 97,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -93,7 +93,14 @@
     "force-005",
     "force-006",
     "idcoords-001",
-    "conformerset-001"
+    "conformerset-001",
+    "correlation-001",
+    "doublearray-001",
+    "doublearray-002",
+    "doublearray-003",
+    "doublearray-004",
+    "graph-003",
+    "graph-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

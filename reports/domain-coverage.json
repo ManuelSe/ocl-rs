@@ -1,5 +1,19 @@
 {
   "classes": {
+    "com.actelion.research.calc.CorrelationCalculator": {
+      "BRANCH": [
+        48,
+        48
+      ],
+      "LINE": [
+        87,
+        87
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
     "com.actelion.research.calc.LUDecomposition": {
       "BRANCH": [
         70,
@@ -54,6 +68,20 @@
       "METHOD": [
         8,
         9
+      ]
+    },
+    "com.actelion.research.calc.classification.PrecisionAndRecall": {
+      "BRANCH": [
+        16,
+        16
+      ],
+      "LINE": [
+        83,
+        90
+      ],
+      "METHOD": [
+        20,
+        21
       ]
     },
     "com.actelion.research.chem.AbstractDepictor": {
@@ -114,7 +142,7 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1662,
+        1663,
         2220
       ],
       "LINE": [
@@ -184,15 +212,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1194,
+        1271,
         2043
       ],
       "LINE": [
-        1288,
+        1413,
         1911
       ],
       "METHOD": [
-        111,
+        119,
         142
       ]
     },
@@ -264,15 +292,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        568,
+        582,
         1417
       ],
       "LINE": [
-        844,
+        861,
         1667
       ],
       "METHOD": [
-        164,
+        165,
         232
       ]
     },
@@ -414,6 +442,20 @@
       "METHOD": [
         22,
         34
+      ]
+    },
+    "com.actelion.research.chem.SortedStringList": {
+      "BRANCH": [
+        40,
+        40
+      ],
+      "LINE": [
+        65,
+        65
+      ],
+      "METHOD": [
+        9,
+        9
       ]
     },
     "com.actelion.research.chem.StereoMolecule": {
@@ -1914,6 +1956,34 @@
       "METHOD": [
         7,
         8
+      ]
+    },
+    "com.actelion.research.util.SortedList": {
+      "BRANCH": [
+        46,
+        46
+      ],
+      "LINE": [
+        68,
+        68
+      ],
+      "METHOD": [
+        16,
+        16
+      ]
+    },
+    "com.actelion.research.util.datamodel.DoubleArray": {
+      "BRANCH": [
+        50,
+        52
+      ],
+      "LINE": [
+        134,
+        137
+      ],
+      "METHOD": [
+        29,
+        29
       ]
     },
     "com.actelion.research.util.datamodel.IntVec": {

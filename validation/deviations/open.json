@@ -918,5 +918,75 @@
     "evidence": "docs/conformer-set.md",
     "observed": "The byte-array ConformerSet constructor uses index −1 after the last pose in a multi-pose record and after a single pose with the enantiomer suffix.",
     "expected": "Read the same poses and reflected copies as the String constructor."
+  },
+  {
+    "id": "correlation-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CorrelationAuditTest.countReuse",
+    "control": "CorrelationAuditTest.pairCounts",
+    "evidence": "docs/statistics-audit.md",
+    "observed": "Two columns of different lengths are reported as having three valid pairs after an earlier calculation on two three-row columns.",
+    "expected": "No rows were used for a mismatched pair. Counts for equal lengths should reflect the valid rows even if there are too few to calculate a coefficient."
+  },
+  {
+    "id": "doublearray-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleArrayAuditTest.primitiveIntegers",
+    "control": "DoubleArrayAuditTest.constructors",
+    "evidence": "docs/statistics-audit.md",
+    "observed": "Constructing a DoubleArray from an int array raises ArrayStoreException.",
+    "expected": "Every int is exactly representable as a double. The same ordered values should be available as with the IntArray constructor."
+  },
+  {
+    "id": "doublearray-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleArrayAuditTest.appendAfterRead",
+    "control": "DoubleArrayAuditTest.bulkAndScalar",
+    "evidence": "docs/statistics-audit.md",
+    "observed": "Appending a value immediately after median() raises ArrayIndexOutOfBoundsException.",
+    "expected": "Adding 4 to a column containing 2 should give a median of 3 regardless of whether the previous median was read."
+  },
+  {
+    "id": "doublearray-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleArrayAuditTest.listContents",
+    "control": "DoubleArrayAuditTest.listIndependence",
+    "evidence": "docs/statistics-audit.md",
+    "observed": "DoubleArray.toList() includes unused slots and still returns old values after clear().",
+    "expected": "The list should have size() entries in insertion order and be empty after clear()."
+  },
+  {
+    "id": "doublearray-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleArrayAuditTest.appendSelf",
+    "control": "DoubleArrayAuditTest.appendOther",
+    "evidence": "docs/statistics-audit.md",
+    "observed": "When the source and destination are the same nonempty DoubleArray with spare capacity, the loop keeps extending its own bound.",
+    "expected": "Append the original values once and return the last index."
+  },
+  {
+    "id": "graph-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TraversalAuditTest.crossingMetalBond",
+    "control": "TraversalAuditTest.fragmentCopyControl",
+    "evidence": "docs/traversal.md",
+    "observed": "Copying the first endpoint of a metal-ligand bond in isolation adds a self-loop, a link to an unrelated atom or an invalid endpoint.",
+    "expected": "Only bonds between two copied atoms belong to the fragment."
+  },
+  {
+    "id": "graph-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TraversalAuditTest.reusedFragmentMask",
+    "control": "TraversalAuditTest.membershipControl",
+    "evidence": "docs/traversal.md",
+    "observed": "Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked.",
+    "expected": "Return the size and membership of the component containing the requested root on every call."
   }
 ]

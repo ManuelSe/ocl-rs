@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [90 characterizations](../validation/deviations/open.json) remain
+All [97 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -97,6 +97,13 @@ be reviewed when its result changes.
 | force-006 | MMFF Vector3.equals can declare two vectors equal while their hash codes differ. The comparison also fails transitivity. Use a transitive equality relation compatible with hashCode and preserve the documented tolerance in an explicit proximity comparison. | [Controls](vector-geometry.md) · [PR 271](https://github.com/Actelion/openchemlib/pull/271) merged |
 | idcoords-001 | A horizontal F–Cl bond of relative length 1.5 is decoded by parseCoordinates() with length 1.26316 and a nonzero y difference. The coordinate-only path should reproduce the full decoder on the same canonical graph. | [Controls](coordinate-decoding.md) · [PR 273](https://github.com/Actelion/openchemlib/pull/273) closed |
 | conformerset-001 | The byte-array ConformerSet constructor uses index −1 after the last pose in a multi-pose record and after a single pose with the enantiomer suffix. Read the same poses and reflected copies as the String constructor. | [Controls](conformer-set.md) · [PR 272](https://github.com/Actelion/openchemlib/pull/272) closed |
+| correlation-001 | Two columns of different lengths are reported as having three valid pairs after an earlier calculation on two three-row columns. No rows were used for a mismatched pair. Counts for equal lengths should reflect the valid rows even if there are too few to calculate a coefficient. | [Controls](statistics-audit.md) · local review |
+| doublearray-001 | Constructing a DoubleArray from an int array raises ArrayStoreException. Every int is exactly representable as a double. The same ordered values should be available as with the IntArray constructor. | [Controls](statistics-audit.md) · local review |
+| doublearray-002 | Appending a value immediately after median() raises ArrayIndexOutOfBoundsException. Adding 4 to a column containing 2 should give a median of 3 regardless of whether the previous median was read. | [Controls](statistics-audit.md) · local review |
+| doublearray-003 | DoubleArray.toList() includes unused slots and still returns old values after clear(). The list should have size() entries in insertion order and be empty after clear(). | [Controls](statistics-audit.md) · local review |
+| doublearray-004 | When the source and destination are the same nonempty DoubleArray with spare capacity, the loop keeps extending its own bound. Append the original values once and return the last index. | [Controls](statistics-audit.md) · local review |
+| graph-003 | Copying the first endpoint of a metal-ligand bond in isolation adds a self-loop, a link to an unrelated atom or an invalid endpoint. Only bonds between two copied atoms belong to the fragment. | [Controls](traversal.md) · local review |
+| graph-004 | Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked. Return the size and membership of the component containing the requested root on every call. | [Controls](traversal.md) · local review |
 
 ## Documentation only
 

@@ -234,6 +234,15 @@
 +  private static final boolean PIN = false;
 
    private static byte[] bytes(String s) {
+--- a/CorrelationAuditTest.java
++++ b/CorrelationAuditTest.java
+@@ -9,5 +9,5 @@
+   private static final int PEARSON = CorrelationCalculator.TYPE_BRAVAIS_PEARSON;
+   private static final int SPEARMAN = CorrelationCalculator.TYPE_SPEARMAN;
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private record Column(double... values) implements INumericalDataColumn {
 --- a/DepictionTest.java
 +++ b/DepictionTest.java
 @@ -119,5 +119,5 @@
@@ -320,6 +329,15 @@
 +        expected[3*atom+2] += .4*k;
          assertArrayEquals(expected, g, 1e-12);
        }
+--- a/DoubleArrayAuditTest.java
++++ b/DoubleArrayAuditTest.java
+@@ -7,5 +7,5 @@
+
+ class DoubleArrayAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test void primitiveIntegers() {
 --- a/FlexibleSearchAuditTest.java
 +++ b/FlexibleSearchAuditTest.java
 @@ -145,5 +145,5 @@
@@ -1301,6 +1319,15 @@
 +    rotor(-1, -1, -4, 3, -2);
    }
  }
+--- a/TraversalAuditTest.java
++++ b/TraversalAuditTest.java
+@@ -7,5 +7,5 @@
+
+ class TraversalAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int INF = 99;
+   private static final int[] LEVELS = {
 --- a/VectorGeometryAuditTest.java
 +++ b/VectorGeometryAuditTest.java
 @@ -117,12 +117,12 @@

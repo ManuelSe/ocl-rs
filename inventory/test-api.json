@@ -1008,6 +1008,40 @@
     "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
   ],
+  "ClassificationAuditTest.accumulationAndParsing": [
+    "com.actelion.research.calc.classification.PrecisionAndRecall#<init>()V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#add(Lcom/actelion/research/calc/classification/PrecisionAndRecall;)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getFalseNegative()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getFalsePositive()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getSum()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getTrueNegative()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getTruePositive()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#parse2PrecisionAndRecall(Ljava/lang/String;)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#setFalseNegative(I)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#setFalsePositive(I)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#setTrueNegative(I)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#setTruePositive(I)V"
+  ],
+  "ClassificationAuditTest.meanOverTables": [
+    "com.actelion.research.calc.classification.PrecisionAndRecall#<init>(IIII)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#add(Lcom/actelion/research/calc/classification/PrecisionAndRecall;)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculateHarmonicMean()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getHarmonicMean(Ljava/util/List;)D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#toString()Ljava/lang/String;"
+  ],
+  "ClassificationAuditTest.shortBinaryTables": [
+    "com.actelion.research.calc.classification.PrecisionAndRecall#<init>(IIII)V",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculateAccuracy()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculateCohensKappa()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculateHarmonicMean()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculatePrecision()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#calculateRecall()D",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getFalseNegative()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getFalsePositive()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getSum()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getTrueNegative()I",
+    "com.actelion.research.calc.classification.PrecisionAndRecall#getTruePositive()I"
+  ],
   "CodecPanelTest.pairHeader": [
     "com.actelion.research.chem.descriptor.DescriptorEncoder#<init>()V",
     "com.actelion.research.chem.descriptor.DescriptorEncoder#decodePairs(Ljava/lang/String;)[[I",
@@ -1325,6 +1359,29 @@
     "com.actelion.research.chem.Coordinates#getDihedral(Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;)D",
     "com.actelion.research.chem.Coordinates#getDihedral(Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;)D",
     "com.actelion.research.chem.Coordinates#getMirror(Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;"
+  ],
+  "CorrelationAuditTest.allFourRowPairs": [
+    "com.actelion.research.calc.CorrelationCalculator#<init>()V",
+    "com.actelion.research.calc.CorrelationCalculator#calculateCorrelation(Lcom/actelion/research/calc/INumericalDataColumn;Lcom/actelion/research/calc/INumericalDataColumn;I)D",
+    "com.actelion.research.calc.CorrelationCalculator#getValueCount()I"
+  ],
+  "CorrelationAuditTest.countReuse": [
+    "com.actelion.research.calc.CorrelationCalculator#<init>()V",
+    "com.actelion.research.calc.CorrelationCalculator#calculateCorrelation(Lcom/actelion/research/calc/INumericalDataColumn;Lcom/actelion/research/calc/INumericalDataColumn;I)D",
+    "com.actelion.research.calc.CorrelationCalculator#calculateMatrix([Lcom/actelion/research/calc/INumericalDataColumn;I)[[D",
+    "com.actelion.research.calc.CorrelationCalculator#getValueCount()I",
+    "com.actelion.research.calc.CorrelationCalculator#getValueCountMatrix()[[I"
+  ],
+  "CorrelationAuditTest.pairCounts": [
+    "com.actelion.research.calc.CorrelationCalculator#<init>()V",
+    "com.actelion.research.calc.CorrelationCalculator#calculateMatrix([Lcom/actelion/research/calc/INumericalDataColumn;I)[[D",
+    "com.actelion.research.calc.CorrelationCalculator#getValueCountMatrix()[[I"
+  ],
+  "CorrelationAuditTest.rankTransforms": [
+    "com.actelion.research.calc.CorrelationCalculator#<init>()V",
+    "com.actelion.research.calc.CorrelationCalculator#calculateCorrelation(Lcom/actelion/research/calc/INumericalDataColumn;Lcom/actelion/research/calc/INumericalDataColumn;I)D",
+    "com.actelion.research.calc.CorrelationCalculator#getValueCount()I",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V"
   ],
   "DepictionTest.foregroundControl": [
     "com.actelion.research.chem.AbstractDepictor#paint(Ljava/lang/Object;)V",
@@ -1841,6 +1898,87 @@
     "com.actelion.research.chem.conf.Conformer#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
     "com.actelion.research.chem.docking.scoring.plp.PLPTerm#create(Lcom/actelion/research/chem/conf/Conformer;Lcom/actelion/research/chem/conf/Conformer;IILjava/util/Map;)Lcom/actelion/research/chem/docking/scoring/plp/PLPTerm;",
     "com.actelion.research.chem.docking.scoring.plp.PLPTerm#getFGValue([D)D"
+  ],
+  "DoubleArrayAuditTest.appendAfterRead": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>()V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(Ljava/util/Collection;)V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([F)I",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D",
+    "com.actelion.research.util.datamodel.DoubleArray#median()D",
+    "com.actelion.research.util.datamodel.DoubleArray#size()I"
+  ],
+  "DoubleArrayAuditTest.appendOther": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>()V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(Lcom/actelion/research/util/datamodel/DoubleArray;)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D"
+  ],
+  "DoubleArrayAuditTest.appendSelf": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>()V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(Lcom/actelion/research/util/datamodel/DoubleArray;)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D"
+  ],
+  "DoubleArrayAuditTest.bulkAndScalar": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([F)I",
+    "com.actelion.research.util.datamodel.DoubleArray#clear()V",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D",
+    "com.actelion.research.util.datamodel.DoubleArray#getValueAt(I)D",
+    "com.actelion.research.util.datamodel.DoubleArray#getValueCount()I",
+    "com.actelion.research.util.datamodel.DoubleArray#size()I"
+  ],
+  "DoubleArrayAuditTest.constructors": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(Lcom/actelion/research/util/datamodel/IntArray;)V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(Ljava/util/Collection;)V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D",
+    "com.actelion.research.util.datamodel.DoubleArray#get(I)D",
+    "com.actelion.research.util.datamodel.DoubleArray#getValueAt(I)D",
+    "com.actelion.research.util.datamodel.DoubleArray#size()I",
+    "com.actelion.research.util.datamodel.IntArray#<init>([I)V"
+  ],
+  "DoubleArrayAuditTest.listContents": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>(I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#add([D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#clear()V",
+    "com.actelion.research.util.datamodel.DoubleArray#toList()Ljava/util/List;"
+  ],
+  "DoubleArrayAuditTest.listIndependence": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D",
+    "com.actelion.research.util.datamodel.DoubleArray#get(I)D",
+    "com.actelion.research.util.datamodel.DoubleArray#toList()Ljava/util/List;"
+  ],
+  "DoubleArrayAuditTest.primitiveIntegers": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([I)V",
+    "com.actelion.research.util.datamodel.DoubleArray#get()[D",
+    "com.actelion.research.util.datamodel.DoubleArray#getValueCount()I"
+  ],
+  "DoubleArrayAuditTest.reductions": [
+    "com.actelion.research.util.datamodel.DoubleArray#<init>()V",
+    "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V",
+    "com.actelion.research.util.datamodel.DoubleArray#add(D)I",
+    "com.actelion.research.util.datamodel.DoubleArray#avr()D",
+    "com.actelion.research.util.datamodel.DoubleArray#clear()V",
+    "com.actelion.research.util.datamodel.DoubleArray#geometricMean()D",
+    "com.actelion.research.util.datamodel.DoubleArray#get(I)D",
+    "com.actelion.research.util.datamodel.DoubleArray#max()D",
+    "com.actelion.research.util.datamodel.DoubleArray#median()D",
+    "com.actelion.research.util.datamodel.DoubleArray#min()D",
+    "com.actelion.research.util.datamodel.DoubleArray#rootMeanSquareDeviation()D",
+    "com.actelion.research.util.datamodel.DoubleArray#sum()D",
+    "com.actelion.research.util.datamodel.DoubleArray#toString()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.DoubleArray#toString(II)Ljava/lang/String;"
   ],
   "DrawPanelTest.circle": [
     "com.actelion.research.chem.AbstractDepictor#getAtomX(I)D",
@@ -3939,6 +4077,55 @@
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;",
     "com.actelion.research.chem.StereoMolecule#validate()V"
+  ],
+  "OrderedKeysAuditTest.comparatorDefinesDuplicateConnections": [
+    "com.actelion.research.util.SortedList#<init>(Ljava/util/Comparator;)V",
+    "com.actelion.research.util.SortedList#add(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#addIfNew(Ljava/lang/Object;)Z",
+    "com.actelion.research.util.SortedList#equals(Lcom/actelion/research/util/SortedList;)Z",
+    "com.actelion.research.util.SortedList#get(I)Ljava/lang/Object;",
+    "com.actelion.research.util.SortedList#getIndexOrInsertIndex(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#remove(I)V",
+    "com.actelion.research.util.SortedList#toArray([Ljava/lang/Object;)[Ljava/lang/Object;"
+  ],
+  "OrderedKeysAuditTest.everyGapAndBothSidesOfPowersOfTwo": [
+    "com.actelion.research.chem.SortedStringList#<init>()V",
+    "com.actelion.research.chem.SortedStringList#addString(Ljava/lang/String;)I",
+    "com.actelion.research.chem.SortedStringList#contains(Ljava/lang/String;)Z",
+    "com.actelion.research.chem.SortedStringList#getListIndex(Ljava/lang/String;)I",
+    "com.actelion.research.chem.SortedStringList#getSize()I",
+    "com.actelion.research.chem.SortedStringList#getStringAt(I)Ljava/lang/String;",
+    "com.actelion.research.util.SortedList#<init>()V",
+    "com.actelion.research.util.SortedList#add(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#addIfNew(Ljava/lang/Object;)Z",
+    "com.actelion.research.util.SortedList#contains(Ljava/lang/Object;)Z",
+    "com.actelion.research.util.SortedList#get(I)Ljava/lang/Object;",
+    "com.actelion.research.util.SortedList#getIndex(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#getIndexAboveEqual(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#getIndexBelowEqual(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#getIndexOrInsertIndex(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#size()I"
+  ],
+  "OrderedKeysAuditTest.removalAndInvalidIndices": [
+    "com.actelion.research.util.SortedList#<init>()V",
+    "com.actelion.research.util.SortedList#add(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#addIfNew(Ljava/lang/Object;)Z",
+    "com.actelion.research.util.SortedList#equals(Lcom/actelion/research/util/SortedList;)Z",
+    "com.actelion.research.util.SortedList#get(I)Ljava/lang/Object;",
+    "com.actelion.research.util.SortedList#getIndexOrInsertIndex(Ljava/lang/Object;)I",
+    "com.actelion.research.util.SortedList#remove(I)V",
+    "com.actelion.research.util.SortedList#removeAll()V",
+    "com.actelion.research.util.SortedList#size()I",
+    "com.actelion.research.util.SortedList#toArray([Ljava/lang/Object;)[Ljava/lang/Object;"
+  ],
+  "OrderedKeysAuditTest.utf16PrefixesAndIndependentSnapshots": [
+    "com.actelion.research.chem.SortedStringList#<init>()V",
+    "com.actelion.research.chem.SortedStringList#addString(Ljava/lang/String;)I",
+    "com.actelion.research.chem.SortedStringList#equals(Lcom/actelion/research/chem/SortedStringList;)Z",
+    "com.actelion.research.chem.SortedStringList#getSize()I",
+    "com.actelion.research.chem.SortedStringList#getStringAt(I)Ljava/lang/String;",
+    "com.actelion.research.chem.SortedStringList#removeAllStrings()V",
+    "com.actelion.research.chem.SortedStringList#toArray()[Ljava/lang/String;"
   ],
   "ParameterTest.electrostaticCutoffAndExclusions": [
     "com.actelion.research.chem.Coordinates#set(DDD)V",
@@ -6527,6 +6714,91 @@
     "com.actelion.research.chem.alignment3d.transformation.TransformationSequence#apply(Lcom/actelion/research/chem/StereoMolecule;)V",
     "com.actelion.research.chem.conf.Conformer#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
     "com.actelion.research.chem.conf.Conformer#getCoordinates(I)Lcom/actelion/research/chem/Coordinates;"
+  ],
+  "TraversalAuditTest.crossingMetalBond": [
+    "com.actelion.research.chem.ExtendedMolecule#addFragment(Lcom/actelion/research/chem/ExtendedMolecule;I[I)V",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(II)I",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondAtom(II)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "TraversalAuditTest.fragmentCopyControl": [
+    "com.actelion.research.chem.ExtendedMolecule#addFragment(Lcom/actelion/research/chem/ExtendedMolecule;I[I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAllConnAtoms(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomMapNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.Molecule#setAtomMapNo(IIZ)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "TraversalAuditTest.markedFragments": [
+    "com.actelion.research.chem.ExtendedMolecule#getFragmentNumbers([IZZ)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#isMarkedAtom(I)Z",
+    "com.actelion.research.chem.Molecule#setAtomMarker(IZ)V"
+  ],
+  "TraversalAuditTest.membershipControl": [
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#getFragmentAtoms(I)[I",
+    "com.actelion.research.chem.ExtendedMolecule#getFragmentAtoms(IZ)[I",
+    "com.actelion.research.chem.ExtendedMolecule#getFragmentAtoms(IZ[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPathLength(II)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(II)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "TraversalAuditTest.reusedFragmentMask": [
+    "com.actelion.research.chem.ExtendedMolecule#getFragmentAtoms(IZ[Z)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(II)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "TraversalAuditTest.shortestPaths": [
+    "com.actelion.research.chem.ExtendedMolecule#getAverageTopologicalAtomDistance()[F",
+    "com.actelion.research.chem.ExtendedMolecule#getPath([IIII[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPath([IIII[Z[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPathBonds([I[II)V",
+    "com.actelion.research.chem.ExtendedMolecule#getPathLength(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPathLength(III[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#shareSameFragment(II)Z",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I"
+  ],
+  "TraversalAuditTest.simultaneousExclusions": [
+    "com.actelion.research.chem.ExtendedMolecule#getPath([IIII[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPath([IIII[Z[Z)I",
+    "com.actelion.research.chem.ExtendedMolecule#getPathBonds([I[II)V",
+    "com.actelion.research.chem.ExtendedMolecule#getPathLength(III[Z)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I"
+  ],
+  "TraversalAuditTest.substituents": [
+    "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getSubstituent(II[ZLcom/actelion/research/chem/ExtendedMolecule;[I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getSubstituentSize(II)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
   ],
   "VectorGeometryAuditTest.atomOffsets": [
     "com.actelion.research.chem.Molecule#getAllAtoms()I",

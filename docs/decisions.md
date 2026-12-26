@@ -520,3 +520,12 @@ A merged fix does not approve a changed scientific result. Track additional
 failure sites for the same defect in the correction check without counting
 them as new findings. Record helium's MMFF row key as a compatibility
 observation until its intended value has independent support.
+
+## 2026-12-26 · Mutable outputs and storage
+
+Test a reused fragment mask against a fresh output for the same root.
+Preserve spare slots and check the existing exception when a root has
+no slot. Document the compatibility risk for callers using existing
+marks as barriers. For mutable numeric arrays, test logical size
+separately from capacity. Stop a self-append reproducer at its first
+attempt to read newly appended data so that failure stays bounded.

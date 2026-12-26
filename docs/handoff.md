@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [90 pinned findings](upstream-review.md),
+the domain matrix. Review the [97 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -81,7 +81,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   The [boundary review](component-readiness.md) and [rank field check](canonical-audit.md)
   added seven tests. The [release replay](upstream-review.md#release-replay-on-2026-12-26)
   passed all 440 portable checks and the CCD development set.
-- 441 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [Traversal](traversal.md), [ordered lists](ordered-keys.md) and
+  [statistics](statistics-audit.md) added 28 tests, 91 explicit public
+  targets and seven regressions. A local build of the seven fixes on
+  4a80692d passed all 468 portable tests. The tagged release retained
+  precisely those seven failures. Both builds reproduced the 36 pilot
+  observations and 52 state traces.
+- 469 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Fifty-nine [targeted](mutations.md)
   mutants were caught.
@@ -100,7 +106,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 90 discrepancies remain pending disposition on the unchanged pin.
+  All 97 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -186,9 +192,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1149 explicit public targets, 2,038 measured method or constructor entries,
-  121 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 189 inputs and the resource digest. Verify rejects 17 damaged
+- 1240 explicit public targets, 2,120 measured method or constructor entries,
+  127 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 194 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
