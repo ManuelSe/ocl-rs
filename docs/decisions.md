@@ -595,3 +595,10 @@ storage exceptions in the downstream sweep. A pre-write capacity check
 preserves the existing buffer policy for unfinished nodes and leaves
 duplicate increments unchanged. Compare the finalized source as well
 as the returned summary because summarization mutates its input.
+
+## 2026-12-26 · Timing variability
+
+Keep the default and fixed-affinity measurements separate. Record
+variation in each workload and worker count, including slower runs.
+The same correctness checks and thresholds apply to both CPU sets.
+Retain the raw evidence locally and withhold release performance claims.

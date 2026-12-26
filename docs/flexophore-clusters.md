@@ -112,3 +112,12 @@ the returned type lists in 2,487 cases, all with added neighbourhoods.
 The updated review branch and combined build produced identical files.
 This exercise does not check all descriptor fields, validate real
 molecular geometries or endorse the choice of cluster definition.
+
+## Reversed expectations
+
+Both standalone probes rejected the original JAR in corrected mode
+and the combined JAR in pin mode. The graph probe detected missing
+membership and the changed centre count. The downstream probe exposed
+the append exception in corrected mode and rejected the absence of
+those exceptions in pin mode. These four checks used the same compiled
+probe classes with only the JAR and mode switched.

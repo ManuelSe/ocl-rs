@@ -132,3 +132,53 @@ Two-worker rates were 1.86, 1.92 and 1.89 times the corresponding
 one-worker rates. Fingerprinting and rigid fitting triggered drift or
 spread warnings. The host was shared. Treat the results as development
 measurements only. Raw samples remain in the local reports directory.
+
+## Development repeat on 2026-12-26
+
+The benzene pilot returned the expected IDCode in all seven measured
+batches of 1,000. Time ranged from 33.49 to 68.27 ms with median 36.09 ms.
+The v2 workload was then measured with default affinity and twice with
+`taskset -c 2,3,4,5 python3 scripts/domain_bench.py`. These four logical
+CPUs belong to separate physical cores on this host. Affinity was set
+only for the benchmark process and its children. CPUs remained shared.
+Worker counts and the ordering of the 18 fresh JVMs per run were unchanged.
+
+All oracle digests matched the earlier run. An independent calculation
+from the raw batch times reproduced every median, MAD and p95 below.
+The default report was copied and damaged in seven ways. The verifier
+rejected a changed checksum, inconsistent oracle, negative measurement,
+missing fork, changed median, missing warm-up and stale JAR digest.
+For the last six changes the wrapper checksum was recomputed.
+
+| Run | Seconds | Local result SHA-256 |
+|---|---:|---|
+| Default | 64.3 | `3877692f20a73d751b41850ea2f96b4953828f12af8d13b6c76e3698f88f06ca` |
+| Fixed A | 65.2 | `ff3b0ab36d7e5d24611ac5780a990f7c736f6eaf2c860b115782460bb5a7b46d` |
+| Fixed B | 64.1 | `a5140d9d245cb3d68f4c32d819508323a83898555b35c92d5ed1c886e5365baf` |
+
+| Run | Domain | Workers | Median ops/s | MAD ops/s | Batch p95 ms | Peak KiB | Warning |
+|---|---|---:|---:|---:|---:|---:|---|
+| Default | carbonyl | 1 | 1,662,720 | 1,426 | 3.87 | 155,104 | no |
+| Default | carbonyl | 2 | 3,117,202 | 38,808 | 3.63 | 172,252 | no |
+| Default | ffp512 | 1 | 2,942 | 616 | 32.27 | 154,740 | yes |
+| Default | ffp512 | 2 | 7,008 | 21 | 21.87 | 155,432 | no |
+| Default | rigidFit | 1 | 408,831 | 31,073 | 7.36 | 151,916 | yes |
+| Default | rigidFit | 2 | 927,115 | 16,530 | 5.11 | 184,016 | no |
+| Fixed A | carbonyl | 1 | 1,600,339 | 29,335 | 4.48 | 155,172 | yes |
+| Fixed A | carbonyl | 2 | 2,574,764 | 47,214 | 5.10 | 155,728 | yes |
+| Fixed A | ffp512 | 1 | 3,598 | 8 | 21.03 | 154,756 | no |
+| Fixed A | ffp512 | 2 | 6,851 | 108 | 23.11 | 155,436 | no |
+| Fixed A | rigidFit | 1 | 451,411 | 842 | 5.83 | 151,884 | no |
+| Fixed A | rigidFit | 2 | 787,068 | 60,528 | 7.79 | 169,576 | no |
+| Fixed B | carbonyl | 1 | 1,719,571 | 65,855 | 3.35 | 155,116 | no |
+| Fixed B | carbonyl | 2 | 3,111,196 | 119,265 | 3.80 | 155,800 | no |
+| Fixed B | ffp512 | 1 | 3,590 | 48 | 23.71 | 154,772 | no |
+| Fixed B | ffp512 | 2 | 6,854 | 229 | 26.68 | 155,440 | yes |
+| Fixed B | rigidFit | 1 | 470,103 | 6,374 | 5.43 | 151,056 | no |
+| Fixed B | rigidFit | 2 | 777,199 | 51,588 | 7.92 | 168,492 | yes |
+
+With fixed affinity the two-worker to one-worker ratios were 1.61 and
+1.81 for carbonyl, 1.90 and 1.91 for FFP512, and 1.74 and 1.65 for
+rigid fit. Timing warnings moved between domains across runs. Restricting
+the CPU set did not eliminate the variation. Retain all measurements
+as development observations. The raw timing reports remain local.
