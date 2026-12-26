@@ -112,12 +112,21 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   return slots with four and six workers. All 56 paired effects passed
   the development bounds. The [mixed stereo exchange](mixed-stereo-priority.md)
   covered 256 identities and two export routes.
+- The [513-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/51999273943)
+  matched all nine reports, three corpus summaries, input order and dispatch targets.
 - [Thirteen new proposals](upstream-review.md#december-26-local-proposals)
   are staged for review. All examples were executed on five builds each.
   Both CCD runs on the combined candidate passed. The full input-order
   audit reproduced 488,250 rings and 47,988 stereo records. The labelling
   audit reproduced 315 profiles across 1,528,776 carbon skeletons.
-- 513 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [Radius lookups and integer keys](radius-keys.md) added three methods.
+  The radii-001 proposal is documentation only. The compiled class
+  remained byte-identical. The combined build passed all 515 portable
+  methods. The release matched the required 17 failures and 498 passes.
+  The 18-JVM domain benchmark finished with
+  all workload checks passing. Treat the timings as provisional because
+  other work was running on the machine.
+- 516 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Sixty-four [targeted](mutations.md)
   mutants were caught.
@@ -222,9 +231,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1279 explicit public targets, 2,148 measured method or constructor entries,
-  129 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 212 inputs and the resource digest. Verify rejects 17 damaged
+- 1283 explicit public targets, 2,149 measured method or constructor entries,
+  131 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 213 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -5431,6 +5431,18 @@
     "com.actelion.research.chem.StereoMolecule#<init>()V",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
   ],
+  "RadiusKeyAuditTest.orderAndPrefixes": [
+    "com.actelion.research.util.IntArrayComparator#<init>()V",
+    "com.actelion.research.util.IntArrayComparator#compare([I[I)I"
+  ],
+  "RadiusKeyAuditTest.radiusBoundaries": [
+    "com.actelion.research.chem.conf.VDWRadii#getCovalentRadius(I)F",
+    "com.actelion.research.chem.conf.VDWRadii#getVDWRadius(I)F"
+  ],
+  "RadiusKeyAuditTest.radiusPairs": [
+    "com.actelion.research.chem.conf.VDWRadii#getCovalentRadius(I)F",
+    "com.actelion.research.chem.conf.VDWRadii#getVDWRadius(I)F"
+  ],
   "Reaction3dAuditTest.coordinatePrefix": [
     "com.actelion.research.chem.Molecule#addAtom(I)I",
     "com.actelion.research.chem.Molecule#addBond(III)I",

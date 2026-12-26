@@ -272,6 +272,8 @@ read_scope.update(
         "com.actelion.research.calc.CorrelationCalculator",
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.chem.conf.VDWRadii",
+        "com.actelion.research.util.IntArrayComparator",
         "com.actelion.research.util.SortedList",
         "com.actelion.research.util.datamodel.DoubleArray",
     }

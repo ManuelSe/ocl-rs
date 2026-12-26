@@ -148,6 +148,7 @@
       "PseudoStereoTest",
       "PublicationAuditTest",
       "RacemicGroupAuditTest",
+      "RadiusKeyAuditTest",
       "Reaction3dAuditTest",
       "ReactionAuditTest",
       "ReactionCountAuditTest",

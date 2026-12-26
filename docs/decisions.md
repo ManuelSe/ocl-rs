@@ -562,3 +562,11 @@ and charge records. Preserve the legacy negative sentinels and record the
 approximation for counts above the drawn degree. Check both the cosine
 and its downstream angular scores for collinear vectors. Keep zero-length
 and nonfinite inputs separate from valid near-boundary cases.
+
+## 2026-12-26 · Radius provenance
+
+Keep radius values and selection behavior unchanged. The observed
+covalent column agrees with the maximum available over bond orders for
+every element. Treat the single-bond description as a documentation
+issue, with no new numerical exception. Record the differences between
+independent van der Waals compilations separately.

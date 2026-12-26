@@ -52,7 +52,7 @@ field-only groups.
 <!-- table -->
 | Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
 |---|---:|---:|---:|---:|---:|---:|
-| Coordinates | 657 | 214 | 434 | 210 | 6,148 / 9,525 | 3,485 / 5,867 |
+| Coordinates | 657 | 216 | 435 | 212 | 6,149 / 9,525 | 3,488 / 5,867 |
 | Depiction | 143 | 10 | 33 | 10 | 971 / 2,450 | 479 / 1,513 |
 | Docking | 243 | 67 | 106 | 66 | 1,887 / 3,265 | 686 / 1,558 |
 | Formats | 614 | 109 | 188 | 109 | 4,022 / 10,688 | 2,731 / 8,525 |
@@ -65,7 +65,7 @@ field-only groups.
 | Reactions | 292 | 35 | 47 | 35 | 612 / 8,574 | 412 / 6,922 |
 | Search | 402 | 25 | 40 | 25 | 1,043 / 5,840 | 702 / 3,244 |
 | Shape | 425 | 79 | 213 | 72 | 1,851 / 3,389 | 606 / 1,133 |
-| Support | 1,222 | 71 | 126 | 71 | 969 / 10,015 | 349 / 4,396 |
+| Support | 1,222 | 73 | 126 | 73 | 972 / 10,015 | 355 / 4,396 |
 
 Two earlier coverage runs differed by two mechanics lines and two
 branches. Public entries and assertions

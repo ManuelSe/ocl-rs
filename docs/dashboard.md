@@ -4,6 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Radius tables and integer keys](radius-keys.md) | 118 covalent and 93 van der Waals comparisons, 24,649 array pairs | Six missing independent radii, radii-001 documentation |
 | [Conformer transitions](return-transitions.md) | 8,192 paired seeds, 98,304 return slots twice, 56 effects | Two compounds, no equilibrium inference |
 | [Substitution counts](mol-substitution.md) | V2000 and V3000, isotope record order and explicit hydrogen | io-006, counts above the drawn degree |
 | [Docking probes](probe-scoring.md) | 5,730 probe positions, 24 orientations and 905 direction checks | coordinates-001, fixed receptors only |
@@ -94,7 +95,7 @@ time with proposed expectations. The pin produced 116 differences across
 103 focused regressions and thirteen related methods. All 101 distinct paired
 controls passed.
 
-The 513 JUnit methods include eight Bootstrap tests. Additional shared data
+The 516 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -114,30 +115,33 @@ FFP512 and rigid fits with one and two workers.
 ## Static and measured coverage
 
 The [component analysis](scope.md#dependency-group-review) found 182 groups with
-at least one measured entry. Thirty-four have explicit calls and measured entries
+at least one measured entry. Thirty-six have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
-CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, PeriodicTable, SortedList, SortedStringList, SortedPair and ParameterizedStringList have no prerequisites missing
+CanonizerBaseValue, Coordinates, DescriptorEncoder, IntArrayComparator, IsotopeHelper,
+PeriodicTable, SortedList, SortedStringList, SortedPair, ParameterizedStringList
+and VDWRadii have no prerequisites missing
 this overlap. Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1279 of 13,582 public
-declarations, leaving 12,303 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1283 of 13,582 public
+declarations, leaving 12,299 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 129
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 131
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,148 were entered](../reports/reach.json)
-(20.9%), 1279 were explicitly called (12.5%) and 1257 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,149 were entered](../reports/reach.json)
+(20.9%), 1283 were explicitly called (12.5%) and 1261 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
@@ -192,6 +196,7 @@ is made from internal execution.
 | TorsionDescriptorHelper | 129 / 192 | 75 / 152 |
 | TorsionDetail | 191 / 242 | 151 / 236 |
 | TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
+| VDWRadii | 4 / 4 | 4 / 4 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
@@ -291,6 +296,7 @@ is made from internal execution.
 | Reaction | 217 / 357 | 148 / 296 |
 | ReactionEncoder | 308 / 410 | 222 / 358 |
 | BitUtils | 42 / 43 | 6 / 6 |
+| IntArrayComparator | 11 / 11 | 16 / 16 |
 | SortedList | 68 / 68 | 46 / 46 |
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntVec | 90 / 754 | 26 / 257 |

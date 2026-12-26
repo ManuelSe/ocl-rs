@@ -716,6 +716,20 @@
         3
       ]
     },
+    "com.actelion.research.chem.conf.VDWRadii": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        4,
+        4
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {
       "BRANCH": [
         125,
@@ -2064,6 +2078,20 @@
       "METHOD": [
         7,
         8
+      ]
+    },
+    "com.actelion.research.util.IntArrayComparator": {
+      "BRANCH": [
+        16,
+        16
+      ],
+      "LINE": [
+        11,
+        11
+      ],
+      "METHOD": [
+        2,
+        2
       ]
     },
     "com.actelion.research.util.SortedList": {

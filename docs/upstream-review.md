@@ -115,6 +115,7 @@ be reviewed when its result changes.
 
 | ID | Observation | Follow-up |
 |---|---|---|
+| radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · local review |
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) merged |
 
 ## Additional upstream check
