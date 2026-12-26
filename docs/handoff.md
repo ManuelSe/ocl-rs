@@ -122,7 +122,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Radius lookups and integer keys](radius-keys.md) added three methods.
   The radii-001 proposal is documentation only. The compiled class
   remained byte-identical. The combined build passed all 515 portable
-  methods. The release matched the required 17 failures and 498 passes.
+  methods. Both 2026.12.2 and 4a80692d matched the required 17 failures
+  and 498 passes. The [independent comparison](radius-keys.md#independent-radius-check)
+  now verifies both wheel hashes and repeats the getter sweep. Six
+  manual negative controls were rejected. All four [CCD pairings](ccd.md#december-26-cross-build-comparison)
+  differed only in generated planar positions.
   The 18-JVM domain benchmark finished with
   all workload checks passing. Treat the timings as provisional because
   other work was running on the machine.
@@ -233,7 +237,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 1283 explicit public targets, 2,149 measured method or constructor entries,
   131 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 213 inputs and the resource digest. Verify rejects 17 damaged
+  binds 215 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

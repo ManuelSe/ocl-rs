@@ -20,8 +20,18 @@ does not extend to all call sites. BondLengthSet and BondsCalculator
 also access the published arrays directly.
 
 A separate comparison read two pinned wheels without installing them.
-Use `python3 -m pip download --only-binary=:all: --no-deps ase==3.26.0 mendeleev==1.1.0`
-in a scratch directory. Check the following SHA-256 values before reading.
+After building the pinned JAR, run the [comparison](../scripts/radii.py)
+from the repository root with Python 3.12. This optional development
+check needs network access only to fetch the wheels.
+
+```sh
+python3 -m pip download --only-binary=:all: --no-deps -d .cache/radius-wheels ase==3.26.0 mendeleev==1.1.0
+python3 scripts/radii.py .cache/radius-wheels
+```
+
+The script verifies both SHA-256 values before parsing the ASE literals
+and opening the element database in memory. It runs the [Java probe](../validation/regression/ElementRadii.java)
+twice and requires identical output. The wheels stay outside the repository.
 
 | Package | Wheel SHA-256 |
 |---|---|
@@ -67,3 +77,8 @@ orderAndPrefixes, radiusBoundaries and radiusPairs. These checks are
 outside the automated mutation total. The integrated run entered all
 lines and all 20 branches of the two classes. That evidence does not
 resolve scientific acceptance of estimated values.
+
+The standalone comparator rejected six temporary changes in separate
+runs. Append one byte to either wheel, remove the last observation,
+duplicate the second atomic number in the first row, raise the first
+van der Waals value by 0.01 Å or lower the first covalent value by 0.01 Å.

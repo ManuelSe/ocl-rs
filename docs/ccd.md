@@ -96,3 +96,28 @@ was silently removed. The reader has six synthetic cases. Nine comparator
 controls challenge ID, parsing status, atom loss, element, isotope, charge,
 coordinate sign, endpoint and order. This panel does not validate chemical
 feasibility or assign reference stereochemistry.
+
+## December 26 cross-build comparison
+
+The [2026.12.2 release](../reports/ccd-release26.json) and the
+[combined proposal build](../reports/ccd-combined29.json) each parsed
+41,857 records twice. Their reports matched the molfile-001 comparison
+apart from JAR hashes. Both input manifests and the digest of compared
+fields matched. The two runs within each build differed in 105 and 103
+invented layouts respectively.
+
+For each pairing, compare response JSON lines in input order. Require
+identical bytes except for records marked `layout` in the audit. On each
+difference, check the record ID against the audit and remove only the
+X and Y fields (atom indices 3 and 4 in each row). Require the entire
+remaining JSON objects to agree, preserving even bond sequence and
+endpoint orientation. Check for duplicate IDs and truncated files.
+
+| Different layouts | Combined run 1 | Combined run 2 |
+|---|---:|---:|
+| Release run 1 | 109 | 109 |
+| Release run 2 | 103 | 103 |
+
+No other differences were observed. These counts describe the saved
+runs. The layouts are stochastic and the counts are not acceptance
+thresholds. The 10,569 reserved records remained outside the comparison.

@@ -1,4 +1,8 @@
-# Independent review queue for seven Java components
+# Independent review queue for Java components
+
+See the [extended queue](#extended-review-queue-at-4c8a7d9) for all eleven groups.
+
+## Initial seven groups
 
 Snapshot at `fd0ef4f` on OpenChemLib `8b796f0e9e24d0e216baf42419806ed62f863ccf`.
 These seven [scope groups](../reports/scope.json) have no declared component
@@ -134,3 +138,36 @@ all lines of the seven classes and all branches except three in
 DescriptorEncoder. The [rank split](canonical-audit.md) still fails on
 the pin. Neither branch coverage nor the exploratory checks settle the
 scientific questions above.
+
+## Extended review queue at 4c8a7d9
+
+The [scope report](../reports/scope.json) now lists eleven groups with
+no declared dependencies and explicit calls and entries for every public
+callable. The seven above account for 92 signatures. The additional four
+bring the total to 120. Across these eleven classes the counters total
+719/719 lines and 393/396 branches.
+
+| Additional group | Callables | Class lines | Branches | Review focus |
+|---|---:|---:|---:|---|
+| [SortedStringList](ordered-keys.md) | 9 | 65/65 | 40/40 | Duplicate rejection and UTF-16 order |
+| [SortedList](ordered-keys.md) | 15 | 68/68 | 46/46 | Comparator equivalence, negative gap encoding |
+| [IntArrayComparator](radius-keys.md) | 2 | 11/11 | 16/16 | Prefixes, null last and signed extrema |
+| [VDWRadii](radius-keys.md) | 2 | 4/4 | 4/4 | Missing measurements, fallback and direct array consumers |
+
+### Three branches outside the integrated run
+
+Inspect the source lines in [DescriptorEncoder](../upstream/openchemlib/src/main/java/com/actelion/research/chem/descriptor/DescriptorEncoder.java)
+and their missing branch counters in the pinned JaCoCo XML.
+
+- Line 61 checks the sentinel again after acquiring the monitor. The
+  unobserved path needs another thread to publish between checks. The
+  separate [first-use reproduction](publication-audit.md) demonstrates
+  a publication hazard. It does not furnish this branch counter.
+- Line 63 would fail the alphabet capacity assertion. Six bits fit the
+  fixed 64-character alphabet.
+- Line 435 handles width zero in the long overload. Its only caller at
+  line 162 supplies 64. Zero-width integer fields use the int overload.
+
+Retain all three in the denominator. The first warrants a concurrency
+review. The other two would require changing constants or bypassing the
+public call path on the pin. None of the eleven groups is approved.

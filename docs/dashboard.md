@@ -4,7 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
-| [Radius tables and integer keys](radius-keys.md) | 118 covalent and 93 van der Waals comparisons, 24,649 array pairs | Six missing independent radii, radii-001 documentation |
+| [Radius tables and integer keys](radius-keys.md) | [Replay](../scripts/radii.py) of 118 covalent and 93 van der Waals comparisons, 24,649 array pairs | Six missing independent radii, radii-001 documentation |
 | [Conformer transitions](return-transitions.md) | 8,192 paired seeds, 98,304 return slots twice, 56 effects | Two compounds, no equilibrium inference |
 | [Substitution counts](mol-substitution.md) | V2000 and V3000, isotope record order and explicit hydrogen | io-006, counts above the drawn degree |
 | [Docking probes](probe-scoring.md) | 5,730 probe positions, 24 orientations and 905 direction checks | coordinates-001, fixed receptors only |
@@ -16,7 +16,7 @@
 | [Fragment traversal](traversal.md) | 1,099 graphs, 186,624 path exclusions, 32,768 marker sets | graph-003 and graph-004, short hydrogen masks |
 | [Numeric arrays and statistics](statistics-audit.md) | 6,561 binary tables and 65,536 four-row pairs per coefficient | correlation-001, doublearray-001 to doublearray-004 |
 | [Ordered lists](ordered-keys.md) | 8,646 rank checks per class | Comparator consistency and mutable keys |
-| [Boundary review](component-readiness.md) | Seven groups, 3,969 rank width pairs, 625 pair comparisons | Helium convention, independent review |
+| [Boundary review](component-readiness.md) | Eleven groups, 120 callables, 393 of 396 branches | Helium convention, independent review |
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Graph overloads](graph-overloads.md) | 15 copy ranges, 32 deletion subsets and 16 virtual cuts | 3D encoding, incomplete edge selections |
 | [Conformer decoding](coordinate-decoding.md) | 144 coordinate comparisons and 1,500 layouts | idcoords-001, canonical order required |
@@ -141,9 +141,6 @@ is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
-| CorrelationCalculator | 87 / 87 | 48 / 48 |
-| CorrelationCalculator | 87 / 87 | 48 / 48 |
-| CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
