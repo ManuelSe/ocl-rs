@@ -102,17 +102,65 @@ class ReleaseEvidence(unittest.TestCase):
         self.anchor = None
         self.assertFalse(self.evaluate())
 
-    def test_group_requires_direct_representative(self):
-        self.scope["signatures"]["C.other"] = dict(normal=["T.normal"])
+    def group(self, alias, target="C.h", test="T.normal"):
+        self.scope["signatures"][alias] = dict(normal=[test])
         witness = dict(
-            test="T.normal", target="C.h", equivalence="Fixed default on the fixture"
+            test=test, target=target, equivalence="Fixed default on the fixture"
         )
-        self.packet["operations"]["C.other"] = dict(normal=witness)
+        self.packet["operations"][alias] = dict(normal=witness)
+        return witness
+
+    def test_group_requires_direct_representative(self):
+        witness = self.group("C.other")
         self.bind()
         self.assertTrue(self.evaluate())
         del witness["equivalence"]
         self.bind()
         self.assertFalse(self.evaluate())
+
+    def test_group_witness_must_exercise_same_behavior(self):
+        # T.edge calls C.h, but the scope only credits it for C.h failure.
+        self.group("C.other", test="T.edge")
+        self.bind()
+        self.assertFalse(self.evaluate())
+
+    def test_group_may_use_a_different_eligible_test(self):
+        test = "T.alternate"
+        self.scope["tests"].append(test)
+        self.runs["passed"].append(test)
+        self.runs["calls"][test] = ["C.h"]
+        self.scope["signatures"]["C.h"]["normal"].append(test)
+        self.group("C.other", test=test)
+        self.runs["calls"]["T.normal"].append("C.other")
+        self.bind()
+        self.assertTrue(self.evaluate())
+        # The suite still calls both operations, but this test lost its target.
+        self.runs["calls"][test] = ["C.other"]
+        self.bind()
+        self.assertFalse(self.evaluate())
+
+    def test_group_chain_and_cycle(self):
+        first = self.group("C.first")
+        self.group("C.second", target="C.first")
+        self.runs["calls"]["T.normal"].extend(["C.first", "C.second"])
+        self.bind()
+        self.assertFalse(self.evaluate())
+        first["target"] = "C.second"
+        self.bind()
+        self.assertFalse(self.evaluate())
+
+    def test_substituted_reports_with_valid_digests(self):
+        for left, right in [
+            ("graph/lines", "graph/branches"),
+            ("release", "replay"),
+            ("D/scientific", "benchmark"),
+        ]:
+            with self.subTest(left=left, right=right):
+                self.build()
+                results = self.runs["artifacts"]
+                results[left], results[right] = results[right], results[left]
+                self.bind()
+                self.assertFalse(self.evaluate())
 
     def test_binding_types(self):
         for role in self.scope["binding"]:

@@ -19,6 +19,15 @@ class CandidateComparison(unittest.TestCase):
             with self.subTest(ids=ids), self.assertRaises(ValueError):
                 candidate.expected_outcomes(ids)
 
+    def test_related_substitution_failures(self):
+        expected = candidate.expected_outcomes(["io-006"])
+        self.assertEqual(5, sum(v != "pass" for v in expected.values()))
+        self.assertEqual("pass", expected["MolSubstitutionAuditTest.neighboursAndReuse"])
+        for key, value in expected.items():
+            if value != "pass":
+                with self.assertRaises(ValueError):
+                    candidate.compare_tests(expected, {**expected, key: "pass"})
+
     def test_single_failure(self):
         item = read(challenge.folder / "open.json")[0]
         test, control = item["test"], item["control"]

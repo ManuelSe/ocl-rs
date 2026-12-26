@@ -1,0 +1,975 @@
+{
+  "blocks": 8192,
+  "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+  "categories": [
+    "anti",
+    "positive",
+    "negative",
+    "exhausted"
+  ],
+  "common": "2f83bd98854bbe2a7f0ac5343c72c7aec847edddf940cde058512123df63bb4e",
+  "comparator": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5",
+  "comparisons": [
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1359,
+        1359
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1386,
+        1386
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1328,
+        1328
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1399,
+        1399
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1371,
+        1371
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1349,
+        1349
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1359,
+        1359
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1386,
+        1386
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1328,
+        1328
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1399,
+        1399
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1371,
+        1371
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        0
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1349,
+        1349
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        1
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        2
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        3
+      ],
+      "slot": 1,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1371,
+        1371
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1328,
+        1328
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1349,
+        1349
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1359,
+        1359
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1399,
+        1399
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        1386,
+        1386
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCC",
+        "C(C)CC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1371,
+        1371
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1328,
+        1328
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        0,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1349,
+        1349
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1359,
+        1359
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        1,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1399,
+        1399
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        1386,
+        1386
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        2,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        0
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        1
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        2
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    },
+    {
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "pair": [
+        3,
+        3
+      ],
+      "slot": 2,
+      "traversal": [
+        "CCCCl",
+        "ClCCC"
+      ]
+    }
+  ],
+  "discordant": [
+    0,
+    0
+  ],
+  "geometry": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "margin": 0.1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerLowerBound": 0.9984673777342064,
+  "probe": "9ec2412588643fc2f36247e8658e8aa788bebe711a972dbb046faaf097e8432c",
+  "radius": 0.04771044320626541,
+  "raw": "18d3c29cb0f260d7237f1b69c03be4e31f53701a4d53666e5058233fd621a7c1",
+  "rejected": 14,
+  "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+  "sequences": {
+    "C(C)CC": {
+      "exhausted": 0,
+      "permutations": 8192,
+      "streams": {
+        "012": 1359,
+        "021": 1386,
+        "102": 1328,
+        "120": 1399,
+        "201": 1371,
+        "210": 1349
+      }
+    },
+    "CCCC": {
+      "exhausted": 0,
+      "permutations": 8192,
+      "streams": {
+        "012": 1359,
+        "021": 1386,
+        "102": 1328,
+        "120": 1399,
+        "201": 1371,
+        "210": 1349
+      }
+    },
+    "CCCCl": {
+      "exhausted": 0,
+      "permutations": 8192,
+      "streams": {
+        "012": 1359,
+        "021": 1386,
+        "102": 1328,
+        "120": 1399,
+        "201": 1371,
+        "210": 1349
+      }
+    },
+    "ClCCC": {
+      "exhausted": 0,
+      "permutations": 8192,
+      "streams": {
+        "012": 1359,
+        "021": 1386,
+        "102": 1328,
+        "120": 1399,
+        "201": 1371,
+        "210": 1349
+      }
+    }
+  },
+  "slots": 98304
+}

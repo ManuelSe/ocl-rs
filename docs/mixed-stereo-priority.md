@@ -67,3 +67,23 @@ The isotope choices avoid the equal-rounded-mass case and leave constitution
 tied at the central site. These controls cannot resolve cip-001, cip-002,
 multiple stereogenic sites within one arm under Rule 4b, or the repeated-arm
 [mirror matching](mirror-balance.md) discrepancies.
+
+## Bidirectional exchange
+
+Run `.cache/comparison/bin/python scripts/stereo_exchange.py` in the
+[comparison environment](chains.md) after build-java. The 512 specified
+drawings are expanded to three forms each, including RDKit canonical
+SMILES and a noncanonical traversal with atom indices reversed. Only
+the original drawings are used for the independent atom and alkene
+label checks. Each form is read with OCL. RDKit then parses both the
+direct OCL export and the export after decoding its IDCode. Compare
+against the independently predicted identity partition, including the
+central marker reversal on arm exchange. A different traversal need
+not produce a different string.
+
+The [two captures](../reports/stereo-exchange.json) matched byte for
+byte. All 1,536 rows per capture preserved the 256 identities through
+both routes. In each pass, substituting a record from another class
+was detected separately in the input, IDCode and both exported SMILES
+columns. This panel tests synthetic forms and does not adjudicate
+prior isotope discrepancies.

@@ -102,7 +102,11 @@
     "graph-003",
     "graph-004",
     "molfile-002",
-    "rxn-002"
+    "rxn-002",
+    "io-004",
+    "io-005",
+    "coordinates-001",
+    "io-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

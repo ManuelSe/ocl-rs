@@ -122,6 +122,10 @@ def check_packet(scope, runs, packet, review, trusted):
                     and packet["operations"][target][behavior]["target"] == target,
                     "unresolved group representative",
                 )
+                require(
+                    test in names(scope["signatures"][target][behavior]),
+                    "wrong representative witness",
+                )
 
     fields(packet["domains"], domains)
     for name, domain in packet["domains"].items():

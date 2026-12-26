@@ -1,11 +1,16 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
-**Rust CLOSED.** 99 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 103 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Conformer transitions](return-transitions.md) | 8,192 paired seeds, 98,304 return slots twice, 56 effects | Two compounds, no equilibrium inference |
+| [Substitution counts](mol-substitution.md) | V2000 and V3000, isotope record order and explicit hydrogen | io-006, counts above the drawn degree |
+| [Docking probes](probe-scoring.md) | 5,730 probe positions, 24 orientations and 905 direction checks | coordinates-001, fixed receptors only |
+| [MOL queries](mol-query.md) | 1,024 graphs, 1,280 list permutations and 6,498 fragment pairs | io-004 and io-005 |
+| [Nonbonded terms](nonbonded-parameters.md) | 9,025 ordered pairs, 72,200 energies and gradients, 272 torsion quartets | Coincidence and neighbor-list cutoffs |
 | [External reactions](reaction-stereo.md) | 11,520 external records, 200 V3000 groups and V2000 counts through 999 | molfile-002, rxn-002 and V2000 stereo limits |
-| [Mixed stereo priority](mixed-stereo-priority.md) | 512 drawings, 36 unspecified classes and 48 isotope edits | Rule 4b and multiple sites per arm |
+| [Mixed stereo priority](mixed-stereo-priority.md) | 512 drawings, 1,536 exchange inputs, 36 unspecified classes and 48 isotope edits | Rule 4b and multiple sites per arm |
 | [MMFF angles and planes](mmff-angle-plane.md) | 582 angle lookups, 180 plane parameters and 11,340 geometry frames | Highly strained geometries and convergence |
 | [Fragment traversal](traversal.md) | 1,099 graphs, 186,624 path exclusions, 32,768 marker sets | graph-003 and graph-004, short hydrogen masks |
 | [Numeric arrays and statistics](statistics-audit.md) | 6,561 binary tables and 65,536 four-row pairs per coefficient | correlation-001, doublearray-001 to doublearray-004 |
@@ -85,11 +90,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 108 differences across
-99 focused regressions and nine related methods. All 97 distinct paired
+time with proposed expectations. The pin produced 116 differences across
+103 focused regressions and thirteen related methods. All 101 distinct paired
 controls passed.
 
-The 490 JUnit methods include eight Bootstrap tests. Additional shared data
+The 513 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -108,8 +113,8 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 181 groups with
-at least one measured entry. Thirty have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 182 groups with
+at least one measured entry. Thirty-four have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IsotopeHelper, PeriodicTable, SortedList, SortedStringList, SortedPair and ParameterizedStringList have no prerequisites missing
 this overlap. Independent review remains open.
@@ -118,21 +123,22 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1255 of 13,582 public
-declarations, leaving 12,327 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1279 of 13,582 public
+declarations, leaving 12,303 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 127
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 129
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,129 were entered](../reports/reach.json)
-(20.7%), 1255 were explicitly called (12.2%) and 1234 were both entered and explicitly called. 21 targets without a measured entry
+Of 10,268 public methods and constructors, [2,148 were entered](../reports/reach.json)
+(20.9%), 1279 were explicitly called (12.5%) and 1257 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
+| CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
@@ -144,30 +150,30 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 1990 / 2388 | 1669 / 2220 |
+| Canonizer | 2000 / 2388 | 1678 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 243 / 338 | 192 / 306 |
+| CanonizerMesoHelper | 244 / 338 | 195 / 306 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1413 / 1911 | 1271 / 2043 |
+| ExtendedMolecule | 1413 / 1911 | 1273 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 437 / 1231 | 292 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 873 / 1667 | 597 / 1417 |
+| Molecule | 876 / 1667 | 601 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
-| MolfileCreator | 194 / 360 | 144 / 291 |
-| MolfileParser | 465 / 793 | 259 / 586 |
-| MolfileV3Creator | 212 / 315 | 146 / 259 |
+| MolfileCreator | 248 / 360 | 182 / 291 |
+| MolfileParser | 536 / 793 | 313 / 586 |
+| MolfileV3Creator | 225 / 315 | 161 / 259 |
 | RingCollection | 351 / 435 | 296 / 400 |
-| SSSearcher | 743 / 899 | 562 / 822 |
+| SSSearcher | 772 / 899 | 588 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 456 / 820 | 429 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
-| StereoMolecule | 184 / 238 | 139 / 230 |
+| StereoMolecule | 184 / 238 | 141 / 230 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |
@@ -198,15 +204,17 @@ is made from internal execution.
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
 | DockingEngine | 273 / 368 | 88 / 138 |
 | DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
-| DockingUtils | 23 / 96 | 14 / 38 |
+| DockingUtils | 76 / 96 | 22 / 38 |
 | LigandPose | 141 / 142 | 39 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 163 / 322 | 76 / 181 |
-| ChemPLP | 143 / 372 | 58 / 186 |
+| ChemPLP | 161 / 372 | 70 / 186 |
 | IdoScore | 44 / 53 | 12 / 16 |
-| HBTerm | 128 / 133 | 52 / 60 |
-| MetalTerm | 94 / 98 | 30 / 34 |
-| SimpleMetalTerm | 94 / 95 | 30 / 34 |
+| ProbeScanning | 122 / 122 | 60 / 61 |
+| ProbeScanning$Probe | 10 / 10 | 0 / 0 |
+| HBTerm | 131 / 133 | 57 / 60 |
+| MetalTerm | 97 / 98 | 33 / 34 |
+| SimpleMetalTerm | 94 / 95 | 33 / 34 |
 | InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
@@ -222,7 +230,7 @@ is made from internal execution.
 | Separation | 22 / 22 | 16 / 16 |
 | SortedPair | 21 / 21 | 20 / 20 |
 | TorsionAngle | 79 / 81 | 31 / 34 |
-| VanDerWaals | 83 / 84 | 31 / 34 |
+| VanDerWaals | 84 / 84 | 32 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
 | Angle | 76 / 92 | 29 / 48 |
 | Atom | 15 / 15 | 7 / 8 |
@@ -232,9 +240,10 @@ is made from internal execution.
 | Def | 3 / 3 | 0 / 0 |
 | Dfsb | 16 / 16 | 6 / 6 |
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
-| Torsion | 83 / 139 | 60 / 175 |
+| Torsion | 120 / 139 | 102 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
 | Angle | 39 / 40 | 36 / 45 |
+| Atom | 623 / 668 | 717 / 911 |
 | Torsion | 35 / 37 | 31 / 40 |
 | InteractionAtomTypeCalculator | 68 / 175 | 53 / 196 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
@@ -260,12 +269,13 @@ is made from internal execution.
 | DescriptorHandlerShape | 92 / 153 | 21 / 36 |
 | DescriptorHandlerShapeOneConf | 6 / 11 | 0 / 0 |
 | EvaluableOverlap | 152 / 196 | 38 / 50 |
-| PheSAAlignment | 116 / 176 | 33 / 47 |
+| PheSAAlignment | 121 / 176 | 35 / 47 |
 | ShapeVolume | 241 / 316 | 61 / 84 |
 | IonizableGroupDetector | 114 / 152 | 93 / 144 |
-| ChargePoint | 56 / 83 | 12 / 20 |
+| ChargePoint | 58 / 83 | 12 / 20 |
 | EvaluableFlexibleOverlap | 303 / 339 | 98 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
+| AngleConstraint | 33 / 34 | 1 / 2 |
 | PositionConstraint | 25 / 25 | 2 / 2 |
 | CLogPPredictor | 46 / 57 | 16 / 26 |
 | DrugScoreCalculator | 11 / 12 | 7 / 8 |

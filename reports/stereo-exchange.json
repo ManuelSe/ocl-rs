@@ -1,0 +1,22 @@
+{
+  "captures": [
+    "62cda86d100eddb525b8d1c44fade4512c607d89470d9baf2d67b22189ee8261",
+    "62cda86d100eddb525b8d1c44fade4512c607d89470d9baf2d67b22189ee8261"
+  ],
+  "cases": 1536,
+  "comparator": "a4ccb1edb24a03b7bb5a951daec742a769f61ccb8165740b8572e2615354845a",
+  "controlsPerPass": 4,
+  "identities": 256,
+  "inputs": "7b1b99d415e7e142d5d46a0bd7555718a7fa090b8f9fd510ce857affe9a93539",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "labels": {
+    "R": 192,
+    "S": 192,
+    "none": 64,
+    "r": 32,
+    "s": 32
+  },
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "71c6bbb7ff1b512ecd0ebc985e0606ab0e57b4e7a2581c1d703111d12dd0d7b5",
+  "rdkit": "2025.09.3"
+}

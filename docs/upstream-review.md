@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [99 characterizations](../validation/deviations/open.json) remain
+All [103 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -106,6 +106,10 @@ be reviewed when its result changes.
 | graph-004 | Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked. Return the size and membership of the component containing the requested root on every call. | [Controls](traversal.md) · local review |
 | molfile-002 | A pair of stereocentres with known relative configuration is split into two independent racemic centres on writing and reading a V2000 molfile. Retain wedges for the largest AND group, as specified in the writer comment. | [Controls](reaction-stereo.md) · local review |
 | rxn-002 | A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped. Write the two counts in adjacent three-character fields so every declared participant is recovered. | [Controls](reaction-stereo.md) · local review |
+| io-004 | M RBC 3 in V2000 and RBCNT=3 in V3000 both yield the chain-only mask. Ethane is matched and norbornane is rejected. Match both norbornane bridgeheads and reject both ethane carbons. | [Controls](mol-query.md) · local review |
+| io-005 | The same two elements in reverse order stop matching. An exclusion of oxygen and carbon can accept a target list containing carbon. Atom list order must be immaterial to set inclusion, exclusion and canonical identity. | [Controls](mol-query.md) · local review |
+| coordinates-001 | Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN. Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4. | [Controls](probe-scoring.md) · local review |
+| io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · local review |
 
 ## Documentation only
 
@@ -466,3 +470,22 @@ on 41,857 development records, including WUX. Against the earlier
 isolated WUX fix, changes in 104 records were confined to the x and y
 coordinates of generated layouts. The 10,569 reserved records were
 not used. See [CCD protocol](ccd.md).
+
+## December 26 local proposals
+
+Thirteen proposals were staged for local review on 4a80692d. The exact
+fenced Java examples in the review app were compiled against the Java 8
+API. All 13 reproduced on the reference pin, release and snapshot.
+Each printed its expected result with the isolated change and again with
+all changes together. Each isolated build also ran its corrected JUnit
+witness and its paired control. The [candidate replay](correction-checks.md)
+on the release required 17 failing methods for these 13 findings. Four
+additional failures are consequences of io-006. All 512 portable methods
+passed on the combined candidate. Neither run updates the pin.
+
+The local combined JAR had SHA-256
+`74724619df4e9d407dcb9ecbe8a8830a7891c1df870670527512e709f9b8e095`.
+Both [CCD passes](../reports/ccd-combined29.json) matched the development
+expectations on 41,857 inputs. Compared with the corresponding release
+passes, changes affected 109 and 103 records respectively, exclusively
+x and y coordinates of generated layouts. No reserved case was evaluated.

@@ -27,10 +27,14 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Nine additional methods exercise consequences of the same findings.
+Thirteen additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| MolSubstitutionAuditTest.doubleBondAndTwoConstraints | Bond multiplicity and two constrained sites |
+| MolSubstitutionAuditTest.isotopeRecordOrder | V2000 substitution before and after isotope records |
+| MolSubstitutionAuditTest.neighbourKinds | Hydrogen, isotope and metal neighbors |
+| MolSubstitutionAuditTest.plainHydrogenAndSix | Explicit hydrogen and six-neighbor convention |
 | CanonicalAuditTest.rankFieldBoundaries | Split fields with 32 or more bits left over |
 | CipAuditTest.roundedMassLimit | Explicit unresolved isotope tie after removing the premature mass comparison |
 | PseudoStereoTest.terminalMethylPriority | Isotope comparison on another ligand arrangement |
@@ -78,8 +82,9 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 490 JUnit methods, the following release check
-requires nine specific failures among 489 portable methods.
+For the test revision with 513 JUnit methods, the following release check
+requires 17 specific failures among 512 portable methods. Four are
+additional checks of io-006. Every other named ID below has one failure.
 
 ```sh
 .cache/venv/bin/python scripts/candidate.py "$OCL_RELEASE" \
@@ -87,7 +92,9 @@ requires nine specific failures among 489 portable methods.
     --outstanding doublearray-001 --outstanding doublearray-002 \
     --outstanding doublearray-003 --outstanding doublearray-004 \
     --outstanding graph-003 --outstanding graph-004 \
-    --outstanding molfile-002 --outstanding rxn-002
+    --outstanding molfile-002 --outstanding rxn-002 \
+    --outstanding io-004 --outstanding io-005 --outstanding io-006 \
+    --outstanding coordinates-001
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

@@ -538,3 +538,27 @@ inspect the evidence. Keep approved observations and the pin unchanged.
 For V2000 examine the actual connection tables even when an embedded OCL
 code would recover a richer reaction. When retaining one relative stereo
 group, preserve the original first group on a tie for largest.
+
+## 2026-12-26 · Query and exchange comparisons
+
+Require matching ring environments independently of the reader's query
+bit encoding. Compare atom lists as sets and check their sorted storage
+contract separately. Exercise fragment-to-fragment matching as well as
+ordinary targets. For mixed stereochemistry, compare independent identity
+classes across direct export and IDCode decode, retaining each traversal
+as a separate input. A grouped release operation must use a test eligible
+for the claimed behavior on both the alias and its representative.
+
+## 2026-12-26 · Dependent returns and numerical boundaries
+
+For conformer transitions use one paired observation per seed block per
+contrast. Treat the second JVM capture as a replay. Keep exhaustion in
+the outcome space and report whole-sequence counts alongside the paired
+test. Record the independent sampling diagnostic separately from the
+prespecified interval checks.
+
+Check positive MOL substitution counts after reading all bonds, isotope
+and charge records. Preserve the legacy negative sentinels and record the
+approximation for counts above the drawn degree. Check both the cosine
+and its downstream angular scores for collinear vectors. Keep zero-length
+and nonfinite inputs separate from valid near-boundary cases.

@@ -279,8 +279,14 @@ read_scope.update(
 
 
 read_scope.update(
+    "com.actelion.research.chem.forcefield.mmff." + name
+    for name in ("table.Angle", "type.Angle", "type.Atom", "OutOfPlane", "AngleBend")
+)
+
+
+read_scope.update(
     "com.actelion.research.chem." + name
-    for name in "forcefield.mmff.table.Angle forcefield.mmff.type.Angle forcefield.mmff.OutOfPlane forcefield.mmff.AngleBend".split()
+    for name in "docking.scoring.ProbeScanning docking.scoring.ProbeScanning$Probe potentialenergy.AngleConstraint".split()
 )
 
 
@@ -416,8 +422,12 @@ def check_tests(cases):
             "graph-004",
             "molfile-002",
             "rxn-002",
+            "io-004",
+            "io-005",
+            "coordinates-001",
+            "io-006",
         }
-        and len(deviations) == len(gate["unresolved"]) == 99,
+        and len(deviations) == len(gate["unresolved"]) == 103,
         "review discrepancy registry",
     )
     for d in deviations:

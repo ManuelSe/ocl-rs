@@ -28,15 +28,19 @@ This diagnostic changes no coverage counts or validation gates.
 
 ## Observed split
 
-On pin `8b796f0e9e24d0e216baf42419806ed62f863ccf`, 21 explicitly
+On pin `8b796f0e9e24d0e216baf42419806ed62f863ccf`, 22 explicitly
 referenced signatures lacked a positive JaCoCo method counter. Eighteen
 are abstract interface methods and one is an abstract class method. The
-other two require separate interpretation.
+other three require separate interpretation.
 
 - [ShapeAlignmentAuditTest](../validation/java/src/test/java/ShapeAlignmentAuditTest.java)
   iterates `SimilarityMode.values()` in `centeredGaussianControl`.
   The enum has the compiler-generated method in bytecode. The XML has
   no method counter for it.
+- [ProbeScoreAuditTest](../validation/java/src/test/java/ProbeScoreAuditTest.java)
+  iterates `IPharmacophorePoint.Functionality.values()` in `probeSwitches`.
+  A separate `javap` check confirms the generated method in the pinned
+  JAR. It also lacks an XML method counter.
 - [FlexibleSearchAuditTest](../validation/java/src/test/java/FlexibleSearchAuditTest.java)
   explicitly requires a NullPointerException from `source::clone` and
   from the copy constructor. The concrete `EvaluableFlexibleOverlap.clone()`
@@ -63,11 +67,11 @@ helpers. Neither establishes that the receiver reached that call site.
 | EnergyTerm | 3 | 27 | 27 | 27 | 3 | 7 |
 | Searchable | 2 | 24 | 24 | 24 | 0 | 0 |
 | IPharmacophorePoint | 5 | 35 | 35 | 15 | 3 | 3 |
-| PotentialEnergyTerm | 1 | 12 | 12 | 7 | 0 | 0 |
-| Total | 19 | 177 | 168 | 110 | 17 | 26 |
+| PotentialEnergyTerm | 1 | 12 | 12 | 8 | 0 | 0 |
+| Total | 19 | 177 | 168 | 111 | 17 | 26 |
 
 All 168 candidate bodies had method counters. Each of the 19 abstract
-declarations had at least one candidate with a hit. Of the 110 hit bodies,
+declarations had at least one candidate with a hit. Of the 111 hit bodies,
 19 were located through compiler-generated bridges. The named and
 constructed columns overlap and should not be added.
 
@@ -132,3 +136,8 @@ typed method. Replacing the recorded digest for each of the three input
 reports individually in memory caused all three comparisons to fail.
 The complete receipt can change on a new run, including when session
 metadata in the JaCoCo XML changes.
+
+
+The 513-test run repeated the static cross-check for all 22 targets.
+The additional entered implementation was AngleConstraint.getFGValue.
+Its counter does not identify a particular call through the interface.

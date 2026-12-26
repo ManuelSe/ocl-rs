@@ -727,6 +727,24 @@
 +    }
    }
  }
+--- a/MolQueryAuditTest.java
++++ b/MolQueryAuditTest.java
+@@ -7,5 +7,5 @@
+
+ class MolQueryAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] ELEMENT = {6, 7, 8, 9, 17};
+   private static final String[] LABEL = {"C", "N", "O", "F", "Cl"};
+--- a/MolSubstitutionAuditTest.java
++++ b/MolSubstitutionAuditTest.java
+@@ -6,5 +6,5 @@
+
+ class MolSubstitutionAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final long MORE = cAtomQFMoreNeighbours, EXACT = cAtomQFNoMoreNeighbours;
+   private static final int[] LEVELS = {cHelperNone, cHelperNeighbours, cHelperRings,
 --- a/MolfileParityTest.java
 +++ b/MolfileParityTest.java
 @@ -8,5 +8,5 @@
@@ -858,6 +876,15 @@
 +    assertEquals(0, GlobularityCalculator.assessGlobularityFromSVD(line));
    }
  }
+--- a/ProbeScoreAuditTest.java
++++ b/ProbeScoreAuditTest.java
+@@ -15,5 +15,5 @@
+
+ class ProbeScoreAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule explicit(String smiles) throws Exception {
 --- a/PseudoStereoTest.java
 +++ b/PseudoStereoTest.java
 @@ -120,5 +120,5 @@

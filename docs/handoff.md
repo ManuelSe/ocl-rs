@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [99 pinned findings](upstream-review.md),
+the domain matrix. Review the [103 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -95,7 +95,29 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   together passed 489 [portable comparisons](correction-checks.md), all
   pilot cases and state traces. Serial and parallel execution produced
   identical results for all 58 domain mutations.
-- 490 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- The 2026.12.2 [candidate replay](correction-checks.md) matched all
+  489 expected outcomes, including the nine remaining focused failures.
+- [MOL queries](mol-query.md) and [nonbonded terms](nonbonded-parameters.md)
+  added ten tests. A local build with all eleven proposals on 4a80692d
+  passed 499 portable tests. The [exchange panel](mixed-stereo-priority.md)
+  reproduced both export paths twice. The [release rehearsal](release-checks.md)
+  now rejects a grouped witness eligible only for the wrong behavior.
+- The [490-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/51997785248)
+  matched the local reports, input order, corpus summaries and dispatch.
+  [Substitution](mol-substitution.md) and [docking probes](probe-scoring.md)
+  added thirteen tests. All 512 portable comparisons passed with the
+  thirteen proposed changes together. Four additional substitution
+  witnesses share one underlying finding.
+- The [transition study](return-transitions.md) reproduced all 98,304
+  return slots with four and six workers. All 56 paired effects passed
+  the development bounds. The [mixed stereo exchange](mixed-stereo-priority.md)
+  covered 256 identities and two export routes.
+- [Thirteen new proposals](upstream-review.md#december-26-local-proposals)
+  are staged for review. All examples were executed on five builds each.
+  Both CCD runs on the combined candidate passed. The full input-order
+  audit reproduced 488,250 rings and 47,988 stereo records. The labelling
+  audit reproduced 315 profiles across 1,528,776 carbon skeletons.
+- 513 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Sixty-four [targeted](mutations.md)
   mutants were caught.
@@ -114,7 +136,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 99 discrepancies remain pending disposition on the unchanged pin.
+  All 103 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -200,9 +222,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1255 explicit public targets, 2,129 measured method or constructor entries,
-  127 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 202 inputs and the resource digest. Verify rejects 17 damaged
+- 1279 explicit public targets, 2,148 measured method or constructor entries,
+  129 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 212 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -33,6 +33,24 @@ claims themselves, including contradictory or missing observations, invalid
 call maps, mislabeled witnesses and open discrepancies. The dummy digest
 produced by the fixture is used only in the rehearsal.
 
+## Grouped behaviors and measurement inputs
+
+For a grouped operation the selected test must be eligible for the same
+behavior on both the operation and its representative. It must call the
+representative. The representative must have direct evidence for that
+behavior and may cite a different eligible test.
+
+For example, the fixture credits `T.edge` for failure of `C.h`. Listing
+`T.edge` as the normal witness for an alias of `C.h` used to pass because
+the test calls `C.h` and another test covers its normal behavior. The
+checker now rejects that combination. Controls also reject chains, cycles
+and moving a required call to another test while preserving suite coverage.
+
+Separate controls exchange whole reports for lines and branches, release
+and replay, or scientific discrepancy evidence and a benchmark. Even when
+all digests are recomputed, each recorded input must match the scope for
+its role. Checking output contents remains a production requirement.
+
 ## Before production use
 
 1. Reconcile unresolved inventory entries, compiled-only declarations,

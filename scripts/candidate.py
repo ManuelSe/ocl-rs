@@ -79,6 +79,15 @@ def expected_outcomes(outstanding):
     require(len(set(outstanding)) == len(outstanding), "duplicate finding")
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    # These four cases independently assert the same positive count semantics.
+    # Only this exact set accompanies io-006. Its paired control must still pass.
+    if "io-006" in outstanding:
+        failures.update({
+            "MolSubstitutionAuditTest.doubleBondAndTwoConstraints",
+            "MolSubstitutionAuditTest.isotopeRecordOrder",
+            "MolSubstitutionAuditTest.neighbourKinds",
+            "MolSubstitutionAuditTest.plainHydrogenAndSix",
+        })
     require(failures <= names & known.keys(), "missing characterization")
     return {key: known[key] if key in failures else "pass" for key in names}
 

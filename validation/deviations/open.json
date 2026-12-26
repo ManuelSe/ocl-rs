@@ -1008,5 +1008,45 @@
     "evidence": "docs/reaction-stereo.md",
     "observed": "A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped.",
     "expected": "Write the two counts in adjacent three-character fields so every declared participant is recovered."
+  },
+  {
+    "id": "io-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolQueryAuditTest.threeRingBonds",
+    "control": "MolQueryAuditTest.ringControls",
+    "evidence": "docs/mol-query.md",
+    "observed": "M RBC 3 in V2000 and RBCNT=3 in V3000 both yield the chain-only mask. Ethane is matched and norbornane is rejected.",
+    "expected": "Match both norbornane bridgeheads and reject both ethane carbons."
+  },
+  {
+    "id": "io-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolQueryAuditTest.permutedLists",
+    "control": "MolQueryAuditTest.listControl",
+    "evidence": "docs/mol-query.md",
+    "observed": "The same two elements in reverse order stop matching. An exclusion of oxygen and carbon can accept a target list containing carbon.",
+    "expected": "Atom list order must be immaterial to set inclusion, exclusion and canonical identity."
+  },
+  {
+    "id": "coordinates-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ProbeScoreAuditTest.roundedProjection",
+    "control": "ProbeScoreAuditTest.projectionControls",
+    "evidence": "docs/probe-scoring.md",
+    "observed": "Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN.",
+    "expected": "Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4."
+  },
+  {
+    "id": "io-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolSubstitutionAuditTest.equalToDrawnCount",
+    "control": "MolSubstitutionAuditTest.neighboursAndReuse",
+    "evidence": "docs/mol-substitution.md",
+    "observed": "SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count.",
+    "expected": "Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen."
   }
 ]
