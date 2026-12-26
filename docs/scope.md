@@ -100,3 +100,20 @@ archive was installed. A second setup reused it without another request.
 The [offline controls](../scripts/test_maven.py) run under verify.
 This covers the Maven binary download in this repository. Dependency
 requests made by Maven itself use its own settings.
+
+## Full JaCoCo comparison on December 26
+
+For the [525-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52003016135)
+the downloaded and local XML agreed across 1,235 class elements and
+116,738 source-line records. The XML includes classes beyond the
+selected dashboard rows. Compare class elements by binary name and
+match source lines by package, file and line number. Compare all four
+covered and missed instruction and branch counts. Session labels and
+timestamps are specific to a run.
+
+As a sensitivity check the [523-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52002247617)
+gave eight different class elements. Adding the two node storage tests
+entered 250 more lines and covered 77 more branches. No line lost an
+instruction or branch hit. The changed lines occurred in PPNode (133),
+MolDistHistViz (96), PPNodeViz (11), ConstantsFlexophoreGenerator (5),
+ArrayUtilsCalc (4) and InteractionAtomTypeCalculator (1).

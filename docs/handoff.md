@@ -164,6 +164,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   correcting two closed labels in the review table. Both standalone
   [flexophore probes](flexophore-clusters.md#reversed-expectations) rejected
   reversed expectations in both directions.
+- The [525-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/52003016135)
+  matched nine reports, three corpus summaries, input order and dispatch targets.
+  All 116,738 [source-line records](scope.md#full-jacoco-comparison-on-december-26)
+  matched. The earlier 523-test run differed in 250 lines.
 - 525 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Sixty-four [targeted](mutations.md)
