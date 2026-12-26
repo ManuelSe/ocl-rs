@@ -179,3 +179,8 @@ declared component dependency. This brings the total to 123 signatures
 across twelve groups. The first sweep covered 39/39 lines and 11/12
 branches. The remaining branch at line 56 returns an already created
 instance. The consuming DistHist class still has uncovered methods.
+
+The [cluster panel](flexophore-clusters.md) now also checks a repeated
+lookup on one thread, reaching 12/12 branches in MDHIndexTables. The
+twelve groups total 758/758 lines and 405/408 branches. No concurrency
+claim follows from that identity check.

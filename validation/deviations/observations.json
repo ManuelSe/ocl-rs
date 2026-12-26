@@ -31,6 +31,7 @@
   "DoubleArrayAuditTest.primitiveIntegers": "java.lang.ArrayStoreException primitiveIntegers:16",
   "FlexibleSearchAuditTest.evaluatorCopyDiscrepancy": "java.lang.NullPointerException evaluatorCopyDiscrepancy:216",
   "FlexibleSearchAuditTest.initialScoreDiscrepancy": "org.opentest4j.AssertionFailedError initialScoreDiscrepancy:147",
+  "FlexophoreClusterTest.lastCluster": "org.opentest4j.AssertionFailedError lastCluster:37",
   "FlexophoreIndexTest.emptyCopy": "java.lang.NullPointerException emptyCopy:16",
   "FormulaAuditTest.deuteriumMass": "org.opentest4j.AssertionFailedError deuteriumMass:172",
   "FormulaAuditTest.formulaEquality": "org.opentest4j.AssertionFailedError formulaEquality:209",

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [104 characterizations](../validation/deviations/open.json) remain
+All [105 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -111,12 +111,14 @@ be reviewed when its result changes.
 | coordinates-001 | Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN. Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4. | [Controls](probe-scoring.md) · local review |
 | io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · local review |
 | flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · local review |
+| flexophore-002 | The last distinct cluster is omitted. Include every distinct membership once. | [Controls](flexophore-clusters.md) · local review |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
 | radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · local review |
+| flexophore-003 | The highest bin starts at 79/80 of the range. Its relative position is documented as 1. | [Controls](flexophore-clusters.md) · local review |
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) merged |
 
 ## Additional upstream check
@@ -499,3 +501,12 @@ build. The combined JAR with SHA-256
 `9bb81d856d24ad5a459c150c50c6d19517d629b286283a7d87fd54bdb21ffa98`
 passed all 518 portable checks. Both the release and snapshot reproduced
 the expected 18 failures and 500 passes.
+
+The [cluster comparison](flexophore-clusters.md) adds one behavioral
+proposal and one comment correction. All fifteen behavioral examples
+reproduced on each of the three unchanged builds. Each passed with
+its isolated change and again with all fifteen changes. The combined
+JAR with SHA-256
+`66b28da19dbbf3f888e86c9e90d25d5c6cfef9aecc3af019bd037d0633a983f0`
+passed 522 portable checks. The two documentation proposals leave the
+respective class files unchanged.

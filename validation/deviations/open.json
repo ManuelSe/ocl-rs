@@ -1058,5 +1058,15 @@
     "evidence": "docs/flexophore-index.md",
     "observed": "Copying a default DistHist or one constructed with zero nodes throws NullPointerException.",
     "expected": "The copy has zero nodes, a separate empty histogram array and the source identifier."
+  },
+  {
+    "id": "flexophore-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexophoreClusterTest.lastCluster",
+    "control": "FlexophoreClusterTest.equivalentCentres",
+    "evidence": "docs/flexophore-clusters.md",
+    "observed": "For 0–1–2 at threshold 4, the group centred at point 2 is missing. Reordering the points changes which group is lost.",
+    "expected": "Include each distinct centre-and-members set once, with the least sum of squared bin indices as the tie breaker between equivalent sets."
   }
 ]

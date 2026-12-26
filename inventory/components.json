@@ -111,6 +111,7 @@
       "EnsembleTest",
       "FingerprintTest",
       "FlexibleSearchAuditTest",
+      "FlexophoreClusterTest",
       "FlexophoreIndexTest",
       "ForceFieldEventsTest",
       "FormatTest",

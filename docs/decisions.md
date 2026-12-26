@@ -579,3 +579,10 @@ the distinction between an initialized empty array and missing storage.
 The null destination on initial copy is tracked separately from
 same-size array reuse. Neither the shared tables nor the source
 histogram should be changed by the comparison.
+
+## 2026-12-26 · Cluster and distance conventions
+
+Group by membership including the centre. Preserve the existing
+minimum score and tie order. A distinct final group needs no subsequent
+comparison. Retain the distance convention of lower bin edges divided
+by the range. The endpoint description is a documentation issue only.

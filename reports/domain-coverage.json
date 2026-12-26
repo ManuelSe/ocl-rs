@@ -828,23 +828,37 @@
         4
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.ClusterNode": {
+      "BRANCH": [
+        10,
+        10
+      ],
+      "LINE": [
+        39,
+        39
+      ],
+      "METHOD": [
+        10,
+        10
+      ]
+    },
     "com.actelion.research.chem.descriptor.flexophore.DistHist": {
       "BRANCH": [
-        4,
+        45,
         54
       ],
       "LINE": [
-        50,
+        121,
         128
       ],
       "METHOD": [
-        15,
+        23,
         24
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables": {
       "BRANCH": [
-        11,
+        12,
         12
       ],
       "LINE": [

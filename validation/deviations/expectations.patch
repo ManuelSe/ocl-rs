@@ -1437,3 +1437,14 @@
 
    @Test void emptyCopy() {
      for (DistHist source : new DistHist[]{new DistHist(), new DistHist(0)}) {
+--- a/FlexophoreClusterTest.java
++++ b/FlexophoreClusterTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreClusterTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static byte[] bin(int index) {
+     byte[] histogram = new byte[80];

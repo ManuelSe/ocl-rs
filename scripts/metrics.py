@@ -274,6 +274,7 @@ read_scope.update(
         "com.actelion.research.chem.SortedStringList",
         "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables",
         "com.actelion.research.chem.descriptor.flexophore.DistHist",
+        "com.actelion.research.chem.descriptor.flexophore.ClusterNode",
         "com.actelion.research.chem.conf.VDWRadii",
         "com.actelion.research.util.IntArrayComparator",
         "com.actelion.research.util.SortedList",
@@ -431,8 +432,9 @@ def check_tests(cases):
             "coordinates-001",
             "io-006",
             "flexophore-001",
+            "flexophore-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 104,
+        and len(deviations) == len(gate["unresolved"]) == 105,
         "review discrepancy registry",
     )
     for d in deviations:
