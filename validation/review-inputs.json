@@ -24,7 +24,7 @@
       "scripts/history.py": "3f30f23f0c87ba18bfbdc77c49cad2a535825c684c3a18bcdae798547e300fff",
       "scripts/labellings.py": "1a249f18eb9bdd68a16a325225ee25fec9dec6d43ff7f64ea729e3f0548db3b5",
       "scripts/maven.py": "6ea2340c3041d7a554b7aeab0176244c73b156b259e4b54b9ec549d5410cb2ae",
-      "scripts/metrics.py": "cf4b73e3492789876cad929b0b717acf2f57d034bf038b145d974171cd94199a",
+      "scripts/metrics.py": "0b86478b279663db2c60024a5805c5a3f8f8a719f708063baa51d27b6f258346",
       "scripts/mutations.py": "c77eedc7657f7ccce3c4c240e4c6902876afb82a984e12db4e7e6599f5038e4e",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
@@ -76,11 +76,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "c70b24156ee2ae80eee7f1915e28817bbac5e79816ce91c688cfa3f992d4a0b7",
-      "inventory/coverage.md": "dea2da28a6df6914a79b07634317346c48d3e86e12df77e32f245ca828b6a457",
-      "inventory/generated.json": "782c4abcf962a52ba3a461f25949176566d5ea992c9d39d30ed22782170b030a",
+      "inventory/components.json": "fe631174ee6375fa4824e173f9c7f9e1dfef2ba6c32b6d879216fa5fda8ce782",
+      "inventory/coverage.md": "a2f28841cf2ca80dc9409fafc5fe5639e201d1e4dcba9de4d31e6b94cf751179",
+      "inventory/generated.json": "e81588fc2b0aab6ddb1514c9f4dffd53a0b17c3587c3727ee1e38bfbcd94c931",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "2f9762f41ddcd07962ccfdca97621be0931fab516377a0cf199ef8df7015f8aa"
+      "inventory/test-api.json": "36dd470d4271232c463661ff473b079f9c01eb238d6ec72199f5084a9040cf09"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -91,9 +91,9 @@
       "validation/datasets/README.md": "60c989bd49760c9586fbec187a69945df599097a523f1c2e2c946e47b4c2f205",
       "validation/datasets/SHA256SUMS": "c8c69fd66afa9f86349b133671c4457b071a5719deeb7b3ba427d43c61964df4",
       "validation/deviations/Challenge.java": "222d9276a9c6299d572771f3351094cf5bd51e095749b3711911ca98a3f75027",
-      "validation/deviations/expectations.patch": "84e371c5aecea526c396145c460d39eb54c75ea59c08e3d58682a7d23baa924f",
-      "validation/deviations/observations.json": "fec018a8493f3c0273aa984c7a060f528f13ab6ef3a53b60c433a3a840c07f96",
-      "validation/deviations/open.json": "24ca49071c1924adc1232a13b30ec16db2cd0f379090057464b42bf2b883ef7c",
+      "validation/deviations/expectations.patch": "7067813e3e11b91d68a46fc9f9aaf53f9327eac4e9d65c64ab3684acb0f5e563",
+      "validation/deviations/observations.json": "622cc95402f82739535c08685c5476a7ae6f87e66c6a0fa5d03e0f0660eed936",
+      "validation/deviations/open.json": "b6a40a0f81ac2b1def062350f3254a25d140e2cefb4fa5a1e41fc9d78b3d71d6",
       "validation/differential/CcdReader.java": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
       "validation/differential/NciValidation.java": "ba23592726130104c6a326c0139bda183feb852308a0def88dd61adbd8594583",
       "validation/differential/README.md": "6297f9b7c72b56b1c6c999a252e6804386be72228f82f86befbcb2603a54a87b",
@@ -106,7 +106,7 @@
       "validation/formats/formate.json": "80355805d05be3672841a871aa82c4020446cf4112c838612da684636a3096f6",
       "validation/formats/formate.mol": "c27e1e01d6464c31a3ebb786868ebd4e2f6ed1a85aae360fa1bad4cba9bcb46b",
       "validation/formats/formate.v3.mol": "3234fd689d5adad4b9f7e88a30ec576542ffb9c2ccae20fef9a5fcf80873b0a8",
-      "validation/gate.json": "b0ba586c752f810bfe9a9428555012257de4e79706488d800941afc3fe19ef34",
+      "validation/gate.json": "71204b3ee717ecb47ae0714708662aab148432c0187639a8c08c7fd7a6a757a5",
       "validation/java/pom.xml": "4d1683a348d074ed1f7e5b8ced8825c40813bf9534655fa3b20a3568ba0739d1",
       "validation/java/src/main/java/Bench.java": "bc595c62660171fcb84c84d924638c7afd04b424b1c5eb98f216aa280eb4d7c9",
       "validation/java/src/main/java/Evidence.java": "3bdeec337705e836ee6a284e4e2a6e0859ea1a633054bc62bba9dc55b32db3e8",
@@ -174,6 +174,7 @@
       "validation/java/src/test/java/MolQueryAuditTest.java": "898463f9df34c67635c4d25a3bb602b46d7ca38dd0412278f3d424df1a11a279",
       "validation/java/src/test/java/MolSubstitutionAuditTest.java": "5f9eb02fe89e62ff93df9aa0cd3f6fca04e3acb7ee81f65d9078bbc7619d6955",
       "validation/java/src/test/java/MolfileParityTest.java": "7e280be1f39803b6ebdc1214c5a9ec0a2e1f66cac45e8c8d5845d11c896f19c5",
+      "validation/java/src/test/java/NodeStorageTest.java": "3ec9fd4d8d8b13a6a980884b3d0da6bd2e43138e88590617a858452a92f08b13",
       "validation/java/src/test/java/NonbondedParameterAuditTest.java": "01f23dea045e8368a3e150817b3e0483edc60553a32995f735412fcdcc6bc1d4",
       "validation/java/src/test/java/OrderedKeysAuditTest.java": "9a2f076ab88dcbcb0ca194bcdffcd97934dc7d7fc6ed98ef6b5a5d12fc345340",
       "validation/java/src/test/java/ParameterTest.java": "6b5d70f63db1978578f31af49d9dfbd14ec58bafd1df9810d469b951bf94d0ab",
@@ -216,6 +217,7 @@
       "validation/regression/ChainCorpus.java": "90acd1ef35f3455b52b6616d4e8de2e62a44e99c274aef9999929a5cd6c97d53",
       "validation/regression/ElementRadii.java": "9788975b0e8a098b4265cdd476b946bc614cbd35c780bbcd4f26bdee09bcf581",
       "validation/regression/FlexophoreGraphs.java": "d0125fe5c63e832f628d75e4c551acfc7d2fd2210ddfd882975ea4cabf812334",
+      "validation/regression/FlexophoreSummaries.java": "ccea0761860c82b92fb3098e9ecdd65c50a87587dc892639a15342c752cb3a0d",
       "validation/regression/HistoryProbe.java": "ddc3579e327acbf3c0b781956496c8ab1df6f4238d73a78804f7bd8a39593894",
       "validation/regression/README.md": "7157efc08e4fe52327f0c601fa45cc78bc814d5650e5ec071e5dbd483b3c93de",
       "validation/regression/Refute.java": "d3aab57bd243d6e715e908ec49760f06e3ca598140cf04e9cafd4118c16cef83",
@@ -233,6 +235,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "1273cb7909118278fdde1873c3482644db6f979d2c5a01acc9f9af2950022ef2",
+  "scope": "9250ed54a10919e2aa533d0a7554a034a378cb15a58ba4d2ef9481ca2d6d5eaf",
   "status": "pending-independent-review"
 }

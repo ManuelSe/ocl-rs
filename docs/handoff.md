@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [105 pinned findings](upstream-review.md),
+the domain matrix. Review the [106 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -141,11 +141,21 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - The [radius replay build](https://github.com/ManuelSe/ocl-rs/actions/runs/52000827757)
   matched all nine reports, three corpus summaries, input order and dispatch targets.
 - [Cluster membership](flexophore-clusters.md) was checked on five builds.
-  The final combined build passed 522 portable checks. The release and
+  The initial combined build passed 522 portable checks. The release and
   upstream snapshot each matched 19 required failures and 503 passes.
   The review app includes fifteen behavioral and two documentation drafts
   from this session. The larger graph sweep remains a development check.
-- 523 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- The [519-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/52001585052)
+  matched nine reports, three corpus summaries, input order and dispatch targets.
+- The [downstream check](flexophore-clusters.md#flexophore-004-and-the-combined-proposal)
+  uncovered a second failure during interaction aggregation. The revised
+  proposal covers both problems, with 5,418 completed summaries and
+  524 passing portable methods across the combined build. The release
+  and snapshot each matched 20 required failures and 504 passes.
+  Interaction lists can change when a new group is included. Both
+  [CCD runs](ccd.md) on the revised candidate parsed 41,857 inputs.
+  Differences were confined to generated planar positions.
+- 525 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Sixty-four [targeted](mutations.md)
   mutants were caught.
@@ -164,7 +174,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 105 discrepancies remain pending disposition on the unchanged pin.
+  All 106 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -250,9 +260,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1311 explicit public targets, 2,184 measured method or constructor entries,
-  133 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 218 inputs and the resource digest. Verify rejects 17 damaged
+- 1323 explicit public targets, 2,214 measured method or constructor entries,
+  136 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 220 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

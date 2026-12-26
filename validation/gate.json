@@ -108,7 +108,8 @@
     "coordinates-001",
     "io-006",
     "flexophore-001",
-    "flexophore-002"
+    "flexophore-002",
+    "flexophore-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

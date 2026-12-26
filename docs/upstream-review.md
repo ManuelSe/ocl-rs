@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [105 characterizations](../validation/deviations/open.json) remain
+All [106 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -112,6 +112,7 @@ be reviewed when its result changes.
 | io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · local review |
 | flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · local review |
 | flexophore-002 | The last distinct cluster is omitted. Include every distinct membership once. | [Controls](flexophore-clusters.md) · local review |
+| flexophore-004 | Adding a new type to a finalized PPNode can exceed its storage. Reserve space before writing. | [Controls](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) · shared with flexophore-002 |
 
 ## Documentation only
 
@@ -510,3 +511,14 @@ JAR with SHA-256
 `66b28da19dbbf3f888e86c9e90d25d5c6cfef9aecc3af019bd037d0633a983f0`
 passed 522 portable checks. The two documentation proposals leave the
 respective class files unchanged.
+
+A [downstream check](flexophore-clusters.md#flexophore-004-and-the-combined-proposal)
+found that the loop change alone exposed an existing write beyond
+the interaction array on additional inputs. The unapproved loop draft
+was replaced with a joint proposal for flexophore-002 and flexophore-004.
+These sixteen behavioral findings are covered by fifteen drafts. Two
+further proposals concern documentation only. The combined JAR with
+SHA-256 `738b66bd332f091f367c630884049693d8d1c51c44045c5e7b8c73fb2ab33bc9`
+passed 524 portable checks. All sixteen examples were reproduced on the
+pin, 2026.12.2 and 4a80692d and corrected on their respective branches
+and the combined build.

@@ -870,6 +870,48 @@
         8
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz": {
+      "BRANCH": [
+        39,
+        352
+      ],
+      "LINE": [
+        96,
+        643
+      ],
+      "METHOD": [
+        13,
+        83
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.PPNode": {
+      "BRANCH": [
+        37,
+        98
+      ],
+      "LINE": [
+        125,
+        254
+      ],
+      "METHOD": [
+        26,
+        44
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.PPNodeViz": {
+      "BRANCH": [
+        0,
+        12
+      ],
+      "LINE": [
+        11,
+        104
+      ],
+      "METHOD": [
+        3,
+        38
+      ]
+    },
     "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator": {
       "BRANCH": [
         30,
@@ -1496,11 +1538,11 @@
         196
       ],
       "LINE": [
-        68,
+        69,
         175
       ],
       "METHOD": [
-        9,
+        10,
         20
       ]
     },

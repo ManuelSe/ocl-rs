@@ -67,6 +67,7 @@
   "MolSubstitutionAuditTest.neighbourKinds": "org.opentest4j.AssertionFailedError neighbourKinds:171",
   "MolSubstitutionAuditTest.plainHydrogenAndSix": "org.opentest4j.AssertionFailedError plainHydrogenAndSix:141",
   "MolfileParityTest.tiedLigands": "java.lang.ArrayIndexOutOfBoundsException tiedLigands:81",
+  "NodeStorageTest.appendAfterRealize": "java.lang.ArrayIndexOutOfBoundsException appendAfterRealize:23",
   "PdbAuditTest.cysteineTemplate": "org.opentest4j.AssertionFailedError cysteinePeptide:447",
   "PdbAuditTest.ligandOnly": "java.util.NoSuchElementException ligandOnly:598",
   "PdbAuditTest.noOxtCompatibility": "org.opentest4j.AssertionFailedError noOxtCompatibility:573",

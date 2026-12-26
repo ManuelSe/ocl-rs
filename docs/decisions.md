@@ -586,3 +586,12 @@ Group by membership including the centre. Preserve the existing
 minimum score and tie order. A distinct final group needs no subsequent
 comparison. Retain the distance convention of lower bin edges divided
 by the range. The endpoint description is a documentation issue only.
+
+## 2026-12-26 · Paired flexophore repair
+
+Keep flexophore-002 and flexophore-004 independently registered. Review
+them together because an isolated loop adjustment exposes 1,496 new
+storage exceptions in the downstream sweep. A pre-write capacity check
+preserves the existing buffer policy for unfinished nodes and leaves
+duplicate increments unchanged. Compare the finalized source as well
+as the returned summary because summarization mutates its input.

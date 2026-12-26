@@ -65,3 +65,50 @@ weights at the endpoints or all counts in one bin. Check the minimum,
 maximum, pair fraction and overall maximum fraction. Empty bin arrays
 carry no physical expectation here. A separate control distinguishes
 direct backing storage from copied pair slices.
+
+## flexophore-004 and the combined proposal
+
+[NodeStorageTest](../validation/java/src/test/java/NodeStorageTest.java)
+exercises a second failure in the summarizer. [PPNode.realize](../upstream/openchemlib/src/main/java/com/actelion/research/chem/descriptor/flexophore/PPNode.java#L219)
+trims the backing array to its used length. Subsequent appends of a new
+interaction type write past the end before the usual capacity check.
+The summarizer calls add on previously finalized nodes. This also
+happens for previously skipped groups if only the loop is fixed.
+
+The proposal for flexophore-002 includes a capacity check before writing
+into a full node. This is one review unit because merging only the loop
+change would expose failures in previously successful summaries. The
+two failures remain separate entries on the pin. Check starting sizes
+0 through 9 by comparing final bytes to one uninterrupted insertion
+sequence. A repeated type increments the count in the same storage.
+
+### Downstream comparison
+
+Run the [summary probe](../validation/regression/FlexophoreSummaries.java)
+in a fresh Java 21 process for each build. Retain stack frames so only
+the identified append failure can be counted as an expected exception.
+
+```sh
+java -XX:-OmitStackTraceInFastThrow -cp .cache/source/target/openchemlib-2026.12.1.jar validation/regression/FlexophoreSummaries.java pin > reports/local/summary-pin.txt
+java -XX:-OmitStackTraceInFastThrow -cp "$FIXED_JAR" validation/regression/FlexophoreSummaries.java corrected > reports/local/summary-fixed.txt
+```
+
+Enumerate labelled graphs of two to four points. Assign bin 4 to
+edges and 8 to nonedges. For every graph assign each point one type
+from 6, 7 or 8. Finalize the descriptor before summarizing. The probe
+records sorted interaction types before and after the call and in the
+returned descriptor. It preserves duplicates within the list of nodes.
+
+| Version | Inputs | Failed appends |
+|---|---:|---:|
+| Pin, release and 4a80692d | 5,418 each | 1,502 |
+| Loop change alone | 5,418 | 2,998 |
+| Storage change alone | 5,418 | 0 |
+| Both changes and combined candidate | 5,418 each | 0 |
+
+The three original outputs matched byte for byte. The storage change
+alone preserved every successful output. Adding the loop change alters
+the returned type lists in 2,487 cases, all with added neighbourhoods.
+The updated review branch and combined build produced identical files.
+This exercise does not check all descriptor fields, validate real
+molecular geometries or endorse the choice of cluster definition.

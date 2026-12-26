@@ -1448,3 +1448,14 @@
 
    private static byte[] bin(int index) {
      byte[] histogram = new byte[80];
+--- a/NodeStorageTest.java
++++ b/NodeStorageTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class NodeStorageTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test void appendAfterRealize() {
+     for (int size = 0; size <= 9; size++) {

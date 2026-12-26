@@ -1,9 +1,10 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
-**Rust CLOSED.** 105 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 106 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Finalized nodes](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) | 5,418 labelled summaries, append and duplicate controls | flexophore-004, real descriptor distributions |
 | [Flexophore clusters](flexophore-clusters.md) | 33,866 graphs and 3,240 pairs of bin bounds | flexophore-002 and documentation in flexophore-003 |
 | [Flexophore indices](flexophore-index.md) | 20,825 point pairs and 41,650 directed lookups | flexophore-001, shared mutable tables |
 | [Radius tables and integer keys](radius-keys.md) | [Replay](../scripts/radii.py) of 118 covalent and 93 van der Waals comparisons, 24,649 array pairs | Six missing independent radii, radii-001 documentation |
@@ -93,11 +94,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 118 differences across
-105 focused regressions and thirteen related methods. All 103 distinct paired
+time with proposed expectations. The pin produced 119 differences across
+106 focused regressions and thirteen related methods. All 104 distinct paired
 controls passed.
 
-The 523 JUnit methods include eight Bootstrap tests. Additional shared data
+The 525 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -116,7 +117,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 184 groups with
+The [component analysis](scope.md#dependency-group-review) found 188 groups with
 at least one measured entry. Thirty-seven have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IntArrayComparator, IsotopeHelper,
@@ -128,16 +129,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1311 of 13,582 public
-declarations, leaving 12,271 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1323 of 13,582 public
+declarations, leaving 12,259 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 133
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 136
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,184 were entered](../reports/reach.json)
-(21.3%), 1311 were explicitly called (12.8%) and 1289 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,214 were entered](../reports/reach.json)
+(21.6%), 1323 were explicitly called (12.9%) and 1301 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -206,6 +207,9 @@ is made from internal execution.
 | ClusterNode | 39 / 39 | 10 / 10 |
 | DistHist | 121 / 128 | 45 / 54 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
+| MolDistHistViz | 96 / 643 | 39 / 352 |
+| PPNode | 125 / 254 | 37 / 98 |
+| PPNodeViz | 11 / 104 | 0 / 12 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
@@ -252,7 +256,7 @@ is made from internal execution.
 | Angle | 39 / 40 | 36 / 45 |
 | Atom | 623 / 668 | 717 / 911 |
 | Torsion | 35 / 37 | 31 / 40 |
-| InteractionAtomTypeCalculator | 68 / 175 | 53 / 196 |
+| InteractionAtomTypeCalculator | 69 / 175 | 53 / 196 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
 | CompoundFileParser | 44 / 57 | 20 / 28 |
 | DWARFileParser | 145 / 374 | 71 / 286 |

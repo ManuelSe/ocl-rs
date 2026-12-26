@@ -1068,5 +1068,15 @@
     "evidence": "docs/flexophore-clusters.md",
     "observed": "For 0–1–2 at threshold 4, the group centred at point 2 is missing. Reordering the points changes which group is lost.",
     "expected": "Include each distinct centre-and-members set once, with the least sum of squared bin indices as the tie breaker between equivalent sets."
+  },
+  {
+    "id": "flexophore-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NodeStorageTest.appendAfterRealize",
+    "control": "NodeStorageTest.duplicateDoesNotGrow",
+    "evidence": "docs/flexophore-clusters.md",
+    "observed": "Adding a distinct interaction to a finalized PPNode throws ArrayIndexOutOfBoundsException during alkane cluster summarization.",
+    "expected": "A newly added type survives another realization with the same bytes as adding both types before the first realization."
   }
 ]

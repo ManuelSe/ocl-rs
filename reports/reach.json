@@ -3,7 +3,7 @@
   "packages": {
     "com.actelion.research.calc": {
       "both": 41,
-      "entered": 55,
+      "entered": 56,
       "explicit": 41,
       "public": 520
     },
@@ -200,9 +200,9 @@
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
-      "both": 28,
-      "entered": 35,
-      "explicit": 28,
+      "both": 40,
+      "entered": 63,
+      "explicit": 40,
       "public": 363
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator": {
@@ -339,7 +339,7 @@
     },
     "com.actelion.research.chem.interactions.statistics": {
       "both": 1,
-      "entered": 9,
+      "entered": 10,
       "explicit": 1,
       "public": 48
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1289,
-    "entered": 2184,
-    "explicit": 1311,
+    "both": 1301,
+    "entered": 2214,
+    "explicit": 1323,
     "public": 10268
   }
 }

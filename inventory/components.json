@@ -138,6 +138,7 @@
       "MolQueryAuditTest",
       "MolSubstitutionAuditTest",
       "MolfileParityTest",
+      "NodeStorageTest",
       "NonbondedParameterAuditTest",
       "OrderedKeysAuditTest",
       "ParameterTest",

@@ -4486,6 +4486,29 @@
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;",
     "com.actelion.research.chem.StereoMolecule#validate()V"
   ],
+  "NodeStorageTest.appendAfterRealize": [
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getNumPPNodes()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#setDistHist(II[B)V",
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz#<init>(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz#addNode(Lcom/actelion/research/chem/descriptor/flexophore/PPNodeViz;)I",
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz#getNode(I)Lcom/actelion/research/chem/descriptor/flexophore/PPNodeViz;",
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz#realize()V",
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz#summarizeAlkaneCluster(Lcom/actelion/research/chem/descriptor/flexophore/MolDistHistViz;I)Lcom/actelion/research/chem/descriptor/flexophore/MolDistHistViz;",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#<init>()V",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#add(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#get()[B",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#getInteractionType(I)I",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#getInteractionTypeCount()I",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#realize()V",
+    "com.actelion.research.chem.descriptor.flexophore.PPNodeViz#<init>()V"
+  ],
+  "NodeStorageTest.duplicateDoesNotGrow": [
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#<init>()V",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#add(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#get()[B",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#getInteractionTypeCount()I",
+    "com.actelion.research.chem.descriptor.flexophore.PPNode#realize()V"
+  ],
   "NonbondedParameterAuditTest.bufferedPotential": [
     "com.actelion.research.chem.Molecule#getAllAtoms()I",
     "com.actelion.research.chem.forcefield.mmff.Tables#newMMFF94(Ljava/lang/String;)Lcom/actelion/research/chem/forcefield/mmff/Tables;",

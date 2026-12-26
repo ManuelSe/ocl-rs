@@ -127,3 +127,9 @@ same report fields apart from its JAR hash. Both runs parsed 41,857
 records. The runs differed in 106 generated layouts. Against the two
 release runs, the four counts in row-major order were 108, 105, 107
 and 104. All differences again reduced to generated X and Y values.
+
+The [combined build with the cluster and storage fixes](../reports/ccd-combined34.json)
+also matched all report fields except the JAR hash. The two candidate
+passes differed in 104 generated layouts. The four release-to-candidate
+counts were 110, 109, 104 and 107. No difference outside generated
+planar positions was detected.
