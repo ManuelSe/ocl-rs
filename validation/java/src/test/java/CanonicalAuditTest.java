@@ -80,4 +80,30 @@ class CanonicalAuditTest {
       assertArrayEquals(new long[] {12, 1}, v.mValue);
     }
   }
+
+  @Test
+  void rankFieldBoundaries() {
+    // Concatenate fields in unbounded arithmetic before splitting into 63-bit words.
+    int differences = 0;
+    for (int first = 1; first <= 63; first++) {
+      var prefix = java.math.BigInteger.ONE.shiftLeft(first).subtract(java.math.BigInteger.ONE);
+      for (int second = 1; second <= 63; second++) {
+        var suffix = java.math.BigInteger.ONE.shiftLeft(second).subtract(java.math.BigInteger.ONE);
+        var whole = prefix.shiftLeft(second).or(suffix);
+        int tail = Math.max(0, first + second - 63);
+        var high = whole.shiftRight(tail);
+        var low = whole.subtract(high.shiftLeft(tail));
+        var packed = new CanonizerBaseValue(2);
+        packed.init(7);
+        packed.add(first, prefix.longValueExact());
+        packed.add(second, suffix.longValueExact());
+        assertEquals(high.longValueExact(), packed.mValue[0]);
+        boolean mismatch = low.longValueExact() != packed.mValue[1];
+        boolean wideSplit = first < 63 && tail >= 32;
+        assertEquals(true && wideSplit, mismatch);
+        if (mismatch) differences++;
+      }
+    }
+    assertEquals(496, differences);
+  }
 }

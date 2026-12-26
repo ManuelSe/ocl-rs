@@ -83,6 +83,7 @@
       "AxialTest",
       "BatchAuditTest",
       "BitVectorAuditTest",
+      "BoundaryAuditTest",
       "BridgeTest",
       "CanonicalAuditTest",
       "CanonicalOrbitTest",

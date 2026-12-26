@@ -1,4 +1,4 @@
-# Java Reference Validation 1.0 · 2026-12-21
+# Java Reference Validation 1.0 · 2026-12-26
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
 the domain matrix. Review the [90 pinned findings](upstream-review.md),
@@ -76,7 +76,12 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - [Conformer sets](conformer-set.md) added two tests. The local combined
   corrections passed 433 portable checks. Both new upstream proposals
   are tracked in the review queue.
-- 434 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- The [434-test build](https://github.com/ManuelSe/ocl-rs/actions/runs/50909563787)
+  matched nine reports, three corpus summaries and dispatch targets.
+  The [boundary review](component-readiness.md) and [rank field check](canonical-audit.md)
+  added seven tests. The [release replay](upstream-review.md#release-replay-on-2026-12-26)
+  passed all 440 portable checks and the CCD development set.
+- 441 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Fifty-nine [targeted](mutations.md)
   mutants were caught.
@@ -91,7 +96,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   [reaction processing](reaction-audit.md), [MMFF and PheSA](model-audit.md)
   and [matrix calculations](matrix-audit.md). All 22 audit tests reproduced
   on both 8b796f0e and 9cb9923f. PRs 197–204 have merged upstream.
-  The local watcher tracks PRs 188–271. At 22:01 UTC at least 61 had merged.
+  All 86 submitted PRs through #273 were merged as of December 26.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
@@ -183,7 +188,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 1149 explicit public targets, 2,038 measured method or constructor entries,
   121 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 188 inputs and the resource digest. Verify rejects 17 damaged
+  binds 189 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

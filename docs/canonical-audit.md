@@ -103,3 +103,13 @@ the patch. On all three builds `new IDCodeParser(false).getCompactMolecule(id)`
 preserved the atom and bond counts, fragment flag and count and value of
 bond constraints in each ordering. These artificial boundary cases do
 not estimate how often such queries occur.
+
+## Rank field boundaries
+
+For all 3,969 ordered pairs of field widths from 1 to 63, pack two
+all-ones fields. An independent arbitrary-precision concatenation gives
+the expected 63-bit words. The pin disagrees on 496 splits where the
+first field leaves space and the second field has at least 32 bits
+left over. All pairs agree on the 2026.12.2 release. This is additional
+evidence for canonical-001. It does not establish how often the defect
+is reached from molecule canonicalization.

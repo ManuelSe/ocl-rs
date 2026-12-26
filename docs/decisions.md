@@ -512,3 +512,11 @@ conformer coordinates with the full decoder. Treat origin, displacement,
 scaling and reversed tree edges as one correction to the same method.
 Check the byte-array record separator independently since its failure
 persists with corrected coordinates.
+
+## 2026-12-26 · Release comparisons and boundary evidence
+
+Keep measurements on a tagged release separate from the pinned observations.
+A merged fix does not approve a changed scientific result. Track additional
+failure sites for the same defect in the correction check without counting
+them as new findings. Record helium's MMFF row key as a compatibility
+observation until its intended value has independent support.

@@ -200,7 +200,7 @@ read_scope.update(
 
 read_scope.update(
     "com.actelion.research.chem.forcefield.mmff." + name
-    for name in ("Electrostatic", "Separation", "SortedPair")
+    for name in ("Electrostatic", "Separation", "SortedPair", "PeriodicTable")
 )
 
 

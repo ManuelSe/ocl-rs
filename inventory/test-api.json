@@ -549,6 +549,47 @@
     "com.actelion.research.util.datamodel.IntVec#getTanimotoDistBitWise([I[I)D",
     "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvBitWise([I[I)D"
   ],
+  "BoundaryAuditTest.boxFacesAndOrder": [
+    "com.actelion.research.chem.Coordinates#<init>()V",
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#compareTo(Lcom/actelion/research/chem/Coordinates;)I",
+    "com.actelion.research.chem.Coordinates#insideBounds([Lcom/actelion/research/chem/Coordinates;)Z"
+  ],
+  "BoundaryAuditTest.differentRankWidths": [
+    "com.actelion.research.chem.CanonizerBaseValue#<init>(I)V",
+    "com.actelion.research.chem.CanonizerBaseValue#add(IJ)V",
+    "com.actelion.research.chem.CanonizerBaseValue#compareTo(Lcom/actelion/research/chem/CanonizerBaseValue;)I",
+    "com.actelion.research.chem.CanonizerBaseValue#init(I)V"
+  ],
+  "BoundaryAuditTest.emptyDescriptorInputs": [
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#<init>()V",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decode([B)[I",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decodeCounts([B)[B",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decodeIntArray([B)[I",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decodeIntArray2D([B)[[I",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decodeLong([B)[J",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#decodePairs([B)[[I",
+    "com.actelion.research.chem.descriptor.DescriptorEncoder#encode([I)[B"
+  ],
+  "BoundaryAuditTest.pairIdentityAndOrdering": [
+    "com.actelion.research.chem.forcefield.mmff.SortedPair#<init>(II)V",
+    "com.actelion.research.chem.forcefield.mmff.SortedPair#compareTo(Lcom/actelion/research/chem/forcefield/mmff/SortedPair;)I",
+    "com.actelion.research.chem.forcefield.mmff.SortedPair#equals(Ljava/lang/Object;)Z",
+    "com.actelion.research.chem.forcefield.mmff.SortedPair#hashCode()I"
+  ],
+  "BoundaryAuditTest.parameterRows": [
+    "com.actelion.research.chem.forcefield.mmff.PeriodicTable#row(I)I",
+    "com.actelion.research.chem.forcefield.mmff.PeriodicTable#rowtm(I)I"
+  ],
+  "BoundaryAuditTest.zeroDirectionSentinel": [
+    "com.actelion.research.chem.Coordinates#<init>()V",
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#dist()D",
+    "com.actelion.research.chem.Coordinates#distance(Lcom/actelion/research/chem/Coordinates;)D",
+    "com.actelion.research.chem.Coordinates#getAngle(Lcom/actelion/research/chem/Coordinates;)D",
+    "com.actelion.research.chem.Coordinates#unit()Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#unitC()Lcom/actelion/research/chem/Coordinates;"
+  ],
   "BridgeTest.unminimizedBridgeheads": [
     "com.actelion.research.chem.Coordinates#distance(Lcom/actelion/research/chem/Coordinates;)D",
     "com.actelion.research.chem.ExtendedMolecule#getAllConnAtoms(I)I",
@@ -583,6 +624,11 @@
     "com.actelion.research.chem.Molecule#setFragment(Z)V",
     "com.actelion.research.chem.StereoMolecule#<init>(II)V",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "CanonicalAuditTest.rankFieldBoundaries": [
+    "com.actelion.research.chem.CanonizerBaseValue#<init>(I)V",
+    "com.actelion.research.chem.CanonizerBaseValue#add(IJ)V",
+    "com.actelion.research.chem.CanonizerBaseValue#init(I)V"
   ],
   "CanonicalAuditTest.shortRemainder": [
     "com.actelion.research.chem.Canonizer#<init>(Lcom/actelion/research/chem/StereoMolecule;I)V",

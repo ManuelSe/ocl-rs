@@ -136,6 +136,18 @@
 +      assertEquals(mask, pack(62, remaining + 1, mask).mValue[1]);
      }
    }
+@@ -101,9 +100,9 @@
+         boolean mismatch = low.longValueExact() != packed.mValue[1];
+         boolean wideSplit = first < 63 && tail >= 32;
+-        assertEquals(true && wideSplit, mismatch);
++        assertEquals(false && wideSplit, mismatch);
+         if (mismatch) differences++;
+       }
+     }
+-    assertEquals(496, differences);
++    assertEquals(0, differences);
+   }
+ }
 --- a/ChiralityAuditTest.java
 +++ b/ChiralityAuditTest.java
 @@ -8,5 +8,5 @@

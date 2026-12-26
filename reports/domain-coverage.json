@@ -128,7 +128,7 @@
     },
     "com.actelion.research.chem.CanonizerBaseValue": {
       "BRANCH": [
-        17,
+        18,
         18
       ],
       "LINE": [
@@ -156,11 +156,11 @@
     },
     "com.actelion.research.chem.Coordinates": {
       "BRANCH": [
-        69,
+        78,
         78
       ],
       "LINE": [
-        183,
+        190,
         190
       ],
       "METHOD": [
@@ -676,11 +676,11 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {
       "BRANCH": [
-        119,
+        125,
         128
       ],
       "LINE": [
-        270,
+        276,
         276
       ],
       "METHOD": [
@@ -1080,6 +1080,20 @@
         4
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.PeriodicTable": {
+      "BRANCH": [
+        36,
+        36
+      ],
+      "LINE": [
+        25,
+        25
+      ],
+      "METHOD": [
+        2,
+        2
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.Search": {
       "BRANCH": [
         34,
@@ -1110,11 +1124,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.SortedPair": {
       "BRANCH": [
-        18,
+        20,
         20
       ],
       "LINE": [
-        20,
+        21,
         21
       ],
       "METHOD": [

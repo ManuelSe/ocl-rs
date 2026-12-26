@@ -7,6 +7,7 @@
   "AxialTest.axialOrDiscrepancy": "org.opentest4j.AssertionFailedError axialOrDiscrepancy:210",
   "BitVectorAuditTest.negativeOffset": "org.opentest4j.AssertionFailedError negativeOffset:20",
   "CanonicalAuditTest.longRemainder": "org.opentest4j.AssertionFailedError longRemainder:51",
+  "CanonicalAuditTest.rankFieldBoundaries": "org.opentest4j.AssertionFailedError rankFieldBoundaries:102",
   "ChiralityAuditTest.twoPairs": "org.opentest4j.AssertionFailedError check:27",
   "CipAuditTest.hydrogenAsChild": "org.opentest4j.AssertionFailedError tetra:25",
   "CipAuditTest.isotopeBeforeConstitution": "org.opentest4j.AssertionFailedError geometry:65",

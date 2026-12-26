@@ -27,10 +27,11 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Eight additional methods exercise consequences of the same findings.
+Nine additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| CanonicalAuditTest.rankFieldBoundaries | Split fields with 32 or more bits left over |
 | CipAuditTest.roundedMassLimit | Explicit unresolved isotope tie after removing the premature mass comparison |
 | PseudoStereoTest.terminalMethylPriority | Isotope comparison on another ligand arrangement |
 | SmilesAuditTest.mappedAlanine | Isotope ordering in mapped SMILES |

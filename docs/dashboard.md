@@ -1,9 +1,10 @@
-# Java Reference Validation 1.0 · 2026-12-21
+# Java Reference Validation 1.0 · 2026-12-26
 
 **Rust CLOSED.** 90 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Boundary review](component-readiness.md) | Seven groups, 3,969 rank width pairs, 625 pair comparisons | Helium convention, independent review |
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Graph overloads](graph-overloads.md) | 15 copy ranges, 32 deletion subsets and 16 virtual cuts | 3D encoding, incomplete edge selections |
 | [Conformer decoding](coordinate-decoding.md) | 144 coordinate comparisons and 1,500 layouts | idcoords-001, canonical order required |
@@ -78,11 +79,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 98 differences across
-90 focused regressions and eight related methods. All 88 distinct paired
+time with proposed expectations. The pin produced 99 differences across
+90 focused regressions and nine related methods. All 88 distinct paired
 controls passed.
 
-The 434 JUnit methods include eight Bootstrap tests. Additional shared data
+The 441 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -135,9 +136,9 @@ is made from internal execution.
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
 | Canonizer | 1987 / 2388 | 1662 / 2220 |
-| CanonizerBaseValue | 35 / 35 | 17 / 18 |
+| CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 243 / 338 | 190 / 306 |
-| Coordinates | 183 / 190 | 69 / 78 |
+| Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1288 / 1911 | 1194 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
@@ -175,7 +176,7 @@ is made from internal execution.
 | TorsionDescriptorHelper | 129 / 192 | 75 / 152 |
 | TorsionDetail | 191 / 242 | 151 / 236 |
 | TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
-| DescriptorEncoder | 270 / 276 | 119 / 128 |
+| DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
 | DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
@@ -204,9 +205,10 @@ is made from internal execution.
 | ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
 | MMFFPositionConstraint | 46 / 48 | 18 / 22 |
+| PeriodicTable | 25 / 25 | 36 / 36 |
 | Search | 36 / 37 | 34 / 38 |
 | Separation | 22 / 22 | 16 / 16 |
-| SortedPair | 20 / 21 | 18 / 20 |
+| SortedPair | 21 / 21 | 20 / 20 |
 | TorsionAngle | 79 / 81 | 31 / 34 |
 | VanDerWaals | 83 / 84 | 31 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
