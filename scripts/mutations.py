@@ -72,7 +72,7 @@ def test():
         states.science([case], observe(java("StateTrace")), checks)
         with tempfile.TemporaryDirectory() as tmp:
             original = (
-                up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
+                source_path(owner)
             )
             source = Path(tmp) / original.name
             text = original.read_text()
@@ -534,7 +534,57 @@ def domain_specs():
             "coordinateEncodings",
             "assertEquals(!absolute, standard.equals(can.getEncodedCoordinates(absolute, shifted)));",
         ),
+        (
+            "ExtendedMolecule",
+            "meanDistance[startAtom] /= highest;",
+            "meanDistance[startAtom] /= Math.max(1, highest);",
+            "TraversalAuditTest",
+            "shortestPaths",
+            "assertTrue(Float.isNaN(averages[i]));",
+        ),
+        (
+            "ExtendedMolecule",
+            "(!markedAtomsOnly || isMarkedAtom(candidate))",
+            "true",
+            "TraversalAuditTest",
+            "markedFragments",
+            "assertArrayEquals(expected, actual);",
+        ),
+        (
+            "SortedStringList",
+            "if (comparison == 0)\n\t\t\t\treturn -1;",
+            "if (comparison == 0)\n\t\t\t\treturn index;",
+            "OrderedKeysAuditTest",
+            "everyGapAndBothSidesOfPowersOfTwo",
+            "assertEquals(-1, labels.addString(label));",
+        ),
+        (
+            "com.actelion.research.util.SortedList",
+            "return (index < 0) ? -(index+1) : index+1;",
+            "return (index < 0) ? -(index+1) : index;",
+            "OrderedKeysAuditTest",
+            "everyGapAndBothSidesOfPowersOfTwo",
+            "assertEquals(found ? rank + 1 : rank, numbers.getIndexAboveEqual(key));",
+        ),
+        (
+            "com.actelion.research.calc.classification.PrecisionAndRecall",
+            "return truePositive/(double)(truePositive+falseNegative);",
+            "return truePositive/(double)(truePositive+falsePositive);",
+            "ClassificationAuditTest",
+            "shortBinaryTables",
+            "assertEquals(tp == 0 ? 0 : tp / (double)(tp + fn), m.calculateRecall());",
+        ),
     ]
+
+
+def qualified_owner(owner):
+    if owner.startswith("com.actelion.research."):
+        return owner
+    return "com.actelion.research.chem." + owner.replace("/", ".")
+
+
+def source_path(owner):
+    return up / "src/main/java" / (qualified_owner(owner).replace(".", "/") + ".java")
 
 
 def domains():
@@ -558,7 +608,7 @@ def domains():
 def domain_mutant(cp, owner, old, new, suite, method, assertion):
     test_id = suite + "." + method
     line = assertion_line(suite, assertion)
-    base = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
+    base = source_path(owner)
     src = base.read_text()
     require(
         src.count(old) == 1 and old != new, "mutation precondition " + owner
@@ -566,7 +616,7 @@ def domain_mutant(cp, owner, old, new, suite, method, assertion):
     with tempfile.TemporaryDirectory() as tmp:
         mutant = Path(tmp) / base.name
         mutant.write_text(src.replace(old, new))
-        args = ["Witness", test_id, suite, str(line)]
+        args = ["Witness", owner + ":" + test_id, suite, str(line)]
         run(
             "java",
             "-ea",
@@ -623,9 +673,9 @@ def compile_witnesses(changes, build):
     witness = Path(build) / "Witness.java"
     calls = []
     for owner, _, _, suite, method, _ in changes:
-        cls = "com.actelion.research.chem." + owner.replace("/", ".")
+        cls = qualified_owner(owner)
         calls.append(
-            f'case "{suite}.{method}": verifyOrigin({cls}.class, args[3]); '
+            f'case "{owner}:{suite}.{method}": verifyOrigin({cls}.class, args[3]); '
             f"new {suite}().{method}(); break;"
         )
     witness.write_text(

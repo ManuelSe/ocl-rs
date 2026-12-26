@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1663,
+        1669,
         2220
       ],
       "LINE": [
-        1987,
+        1990,
         2388
       ],
       "METHOD": [
@@ -170,7 +170,7 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        190,
+        192,
         306
       ],
       "LINE": [
@@ -292,11 +292,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        582,
+        597,
         1417
       ],
       "LINE": [
-        861,
+        873,
         1667
       ],
       "METHOD": [
@@ -334,11 +334,11 @@
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        130,
+        144,
         291
       ],
       "LINE": [
-        180,
+        194,
         360
       ],
       "METHOD": [
@@ -348,11 +348,11 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        254,
+        259,
         586
       ],
       "LINE": [
-        457,
+        465,
         793
       ],
       "METHOD": [
@@ -362,29 +362,29 @@
     },
     "com.actelion.research.chem.MolfileV3Creator": {
       "BRANCH": [
-        139,
+        146,
         259
       ],
       "LINE": [
-        201,
+        212,
         315
       ],
       "METHOD": [
-        7,
+        9,
         14
       ]
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        288,
+        296,
         400
       ],
       "LINE": [
-        345,
+        351,
         435
       ],
       "METHOD": [
-        30,
+        31,
         37
       ]
     },
@@ -460,11 +460,11 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        137,
+        139,
         230
       ],
       "LINE": [
-        180,
+        184,
         238
       ],
       "METHOD": [
@@ -1066,6 +1066,20 @@
         14
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.AngleBend": {
+      "BRANCH": [
+        19,
+        22
+      ],
+      "LINE": [
+        55,
+        57
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.Electrostatic": {
       "BRANCH": [
         33,
@@ -1120,6 +1134,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.OutOfPlane": {
+      "BRANCH": [
+        65,
+        66
+      ],
+      "LINE": [
+        72,
+        72
+      ],
+      "METHOD": [
+        9,
+        9
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.PeriodicTable": {
@@ -1218,6 +1246,20 @@
       "METHOD": [
         24,
         24
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.table.Angle": {
+      "BRANCH": [
+        29,
+        48
+      ],
+      "LINE": [
+        76,
+        92
+      ],
+      "METHOD": [
+        10,
+        10
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.table.Atom": {
@@ -1326,6 +1368,20 @@
         10
       ]
     },
+    "com.actelion.research.chem.forcefield.mmff.type.Angle": {
+      "BRANCH": [
+        36,
+        45
+      ],
+      "LINE": [
+        39,
+        40
+      ],
+      "METHOD": [
+        3,
+        4
+      ]
+    },
     "com.actelion.research.chem.forcefield.mmff.type.Torsion": {
       "BRANCH": [
         31,
@@ -1426,21 +1482,21 @@
     },
     "com.actelion.research.chem.io.RXNFileCreator": {
       "BRANCH": [
-        8,
+        9,
         12
       ],
       "LINE": [
-        30,
+        32,
         36
       ],
       "METHOD": [
-        5,
+        6,
         6
       ]
     },
     "com.actelion.research.chem.io.RXNFileParser": {
       "BRANCH": [
-        56,
+        58,
         70
       ],
       "LINE": [
@@ -1454,15 +1510,15 @@
     },
     "com.actelion.research.chem.io.RXNFileV3Creator": {
       "BRANCH": [
-        12,
+        13,
         18
       ],
       "LINE": [
-        40,
+        42,
         46
       ],
       "METHOD": [
-        5,
+        6,
         6
       ]
     },

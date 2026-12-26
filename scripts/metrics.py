@@ -278,6 +278,12 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in "forcefield.mmff.table.Angle forcefield.mmff.type.Angle forcefield.mmff.OutOfPlane forcefield.mmff.AngleBend".split()
+)
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src")))
     if api is None:
@@ -408,8 +414,10 @@ def check_tests(cases):
             "doublearray-004",
             "graph-003",
             "graph-004",
+            "molfile-002",
+            "rxn-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 97,
+        and len(deviations) == len(gate["unresolved"]) == 99,
         "review discrepancy registry",
     )
     for d in deviations:

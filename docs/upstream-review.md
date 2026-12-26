@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [97 characterizations](../validation/deviations/open.json) remain
+All [99 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -104,6 +104,8 @@ be reviewed when its result changes.
 | doublearray-004 | When the source and destination are the same nonempty DoubleArray with spare capacity, the loop keeps extending its own bound. Append the original values once and return the last index. | [Controls](statistics-audit.md) · local review |
 | graph-003 | Copying the first endpoint of a metal-ligand bond in isolation adds a self-loop, a link to an unrelated atom or an invalid endpoint. Only bonds between two copied atoms belong to the fragment. | [Controls](traversal.md) · local review |
 | graph-004 | Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked. Return the size and membership of the component containing the requested root on every call. | [Controls](traversal.md) · local review |
+| molfile-002 | A pair of stereocentres with known relative configuration is split into two independent racemic centres on writing and reading a V2000 molfile. Retain wedges for the largest AND group, as specified in the writer comment. | [Controls](reaction-stereo.md) · local review |
+| rxn-002 | A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped. Write the two counts in adjacent three-character fields so every declared participant is recovered. | [Controls](reaction-stereo.md) · local review |
 
 ## Documentation only
 

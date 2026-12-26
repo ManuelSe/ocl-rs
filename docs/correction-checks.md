@@ -68,3 +68,36 @@ differences. The command does not update the pin, approved references,
 or receipts from verification. The comparison checks behavior within the
 tested examples. A candidate passing all these assertions can still have
 unrelated regressions.
+
+## Checking a release that contains only some fixes
+
+Use [candidate.py](../scripts/candidate.py) after verification has finished
+and the test classes are stable. Supply a clean, separate OpenChemLib
+checkout with one freshly built Maven JAR in its target directory.
+Record the checkout revision, build command and JAR hash together. The
+script checks the checkout identity and file stability. It cannot attest
+that an arbitrary pre-existing JAR was built from the named source.
+
+For the test revision with 490 JUnit methods, the following release check
+requires nine specific failures among 489 portable methods.
+
+```sh
+.cache/venv/bin/python scripts/candidate.py "$OCL_RELEASE" \
+    --outstanding correlation-001 \
+    --outstanding doublearray-001 --outstanding doublearray-002 \
+    --outstanding doublearray-003 --outstanding doublearray-004 \
+    --outstanding graph-003 --outstanding graph-004 \
+    --outstanding molfile-002 --outstanding rxn-002
+```
+
+Use no outstanding IDs for a build expected to pass every proposed
+correction. A named finding must fail at its recorded site. An unexpected
+pass, a different failure, a missing or additional method, or a failing
+control stops the comparison. No wildcard or blanket allowance for other
+tests is provided. The pin-specific JAR origin test is omitted.
+
+The pilot runner is compiled in a temporary directory with the candidate
+version and commit. The expected envelope label is changed only in memory.
+All 36 response payloads, independent facts and 52 state traces are checked.
+The reference files and approval state are never written. Avoid concurrent
+Maven cleans while the candidate comparison is using compiled test classes.

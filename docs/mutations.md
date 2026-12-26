@@ -204,3 +204,19 @@ run using the same compiled classes in a separate directory and the
 four-worker project check. Both used the validation module as the JVM
 working directory to resolve relative fixtures. Values 0, 9 and a
 non-integer worker setting were rejected.
+
+## December 26 extension
+
+Five more edits are in the automated trial. Replace zero peers by one in
+the mean distance denominator, visit an unmarked neighbor, return a
+nonnegative duplicate index, omit the increment on a strict upper bound,
+or substitute false positives for false negatives in recall. The last
+two targets lie outside the chemistry package. Their fully qualified
+class names are shared by source lookup, loaded-class checks and report
+classification. The generated witness dispatch includes the owner so the
+same ordered-key sweep can test two different classes.
+
+The 58 domain observations matched byte for byte with one and four
+workers. There are six additional graph mutations in the trace runner.
+These counts describe selected edits. The suite does not measure a
+repository-wide mutation rate.

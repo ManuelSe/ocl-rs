@@ -529,3 +529,12 @@ no slot. Document the compatibility risk for callers using existing
 marks as barriers. For mutable numeric arrays, test logical size
 separately from capacity. Stop a self-append reproducer at its first
 attempt to read newly appended data so that failure stays bounded.
+
+## 2026-12-26 · Candidate checks and V2000 semantics
+
+Require explicit IDs and exact recorded failure sites for any remaining
+candidate regressions. Treat an unexpected improvement as a reason to
+inspect the evidence. Keep approved observations and the pin unchanged.
+For V2000 examine the actual connection tables even when an embedded OCL
+code would recover a richer reaction. When retaining one relative stereo
+group, preserve the original first group on a tie for largest.

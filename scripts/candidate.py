@@ -1,0 +1,121 @@
+"""Compare a separately built OpenChemLib checkout without updating the pin."""
+
+import argparse
+import os
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import challenge
+import checks
+import states
+from common import (
+    Path, dump, jar, java, loads, lock, output, pilot, read, require, run, sha,
+)
+
+
+def identity(checkout, library):
+    def git(*args):
+        return output("git", "-C", checkout, *args)
+
+    require(Path(git("rev-parse", "--show-toplevel")) == checkout, "checkout root")
+    require(not git("status", "--porcelain"), "dirty candidate checkout")
+    with ZipFile(library) as archive:
+        props = archive.read(
+            "META-INF/maven/com.actelion.research/openchemlib/pom.properties"
+        ).decode().splitlines()
+    versions = [v.split("=", 1)[1] for v in props if v.startswith("version=")]
+    require(len(versions) == 1, "ambiguous candidate version")
+    version = versions[0]
+    require(library.name == "openchemlib-" + version + ".jar", "candidate filename")
+    return dict(version=version, sha=git("rev-parse", "HEAD"))
+
+
+def compare_graphs(library, reference, scratch):
+    # The runner normally reports the pin in every envelope. Build an isolated
+    # copy with the checkout identity. The pin-specific schema remains intact.
+    source = (pilot / "src/main/java/Runner.java").read_text()
+    for key in ("version", "sha"):
+        literal = '"' + lock[key] + '"'
+        require(source.count(literal) == 1, "ambiguous runner identity")
+        source = source.replace(literal, dump(reference[key]))
+    runner = scratch / "Runner.java"
+    runner.write_text(source)
+    command = java("Runner")
+    i = command.index("-cp") + 1
+    deps = command[i].split(os.pathsep)
+    require(Path(deps[1]).resolve() == jar.resolve(), "unexpected classpath")
+    command[i] = os.pathsep.join([str(scratch), str(library), deps[0], *deps[2:]])
+    run(
+        "javac", "-proc:none", "-cp", command[i], "-d", scratch, runner,
+        pilot / "src/main/java/StateTrace.java", timeout=60,
+    )
+    rows = [case["request"] for case in read(checks.spec)]
+    expected = read(checks.baseline)
+    checks.validate(rows, expected)
+    # Compare the serialized results, changing only the expected build label.
+    # Version and nested batch operations would require separate handling.
+    for row in expected:
+        require(row["op"] in {"inspect", "decode", "idcode"}, "pilot op")
+    payload = "".join(dump(row) + "\n" for row in rows)
+    raw = output(*command, input=payload, timeout=60)
+    results = [loads(line) for line in raw.splitlines()]
+    checks.science(results, read(checks.facts))
+    for a, b in zip(expected, results, strict=True):
+        require(dump(dict(a, reference=reference)) == dump(b), "pilot drift " + a["id"])
+    print(len(results), "pilot observations matched")
+    command[-1] = "StateTrace"
+    states.capture(scratch, command)
+
+    def traces(p):
+        return [loads(line) for line in p.read_text().splitlines()]
+
+    states.compare(traces(states.baseline), traces(scratch / "states.jsonl"))
+
+
+def expected_outcomes(outstanding):
+    issues = {item["id"]: item["test"] for item in read(challenge.folder / "open.json")}
+    known = read(challenge.folder / "observations.json")
+    names = challenge.methods() - {"PilotTest.origin"}
+    require(len(set(outstanding)) == len(outstanding), "duplicate finding")
+    require(set(outstanding) <= issues.keys(), "unknown finding")
+    failures = {issues[name] for name in outstanding}
+    require(failures <= names & known.keys(), "missing characterization")
+    return {key: known[key] if key in failures else "pass" for key in names}
+
+
+def compare_tests(expected, actual):
+    missing = sorted(expected.keys() - actual.keys())
+    extra = sorted(actual.keys() - expected.keys())
+    changed = sorted(k for k in expected.keys() & actual.keys() if expected[k] != actual[k])
+    require(
+        not missing and not extra and not changed,
+        f"candidate drift {missing=} {extra=} {changed=}",
+    )
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("checkout", type=Path, help="clean checkout after a fresh Maven build")
+    parser.add_argument(
+        "--outstanding", action="append", default=[], metavar="ID",
+        help="require this focused regression to reproduce the exact pinned failure",
+    )
+    args = parser.parse_args()
+    checkout = args.checkout.resolve()
+    libraries = list((checkout / "target").glob("openchemlib-*.jar"))
+    require(len(libraries) == 1, "expected one freshly built candidate JAR")
+    library = libraries[0]
+    require(library.resolve() != jar.resolve(), "candidate must be a separate build")
+    reference = identity(checkout, library)
+    before = sha(library)
+    print(reference, before)
+    expected = expected_outcomes(args.outstanding)
+    with TemporaryDirectory() as tmp:
+        compare_graphs(library, reference, Path(tmp))
+    compare_tests(expected, challenge.execute(library))
+    require(identity(checkout, library) == reference and sha(library) == before, "candidate changed")
+    print(len(expected), "portable outcomes matched. Required failures", sorted(args.outstanding))
+
+
+if __name__ == "__main__":
+    main()

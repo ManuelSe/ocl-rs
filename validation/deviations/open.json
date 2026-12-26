@@ -988,5 +988,25 @@
     "evidence": "docs/traversal.md",
     "observed": "Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked.",
     "expected": "Return the size and membership of the component containing the requested root on every call."
+  },
+  {
+    "id": "molfile-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RacemicGroupAuditTest.largestGroup",
+    "control": "RacemicGroupAuditTest.groupControls",
+    "evidence": "docs/reaction-stereo.md",
+    "observed": "A pair of stereocentres with known relative configuration is split into two independent racemic centres on writing and reading a V2000 molfile.",
+    "expected": "Retain wedges for the largest AND group, as specified in the writer comment."
+  },
+  {
+    "id": "rxn-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionCountAuditTest.decimalBoundaries",
+    "control": "ReactionCountAuditTest.countControls",
+    "evidence": "docs/reaction-stereo.md",
+    "observed": "A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped.",
+    "expected": "Write the two counts in adjacent three-character fields so every declared participant is recovered."
   }
 ]

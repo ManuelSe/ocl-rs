@@ -318,6 +318,36 @@
       "mutated": "86adcd42fbb97fe6005a2a3c48668139a88c37dec79cdd9b27f27e25d3ef2355",
       "owner": "Canonizer",
       "test": "GraphOverloadTest.coordinateEncodings"
+    },
+    {
+      "assertion": "assertTrue(Float.isNaN(averages[i]));",
+      "mutated": "c6344b6afc53fec2282c6451a2ae31c221f477f3efb3a2ca4f00002b6bad1e43",
+      "owner": "ExtendedMolecule",
+      "test": "TraversalAuditTest.shortestPaths"
+    },
+    {
+      "assertion": "assertArrayEquals(expected, actual);",
+      "mutated": "d3adbbccff269f7eeb093d4f63c1cfa2f08410f710d1be9da74e18520ef2b9c3",
+      "owner": "ExtendedMolecule",
+      "test": "TraversalAuditTest.markedFragments"
+    },
+    {
+      "assertion": "assertEquals(-1, labels.addString(label));",
+      "mutated": "5607ae8316fd3e24369772154a24c496e3735dce1d6f10142c855f2a931b9821",
+      "owner": "SortedStringList",
+      "test": "OrderedKeysAuditTest.everyGapAndBothSidesOfPowersOfTwo"
+    },
+    {
+      "assertion": "assertEquals(found ? rank + 1 : rank, numbers.getIndexAboveEqual(key));",
+      "mutated": "657c2e2002c491885ca2c82ddefa27689861c8fa68c061a920b9c757e6cfbd06",
+      "owner": "com.actelion.research.util.SortedList",
+      "test": "OrderedKeysAuditTest.everyGapAndBothSidesOfPowersOfTwo"
+    },
+    {
+      "assertion": "assertEquals(tp == 0 ? 0 : tp / (double)(tp + fn), m.calculateRecall());",
+      "mutated": "ebaed5c1f7c5689e3eff78216b7d51d687e7a3aa83ca0fa856fbffa039939633",
+      "owner": "com.actelion.research.calc.classification.PrecisionAndRecall",
+      "test": "ClassificationAuditTest.shortBinaryTables"
     }
   ]
 }

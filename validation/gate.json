@@ -100,7 +100,9 @@
     "doublearray-003",
     "doublearray-004",
     "graph-003",
-    "graph-004"
+    "graph-004",
+    "molfile-002",
+    "rxn-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

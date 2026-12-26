@@ -5,7 +5,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from collections import Counter
 from copy import deepcopy
-from common import up, jar, local, lock, read, require, sha, write
+from common import jar, local, lock, read, require, sha, write
 import review
 import scope
 
@@ -88,10 +88,10 @@ def controls(stages):
 
 
 def validate_mutants(graph, domain):
-    from mutations import changes, domain_specs
+    from mutations import changes, domain_specs, source_path
 
     def changed(owner, before, after):
-        source = up / "src/main/java/com/actelion/research/chem" / (owner + ".java")
+        source = source_path(owner)
         content = source.read_text()
         require(
             before != after and content.count(before) == 1, "mutant source " + owner
@@ -167,13 +167,15 @@ def collect():
         require(rows and len({r[field] for r in rows}) == len(rows), "duplicate mutant")
     validate_mutants(graph, mutations)
     replay_coverage()
+    from mutations import qualified_owner
+
     groups = Counter()
     for row in mutations:
         require(row["test"] in suite["passed"], "unexecuted mutation witness")
-        owner = scope.chem + row["owner"].replace("/", ".")
+        owner = qualified_owner(row["owner"])
         groups[scope.domain(owner)] += 1
     # These six have state-trace witnesses. Keep their own record format.
-    require(len(graph) == 6 and len(mutations) == 53, "unexpected mutation inventory")
+    require(len(graph) == 6 and len(mutations) == 58, "unexpected mutation inventory")
     require(binding() == bound, "changed during collection")
     check(stages, {name: read(path(name)) for name in outputs})
     check(stages, {name: receipt(name, bound) for name in outputs})
