@@ -200,9 +200,9 @@
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 17,
+      "entered": 17,
+      "explicit": 17,
       "public": 363
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1261,
-    "entered": 2149,
-    "explicit": 1283,
+    "both": 1278,
+    "entered": 2166,
+    "explicit": 1300,
     "public": 10268
   }
 }

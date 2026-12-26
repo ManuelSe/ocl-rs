@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-26
 
-All [103 characterizations](../validation/deviations/open.json) remain
+All [104 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -110,6 +110,7 @@ be reviewed when its result changes.
 | io-005 | The same two elements in reverse order stop matching. An exclusion of oxygen and carbon can accept a target list containing carbon. Atom list order must be immaterial to set inclusion, exclusion and canonical identity. | [Controls](mol-query.md) · local review |
 | coordinates-001 | Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN. Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4. | [Controls](probe-scoring.md) · local review |
 | io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · local review |
+| flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · local review |
 
 ## Documentation only
 
@@ -490,3 +491,11 @@ Both [CCD passes](../reports/ccd-combined29.json) matched the development
 expectations on 41,857 inputs. Compared with the corresponding release
 passes, changes affected 109 and 103 records respectively, exclusively
 x and y coordinates of generated layouts. No reserved case was evaluated.
+
+The subsequent [empty histogram copy](flexophore-index.md) raised the
+local set to fourteen behavioral proposals. All fourteen examples were
+rerun on the pin, release, snapshot, individual changes and combined
+build. The combined JAR with SHA-256
+`9bb81d856d24ad5a459c150c50c6d19517d629b286283a7d87fd54bdb21ffa98`
+passed all 518 portable checks. Both the release and snapshot reproduced
+the expected 18 failures and 500 passes.

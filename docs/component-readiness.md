@@ -1,6 +1,6 @@
 # Independent review queue for Java components
 
-See the [extended queue](#extended-review-queue-at-4c8a7d9) for all eleven groups.
+See the [extended queue](#extended-review-queue-at-4c8a7d9) for the first eleven groups and [MDHIndexTables](#flexophore-index-tables) for the twelfth.
 
 ## Initial seven groups
 
@@ -171,3 +171,11 @@ and their missing branch counters in the pinned JaCoCo XML.
 Retain all three in the denominator. The first warrants a concurrency
 review. The other two would require changing constants or bypassing the
 public call path on the pin. None of the eleven groups is approved.
+
+## Flexophore index tables
+
+[MDHIndexTables](flexophore-index.md) adds three calls without a
+declared component dependency. This brings the total to 123 signatures
+across twelve groups. The first sweep covered 39/39 lines and 11/12
+branches. The remaining branch at line 56 returns an already created
+instance. The consuming DistHist class still has uncovered methods.

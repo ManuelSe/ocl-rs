@@ -828,6 +828,34 @@
         4
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.DistHist": {
+      "BRANCH": [
+        4,
+        54
+      ],
+      "LINE": [
+        50,
+        128
+      ],
+      "METHOD": [
+        15,
+        24
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables": {
+      "BRANCH": [
+        11,
+        12
+      ],
+      "LINE": [
+        39,
+        39
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
     "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator": {
       "BRANCH": [
         30,

@@ -1048,5 +1048,15 @@
     "evidence": "docs/mol-substitution.md",
     "observed": "SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count.",
     "expected": "Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen."
+  },
+  {
+    "id": "flexophore-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexophoreIndexTest.emptyCopy",
+    "control": "FlexophoreIndexTest.copyStorage",
+    "evidence": "docs/flexophore-index.md",
+    "observed": "Copying a default DistHist or one constructed with zero nodes throws NullPointerException.",
+    "expected": "The copy has zero nodes, a separate empty histogram array and the source identifier."
   }
 ]

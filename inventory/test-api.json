@@ -2359,6 +2359,38 @@
     "com.actelion.research.chem.phesaflex.FlexibleShapeAlignment#getSettings()Lcom/actelion/research/chem/alignment3d/PheSAAlignmentOptimizer$PheSASetting;",
     "com.actelion.research.chem.phesaflex.FlexibleShapeAlignment#restrainedRelaxation(Lcom/actelion/research/chem/StereoMolecule;D)V"
   ],
+  "FlexophoreIndexTest.completeGraphs": [
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getBonds()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getDistHist(II)[B",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getDistHist(II[B)[B",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getDistHists()[B",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getIndex(III)I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getIndexPosStartForDistHist(II)I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#setDistHist(II[B)V",
+    "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables#getAtomPairsBondsTable(I)[[I",
+    "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables#getConnectionTable(I)[[I",
+    "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables#getInstance()Lcom/actelion/research/chem/descriptor/flexophore/MDHIndexTables;"
+  ],
+  "FlexophoreIndexTest.copyStorage": [
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>()V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>(Lcom/actelion/research/chem/descriptor/flexophore/DistHist;)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#copy(Lcom/actelion/research/chem/descriptor/flexophore/DistHist;)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getDistHists()[B",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getIdentifier()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getNumPPNodes()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#setIdentifier(I)V"
+  ],
+  "FlexophoreIndexTest.emptyCopy": [
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>()V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>(I)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#<init>(Lcom/actelion/research/chem/descriptor/flexophore/DistHist;)V",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getDistHists()[B",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getIdentifier()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#getNumPPNodes()I",
+    "com.actelion.research.chem.descriptor.flexophore.DistHist#setIdentifier(I)V"
+  ],
   "ForceFieldEventsTest.interruptLeavesMoleculeUntouched": [
     "com.actelion.research.chem.Molecule#addAtom(I)I",
     "com.actelion.research.chem.Molecule#getAtomX(I)D",

@@ -570,3 +570,12 @@ covalent column agrees with the maximum available over bond orders for
 every element. Treat the single-bond description as a documentation
 issue, with no new numerical exception. Record the differences between
 independent van der Waals compilations separately.
+
+## 2026-12-26 · Flexophore storage
+
+Count pairs by the number of edges removed from a complete graph.
+Check labelled bins independently of histogram generation. Preserve
+the distinction between an initialized empty array and missing storage.
+The null destination on initial copy is tracked separately from
+same-size array reuse. Neither the shared tables nor the source
+histogram should be changed by the comparison.

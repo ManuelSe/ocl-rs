@@ -1,9 +1,10 @@
 # Java Reference Validation 1.0 · 2026-12-26
 
-**Rust CLOSED.** 103 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 104 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Flexophore indices](flexophore-index.md) | 20,825 point pairs and 41,650 directed lookups | flexophore-001, shared mutable tables |
 | [Radius tables and integer keys](radius-keys.md) | [Replay](../scripts/radii.py) of 118 covalent and 93 van der Waals comparisons, 24,649 array pairs | Six missing independent radii, radii-001 documentation |
 | [Conformer transitions](return-transitions.md) | 8,192 paired seeds, 98,304 return slots twice, 56 effects | Two compounds, no equilibrium inference |
 | [Substitution counts](mol-substitution.md) | V2000 and V3000, isotope record order and explicit hydrogen | io-006, counts above the drawn degree |
@@ -16,7 +17,7 @@
 | [Fragment traversal](traversal.md) | 1,099 graphs, 186,624 path exclusions, 32,768 marker sets | graph-003 and graph-004, short hydrogen masks |
 | [Numeric arrays and statistics](statistics-audit.md) | 6,561 binary tables and 65,536 four-row pairs per coefficient | correlation-001, doublearray-001 to doublearray-004 |
 | [Ordered lists](ordered-keys.md) | 8,646 rank checks per class | Comparator consistency and mutable keys |
-| [Boundary review](component-readiness.md) | Eleven groups, 120 callables, 393 of 396 branches | Helium convention, independent review |
+| [Boundary review](component-readiness.md) | Twelve groups, 123 callables, 404 of 408 branches | Helium convention, independent review |
 | [Graph and mutation](graph.md) | 13 tests, 256 chain states, 255 edits, fresh comparisons | graph-001 and graph-002, other setters and overloads |
 | [Graph overloads](graph-overloads.md) | 15 copy ranges, 32 deletion subsets and 16 virtual cuts | 3D encoding, incomplete edge selections |
 | [Conformer decoding](coordinate-decoding.md) | 144 coordinate comparisons and 1,500 layouts | idcoords-001, canonical order required |
@@ -91,11 +92,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 116 differences across
-103 focused regressions and thirteen related methods. All 101 distinct paired
+time with proposed expectations. The pin produced 117 differences across
+104 focused regressions and thirteen related methods. All 102 distinct paired
 controls passed.
 
-The 516 JUnit methods include eight Bootstrap tests. Additional shared data
+The 519 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -114,11 +115,11 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 182 groups with
-at least one measured entry. Thirty-six have explicit calls and measured entries
+The [component analysis](scope.md#dependency-group-review) found 184 groups with
+at least one measured entry. Thirty-seven have explicit calls and measured entries
 for every public callable. Eleven have no public callable declarations.
 CanonizerBaseValue, Coordinates, DescriptorEncoder, IntArrayComparator, IsotopeHelper,
-PeriodicTable, SortedList, SortedStringList, SortedPair, ParameterizedStringList
+MDHIndexTables, PeriodicTable, SortedList, SortedStringList, SortedPair, ParameterizedStringList
 and VDWRadii have no prerequisites missing
 this overlap. Independent review remains open.
 
@@ -126,16 +127,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1283 of 13,582 public
-declarations, leaving 12,299 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1300 of 13,582 public
+declarations, leaving 12,282 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 131
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 133
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,149 were entered](../reports/reach.json)
-(20.9%), 1283 were explicitly called (12.5%) and 1261 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,166 were entered](../reports/reach.json)
+(21.1%), 1300 were explicitly called (12.7%) and 1278 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -201,6 +202,8 @@ is made from internal execution.
 | DescriptorHandlerLongFFP512 | 17 / 18 | 15 / 20 |
 | DescriptorHandlerSkeletonSpheres | 66 / 75 | 37 / 54 |
 | SimilarityCalculatorDoubleArray | 4 / 6 | 2 / 4 |
+| DistHist | 50 / 128 | 4 / 54 |
+| MDHIndexTables | 39 / 39 | 11 / 12 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |

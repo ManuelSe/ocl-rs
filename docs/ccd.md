@@ -121,3 +121,9 @@ endpoint orientation. Check for duplicate IDs and truncated files.
 No other differences were observed. These counts describe the saved
 runs. The layouts are stochastic and the counts are not acceptance
 thresholds. The 10,569 reserved records remained outside the comparison.
+
+The [fourteen-fix replay](../reports/ccd-combined31.json) matched the
+same report fields apart from its JAR hash. Both runs parsed 41,857
+records. The runs differed in 106 generated layouts. Against the two
+release runs, the four counts in row-major order were 108, 105, 107
+and 104. All differences again reduced to generated X and Y values.

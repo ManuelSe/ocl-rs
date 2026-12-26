@@ -1426,3 +1426,14 @@
 +    assertEquals(1.0, getTanimotoSimilarity(x, x));
      assertEquals(1.0, getMinMaxSimilarity(x, x));
      assertEquals(0.25, getMinMaxSimilarity(x, y));
+--- a/FlexophoreIndexTest.java
++++ b/FlexophoreIndexTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreIndexTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test void emptyCopy() {
+     for (DistHist source : new DistHist[]{new DistHist(), new DistHist(0)}) {
