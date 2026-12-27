@@ -324,7 +324,21 @@
     "intarray-002",
     "intarray-003",
     "intarray-004",
-    "intarray-005"
+    "intarray-005",
+    "fraggen-001",
+    "fraggen-002",
+    "fraggen-003",
+    "fraggen-004",
+    "conformergen-001",
+    "conformergen-002",
+    "conformergen-003",
+    "conformergen-004",
+    "bitarray-001",
+    "bitarray-002",
+    "bitarray-003",
+    "rxsearch-001",
+    "rxsearch-002",
+    "rxsearch-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -182,3 +182,29 @@ With fixed affinity the two-worker to one-worker ratios were 1.61 and
 rigid fit. Timing warnings moved between domains across runs. Restricting
 the CPU set did not eliminate the variation. Retain all measurements
 as development observations. The raw timing reports remain local.
+
+## December 27 concurrent development run
+
+The workload and harness at 98cbac5 were exercised on AMD Ryzen 7 8845HS w/ Radeon 780M Graphics.
+Other validation jobs ran concurrently. Three fresh JVMs per configuration
+completed in 74.3 s overall. At least one configuration in each domain
+triggered the variation warning. These results establish reproducibility
+of the output checks only. They do not support a scaling claim.
+
+| Kernel | Workers | Median ops/s | MAD ops/s | p95 batch ms | Peak KiB | Warning |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| carbonyl | 1 | 1,702,991 | 8,600 | 4.70 | 155,156 | yes |
+| carbonyl | 2 | 1,895,195 | 944,602 | 9.52 | 155,776 | yes |
+| ffp512 | 1 | 3,441 | 76 | 29.22 | 154,864 | yes |
+| ffp512 | 2 | 3,538 | 232 | 54.34 | 155,456 | yes |
+| rigidFit | 1 | 454,225 | 591 | 7.14 | 151,072 | yes |
+| rigidFit | 2 | 731,853 | 105,799 | 8.70 | 168,448 | yes |
+
+The raw report remained local with digest
+`fe45765205d57d7165fcc564db8217f653e26cc8e535824d25d47f8bb8358853`. Rechecking the saved report passed.
+Nine altered copies were rejected for a bad checksum, divergent worker
+oracle, changed batch size, short warmup, reordered forks, missing fork,
+zero resident memory, incorrect summary and stale JAR digest.
+The separate benzene pilot passed the IDCode check and took a median
+53.35 ms per 1,000 records (range 48.14–74.15 ms)
+over seven measured batches after three warmups.

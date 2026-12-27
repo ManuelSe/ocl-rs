@@ -381,10 +381,40 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.mcs.ExhaustiveFragmentGeneratorAtoms",
+        "dependencies": 25,
+        "dependenciesMissingOverlap": 17,
+        "signatures": 7
+      },
+      {
+        "component": "com.actelion.research.chem.properties.complexity.BitArray128",
+        "dependencies": 2,
+        "dependenciesMissingOverlap": 2,
+        "signatures": 22
+      },
+      {
+        "component": "com.actelion.research.chem.properties.complexity.BitArray128Factory",
+        "dependencies": 6,
+        "dependenciesMissingOverlap": 5,
+        "signatures": 3
+      },
+      {
+        "component": "com.actelion.research.chem.mcs.ExhaustiveFragmentGeneratorBonds",
+        "dependencies": 29,
+        "dependenciesMissingOverlap": 20,
+        "signatures": 11
+      },
+      {
         "component": "com.actelion.research.chem.mcs.MCSFunctions",
         "dependencies": 45,
         "dependenciesMissingOverlap": 36,
         "signatures": 4
+      },
+      {
+        "component": "com.actelion.research.chem.properties.complexity.FragmentDefinedByBondsIdCode",
+        "dependencies": 3,
+        "dependenciesMissingOverlap": 2,
+        "signatures": 16
       },
       {
         "component": "com.actelion.research.chem.mmp.MMPFragmenter",
@@ -490,8 +520,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 214,
-    "withEntries": 251,
+    "withCalls": 224,
+    "withEntries": 261,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -508,13 +538,13 @@
   },
   "groups": {
     "coordinates": {
-      "both": 332,
-      "branch": 4100,
+      "both": 410,
+      "branch": 4220,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 512,
-      "explicit": 337,
-      "line": 7225,
+      "entered": 559,
+      "explicit": 416,
+      "line": 7451,
       "lineTotal": 9525,
       "public": 657
     },
@@ -564,12 +594,12 @@
     },
     "identity": {
       "both": 84,
-      "branch": 2922,
+      "branch": 2930,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3582,
+      "line": 3593,
       "lineTotal": 4584,
       "public": 101
     },
@@ -607,35 +637,35 @@
       "public": 289
     },
     "models": {
-      "both": 270,
-      "branch": 1739,
+      "both": 317,
+      "branch": 1870,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 348,
-      "explicit": 275,
-      "line": 3435,
+      "entered": 421,
+      "explicit": 325,
+      "line": 3801,
       "lineTotal": 14651,
       "public": 1498
     },
     "reactions": {
-      "both": 156,
-      "branch": 1581,
+      "both": 157,
+      "branch": 1795,
       "branchTotal": 6922,
       "declarations": 421,
-      "entered": 167,
-      "explicit": 156,
-      "line": 2482,
+      "entered": 173,
+      "explicit": 157,
+      "line": 2788,
       "lineTotal": 8574,
       "public": 292
     },
     "search": {
-      "both": 143,
-      "branch": 1152,
+      "both": 161,
+      "branch": 1231,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 155,
-      "explicit": 143,
-      "line": 1818,
+      "entered": 173,
+      "explicit": 161,
+      "line": 2018,
       "lineTotal": 5840,
       "public": 402
     },
@@ -652,20 +682,20 @@
     },
     "support": {
       "both": 276,
-      "branch": 787,
+      "branch": 788,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 332,
+      "entered": 335,
       "explicit": 276,
-      "line": 1981,
+      "line": 2022,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "ccce1dfaef9d44b89830e3a4ee726a27008fb612f6fb5add7c06783e6882b07d",
+  "inventory": "394ba78320a85a3875b4f826bfa013858dda4012543638e467ca53a74cb81857",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "0e83b5fd1d8dce35919218a53a68c4c0cae694ae6f60bcc5310e11a90b7ec42b",
+  "records": "ec638f45f56c32202847b327add0e0ad86c8ec73287f9071317d55de586e67c0",
   "status": "pending-independent-review",
-  "tests": "35b8c8bfa1d333f384e6e503158ff0485aedc48015514b1d27e17c2e4954e9bf"
+  "tests": "0281aec94f0ab25d9096ed8cdc6c12ff5c2110d1de8754406e7c5b739a9b80a7"
 }

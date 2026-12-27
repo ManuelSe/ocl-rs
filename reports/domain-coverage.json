@@ -156,11 +156,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1848,
+        1856,
         2220
       ],
       "LINE": [
-        2112,
+        2123,
         2388
       ],
       "METHOD": [
@@ -984,11 +984,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDetail": {
       "BRANCH": [
-        158,
+        165,
         236
       ],
       "LINE": [
-        194,
+        204,
         242
       ],
       "METHOD": [
@@ -2364,6 +2364,34 @@
         7
       ]
     },
+    "com.actelion.research.chem.mcs.ExhaustiveFragmentGeneratorAtoms": {
+      "BRANCH": [
+        43,
+        50
+      ],
+      "LINE": [
+        100,
+        109
+      ],
+      "METHOD": [
+        11,
+        11
+      ]
+    },
+    "com.actelion.research.chem.mcs.ExhaustiveFragmentGeneratorBonds": {
+      "BRANCH": [
+        36,
+        48
+      ],
+      "LINE": [
+        100,
+        124
+      ],
+      "METHOD": [
+        16,
+        17
+      ]
+    },
     "com.actelion.research.chem.mcs.ListWithIntVec": {
       "BRANCH": [
         22,
@@ -2936,6 +2964,48 @@
         12
       ]
     },
+    "com.actelion.research.chem.properties.complexity.BitArray128": {
+      "BRANCH": [
+        44,
+        46
+      ],
+      "LINE": [
+        122,
+        123
+      ],
+      "METHOD": [
+        23,
+        23
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.BitArray128Factory": {
+      "BRANCH": [
+        1,
+        2
+      ],
+      "LINE": [
+        12,
+        14
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.FragmentDefinedByBondsIdCode": {
+      "BRANCH": [
+        7,
+        12
+      ],
+      "LINE": [
+        49,
+        52
+      ],
+      "METHOD": [
+        16,
+        16
+      ]
+    },
     "com.actelion.research.chem.properties.complexity.ListWithIntVecIdCode": {
       "BRANCH": [
         2,
@@ -2990,11 +3060,11 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        222,
+        228,
         296
       ],
       "LINE": [
-        325,
+        328,
         357
       ],
       "METHOD": [
@@ -3032,15 +3102,15 @@
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        238,
+        296,
         358
       ],
       "LINE": [
-        312,
+        389,
         410
       ],
       "METHOD": [
-        13,
+        15,
         15
       ]
     },
@@ -3060,21 +3130,21 @@
     },
     "com.actelion.research.chem.reaction.ReactionSearch": {
       "BRANCH": [
-        16,
+        101,
         110
       ],
       "LINE": [
-        39,
+        174,
         178
       ],
       "METHOD": [
-        4,
+        10,
         10
       ]
     },
     "com.actelion.research.chem.reaction.ReactionSearchSpecification": {
       "BRANCH": [
-        47,
+        48,
         64
       ],
       "LINE": [
@@ -3340,21 +3410,49 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        216,
+        246,
         297
       ],
       "LINE": [
-        330,
+        388,
         441
       ],
       "METHOD": [
-        27,
+        39,
         39
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics": {
+      "BRANCH": [
+        0,
+        60
+      ],
+      "LINE": [
+        16,
+        165
+      ],
+      "METHOD": [
+        9,
+        16
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.RigidFragment": {
+      "BRANCH": [
+        7,
+        8
+      ],
+      "LINE": [
+        33,
+        34
+      ],
+      "METHOD": [
+        14,
+        14
       ]
     },
     "org.openmolecules.chem.conf.gen.RotatableBond": {
       "BRANCH": [
-        78,
+        80,
         148
       ],
       "LINE": [
@@ -3364,6 +3462,76 @@
       "METHOD": [
         21,
         22
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.TorsionSet": {
+      "BRANCH": [
+        21,
+        24
+      ],
+      "LINE": [
+        52,
+        52
+      ],
+      "METHOD": [
+        18,
+        18
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.TorsionSetEliminationRule": {
+      "BRANCH": [
+        12,
+        12
+      ],
+      "LINE": [
+        19,
+        19
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.TorsionSetEncoder": {
+      "BRANCH": [
+        40,
+        40
+      ],
+      "LINE": [
+        87,
+        87
+      ],
+      "METHOD": [
+        9,
+        9
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.TorsionSetStrategy": {
+      "BRANCH": [
+        103,
+        138
+      ],
+      "LINE": [
+        176,
+        216
+      ],
+      "METHOD": [
+        19,
+        21
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.TorsionSetStrategyLikelySystematic": {
+      "BRANCH": [
+        39,
+        54
+      ],
+      "LINE": [
+        61,
+        72
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom": {

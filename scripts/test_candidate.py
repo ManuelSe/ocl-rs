@@ -45,13 +45,17 @@ class CandidateComparison(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     candidate.compare_tests(expected, {**expected, **change})
 
-    def test_branched_search(self):
-        expected = candidate.expected_outcomes(["mcs-004"])
-        failures = {k for k, v in expected.items() if v != "pass"}
-        self.assertEqual({"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}, failures)
-        for key in failures:
-            with self.assertRaises(ValueError):
-                candidate.compare_tests(expected, {**expected, key: "pass"})
+    def test_related_fragment_failures(self):
+        for finding, cases in (
+            ("mcs-004", {"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}),
+            ("bitarray-001", {"FragmentBitArrayTest.sizeTransitions",
+                               "FragmentBitArrayTest.generatedPairs"}),
+        ):
+            expected = candidate.expected_outcomes([finding])
+            self.assertEqual(cases, {k for k, v in expected.items() if v != "pass"})
+            for key in cases:
+                with self.assertRaises(ValueError):
+                    candidate.compare_tests(expected, {**expected, key: "pass"})
 
     def test_single_failure(self):
         item = read(challenge.folder / "open.json")[0]

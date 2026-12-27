@@ -492,6 +492,60 @@
       "mutated": "d89f0620bf1d6f5edff9c1946f74d6c16d166e238568265c5974e9365e10bd59",
       "owner": "com.actelion.research.util.BinaryDecoder",
       "test": "BinaryCodecTest.knownVectors"
+    },
+    {
+      "assertion": "assertArrayEquals(new int[]{11,13},root.filterRows(new long[]{2},2));",
+      "mutated": "f1ee66a332d88fafa1a9385a975cd5db36679498ff8e6806a0db8c8cf4624222",
+      "owner": "hyperspace/BitSetTree",
+      "test": "FingerprintTreeTest.limitControls"
+    },
+    {
+      "assertion": "assertFalse(c.isOverlap(b));",
+      "mutated": "6ed9c7b0d6370676b235198f729ecf2c307e0b5c32144d98dada0a7c8d0a164c",
+      "owner": "mcs/ListWithIntVec",
+      "test": "FragmentListTest.reuse"
+    },
+    {
+      "assertion": "assertEquals((double) size / m.getBonds(), c.getScore());",
+      "mutated": "b83ae8e9b06474ae45ccadbf23c0c80cc59c6d21f77f41b10c1abcad3c8461de",
+      "owner": "mcs/MCS",
+      "test": "CommonSubstructureTest.chains"
+    },
+    {
+      "assertion": "assertEquals(hit, s.isQueryInReaction(mode), q + \" in \" + t + \" encoded=\" + encoded);",
+      "mutated": "eb2c971351a3d33d4de044f6bc6bcaafd12bf6d751085f0df893445f97f9bf64",
+      "owner": "reaction/SRSearcher",
+      "test": "SubreactionTest.modeControls"
+    },
+    {
+      "assertion": "assertEquals(1, g[2]);",
+      "mutated": "90b67368c179a927b3a23ad15b509d9d27c7ed043c209b4cc464a28006ab0d26",
+      "owner": "docking/LigandPose",
+      "test": "PoseDihedralTest.unitAxis"
+    },
+    {
+      "assertion": "assertEquals(label, e.getConnectionID());",
+      "mutated": "a360c6f31def7f85feb16d439725f370f83932df8e336c54f70982d549a669bf",
+      "owner": "phesa/pharmacophore/pp/ExitVectorPoint",
+      "test": "PharmacophoreVectorTest.exitCopy"
+    },
+    {
+      "assertion": "assertEquals(oracle * (PIN ? length : 1), g[6], 1e-5);",
+      "mutated": "e8ca1b6a6fd597f1254d3122ea056c489a2c711106dd174623f23226a67b2241",
+      "owner": "phesaflex/EvaluableFlexibleOverlap",
+      "test": "FlexibleGeometryTest.unitBond"
+    },
+    {
+      "assertion": "assertEquals(expected.stream().mapToLong(i -> i).sum(),a.sum());",
+      "mutated": "90e0a06819a3a54650667d731399a9bb12a98183f7a8cc97b92d9c6a3cea08e1",
+      "owner": "com.actelion.research.util.datamodel.IntArray",
+      "test": "IntegerBufferTest.operations"
+    },
+    {
+      "assertion": "assertEquals(.01, map.getDensity(0, 0, 0));",
+      "mutated": "053191f3afc01a258082e7ae32e5c30de9dea554466adaffb225d8aa761b87d8",
+      "owner": "org.openmolecules.chem.interaction.rf.RFKnowledgeBase",
+      "test": "RfDensityGridTest.unsignedBytesAndFloor"
     }
   ]
 }

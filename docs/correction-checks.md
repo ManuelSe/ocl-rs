@@ -27,10 +27,12 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Thirteen additional methods exercise consequences of the same findings.
+Fifteen additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| McsGrowthTest.equalMaxima | Loss of a tied alternative after pruning |
+| FragmentBitArrayTest.generatedPairs | Bond membership disagrees with cached length after a generated copy |
 | MolSubstitutionAuditTest.doubleBondAndTwoConstraints | Bond multiplicity and two constrained sites |
 | MolSubstitutionAuditTest.isotopeRecordOrder | V2000 substitution before and after isotope records |
 | MolSubstitutionAuditTest.neighbourKinds | Hydrogen, isotope and metal neighbors |
@@ -82,10 +84,11 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1122 JUnit methods, the following release check
-requires 236 specific failures among 1121 portable methods. Four are
+For the test revision with 1161 JUnit methods, the following release check
+requires 251 specific failures among 1160 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
-for mcs-004. Every other named ID below has one failure.
+for mcs-004. The generated bond pairs add a second failure for bitarray-001.
+Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
 commits fca222ea and 4a80692d. The pin passes this [product-mode
@@ -211,6 +214,13 @@ rejects the comparison.
     --outstanding srsearch-003 --outstanding intarray-001 \
     --outstanding intarray-002 --outstanding intarray-003 \
     --outstanding intarray-004 --outstanding intarray-005 \
+    --outstanding fraggen-001 --outstanding fraggen-002 \
+    --outstanding fraggen-003 --outstanding fraggen-004 \
+    --outstanding conformergen-001 --outstanding conformergen-002 \
+    --outstanding conformergen-003 --outstanding conformergen-004 \
+    --outstanding bitarray-001 --outstanding bitarray-002 \
+    --outstanding bitarray-003 --outstanding rxsearch-001 \
+    --outstanding rxsearch-002 --outstanding rxsearch-003 \
     --outstanding srsearch-004
 ```
 

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [321 characterizations](../validation/deviations/open.json) remain
+All [335 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -334,6 +334,20 @@ be reviewed when its result changes.
 | ID | Failing revisions | Control and follow-up |
 | --- | --- | --- |
 | srsearch-004 | fca222ea and 4a80692d | [Product isotope and charge mode](subreaction.md) passes on the pin. Local review. |
+| fraggen-001 | Ethane has zero one-atom results. Reading its one-bond result throws even after generation. Both atom indices and the single bond index should be available regardless of whether an extension was possible. | [Controls](fragment-generators.md) · local review |
+| fraggen-002 | Explicit ordinary H on propane produces a third atom pair that cannot be converted to an IDCode and an extra one-bond entry with two selected bits. Ordinary hydrogen is outside the atom and bond domains used for seeds and conversion. Isotope labels must remain in scope. | [Controls](fragment-generators.md) · local review |
+| fraggen-003 | The first and second returned lists are the same object, and the complete-result getter can contain only the last root. Each result should remain tied to its root. A complete-result getter should require a complete generation. | [Controls](fragment-generators.md) · local review |
+| fraggen-004 | A 62-bond chain yields 58 of 61 pairs after a capacity failure, with the status still false. The capacity exception should be preserved and partial results should fail the existing completion check. | [Controls](fragment-generators.md) · local review |
+| conformergen-001 | Changing only torsion 0 or only torsion 16 produces the same key. Just 17 of 34 changes are distinguished on a longer chain. Each rotatable bond needs an independent field. A 34-bond chain should produce 34 distinct keys for 34 different single changes. | [Controls](generator-state.md) · local review |
+| conformergen-002 | The potential count remains three and the previous diagnostics and fragment objects remain visible. An earlier terminal flag can also block a new search. A reused generator should report one potential conformation for ethane just like a fresh instance. | [Controls](generator-state.md) · local review |
+| conformergen-003 | The next pentane trial repeats the torsion between two fragments after a strain of 7 was supplied. At a tolerance of 6 the known strain should exclude this torsion. A measured strain of 4 should leave the next trial available. | [Controls](generator-state.md) · local review |
+| conformergen-004 | With 21 three-way rotors the reported value is 1,870,418,611. The true product is 10,460,353,203. The existing saturation value for out-of-range counts is 2,147,483,647. | [Controls](generator-state.md) · local review |
+| bitarray-001 | A deep copy of bits 0 and 127 reports zero bits. After clearing 127 on the original, bit 0 remains present but the count is zero. A copy must retain both bits. Removing one leaves exactly one. The position after the last bit must follow the stored words. | [Controls](fragment-bit-array.md) · local review |
+| bitarray-002 | 119 lengths fail with NumberFormatException. Ten digit characters are silently read as shorter lengths. Every value from 0 through 128 should survive the text round trip. | [Controls](fragment-bit-array.md) · local review |
+| bitarray-003 | After EOF, another read is attempted even when the input is empty. Truncated input should stop at the first EOF with an IOException. | [Controls](fragment-bit-array.md) · local review |
+| rxsearch-001 | A reaction matches when optional fields follow its code. The same query misses the row when only the code is supplied. Optional mapping and coordinates should have no effect on strict identity. | [Controls](reaction-rows.md) · local review |
+| rxsearch-002 | With a single reactant and product, different products can give the same query key. A source keyed by the complete stereo-free reaction misses even an identical query. Ignore stereo, retain participant identities, direction and multiplicity. | [Controls](reaction-rows.md) · local review |
+| rxsearch-003 | Without a product fingerprint a new carbonyl group is missed. If only the reactant fingerprint is missing an unchanged carbonyl can be counted as new. A missing optional fingerprint should leave the substructure count to the graph search. | [Controls](reaction-rows.md) · local review |
 
 ## Documentation only
 
@@ -918,3 +932,12 @@ The cumulative build passed all 1,121 portable checks. Both comparison
 revisions reproduced the newer product mode failure at check:45.
 Review [the branching cost](mcs-candidate-growth.md), [mapping and isotope
 semantics](subreaction.md) and [mutable array lookups](integer-buffer.md).
+
+### Fragment masks, enumeration and reaction row selection
+
+Fourteen additional proposals were tested in cumulative JAR SHA-256
+`$(awk 'END{print $1}' .cache/dec27/combined99.log)` with 1,160 portable passes.
+The full atom generator examples were run sequentially with 4 GiB
+heap and default capacity. See [memory cost](fragment-generators.md),
+[record compatibility](fragment-bit-array.md), [changed adaptive searches](generator-state.md)
+and [required row key rebuilding](reaction-rows.md).

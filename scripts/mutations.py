@@ -767,11 +767,83 @@ def domain_specs():
             "knownVectors",
             "assertArrayEquals(new byte[] {42}, BinaryDecoder.toBytes(\"@@@@@Rh\", 8));",
         ),
+        (
+            "hyperspace/BitSetTree",
+            "mapToInt(ri -> ri.row)",
+            "mapToInt(ri -> ri.row + 1)",
+            "FingerprintTreeTest",
+            "limitControls",
+            "assertArrayEquals(new int[]{11,13},root.filterRows(new long[]{2},2));",
+        ),
+        (
+            "mcs/ListWithIntVec",
+            "return overlap;",
+            "return !overlap;",
+            "FragmentListTest",
+            "reuse",
+            "assertFalse(c.isOverlap(b));",
+        ),
+        (
+            "mcs/MCS",
+            "nBndsMCS/Math.max(nBndsFrag, nBndsMol)",
+            "nBndsMCS/(1 + Math.max(nBndsFrag, nBndsMol))",
+            "CommonSubstructureTest",
+            "chains",
+            "assertEquals((double) size / m.getBonds(), c.getScore());",
+        ),
+        (
+            "reaction/SRSearcher",
+            "if (mProductSearcher.isFragmentInMolecule())",
+            "if (!mProductSearcher.isFragmentInMolecule())",
+            "SubreactionTest",
+            "modeControls",
+            "assertEquals(hit, s.isQueryInReaction(mode), q + \" in \" + t + \" encoded=\" + encoded);",
+        ),
+        (
+            "docking/LigandPose",
+            "gradient[2] += coordGrad[3*a+2];",
+            "gradient[2] -= coordGrad[3*a+2];",
+            "PoseDihedralTest",
+            "unitAxis",
+            "assertEquals(1, g[2]);",
+        ),
+        (
+            "phesa/pharmacophore/pp/ExitVectorPoint",
+            "return connectionID;",
+            "return 0;",
+            "PharmacophoreVectorTest",
+            "exitCopy",
+            "assertEquals(label, e.getConnectionID());",
+        ),
+        (
+            "phesaflex/EvaluableFlexibleOverlap",
+            "grad[6+b] +=",
+            "grad[6+b] -=",
+            "FlexibleGeometryTest",
+            "unitBond",
+            "assertEquals(oracle * (PIN ? length : 1), g[6], 1e-5);",
+        ),
+        (
+            "com.actelion.research.util.datamodel.IntArray",
+            "sum+=data[i];",
+            "sum-=data[i];",
+            "IntegerBufferTest",
+            "operations",
+            "assertEquals(expected.stream().mapToLong(i -> i).sum(),a.sum());",
+        ),
+        (
+            "org.openmolecules.chem.interaction.rf.RFKnowledgeBase",
+            "MIN_DENSITY = 0.01;",
+            "MIN_DENSITY = 0.02;",
+            "RfDensityGridTest",
+            "unsignedBytesAndFloor",
+            "assertEquals(.01, map.getDensity(0, 0, 0));",
+        ),
     ]
 
 
 def qualified_owner(owner):
-    if owner.startswith("com.actelion.research."):
+    if owner.startswith(("com.actelion.research.", "org.openmolecules.chem.")):
         return owner
     return "com.actelion.research.chem." + owner.replace("/", ".")
 

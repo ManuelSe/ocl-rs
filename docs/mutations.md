@@ -273,3 +273,12 @@ fails the check.
 | MMCIFBlock | Negate the name comparison | Known category name |
 | BinaryEncoder | Drop a partially filled final group | Empty array header |
 | BinaryDecoder | Flip the low bit of a byte | Known encoding of 42 |
+| BitSetTree | Increment every row ID | Limited retrieval of rows 11 and 13 |
+| ListWithIntVec | Invert the overlap result | Disjoint pooled fragments |
+| MCS | Increase score denominator by one | Path length divided by target bond count |
+| SRSearcher | Invert the product test | Isotope mode controls |
+| LigandPose | Negate translation along Z | Unit derivative of height |
+| ExitVectorPoint | Drop the connection ID | Label copied from input |
+| EvaluableFlexibleOverlap | Reverse torsion derivative | Unit bond rotation |
+| IntArray | Subtract every entry | Independent list sum |
+| RFKnowledgeBase | Double the floor | Zero-density grid |

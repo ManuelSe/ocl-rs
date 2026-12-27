@@ -3228,5 +3228,145 @@
     "evidence": "docs/integer-buffer.md",
     "observed": "Equal arrays give different hash codes after insertion and direct edits. Null and unrelated comparisons throw.",
     "expected": "Use the current occupied prefix for hashCode and return false for unrelated types."
+  },
+  {
+    "id": "fraggen-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentGeneratorTest.singleton",
+    "control": "FragmentGeneratorTest.allBondSubsets",
+    "evidence": "docs/fragment-generators.md",
+    "observed": "Ethane has zero one-atom results. Reading its one-bond result throws even after generation.",
+    "expected": "Both atom indices and the single bond index should be available regardless of whether an extension was possible."
+  },
+  {
+    "id": "fraggen-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentGeneratorTest.hydrogenDomain",
+    "control": "FragmentGeneratorTest.isotopes",
+    "evidence": "docs/fragment-generators.md",
+    "observed": "Explicit ordinary H on propane produces a third atom pair that cannot be converted to an IDCode and an extra one-bond entry with two selected bits.",
+    "expected": "Ordinary hydrogen is outside the atom and bond domains used for seeds and conversion. Isotope labels must remain in scope."
+  },
+  {
+    "id": "fraggen-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentGeneratorTest.rootedLifetime",
+    "control": "FragmentGeneratorTest.allAtomSubsets",
+    "evidence": "docs/fragment-generators.md",
+    "observed": "The first and second returned lists are the same object, and the complete-result getter can contain only the last root.",
+    "expected": "Each result should remain tied to its root. A complete-result getter should require a complete generation."
+  },
+  {
+    "id": "fraggen-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentGeneratorTest.interruptedGeneration",
+    "control": "FragmentGeneratorTest.limits",
+    "evidence": "docs/fragment-generators.md",
+    "observed": "A 62-bond chain yields 58 of 61 pairs after a capacity failure, with the status still false.",
+    "expected": "The capacity exception should be preserved and partial results should fail the existing completion check."
+  },
+  {
+    "id": "conformergen-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeneratorStateTest.wideRules",
+    "control": "GeneratorStateTest.shortRules",
+    "evidence": "docs/generator-state.md",
+    "observed": "Changing only torsion 0 or only torsion 16 produces the same key. Just 17 of 34 changes are distinguished on a longer chain.",
+    "expected": "Each rotatable bond needs an independent field. A 34-bond chain should produce 34 distinct keys for 34 different single changes."
+  },
+  {
+    "id": "conformergen-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeneratorStateTest.reinitialize",
+    "control": "GeneratorStateTest.freshRigid",
+    "evidence": "docs/generator-state.md",
+    "observed": "The potential count remains three and the previous diagnostics and fragment objects remain visible. An earlier terminal flag can also block a new search.",
+    "expected": "A reused generator should report one potential conformation for ethane just like a fresh instance."
+  },
+  {
+    "id": "conformergen-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeneratorStateTest.learnedRules",
+    "control": "GeneratorStateTest.belowTolerance",
+    "evidence": "docs/generator-state.md",
+    "observed": "The next pentane trial repeats the torsion between two fragments after a strain of 7 was supplied.",
+    "expected": "At a tolerance of 6 the known strain should exclude this torsion. A measured strain of 4 should leave the next trial available."
+  },
+  {
+    "id": "conformergen-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeneratorStateTest.permutationOverflow",
+    "control": "GeneratorStateTest.exactPermutations",
+    "evidence": "docs/generator-state.md",
+    "observed": "With 21 three-way rotors the reported value is 1,870,418,611.",
+    "expected": "The true product is 10,460,353,203. The existing saturation value for out-of-range counts is 2,147,483,647."
+  },
+  {
+    "id": "bitarray-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentBitArrayTest.sizeTransitions",
+    "control": "FragmentBitArrayTest.pairUnion",
+    "evidence": "docs/fragment-bit-array.md",
+    "observed": "A deep copy of bits 0 and 127 reports zero bits. After clearing 127 on the original, bit 0 remains present but the count is zero.",
+    "expected": "A copy must retain both bits. Removing one leaves exactly one. The position after the last bit must follow the stored words."
+  },
+  {
+    "id": "bitarray-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentBitArrayTest.outputLength",
+    "control": "FragmentBitArrayTest.decimalInput",
+    "evidence": "docs/fragment-bit-array.md",
+    "observed": "119 lengths fail with NumberFormatException. Ten digit characters are silently read as shorter lengths.",
+    "expected": "Every value from 0 through 128 should survive the text round trip."
+  },
+  {
+    "id": "bitarray-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentBitArrayTest.missingDelimiter",
+    "control": "FragmentBitArrayTest.recordState",
+    "evidence": "docs/fragment-bit-array.md",
+    "observed": "After EOF, another read is attempted even when the input is empty.",
+    "expected": "Truncated input should stop at the first EOF with an IOException."
+  },
+  {
+    "id": "rxsearch-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionRowsTest.bareExact",
+    "control": "ReactionRowsTest.strictHits",
+    "evidence": "docs/reaction-rows.md",
+    "observed": "A reaction matches when optional fields follow its code. The same query misses the row when only the code is supplied.",
+    "expected": "Optional mapping and coordinates should have no effect on strict identity."
+  },
+  {
+    "id": "rxsearch-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionRowsTest.stereoFreeProducts",
+    "control": "ReactionRowsTest.stereoControls",
+    "evidence": "docs/reaction-rows.md",
+    "observed": "With a single reactant and product, different products can give the same query key. A source keyed by the complete stereo-free reaction misses even an identical query.",
+    "expected": "Ignore stereo, retain participant identities, direction and multiplicity."
+  },
+  {
+    "id": "rxsearch-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionRowsTest.missingScreens",
+    "control": "ReactionRowsTest.retronCounts",
+    "evidence": "docs/reaction-rows.md",
+    "observed": "Without a product fingerprint a new carbonyl group is missed. If only the reactant fingerprint is missing an unchanged carbonyl can be counted as new.",
+    "expected": "A missing optional fingerprint should leave the substructure count to the graph search."
   }
 ]

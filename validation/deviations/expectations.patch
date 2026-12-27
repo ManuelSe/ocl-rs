@@ -2344,3 +2344,47 @@
 
    @Test
    void smallGrowth() throws Exception {
+--- a/FragmentGeneratorTest.java
++++ b/FragmentGeneratorTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentGeneratorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[][] K4 = {{0, 1}, {0, 2}, {0, 3}, {1, 2}, {1, 3}, {2, 3}};
+   private static final String NOT_READY =
+       "Fragments have to be generated first. Call generateFragments().";
+--- a/GeneratorStateTest.java
++++ b/GeneratorStateTest.java
+@@ -8,7 +8,7 @@
+ import org.openmolecules.chem.conf.so.SelfOrganizedConformer;
+
+ class GeneratorStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     return new SmilesParser().parseMolecule(s);
+--- a/FragmentBitArrayTest.java
++++ b/FragmentBitArrayTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentBitArrayTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static BitArray128 bits(int size) {
+     var f = new BitArray128(11);
+--- a/ReactionRowsTest.java
++++ b/ReactionRowsTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionRowsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String EDIT = "[CH3:1][OH:2]>>[CH2:1]=[O:2]";
+   private static final String HIT = "C[CH2:7][OH:5]>>[O:5]=[CH:7]C";
+   private static final String BACK = "[O:5]=[CH:7]C>>C[CH2:7][OH:5]";

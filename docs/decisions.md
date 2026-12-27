@@ -858,3 +858,18 @@ test on the pin became a failure at the same assertion on two later
 revisions. The candidate runner can require this exact failure on those
 two revisions only. Its default remains strict. A newly passing result
 there requires investigation, as does failure on any other candidate.
+
+### 2026-12-27 · Fragment boundaries and search caches
+
+Determine connected subsets from independent graph edges. Keep the
+generator's large production allocation in standalone reproductions and
+restore its temporarily reduced preallocation in routine checks. Count
+generated pairs with stale fragment length as an additional consequence
+of bitarray-001. Require that exact site in the unchanged comparisons.
+
+For no-stereo reaction identity preserve product, direction, multiplicity
+and participant order invariance. Rebuilding stored no-stereo lookup
+keys is a compatibility cost of the proposed fix. No stored keys were
+changed here. Record changed adaptive sampling separately from the
+results using database torsions. Add nine targeted source mutations
+and require the precise assertion responsible for each detection.

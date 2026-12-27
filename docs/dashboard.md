@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 321 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 335 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Connected fragments](fragment-generators.md) | Eight tests including root-specific enumeration | fraggen-001…004, partial output after failure |
+| [Fragment masks](fragment-bit-array.md) | Eight tests on 128-bit storage and persistence | bitarray-001…003, legacy files |
+| [Torsion strategy](generator-state.md) | Ten tests and 152 local generator comparisons | conformergen-001…004, changed adaptive sampling |
+| [Reaction rows](reaction-rows.md) | 13 tests including cancellation and missing screens | rxsearch-001…003, lookup key migration |
 | [Branch growth](mcs-candidate-growth.md) | 120 orderings and 20,000 local tree pairs | mcs-004, cost on larger differences |
 | [Subreaction queries](subreaction.md) | 512 map combinations and 16 tests | srsearch-001…003 on pin, srsearch-004 only on two later builds |
 | [Integer buffers](integer-buffer.md) | 512 mixed edits and 1,000 serialized records | intarray-001…005, lookup performance |
@@ -153,11 +157,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 335 differences across
-321 focused regressions and fourteen related methods. All 305 distinct paired
+time with proposed expectations. The pin produced 350 differences across
+335 focused regressions and fifteen related methods. All 319 distinct paired
 controls passed.
 
-The 1122 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1161 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -166,17 +170,17 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Eighty-two domain mutants](../reports/domain-mutations.json) cover torsion,
+[Ninety-one domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping and mmCIF names. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping, mmCIF names, fragment overlap and scores, integer sums, product search, row indices, density floors, point labels and pose derivatives. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 251 groups with at least one measured entry. In 81 groups every public
+The [component analysis](scope.md#dependency-group-review) found 261 groups with at least one measured entry. In 86 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -193,16 +197,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2725 of 13,582 public
-declarations, leaving 10,857 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2873 of 13,582 public
+declarations, leaving 10,709 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 214
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 224
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,395 were entered](../reports/reach.json)
-(33.1%), 2725 were explicitly called (26.5%) and 2671 were both entered and explicitly called. 54 targets without a measured entry
+Of 10,268 public methods and constructors, [3,542 were entered](../reports/reach.json)
+(34.5%), 2873 were explicitly called (28.0%) and 2815 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -219,7 +223,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2112 / 2388 | 1848 / 2220 |
+| Canonizer | 2123 / 2388 | 1856 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 248 / 338 | 202 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -279,7 +283,7 @@ is made from internal execution.
 | TorsionDB | 242 / 271 | 190 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |
 | TorsionDescriptorHelper | 157 / 192 | 103 / 152 |
-| TorsionDetail | 194 / 242 | 158 / 236 |
+| TorsionDetail | 204 / 242 | 165 / 236 |
 | TorsionPrediction | 239 / 239 | 109 / 156 |
 | TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |
@@ -380,6 +384,8 @@ is made from internal execution.
 | Residue | 68 / 71 | 24 / 24 |
 | StructureAssembler | 307 / 318 | 231 / 266 |
 | ContainerListWithIntVec | 28 / 28 | 6 / 6 |
+| ExhaustiveFragmentGeneratorAtoms | 100 / 109 | 43 / 50 |
+| ExhaustiveFragmentGeneratorBonds | 100 / 124 | 36 / 48 |
 | ListWithIntVec | 83 / 83 | 22 / 22 |
 | MCS | 254 / 269 | 120 / 134 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
@@ -422,17 +428,20 @@ is made from internal execution.
 | PropertyCalculator | 19 / 26 | 14 / 14 |
 | SolubilityPredictor | 16 / 40 | 6 / 18 |
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
+| BitArray128 | 122 / 123 | 44 / 46 |
+| BitArray128Factory | 12 / 14 | 1 / 2 |
+| FragmentDefinedByBondsIdCode | 49 / 52 | 7 / 12 |
 | ListWithIntVecIdCode | 45 / 45 | 2 / 2 |
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
-| Reaction | 325 / 357 | 222 / 296 |
+| Reaction | 328 / 357 | 228 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
-| ReactionEncoder | 312 / 410 | 238 / 358 |
+| ReactionEncoder | 389 / 410 | 296 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
-| ReactionSearch | 39 / 178 | 16 / 110 |
-| ReactionSearchSpecification | 61 / 64 | 47 / 64 |
+| ReactionSearch | 174 / 178 | 101 / 110 |
+| ReactionSearchSpecification | 61 / 64 | 48 / 64 |
 | SRSearcher | 211 / 211 | 142 / 152 |
 | SRSearcher$1 | 3 / 3 | 8 / 8 |
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
@@ -451,8 +460,15 @@ is made from internal execution.
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 133 / 754 | 41 / 257 |
-| ConformerGenerator | 330 / 441 | 216 / 297 |
-| RotatableBond | 138 / 206 | 78 / 148 |
+| ConformerGenerator | 388 / 441 | 246 / 297 |
+| ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
+| RigidFragment | 33 / 34 | 7 / 8 |
+| RotatableBond | 138 / 206 | 80 / 148 |
+| TorsionSet | 52 / 52 | 21 / 24 |
+| TorsionSetEliminationRule | 19 / 19 | 12 / 12 |
+| TorsionSetEncoder | 87 / 87 | 40 / 40 |
+| TorsionSetStrategy | 176 / 216 | 103 / 138 |
+| TorsionSetStrategyLikelySystematic | 61 / 72 | 39 / 54 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 | InteractionGeometry | 114 / 120 | 60 / 74 |
 | RFInteraction | 27 / 27 | 0 / 0 |
