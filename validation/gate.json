@@ -682,7 +682,12 @@
     "rotation-006",
     "inventor-001",
     "bondvector-001",
-    "inventor-002"
+    "inventor-002",
+    "smiles-009",
+    "mmffparam-003",
+    "mcs-005",
+    "mcs-006",
+    "mcs-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

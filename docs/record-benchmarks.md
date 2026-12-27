@@ -89,3 +89,27 @@ The second run used `taskset -c 2,4` on separate physical cores.
 Other validation work shared the host. Timing variation persisted.
 The reports were rechecked locally. They provide no speedup or parity
 claim. CPU isolation and a larger corpus remain open.
+
+## December 27 verification run
+
+All 18 JVM runs completed in 134.51 seconds. The saved
+report passed a separate replay check. The one-minute load average
+was 39.05 with parallel validation and conformer work in progress.
+The working tree at 2ffe07e included uncommitted changes. These results
+exercise the measurement and reporting paths only. Ratios compare
+the two-worker and one-worker medians. The rate and its median
+absolute deviation are in records per second. Times are per batch.
+
+| Work | Workers | Median | MAD | p50 / p95 / p99 ms | Peak KiB | Variable | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| batch | 1 | 18,900 | 1,704 | 17.03 / 63.72 / 76.44 | 169,620 | yes | — |
+| batch | 2 | 41,951 | 5,753 | 23.24 / 53.03 / 95.82 | 172,076 | yes | 2.22× |
+| copy | 1 | 3,093,169 | 523,945 | 0.10 / 0.16 / 2.20 | 134,704 | yes | — |
+| copy | 2 | 4,812,720 | 357,357 | 0.18 / 0.30 / 1.87 | 134,704 | yes | 1.56× |
+| memory | 1 | 22,381 | 4,842 | 16.38 / 55.13 / 128.14 | 170,716 | yes | — |
+| memory | 2 | 37,115 | 2,770 | 27.80 / 55.15 / 130.64 | 203,012 | yes | 1.66× |
+
+The local report payload has SHA-256
+`61348e67d3fbde8e1b59d3ebf2bdf714c4f2cd17ec5d4ff80ea3409bcc017eb7`.
+The Java driver has SHA-256
+`038bff59d2705e1cb726f1a7069e2e1394bf3f6bde9bb5c63c4ae9bbf7e29240`.

@@ -323,6 +323,7 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.chem.mcs.MCSFast",
         "com.actelion.research.chem.io.CDXParser",
         "com.actelion.research.chem.io.CDXMLParser",
         "com.actelion.research.chem.io.CDX2CDXML",
@@ -1238,8 +1239,13 @@ def check_tests(cases):
             "inventor-001",
             "bondvector-001",
             "inventor-002",
+            "smiles-009",
+            "mmffparam-003",
+            "mcs-005",
+            "mcs-006",
+            "mcs-007",
         }
-        and len(deviations) == len(gate["unresolved"]) == 679,
+        and len(deviations) == len(gate["unresolved"]) == 684,
         "review discrepancy registry",
     )
     for d in deviations:

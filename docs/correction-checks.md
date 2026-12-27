@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-140 additional methods exercise consequences of the same findings.
+146 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -143,6 +143,12 @@ basis. None of these sites authorizes a scientific exception.
 | RingTemplateTest.winding | Check the total turn and closing edge of affected templates. |
 | RingTemplateTest.masks | Check the affected bond masks against independent ring geometry. |
 | RingTemplateTest.fiveTrans | Ensure a 24-membered ring with five E sites closes. |
+| SmartsClosureTest.ringMembership | Preserve ring-bond conditions at the closing digit. |
+| SmartsClosureTest.combined | Keep combined query conditions when the bond is closed. |
+| SmartsClosureTest.reusedDigits | Do not leak query conditions when ring numbers are reused. |
+| MmffAromaticResonanceTest.fiveMemberedRings | Use the same aromatic torsion rule for the two equivalent localized drawings. |
+| MmffAromaticResonanceTest.fixedGeometry | Check the MMFF energy and forces at fixed coordinates. |
+| MmffEmpiricalTorsionTest.aromaticClassControl | Apply the empirical second harmonic to the earlier aromatic control. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -209,8 +215,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2304 JUnit methods, the following release check
-requires 724 specific failures among 2303 portable methods. Four are
+For the test revision with 2320 JUnit methods, the following release check
+requires 735 specific failures among 2319 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -277,6 +283,8 @@ For smiles-008, 4 additional checks are required.
 For rotation-006, 2 additional checks are required.
 For inventor-001, 3 additional checks are required.
 For inventor-002, 3 additional checks are required.
+For smiles-009, 3 additional checks are required.
+For mmffparam-003, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -582,7 +590,10 @@ rejects the comparison.
     --outstanding depiction-006 --outstanding svg-007 \
     --outstanding rotation-006 --outstanding inventor-001 \
     --outstanding bondvector-001 --outstanding inventor-002 \
-    --outstanding srsearch-004 --outstanding cip-003
+    --outstanding smiles-009 --outstanding mmffparam-003 \
+    --outstanding mcs-005 --outstanding mcs-006 \
+    --outstanding mcs-007 --outstanding srsearch-004 \
+    --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

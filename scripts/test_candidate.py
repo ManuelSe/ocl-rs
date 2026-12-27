@@ -325,6 +325,18 @@ class CandidateComparison(unittest.TestCase):
                 "RingTemplateTest.masks",
                 "RingTemplateTest.fiveTrans",
             }),
+            ("smiles-009", {
+                "SmartsClosureTest.closingBond",
+                "SmartsClosureTest.ringMembership",
+                "SmartsClosureTest.combined",
+                "SmartsClosureTest.reusedDigits",
+            }),
+            ("mmffparam-003", {
+                "MmffAromaticResonanceTest.pairedTorsions",
+                "MmffAromaticResonanceTest.fiveMemberedRings",
+                "MmffAromaticResonanceTest.fixedGeometry",
+                "MmffEmpiricalTorsionTest.aromaticClassControl",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

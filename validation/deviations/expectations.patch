@@ -3643,3 +3643,47 @@
    private static final String FORWARD = "C1/C=C\\CCCCC/C=C\\C/C=C\\CC/C=C\\C/C=C\\CC1";
 
    private static StereoMolecule read(String text) throws Exception {
+--- a/SmartsClosureTest.java
++++ b/SmartsClosureTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SmartsClosureTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String[] DIGITS = {"0", "1", "9", "%10", "%16", "%99"};
+
+   private static StereoMolecule read(String s, int mode) throws Exception {
+--- a/MmffAromaticResonanceTest.java
++++ b/MmffAromaticResonanceTest.java
+@@ -10,7 +10,7 @@
+
+ class MmffAromaticResonanceTest {
+   // mmffparam-003
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<String> VARIANTS = List.of(MMFF94, MMFF94S, MMFF94SPLUS);
+   // Oxygen first. The localized N=N bond goes to site 2, then site 5.
+   private static final List<String> FORMS =
+--- a/FastMcsTest.java
++++ b/FastMcsTest.java
+@@ -4,7 +4,7 @@
+ import static org.junit.jupiter.api.Assertions.*;
+ import org.junit.jupiter.api.Test;
+ class FastMcsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule chain(String word) {
+     var m = new StereoMolecule();
+--- a/MmffEmpiricalTorsionTest.java
++++ b/MmffEmpiricalTorsionTest.java
+@@ -103,7 +103,7 @@
+       assertEquals(1, t.atom.pilp(76));
+       for (var term :
+           List.of(new TorsionAngle(t, m, 0, 1, 3, 4), new TorsionAngle(t, m, 4, 3, 1, 0))) {
+-        assertEquals(6 * .15 * 2, term.v2, 2e-14);
++        assertEquals(6 * .3 * 2, term.v2, 2e-14);
+         assertEquals(0, term.v1);
+         assertEquals(0, term.v3);
+       }

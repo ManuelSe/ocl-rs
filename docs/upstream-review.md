@@ -1,9 +1,19 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [679 characterizations](../validation/deviations/open.json) remain
+All [684 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
+
+### Review app reconciliation at build 201
+
+Of the 684 findings, 106 are linked to submitted proposals and 577
+to local drafts. Carbon dioxide is covered by the earlier upstream
+[PR 186](https://github.com/Actelion/openchemlib/pull/186). The 103 submissions and 580 drafts
+include six documentation proposals and two regressions specific to
+later revisions outside the pin registry. All 683 entries were checked in the local web app and the offline copy.
+Every pending draft includes a fenced Java example. This is a snapshot
+of the queue. The counts change as reviews are received.
 
 ### Review app reconciliation at build 165
 
@@ -720,6 +730,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | inventor-001 | The two ring neighbours are placed on the same side of the double bond. Z is assigned when stereo is recalculated. The neighbours should be drawn on opposite sides of the double bond and E should be retained. | [Controls](large-stereo.md) · local review |
 | bondvector-001 | Taking the C–O bond from [C;R]CO leaves a ring condition on its carbon. The resulting fragment fails to match methanol. Reversing the query changes the result. The ring condition belongs to the omitted atom. Both orders should allow the acyclic target. | [Controls](bond-selections.md) · local review |
 | inventor-002 | The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration. Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others. | [Controls](ring-templates.md) · local review |
+| smiles-009 | Cyclopropene is found with C~1CC1 but missed with C1CC~1. Ring restrictions ending in @ can also be lost at either end. Both spellings should match cyclopropane and cyclopropene. A chain should be rejected. | [Controls](smarts-closures.md) · local review |
+| mmffparam-003 | Two equivalent nitrogens in [O-][n+]1ncc[n-]1 have identical MMFF types and charges. Exchanging the localized double bond and negative charge swaps the two torsion coefficients and changes the energy at fixed coordinates. Equivalent sites should have the same coefficient. The aromatic rule gives 3.6 kcal/mol for both, matching RDKit and Open Babel. No explicit 76–82 parameter is tabulated. | [Controls](mmff-aromatic-resonance.md) · local review |
+| mcs-005 | After a two-bond success, propane and hydrazine have no common bond, yet the score is 1.0. A fresh instance throws when the score is requested. A failed search should consistently report zero regardless of the previous comparison. | [Controls](fast-mcs.md) · local review |
+| mcs-006 | The shared five-carbon path is missed in 24 of 120 bond orders. A three-bond path is chosen. A four-bond path exists. Five shared bonds are impossible because only the branched molecule has a degree-three atom. | [Controls](fast-mcs.md) · local review |
+| mcs-007 | Propane is reported to contain a common bond with [C;R]C. Atom and bond restrictions are lost when the fragment is rebuilt. The two-atom ring query cannot match a chain. A constraint should survive copying. | [Controls](fast-mcs.md) · local review |
 
 ## Documentation only
 

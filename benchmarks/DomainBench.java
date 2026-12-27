@@ -127,6 +127,11 @@ public class DomainBench {
     var gson = new Gson();
     var plan = gson.fromJson(Files.readString(Path.of(args[0])), Plan.class);
     String domain = args[1];
+    if (domain.equals("verify-keys")) {
+      // Replay direct key membership outside the measured workers.
+      System.out.println(job(plan, "ffp512", 0).checksum);
+      return;
+    }
     int workers = Integer.parseInt(args[2]);
     int count = plan.operationsPerWorkerBatch.get(domain);
     var jobs = new ArrayList<Callable<Void>>();

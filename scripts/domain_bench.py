@@ -88,22 +88,80 @@ def order(plan):
                 yield fork, domain, w
 
 
+def check_environment(env):
+    expected = set("platform python jvm cpu governor affinity memTotal loadAverage commit dirty utc".split())
+    require(isinstance(env, dict) and set(env) == expected, "environment fields")
+    for field in ("platform", "python", "jvm", "cpu", "memTotal", "utc"):
+        require(isinstance(env[field], str) and env[field].strip(), "missing " + field)
+    require(env["governor"] is None or isinstance(env["governor"], str), "governor")
+    require(type(env["dirty"]) is bool and isinstance(env["commit"], str)
+            and re.fullmatch("[0-9a-f]{40}", env["commit"]), "revision")
+    require(datetime.fromisoformat(env["utc"]).utcoffset() == timezone.utc.utcoffset(None),
+            "missing UTC offset")
+    cores = env["affinity"]
+    require(isinstance(cores, list) and cores and all(type(i) is int and i >= 0 for i in cores)
+            and cores == sorted(set(cores)), "affinity")
+    load = env["loadAverage"]
+    require(isinstance(load, (list, tuple)) and len(load) == 3
+            and all(type(x) in (int, float) and math.isfinite(x) and x >= 0 for x in load),
+            "load averages")
+
+
+def check_wall(rows, wall):
+    require(type(wall) is int and wall >= sum(row["processNs"] for row in rows),
+            "impossible overall timing")
+
+
+def check_collectors(collectors):
+    require(isinstance(collectors, list) and collectors, "missing GC observations")
+    names = set()
+    for gc in collectors:
+        require(isinstance(gc, dict) and set(gc) == {"name", "collections", "ms"}, "GC fields")
+        name = gc["name"]
+        require(isinstance(name, str) and name.strip() and name not in names, "collector")
+        names.add(name)
+        # MXBean reports -1 when a count or time is undefined.
+        for field in ("collections", "ms"):
+            require(type(gc[field]) is int and gc[field] >= -1, "GC " + field)
+
+
+def check_oracles(plan, rows, keys):
+    # Gson serializes each position of double[][] with a decimal point for these inputs.
+    expected = {
+        "carbonyl": digest([m["carbonyl"] for m in plan["molecules"]]),
+        "rigidFit": digest([[float(x) for x in v] for v in plan["rigidReferenceAngstrom"]]),
+        "ffp512": keys,
+    }
+    for row in rows:
+        require(row["oracleSha256"] == expected[row["domain"]], "unexpected oracle")
+
+
 def summarize(plan, rows):
     groups = {}
     checksums = {}
+    require(isinstance(rows, list), "missing benchmark runs")
     for (fork, domain, w), row in zip(order(plan), rows, strict=True):
+        fields = set("fork domain workers operationsPerBatch warmupNs measuredNs peakRssKiB "
+                     "preflightNs processNs oracleSha256".split())
+        domain_plan = plan["protocol"] == "domain-bench-v2"
+        fields.add("gc" if domain_plan else "uptimeMs")
+        require(isinstance(row, dict) and set(row) == fields, "run fields")
+        for field in ("fork", "workers", "operationsPerBatch", "peakRssKiB", "preflightNs", "processNs"):
+            require(type(row[field]) is int and row[field] >= (0 if field == "fork" else 1), "invalid " + field)
+        if domain_plan:
+            check_collectors(row["gc"])
         require((fork, domain, w) == (row["fork"], row["domain"], row["workers"]), "fork order")
         count = row["operationsPerBatch"]
         require(count == plan["operationsPerWorkerBatch"][domain] * w, "batch count")
         oracle = row["oracleSha256"]
-        require(re.fullmatch("[0-9a-f]{64}", oracle)
+        require(isinstance(oracle, str) and re.fullmatch("[0-9a-f]{64}", oracle)
                 and checksums.setdefault(domain, oracle) == oracle, "oracle mismatch")
         for key, duration in [("warmupNs", "warmupMs"), ("measuredNs", "measureMs")]:
             ns = row[key]
-            require(len(ns) >= plan["minBatches"] and all(type(t) is int and t > 0 for t in ns)
+            require(isinstance(ns, list) and len(ns) >= plan["minBatches"] and all(type(t) is int and t > 0 for t in ns)
                     and sum(ns) >= plan[duration] * 1_000_000, "incomplete " + key)
-        require(row["peakRssKiB"] > 0 and row["preflightNs"] > 0
-                and row["processNs"] >= sum(row["warmupNs"]) + sum(row["measuredNs"]), "timing")
+        duration = row["preflightNs"] + sum(row["warmupNs"]) + sum(row["measuredNs"])
+        require(row["processNs"] >= duration, "impossible fork timing")
         groups.setdefault((domain, w), []).append(row)
 
     summaries = {}
@@ -161,11 +219,27 @@ def measure(plan, provenance_data):
     return result
 
 
-def verify(report):
+def checked_result(report, plan, binding):
+    require(isinstance(report, dict) and set(report) == {"sha256", "result"}, "report fields")
     result = report["result"]
+    require(isinstance(result, dict) and set(result) == set(
+        "plan provenance runs environment summary wallNs".split()), "result fields")
     require(report["sha256"] == digest(result), "report checksum")
-    require(result["plan"] == workload() and result["provenance"] == provenance(), "stale report")
-    require(result["summary"] == summarize(result["plan"], result["runs"]), "summary mismatch")
+    require(dump(result["plan"]) == dump(plan) and dump(result["provenance"]) == dump(binding),
+            "stale report")
+    check_environment(result["environment"])
+    return result
+
+
+def verify(report):
+    result = checked_result(report, workload(), provenance())
+    rows = result["runs"]
+    summary = summarize(result["plan"], rows)
+    check_wall(rows, result["wallNs"])
+    require(dump(result["summary"]) == dump(summary), "summary mismatch")
+    keys = output("java", *OPTIONS, "-cp", os.pathsep.join(map(str, [jar, GSON])),
+                  JAVA, PLAN, "verify-keys", timeout=60)
+    check_oracles(result["plan"], rows, keys)
     return result
 
 

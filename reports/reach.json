@@ -368,9 +368,9 @@
       "public": 174
     },
     "com.actelion.research.chem.mcs": {
-      "both": 74,
-      "entered": 94,
-      "explicit": 74,
+      "both": 82,
+      "entered": 103,
+      "explicit": 82,
       "public": 146
     },
     "com.actelion.research.chem.mmp": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5210,
-    "entered": 6154,
-    "explicit": 5314,
+    "both": 5218,
+    "entered": 6163,
+    "explicit": 5322,
     "public": 10268
   }
 }

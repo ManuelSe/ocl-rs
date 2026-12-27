@@ -6808,5 +6808,55 @@
     "evidence": "docs/ring-templates.md",
     "observed": "The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration.",
     "expected": "Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others."
+  },
+  {
+    "id": "smiles-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmartsClosureTest.closingBond",
+    "control": "SmartsClosureTest.controls",
+    "evidence": "docs/smarts-closures.md",
+    "observed": "Cyclopropene is found with C~1CC1 but missed with C1CC~1. Ring restrictions ending in @ can also be lost at either end.",
+    "expected": "Both spellings should match cyclopropane and cyclopropene. A chain should be rejected."
+  },
+  {
+    "id": "mmffparam-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffAromaticResonanceTest.pairedTorsions",
+    "control": "MmffAromaticResonanceTest.parameterControls",
+    "evidence": "docs/mmff-aromatic-resonance.md",
+    "observed": "Two equivalent nitrogens in [O-][n+]1ncc[n-]1 have identical MMFF types and charges. Exchanging the localized double bond and negative charge swaps the two torsion coefficients and changes the energy at fixed coordinates.",
+    "expected": "Equivalent sites should have the same coefficient. The aromatic rule gives 3.6 kcal/mol for both, matching RDKit and Open Babel. No explicit 76–82 parameter is tabulated."
+  },
+  {
+    "id": "mcs-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FastMcsTest.stale",
+    "control": "FastMcsTest.reuse",
+    "evidence": "docs/fast-mcs.md",
+    "observed": "After a two-bond success, propane and hydrazine have no common bond, yet the score is 1.0. A fresh instance throws when the score is requested.",
+    "expected": "A failed search should consistently report zero regardless of the previous comparison."
+  },
+  {
+    "id": "mcs-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FastMcsTest.branches",
+    "control": "FastMcsTest.ringModes",
+    "evidence": "docs/fast-mcs.md",
+    "observed": "The shared five-carbon path is missed in 24 of 120 bond orders. A three-bond path is chosen.",
+    "expected": "A four-bond path exists. Five shared bonds are impossible because only the branched molecule has a degree-three atom."
+  },
+  {
+    "id": "mcs-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FastMcsTest.predicates",
+    "control": "FastMcsTest.simplePaths",
+    "evidence": "docs/fast-mcs.md",
+    "observed": "Propane is reported to contain a common bond with [C;R]C. Atom and bond restrictions are lost when the fragment is rebuilt.",
+    "expected": "The two-atom ring query cannot match a chain. A constraint should survive copying."
   }
 ]

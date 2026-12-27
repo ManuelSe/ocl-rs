@@ -56,22 +56,15 @@ def summarize(plan, rows, wall):
     for row in rows:
         want = data if row["domain"] == "copy" else codes
         require(row["oracleSha256"] == hashlib.sha256(want).hexdigest(), "record checksum")
-        for field in ("peakRssKiB", "uptimeMs", "processNs", "preflightNs"):
-            require(type(row[field]) is int and row[field] > 0, "invalid " + field)
-        duration = sum(row["warmupNs"]) + sum(row["measuredNs"]) + row["preflightNs"]
-        require(duration <= row["processNs"], "impossible fork timing")
-    require(type(wall) is int and wall >= sum(row["processNs"] for row in rows),
-            "impossible overall timing")
+        require(type(row["uptimeMs"]) is int and row["uptimeMs"] > 0, "invalid uptimeMs")
+    bench.check_wall(rows, wall)
     return summary
 
 
 def verify(report):
-    result = report["result"]
-    require(report["sha256"] == bench.digest(result), "report checksum")
-    require(result["plan"] == read(plan_path) and result["provenance"] == provenance(),
-            "stale record benchmark")
-    require(result["summary"] == summarize(result["plan"], result["runs"], result["wallNs"]),
-            "summary mismatch")
+    result = bench.checked_result(report, read(plan_path), provenance())
+    expected = summarize(result["plan"], result["runs"], result["wallNs"])
+    require(bench.dump(result["summary"]) == bench.dump(expected), "summary mismatch")
     return result
 
 

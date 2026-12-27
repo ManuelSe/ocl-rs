@@ -376,6 +376,18 @@ def expected_outcomes(outstanding, revision=None):
             "RingTemplateTest.masks",
             "RingTemplateTest.fiveTrans",
         })
+    if "smiles-009" in outstanding:
+        failures.update({
+            "SmartsClosureTest.ringMembership",
+            "SmartsClosureTest.combined",
+            "SmartsClosureTest.reusedDigits",
+        })
+    if "mmffparam-003" in outstanding:
+        failures.update({
+            "MmffAromaticResonanceTest.fiveMemberedRings",
+            "MmffAromaticResonanceTest.fixedGeometry",
+            "MmffEmpiricalTorsionTest.aromaticClassControl",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

@@ -62,7 +62,7 @@ class RecordChecks(unittest.TestCase):
     def test_report_binding(self):
         summary = rb.summarize(self.plan, self.rows, self.wall)
         result = dict(plan=self.plan, runs=self.rows, provenance=rb.provenance(),
-                      wallNs=self.wall, summary=summary)
+                      wallNs=self.wall, summary=summary, environment=rb.bench.environment())
         digest = rb.bench.digest(result)
         rb.verify(dict(result=result, sha256=digest))
         with self.assertRaisesRegex(ValueError, "report checksum"):

@@ -1303,3 +1303,14 @@ substring census for path counts and signed comparisons for zero-valued
 scores. Retain the global size denominator when counting both sides
 of a bridge in the presence of spectator components. Validate connected
 inputs separately.
+
+## 2026-12-27 · Search completeness and measurement evidence
+
+Check distinct maximal structures independently of the number of
+embeddings. Count the work added by retaining pending subsets and
+preserve repeat access to enumeration. Use the localized bond swap
+as an independent test of MMFF symmetry. Keep the coefficient proposal
+separate from the unchanged Java observation. Require benchmark
+checksums, strict JSON types, feasible sequential timings and an
+untimed reconstruction of the verified outputs. Keep older reports
+as historical records of the earlier driver revision.

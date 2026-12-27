@@ -518,6 +518,7 @@ def main():
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_candidate.py")
             run(sys.executable, "scripts/test_record_bench.py")
+            run(sys.executable, "scripts/test_domain_bench.py")
             run(sys.executable, "scripts/test_bridges.py")
             run(sys.executable, "scripts/test_inventory.py")
             run(sys.executable, "scripts/test_maven.py")

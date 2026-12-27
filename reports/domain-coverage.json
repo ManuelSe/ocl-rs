@@ -408,7 +408,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1615,
+        1616,
         2043
       ],
       "LINE": [
@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1137,
+        1139,
         1417
       ],
       "LINE": [
-        1504,
+        1508,
         1667
       ],
       "METHOD": [
@@ -740,11 +740,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        578,
+        585,
         814
       ],
       "LINE": [
-        596,
+        605,
         820
       ],
       "METHOD": [
@@ -1376,7 +1376,7 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        699,
+        700,
         810
       ],
       "LINE": [
@@ -2622,7 +2622,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Charge": {
       "BRANCH": [
-        109,
+        110,
         121
       ],
       "LINE": [
@@ -3282,6 +3282,20 @@
       "METHOD": [
         23,
         24
+      ]
+    },
+    "com.actelion.research.chem.mcs.MCSFast": {
+      "BRANCH": [
+        84,
+        100
+      ],
+      "LINE": [
+        195,
+        208
+      ],
+      "METHOD": [
+        17,
+        17
       ]
     },
     "com.actelion.research.chem.mcs.SubStructSearchExhaustiveTreeWalker": {

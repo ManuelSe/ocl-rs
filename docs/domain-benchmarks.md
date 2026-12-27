@@ -208,3 +208,60 @@ zero resident memory, incorrect summary and stale JAR digest.
 The separate benzene pilot passed the IDCode check and took a median
 53.35 ms per 1,000 records (range 48.14–74.15 ms)
 over seven measured batches after three warmups.
+
+## Report integrity follow-up
+
+An earlier report passed verification after nine independent edits
+and replacement of its outer digest. These included a zero wall time,
+a preflight as long as the entire process, Boolean worker and memory
+values, absent collector observations, an empty environment, an integer
+in place of a Boolean summary, and replacement of the carbonyl or rigid
+fit digest in every fork. These were local synthetic corruptions.
+
+The revised check requires the exact report and row fields, integral
+counts, recorded JVM and machine context, a UTC time, nonnegative load,
+distinct processor IDs, and named collector observations. An unsupported
+collector measurement may be −1. The process time must cover preflight,
+warmup and measurement. The total wall time must cover the sequential
+process times. A changed plan, provenance or summary must fail even when
+Python would compare the two values as equal. The ordered record
+measurements share these checks and retain their separate output files
+and uptime controls.
+
+Recompute the carbonyl count digest from the independent counts in the
+plan and the rigid target digest from the prescribed coordinates using
+double precision. Replay the FFP key searches in a separate untimed
+process. The last check uses OCL's own search and key data and cannot
+provide independent scientific validation. All three catch a consistently
+replaced digest in the report. The updated driver and verifier have new
+source hashes. Older reports should be read with the matching historical
+commit. Always retain the machine and load data alongside timings.
+
+## December 27 verification run
+
+All 18 JVM runs completed in 93.54 seconds. The saved
+report passed a separate replay check. The one-minute load average
+was 30.96 with parallel validation and conformer work in progress.
+The working tree at 2ffe07e included uncommitted changes. These results
+exercise the measurement and reporting paths only. Ratios compare
+the two-worker and one-worker medians. The rate and its median
+absolute deviation are in operations per second. Times are per batch.
+
+| Work | Workers | Median | MAD | p50 / p95 / p99 ms | Peak KiB | Variable | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| carbonyl | 1 | 762,860 | 12,116 | 5.01 / 10.70 / 16.06 | 154,976 | yes | — |
+| carbonyl | 2 | 659,047 | 61,044 | 10.05 / 18.60 / 23.98 | 155,612 | yes | 0.86× |
+| ffp512 | 1 | 1,651 | 150 | 36.38 / 56.25 / 71.51 | 154,608 | yes | — |
+| ffp512 | 2 | 2,296 | 331 | 57.10 / 71.66 / 77.10 | 155,268 | yes | 1.39× |
+| rigidFit | 1 | 231,726 | 2,561 | 8.30 / 13.38 / 18.72 | 151,616 | no | — |
+| rigidFit | 2 | 228,939 | 46,366 | 16.83 / 25.84 / 31.03 | 151,736 | yes | 0.99× |
+
+The local report payload has SHA-256
+`28db77f85e03386535de94df74a6c63b3894027f4d3a9499a448c02ca29d9166`.
+The Java driver has SHA-256
+`41ec4b2aac21053b322802f4c6c229ae2eff50309073a5d5688bda757ee5ac33`.
+
+All nine altered copies described above were rejected after their outer
+digests were recomputed. The separate benzene pilot retained the IDCode
+`gFp@DiTt@@@` with a median of 66.14 ms per 1,000 records after three
+warmups, ranging from 47.87 to 74.18 ms over seven measured batches.

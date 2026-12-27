@@ -70,9 +70,10 @@ and 76. Both libraries see an aromatic bond. The packaged `atom.csv`
 and Open Babel 3.1.1 `mmffprop.par` set the aromatic flag on 82 only.
 The OCL aromatic-pair rule requires both flags. Rule G therefore gives
 V2 = 6 × 0.15 × 2 = 1.8 kcal/mol. RDKit gives 3.6. The separate
-`aromaticClassControl` retains OCL's convention. A different treatment
-of this formally charged five-membered ring would require scientific
-review. No change is proposed for that comparison.
+`aromaticClassControl` preserves this observation on the pin. A
+[later resonance test](mmff-aromatic-resonance.md) checks equivalent
+drawings at fixed geometry. Its proposal applies to the central pair
+76–82. The corrected control requires 3.6. Review remains open.
 
 ## mmffparam-002
 
