@@ -4858,5 +4858,105 @@
     "evidence": "docs/summary-statistics.md",
     "observed": "An infinite median is returned for a pair of identical finite values.",
     "expected": "The median of two identical finite numbers should equal either number."
+  },
+  {
+    "id": "structurecalc-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureSelectionTest.cropSelection",
+    "control": "StructureSelectionTest.outside",
+    "evidence": "docs/structure-selection.md",
+    "observed": "Reading neighbours from the new molecule throws NullPointerException.",
+    "expected": "Both positions and the triple bond should be retained."
+  },
+  {
+    "id": "structurecalc-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureSelectionTest.mixedExtraction",
+    "control": "StructureSelectionTest.standalone",
+    "evidence": "docs/structure-selection.md",
+    "observed": "The returned molecule has five atoms and two bonds.",
+    "expected": "The ligand has two atoms and one bond."
+  },
+  {
+    "id": "moldisthist-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VisualCodecTest.spatialRoundTrip",
+    "control": "VisualCodecTest.planarRoundTrip",
+    "evidence": "docs/visual-codec.md",
+    "observed": "Reading the encoded visualization replaces the stored three-dimensional coordinates with a new planar drawing. Point centres move as well.",
+    "expected": "Recover the stored conformer and derive point centres from its atom coordinates. Planar inputs should retain the existing behavior."
+  },
+  {
+    "id": "moldisthist-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VisualCodecTest.prunedIndices",
+    "control": "VisualCodecTest.ionAfterSelectedAtoms",
+    "evidence": "docs/visual-codec.md",
+    "observed": "When a sodium ion precedes C–O–N, the encoded carbon and oxygen points refer to oxygen and nitrogen after decoding.",
+    "expected": "The point-to-atom mapping should identify the same atoms after unrelated isolated atoms have been removed and the molecule has been put in canonical order."
+  },
+  {
+    "id": "matrix-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixTransformTest.selectedRow",
+    "control": "MatrixTransformTest.flatten",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "When the second row is reshaped, the values of the first row are returned.",
+    "expected": "The selected row should be copied into the requested number of columns in row-major order."
+  },
+  {
+    "id": "matrix-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixTransformTest.oneEntry",
+    "control": "MatrixTransformTest.diagonalVectors",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "When a vector of length one is converted to a diagonal matrix, its only value is lost.",
+    "expected": "The single diagonal entry should equal the input value."
+  },
+  {
+    "id": "matrix-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixTransformTest.twoRows",
+    "control": "MatrixTransformTest.rowOrdering",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "With two rows, the original order is always restored by Matrix.shuffleRows().",
+    "expected": "Both orders should be possible, with all values in each row kept together."
+  },
+  {
+    "id": "matrix-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFormatTest.rowTags",
+    "control": "MatrixFormatTest.tagCounts",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "An IndexOutOfBoundsException is thrown when a table with one label per row is formatted.",
+    "expected": "Each label should be printed at the start of the corresponding row."
+  },
+  {
+    "id": "matrix-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFormatTest.columnTags",
+    "control": "MatrixFormatTest.tagCounts",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "The separator passed to toStringWithColTags is ignored in both the header and the data.",
+    "expected": "The supplied string should separate adjacent fields."
+  },
+  {
+    "id": "matrix-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFormatTest.window",
+    "control": "MatrixFormatTest.wholeTable",
+    "evidence": "docs/matrix-transforms.md",
+    "observed": "Extra tabs and line breaks are added when only part of a matrix is formatted.",
+    "expected": "The same text should be produced as for a matrix containing just those rows and columns."
   }
 ]

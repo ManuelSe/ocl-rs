@@ -487,7 +487,17 @@
     "statistics-003",
     "statistics-004",
     "statistics-005",
-    "statistics-006"
+    "statistics-006",
+    "structurecalc-006",
+    "structurecalc-007",
+    "moldisthist-010",
+    "moldisthist-011",
+    "matrix-008",
+    "matrix-009",
+    "matrix-010",
+    "matrix-011",
+    "matrix-012",
+    "matrix-013"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

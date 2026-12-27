@@ -44,15 +44,15 @@
     },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        523,
+        815,
         900
       ],
       "LINE": [
-        962,
+        1526,
         1661
       ],
       "METHOD": [
-        144,
+        207,
         207
       ]
     },
@@ -1366,21 +1366,35 @@
         352
       ],
       "LINE": [
-        564,
+        565,
         643
       ],
       "METHOD": [
-        80,
+        81,
         83
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder": {
+      "BRANCH": [
+        37,
+        38
+      ],
+      "LINE": [
+        96,
+        99
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.PPNode": {
       "BRANCH": [
-        91,
+        92,
         98
       ],
       "LINE": [
-        247,
+        248,
         254
       ],
       "METHOD": [
@@ -1404,15 +1418,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
       "BRANCH": [
-        478,
+        532,
         660
       ],
       "LINE": [
-        521,
+        583,
         695
       ],
       "METHOD": [
-        51,
+        58,
         74
       ]
     },
@@ -3724,6 +3738,20 @@
       "METHOD": [
         16,
         16
+      ]
+    },
+    "com.actelion.research.util.convert.String2DoubleArray": {
+      "BRANCH": [
+        8,
+        10
+      ],
+      "LINE": [
+        26,
+        35
+      ],
+      "METHOD": [
+        2,
+        4
       ]
     },
     "com.actelion.research.util.datamodel.ByteVec": {

@@ -1030,3 +1030,15 @@ of the existing DoubleArray problem. Require both failures when the
 underlying correction is missing. Do the same for the separate stereo,
 query and narrow interval controls. Returning the maximum for a rank
 of one is a proposed convention requiring upstream review.
+
+### 2026-12-27 · Representation and geometry checks
+
+Use reconstruction and orthogonality to assess small symmetric
+eigendecompositions without fixing eigenvector order or basis. For a
+two-row shuffle, trace both possible swap schedules and retain row
+identity. Keep randomness out of pass criteria. Use JUnit temporary
+directory fields so named methods are selectable with no arguments.
+
+Require actual spatial coordinates as well as stereochemical labels
+when testing visualization round trips. Check source indices before
+pruning ions. Old files with incorrect indices may need regeneration.

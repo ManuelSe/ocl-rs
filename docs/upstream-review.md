@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [484 characterizations](../validation/deviations/open.json) remain
+All [494 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -497,6 +497,16 @@ be reviewed when its result changes.
 | statistics-004 | For three negative integers, each result is shifted by one when the integer getters are used. An exactly representable integer should be preserved. | [Controls](summary-statistics.md) · local review |
 | statistics-005 | An ArrayIndexOutOfBoundsException is thrown when the last percentile is requested with getQuartile(1.0). The maximum should be returned at the upper endpoint of the closed interval. | [Controls](summary-statistics.md) · local review |
 | statistics-006 | An infinite median is returned for a pair of identical finite values. The median of two identical finite numbers should equal either number. | [Controls](summary-statistics.md) · local review |
+| structurecalc-006 | Reading neighbours from the new molecule throws NullPointerException. Both positions and the triple bond should be retained. | [Controls](structure-selection.md) · local review |
+| structurecalc-007 | The returned molecule has five atoms and two bonds. The ligand has two atoms and one bond. | [Controls](structure-selection.md) · local review |
+| moldisthist-010 | Reading the encoded visualization replaces the stored three-dimensional coordinates with a new planar drawing. Point centres move as well. Recover the stored conformer and derive point centres from its atom coordinates. Planar inputs should retain the existing behavior. | [Controls](visual-codec.md) · local review |
+| moldisthist-011 | When a sodium ion precedes C–O–N, the encoded carbon and oxygen points refer to oxygen and nitrogen after decoding. The point-to-atom mapping should identify the same atoms after unrelated isolated atoms have been removed and the molecule has been put in canonical order. | [Controls](visual-codec.md) · local review |
+| matrix-008 | When the second row is reshaped, the values of the first row are returned. The selected row should be copied into the requested number of columns in row-major order. | [Controls](matrix-transforms.md) · local review |
+| matrix-009 | When a vector of length one is converted to a diagonal matrix, its only value is lost. The single diagonal entry should equal the input value. | [Controls](matrix-transforms.md) · local review |
+| matrix-010 | With two rows, the original order is always restored by Matrix.shuffleRows(). Both orders should be possible, with all values in each row kept together. | [Controls](matrix-transforms.md) · local review |
+| matrix-011 | An IndexOutOfBoundsException is thrown when a table with one label per row is formatted. Each label should be printed at the start of the corresponding row. | [Controls](matrix-transforms.md) · local review |
+| matrix-012 | The separator passed to toStringWithColTags is ignored in both the header and the data. The supplied string should separate adjacent fields. | [Controls](matrix-transforms.md) · local review |
+| matrix-013 | Extra tabs and line breaks are added when only part of a matrix is formatted. The same text should be produced as for a matrix containing just those rows and columns. | [Controls](matrix-transforms.md) · local review |
 
 ## Documentation only
 

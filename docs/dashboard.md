@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 484 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 494 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Structure selections](structure-selection.md) | Spatial cuts and rigid receptor extraction | Charge normalization and atom properties |
+| [Flexophore visualization](visual-codec.md) | 240 spatial isotope cases and isolated ions | Prior shifted mappings and hydrogen remapping |
+| [Matrix transformations](matrix-transforms.md) | 19 tests for arithmetic, spectra, row movement and formatting | Legacy text consumers and malformed rows |
 | [Structure geometry](structure-calculator.md) | Paths, contacts and explicit water, 99,704 tree paths | Ring tie choices and isotope handling |
 | [Extended operations](extended-selection.md) | 45 additional signatures and 6,534 exclusion cases | Relative stereo and overlapping matches |
 | [Flexophore graphs](histogram-graphs.md) | 24 tests and 120 permutations with 31 selections | Stored index migration |
@@ -195,11 +198,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 524 differences across
-484 focused regressions and forty related methods. All 450 distinct paired
+time with proposed expectations. The pin produced 534 differences across
+494 focused regressions and forty related methods. All 459 distinct paired
 controls passed.
 
-The 1605 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1634 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -221,7 +224,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 292 groups with at least one measured entry. In 106 groups every public
+The [component analysis](scope.md#dependency-group-review) found 295 groups with at least one measured entry. In 107 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -238,16 +241,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4011 of 13,582 public
-declarations, leaving 9,571 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4086 of 13,582 public
+declarations, leaving 9,496 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 259
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 261
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [4,578 were entered](../reports/reach.json)
-(44.6%), 4011 were explicitly called (39.1%) and 3940 were both entered and explicitly called. 71 targets without a measured entry
+Of 10,268 public methods and constructors, [4,652 were entered](../reports/reach.json)
+(45.3%), 4086 were explicitly called (39.8%) and 4015 were both entered and explicitly called. 71 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -259,9 +262,10 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 962 / 1661 | 523 / 900 |
+| Matrix | 1526 / 1661 | 815 / 900 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -356,10 +360,11 @@ is made from internal execution.
 | MDHIndexTables | 39 / 39 | 12 / 12 |
 | MolDistHist | 248 / 257 | 91 / 100 |
 | MolDistHistHelper | 38 / 155 | 16 / 86 |
-| MolDistHistViz | 564 / 643 | 279 / 352 |
-| PPNode | 247 / 254 | 91 / 98 |
+| MolDistHistViz | 565 / 643 | 279 / 352 |
+| MolDistHistVizEncoder | 96 / 99 | 37 / 38 |
+| PPNode | 248 / 254 | 92 / 98 |
 | PPNodeViz | 101 / 104 | 11 / 12 |
-| StructureCalculator | 521 / 695 | 478 / 660 |
+| StructureCalculator | 583 / 695 | 532 / 660 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
 | SubGraphIndices | 145 / 149 | 80 / 82 |
@@ -529,6 +534,7 @@ is made from internal execution.
 | LittleEndianDataOutputStream | 55 / 55 | 2 / 2 |
 | SmoothingSplineInterpolator | 85 / 85 | 47 / 48 |
 | SortedList | 68 / 68 | 46 / 46 |
+| String2DoubleArray | 26 / 35 | 8 / 10 |
 | ByteVec | 312 / 314 | 120 / 120 |
 | DoubleArray | 134 / 137 | 51 / 52 |
 | IntArray | 216 / 221 | 77 / 80 |

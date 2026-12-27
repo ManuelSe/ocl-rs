@@ -2848,3 +2848,47 @@
 
    private static StatisticsOverview stats(double... values) {
      var s = new StatisticsOverview();
+--- a/StructureSelectionTest.java
++++ b/StructureSelectionTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructureSelectionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D mixture() {
+     var m = new Molecule3D();
+--- a/VisualCodecTest.java
++++ b/VisualCodecTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VisualCodecTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] Z = {6, 8, 7, 11};
+   private static final double[] X = {0, .9, 2.3, -1}, Y = {0, 1.2, 1.2, 0};
+
+--- a/MatrixTransformTest.java
++++ b/MatrixTransformTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MatrixTransformTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Matrix m() {
+     return new Matrix(new int[][]{{1,2,3},{4,5,6}});
+--- a/MatrixFormatTest.java
++++ b/MatrixFormatTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class MatrixFormatTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Matrix m() {
+     return new Matrix(new int[][]{{1,2,3},{4,5,6}});

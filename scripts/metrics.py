@@ -323,6 +323,8 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.util.convert.String2DoubleArray",
+        "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
         "com.actelion.research.calc.statistics.StatisticsOverview",
         "com.actelion.research.calc.statistics.ModelStatisticsOverview",
         "com.actelion.research.calc.statistics.ModelStatisticsOverviewMedian",
@@ -949,8 +951,18 @@ def check_tests(cases):
             "statistics-004",
             "statistics-005",
             "statistics-006",
+            "structurecalc-006",
+            "structurecalc-007",
+            "moldisthist-010",
+            "moldisthist-011",
+            "matrix-008",
+            "matrix-009",
+            "matrix-010",
+            "matrix-011",
+            "matrix-012",
+            "matrix-013",
         }
-        and len(deviations) == len(gate["unresolved"]) == 484,
+        and len(deviations) == len(gate["unresolved"]) == 494,
         "review discrepancy registry",
     )
     for d in deviations:

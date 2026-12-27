@@ -387,6 +387,12 @@
         "signatures": 7
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
+        "dependencies": 195,
+        "dependenciesMissingOverlap": 154,
+        "signatures": 4
+      },
+      {
         "component": "com.actelion.research.util.datamodel.ByteVec",
         "dependencies": 6,
         "dependenciesMissingOverlap": 4,
@@ -640,8 +646,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 259,
-    "withEntries": 292,
+    "withCalls": 261,
+    "withEntries": 295,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -735,13 +741,13 @@
       "public": 1792
     },
     "math": {
-      "both": 358,
-      "branch": 1411,
+      "both": 421,
+      "branch": 1703,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 379,
-      "explicit": 358,
-      "line": 2792,
+      "entered": 440,
+      "explicit": 421,
+      "line": 3356,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -757,13 +763,13 @@
       "public": 289
     },
     "models": {
-      "both": 590,
-      "branch": 3287,
+      "both": 600,
+      "branch": 3385,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 712,
-      "explicit": 598,
-      "line": 6306,
+      "entered": 723,
+      "explicit": 608,
+      "line": 6477,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -801,21 +807,21 @@
       "public": 425
     },
     "support": {
-      "both": 455,
-      "branch": 1189,
+      "both": 457,
+      "branch": 1198,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 512,
-      "explicit": 455,
-      "line": 3109,
+      "entered": 514,
+      "explicit": 457,
+      "line": 3136,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "548b4f4fcfbf142e6000d58a61a76ef58ae190cbd4a0d66eaac67f1026b31f20",
+  "inventory": "ae52bd388e8d9848d284dbbe72771584fc40b5e320950fbac61a21bd9a850b3f",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "bd9e78bd4af96c8ed9c9bf20a1b2f0e5e114a826f4c607711a14ebc11064addf",
+  "records": "22f00c6e476841d04e74b052412ef338a6ede74faae6afd9154375df164a8eee",
   "status": "pending-independent-review",
-  "tests": "0080fc0c554d406d8f4129f3d8ad70e4094f807a53bd62615642fb9d40622e46"
+  "tests": "1eaff6fc593b90858d3a3821fa9f31bd1144ca2e4d6549ec847d2466b1f59bcf"
 }

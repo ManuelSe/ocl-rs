@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 268,
-      "entered": 275,
-      "explicit": 268,
+      "both": 331,
+      "entered": 336,
+      "explicit": 331,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -200,15 +200,15 @@
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
-      "both": 209,
-      "entered": 231,
-      "explicit": 209,
+      "both": 213,
+      "entered": 235,
+      "explicit": 213,
       "public": 363
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator": {
-      "both": 48,
-      "entered": 56,
-      "explicit": 49,
+      "both": 54,
+      "entered": 63,
+      "explicit": 55,
       "public": 95
     },
     "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher": {
@@ -578,9 +578,9 @@
       "public": 11
     },
     "com.actelion.research.util.convert": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 2,
+      "entered": 2,
+      "explicit": 2,
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 3940,
-    "entered": 4578,
-    "explicit": 4011,
+    "both": 4015,
+    "entered": 4652,
+    "explicit": 4086,
     "public": 10268
   }
 }
