@@ -1,9 +1,16 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 226 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 258 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Restraints](harmonic-restraints.md) and [empirical strain](empirical-strain.md) | 6,600 Cartesian differences plus [boundary checks](torsion-seams.md) | force-013…016, fitted seam and patch dependencies |
+| [MMFF lookup](mmff-file-search.md) | 990 interval and 432 composite lookups | force-017…018, path and table limits |
+| [DWAR](dwar-entry.md) | 23 methods with projection and master-copy controls | dwar-001…010, column order and descriptor checks |
+| [Binary data](binary-codec.md) | 32-bit signed values, truncation and all byte values | binarydecoder-001 and binaryencoder-001 |
+| [Reaction index](reaction-index.md) | 25 multiplicities, 22 directed order cases | reactionindex-001…004, high count encoding |
+| [Transformations](transformations.md) | 2,592 ring closure trials and eight methods | transformer-001…004, matching cost |
+| [Depictor views](depictor-views.md) | 1,920 layout and 3,360 scale checks | depictview-001…006, shared placement |
 | [mmCIF](mmcif-entry.md) | 15 local parsing and metadata tests | mmcif-001…007, network paths untested |
 | [Pose and optimizer](optimization-boundaries.md) | 1,024 seeded poses and 1,152 quadratic controls | force-011…012, single-site and exact stops |
 | [Drawing objects](drawing-objects.md) | 11 tests, 15,000 descriptor pairs | drawing-001…005, legacy coordinate loss |
@@ -129,11 +136,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 239 differences across
-226 focused regressions and thirteen related methods. All 216 distinct paired
+time with proposed expectations. The pin produced 271 differences across
+258 focused regressions and thirteen related methods. All 246 distinct paired
 controls passed.
 
-The 878 JUnit methods include eight Bootstrap tests. Additional shared data
+The 957 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -142,42 +149,43 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Seventy domain mutants](../reports/domain-mutations.json) cover torsion,
+[Eighty-two domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens and graph distance cutoffs. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping and mmCIF names. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 221 groups with at least one measured entry. In 60 groups every public
+The [component analysis](scope.md#dependency-group-review) found 233 groups with at least one measured entry. In 70 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-20 groups.
+22 groups.
 
-Angle, ArrayUtils, CanonizerBaseValue, ClassificationData, Coordinates,
-DescriptorEncoder, DoubleVec, IntArrayComparator, IsotopeHelper,
-LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
-ParameterizedStringList, PeriodicTable, ReactionSearchSpecification,
-SortedList, SortedPair, SortedStringList, StructureInfo and VDWRadii.
+Angle, ArrayUtils, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
+ClassificationData, Coordinates, DescriptorEncoder, DoubleVec,
+IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
+LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
+PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
+SortedStringList, StructureInfo and VDWRadii.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2195 of 13,582 public
-declarations, leaving 11,387 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2343 of 13,582 public
+declarations, leaving 11,239 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 176
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 190
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,918 were entered](../reports/reach.json)
-(28.4%), 2195 were explicitly called (21.4%) and 2154 were both entered and explicitly called. 41 targets without a measured entry
+Of 10,268 public methods and constructors, [3,060 were entered](../reports/reach.json)
+(29.8%), 2343 were explicitly called (22.8%) and 2302 were both entered and explicitly called. 41 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -189,7 +197,7 @@ is made from internal execution.
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
-| AbstractDepictor | 769 / 1551 | 437 / 1086 |
+| AbstractDepictor | 806 / 1551 | 460 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
@@ -200,15 +208,17 @@ is made from internal execution.
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
+| DepictorTransformation | 86 / 86 | 31 / 32 |
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
+| ExtendedDepictor | 256 / 284 | 151 / 190 |
 | ExtendedMolecule | 1580 / 1911 | 1448 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 702 / 1231 | 495 / 820 |
-| IsomericSmilesCreator | 371 / 577 | 342 / 598 |
+| IsomericSmilesCreator | 373 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1284 / 1667 | 960 / 1417 |
+| Molecule | 1285 / 1667 | 963 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -221,7 +231,7 @@ is made from internal execution.
 | SSSearcher | 784 / 899 | 606 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 469 / 820 | 438 / 814 |
+| SmilesParser | 470 / 820 | 440 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 220 / 238 | 182 / 230 |
@@ -246,13 +256,14 @@ is made from internal execution.
 | ConformerSet | 62 / 89 | 33 / 48 |
 | HydrogenAssembler | 235 / 255 | 166 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| TorsionDB | 241 / 271 | 189 / 227 |
+| TorsionDB | 242 / 271 | 190 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |
 | TorsionDescriptorHelper | 157 / 192 | 103 / 152 |
-| TorsionDetail | 193 / 242 | 155 / 236 |
+| TorsionDetail | 194 / 242 | 158 / 236 |
 | TorsionPrediction | 239 / 239 | 109 / 156 |
 | TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |
+| StatisticalTorsionTerm | 130 / 131 | 36 / 38 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerFunctionalGroups | 54 / 58 | 42 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
@@ -283,7 +294,7 @@ is made from internal execution.
 | HBTerm | 131 / 133 | 57 / 60 |
 | MetalTerm | 97 / 98 | 33 / 34 |
 | SimpleMetalTerm | 94 / 95 | 33 / 34 |
-| InteractionTerm | 29 / 30 | 6 / 10 |
+| InteractionTerm | 29 / 30 | 8 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
 | AbstractForceField | 202 / 210 | 99 / 111 |
@@ -296,6 +307,7 @@ is made from internal execution.
 | MMFFPositionConstraint | 46 / 48 | 18 / 22 |
 | OutOfPlane | 72 / 72 | 65 / 66 |
 | PeriodicTable | 25 / 25 | 36 / 36 |
+| Sdf | 30 / 38 | 11 / 12 |
 | Search | 36 / 37 | 34 / 38 |
 | Separation | 22 / 22 | 16 / 16 |
 | SortedPair | 21 / 21 | 20 / 20 |
@@ -316,11 +328,12 @@ is made from internal execution.
 | Atom | 637 / 668 | 760 / 911 |
 | Charge | 132 / 134 | 109 / 121 |
 | Torsion | 36 / 37 | 34 / 40 |
-| InteractionAtomTypeCalculator | 69 / 175 | 53 / 196 |
+| InteractionAtomTypeCalculator | 69 / 175 | 55 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
-| CompoundFileParser | 44 / 57 | 20 / 28 |
-| DWARFileParser | 145 / 374 | 71 / 286 |
+| CompoundFileParser | 54 / 57 | 26 / 28 |
+| DWARFileCreator | 144 / 147 | 65 / 66 |
+| DWARFileParser | 349 / 374 | 242 / 286 |
 | ODEFileParser | 59 / 144 | 31 / 118 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 32 / 36 | 9 / 12 |
@@ -355,7 +368,10 @@ is made from internal execution.
 | EvaluableFlexibleOverlap | 303 / 339 | 98 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
 | AngleConstraint | 33 / 34 | 1 / 2 |
+| BondConstraint | 22 / 22 | 0 / 0 |
+| EmpiricalLigandStrain | 58 / 60 | 34 / 36 |
 | PositionConstraint | 25 / 25 | 2 / 2 |
+| TorsionConstraint | 34 / 35 | 19 / 20 |
 | CLogPPredictor | 46 / 57 | 16 / 26 |
 | DrugScoreCalculator | 11 / 12 | 7 / 8 |
 | DruglikenessPredictor | 38 / 57 | 13 / 24 |
@@ -374,10 +390,15 @@ is made from internal execution.
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 308 / 410 | 222 / 358 |
+| ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 39 / 178 | 16 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 47 / 64 |
+| Transformer | 71 / 71 | 40 / 42 |
+| TransformerRule | 71 / 96 | 41 / 76 |
 | Angle | 52 / 52 | 26 / 28 |
 | ArrayUtils | 215 / 217 | 136 / 142 |
+| BinaryDecoder | 40 / 44 | 14 / 14 |
+| BinaryEncoder | 60 / 60 | 24 / 24 |
 | BitUtils | 42 / 43 | 6 / 6 |
 | DoubleVec | 292 / 292 | 126 / 126 |
 | IntArrayComparator | 11 / 11 | 16 / 16 |

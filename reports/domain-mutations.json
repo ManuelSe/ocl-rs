@@ -420,6 +420,78 @@
       "mutated": "1954b37d136a6991de5cd6c333f49d64cae6823829eb229d62275bfc162be085",
       "owner": "descriptor/flexophore/calculator/StructureCalculator",
       "test": "FragmentDistanceTest.pathAndCycle"
+    },
+    {
+      "assertion": "assertEquals(25 * Math.pow(distance - 1.5, 2),",
+      "mutated": "ce88e525dd59878af86993812cb9dcbc52a2532b774a2b0779322f6fad4404a7",
+      "owner": "potentialenergy/BondConstraint",
+      "test": "HarmonicBondTest.distanceAndSlope"
+    },
+    {
+      "assertion": "assertEquals(expected, energy(center + offset, center, 20),",
+      "mutated": "162d71c7e83fd2c67040174e72b883e5961e210844c97b4c8818111168b2700f",
+      "owner": "potentialenergy/TorsionConstraint",
+      "test": "TorsionIntervalTest.ordinaryAndReflected"
+    },
+    {
+      "assertion": "assertEquals(.75, helper.getGyrationRadius(conf));",
+      "mutated": "ab0069aa21658621f8a3f81f7d65b4029b046a11f113f2a86fad1934bd5eb379",
+      "owner": "optimization/MCHelper",
+      "test": "MonteCarloPoseTest.rigidMoves"
+    },
+    {
+      "assertion": "assertArrayEquals(new double[] {0}, new OptimizerLBFGS(1, eps).optimize(equal));",
+      "mutated": "da3574dea52166f2b2c5cf7e329fa6c0680c2c72671dd37bc53174551677d5f4",
+      "owner": "optimization/OptimizerLBFGS",
+      "test": "LbfgsBoundaryTest.strictThreshold"
+    },
+    {
+      "assertion": "assertEquals(expected, Search.binary(0, key, lo, hi, low, new Column(v)));",
+      "mutated": "8d91d23dbbd20f01b877a0099f2be17886dd25303ac3f2d76e312c17c9f6e369",
+      "owner": "forcefield/mmff/Search",
+      "test": "MmffSearchRangeTest.duplicateBoundaries"
+    },
+    {
+      "assertion": "assertEquals(6, p.y);",
+      "mutated": "38bd4dc7034bbd9df14f86d8adbffc8ddc333d81ee12444b39089f2108504539",
+      "owner": "DepictorTransformation",
+      "test": "DepictorViewTest.composition"
+    },
+    {
+      "assertion": "assertEquals(s, a.getDescriptor());",
+      "mutated": "3442467faa13e997fbc868e49e5db7fbda35f28bc6b0d2fb8f7604fbc3bfc16d",
+      "owner": "reaction/ReactionArrow",
+      "test": "DrawingObjectTest.wire"
+    },
+    {
+      "assertion": "assertArrayEquals(expected, t.getTransformedBondList(m, 0));",
+      "mutated": "568f32de9aff98a680a0fd4fc9e806eed0f98dee1e1724137c025a5cadc5a20b",
+      "owner": "reaction/TransformerRule",
+      "test": "TransformationTest.changeAndRemove"
+    },
+    {
+      "assertion": "assertArrayEquals(expected, actual, index::getFoundKeys);",
+      "mutated": "5dd3628c07fc1b605ee9a4aa1bac495d90572e0f9ebce5f33d6dbfa69080bd87",
+      "owner": "reaction/ReactionIndexer",
+      "test": "ReactionIndexTest.orderChanges"
+    },
+    {
+      "assertion": "assertTrue(b.is(\"entry\"));",
+      "mutated": "046e197f55d6e0e709d480d110f5382a8aa28b4208ac81e7bb5df53297c06052",
+      "owner": "io/pdb/mmcif/MMCIFBlock",
+      "test": "MmcifEntryTest.nameControls"
+    },
+    {
+      "assertion": "assertEquals(\"@@@@@@\" + NL, BinaryEncoder.toString(new int[0], 32));",
+      "mutated": "d2c489798ff52d2c1f5da5caf11e2b3f522b679661849b36cfa7f20539a7da97",
+      "owner": "com.actelion.research.util.BinaryEncoder",
+      "test": "BinaryCodecTest.knownVectors"
+    },
+    {
+      "assertion": "assertArrayEquals(new byte[] {42}, BinaryDecoder.toBytes(\"@@@@@Rh\", 8));",
+      "mutated": "d89f0620bf1d6f5edff9c1946f74d6c16d166e238568265c5974e9365e10bd59",
+      "owner": "com.actelion.research.util.BinaryDecoder",
+      "test": "BinaryCodecTest.knownVectors"
     }
   ]
 }

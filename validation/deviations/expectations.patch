@@ -2015,3 +2015,124 @@
 +  private static final boolean PIN = false;
    @TempDir static Path folder;
    private static final Map<String, String> outcomes = new TreeMap<>();
+--- a/TorsionIntervalTest.java
++++ b/TorsionIntervalTest.java
+@@ -7,7 +7,7 @@
+
+ class TorsionIntervalTest {
+   // force-013
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static double energy(double phi, double center, double width) {
+     var m = new SmilesParser().parseMolecule("CCCC");
+--- a/TorsionDerivativeTest.java
++++ b/TorsionDerivativeTest.java
+@@ -9,7 +9,7 @@
+
+ class TorsionDerivativeTest {
+   // force-014
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Conformer geometry(double angle) {
+     var m = new SmilesParser().parseMolecule("CCCC");
+--- a/DwarEntryTest.java
++++ b/DwarEntryTest.java
+@@ -13,7 +13,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class DwarEntryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String START = "<datawarrior-fileinfo>\n<version=\"3.3\">\n";
+   private static final String END = "</datawarrior-fileinfo>\n";
+   private static final String FIRST = "<datawarrior properties>";
+--- a/ReactionIndexTest.java
++++ b/ReactionIndexTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionIndexTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Reaction rxn(String a, String b) {
+     var p = new SmilesParser();
+--- a/StatisticalDihedralTest.java
++++ b/StatisticalDihedralTest.java
+@@ -8,7 +8,7 @@
+
+ class StatisticalDihedralTest {
+   // force-015
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private record Sample(
+       Conformer c, StatisticalTorsionTerm term, SplineFunction spline, int[] atoms) {
+--- a/LigandStrainSumTest.java
++++ b/LigandStrainSumTest.java
+@@ -11,7 +11,7 @@
+
+ class LigandStrainSumTest {
+   // force-016
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private record Sample(
+       Conformer c, int[] types, BondRotationHelper helper, EmpiricalLigandStrain strain) {}
+--- a/DepictorViewTest.java
++++ b/DepictorViewTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DepictorViewTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-10;
+   private static final int TARGET = cModeInflateToMaxAVBL | 20;
+
+--- a/BinaryCodecTest.java
++++ b/BinaryCodecTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BinaryCodecTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String NL = System.lineSeparator();
+
+   private static String bits(int value, int width) {
+--- a/TransformationTest.java
++++ b/TransformationTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class TransformationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String CHAIN = "[CH3:1][CH2:2][OH:3]";
+   private static final String RING = "[CH2:1]1[CH2:2][O:3]1";
+
+--- a/MmffSdfPathTest.java
++++ b/MmffSdfPathTest.java
+@@ -22,7 +22,7 @@
+   }
+
+   // force-017
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path root;
+
+   private static String record(String newline) {
+--- a/MmffSearchRangeTest.java
++++ b/MmffSearchRangeTest.java
+@@ -6,7 +6,7 @@
+
+ class MmffSearchRangeTest {
+   // force-018
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final class Column implements Searchable {
+     final int[] values;

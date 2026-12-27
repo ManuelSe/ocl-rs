@@ -86,15 +86,15 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        437,
+        460,
         1086
       ],
       "LINE": [
-        769,
+        806,
         1551
       ],
       "METHOD": [
-        57,
+        69,
         88
       ]
     },
@@ -238,6 +238,20 @@
         15
       ]
     },
+    "com.actelion.research.chem.DepictorTransformation": {
+      "BRANCH": [
+        31,
+        32
+      ],
+      "LINE": [
+        86,
+        86
+      ],
+      "METHOD": [
+        20,
+        20
+      ]
+    },
     "com.actelion.research.chem.DrawingObjectFactory": {
       "BRANCH": [
         10,
@@ -264,6 +278,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.ExtendedDepictor": {
+      "BRANCH": [
+        151,
+        190
+      ],
+      "LINE": [
+        256,
+        284
+      ],
+      "METHOD": [
+        28,
+        29
       ]
     },
     "com.actelion.research.chem.ExtendedMolecule": {
@@ -310,11 +338,11 @@
         598
       ],
       "LINE": [
-        371,
+        373,
         577
       ],
       "METHOD": [
-        26,
+        27,
         30
       ]
     },
@@ -348,11 +376,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        960,
+        963,
         1417
       ],
       "LINE": [
-        1284,
+        1285,
         1667
       ],
       "METHOD": [
@@ -530,11 +558,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        438,
+        440,
         814
       ],
       "LINE": [
-        469,
+        470,
         820
       ],
       "METHOD": [
@@ -872,11 +900,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDB": {
       "BRANCH": [
-        189,
+        190,
         227
       ],
       "LINE": [
-        241,
+        242,
         271
       ],
       "METHOD": [
@@ -914,11 +942,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDetail": {
       "BRANCH": [
-        155,
+        158,
         236
       ],
       "LINE": [
-        193,
+        194,
         242
       ],
       "METHOD": [
@@ -966,6 +994,20 @@
       "METHOD": [
         3,
         3
+      ]
+    },
+    "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionTerm": {
+      "BRANCH": [
+        36,
+        38
+      ],
+      "LINE": [
+        130,
+        131
+      ],
+      "METHOD": [
+        5,
+        5
       ]
     },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {
@@ -1386,7 +1428,7 @@
     },
     "com.actelion.research.chem.docking.scoring.idoscore.InteractionTerm": {
       "BRANCH": [
-        6,
+        8,
         10
       ],
       "LINE": [
@@ -1564,6 +1606,20 @@
       "METHOD": [
         2,
         2
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.Sdf": {
+      "BRANCH": [
+        11,
+        12
+      ],
+      "LINE": [
+        30,
+        38
+      ],
+      "METHOD": [
+        2,
+        3
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.Search": {
@@ -1828,7 +1884,7 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        53,
+        55,
         196
       ],
       "LINE": [
@@ -1870,29 +1926,43 @@
     },
     "com.actelion.research.chem.io.CompoundFileParser": {
       "BRANCH": [
-        20,
+        26,
         28
       ],
       "LINE": [
-        44,
+        54,
         57
       ],
       "METHOD": [
-        12,
+        13,
         13
+      ]
+    },
+    "com.actelion.research.chem.io.DWARFileCreator": {
+      "BRANCH": [
+        65,
+        66
+      ],
+      "LINE": [
+        144,
+        147
+      ],
+      "METHOD": [
+        22,
+        22
       ]
     },
     "com.actelion.research.chem.io.DWARFileParser": {
       "BRANCH": [
-        71,
+        242,
         286
       ],
       "LINE": [
-        145,
+        349,
         374
       ],
       "METHOD": [
-        9,
+        37,
         38
       ]
     },
@@ -2364,6 +2434,30 @@
         3
       ]
     },
+    "com.actelion.research.chem.potentialenergy.BondConstraint": {
+      "LINE": [
+        22,
+        22
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.potentialenergy.EmpiricalLigandStrain": {
+      "BRANCH": [
+        34,
+        36
+      ],
+      "LINE": [
+        58,
+        60
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
     "com.actelion.research.chem.potentialenergy.PositionConstraint": {
       "BRANCH": [
         2,
@@ -2376,6 +2470,20 @@
       "METHOD": [
         2,
         2
+      ]
+    },
+    "com.actelion.research.chem.potentialenergy.TorsionConstraint": {
+      "BRANCH": [
+        19,
+        20
+      ],
+      "LINE": [
+        34,
+        35
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.prediction.CLogPPredictor": {
@@ -2622,6 +2730,20 @@
         15
       ]
     },
+    "com.actelion.research.chem.reaction.ReactionIndexer": {
+      "BRANCH": [
+        173,
+        317
+      ],
+      "LINE": [
+        328,
+        473
+      ],
+      "METHOD": [
+        40,
+        45
+      ]
+    },
     "com.actelion.research.chem.reaction.ReactionSearch": {
       "BRANCH": [
         16,
@@ -2650,6 +2772,34 @@
         20
       ]
     },
+    "com.actelion.research.chem.reaction.Transformer": {
+      "BRANCH": [
+        40,
+        42
+      ],
+      "LINE": [
+        71,
+        71
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.reaction.TransformerRule": {
+      "BRANCH": [
+        41,
+        76
+      ],
+      "LINE": [
+        71,
+        96
+      ],
+      "METHOD": [
+        14,
+        14
+      ]
+    },
     "com.actelion.research.util.Angle": {
       "BRANCH": [
         26,
@@ -2676,6 +2826,34 @@
       "METHOD": [
         42,
         42
+      ]
+    },
+    "com.actelion.research.util.BinaryDecoder": {
+      "BRANCH": [
+        14,
+        14
+      ],
+      "LINE": [
+        40,
+        44
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
+    "com.actelion.research.util.BinaryEncoder": {
+      "BRANCH": [
+        24,
+        24
+      ],
+      "LINE": [
+        60,
+        60
+      ],
+      "METHOD": [
+        7,
+        7
       ]
     },
     "com.actelion.research.util.BitUtils": {

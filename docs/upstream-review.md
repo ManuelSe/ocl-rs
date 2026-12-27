@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [226 characterizations](../validation/deviations/open.json) remain
+All [258 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -233,6 +233,38 @@ be reviewed when its result changes.
 | reaction-007 | A prior successful result is still returned after an invalid index request or an overused atom map. After a failed classification the result should be null, as on a fresh instance. | [Controls](reaction-classification.md) · local review |
 | reaction-008 | A 64-atom unmapped chain throws an array bounds exception before the fragment limit is reached. Allow 64 entries and return the existing fragment limit code above 64. | [Controls](reaction-classification.md) · local review |
 | reaction-009 | Changing only the mapping number from 511 to 512 causes an array bounds exception. An equivalent substitution should give the same classification with either label. | [Controls](reaction-classification.md) · local review |
+| force-013 | A 330° error is charged for a torsion inside the allowed interval. The distance is zero inside the interval and follows the shorter arc to the nearest boundary outside. | [Controls](harmonic-restraints.md) · local review |
+| force-014 | At 90° with a 120° ± 20° target, the first atom has a reported z derivative of zero. The derivative is −50π/18, or about −8.72665 per Å. All four gradients must sum to zero. | [Controls](harmonic-restraints.md) · local review |
+| dwar-001 | Writing a molecule with coordinate column −1 throws ArrayIndexOutOfBoundsException. The documented sentinel should store only the canonical structure. | [Controls](dwar-entry.md) · local review |
+| dwar-002 | A plain text column throws when queried before any property exists. A lookup with no properties should return null, as it already does once a different column has a property. | [Controls](dwar-entry.md) · local review |
+| dwar-003 | The properties section ends with another opening tag. The template should be closed after the last property. | [Controls](dwar-entry.md) · local review |
+| dwar-004 | Copying a file ending at the table can throw in writeEnd. A source with no footer should have an empty buffered tail. | [Controls](dwar-entry.md) · local review |
+| dwar-005 | Unknown row counts cause allocation errors. An inaccurate count drops or duplicates rows. Structures can be moved after text or indexed beyond the projected width. Return the rows actually read. Keep visible columns in source order, with matching headers, omitting auxiliary fields. | [Controls](dwar-entry.md) · local review |
+| dwar-006 | A short row inherits omitted columns, including a previous structure. If a short row is accepted, its missing cells should be empty like explicit trailing tabs. | [Controls](dwar-entry.md) · local review |
+| dwar-007 | A reaction can be returned as the molecule IDCode when the reaction column is named Structure. Only an idcode column should be eligible as the primary molecule. | [Controls](dwar-entry.md) · local review |
+| dwar-008 | A Reader starting with a Unicode byte order mark is rejected, while a file with the same content is accepted. Allow the same header with either input route. | [Controls](dwar-entry.md) · local review |
+| dwar-009 | An invalid header is rejected but the file descriptor remains open, even after close is called. Release files opened by the constructor when initialization fails. | [Controls](dwar-entry.md) · local review |
+| dwar-010 | The extracted bytes are correct but their encoded lines disappear from the buffered tail. A master copy can lose the embedded data. When both flags are supplied, the encoded footer and the extracted bytes should both be available. | [Controls](dwar-entry.md) · local review |
+| reactionindex-001 | Unchanged dichloromethane is indexed as gaining a C–Cl bond. Removing one chlorine can also be missed. An unchanged structure has no keys. A single lost bond must contribute one deletion. | [Controls](reaction-index.md) · local review |
+| reactionindex-002 | One new O–O bond increments CR_ONLY twice. The total should increase by one for each new bond, including pairs without a specific key. | [Controls](reaction-index.md) · local review |
+| reactionindex-003 | An index with ten new carbon bonds cannot be read back. A single count can change with the formatting locale. Every generated count through 127 should round trip in exactly one character. | [Controls](reaction-index.md) · local review |
+| reactionindex-004 | A quiet indexer starts printing after a second one is created with debugging enabled. Only the indexer created with debugging enabled should print. | [Controls](reaction-index.md) · local review |
+| force-015 | The term returns 26491.704789 while direct lookup gives 1.136874. Translation can change energies for virtual terminals. The measured angle and the spline argument must agree in degrees. A translation must preserve the angle. | [Controls](empirical-strain.md) · local review |
+| force-016 | The first atom of an internal pair gets zero gradient. With several torsions, only the last contribution survives. Both atoms move, so the pair derivatives must cancel. Derivatives of all terms should add to the starting gradient. | [Controls](empirical-strain.md) · local review |
+| depictview-001 | A ten-unit bond remains unchanged when a length of 20.5 is requested. The fixed-point value 5248 represents 20.5 and requires a scale factor of 2.05. | [Controls](depictor-views.md) · local review |
+| depictview-002 | An original ten-unit bond switches between 20 and 10 on three identical calls. An unchanged view request should retain the twenty-unit display length. | [Controls](depictor-views.md) · local review |
+| depictview-003 | The number is placed at (286, 190) for a bond centered at (300, 200). The center of the two displayed atoms is their midpoint. | [Controls](depictor-views.md) · local review |
+| depictview-004 | The same transformation is applied to both sides. Catalysts are left behind. The committed coordinates should preserve the displayed positions of every component. | [Controls](depictor-views.md) · local review |
+| depictview-005 | Doubling with offsets (3, −5) twice gives offsets (15, −25). Two applications give offsets (9, −15), as when the argument is a separate copy. | [Controls](depictor-views.md) · local review |
+| depictview-006 | Supplying a null background raises NullPointerException. The original delegation accepted null for black foreground or white background. | [Controls](depictor-views.md) · local review |
+| binarydecoder-001 | Empty or incomplete input can leave the decoder reading forever. Report the first unexpected end of input and preserve the existing null result for convenience methods on an I/O failure. | [Controls](binary-codec.md) · local review |
+| binaryencoder-001 | A full-width negative integer produces a character outside the specified alphabet and can corrupt a partially filled group. Every six-bit symbol should be represented by a character in the range 64–127. The bit pattern of each signed word should be retained. | [Controls](binary-codec.md) · local review |
+| transformer-001 | New single, double and triple bonds all have type zero. The preview and the applied product should reflect the specified order. | [Controls](transformations.md) · local review |
+| transformer-002 | Changing the product atom order can leave the three-atom chain open. Both orderings should connect the mapped terminal atoms. | [Controls](transformations.md) · local review |
+| transformer-003 | The first candidate is rejected for valence and a valid later site is missed. An already bonded pair can be offered for bond creation. Only applicable matches should count, and the first valid site should be retained. | [Controls](transformations.md) · local review |
+| transformer-004 | Comparing with null or another type throws. Hash-based lookups can miss equal rules. Return false for unrelated values and use the same ordered map pair for comparison and hashing. | [Controls](transformations.md) · local review |
+| force-017 | The reference for set.sdf.1.sdf is looked up as set.ref.1.ref. A directory sets.sdf.refs is changed as well. The full stem and the reference directory are retained. Only the final suffix becomes .ref. | [Controls](mmff-file-search.md) · local review |
+| force-018 | Searching for 3 in rows [1, 1) of [3, 3] returns row 1. Empty tables can throw an index exception. No row belongs to an empty range. The documented missing-key result is −1. | [Controls](mmff-file-search.md) · local review |
 
 ## Documentation only
 
@@ -768,3 +800,13 @@ was confined to a disposable working directory for the unchanged classifier.
 Legacy serialized arrows lack coordinates. See [drawing objects](drawing-objects.md)
 for the fallback and [reaction classification](reaction-classification.md)
 for the proposed new return code.
+
+### Reaction operations, force fields, depiction and files
+
+Thirty-two proposals were checked separately, then together with the
+preceding changes. Candidate JAR SHA-256
+`95bdc0edb12dda8f1a54ba04283275d47f389663aed890b5ac1c2667c6a77785`
+passed 956 portable methods. See [transformations](transformations.md) for
+the filter redesign and [torsion boundaries](torsion-seams.md) for shared
+roles and the spline seam. Review changes to the DWAR projection order,
+the reaction count representation and the protected search callback.

@@ -2278,5 +2278,325 @@
     "evidence": "docs/reaction-classification.md",
     "observed": "Changing only the mapping number from 511 to 512 causes an array bounds exception.",
     "expected": "An equivalent substitution should give the same classification with either label."
+  },
+  {
+    "id": "force-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionIntervalTest.wrappedDistances",
+    "control": "TorsionIntervalTest.ordinaryAndReflected",
+    "evidence": "docs/harmonic-restraints.md",
+    "observed": "A 330° error is charged for a torsion inside the allowed interval.",
+    "expected": "The distance is zero inside the interval and follows the shorter arc to the nearest boundary outside."
+  },
+  {
+    "id": "force-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionDerivativeTest.signedDerivatives",
+    "control": "TorsionDerivativeTest.inRange",
+    "evidence": "docs/harmonic-restraints.md",
+    "observed": "At 90° with a 120° ± 20° target, the first atom has a reported z derivative of zero.",
+    "expected": "The derivative is −50π/18, or about −8.72665 per Å. All four gradients must sum to zero."
+  },
+  {
+    "id": "dwar-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.noCoordinates",
+    "control": "DwarEntryTest.structureRoundTrip",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "Writing a molecule with coordinate column −1 throws ArrayIndexOutOfBoundsException.",
+    "expected": "The documented sentinel should store only the canonical structure."
+  },
+  {
+    "id": "dwar-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.plainProperties",
+    "control": "DwarEntryTest.fields",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "A plain text column throws when queried before any property exists.",
+    "expected": "A lookup with no properties should return null, as it already does once a different column has a property."
+  },
+  {
+    "id": "dwar-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.templateEnd",
+    "control": "DwarEntryTest.emptyTemplate",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "The properties section ends with another opening tag.",
+    "expected": "The template should be closed after the last property."
+  },
+  {
+    "id": "dwar-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.noTail",
+    "control": "DwarEntryTest.masterCopy",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "Copying a file ending at the table can throw in writeEnd.",
+    "expected": "A source with no footer should have an empty buffered tail."
+  },
+  {
+    "id": "dwar-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.rawProjection",
+    "control": "DwarEntryTest.rawControls",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "Unknown row counts cause allocation errors. An inaccurate count drops or duplicates rows. Structures can be moved after text or indexed beyond the projected width.",
+    "expected": "Return the rows actually read. Keep visible columns in source order, with matching headers, omitting auxiliary fields."
+  },
+  {
+    "id": "dwar-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.shortRows",
+    "control": "DwarEntryTest.paddedRows",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "A short row inherits omitted columns, including a previous structure.",
+    "expected": "If a short row is accepted, its missing cells should be empty like explicit trailing tabs."
+  },
+  {
+    "id": "dwar-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.wrongPrimary",
+    "control": "DwarEntryTest.primaryControls",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "A reaction can be returned as the molecule IDCode when the reaction column is named Structure.",
+    "expected": "Only an idcode column should be eligible as the primary molecule."
+  },
+  {
+    "id": "dwar-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.readerBom",
+    "control": "DwarEntryTest.fileInputs",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "A Reader starting with a Unicode byte order mark is rejected, while a file with the same content is accepted.",
+    "expected": "Allow the same header with either input route."
+  },
+  {
+    "id": "dwar-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.invalidFile",
+    "control": "DwarEntryTest.fileInputs",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "An invalid header is rejected but the file descriptor remains open, even after close is called.",
+    "expected": "Release files opened by the constructor when initialization fails."
+  },
+  {
+    "id": "dwar-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DwarEntryTest.bufferedDetails",
+    "control": "DwarEntryTest.detailModes",
+    "evidence": "docs/dwar-entry.md",
+    "observed": "The extracted bytes are correct but their encoded lines disappear from the buffered tail. A master copy can lose the embedded data.",
+    "expected": "When both flags are supplied, the encoded footer and the extracted bytes should both be available."
+  },
+  {
+    "id": "reactionindex-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionIndexTest.repeatedNeighbors",
+    "control": "ReactionIndexTest.distinctNeighbors",
+    "evidence": "docs/reaction-index.md",
+    "observed": "Unchanged dichloromethane is indexed as gaining a C–Cl bond. Removing one chlorine can also be missed.",
+    "expected": "An unchanged structure has no keys. A single lost bond must contribute one deletion."
+  },
+  {
+    "id": "reactionindex-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionIndexTest.genericCreation",
+    "control": "ReactionIndexTest.typedCreation",
+    "evidence": "docs/reaction-index.md",
+    "observed": "One new O–O bond increments CR_ONLY twice.",
+    "expected": "The total should increase by one for each new bond, including pairs without a specific key."
+  },
+  {
+    "id": "reactionindex-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionIndexTest.highCounts",
+    "control": "ReactionIndexTest.ordinaryCounts",
+    "evidence": "docs/reaction-index.md",
+    "observed": "An index with ten new carbon bonds cannot be read back. A single count can change with the formatting locale.",
+    "expected": "Every generated count through 127 should round trip in exactly one character."
+  },
+  {
+    "id": "reactionindex-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionIndexTest.independentDebug",
+    "control": "ReactionIndexTest.defaultDebug",
+    "evidence": "docs/reaction-index.md",
+    "observed": "A quiet indexer starts printing after a second one is created with debugging enabled.",
+    "expected": "Only the indexer created with debugging enabled should print."
+  },
+  {
+    "id": "force-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StatisticalDihedralTest.angularInputs",
+    "control": "StatisticalDihedralTest.realSitesTranslate",
+    "evidence": "docs/empirical-strain.md",
+    "observed": "The term returns 26491.704789 while direct lookup gives 1.136874. Translation can change energies for virtual terminals.",
+    "expected": "The measured angle and the spline argument must agree in degrees. A translation must preserve the angle."
+  },
+  {
+    "id": "force-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LigandStrainSumTest.internalContributions",
+    "control": "LigandStrainSumTest.noInternalTerms",
+    "evidence": "docs/empirical-strain.md",
+    "observed": "The first atom of an internal pair gets zero gradient. With several torsions, only the last contribution survives.",
+    "expected": "Both atoms move, so the pair derivatives must cancel. Derivatives of all terms should add to the starting gradient."
+  },
+  {
+    "id": "depictview-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.highResolution",
+    "control": "DepictorViewTest.viewport",
+    "evidence": "docs/depictor-views.md",
+    "observed": "A ten-unit bond remains unchanged when a length of 20.5 is requested.",
+    "expected": "The fixed-point value 5248 represents 20.5 and requires a scale factor of 2.05."
+  },
+  {
+    "id": "depictview-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.repeatedScale",
+    "control": "DepictorViewTest.viewport",
+    "evidence": "docs/depictor-views.md",
+    "observed": "An original ten-unit bond switches between 20 and 10 on three identical calls.",
+    "expected": "An unchanged view request should retain the twenty-unit display length."
+  },
+  {
+    "id": "depictview-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.centers",
+    "control": "DepictorViewTest.constructors",
+    "evidence": "docs/depictor-views.md",
+    "observed": "The number is placed at (286, 190) for a bond centered at (300, 200).",
+    "expected": "The center of the two displayed atoms is their midpoint."
+  },
+  {
+    "id": "depictview-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.commitLayout",
+    "control": "DepictorViewTest.layout",
+    "evidence": "docs/depictor-views.md",
+    "observed": "The same transformation is applied to both sides. Catalysts are left behind.",
+    "expected": "The committed coordinates should preserve the displayed positions of every component."
+  },
+  {
+    "id": "depictview-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.selfComposition",
+    "control": "DepictorViewTest.composition",
+    "evidence": "docs/depictor-views.md",
+    "observed": "Doubling with offsets (3, −5) twice gives offsets (15, −25).",
+    "expected": "Two applications give offsets (9, −15), as when the argument is a separate copy."
+  },
+  {
+    "id": "depictview-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DepictorViewTest.defaultColors",
+    "control": "DepictorViewTest.paint",
+    "evidence": "docs/depictor-views.md",
+    "observed": "Supplying a null background raises NullPointerException.",
+    "expected": "The original delegation accepted null for black foreground or white background."
+  },
+  {
+    "id": "binarydecoder-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BinaryCodecTest.truncated",
+    "control": "BinaryCodecTest.knownVectors",
+    "evidence": "docs/binary-codec.md",
+    "observed": "Empty or incomplete input can leave the decoder reading forever.",
+    "expected": "Report the first unexpected end of input and preserve the existing null result for convenience methods on an I/O failure."
+  },
+  {
+    "id": "binaryencoder-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BinaryCodecTest.signedWord",
+    "control": "BinaryCodecTest.integerWidths",
+    "evidence": "docs/binary-codec.md",
+    "observed": "A full-width negative integer produces a character outside the specified alphabet and can corrupt a partially filled group.",
+    "expected": "Every six-bit symbol should be represented by a character in the range 64–127. The bit pattern of each signed word should be retained."
+  },
+  {
+    "id": "transformer-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformationTest.newOrders",
+    "control": "TransformationTest.changeAndRemove",
+    "evidence": "docs/transformations.md",
+    "observed": "New single, double and triple bonds all have type zero.",
+    "expected": "The preview and the applied product should reflect the specified order."
+  },
+  {
+    "id": "transformer-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformationTest.productOrder",
+    "control": "TransformationTest.reactantOrder",
+    "evidence": "docs/transformations.md",
+    "observed": "Changing the product atom order can leave the three-atom chain open.",
+    "expected": "Both orderings should connect the mapped terminal atoms."
+  },
+  {
+    "id": "transformer-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformationTest.qualifyingMatch",
+    "control": "TransformationTest.valence",
+    "evidence": "docs/transformations.md",
+    "observed": "The first candidate is rejected for valence and a valid later site is missed. An already bonded pair can be offered for bond creation.",
+    "expected": "Only applicable matches should count, and the first valid site should be retained."
+  },
+  {
+    "id": "transformer-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TransformationTest.equality",
+    "control": "TransformationTest.lifecycle",
+    "evidence": "docs/transformations.md",
+    "observed": "Comparing with null or another type throws. Hash-based lookups can miss equal rules.",
+    "expected": "Return false for unrelated values and use the same ordered map pair for comparison and hashing."
+  },
+  {
+    "id": "force-017",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffSdfPathTest.stemAndDirectory",
+    "control": "MmffSdfPathTest.ordinaryNamesAndCoordinates",
+    "evidence": "docs/mmff-file-search.md",
+    "observed": "The reference for set.sdf.1.sdf is looked up as set.ref.1.ref. A directory sets.sdf.refs is changed as well.",
+    "expected": "The full stem and the reference directory are retained. Only the final suffix becomes .ref."
+  },
+  {
+    "id": "force-018",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffSearchRangeTest.emptyIntervals",
+    "control": "MmffSearchRangeTest.duplicateBoundaries",
+    "evidence": "docs/mmff-file-search.md",
+    "observed": "Searching for 3 in rows [1, 1) of [3, 3] returns row 1. Empty tables can throw an index exception.",
+    "expected": "No row belongs to an empty range. The documented missing-key result is −1."
   }
 ]

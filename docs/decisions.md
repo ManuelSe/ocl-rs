@@ -771,3 +771,20 @@ Send mouse press, release and the undo shortcut through the editor's public
 event API. The initial test used protected restoreState, which the public
 inventory correctly rejected. Releasing the mouse is part of this sequence
 because shortcut events are ignored while the button is held.
+
+### 2026-12-27 · Transformation matches and force-field controls
+
+Keep the transformation preview, match count and actual molecule as distinct
+observations. Check a callback on the complete mapping before count-mode
+deduplication and stopping. The first proposed filter used product atom
+indices and missed valid permutations when applied by itself. Its replacement
+uses map numbers. Approval is still needed for the API change.
+
+Keep the signed torsion derivative and the conversion of statistical spline
+angles separate. The shared gradient correction is required for the full
+Cartesian result. Direct lookup supplies a check on units. Preserve the
+fitted seam as observed and leave any change to smoothing for separate review.
+
+The mutation inventory now requires 82 domain and six graph changes.
+The first collector run rejected the old count of 70 after the additional
+witnesses passed. Retain both the explicit count and exact source checks.

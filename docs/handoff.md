@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [226 pinned findings](upstream-review.md),
+the domain matrix. Review the [258 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -263,9 +263,24 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   reproduced 140 required failures. All 877 portable checks passed on the
   cumulative snapshot. Review the mapping bound and old arrow stream
   fallback. The descriptor-leak check uses Linux facilities.
-- 878 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- Hosted [8fbefa0](https://github.com/ManuelSe/ocl-rs/actions/runs/52103080948)
+  reproduced tests, dispatch, order, mutations, call coverage and corpus
+  results. Interface coverage was eight lines and three branches lower.
+  Removing xrdb from the path for DrawingObjectTest reproduced the exact
+  change in HiDPIHelper.getUIScaleFactor. All eleven cases also passed with
+  a fixed scale.
+- The next 79 cases add [DWAR](dwar-entry.md), [binary](binary-codec.md),
+  [reaction indexing](reaction-index.md), [transformations](transformations.md),
+  [depiction](depictor-views.md), [restraints](harmonic-restraints.md),
+  [strain](empirical-strain.md) and [file and parameter searches](mmff-file-search.md).
+  Thirty-two drafts await review. Both comparison builds reproduced 172
+  required failures and the cumulative candidate passed all 956 portable
+  tests. The first match filter missed reordered products. A revised filter
+  retained every match in the 2,592-case sweep. Review the proposed search
+  callback and binary representation of reaction counts above nine.
+- 957 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Seventy-six [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Eighty-eight [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -282,7 +297,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 226 discrepancies remain pending disposition on the unchanged pin.
+  All 258 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -368,9 +383,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 2195 explicit public targets, 2,918 measured method or constructor entries,
-  176 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 284 inputs and the resource digest. Verify rejects 17 damaged
+- 2343 explicit public targets, 3,060 measured method or constructor entries,
+  190 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 297 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

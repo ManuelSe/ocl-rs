@@ -252,3 +252,24 @@ partial charge. Reduce implicit hydrogen demand by one with a floor of zero.
 Keep hyphens during name normalization. Stop path relaxation one pass early.
 Each targeted test must pass against the original class and fail at its
 designated assertion when only that class is replaced.
+
+## Restraint, reaction, depiction and file controls
+
+Twelve isolated edits supplement the earlier witnesses. Each must reach its
+designated assertion. A crash, compilation error or different failure site
+fails the check.
+
+| Target | Deliberate change | Independent check |
+|---|---|---|
+| BondConstraint | Remove the factor of one half | Harmonic energy |
+| TorsionConstraint | Remove one displacement factor | Quadratic penalty on either side |
+| MCHelper | Return squared radius | Two sites 1.5 Å apart |
+| OptimizerLBFGS | Stop at equality | One required step at a positive threshold |
+| MMFF Search | Skip the low-end duplicate search | Bounded linear scan |
+| DepictorTransformation | Use x offset on y | Affine image of a point |
+| ReactionArrow | Repeat the initial x coordinate | Specified descriptor |
+| TransformerRule | Shift an endpoint by one fewer bit | Sorted edge code |
+| ReactionIndexer | Reverse a C–C order key | Directed single to double conversion |
+| MMCIFBlock | Negate the name comparison | Known category name |
+| BinaryEncoder | Drop a partially filled final group | Empty array header |
+| BinaryDecoder | Flip the low bit of a byte | Known encoding of 42 |
