@@ -568,6 +568,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- The [linear SVR probe](linear-svr.md) passed on all four builds and
+  the mapper resolved 14 targets in org.machinelearning. This is a
+  standalone check outside the 2,012-test measurement.
 - The [field-level rehearsal](release-checks.md#field-level-rehearsal)
   rejected 2,328 of 2,331 synthetic edits. Three omissions retained
   consistent claims. Review the negative control's call evidence before
