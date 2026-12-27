@@ -369,12 +369,14 @@ public class InteractionStatisticsTest {
     }
   }
 
+  @TempDir Path temp;
+
   private static URL source(Class<?> c) {
     return c.getProtectionDomain().getCodeSource().getLocation();
   }
 
   @Test
-  void export(@TempDir Path temp) throws Exception {
+  void export() throws Exception {
     var db = InteractionDistanceStatistics.getInstance();
     assertNull(db.getFunction(key(6, 8)));
     Path file = temp.resolve("statistics.txt");

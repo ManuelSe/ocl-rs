@@ -937,3 +937,22 @@ constitutional ranks tie. Avoid a speculative change to pharmacophore
 sorting after 62 of 351 descriptor identities changed. In the proposed
 straight-line penalty, retain the existing x weight for all directions.
 The weight and observed trajectory changes require scientific review.
+
+### Matrix conversions, lookup coverage and chemical boundaries
+
+Preserve the separate integer conventions of the matrix and column
+accessors. For a rounded column, check nearest integers with saturation.
+Reject NaN operands in the proposed approximate comparison and retain
+the existing treatment of equal infinities.
+
+Exercise file polling using both a completed lookup and a pending one.
+Do not require a particular elapsed time or infer a regression solely
+from the timing-dependent coverage count. Retain XML per checkpoint.
+Use temporary-directory fields for methods selected by name without
+parameters. Run locale-sensitive checks in child JVMs.
+
+Keep functional group definitions explicit. A carbonyl carbon bonded
+to a single-bond oxygen includes broader motifs than an isolated acid.
+The proposed alcohol correction excludes multiple-bond oxygen without
+changing single-bond policies. Retain unresolved overlap as a separate
+condition when a zero-length correction has no defined direction.

@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 368 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 397 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Matrix storage](matrix-storage.md) and [statistics](matrix-statistics.md) | 18 tests including 243 extrema rows | NaN, column rounding and byte conversion |
+| [Graph queries](extended-graph-functions.md) and [functional groups](extended-group-functions.md) | Twenty tests on graph transformations and group counts | Scope of chemical definitions |
+| [Distance rules](distance-rules.md) | Seven tests and 47 combined controls | Singular overlaps and pose changes |
+| [File routing](compound-files.md) and [polling](file-helper-coverage.md) | 25 tests including isolated file paths and Turkish locale | Desktop interaction and scheduler behavior |
+| [Drawing geometry](generic-geometry.md) | 1,296 boxes, polygon resizing and boundary points | Initially empty capacity |
+| [Interaction statistics](interaction-statistics.md) | Atom typing and raw table comparison | Hydrogen order, stale helpers and asymmetric fallback |
 | [Axis groups](mixed-axis-identity.md) | Eleven tests including [axis-only cases](bond-axis-identity.md) | Tied constitutional ranks |
 | [Conformer rules](self-organization.md) | Eight tests on signs, rotation and collisions | Relative weighting and trajectory changes |
 | [Pharmacophore nodes](point-node.md) | Twenty tests and 351 descriptor comparisons | Count limits and serialization |
@@ -169,11 +175,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 392 differences across
-368 focused regressions and twenty-four related methods. All 352 distinct paired
+time with proposed expectations. The pin produced 421 differences across
+397 focused regressions and twenty-four related methods. All 379 distinct paired
 controls passed.
 
-The 1273 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1355 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -195,7 +201,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 276 groups with at least one measured entry. In 93 groups every public
+The [component analysis](scope.md#dependency-group-review) found 277 groups with at least one measured entry. In 95 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -212,16 +218,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 3076 of 13,582 public
-declarations, leaving 10,506 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 3359 of 13,582 public
+declarations, leaving 10,223 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 240
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 243
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,735 were entered](../reports/reach.json)
-(36.4%), 3076 were explicitly called (30.0%) and 3018 were both entered and explicitly called. 58 targets without a measured entry
+Of 10,268 public methods and constructors, [3,975 were entered](../reports/reach.json)
+(38.7%), 3359 were explicitly called (32.7%) and 3292 were both entered and explicitly called. 67 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -229,7 +235,7 @@ is made from internal execution.
 |---|---:|---:|
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 159 / 1661 | 78 / 900 |
+| Matrix | 942 / 1661 | 514 / 900 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -249,6 +255,7 @@ is made from internal execution.
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
 | ExtendedMolecule | 1620 / 1911 | 1522 / 2043 |
+| ExtendedMoleculeFunctions | 499 / 1004 | 366 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 754 / 1231 | 522 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
@@ -260,7 +267,7 @@ is made from internal execution.
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 183 / 291 |
-| MolfileParser | 536 / 793 | 314 / 586 |
+| MolfileParser | 541 / 793 | 315 / 586 |
 | MolfileV3Creator | 227 / 315 | 161 / 259 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 413 / 435 | 350 / 400 |
@@ -268,7 +275,7 @@ is made from internal execution.
 | SSSearcher | 787 / 899 | 611 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 513 / 820 | 485 / 814 |
+| SmilesParser | 514 / 820 | 487 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |
@@ -379,15 +386,17 @@ is made from internal execution.
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
-| InteractionAtomTypeCalculator | 100 / 175 | 83 / 196 |
+| InteractionAtomTypeCalculator | 174 / 175 | 177 / 196 |
+| InteractionDistanceStatistics | 184 / 195 | 92 / 102 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
-| CompoundFileHelper | 39 / 364 | 48 / 297 |
+| CompoundFileFilter | 56 / 57 | 28 / 30 |
+| CompoundFileHelper | 363 / 364 | 281 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
 | DWARFileCreator | 144 / 147 | 65 / 66 |
 | DWARFileParser | 349 / 374 | 242 / 286 |
 | Mol2FileParser | 173 / 186 | 98 / 128 |
-| ODEFileParser | 59 / 144 | 31 / 118 |
+| ODEFileParser | 79 / 144 | 42 / 118 |
 | RDFileParser | 70 / 135 | 45 / 84 |
 | RXNFileCreator | 32 / 36 | 9 / 12 |
 | RXNFileParser | 110 / 117 | 58 / 70 |
@@ -471,6 +480,9 @@ is made from internal execution.
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
 | Transformer | 71 / 71 | 40 / 42 |
 | TransformerRule | 71 / 96 | 41 / 76 |
+| FileHelper | 11 / 81 | 4 / 44 |
+| GenericPolygon | 34 / 34 | 16 / 16 |
+| GenericRectangle | 34 / 34 | 22 / 22 |
 | Angle | 52 / 52 | 26 / 28 |
 | ArrayUtils | 215 / 217 | 136 / 142 |
 | BinaryDecoder | 40 / 44 | 14 / 14 |
@@ -499,6 +511,7 @@ is made from internal execution.
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 | AxialStereoRule | 56 / 103 | 52 / 94 |
 | ConformationSelfOrganizer | 324 / 549 | 255 / 336 |
+| DistanceRule | 366 / 389 | 221 / 256 |
 | SelfOrganizedConformer | 41 / 41 | 19 / 20 |
 | StraightLineRule | 117 / 168 | 81 / 102 |
 | InteractionGeometry | 114 / 120 | 60 / 74 |

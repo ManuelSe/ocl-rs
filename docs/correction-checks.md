@@ -93,8 +93,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1273 JUnit methods, the following release check
-requires 293 specific failures among 1272 portable methods. Four are
+For the test revision with 1355 JUnit methods, the following release check
+requires 322 specific failures among 1354 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -249,7 +249,22 @@ rejects the comparison.
     --outstanding ppnode-002 --outstanding ppnode-003 \
     --outstanding ppnode-004 --outstanding ppnode-005 \
     --outstanding ppnode-006 --outstanding ppnode-007 \
-    --outstanding ppnode-008 --outstanding srsearch-004
+    --outstanding ppnode-008 --outstanding matrix-003 \
+    --outstanding matrix-004 --outstanding matrix-005 \
+    --outstanding matrix-006 --outstanding extfunc-001 \
+    --outstanding extfunc-002 --outstanding extfunc-003 \
+    --outstanding extfunc-004 --outstanding selforganizer-004 \
+    --outstanding selforganizer-005 --outstanding selforganizer-006 \
+    --outstanding extfunc-005 --outstanding extfunc-006 \
+    --outstanding extfunc-007 --outstanding extfunc-008 \
+    --outstanding extfunc-009 --outstanding compoundfile-001 \
+    --outstanding compoundfile-002 --outstanding compoundfile-003 \
+    --outstanding compoundfile-004 --outstanding compoundfile-005 \
+    --outstanding compoundfile-006 --outstanding compoundfile-007 \
+    --outstanding compoundfile-008 --outstanding compoundfile-009 \
+    --outstanding matrix-007 --outstanding polygon-001 \
+    --outstanding interaction-004 --outstanding interaction-005 \
+    --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

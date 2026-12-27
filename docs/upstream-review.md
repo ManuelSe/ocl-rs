@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [368 characterizations](../validation/deviations/open.json) remain
+All [397 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -381,6 +381,35 @@ be reviewed when its result changes.
 | ppnode-006 | After 128 distinct types have been added the count is −128 and realization throws NegativeArraySizeException. An unrepresentable extra type should be rejected while the first 127 remain available. | [Controls](point-node.md) · local review |
 | ppnode-007 | An ID of −1 is silently stored as 16777215. Other negatives can collide with valid IDs. Negative values should be rejected before an unsigned three-byte record is written. | [Controls](point-node.md) · local review |
 | ppnode-008 | After setCoordinatesNull, both complete coordinate setters, node copying and string formatting throw NullPointerException. The absence of a position should survive copying and a new position should be assignable. | [Controls](point-node.md) · local review |
+| matrix-003 | The byte grid constructor throws ArrayStoreException for a rectangular input. Signed bytes should be widened to doubles as in the one-dimensional constructor. | [Controls](matrix-storage.md) · local review |
+| matrix-004 | Extracting the column -2, -1, 0, 1 returns -1, 0, 0, 1. Exact integer entries should survive a round trip. | [Controls](matrix-storage.md) · local review |
+| matrix-005 | An extra entry is ignored and a shorter matching prefix raises an array bounds exception. Both mismatched lengths should return false. | [Controls](matrix-storage.md) · local review |
+| matrix-006 | NaN and 1 compare equal in both approximate operations, even at zero tolerance. The comparison should fail for a NaN operand, consistent with exact comparison. | [Controls](matrix-storage.md) · local review |
+| extfunc-001 | The dummy ends up on nitrogen. The removed bond was attached to carbon. | [Controls](extended-graph-functions.md) · local review |
+| extfunc-002 | The second end is missed. Either carbon can be matched to the marked carbon. | [Controls](extended-graph-functions.md) · local review |
+| extfunc-003 | True can be returned when the first carbon lies between two oxygens. The carbon–carbon bond elsewhere in the ring should give false in either order. | [Controls](extended-graph-functions.md) · local review |
+| extfunc-004 | The nitrogen example is missed and a boron control is flagged. The uncharged nitrogen with a total bond order of five should be flagged. | [Controls](extended-graph-functions.md) · local review |
+| selforganizer-004 | At 3 Å the two orders give 2.823175 and 2.733734. Both orders should have the same repulsion. | [Controls](distance-rules.md) · local review |
+| selforganizer-005 | One order gives the required 3.54 Å. The other only reaches 2.77 Å from 2 Å. Both orders should move the selected endpoints and keep the off-path branch attached. | [Controls](distance-rules.md) · local review |
+| selforganizer-006 | The repulsion term is NaN, the accumulated strain is zero and the correction returns true despite invalid coordinates. The singular repulsion should remain visible. Without a direction the correction should leave coordinates unchanged. | [Controls](distance-rules.md) · local review |
+| extfunc-005 | A terminal N is required even for an isocyanide. The other end of the triple bond may be nitrogen. A carbon–nitrogen triple bond should be required, with the terminal carbon arrangement accepted for an isocyanide. | [Controls](extended-group-functions.md) · local review |
+| extfunc-006 | The current test requires zero pi bonds and looks for two carbon neighbors, one with a double bond. A carbon with a double bond to oxygen and a single bond to another oxygen should be recognized. | [Controls](extended-group-functions.md) · local review |
+| extfunc-007 | The oxygen of a carbonyl can pass the test for a single neighbor. A double bond to carbon cannot be the single C–O bond of an alcohol. | [Controls](extended-group-functions.md) · local review |
+| extfunc-008 | The result is identical to the aromatic heteroatom count. A methine site with two methyl groups should be counted. | [Controls](extended-group-functions.md) · local review |
+| extfunc-009 | The aromatic and nonaromatic ring examples give the same count. Only nonaromatic ring atoms of the requested element should be included. | [Controls](extended-group-functions.md) · local review |
+| compoundfile-001 | A valid file called batch.1.sdf is recognized as SD but cannot be opened by the helper. The reader remains null. Selection should follow the recognized final extension, including joint extensions. | [Controls](compound-files.md) · local review |
+| compoundfile-002 | The contents of a same-named file in the working directory are returned. Even when the right file is opened only its first compound is kept. Load all compounds from the selected path, in order, for structures, IDCodes and IDCodes with names. | [Controls](compound-files.md) · local review |
+| compoundfile-003 | Removing the recognized extension of a compressed SD file leaves .sdf in the path. Removing the extension should retain the path and stem, matching the basename produced by removePathAndExtension. | [Controls](compound-files.md) · local review |
+| compoundfile-004 | The suffix list for zipped SD and gzipped PDB or mmCIF types is empty. The protein group is missing three compressed extensions. All requested type bits should be scanned, including the upper three. | [Controls](compound-files.md) · local review |
+| compoundfile-005 | Compressed PDB and mmCIF files are missed when only some protein types are requested. A requested compressed type should be included independently of the other protein flags. | [Controls](compound-files.md) · local review |
+| compoundfile-006 | A filter created with .mol rejects an ordinary MOL file. The same happens with joint suffixes. The optional period should be ignored as documented for the constructors and addExtension. | [Controls](compound-files.md) · local review |
+| compoundfile-007 | A default filter rejects ordinary files and throws while building its description. The directory-only filter also throws on display. Dot-prefixed files with recognized suffixes are accepted. The default filter should accept ordinary files as documented. Directory-only filters should retain their restriction. Dot-prefixed files should be ignored. | [Controls](compound-files.md) · local review |
+| compoundfile-008 | Appending a label after the first display leaves the original description visible. Each appended label should be reflected on the next read. | [Controls](compound-files.md) · local review |
+| compoundfile-009 | Under the Turkish locale uppercase CIF, GIF and ZIP suffixes fail case-insensitive lookup. Both SD constructors miss ZIP input. ASCII format identifiers should have the same meaning across locales. | [Controls](compound-files.md) · local review |
+| matrix-007 | The final column is returned even when the row minimum is in the middle. The first occurrence of the minimum and the corresponding value should be returned. | [Controls](matrix-statistics.md) · local review |
+| polygon-001 | The first point added to a zero-capacity polygon throws ArrayIndexOutOfBoundsException. An initially empty polygon should accept a first point, then grow normally. | [Controls](generic-geometry.md) · local review |
+| interaction-004 | Methanesulfonic acid changes from SO3 to SO2. The PO3 label disappears from methylphosphonic acid. The same group should be assigned for implicit and explicit ordinary hydrogen. | [Controls](interaction-statistics.md) · local review |
+| interaction-005 | A fresh methanol molecule retains an unassigned oxygen type. With only neighbour helpers an aromaticity check throws. The same types should be assigned as after ring helpers have been requested. | [Controls](interaction-statistics.md) · local review |
 
 ## Documentation only
 
@@ -1022,3 +1051,14 @@ proposals. JAR SHA-256
 The examples ran on pin, release, snapshot, isolated and cumulative
 builds. See [mixed](mixed-axis-identity.md) and [axis-only](bond-axis-identity.md)
 groups, [conformer changes](self-organization.md) and [point storage](point-node.md).
+
+### Structural counts, file selection, numerical and geometric controls
+
+The 29 additional proposals passed all 1,354 portable checks in the
+cumulative snapshot. JAR SHA-256
+`68b027cc3336e40d47d65cb43590f43670d6bc460be5f5ea76b2fdc655c8ddf2`.
+All examples were checked on the pin, release, snapshot, corresponding
+isolated candidates and a cumulative build. The locale example used
+Turkish JVM settings. The MOL2 example used fresh working directories.
+[Functional groups](extended-group-functions.md) and [distance rules](distance-rules.md)
+record the proposed scientific boundaries.

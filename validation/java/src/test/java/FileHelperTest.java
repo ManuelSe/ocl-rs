@@ -11,8 +11,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class FileHelperTest {
+  @TempDir Path dir;
+
   @Test
-  void completedLookup(@TempDir Path dir) throws Exception {
+  void completedLookup() throws Exception {
     Path file = dir.resolve("input.sdf");
     assertFalse(FileHelper.fileExists(file.toFile(), 5000));
     Files.createFile(file);

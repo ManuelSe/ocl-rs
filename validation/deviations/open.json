@@ -3698,5 +3698,295 @@
     "evidence": "docs/point-node.md",
     "observed": "After setCoordinatesNull, both complete coordinate setters, node copying and string formatting throw NullPointerException.",
     "expected": "The absence of a position should survive copying and a new position should be assignable."
+  },
+  {
+    "id": "matrix-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixStorageTest.byteGrid",
+    "control": "MatrixStorageTest.vectors",
+    "evidence": "docs/matrix-storage.md",
+    "observed": "The byte grid constructor throws ArrayStoreException for a rectangular input.",
+    "expected": "Signed bytes should be widened to doubles as in the one-dimensional constructor."
+  },
+  {
+    "id": "matrix-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixStorageTest.integerColumn",
+    "control": "MatrixStorageTest.columns",
+    "evidence": "docs/matrix-storage.md",
+    "observed": "Extracting the column -2, -1, 0, 1 returns -1, 0, 0, 1.",
+    "expected": "Exact integer entries should survive a round trip."
+  },
+  {
+    "id": "matrix-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixStorageTest.width",
+    "control": "MatrixStorageTest.rows",
+    "evidence": "docs/matrix-storage.md",
+    "observed": "An extra entry is ignored and a shorter matching prefix raises an array bounds exception.",
+    "expected": "Both mismatched lengths should return false."
+  },
+  {
+    "id": "matrix-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixStorageTest.nanEquality",
+    "control": "MatrixStorageTest.equality",
+    "evidence": "docs/matrix-storage.md",
+    "observed": "NaN and 1 compare equal in both approximate operations, even at zero tolerance.",
+    "expected": "The comparison should fail for a NaN operand, consistent with exact comparison."
+  },
+  {
+    "id": "extfunc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGraphFunctionsTest.dummyBoundary",
+    "control": "ExtendedGraphFunctionsTest.sphereSelection",
+    "evidence": "docs/extended-graph-functions.md",
+    "observed": "The dummy ends up on nitrogen.",
+    "expected": "The removed bond was attached to carbon."
+  },
+  {
+    "id": "extfunc-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGraphFunctionsTest.markedQuery",
+    "control": "ExtendedGraphFunctionsTest.directedQuery",
+    "evidence": "docs/extended-graph-functions.md",
+    "observed": "The second end is missed.",
+    "expected": "Either carbon can be matched to the marked carbon."
+  },
+  {
+    "id": "extfunc-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGraphFunctionsTest.carbonPairs",
+    "control": "ExtendedGraphFunctionsTest.atomSelections",
+    "evidence": "docs/extended-graph-functions.md",
+    "observed": "True can be returned when the first carbon lies between two oxygens.",
+    "expected": "The carbon–carbon bond elsewhere in the ring should give false in either order."
+  },
+  {
+    "id": "extfunc-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGraphFunctionsTest.valenceFilter",
+    "control": "ExtendedGraphFunctionsTest.atomSelections",
+    "evidence": "docs/extended-graph-functions.md",
+    "observed": "The nitrogen example is missed and a boron control is flagged.",
+    "expected": "The uncharged nitrogen with a total bond order of five should be flagged."
+  },
+  {
+    "id": "selforganizer-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DistanceRulesTest.contactSymmetry",
+    "control": "DistanceRulesTest.distanceBounds",
+    "evidence": "docs/distance-rules.md",
+    "observed": "At 3 Å the two orders give 2.823175 and 2.733734.",
+    "expected": "Both orders should have the same repulsion."
+  },
+  {
+    "id": "selforganizer-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DistanceRulesTest.pathExclusions",
+    "control": "DistanceRulesTest.branchMovement",
+    "evidence": "docs/distance-rules.md",
+    "observed": "One order gives the required 3.54 Å. The other only reaches 2.77 Å from 2 Å.",
+    "expected": "Both orders should move the selected endpoints and keep the off-path branch attached."
+  },
+  {
+    "id": "selforganizer-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DistanceRulesTest.coincidence",
+    "control": "DistanceRulesTest.combinedScores",
+    "evidence": "docs/distance-rules.md",
+    "observed": "The repulsion term is NaN, the accumulated strain is zero and the correction returns true despite invalid coordinates.",
+    "expected": "The singular repulsion should remain visible. Without a direction the correction should leave coordinates unchanged."
+  },
+  {
+    "id": "extfunc-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGroupFunctionsTest.terminalCarbon",
+    "control": "ExtendedGroupFunctionsTest.cyanoControls",
+    "evidence": "docs/extended-group-functions.md",
+    "observed": "A terminal N is required even for an isocyanide. The other end of the triple bond may be nitrogen.",
+    "expected": "A carbon–nitrogen triple bond should be required, with the terminal carbon arrangement accepted for an isocyanide."
+  },
+  {
+    "id": "extfunc-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGroupFunctionsTest.oxygenPair",
+    "control": "ExtendedGroupFunctionsTest.carbonylControls",
+    "evidence": "docs/extended-group-functions.md",
+    "observed": "The current test requires zero pi bonds and looks for two carbon neighbors, one with a double bond.",
+    "expected": "A carbon with a double bond to oxygen and a single bond to another oxygen should be recognized."
+  },
+  {
+    "id": "extfunc-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGroupFunctionsTest.carbonylOxygen",
+    "control": "ExtendedGroupFunctionsTest.hydroxylPolicy",
+    "evidence": "docs/extended-group-functions.md",
+    "observed": "The oxygen of a carbonyl can pass the test for a single neighbor.",
+    "expected": "A double bond to carbon cannot be the single C–O bond of an alcohol."
+  },
+  {
+    "id": "extfunc-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGroupFunctionsTest.isopropylSites",
+    "control": "ExtendedGroupFunctionsTest.branchControls",
+    "evidence": "docs/extended-group-functions.md",
+    "observed": "The result is identical to the aromatic heteroatom count.",
+    "expected": "A methine site with two methyl groups should be counted."
+  },
+  {
+    "id": "extfunc-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedGroupFunctionsTest.ringAromaticity",
+    "control": "ExtendedGroupFunctionsTest.ringControls",
+    "evidence": "docs/extended-group-functions.md",
+    "observed": "The aromatic and nonaromatic ring examples give the same count.",
+    "expected": "Only nonaromatic ring atoms of the requested element should be included."
+  },
+  {
+    "id": "compoundfile-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.multipleDots",
+    "control": "CompoundFilesTest.readControls",
+    "evidence": "docs/compound-files.md",
+    "observed": "A valid file called batch.1.sdf is recognized as SD but cannot be opened by the helper. The reader remains null.",
+    "expected": "Selection should follow the recognized final extension, including joint extensions."
+  },
+  {
+    "id": "compoundfile-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.selectedGroup",
+    "control": "CompoundFilesTest.groupedControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "The contents of a same-named file in the working directory are returned. Even when the right file is opened only its first compound is kept.",
+    "expected": "Load all compounds from the selected path, in order, for structures, IDCodes and IDCodes with names."
+  },
+  {
+    "id": "compoundfile-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.jointRemoval",
+    "control": "CompoundFilesTest.pathControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "Removing the recognized extension of a compressed SD file leaves .sdf in the path.",
+    "expected": "Removing the extension should retain the path and stem, matching the basename produced by removePathAndExtension."
+  },
+  {
+    "id": "compoundfile-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.highBits",
+    "control": "CompoundFilesTest.maskControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "The suffix list for zipped SD and gzipped PDB or mmCIF types is empty. The protein group is missing three compressed extensions.",
+    "expected": "All requested type bits should be scanned, including the upper three."
+  },
+  {
+    "id": "compoundfile-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.compressedSubset",
+    "control": "CompoundFilesTest.proteinControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "Compressed PDB and mmCIF files are missed when only some protein types are requested.",
+    "expected": "A requested compressed type should be included independently of the other protein flags."
+  },
+  {
+    "id": "compoundfile-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.dottedFilter",
+    "control": "CompoundFilesTest.filterControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "A filter created with .mol rejects an ordinary MOL file. The same happens with joint suffixes.",
+    "expected": "The optional period should be ignored as documented for the constructors and addExtension."
+  },
+  {
+    "id": "compoundfile-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.emptyFilter",
+    "control": "CompoundFilesTest.directoryControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "A default filter rejects ordinary files and throws while building its description. The directory-only filter also throws on display. Dot-prefixed files with recognized suffixes are accepted.",
+    "expected": "The default filter should accept ordinary files as documented. Directory-only filters should retain their restriction. Dot-prefixed files should be ignored."
+  },
+  {
+    "id": "compoundfile-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.cachedDescription",
+    "control": "CompoundFilesTest.descriptionControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "Appending a label after the first display leaves the original description visible.",
+    "expected": "Each appended label should be reflected on the next read."
+  },
+  {
+    "id": "compoundfile-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundFilesTest.localeCase",
+    "control": "CompoundFilesTest.caseControl",
+    "evidence": "docs/compound-files.md",
+    "observed": "Under the Turkish locale uppercase CIF, GIF and ZIP suffixes fail case-insensitive lookup. Both SD constructors miss ZIP input.",
+    "expected": "ASCII format identifiers should have the same meaning across locales."
+  },
+  {
+    "id": "matrix-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixStatisticsTest.rowMinimumPositions",
+    "control": "MatrixStatisticsTest.extrema",
+    "evidence": "docs/matrix-statistics.md",
+    "observed": "The final column is returned even when the row minimum is in the middle.",
+    "expected": "The first occurrence of the minimum and the corresponding value should be returned."
+  },
+  {
+    "id": "polygon-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GenericGeometryTest.emptyCapacity",
+    "control": "GenericGeometryTest.growth",
+    "evidence": "docs/generic-geometry.md",
+    "observed": "The first point added to a zero-capacity polygon throws ArrayIndexOutOfBoundsException.",
+    "expected": "An initially empty polygon should accept a first point, then grow normally."
+  },
+  {
+    "id": "interaction-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InteractionStatisticsTest.acidHydrogens",
+    "control": "InteractionStatisticsTest.chemistry",
+    "evidence": "docs/interaction-statistics.md",
+    "observed": "Methanesulfonic acid changes from SO3 to SO2. The PO3 label disappears from methylphosphonic acid.",
+    "expected": "The same group should be assigned for implicit and explicit ordinary hydrogen."
+  },
+  {
+    "id": "interaction-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InteractionStatisticsTest.helperSetup",
+    "control": "InteractionStatisticsTest.chemistry",
+    "evidence": "docs/interaction-statistics.md",
+    "observed": "A fresh methanol molecule retains an unassigned oxygen type. With only neighbour helpers an aromaticity check throws.",
+    "expected": "The same types should be assigned as after ring helpers have been requested."
   }
 ]

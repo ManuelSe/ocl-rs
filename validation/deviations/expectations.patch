@@ -2530,3 +2530,90 @@
 +  private static final boolean PIN = false;
    private static final String AXIS = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
    private static final String PAIR = AXIS + "CC" + AXIS.replace("Br", "N");
+--- a/MatrixStorageTest.java
++++ b/MatrixStorageTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MatrixStorageTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Matrix m() {
+     return new Matrix(new int[][]{{1,2,3},{4,5,6}});
+--- a/ExtendedGraphFunctionsTest.java
++++ b/ExtendedGraphFunctionsTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ExtendedGraphFunctionsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int FAR = 99;
+
+   private static StereoMolecule mol(String s) {
+--- a/DistanceRulesTest.java
++++ b/DistanceRulesTest.java
+@@ -7,7 +7,7 @@
+ import org.openmolecules.chem.conf.so.*;
+
+ class DistanceRulesTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var m = new SmilesParser().parseMolecule(s);
+--- a/ExtendedGroupFunctionsTest.java
++++ b/ExtendedGroupFunctionsTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ExtendedGroupFunctionsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     SmilesParser p = new SmilesParser();
+--- a/CompoundFilesTest.java
++++ b/CompoundFilesTest.java
+@@ -15,7 +15,7 @@
+ import org.junit.jupiter.api.parallel.ResourceLock;
+
+ class CompoundFilesTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   static class Headless extends CompoundFileHelper {
+--- a/MatrixStatisticsTest.java
++++ b/MatrixStatisticsTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MatrixStatisticsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Matrix data() {
+     return new Matrix(new int[][]{{1,6},{2,4},{3,2}});
+--- a/GenericGeometryTest.java
++++ b/GenericGeometryTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class GenericGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void shape(GenericRectangle r, int x, int y, int w, int h) {
+     assertEquals(x,r.getX());
+--- a/InteractionStatisticsTest.java
++++ b/InteractionStatisticsTest.java
+@@ -14,6 +14,6 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ public class InteractionStatisticsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String RESOURCE =
+       "/resources/interactionstatistics/InteractionStatistics.txt";

@@ -30,15 +30,15 @@
     },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        78,
+        514,
         900
       ],
       "LINE": [
-        159,
+        942,
         1661
       ],
       "METHOD": [
-        33,
+        141,
         207
       ]
     },
@@ -308,6 +308,20 @@
         142
       ]
     },
+    "com.actelion.research.chem.ExtendedMoleculeFunctions": {
+      "BRANCH": [
+        366,
+        617
+      ],
+      "LINE": [
+        499,
+        1004
+      ],
+      "METHOD": [
+        60,
+        105
+      ]
+    },
     "com.actelion.research.chem.IDCodeParser": {
       "LINE": [
         14,
@@ -460,15 +474,15 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        314,
+        315,
         586
       ],
       "LINE": [
-        536,
+        541,
         793
       ],
       "METHOD": [
-        44,
+        45,
         55
       ]
     },
@@ -572,11 +586,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        485,
+        487,
         814
       ],
       "LINE": [
-        513,
+        514,
         820
       ],
       "METHOD": [
@@ -2086,16 +2100,30 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        83,
+        177,
         196
       ],
       "LINE": [
-        100,
+        174,
         175
       ],
       "METHOD": [
-        13,
+        19,
         20
+      ]
+    },
+    "com.actelion.research.chem.interactions.statistics.InteractionDistanceStatistics": {
+      "BRANCH": [
+        92,
+        102
+      ],
+      "LINE": [
+        184,
+        195
+      ],
+      "METHOD": [
+        33,
+        33
       ]
     },
     "com.actelion.research.chem.interactions.statistics.WaterInteractionHelper": {
@@ -2126,17 +2154,31 @@
         18
       ]
     },
+    "com.actelion.research.chem.io.CompoundFileFilter": {
+      "BRANCH": [
+        28,
+        30
+      ],
+      "LINE": [
+        56,
+        57
+      ],
+      "METHOD": [
+        13,
+        13
+      ]
+    },
     "com.actelion.research.chem.io.CompoundFileHelper": {
       "BRANCH": [
-        48,
+        281,
         297
       ],
       "LINE": [
-        39,
+        363,
         364
       ],
       "METHOD": [
-        2,
+        22,
         22
       ]
     },
@@ -2198,15 +2240,15 @@
     },
     "com.actelion.research.chem.io.ODEFileParser": {
       "BRANCH": [
-        31,
+        42,
         118
       ],
       "LINE": [
-        59,
+        79,
         144
       ],
       "METHOD": [
-        4,
+        10,
         14
       ]
     },
@@ -3348,6 +3390,48 @@
         14
       ]
     },
+    "com.actelion.research.gui.FileHelper": {
+      "BRANCH": [
+        4,
+        44
+      ],
+      "LINE": [
+        11,
+        81
+      ],
+      "METHOD": [
+        3,
+        12
+      ]
+    },
+    "com.actelion.research.gui.generic.GenericPolygon": {
+      "BRANCH": [
+        16,
+        16
+      ],
+      "LINE": [
+        34,
+        34
+      ],
+      "METHOD": [
+        11,
+        11
+      ]
+    },
+    "com.actelion.research.gui.generic.GenericRectangle": {
+      "BRANCH": [
+        22,
+        22
+      ],
+      "LINE": [
+        34,
+        34
+      ],
+      "METHOD": [
+        15,
+        15
+      ]
+    },
     "com.actelion.research.util.Angle": {
       "BRANCH": [
         26,
@@ -3738,6 +3822,20 @@
       "METHOD": [
         28,
         31
+      ]
+    },
+    "org.openmolecules.chem.conf.so.DistanceRule": {
+      "BRANCH": [
+        221,
+        256
+      ],
+      "LINE": [
+        366,
+        389
+      ],
+      "METHOD": [
+        25,
+        26
       ]
     },
     "org.openmolecules.chem.conf.so.SelfOrganizedConformer": {
