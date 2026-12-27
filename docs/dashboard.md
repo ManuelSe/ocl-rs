@@ -4,6 +4,8 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Absolute ring parity](stereo-rings.md) | 242,736 inputs, 17,820 stereochemical classes | Molecule-level chirality on mirror-invariant rings |
+| [MMFF stretch-bend](mmff-stretch-bend.md) | 139 molecules and 277 explicit parameter rows | Five rows without positive witnesses |
 | [Structure selections](structure-selection.md) | Spatial cuts and rigid receptor extraction | Charge normalization and atom properties |
 | [Flexophore visualization](visual-codec.md) | 240 spatial isotope cases and isolated ions | Prior shifted mappings and hydrogen remapping |
 | [Matrix transformations](matrix-transforms.md) | 19 tests for arithmetic, spectra, row movement and formatting | Legacy text consumers and malformed rows |
@@ -202,7 +204,7 @@ time with proposed expectations. The pin produced 534 differences across
 494 focused regressions and forty related methods. All 459 distinct paired
 controls passed.
 
-The 1634 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1638 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -263,6 +265,7 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1526 / 1661 | 815 / 900 |
@@ -289,7 +292,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1652 / 1911 | 1564 / 2043 |
+| ExtendedMolecule | 1655 / 1911 | 1571 / 2043 |
 | ExtendedMoleculeFunctions | 986 / 1004 | 576 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 754 / 1231 | 522 / 820 |
@@ -404,7 +407,7 @@ is made from internal execution.
 | TorsionAngle | 80 / 81 | 32 / 34 |
 | VanDerWaals | 84 / 84 | 33 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
-| Angle | 78 / 92 | 30 / 48 |
+| Angle | 83 / 92 | 34 / 48 |
 | Atom | 15 / 15 | 7 / 8 |
 | Bndk | 7 / 7 | 0 / 0 |
 | Charge | 26 / 26 | 20 / 22 |
@@ -414,8 +417,8 @@ is made from internal execution.
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
 | Torsion | 120 / 139 | 102 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
-| Angle | 40 / 40 | 39 / 45 |
-| Atom | 640 / 668 | 766 / 911 |
+| Angle | 40 / 40 | 43 / 45 |
+| Atom | 640 / 668 | 768 / 911 |
 | Charge | 133 / 134 | 109 / 121 |
 | Torsion | 37 / 37 | 34 / 40 |
 | BitSetTree | 68 / 153 | 36 / 56 |

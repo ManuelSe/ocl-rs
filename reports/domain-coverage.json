@@ -380,11 +380,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1564,
+        1571,
         2043
       ],
       "LINE": [
-        1652,
+        1655,
         1911
       ],
       "METHOD": [
@@ -1970,11 +1970,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.table.Angle": {
       "BRANCH": [
-        30,
+        34,
         48
       ],
       "LINE": [
-        78,
+        83,
         92
       ],
       "METHOD": [
@@ -2090,7 +2090,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Angle": {
       "BRANCH": [
-        39,
+        43,
         45
       ],
       "LINE": [
@@ -2104,7 +2104,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        766,
+        768,
         911
       ],
       "LINE": [

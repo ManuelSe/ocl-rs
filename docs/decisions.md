@@ -1042,3 +1042,15 @@ directory fields so named methods are selectable with no arguments.
 Require actual spatial coordinates as well as stereochemical labels
 when testing visualization round trips. Check source indices before
 pruning ions. Old files with incorrect indices may need regeneration.
+
+### 2026-12-27 · Cyclic stereochemistry and parameter direction
+
+Restrict the first absolute-parity ring corpus to substitutions
+without constitutional reflections. Retain rotational stabilizers.
+Test graph partitions, local parities and their mapped round trips
+separately. A mirror-invariant class can still receive a wrong
+molecule-level chirality label. Keep this a development comparison.
+
+Recover the two directed stretch-bend constants by mixed energy
+differences and radial gradient projections. Report literal table
+coverage separately from molecular witnesses for parameter selection.

@@ -448,7 +448,17 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   retained automatic cleanup and restored zero-argument selection.
 - The [hosted histogram run](https://github.com/ManuelSe/ocl-rs/actions/runs/52121522356)
   matched local evidence at 27b9058.
-- 1634 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- The [stereochemical cycle comparison](stereo-rings.md) reproduced
+  242,736 records twice through seven sites. Both Java and RDKit matched
+  17,820 predicted classes. The molecule-level label discrepancy on
+  mirror-invariant rings remains open. [Stretch-bend checks](mmff-stretch-bend.md)
+  covered 277 explicit rows and all twelve classes. All six focused
+  mutations were detected outside the routine mutation suite.
+- Hosted results matched local evidence for the
+  [graph checkpoint](https://github.com/ManuelSe/ocl-rs/actions/runs/52122422851)
+  at 3cd5cf7 and [spatial descriptor checkpoint](https://github.com/ManuelSe/ocl-rs/actions/runs/52123248194)
+  at dc3d312.
+- 1638 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Ninety-seven [targeted](mutations.md)
   mutants were caught.
@@ -555,7 +565,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 4086 explicit public targets, 4,652 measured method or constructor entries,
   261 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 382 inputs and the resource digest. Verify rejects 17 damaged
+  binds 385 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -219,6 +219,7 @@
       "MmffRingTypeTest",
       "MmffSdfPathTest",
       "MmffSearchRangeTest",
+      "MmffStretchBendAuditTest",
       "MmpFragmentPanelTest",
       "MmpMassPanelTest",
       "MmpReaderAuditTest",

@@ -1,0 +1,39 @@
+{
+  "bySize": {
+    "3": {
+      "classes": 8,
+      "meso": 0,
+      "records": 48
+    },
+    "4": {
+      "classes": 48,
+      "meso": 0,
+      "records": 384
+    },
+    "5": {
+      "classes": 384,
+      "meso": 0,
+      "records": 3840
+    },
+    "6": {
+      "classes": 2404,
+      "meso": 4,
+      "records": 28800
+    },
+    "7": {
+      "classes": 14976,
+      "meso": 0,
+      "records": 209664
+    }
+  },
+  "capture": "60c7f41b08ff82a01a2e24b02c4dcc6d76a5eb925f72a8b1fbdd3313f3c36065",
+  "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+  "comparator": "60ca7290a824a24e11ba884cdb0a6fd8c92da5c3b0daf73bcd3cffaa91f762ce",
+  "controls": 13,
+  "generator": "dea8ff5fcd4d97c0246e7e96a31a910b8e723d130353c8c8e2984509848eb9a4",
+  "inputs": "f4affb8512036b7bda0429de4078c2a258c3e1fe96772f014629d3b87294e088",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "e643032c8acdc18c5a3a0ca5411c467728129c1336d025b462ac595de876320d",
+  "rdkit": "2025.09.3"
+}
