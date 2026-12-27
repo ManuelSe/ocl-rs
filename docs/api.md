@@ -34,7 +34,7 @@ Record flags and nullable returns before defining any convenience contract.
 
 The [signature join](../reports/reach.json) counts public methods and
 constructors separately from types, fields and enum values. Names include
-erased JVM descriptors. Eighteen explicit targets belong to interfaces
+erased JVM descriptors. In the earlier 21-target audit, eighteen explicit targets belonged to interfaces
 DescriptorHandler, ISimilarityCalculator, PotentialEnergyTerm, EnergyTerm, Searchable, Transformation
 and IPharmacophorePoint. Calls execute
 implementations and give no JaCoCo entry for those declarations. A nineteenth target,
@@ -74,6 +74,33 @@ PDB extraction distinguishes shared atoms from named alternate locations.
 Keep prediction details associated with the invocation and distinguish
 a cancelled result from an ordinary negative score.
 
-The [dispatch audit](dispatch.md) found possible entered implementations
-for 19 of the 22 targets. These are candidates for inspection. A method
+The [513-test dispatch audit](dispatch.md) found possible entered implementations
+for 19 of the 22 targets at that point. These are candidates for inspection. A method
 counter alone cannot identify the calling test or the receiver.
+
+
+## Current gap breakdown
+
+For the 2,012-test run, join all 4,680 unentered method and constructor
+IDs in `api-scope.jsonl` to the JaCoCo XML by binary class, name and
+descriptor. Of these, 4,208 have a METHOD counter with zero hits. Of
+the other 472, the source inventory identifies 427 abstract declarations,
+40 generated enum values or valueOf methods and five native methods in
+NativeClipboardAccessor. All remain in scope.
+
+The 100 explicitly mapped targets without a hit comprise 79 abstract
+declarations, 16 generated enum methods and five bodies with zero
+measured hits. The [dispatch analysis](dispatch.md) found at least
+one entered implementation candidate for each of the 79 abstract
+declarations. For the five remaining bodies, inspect the test paths.
+
+* Molecule3dClearTest.clearAndExtract stops recursive clear with a guard
+  on the pin, including the call through StructureCalculator.extractFragment.
+* FlexibleSearchAuditTest.evaluatorCopyDiscrepancy expects a constructor
+  exception during EvaluableFlexibleOverlap.clone.
+* PharmacophoreVectorTest calls AliphaticPoint.getDirectionality and
+  ChargePoint.copyPharmacophorePoint directly in the corrected branches.
+
+Static attribution and a recorded METHOD hit answer different questions.
+The [graph and identity fixture](graph-identity-gaps.md) illustrates how
+to check separate execution paths without inflating the main run.
