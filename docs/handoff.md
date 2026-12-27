@@ -568,6 +568,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- The [bridge formula check](bridges.md#formula-counts-by-bridge-profile)
+  agreed in all 5,168 occupied bins. The replay used the original 32
+  profile captures and verified hydrogen balance on every record.
+- [Traversal maps](traversal-maps.md) checked 103,476 ring identities
+  and 143,967 odd-chain identities. Nine damaged controls failed. The
+  two executable replays use the local seven- and eight-site captures.
+  No IDCode or accepted observation changed.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.

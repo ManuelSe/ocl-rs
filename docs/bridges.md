@@ -113,3 +113,114 @@ check removal of stale diagnostics after a clean replay.
 Both complete runs at limits 7 and 10 reproduced the previous inputs,
 output digests, orbit counts and mapped measurements for every profile.
 Only the probe and driver hashes changed in the full report.
+
+## Formula counts by bridge profile
+
+The aggregate number of identities would hide an extra class in one
+isotope group balanced by a missing class in another. As a separate
+check, count classes by profile and by the numbers of N, O and ¹³C.
+These determine the remaining carbon count. Each graph on a atoms has
+a + 1 single bonds. Subtracting twice that count from the sum of neutral
+valences gives 2a − 2 − N − 2O implicit hydrogens, including when a
+carbon isotope is specified.
+
+Use the cycle decomposition of each permutation of equal-length paths.
+If k paths are permuted cyclically, a position returns to the same path
+after k steps. When the ends are exchanged and k is odd, this maps the
+position to its opposite along the path. Positions then occur in cycles
+of length 2k except for a possible middle position of length k.
+Otherwise all positions have cycle length k. For each cycle of width w,
+multiply the counting polynomial by 1 + Nʷ + Oʷ + Iʷ where I marks ¹³C.
+At the degree-three ends use only 1 + Nʷ. Average each coefficient over
+the group. A fractional result fails the check.
+
+On the smallest profile 122 the two internal positions are exchangeable.
+With no N or O there is one class each with zero, one and two isotope
+labels. Moving the one-label count into the zero-label cell preserves
+the overall 30 classes but fails the coefficient comparison.
+
+All 5,168 occupied profile and composition combinations agreed. Of
+1,178,270 identities, 1,046,824 had at least one ¹³C label. The
+hydrogen balance held on all 2,936,384 rows. These are additional
+checks on the same captures. No chemical stability is inferred.
+
+Run this Python 3.12 block with assertions enabled after the full capture.
+
+```python
+from collections import Counter
+from itertools import permutations
+from pathlib import Path
+import hashlib, json
+
+def multiply(poly,k,internal):
+    out = Counter()
+    for (n,o,i),count in poly.items():
+        out[n,o,i] += count
+        out[n+k,o,i] += count
+        if internal:
+            out[n,o+k,i] += count
+            out[n,o,i+k] += count
+    return out
+
+def predict(lengths):
+    total = Counter()
+    size = 0
+    for perm in permutations(range(3)):
+        if tuple(lengths[j] for j in perm) != lengths:
+            continue
+        for reverse in (False,True):
+            size += 1
+            poly = Counter({(0,0,0):1})
+            for k in ([2] if reverse else [1,1]):
+                poly = multiply(poly,k,False)
+            todo = set(range(3))
+            while todo:
+                j = todo.pop()
+                m = lengths[j]-1
+                k = 1
+                while perm[j] in todo:
+                    j = perm[j]
+                    todo.remove(j)
+                    k += 1
+                if reverse and k%2:
+                    cycles = [2*k]*(m//2) + [k]*(m%2)
+                else:
+                    cycles = [k]*m
+                for width in cycles:
+                    poly = multiply(poly,width,True)
+            total.update(poly)
+    assert all(v%size == 0 for v in total.values())
+    return Counter({key:v//size for key,v in total.items()})
+
+small = predict((1,2,2))
+assert small[0,0,0] == small[0,0,1] == small[0,0,2] == 1
+assert small[0,0,3] == 0 and sum(small.values()) == 30
+shift = small.copy()
+shift[0,0,1] -= 1
+shift[0,0,0] += 1
+assert shift != small and sum(shift.values()) == 30
+
+folder = Path("reports/local/bridges-10")
+report = json.loads(Path("reports/bridges.json").read_text())
+bins = rows = classes = labelled = 0
+for profile,info in report["profiles"].items():
+    lengths = tuple(map(int,profile))
+    atoms = sum(lengths)-1
+    path = folder/(profile+"-0.tsv")
+    with path.open("rb") as f:
+        assert hashlib.file_digest(f,"sha256").hexdigest() == info["output"]
+    codes = {}
+    with path.open("rb") as f:
+        for line in f:
+            _,word,code,h,_,_ = line.split(b"\t")
+            n,o,i = word.count(b"1"),word.count(b"2"),word.count(b"3")
+            assert sum(h)-48*atoms == 2*atoms-2-n-2*o
+            assert codes.setdefault(code,(n,o,i)) == (n,o,i)
+            rows += 1
+    counts = Counter(codes.values())
+    assert counts == predict(lengths)
+    bins += len(counts)
+    classes += len(codes)
+    labelled += sum(v for (n,o,i),v in counts.items() if i)
+print(bins,rows,classes,labelled)
+```

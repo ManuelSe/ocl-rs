@@ -1212,3 +1212,17 @@ blocks once. Preserve the original margins, hypotheses and raw digests.
 Use the pinned JAR to identify upstream owners in the Java test index.
 The existing check for methods without a mapped call caught the omitted
 Smile package. Preserve that check and the separate source-ID check.
+
+### 2026-12-27 · Comparing canonical atom maps
+
+Compose input-to-canonical maps within each observed identity class.
+Require the relative map to carry each halogen with its carbon. Account
+for rotational stabilizers in rings and permit either ordering of
+identical arms on odd chains. Keep these secondary checks on retained
+captures separate from the original identity and parity oracle.
+
+Retain isotope multiplicity when counting identities by formula on
+bridged graphs. Use a cycle polynomial independent of the partition
+implementation and verify the neutral hydrogen sum on each record.
+These exploratory checks run from the study documents on retained
+captures and do not change the gate or its acceptance thresholds.
