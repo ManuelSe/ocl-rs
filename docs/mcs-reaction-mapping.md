@@ -37,7 +37,8 @@ handles a null result on failure. The interface gives no stronger contract.
 
 ## mcsmap-001 under local review
 
-The pin has six observable failures on these paths.
+The pin has six observable failures in selection and molecular state.
+Four further checks below cover repeated mapping and preassigned labels.
 
 | Method | Observation | Corrected expectation |
 | --- | --- | --- |
@@ -68,6 +69,37 @@ preparation can move H to the tail and keeps cold copies usable with
 H. A repeated or unusable match ends the greedy search. No claim of an
 optimal assignment for arbitrary custom searchers is made.
 
+## Mapping an already mapped reaction
+
+`remapReordered` uses propane and ethane. After mapping, the propane labels
+are 1, 2, 0. Swapping only the equivalent ends gives 0, 2, 1. This is still
+a valid atom assignment. On a second call, the pin writes 1, 2, 1.
+[Reaction.validateMapping](../upstream/openchemlib/src/main/java/com/actelion/research/chem/reaction/Reaction.java#L441)
+explicitly rejects duplicate numbers on one side. The test validates
+fresh copies to separate this check from the
+[maximum map number cache](reaction-state.md). No manual assignments,
+changes to molecular structure or custom matcher are needed.
+
+- `chainRemapping` takes all transpositions on an n-carbon path, n from
+  three to six, against a k-carbon path, k from two through n−1, in both
+  directions. Among 210 cases, 74 yield duplicate maps. All 210 controls
+  with explicit clearing pass. After correction all 210 match their cleared
+  controls exactly.
+- `clearVersusRetain` checks ethanol to acetaldehyde with the oxygen
+  pair labelled 7 automatically or manually, with and without clearing.
+  The corrected mapper clears automatic labels after a successful match.
+  A veto preventing all matches leaves the existing labels untouched.
+- `retainedManualNumbers` puts manual labels 1, 2, 3 or 27 on the oxygen
+  pair. The pin reuses 1 or 2 on carbon atoms. The correction reserves
+  retained labels on either side, including on separate participants.
+  With 1, 2 and 4 reserved, the two new labels are 3 and 5.
+
+The historical editor clears old labels before the call. Neither the
+interface nor the implementation imposes this precondition on other
+callers. The correction uses the same assignment table as the marker
+fix to tell matched sites from unmatched ones before committing labels.
+Clearing earlier would erase maps even on a rejected product match.
+
 ## Compatibility limits
 
 - The historical fake masses are a matcher convention, unrelated to
@@ -77,12 +109,13 @@ optimal assignment for arbitrary custom searchers is made.
   A natural-abundance CO query accepts carbon-13 methanol, whereas the
   reverse direction yields no common bond. A strict mass callback rejects
   the forward direction too. Carbon-13 ethane checks the reversed labelled position.
-- Existing labels on matched atoms are replaced and unmatched labels
-  remain. The old editor clears labels first. Direct callers can still
-  get duplicates. In ethanol to acetaldehyde, prelabelling both oxygen
-  atoms 1 gives labels 1, 2, 1 on each side. This policy is separate
-  from the marker fix. The [maximum cache](reaction-state.md) and
-  [cold atom counts](mapping-readiness.md) are also separate issues.
+- Existing labels on matched atoms are replaced with automatic labels.
+  A manual pair with just one endpoint in the new assignment may become
+  one-sided. The fix does not turn manual maps into search constraints,
+  repair invalid input labels or guarantee preservation of mixed
+  manual/automatic pairs. Previously unmatched automatic labels are
+  discarded even when they did not collide. The [maximum cache](reaction-state.md)
+  and [cold atom counts](mapping-readiness.md) remain separate issues.
 - No guarantee is inferred for conflicting manual assignments, exclusion
   queries, arbitrary tie breaking, aliasing participants or concurrency.
   `removeMapping` clears reactant and product maps and leaves catalysts.
@@ -93,16 +126,17 @@ optimal assignment for arbitrary custom searchers is made.
 ## Verification
 
 Run offline Maven with `-Dtest=MCSReactionMappingTest,CommonSubstructureTest`
-and the absolute pin jar. All 25 methods passed. The 16 mapper checks
+and the absolute pin jar. All 29 methods passed. The 20 mapper checks
 also passed on direct pin replay, 2026.12.2, snapshot 4a80692d and the
 local combined build. On each build the isolated change distinguishes
-exactly the six methods above and the corrected suite passes. The Java
-8 example prints `false 3` and `true 2` on each unchanged build, then
-`true 3` twice after correction, excluding the mapper's diagnostics.
+exactly the ten methods above and the corrected suite passes. The Java
+8 example prints `false 3`, `true 2` and `1 2 1` on each unchanged build,
+then `true 3` twice followed by `1 2 0` after correction, excluding the
+mapper's diagnostics.
 
 An additional local differential check compared the 1,296 short path
 pairs and 250 shuffled four-component reactions (Java Random seed
 2828). Map vectors were identical for the original supplied searcher,
 the corrected supplied searcher and the corrected convenience method.
-The mapper and adjacent mapping, state and MCS tests passed 55 checks on
+The mapper and adjacent mapping, state and MCS tests passed 59 checks on
 both the pin and its isolated correction. No accepted observations were edited.

@@ -503,6 +503,130 @@ class MCSReactionMappingTest {
     }
   }
 
+  private static boolean duplicate(Reaction r) {
+    Set<Integer> used = new HashSet<>();
+    for (int i = 0; i < r.getMolecules(); i++) {
+      if (i == r.getReactants()) used.clear();
+      for (int label : labels(r.getMolecule(i))) if (label != 0 && !used.add(label)) return true;
+    }
+    return false;
+  }
+
+  @Test
+  void remapReordered() throws Exception {
+    // Swapping identical ends changes indexing, with no edits to old labels.
+    var r = pair("CCC", "CC");
+    runMap(r);
+    assertArrayEquals(new int[] {1, 2, 0}, labels(r.getReactant(0)));
+    r.getReactant(0).swapAtoms(0, 2);
+    assertArrayEquals(new int[] {0, 2, 1}, labels(r.getReactant(0)));
+    new Reaction(r).validateMapping();
+    runMap(r);
+    assertArrayEquals(new int[] {1, 2, PIN ? 1 : 0}, labels(r.getReactant(0)));
+    if (PIN) {
+      var ex = assertThrows(Exception.class, () -> new Reaction(r).validateMapping());
+      assertTrue(ex.getMessage().contains("Duplicate mapping no in reactants"));
+    } else {
+      check(r, 0, 1, -1);
+      new Reaction(r).validateMapping();
+    }
+  }
+
+  @Test
+  void chainRemapping() throws Exception {
+    int total = 0, bad = 0;
+    for (int n = 3; n <= 6; n++)
+      for (int k = 2; k < n; k++)
+        for (int side = 0; side < 2; side++)
+          for (int i = 0; i < n; i++)
+            for (int j = i + 1; j < n; j++) {
+              var r = pair("C".repeat(side == 0 ? n : k), "C".repeat(side == 1 ? n : k));
+              runMap(r);
+              r.getMolecule(side).swapAtoms(i, j);
+              assertFalse(duplicate(r));
+              new Reaction(r).validateMapping();
+              var cleared = new Reaction(r);
+              mapper.removeMapping(cleared);
+              runMap(cleared);
+              assertFalse(duplicate(cleared));
+              new Reaction(cleared).validateMapping();
+              runMap(r);
+              total++;
+              if (duplicate(r)) bad++;
+              else
+                for (int m = 0; m < 2; m++)
+                  assertArrayEquals(labels(cleared.getMolecule(m)), labels(r.getMolecule(m)));
+            }
+    assertEquals(210, total);
+    assertEquals(PIN ? 74 : 0, bad);
+  }
+
+  @Test
+  void clearVersusRetain() {
+    for (boolean auto : new boolean[] {false, true})
+      for (boolean clear : new boolean[] {false, true}) {
+        var r = pair("OCC", "O=CC");
+        for (int i = 0; i < 2; i++) r.getMolecule(i).setAtomMapNo(0, 7, auto);
+        if (clear) mapper.removeMapping(r);
+        runMap(r);
+        boolean kept = !clear && (!auto || PIN);
+        for (int i = 0; i < 2; i++) {
+          var m = r.getMolecule(i);
+          assertEquals(kept ? 7 : 0, m.getAtomMapNo(0));
+          assertEquals(kept && auto, m.isAutoMappedAtom(0));
+          assertEquals(Set.of(1, 2), Set.of(m.getAtomMapNo(1), m.getAtomMapNo(2)));
+        }
+      }
+    var veto =
+        new SSSearcher() {
+          @Override
+          public boolean areAtomsSimilar(int i, int j) {
+            return false;
+          }
+        };
+    var r = pair("CO", "OC");
+    runMap(r);
+    assertSame(r, mapper.mapReaction(r, veto));
+    check(r, 1, 0);
+  }
+
+  @Test
+  void retainedManualNumbers() throws Exception {
+    for (int number : new int[] {1, 2, 3, 27})
+      for (boolean clear : new boolean[] {false, true}) {
+        var r = pair("OCC", "O=CC");
+        for (int i = 0; i < 2; i++) r.getMolecule(i).setAtomMapNo(0, number, false);
+        if (clear) mapper.removeMapping(r);
+        runMap(r);
+        boolean overlap = !clear && number <= 2;
+        assertEquals(PIN && overlap, duplicate(r));
+        for (int i = 0; i < 2; i++) {
+          var m = r.getMolecule(i);
+          assertEquals(clear ? 0 : number, m.getAtomMapNo(0));
+          assertFalse(m.isAutoMappedAtom(0));
+          var labels = new HashSet<Integer>();
+          for (int k = 1; k <= 2; k++) {
+            assertTrue(m.isAutoMappedAtom(k));
+            assertTrue(labels.add(m.getAtomMapNo(k)));
+          }
+          assertEquals(overlap && !PIN ? Set.of(3, 3 - number) : Set.of(1, 2), labels);
+        }
+        if (!overlap || !PIN) new Reaction(r).validateMapping();
+      }
+    // An untouched label may also be carried by another participant.
+    var r = pair("CO", "OC");
+    for (int i : new int[] {1, 2, 4}) {
+      var a = model("Cl");
+      a.setAtomMapNo(0, i, false);
+      r.addReactant(a);
+      r.addProduct(new StereoMolecule(a));
+    }
+    runMap(r);
+    assertArrayEquals(PIN ? new int[] {1, 2} : new int[] {3, 5}, labels(r.getReactant(0)));
+    assertEquals(PIN, duplicate(r));
+    if (!PIN) new Reaction(r).validateMapping();
+  }
+
   @Test
   void palette() {
     assertNotNull(new CommonSubGraphHelper());
