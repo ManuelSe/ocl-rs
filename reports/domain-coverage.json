@@ -928,16 +928,30 @@
     },
     "com.actelion.research.chem.conf.ConformerSet": {
       "BRANCH": [
-        33,
+        35,
         48
       ],
       "LINE": [
-        62,
+        63,
         89
       ],
       "METHOD": [
         8,
         10
+      ]
+    },
+    "com.actelion.research.chem.conf.ConformerSetGenerator": {
+      "BRANCH": [
+        16,
+        18
+      ],
+      "LINE": [
+        45,
+        47
+      ],
+      "METHOD": [
+        6,
+        7
       ]
     },
     "com.actelion.research.chem.conf.HydrogenAssembler": {
@@ -984,11 +998,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDescriptor": {
       "BRANCH": [
-        21,
+        23,
         26
       ],
       "LINE": [
-        35,
+        36,
         38
       ],
       "METHOD": [
@@ -998,15 +1012,15 @@
     },
     "com.actelion.research.chem.conf.TorsionDescriptorHelper": {
       "BRANCH": [
-        103,
+        115,
         152
       ],
       "LINE": [
-        157,
+        169,
         192
       ],
       "METHOD": [
-        17,
+        18,
         18
       ]
     },
@@ -1498,15 +1512,15 @@
     },
     "com.actelion.research.chem.docking.scoring.ChemPLP": {
       "BRANCH": [
-        71,
+        142,
         186
       ],
       "LINE": [
-        164,
+        320,
         372
       ],
       "METHOD": [
-        12,
+        23,
         28
       ]
     },
@@ -2268,15 +2282,15 @@
     },
     "com.actelion.research.chem.io.RDFileParser": {
       "BRANCH": [
-        45,
+        77,
         84
       ],
       "LINE": [
-        70,
+        130,
         135
       ],
       "METHOD": [
-        12,
+        16,
         16
       ]
     },
@@ -3714,7 +3728,7 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        264,
+        267,
         297
       ],
       "LINE": [

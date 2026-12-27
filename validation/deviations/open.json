@@ -4458,5 +4458,105 @@
     "evidence": "docs/docking-reference.md",
     "observed": "An IndexOutOfBoundsException is thrown for a C–O chain docked against a butane MCS reference.",
     "expected": "A DockingFailedException should be returned to the caller for this failed alignment."
+  },
+  {
+    "id": "conformerset-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ConformerIndexTest.centralBond",
+    "control": "ConformerIndexTest.canonicalControl",
+    "evidence": "docs/conformer-index.md",
+    "observed": "With the same seed and limit, one propanamide conformer is retained in SMILES order and six in canonical order. For butane the stored torsion can be near 0° for a 180° geometry.",
+    "expected": "The descriptor should use the atoms of the generated conformer. Reordering a graph should leave the distinct torsions in this example unchanged."
+  },
+  {
+    "id": "docking-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockingStrainTest.stretchedBond",
+    "control": "DockingStrainTest.chlorineControl",
+    "evidence": "docs/docking-strain.md",
+    "observed": "A stretched chlorine bond is reported with zero strain until getScore() is called.",
+    "expected": "The same strain of about 11.122 should be reported before and after scoring."
+  },
+  {
+    "id": "docking-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MetalCoordinationTest.axialFirst",
+    "control": "MetalCoordinationTest.symmetricControls",
+    "evidence": "docs/metal-coordination.md",
+    "observed": "The probe near the vacancy scores 0. The probe near an extra site scores −6.",
+    "expected": "The first probe should score −6 and the second 0."
+  },
+  {
+    "id": "rdfile-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.inlineIdentifiers",
+    "control": "RDIsotopeTest.filePaths",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "A bare $MFMT header throws before the molfile is read. Inline identifiers are cut into the wrong field or skipped.",
+    "expected": "An embedded molfile or reaction can be read on its own or with an internal or external registry number."
+  },
+  {
+    "id": "rdfile-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.externalReferences",
+    "control": "RDIsotopeTest.internalReferences",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "The external identifier and fields of a second record are assigned to the preceding record.",
+    "expected": "An external registry number starts its own molecule or reaction record."
+  },
+  {
+    "id": "rdfile-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.alternatingRecordTypes",
+    "control": "RDIsotopeTest.filePaths",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "When the record type changes, the next record is consumed and its fields are appended to the previous one.",
+    "expected": "One record is consumed per call, leaving the next identifier available for lookahead."
+  },
+  {
+    "id": "rdfile-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.referenceSchema",
+    "control": "RDIsotopeTest.completeSchema",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "Field discovery stops when a record is identified by a registry number without an embedded structure.",
+    "expected": "Fields from that record and later records within the scan limit are included."
+  },
+  {
+    "id": "rdfile-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.unknownTotal",
+    "control": "RDIsotopeTest.completeSchema",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "For a 1,025-record file, getRowCount() reports 1,024 after scanning the field names even though another record is available.",
+    "expected": "The documented unknown value is returned until the file has been read to the end."
+  },
+  {
+    "id": "rdfile-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.continuedText",
+    "control": "RDIsotopeTest.scalarText",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "Text after the first physical line of a data field is discarded. A continuation marker is returned as part of the value.",
+    "expected": "Line breaks are kept in text unless a plus in column 81 joins two physical lines."
+  },
+  {
+    "id": "rdfile-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RDIsotopeTest.failedReaderHeader",
+    "control": "RDIsotopeTest.retryableRecord",
+    "evidence": "docs/rd-isotopes.md",
+    "observed": "After an I/O failure during header initialization, hasNext() returns true and both record readers throw NullPointerException.",
+    "expected": "The unopened parser should indicate that no record is available. The supplied reader should remain available to its owner."
   }
 ]

@@ -995,3 +995,15 @@ challenge runner. The negative receptor image catches array bounds
 exceptions for out-of-grid ray samples. Forcing full stack traces
 for those expected exceptions caused a timeout. The failure checks
 use ordinary JUnit assertion traces in this group.
+
+### Measurements and docking evidence
+
+Derive coverage and mutation totals from explicit measured units in
+the release rehearsal. Keep thresholds and eligibility in the reviewed
+scope. A surviving mutation and a missing observation are different
+outcomes. Synthetic fixtures do not authorize a release.
+
+Use an uncached starting conformer when testing the order of ChemPLP
+calls. Report the pure chlorine stretch separately from the coordinated
+MMFF calculation on butane. Keep the older mapped-centroid correction
+as a prerequisite for backporting the five-coordinate metal proposal.

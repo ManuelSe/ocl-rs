@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 444 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 454 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [External reaction records](rd-isotopes.md) | 1,152 stereo inputs and seven record parsing issues | Mixed records, registration and I/O errors |
+| [Conformer indexing](conformer-index.md) | Generated fragment torsions and input permutations | Changes to conformer selection |
+| [Zinc coordination](metal-coordination.md) and [strain](docking-strain.md) | Site assignment and call order, two-atom polynomial | Mapped-centroid prerequisite and score migration |
 | [Scaffold partitions](scaffold-partition.md) | 1,722 site and order decisions | Homotopic exit assignment |
 | [Byte vectors](byte-vector.md) | 18 tests across byte pairs, streams and alternate JVM defaults | Mutable keys, text and score migration |
 | [Docking references](docking-reference.md) | Five regression and control cases plus three-axis frame checks | Symmetric matches and overlapping proposals |
@@ -185,11 +188,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 472 differences across
-444 focused regressions and twenty-eight related methods. All 419 distinct paired
+time with proposed expectations. The pin produced 489 differences across
+454 focused regressions and thirty-five related methods. All 427 distinct paired
 controls passed.
 
-The 1487 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1519 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -211,7 +214,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 284 groups with at least one measured entry. In 105 groups every public
+The [component analysis](scope.md#dependency-group-review) found 285 groups with at least one measured entry. In 106 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -228,22 +231,23 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 3742 of 13,582 public
-declarations, leaving 9,840 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 3753 of 13,582 public
+declarations, leaving 9,829 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 253
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 254
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [4,289 were entered](../reports/reach.json)
-(41.8%), 3742 were explicitly called (36.4%) and 3671 were both entered and explicitly called. 71 targets without a measured entry
+Of 10,268 public methods and constructors, [4,296 were entered](../reports/reach.json)
+(41.8%), 3753 were explicitly called (36.6%) and 3682 were both entered and explicitly called. 71 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | ArrayUtilsCalc | 309 / 646 | 145 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
@@ -312,12 +316,13 @@ is made from internal execution.
 | BondLengthSet | 127 / 131 | 89 / 94 |
 | BondRotationHelper | 191 / 206 | 99 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
-| ConformerSet | 62 / 89 | 33 / 48 |
+| ConformerSet | 63 / 89 | 35 / 48 |
+| ConformerSetGenerator | 45 / 47 | 16 / 18 |
 | HydrogenAssembler | 235 / 255 | 166 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | TorsionDB | 260 / 271 | 206 / 227 |
-| TorsionDescriptor | 35 / 38 | 21 / 26 |
-| TorsionDescriptorHelper | 157 / 192 | 103 / 152 |
+| TorsionDescriptor | 36 / 38 | 23 / 26 |
+| TorsionDescriptorHelper | 169 / 192 | 115 / 152 |
 | TorsionDetail | 217 / 242 | 178 / 236 |
 | TorsionPrediction | 239 / 239 | 116 / 156 |
 | TorsionRelevanceHelper | 25 / 26 | 18 / 20 |
@@ -353,7 +358,7 @@ is made from internal execution.
 | LigandPose | 141 / 142 | 40 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 163 / 322 | 76 / 181 |
-| ChemPLP | 164 / 372 | 71 / 186 |
+| ChemPLP | 320 / 372 | 142 / 186 |
 | IdoScore | 49 / 53 | 14 / 16 |
 | ProbeScanning | 122 / 122 | 60 / 61 |
 | ProbeScanning$Probe | 10 / 10 | 0 / 0 |
@@ -410,7 +415,7 @@ is made from internal execution.
 | DWARFileParser | 349 / 374 | 242 / 286 |
 | Mol2FileParser | 173 / 186 | 98 / 128 |
 | ODEFileParser | 79 / 144 | 42 / 118 |
-| RDFileParser | 70 / 135 | 45 / 84 |
+| RDFileParser | 130 / 135 | 77 / 84 |
 | RXNFileCreator | 32 / 36 | 9 / 12 |
 | RXNFileParser | 110 / 117 | 58 / 70 |
 | RXNFileV3Creator | 42 / 46 | 13 / 18 |
@@ -515,7 +520,7 @@ is made from internal execution.
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 742 / 754 | 253 / 257 |
 | BaseConformer | 222 / 244 | 132 / 162 |
-| ConformerGenerator | 419 / 441 | 264 / 297 |
+| ConformerGenerator | 419 / 441 | 267 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
 | RigidFragment | 33 / 34 | 7 / 8 |
 | RigidFragmentCache | 189 / 213 | 76 / 98 |

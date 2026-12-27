@@ -48,6 +48,22 @@ class CandidateComparison(unittest.TestCase):
     def test_related_fragment_failures(self):
         for finding, cases in (
             ("mcs-004", {"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}),
+            ("docking-012", {
+                "MetalCoordinationTest.axialFirst",
+                "MetalCoordinationTest.tiltedRamp",
+                "MetalCoordinationTest.equatorialFirst",
+                "MetalCoordinationTest.equatorialPlane",
+            }),
+            ("docking-013", {
+                "DockingStrainTest.stretchedBond",
+                "DockingStrainTest.reportOrder",
+            }),
+            ("conformerset-002", {
+                "ConformerIndexTest.centralBond",
+                "ConformerIndexTest.separatedTorsions",
+                "ConformerIndexTest.atomAndBondOrder",
+                "ConformerIndexTest.largestFragment",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

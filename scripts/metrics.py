@@ -323,6 +323,7 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.chem.conf.ConformerSetGenerator",
         "com.actelion.research.util.datamodel.ByteVec",
         "com.actelion.research.chem.sar.CoreBasedSARAnalyzer",
         "com.actelion.research.chem.sar.SARScaffoldGroup",
@@ -903,8 +904,18 @@ def check_tests(cases):
             "docking-009",
             "docking-010",
             "docking-011",
+            "conformerset-002",
+            "docking-013",
+            "docking-012",
+            "rdfile-001",
+            "rdfile-002",
+            "rdfile-003",
+            "rdfile-004",
+            "rdfile-005",
+            "rdfile-006",
+            "rdfile-007",
         }
-        and len(deviations) == len(gate["unresolved"]) == 444,
+        and len(deviations) == len(gate["unresolved"]) == 454,
         "review discrepancy registry",
     )
     for d in deviations:

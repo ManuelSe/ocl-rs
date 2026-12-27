@@ -33,6 +33,37 @@ def keys(obj, empty=False):
     return names(list(obj), empty)
 
 
+def check_measurement(role, plan, evidence, tests):
+    """Recompute coverage and mutant kills using the externally reviewed scope."""
+    fields(plan, ["units", "minimum", "rationale"])
+    label(plan["rationale"])
+    units = keys(plan["units"], empty=True)
+    fields(evidence, ["observed", "total", "covered"])
+    fields(evidence["observed"], units)
+    total = covered = 0
+    for unit in units:
+        expected = plan["units"][unit]
+        actual = evidence["observed"][unit]
+        if role.endswith("/mutation"):
+            # An explicit empty list records a survivor. Missing output is an error.
+            eligible = names(expected)
+            witnesses = names(actual, empty=True)
+            require(witnesses <= eligible <= tests, "unknown or ineligible kill")
+            total += 1
+            covered += bool(witnesses)
+        else:
+            # Per-class line and branch counts, including zero-branch classes.
+            require(type(expected) is int and expected >= 0, "bad denominator")
+            require(type(actual) is int and 0 <= actual <= expected, "bad hit count")
+            total += expected
+            covered += actual
+    for key, value in (("total", total), ("covered", covered)):
+        require(type(evidence[key]) is int and evidence[key] == value, "bad " + key)
+    minimum = plan["minimum"]
+    require(type(minimum) is int and 0 <= minimum <= total, "invalid minimum")
+    require(covered >= minimum, "below reviewed minimum")
+
+
 def check_packet(scope, runs, packet, review, trusted, reports):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
@@ -46,7 +77,7 @@ def check_packet(scope, runs, packet, review, trusted, reports):
     )
     fields(
         scope,
-        "binding authors components signatures domains tests unknowns artifacts discrepancies".split(),
+        "binding authors components signatures domains tests unknowns artifacts measurements discrepancies".split(),
     )
     fields(runs, "binding passed skipped failed calls artifacts".split())
     require(review["decision"] == "accepted", "pending review")
@@ -80,7 +111,11 @@ def check_packet(scope, runs, packet, review, trusted, reports):
     domains = keys(scope["domains"])
     issues = keys(scope["discrepancies"], empty=True)
     roles = {"benchmark", "replay", "release", "stochastic", "ci"}
-    roles.update(f"{d}/{r}" for d in domains for r in ("branches", "lines", "mutation"))
+    measurements = {
+        f"{d}/{r}" for d in domains for r in ("branches", "lines", "mutation")
+    }
+    fields(scope["measurements"], measurements)
+    roles.update(measurements)
     roles.update(i + "/scientific" for i in issues)
     fields(scope["artifacts"], roles)
     fields(runs["artifacts"], roles)
@@ -102,6 +137,8 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         require(report["input"] == result["input"], "different report input")
         require(report["passed"] is True, "failed report")
         keys(report["evidence"])
+        if role in measurements:
+            check_measurement(role, scope["measurements"][role], report["evidence"], tests)
         require(digest(report) == result["output"], "different report output")
 
     components = keys(scope["components"])

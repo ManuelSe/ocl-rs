@@ -27,10 +27,17 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Twenty-eight additional methods exercise consequences of the same findings.
+Thirty-five additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| MetalCoordinationTest.tiltedRamp | The tilted metal contact follows the analytic ramp |
+| MetalCoordinationTest.equatorialFirst | Oxygen reordering retains the same vacancy |
+| MetalCoordinationTest.equatorialPlane | Equatorial sites are eligible as the first occupied position |
+| DockingStrainTest.reportOrder | The reported strain follows the current butane torsion before scoring |
+| ConformerIndexTest.separatedTorsions | Preserve the separated propanamide torsions |
+| ConformerIndexTest.atomAndBondOrder | Torsion selection survives atom and bond permutations |
+| ConformerIndexTest.largestFragment | Removed fragments cannot supply torsion indices |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -97,8 +104,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1487 JUnit methods, the following release check
-requires 373 specific failures among 1486 portable methods. Four are
+For the test revision with 1519 JUnit methods, the following release check
+requires 390 specific failures among 1518 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -106,6 +113,9 @@ Repeated racemization adds one failure for racemate-001.
 Six further cases exercise canonical-007.
 Two further cases exercise moledit-004.
 Two further cases exercise sar-001.
+For docking-012, 3 additional checks are required.
+For docking-013, 1 additional check is required.
+For conformerset-002, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -293,7 +303,12 @@ rejects the comparison.
     --outstanding bytevec-003 --outstanding bytevec-004 \
     --outstanding bytevec-005 --outstanding bytevec-006 \
     --outstanding docking-009 --outstanding docking-010 \
-    --outstanding docking-011 --outstanding srsearch-004
+    --outstanding docking-011 --outstanding conformerset-002 \
+    --outstanding docking-013 --outstanding docking-012 \
+    --outstanding rdfile-001 --outstanding rdfile-002 \
+    --outstanding rdfile-003 --outstanding rdfile-004 \
+    --outstanding rdfile-005 --outstanding rdfile-006 \
+    --outstanding rdfile-007 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

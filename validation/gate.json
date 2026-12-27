@@ -447,7 +447,17 @@
     "bytevec-006",
     "docking-009",
     "docking-010",
-    "docking-011"
+    "docking-011",
+    "conformerset-002",
+    "docking-013",
+    "docking-012",
+    "rdfile-001",
+    "rdfile-002",
+    "rdfile-003",
+    "rdfile-004",
+    "rdfile-005",
+    "rdfile-006",
+    "rdfile-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

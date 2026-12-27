@@ -67,6 +67,27 @@ The evidence map remains opaque. This checks attribution and consistency.
 Authenticating the supplied reports and validating each domain's actual
 measurements remain production requirements.
 
+## Recomputing coverage and mutation outcomes
+
+For each synthetic domain the reviewed scope lists line and branch
+counts by class, the eligible tests for each mutation, and a minimum
+count and rationale for each measure. No project target is set by the
+fixture. The checker recomputes the denominator and the covered count.
+A class with no branches must still appear with zero observed branches.
+A surviving mutant must have an explicit empty witness list. Two tests
+detecting the same mutation count as one kill. Missing tests, duplicate
+witnesses and counts supplied as Boolean or floating point values fail.
+
+Controls include inflated totals, compensating changes that move hits
+to a class with zero branches, and a missing surviving mutant. The
+report, run and review digests are all recomputed in these checks.
+All 72 output substitutions were also rejected in a separate rerun.
+
+This is a consistency check of the supplied measurements. Authentic
+raw JaCoCo and mutation logs, bindings to reviewed class identities
+and verification of how each mutant failed remain necessary. The
+other roles still require domain-specific content checks.
+
 ## Before production use
 
 1. Reconcile unresolved inventory entries, compiled-only declarations,

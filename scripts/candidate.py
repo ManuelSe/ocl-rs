@@ -100,6 +100,22 @@ def expected_outcomes(outstanding, revision=None):
             known[test] = failure
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    if "docking-012" in outstanding:
+        failures.update({
+            "MetalCoordinationTest.tiltedRamp",
+            "MetalCoordinationTest.equatorialFirst",
+            "MetalCoordinationTest.equatorialPlane",
+        })
+    if "docking-013" in outstanding:
+        failures.update({
+            "DockingStrainTest.reportOrder",
+        })
+    if "conformerset-002" in outstanding:
+        failures.update({
+            "ConformerIndexTest.separatedTorsions",
+            "ConformerIndexTest.atomAndBondOrder",
+            "ConformerIndexTest.largestFragment",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

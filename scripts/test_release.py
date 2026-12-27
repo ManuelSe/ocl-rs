@@ -42,6 +42,18 @@ class ReleaseEvidence(unittest.TestCase):
                     "D/scientific",
                 ]
             },
+            measurements={
+                "graph/lines": dict(
+                    units={"C": 3, "Helper": 2}, minimum=4, rationale="Fixture lines"
+                ),
+                "graph/branches": dict(
+                    units={"C": 2, "Helper": 0}, minimum=2, rationale="Fixture decisions"
+                ),
+                "graph/mutation": dict(
+                    units={"edge": ["T.edge", "T.control"], "default": ["T.normal"]},
+                    minimum=1, rationale="One surviving synthetic mutation allowed",
+                ),
+            },
             discrepancies={"D": ["T.edge", "T.control"]},
         )
         self.reports = {
@@ -54,6 +66,15 @@ class ReleaseEvidence(unittest.TestCase):
             )
             for role, source in self.scope["artifacts"].items()
         }
+        self.reports["graph/lines"]["evidence"] = dict(
+            observed={"C": 3, "Helper": 1}, total=5, covered=4
+        )
+        self.reports["graph/branches"]["evidence"] = dict(
+            observed={"C": 2, "Helper": 0}, total=2, covered=2
+        )
+        self.reports["graph/mutation"]["evidence"] = dict(
+            observed={"edge": ["T.edge", "T.control"], "default": []}, total=2, covered=1
+        )
         self.runs = dict(
             binding=dict(binding),
             passed=list(self.scope["tests"]),
@@ -225,6 +246,81 @@ class ReleaseEvidence(unittest.TestCase):
                 self.runs["artifacts"]["release"]["output"] = digest(report)
                 self.bind()
                 self.assertFalse(self.evaluate())
+
+    def remeasure(self, role):
+        self.runs["artifacts"][role]["output"] = digest(self.reports[role])
+        self.bind()
+        return self.evaluate()
+
+    def test_rebound_coverage(self):
+        for name, observed, total, covered in [
+            ("lines", {"C": 3}, 3, 3),
+            ("lines", {"C": 3, "extra": 1}, 5, 4),
+            ("lines", {"C": 3, "Helper": True}, 5, 4),
+            ("lines", {"C": 3, "Helper": 1.0}, 5, 4),
+            ("lines", {"C": 4, "Helper": 0}, 5, 4),
+            ("lines", {"C": 3, "Helper": -1}, 5, 2),
+            ("lines", {"C": 2, "Helper": 1}, 5, 3),
+            ("lines", {"C": 3, "Helper": 1}, 4, 4),
+            ("lines", {"C": 3, "Helper": 1}, 5, 5),
+            ("branches", {"C": 1, "Helper": 1}, 2, 2),
+            ("branches", {"C": 2}, 2, 2),
+            ("branches", {"C": 1, "Helper": 0}, 2, 1),
+            ("branches", {"C": 2, "Helper": 0}, 2.0, 2),
+        ]:
+            with self.subTest(name=name, observed=observed, total=total, covered=covered):
+                self.build()
+                role = "graph/" + name
+                self.reports[role]["evidence"].update(
+                    observed=observed, total=total, covered=covered
+                )
+                self.assertFalse(self.remeasure(role))
+
+    def test_mutant_outcomes(self):
+        role = "graph/mutation"
+        for observed, count in [
+            ({"edge": ["T.edge"]}, 1),
+            ({"edge": ["T.edge"], "other": []}, 1),
+            ({"edge": [], "default": []}, 0),
+            ({"edge": ["T.normal"], "default": []}, 1),
+            ({"edge": ["T.edge", "T.edge"], "default": []}, 1),
+            ({"edge": ["T.unknown"], "default": []}, 1),
+            ({"edge": ["T.control"], "default": None}, 1),
+            ({"edge": ["T.control"], "default": []}, True),
+            ({"edge": ["T.edge", "T.control"], "default": []}, 2),
+        ]:
+            with self.subTest(observed=observed, count=count):
+                self.build()
+                self.reports[role]["evidence"].update(observed=observed, covered=count)
+                self.assertFalse(self.remeasure(role))
+
+    def test_measurement_scope(self):
+        role = "graph/branches"
+        for key, value in [
+            ("units", {"C": 2, "Helper": False}),
+            ("units", {"C": 2, "Helper": -1}),
+            ("minimum", True),
+            ("minimum", -1),
+            ("minimum", 3),
+            ("rationale", " "),
+        ]:
+            with self.subTest(key=key, value=value):
+                self.build()
+                self.scope["measurements"][role][key] = value
+                self.assertFalse(self.remeasure(role))
+        self.build()
+        del self.scope["measurements"][role]
+        self.assertFalse(self.remeasure(role))
+
+    def test_zero_branch_scope(self):
+        role = "graph/branches"
+        self.scope["measurements"][role].update(
+            units={"Helper": 0}, minimum=0, rationale="Only a straight-line method"
+        )
+        self.reports[role]["evidence"].update(observed={"Helper": 0}, total=0, covered=0)
+        self.assertTrue(self.remeasure(role))
+        del self.reports[role]["evidence"]["observed"]["Helper"]
+        self.assertFalse(self.remeasure(role))
 
     def test_binding_types(self):
         for role in self.scope["binding"]:

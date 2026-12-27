@@ -2738,3 +2738,47 @@
 
    private static StereoMolecule shell() {
      StereoMolecule r = new StereoMolecule();
+--- a/ConformerIndexTest.java
++++ b/ConformerIndexTest.java
+@@ -7,7 +7,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class ConformerIndexTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int CAP = 32;
+   private static final int STRATEGY = ConformerGenerator.STRATEGY_LIKELY_RANDOM;
+   private static final long SEED = 12345;
+--- a/DockingStrainTest.java
++++ b/DockingStrainTest.java
+@@ -11,7 +11,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class DockingStrainTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Fixture {
+     final StereoMolecule mol;
+--- a/MetalCoordinationTest.java
++++ b/MetalCoordinationTest.java
+@@ -10,7 +10,7 @@
+
+ class MetalCoordinationTest {
+   // docking-012
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Coordinates v(double x, double y, double z) {
+     return new Coordinates(x, y, z);
+--- a/RDIsotopeTest.java
++++ b/RDIsotopeTest.java
+@@ -12,7 +12,7 @@
+
+ class RDIsotopeTest {
+   @TempDir Path dir;
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String HEADER = "$RDFILE 1\n$DATM 12/27/26 00:00\n";
+   private static final String[] SYMBOL = {"C", "Cl", "F", "H"};
+   private static final int[] Z = {6, 17, 9, 1},
