@@ -126,6 +126,48 @@
         16
       ]
     },
+    "com.actelion.research.calc.statistics.ModelStatisticsOverview": {
+      "BRANCH": [
+        3,
+        6
+      ],
+      "LINE": [
+        6,
+        22
+      ],
+      "METHOD": [
+        2,
+        4
+      ]
+    },
+    "com.actelion.research.calc.statistics.ModelStatisticsOverviewMedian": {
+      "BRANCH": [
+        6,
+        10
+      ],
+      "LINE": [
+        22,
+        28
+      ],
+      "METHOD": [
+        3,
+        4
+      ]
+    },
+    "com.actelion.research.calc.statistics.StatisticsOverview": {
+      "BRANCH": [
+        36,
+        36
+      ],
+      "LINE": [
+        243,
+        243
+      ],
+      "METHOD": [
+        41,
+        41
+      ]
+    },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
         460,
@@ -170,15 +212,15 @@
     },
     "com.actelion.research.chem.AtomTypeCalculator": {
       "BRANCH": [
-        126,
+        153,
         229
       ],
       "LINE": [
-        158,
+        198,
         232
       ],
       "METHOD": [
-        6,
+        8,
         12
       ]
     },
@@ -352,15 +394,15 @@
     },
     "com.actelion.research.chem.ExtendedMoleculeFunctions": {
       "BRANCH": [
-        366,
+        576,
         617
       ],
       "LINE": [
-        499,
+        986,
         1004
       ],
       "METHOD": [
-        60,
+        105,
         105
       ]
     },
@@ -446,7 +488,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1122,
+        1123,
         1417
       ],
       "LINE": [
@@ -632,11 +674,11 @@
         814
       ],
       "LINE": [
-        514,
+        516,
         820
       ],
       "METHOD": [
-        24,
+        25,
         34
       ]
     },
@@ -1292,15 +1334,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHist": {
       "BRANCH": [
-        12,
+        91,
         100
       ],
       "LINE": [
-        59,
+        248,
         257
       ],
       "METHOD": [
-        11,
+        41,
         41
       ]
     },
@@ -1320,15 +1362,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz": {
       "BRANCH": [
-        39,
+        279,
         352
       ],
       "LINE": [
-        96,
+        564,
         643
       ],
       "METHOD": [
-        13,
+        80,
         83
       ]
     },
@@ -1362,15 +1404,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
       "BRANCH": [
-        52,
+        478,
         660
       ],
       "LINE": [
-        47,
+        521,
         695
       ],
       "METHOD": [
-        4,
+        51,
         74
       ]
     },
@@ -3700,7 +3742,7 @@
     },
     "com.actelion.research.util.datamodel.DoubleArray": {
       "BRANCH": [
-        50,
+        51,
         52
       ],
       "LINE": [

@@ -1020,3 +1020,13 @@ explicit commands for fresh sampling.
 Keep automatic range padding separate from caller-specified limits.
 Test frequency totals as well as individual assignments. Document
 upper-edge and zero-scale choices for review before accepting changes.
+
+### 2026-12-27 · Distinct observations and shared corrections
+
+Keep excluded query positions separate from real target indices.
+Check atom order after helper preparation and after each permutation.
+Treat an append after statistics evaluation as a second observation
+of the existing DoubleArray problem. Require both failures when the
+underlying correction is missing. Do the same for the separate stereo,
+query and narrow interval controls. Returning the maximum for a rank
+of one is a proposed convention requiring upstream review.

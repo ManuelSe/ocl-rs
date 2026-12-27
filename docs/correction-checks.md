@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Thirty-five additional methods exercise consequences of the same findings.
+Forty additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -38,6 +38,11 @@ Thirty-five additional methods exercise consequences of the same findings.
 | ConformerIndexTest.separatedTorsions | Preserve the separated propanamide torsions |
 | ConformerIndexTest.atomAndBondOrder | Torsion selection survives atom and bond permutations |
 | ConformerIndexTest.largestFragment | Removed fragments cannot supply torsion indices |
+| SummaryStatisticsTest.tinyValues | Keep summaries of small observations and count all zeros |
+| SummaryStatisticsTest.appendAfterSummary | Append after a statistics pass trims the backing array |
+| ExtendedSelectionTest.alkeneSalts | Preserve alkene geometry when keeping a salt component |
+| ExtendedSelectionTest.multipleExcludedMatches | Keep unmatched exclusion sites out of all match results |
+| ExtendedSelectionTest.excludedColors | Color only matched target atoms |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -104,8 +109,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1530 JUnit methods, the following release check
-requires 397 specific failures among 1529 portable methods. Four are
+For the test revision with 1605 JUnit methods, the following release check
+requires 425 specific failures among 1604 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -116,6 +121,10 @@ Two further cases exercise sar-001.
 For docking-012, 3 additional checks are required.
 For docking-013, 1 additional check is required.
 For conformerset-002, 3 additional checks are required.
+For statistics-001, 1 additional check is required.
+For doublearray-002, 1 additional check is required.
+For extfunc-010, 1 additional check is required.
+For extfunc-011, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -312,7 +321,18 @@ rejects the comparison.
     --outstanding histogram-002 --outstanding histogram-003 \
     --outstanding histogram-004 --outstanding histogram-005 \
     --outstanding histogram-006 --outstanding histogram-007 \
-    --outstanding srsearch-004
+    --outstanding structurecalc-001 --outstanding structurecalc-002 \
+    --outstanding structurecalc-003 --outstanding structurecalc-004 \
+    --outstanding structurecalc-005 --outstanding extfunc-010 \
+    --outstanding extfunc-011 --outstanding extfunc-012 \
+    --outstanding moldisthist-001 --outstanding moldisthist-002 \
+    --outstanding moldisthist-003 --outstanding moldisthist-004 \
+    --outstanding moldisthist-005 --outstanding moldisthist-006 \
+    --outstanding moldisthist-007 --outstanding moldisthist-008 \
+    --outstanding moldisthist-009 --outstanding statistics-001 \
+    --outstanding statistics-002 --outstanding statistics-003 \
+    --outstanding statistics-004 --outstanding statistics-005 \
+    --outstanding statistics-006 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

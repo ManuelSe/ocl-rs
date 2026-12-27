@@ -4628,5 +4628,235 @@
     "evidence": "docs/histogram.md",
     "observed": "An index of 9 is returned for a value inside a histogram with nine bins. Counting that value then fails.",
     "expected": "The last legal index is 8."
+  },
+  {
+    "id": "structurecalc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureGeometryTest.stableContactIndices",
+    "control": "StructureGeometryTest.angularAndRadialWindows",
+    "evidence": "docs/structure-calculator.md",
+    "observed": "The first call finds no pair and changes atom order. The second finds one pair.",
+    "expected": "Both calls should find the same contact at input indices 2 and 0."
+  },
+  {
+    "id": "structurecalc-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructurePathsTest.finalQueueEntry",
+    "control": "StructurePathsTest.disconnectedAndPartialPaths",
+    "evidence": "docs/structure-calculator.md",
+    "observed": "The path from 0 to 2 in propane is empty. Some short rings also omit intervening atoms.",
+    "expected": "All three carbons and both bonds should remain."
+  },
+  {
+    "id": "structurecalc-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructurePathsTest.exampleMatrix",
+    "control": "StructurePathsTest.bondDistances",
+    "evidence": "docs/structure-calculator.md",
+    "observed": "getConnAtoms throws NullPointerException before any rows are printed.",
+    "expected": "All nine bond labels and 81 matrix entries should be printed."
+  },
+  {
+    "id": "structurecalc-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructurePathsTest.chainAndBackbone",
+    "control": "StructurePathsTest.isolatedAndHydrogen",
+    "evidence": "docs/structure-calculator.md",
+    "observed": "The returned chain is [0, 1, 2, 1] and the selected center is atom 2.",
+    "expected": "The chain should contain each atom once and the center should be atom 1."
+  },
+  {
+    "id": "structurecalc-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureGeometryTest.explicitWater",
+    "control": "StructureGeometryTest.protectedAndImplicitWater",
+    "evidence": "docs/structure-calculator.md",
+    "observed": "The third carbon is lost. Oxygen remains at index 2 and only one carbon–carbon bond survives.",
+    "expected": "The chain, both bonds and all three carbon identities should be retained."
+  },
+  {
+    "id": "extfunc-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedSelectionTest.tetrahedralSalts",
+    "control": "ExtendedSelectionTest.suppliedCoordinates",
+    "evidence": "docs/extended-selection.md",
+    "observed": "The two enantiomers of CHBrClF are both returned without a specified center. The Z and unspecified forms of but-2-ene can both be returned as E.",
+    "expected": "The stereochemistry of the selected component should be preserved."
+  },
+  {
+    "id": "extfunc-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedSelectionTest.excludedSites",
+    "control": "ExtendedSelectionTest.removeQueries",
+    "evidence": "docs/extended-selection.md",
+    "observed": "Both removal methods and the coloring helpers can use -1 as a target atom index.",
+    "expected": "Only atoms present in the target match should be removed or colored. A query containing only absent exclude groups has no atoms to remove."
+  },
+  {
+    "id": "extfunc-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExtendedSelectionTest.simpleNeighborLabels",
+    "control": "ExtendedSelectionTest.analysisControls",
+    "evidence": "docs/extended-selection.md",
+    "observed": "Methanol is printed with a Fluor neighbor. Sulfur in a neighboring position can be printed as Chlorine.",
+    "expected": "Neighbor codes should be read as the simple classes used by the charge-aware cLogP atom type."
+  },
+  {
+    "id": "moldisthist-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.selfCopy",
+    "control": "HistogramGraphTest.ordinaryCopies",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "Copying a descriptor onto itself replaces all compact interaction records with empty nodes. The visualization loses its node list, weights and mandatory markers.",
+    "expected": "A descriptor should remain intact when used as both source and destination."
+  },
+  {
+    "id": "moldisthist-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.copyAtoms",
+    "control": "HistogramGraphTest.atomCodec",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "Node-to-atom mappings disappear on a new copy. A reused destination keeps its previous mapping.",
+    "expected": "An independent copy should have the same original atom indices in node order, or no mapping if the source has none."
+  },
+  {
+    "id": "moldisthist-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.nonLipoLabels",
+    "control": "HistogramGraphTest.hardLabels",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "An acceptor, a donor, charged points and an aromatic ring all pass isAliphatic in hard mode.",
+    "expected": "The dedicated LIPO identifier should pass. Other hard point types should fail this check."
+  },
+  {
+    "id": "moldisthist-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.mandatoryMoves",
+    "control": "HistogramGraphTest.pointMetadata",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "The histogram and weight follow the moved point. Its mandatory marker and any stored conformer distances stay in their former positions.",
+    "expected": "The same point should remain mandatory and each distance should remain associated with the same pair after a swap or canonical ordering."
+  },
+  {
+    "id": "moldisthist-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.aggregateKeys",
+    "control": "HistogramGraphTest.distinctKeys",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "Two equal descriptors occupy two entries in a HashSet when interaction frequencies or visualization details differ. Comparing either class with null throws.",
+    "expected": "Equal graphs need identical hash codes. The existing equality rules compare ordered interaction IDs and distance bins. Null should compare unequal."
+  },
+  {
+    "id": "moldisthist-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.mismatchDiagnostic",
+    "control": "HistogramGraphTest.mergeCompatible",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "An interaction mismatch at the second or third point raises an array bounds error while the intended diagnostic is being built.",
+    "expected": "The mismatch should be reported with its point index before any histogram is overwritten."
+  },
+  {
+    "id": "moldisthist-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.projectionWeights",
+    "control": "HistogramGraphTest.explicitWeightReset",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "Converting an already finalized visualization to a compact descriptor silently restores the source weights to 1.",
+    "expected": "A custom weight should remain on the original query point after compact conversion. The compact object still reports unit weights."
+  },
+  {
+    "id": "moldisthist-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.copyContext",
+    "control": "HistogramGraphTest.tableStorage",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "A reused target can keep an unrelated molecule, interaction mode and distance tables. A fresh copy omits the stored tables.",
+    "expected": "A full copy should describe the same points in the same mode and carry independent distance matrices. Absent optional data should clear old values."
+  },
+  {
+    "id": "moldisthist-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramGraphTest.originalIndices",
+    "control": "HistogramGraphTest.trailingIon",
+    "evidence": "docs/histogram-graphs.md",
+    "observed": "For Na+ followed by C–O–N, the C and O points return an O–N bond. Placing the ion after the chain returns C–O.",
+    "expected": "Removing an unrelated isolated atom must leave the chemical identity of the selected atoms intact irrespective of input order."
+  },
+  {
+    "id": "statistics-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.signedBounds",
+    "control": "SummaryStatisticsTest.explicitBounds",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "For a sample of two negative values, both are reported outside the automatically chosen bounds.",
+    "expected": "Both values should be included. A mean should still be available when the sample range is very small."
+  },
+  {
+    "id": "statistics-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.counters",
+    "control": "SummaryStatisticsTest.explicitBounds",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "When the same sample is evaluated twice, a single value below the lower bound is counted twice.",
+    "expected": "Repeated calls with the same inputs should give the same count."
+  },
+  {
+    "id": "statistics-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.integerExtremes",
+    "control": "SummaryStatisticsTest.explicitBounds",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "After an integer histogram has been calculated for 1, 2 and 3, zero is returned for both extrema.",
+    "expected": "The minimum and maximum of the observations should be returned."
+  },
+  {
+    "id": "statistics-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.negativeIntegers",
+    "control": "SummaryStatisticsTest.positive",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "For three negative integers, each result is shifted by one when the integer getters are used.",
+    "expected": "An exactly representable integer should be preserved."
+  },
+  {
+    "id": "statistics-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.lastRank",
+    "control": "SummaryStatisticsTest.ranks",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "An ArrayIndexOutOfBoundsException is thrown when the last percentile is requested with getQuartile(1.0).",
+    "expected": "The maximum should be returned at the upper endpoint of the closed interval."
+  },
+  {
+    "id": "statistics-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SummaryStatisticsTest.finiteMidpoint",
+    "control": "SummaryStatisticsTest.ranks",
+    "evidence": "docs/summary-statistics.md",
+    "observed": "An infinite median is returned for a pair of identical finite values.",
+    "expected": "The median of two identical finite numbers should equal either number."
   }
 ]

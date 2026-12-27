@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [461 characterizations](../validation/deviations/open.json) remain
+All [484 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -474,6 +474,29 @@ be reviewed when its result changes.
 | histogram-005 | Three samples are counted by Histogram, but four are reported in its frequency matrix. The matrix frequency row should contain the counts reported by the histogram. | [Controls](histogram.md) · local review |
 | histogram-006 | A runtime exception is thrown by the double overload at a supplied upper edge. The float overload skips that value. The same half-open interval should be used for all overloads. | [Controls](histogram.md) · local review |
 | histogram-007 | An index of 9 is returned for a value inside a histogram with nine bins. Counting that value then fails. The last legal index is 8. | [Controls](histogram.md) · local review |
+| structurecalc-001 | The first call finds no pair and changes atom order. The second finds one pair. Both calls should find the same contact at input indices 2 and 0. | [Controls](structure-calculator.md) · local review |
+| structurecalc-002 | The path from 0 to 2 in propane is empty. Some short rings also omit intervening atoms. All three carbons and both bonds should remain. | [Controls](structure-calculator.md) · local review |
+| structurecalc-003 | getConnAtoms throws NullPointerException before any rows are printed. All nine bond labels and 81 matrix entries should be printed. | [Controls](structure-calculator.md) · local review |
+| structurecalc-004 | The returned chain is [0, 1, 2, 1] and the selected center is atom 2. The chain should contain each atom once and the center should be atom 1. | [Controls](structure-calculator.md) · local review |
+| structurecalc-005 | The third carbon is lost. Oxygen remains at index 2 and only one carbon–carbon bond survives. The chain, both bonds and all three carbon identities should be retained. | [Controls](structure-calculator.md) · local review |
+| extfunc-010 | The two enantiomers of CHBrClF are both returned without a specified center. The Z and unspecified forms of but-2-ene can both be returned as E. The stereochemistry of the selected component should be preserved. | [Controls](extended-selection.md) · local review |
+| extfunc-011 | Both removal methods and the coloring helpers can use -1 as a target atom index. Only atoms present in the target match should be removed or colored. A query containing only absent exclude groups has no atoms to remove. | [Controls](extended-selection.md) · local review |
+| extfunc-012 | Methanol is printed with a Fluor neighbor. Sulfur in a neighboring position can be printed as Chlorine. Neighbor codes should be read as the simple classes used by the charge-aware cLogP atom type. | [Controls](extended-selection.md) · local review |
+| moldisthist-001 | Copying a descriptor onto itself replaces all compact interaction records with empty nodes. The visualization loses its node list, weights and mandatory markers. A descriptor should remain intact when used as both source and destination. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-002 | Node-to-atom mappings disappear on a new copy. A reused destination keeps its previous mapping. An independent copy should have the same original atom indices in node order, or no mapping if the source has none. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-003 | An acceptor, a donor, charged points and an aromatic ring all pass isAliphatic in hard mode. The dedicated LIPO identifier should pass. Other hard point types should fail this check. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-004 | The histogram and weight follow the moved point. Its mandatory marker and any stored conformer distances stay in their former positions. The same point should remain mandatory and each distance should remain associated with the same pair after a swap or canonical ordering. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-005 | Two equal descriptors occupy two entries in a HashSet when interaction frequencies or visualization details differ. Comparing either class with null throws. Equal graphs need identical hash codes. The existing equality rules compare ordered interaction IDs and distance bins. Null should compare unequal. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-006 | An interaction mismatch at the second or third point raises an array bounds error while the intended diagnostic is being built. The mismatch should be reported with its point index before any histogram is overwritten. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-007 | Converting an already finalized visualization to a compact descriptor silently restores the source weights to 1. A custom weight should remain on the original query point after compact conversion. The compact object still reports unit weights. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-008 | A reused target can keep an unrelated molecule, interaction mode and distance tables. A fresh copy omits the stored tables. A full copy should describe the same points in the same mode and carry independent distance matrices. Absent optional data should clear old values. | [Controls](histogram-graphs.md) · local review |
+| moldisthist-009 | For Na+ followed by C–O–N, the C and O points return an O–N bond. Placing the ion after the chain returns C–O. Removing an unrelated isolated atom must leave the chemical identity of the selected atoms intact irrespective of input order. | [Controls](histogram-graphs.md) · local review |
+| statistics-001 | For a sample of two negative values, both are reported outside the automatically chosen bounds. Both values should be included. A mean should still be available when the sample range is very small. | [Controls](summary-statistics.md) · local review |
+| statistics-002 | When the same sample is evaluated twice, a single value below the lower bound is counted twice. Repeated calls with the same inputs should give the same count. | [Controls](summary-statistics.md) · local review |
+| statistics-003 | After an integer histogram has been calculated for 1, 2 and 3, zero is returned for both extrema. The minimum and maximum of the observations should be returned. | [Controls](summary-statistics.md) · local review |
+| statistics-004 | For three negative integers, each result is shifted by one when the integer getters are used. An exactly representable integer should be preserved. | [Controls](summary-statistics.md) · local review |
+| statistics-005 | An ArrayIndexOutOfBoundsException is thrown when the last percentile is requested with getQuartile(1.0). The maximum should be returned at the upper endpoint of the closed interval. | [Controls](summary-statistics.md) · local review |
+| statistics-006 | An infinite median is returned for a pair of identical finite values. The median of two identical finite numbers should equal either number. | [Controls](summary-statistics.md) · local review |
 
 ## Documentation only
 

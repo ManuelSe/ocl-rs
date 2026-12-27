@@ -64,6 +64,23 @@ class CandidateComparison(unittest.TestCase):
                 "ConformerIndexTest.atomAndBondOrder",
                 "ConformerIndexTest.largestFragment",
             }),
+            ("statistics-001", {
+                "SummaryStatisticsTest.signedBounds",
+                "SummaryStatisticsTest.tinyValues",
+            }),
+            ("doublearray-002", {
+                "DoubleArrayAuditTest.appendAfterRead",
+                "SummaryStatisticsTest.appendAfterSummary",
+            }),
+            ("extfunc-010", {
+                "ExtendedSelectionTest.tetrahedralSalts",
+                "ExtendedSelectionTest.alkeneSalts",
+            }),
+            ("extfunc-011", {
+                "ExtendedSelectionTest.excludedSites",
+                "ExtendedSelectionTest.multipleExcludedMatches",
+                "ExtendedSelectionTest.excludedColors",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

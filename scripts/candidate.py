@@ -116,6 +116,23 @@ def expected_outcomes(outstanding, revision=None):
             "ConformerIndexTest.atomAndBondOrder",
             "ConformerIndexTest.largestFragment",
         })
+    if "statistics-001" in outstanding:
+        failures.update({
+            "SummaryStatisticsTest.tinyValues",
+        })
+    if "doublearray-002" in outstanding:
+        failures.update({
+            "SummaryStatisticsTest.appendAfterSummary",
+        })
+    if "extfunc-010" in outstanding:
+        failures.update({
+            "ExtendedSelectionTest.alkeneSalts",
+        })
+    if "extfunc-011" in outstanding:
+        failures.update({
+            "ExtendedSelectionTest.multipleExcludedMatches",
+            "ExtendedSelectionTest.excludedColors",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

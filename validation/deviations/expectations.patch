@@ -2793,3 +2793,58 @@
 
    private static double total(Matrix m) {
      assertEquals(3,m.rows());
+--- a/StructureGeometryTest.java
++++ b/StructureGeometryTest.java
+@@ -9,7 +9,7 @@
+
+ class StructureGeometryTest {
+   // structurecalc-001
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Coordinates v(double x, double y, double z) {
+     return new Coordinates(x, y, z);
+--- a/StructurePathsTest.java
++++ b/StructurePathsTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class StructurePathsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D path(int size, boolean ring) {
+     var m = new Molecule3D();
+--- a/ExtendedSelectionTest.java
++++ b/ExtendedSelectionTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class ExtendedSelectionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     SmilesParser parser = new SmilesParser();
+--- a/HistogramGraphTest.java
++++ b/HistogramGraphTest.java
+@@ -9,7 +9,7 @@
+
+ @SuppressWarnings("deprecation")
+ class HistogramGraphTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   // sp3 interaction types use 3 << 7 plus the element number.
+   private static final int C = 390, N = 391, O = 392;
+
+--- a/SummaryStatisticsTest.java
++++ b/SummaryStatisticsTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SummaryStatisticsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StatisticsOverview stats(double... values) {
+     var s = new StatisticsOverview();
