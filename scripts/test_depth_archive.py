@@ -1,6 +1,9 @@
 """State archive checks with asymmetric streams and malformed rows."""
 
+from tempfile import TemporaryDirectory
 import unittest
+
+from common import Path, read, write
 
 import depth_archive as archive
 from test_return_depth import synthetic
@@ -35,6 +38,54 @@ class ArchiveTest(unittest.TestCase):
                     [good.replace("00", "０0", 1)], [good.replace("0" * 10, "9" * 10, 1)]]:
             with self.assertRaises(ValueError):
                 archive.count(iter(bad), [17])
+
+    def test_archive_changes(self):
+        def changes():
+            yield ("boundaryTies",), False
+            yield ("frames",), 0
+            yield ("comparisons", 0, "state"), False
+            yield ("groups", 0, "discordant"), 1
+            yield ("extra",), True
+            yield ("comparisons", 0, "inside"), 1
+            yield ("probe",), "0" * 64
+            yield ("equivalent",), False
+
+        source = Path("reports")
+        with TemporaryDirectory() as directory:
+            target = Path(directory)
+            report_file = target / "return-depth.json"
+            streams = target / "return-depth.txt"
+            states = (source / streams.name).read_bytes()
+            streams.write_bytes(states)
+
+            def challenge(damaged_checksum=False):
+                write(target / "return-depth-index.json", archive.index(target))
+                if damaged_checksum:
+                    streams.write_bytes(states + b"\n")
+                with self.assertRaises(ValueError):
+                    archive.verify(target)
+
+            for path, value in changes():
+                with self.subTest(path=path):
+                    report = read(source / report_file.name)
+                    item = report
+                    for field in path[:-1]:
+                        item = item[field]
+                    item[path[-1]] = value
+                    write(report_file, report)
+                    challenge()
+
+            report_file.write_bytes((source / report_file.name).read_bytes())
+            rows = states.splitlines(keepends=True)
+            streams.write_bytes(b"".join(reversed(rows)))
+            challenge()
+            seed, digits = rows[0].split()
+            for replacement in (digits[:1] + b"90" + digits[3:],
+                                str((int(digits[:1]) + 1) % 9).encode() + digits[1:]):
+                streams.write_bytes(seed + b" " + replacement + b"\n" + b"".join(rows[1:]))
+                challenge()
+            streams.write_bytes(states)
+            challenge(damaged_checksum=True)
 
 
 if __name__ == "__main__":

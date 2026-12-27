@@ -851,10 +851,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 5235,
+      "both": 5237,
       "callable": 9773,
       "entered": 6015,
-      "explicit": 5339,
+      "explicit": 5341,
       "owners": 977
     },
     "restrictedChain": {
@@ -867,12 +867,12 @@
   },
   "groups": {
     "coordinates": {
-      "both": 529,
+      "both": 531,
       "branch": 4737,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 620,
-      "explicit": 536,
+      "explicit": 538,
       "line": 8265,
       "lineTotal": 9525,
       "public": 657
@@ -1021,10 +1021,10 @@
       "public": 1222
     }
   },
-  "inventory": "05020080c8cb8d14aa8bcd801688441890b5def3a1ce96f8baf15d5eecd425d4",
+  "inventory": "2cc996ddef08591fff4bce2d93ffda94a1850f0209867ceac48e680e5eeedfac",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "78b709adb570d2c7d17a6437300ce4475960dcee6df7c2606729aefeca6ebd58",
+  "records": "1a862fc5d041bb1743204201e7da76413969bf152bd58f5a78e5b25bd436d01c",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1052,5 +1052,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "43f232f0b90bf0bf91d4f495b4e8672a595ded99c2158f19c04f18324ade25a6"
+  "tests": "f3f96f101797c6972557a8da6a76a6f092316e95f95e611b7ed4f5f9339b0b44"
 }

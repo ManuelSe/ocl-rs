@@ -346,3 +346,10 @@ the retry count to 63 must reduce the number of returned poses to
 eight. At seed 22578 a 65th attempt would add a ninth pose. Both
 mutations are required to fail at the corresponding count assertions
 in [the boundary checks](return-depth.md#early-returns-and-retry-limits).
+
+### Weighted selection
+
+Change the inclusive cumulative comparison to an exclusive one at
+the first pentane threshold. Separately divide the uniform contribution
+by one more than the number of peaks. Require failure at the exact
+endpoint and the rational grid counts respectively.

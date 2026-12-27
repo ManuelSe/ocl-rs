@@ -1344,3 +1344,13 @@ captures. Replaying a generator stop condition or choosing extra seeds
 to challenge retry limits is exploratory work. It does not add to the
 number of independent blocks or change the prespecified comparison.
 Keep the held-out CCD partition outside the development rerun.
+
+## 2026-12-27 · Interpreting conformer sectors
+
+Separate the returned sector, the actual angle, and the recorded
+failure counter. Within-sector changes can preserve all categorical
+comparisons. Replay the index draws from the fixed COD weights with
+a separate implementation and challenge the interpolation and boundary
+rules. This is a post-hoc engineering check on the two development
+compounds. Do not infer equivalence of coordinate distributions or
+absence of collision handling from it.

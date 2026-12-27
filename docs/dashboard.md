@@ -9,6 +9,7 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |
 | [CCD comparison 208](ccd.md#december-27-replay-through-build-208) | 41,857 development inputs across four captures | Generated positions vary |
 | [SMARTS guessing](smarts-guess.md) | 180 lists with an amino group and 2,880 searches | 72 extra matches, separate H case under review |
 | [Component extraction](component-extraction.md) | 4,320 orders across three paths, both enantiomers | Clear recursion and null compatibility |
@@ -296,7 +297,7 @@ time with proposed expectations. The pin produced 852 differences across
 694 focused regressions and 158 related methods. All 634 distinct paired
 controls passed.
 
-The 2365 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2368 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -336,8 +337,8 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5343 of 13,582 public
-declarations, leaving 8,239 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5345 of 13,582 public
+declarations, leaving 8,237 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 337
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
@@ -345,7 +346,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 expressions and retains eight unlinked assets.
 
 Of 10,268 public methods and constructors, [6,206 were entered](../reports/reach.json)
-(60.4%), 5343 were explicitly called (52.0%) and 5239 were both entered and explicitly called. 104 targets without a measured entry
+(60.4%), 5345 were explicitly called (52.1%) and 5241 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

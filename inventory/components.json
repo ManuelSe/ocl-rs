@@ -416,7 +416,8 @@
       "VectorSimilarityAuditTest",
       "VisualCodecTest",
       "VolumeGaussianTest",
-      "WMFExportTest"
+      "WMFExportTest",
+      "WeightedDrawTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

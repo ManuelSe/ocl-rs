@@ -620,9 +620,9 @@
       "public": 25
     },
     "org.openmolecules.chem.conf.gen": {
-      "both": 137,
+      "both": 139,
       "entered": 167,
-      "explicit": 138,
+      "explicit": 140,
       "public": 173
     },
     "org.openmolecules.chem.conf.so": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5239,
+    "both": 5241,
     "entered": 6206,
-    "explicit": 5343,
+    "explicit": 5345,
     "public": 10268
   }
 }

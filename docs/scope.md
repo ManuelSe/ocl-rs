@@ -61,7 +61,7 @@ field-only groups.
 <!-- table -->
 | Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
 |---|---:|---:|---:|---:|---:|---:|
-| Coordinates | 657 | 536 | 620 | 529 | 8,265 / 9,525 | 4,737 / 5,867 |
+| Coordinates | 657 | 538 | 620 | 531 | 8,265 / 9,525 | 4,737 / 5,867 |
 | Depiction | 143 | 117 | 133 | 114 | 1,859 / 2,450 | 1,015 / 1,513 |
 | Docking | 243 | 214 | 217 | 198 | 2,922 / 3,265 | 1,234 / 1,558 |
 | Formats | 614 | 396 | 512 | 396 | 7,219 / 10,688 | 4,571 / 8,525 |

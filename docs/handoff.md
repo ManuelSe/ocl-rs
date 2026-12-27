@@ -10,11 +10,11 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,365 passed, zero skipped |
+| JUnit on the unchanged pin | 2,368 passed, zero skipped |
 | Proposed corrections on the pin | 852 expected differences across 694 findings, 634 distinct paired controls passed |
-| Combined local proposals | 2,364 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 125 detected at their required assertions |
-| Public methods and constructors | 6,206 of 10,268 entered, 5,239 both explicitly called and entered |
+| Combined local proposals | 2,367 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 127 detected at their required assertions |
+| Public methods and constructors | 6,206 of 10,268 entered, 5,241 both explicitly called and entered |
 | Dependency groups | 391 of 748 entered, 137 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
@@ -63,6 +63,17 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
+- The [December 27 queue analysis](review-calibration.md) separates
+  draft volume from severity and reviews 12 examples across the day.
+  The [hosted 2,348-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52158674255)
+  matched the local evidence for 5f81d44.
+
+- The [draw model](return-depth.md#post-hoc-draw-model) reproduced all
+  98,304 streams, including their exhausted positions. Five altered
+  models gave different sequences. Independent review found that paired
+  pentane angles can differ by up to 48° within the same sector. This
+  result cannot establish coordinate or exact torsion equivalence.
+  The archive challenges now run under normal verification.
 - [Return depth](return-depth.md) passed all 400 development
   comparisons. Independent angle calculations recovered 883,456
   conformers and 99,584 exhausted positions. The stored stream
@@ -704,7 +715,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 2365 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 2368 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -809,9 +820,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 5343 explicit public targets, 6,206 measured method or constructor entries,
+- 5345 explicit public targets, 6,206 measured method or constructor entries,
   337 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 494 inputs and the resource digest. Verify rejects 17 damaged
+  binds 497 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

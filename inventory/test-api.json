@@ -34500,5 +34500,44 @@
     "com.actelion.research.gui.wmf.WMF#<init>()V",
     "com.actelion.research.gui.wmf.WMF#writeWMF(Ljava/io/OutputStream;)V",
     "com.actelion.research.gui.wmf.WMFGraphics#<init>(Lcom/actelion/research/gui/wmf/MetaFile;IILjava/awt/Color;Ljava/awt/Color;)V"
+  ],
+  "WeightedDrawTest.endpointPolicy": [
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getLikelyRandomTorsionIndex(IDD)I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#<init>(JLorg/openmolecules/chem/conf/gen/RigidFragmentCache;Z)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getBaseConformerMap()Ljava/util/TreeMap;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getNextConformer()Lcom/actelion/research/chem/conf/Conformer;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getPotentialConformerCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getRotatableBondCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#initializeConformers(Lcom/actelion/research/chem/StereoMolecule;IIZ)Z"
+  ],
+  "WeightedDrawTest.interpolation": [
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getLikelyRandomTorsionIndex(IDD)I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#<init>(JLorg/openmolecules/chem/conf/gen/RigidFragmentCache;Z)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getBaseConformerMap()Ljava/util/TreeMap;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getNextConformer()Lcom/actelion/research/chem/conf/Conformer;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getPotentialConformerCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getRotatableBondCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#initializeConformers(Lcom/actelion/research/chem/StereoMolecule;IIZ)Z"
+  ],
+  "WeightedDrawTest.resourceRows": [
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getMostLikelyTorsionIndexes()[I",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getRotatableBonds()[Lorg/openmolecules/chem/conf/gen/RotatableBond;",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getTorsion(II)I",
+    "org.openmolecules.chem.conf.gen.BaseConformer#getTorsionLikelyhood(II)D",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#<init>(JLorg/openmolecules/chem/conf/gen/RigidFragmentCache;Z)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getBaseConformerMap()Ljava/util/TreeMap;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getNextConformer()Lcom/actelion/research/chem/conf/Conformer;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getPotentialConformerCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getRotatableBondCount()I",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#initializeConformers(Lcom/actelion/research/chem/StereoMolecule;IIZ)Z",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultFrequencies()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultTorsions()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getTorsionID()Ljava/lang/String;"
   ]
 }

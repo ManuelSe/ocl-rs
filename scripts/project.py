@@ -516,6 +516,8 @@ def main():
             run(sys.executable, "scripts/test_audit_return_depth.py")
             run(sys.executable, "scripts/test_depth_archive.py")
             run(sys.executable, "scripts/depth_archive.py")
+            run(sys.executable, "scripts/test_return_stops.py")
+            run("java", "-Xmx128m", "validation/differential/TorsionDrawAudit.java", timeout=60)
             run(sys.executable, "scripts/test_movement_reports.py")
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_candidate.py")

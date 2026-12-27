@@ -165,3 +165,51 @@ that differ between adjacent limits in the draw model. The resulting
 [separate tests](../validation/java/src/test/java/UniformReturnTest.java)
 require nine returns at 24061 and eight at 22578. These two cases are
 diagnostic controls outside the statistical sample.
+
+## Post-hoc draw model
+
+Run `java -Xmx128m validation/differential/TorsionDrawAudit.java` from
+the repository root. This [standalone model](../validation/differential/TorsionDrawAudit.java)
+uses no OCL classes. The input peak pairs in COD rows 228 and 325 are
+68° and 180° with frequencies 9 and 91, and 65° and 180° with frequencies
+45 and 55. Including the reflected side peak gives totals of 109 and
+145. The first rotor uses row 228. The second uses 325 for chlorobutane
+and 228 for pentane. The [Java controls](../validation/java/src/test/java/WeightedDrawTest.java)
+check the identities, angles and normalized weights for both traversals.
+These weights and the absence of a local weight adjustment are specific
+to these fragments.
+
+For weighted selection start with two anti torsions. At attempt k of
+a new set, interpolate from the tabulated probabilities towards equal
+probabilities with weight k/64. Draw once for each of three single-state
+fragments before drawing both torsion indices. Reset the attempt counter
+after each distinct pair. Compare the entire predicted sequence with
+the stored sequence including the stop position. The positive OCL
+torsion convention corresponds to a negative oriented projection in
+the archive. Both signed sectors are checked.
+
+| Model change | Differing streams of 98,304 |
+| --- | ---: |
+| Unchanged | 0 |
+| Draw uniformly after the initial weighted pose | 49,082 |
+| Leave weights fixed through retries | 39,892 |
+| Skip the three fragment draws | 98,294 |
+| Use the carbon row for chlorine | 24,274 |
+| Reverse both torsion signs | 98,304 |
+
+The midpoint test uses 64 × 3 × total equally spaced points at each of
+65 interpolation levels, including both endpoints. This gives integer
+bin counts at every level. A separate test checks exact threshold
+ownership and the next representable value. Four builds passed all
+three tests. Both [targeted mutations](mutations.md#weighted-selection)
+were detected. The two archive test modules also repeat the corruption
+checks and reconstruct the selection and all six counters for each of
+the 1,374 stop records.
+
+A separate review of angle differences found 7,313 pure random and
+7,255 weighted pentane pairs with a circular difference above 0.0001°
+in at least one mapped torsion. The maximum was 48°. For example, at
+seed 156198110293624, pure random slot two, the two traversals give
+(+44°, −92°) and (+92°, −92°). Both belong to state 5. No chlorobutane
+pairs differed at that threshold. The development criterion was fixed
+on categorical states before capture and remains unchanged.

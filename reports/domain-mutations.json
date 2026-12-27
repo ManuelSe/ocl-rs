@@ -714,6 +714,18 @@
       "mutated": "2f85a7d84147fdb172f1808041750abd9987bf66202a5d63f49fb4b173be1b75",
       "owner": "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom",
       "test": "UniformReturnTest.noExtraDraw"
+    },
+    {
+      "assertion": "assertEquals(0, b.getLikelyRandomTorsionIndex(1, first, 0));",
+      "mutated": "a85d76abf307d736bf1bc4316bca19ea0a544b327f37c03d1417b926df4706fc",
+      "owner": "org.openmolecules.chem.conf.gen.BaseConformer",
+      "test": "WeightedDrawTest.endpointPolicy"
+    },
+    {
+      "assertion": "assertArrayEquals(new int[] {side, bins - 2 * side, side}, actual, \"step \" + step);",
+      "mutated": "31c375b8bdd0f19f14e9a0e0d8bc9a9870cd503ffcc9218a08f0f78673f6cf6a",
+      "owner": "org.openmolecules.chem.conf.gen.BaseConformer",
+      "test": "WeightedDrawTest.interpolation"
     }
   ]
 }

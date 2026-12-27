@@ -1063,6 +1063,22 @@ def domain_specs():
             "noExtraDraw",
             "assertEquals(8, observed(22578));",
         ),
+        (
+            "org.openmolecules.chem.conf.gen.BaseConformer",
+            "if (random <= sum)",
+            "if (random < sum)",
+            "WeightedDrawTest",
+            "endpointPolicy",
+            "assertEquals(0, b.getLikelyRandomTorsionIndex(1, first, 0));",
+        ),
+        (
+            "org.openmolecules.chem.conf.gen.BaseConformer",
+            "progress/mTorsion[bondIndex].length",
+            "progress/(1 + mTorsion[bondIndex].length)",
+            "WeightedDrawTest",
+            "interpolation",
+            'assertArrayEquals(new int[] {side, bins - 2 * side, side}, actual, "step " + step);',
+        ),
     ]
 
 

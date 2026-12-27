@@ -5,6 +5,9 @@ pending on the reference pin. Merge and submission status are recorded per findi
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
+See the [December 27 count and review sample](review-calibration.md)
+for the distinction between proposals and confirmed defects.
+
 ### Review app reconciliation at build 208
 
 The 694 pin characterizations and 694 app entries happen to have
