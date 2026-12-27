@@ -86,8 +86,8 @@ class BondLengthPublicationTest {
   @Test
   void serialLookup() throws Exception {
     try (var t = new Tables()) {
-      assertEquals(4937, t.ethane());
-      assertEquals(4937, t.ethane());
+      checkPublished(t);
+      checkPublished(t);
       assertEquals(1, t.loads);
     }
   }
@@ -124,7 +124,13 @@ class BondLengthPublicationTest {
       assertTrue(first == 4937 || PIN && first == -1);
       assertTrue(second == 4937 || PIN && second == -1);
       assertEquals(PIN ? 2 : 1, t.loads);
-      assertEquals(4937, t.ethane());
+      checkPublished(t);
     }
+  }
+
+  private static void checkPublished(Tables isolated) throws Exception {
+    int row = isolated.ethane();
+    assertEquals(4937, row);
+    assertEquals(row, BondLengthSet.getBondIndex(1, false, false, 6, 6, 0, 0, 1, 1, true));
   }
 }

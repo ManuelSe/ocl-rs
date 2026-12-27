@@ -641,3 +641,18 @@ Keep a finite residue witness and a subtraction identity in ordinary
 tests so the suite remains bounded. Retain the measured rounding changes
 for review. A bounded reduction does not establish physically meaningful
 phase accuracy for angles beyond the precision of the input.
+
+## 2026-12-27 · Distinguish offsets, helper preparation and publication
+
+Treat record offsets as byte offsets within the supplied array. Compare
+same-record decodes at zero and nonzero offsets and keep diagnostic
+printing separate from actual geometry. Compare packed ring sizes
+independently of aromaticity, including modes where a later size pass
+can mask an overwrite. Test fresh and prepared inputs separately.
+
+Use an isolated class loader per first-publication check. Hold the
+second stream at a defined position while observing an exact row.
+Keep the scheduler-dependent two-thread example separate from this
+controlled test. Compare the fully published table with a direct call
+and a fixed row index, preserving traceability without exempting
+reflection-based probes from the call map.

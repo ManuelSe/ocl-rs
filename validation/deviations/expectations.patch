@@ -1558,3 +1558,47 @@
    private static final double TURN = 2 * Math.PI;
 
    @Test
+--- a/IDCodeParserAuditTest.java
++++ b/IDCodeParserAuditTest.java
+@@ -10,7 +10,7 @@
+
+ @Isolated // printContent writes directly to stdout.
+ class IDCodeParserAuditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   // Hand-packed bit fields for ethane in both formats. See docs/idcode-parser.md.
+   private static final String V2 = "RF@Qb@", V3 = "eF@Hp@", XY = "!B_?x";
+   private static final String HF = "fHd`@@";
+--- a/BondLengthTableTest.java
++++ b/BondLengthTableTest.java
+@@ -16,7 +16,7 @@
+   @TempDir Path dir;
+
+   // bondlength-001. Fixed-depth lookup cannot reach row zero or rows beyond 8191.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final Set<Integer> PI = Set.of(5, 6, 7, 8, 15, 16);
+   private static final String[] SYMBOLS =
+       ("? H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As"
+--- a/BondLengthPublicationTest.java
++++ b/BondLengthPublicationTest.java
+@@ -12,7 +12,7 @@
+
+ class BondLengthPublicationTest {
+   // bondlength-002. Readers queued on the same initial load each rebuild the arrays.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // The class and its unmodified resource are private to this test.
+   private static class Tables extends URLClassLoader {
+--- a/RingFeatureTest.java
++++ b/RingFeatureTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RingFeatureTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] MODES = {
+     MODE_SMALL_RINGS_ONLY,
+     MODE_SMALL_AND_LARGE_RINGS,

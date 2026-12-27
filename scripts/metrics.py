@@ -272,6 +272,8 @@ read_scope.update(
         "com.actelion.research.calc.CorrelationCalculator",
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.chem.RingHelper",
+        "com.actelion.research.chem.conf.BondLengthSet",
         "com.actelion.research.util.Angle",
         "com.actelion.research.util.DoubleVec",
         "com.actelion.research.util.LittleEndianDataInputStream",
@@ -464,8 +466,16 @@ def check_tests(cases):
             "angle-001",
             "angle-002",
             "angle-003",
+            "idparser-001",
+            "idparser-002",
+            "idparser-003",
+            "idparser-004",
+            "bondlength-001",
+            "bondlength-002",
+            "ring-001",
+            "ring-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 124,
+        and len(deviations) == len(gate["unresolved"]) == 132,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -1258,5 +1258,85 @@
     "evidence": "docs/util-angle.md",
     "observed": "Construction from 2⁶⁰ radians never progresses. At 128 turns a small residual is already visible.",
     "expected": "Normalize a finite input to [−π, π) in bounded time using the existing double-precision period."
+  },
+  {
+    "id": "idparser-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IDCodeParserAuditTest.countOffsets",
+    "control": "IDCodeParserAuditTest.widthChanges",
+    "evidence": "docs/idcode-parser.md",
+    "observed": "The count pair describes the first IDCode even though the atom-only lookup and the full parser read the second molecule.",
+    "expected": "At the start of the ethane record, two atoms and one bond should be returned."
+  },
+  {
+    "id": "idparser-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IDCodeParserAuditTest.neglectSpace",
+    "control": "IDCodeParserAuditTest.currentCoordinates",
+    "evidence": "docs/idcode-parser.md",
+    "observed": "Even after neglectSpaceDelimitedCoordinates(), parse(String) and two compact overloads apply a space-delimited coordinate suffix.",
+    "expected": "When the flag is set and invention is off, the atom positions should remain zero unless a coordinate field is supplied explicitly."
+  },
+  {
+    "id": "idparser-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IDCodeParserAuditTest.legacyOffsets",
+    "control": "IDCodeParserAuditTest.currentCoordinates",
+    "evidence": "docs/idcode-parser.md",
+    "observed": "The prefix ABCD before SSx gives (−18, −17, 0) for the second carbon. An inline byte record is discovered too late to decode the legacy deltas.",
+    "expected": "The same field at offset zero, at a positive offset and inline should give the same position (0, 0, 1.5)."
+  },
+  {
+    "id": "idparser-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IDCodeParserAuditTest.diagnostic",
+    "control": "IDCodeParserAuditTest.currentCoordinates",
+    "evidence": "docs/idcode-parser.md",
+    "observed": "For a vertical bond the printed raw position is (−1, −1, −1). The relative output also shows a small tilt.",
+    "expected": "The raw position should be (0, 0, 127). A relative bond along z should be printed as (0, 0, 1.5)."
+  },
+  {
+    "id": "bondlength-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondLengthTableTest.searchBounds",
+    "control": "BondLengthTableTest.shippedTable",
+    "evidence": "docs/bond-length-set.md",
+    "observed": "Exact lookup gives −1 for the first entry. Approximate lookup selects row 117 and returns 1.9935 Å.",
+    "expected": "Entry 0 matches ID 131168 exactly. Its estimate is 1.9217 Å with a standard deviation of 0.079447 Å."
+  },
+  {
+    "id": "bondlength-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondLengthPublicationTest.concurrentInitialization",
+    "control": "BondLengthPublicationTest.serialLookup",
+    "evidence": "docs/bond-length-set.md",
+    "observed": "While one reader rebuilds the tables, an exact query for ethane can return −1.",
+    "expected": "For the same input and resource, both readers should see the complete table and return index 4937."
+  },
+  {
+    "id": "ring-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RingFeatureTest.freshAndEdited",
+    "control": "RingFeatureTest.preparedCounts",
+    "evidence": "docs/ring-features.md",
+    "observed": "A directly constructed RingCollection throws on a new triangle and after a chain is closed.",
+    "expected": "Both paths should find one three-membered ring, as with explicit neighbour preparation."
+  },
+  {
+    "id": "ring-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RingFeatureTest.sharedSize",
+    "control": "RingFeatureTest.fusedTopology",
+    "evidence": "docs/ring-features.md",
+    "observed": "The shared bond of the five- and seven-membered rings has size zero in small-ring aromaticity mode.",
+    "expected": "The smallest ring containing the bond has five members. The shared bond should remain nonaromatic."
   }
 ]

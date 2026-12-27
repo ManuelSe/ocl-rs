@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [124 characterizations](../validation/deviations/open.json) remain
+All [132 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -131,11 +131,20 @@ be reviewed when its result changes.
 | angle-001 | Neither direction is recognized across the wrap boundary. 170° is smaller than −170° along the shorter arc. The reverse comparison should agree. | [Controls](util-angle.md) · local review |
 | angle-002 | The primitive overload returns 2π for 4π minus 0. The object overload returns 0. Both representations denote the same direction and should give zero. | [Controls](util-angle.md) · local review |
 | angle-003 | Construction from 2⁶⁰ radians never progresses. At 128 turns a small residual is already visible. Normalize a finite input to [−π, π) in bounded time using the existing double-precision period. | [Controls](util-angle.md) · local review |
+| idparser-001 | The count pair describes the first IDCode even though the atom-only lookup and the full parser read the second molecule. At the start of the ethane record, two atoms and one bond should be returned. | [Controls](idcode-parser.md) · local review |
+| idparser-002 | Even after neglectSpaceDelimitedCoordinates(), parse(String) and two compact overloads apply a space-delimited coordinate suffix. When the flag is set and invention is off, the atom positions should remain zero unless a coordinate field is supplied explicitly. | [Controls](idcode-parser.md) · local review |
+| idparser-003 | The prefix ABCD before SSx gives (−18, −17, 0) for the second carbon. An inline byte record is discovered too late to decode the legacy deltas. The same field at offset zero, at a positive offset and inline should give the same position (0, 0, 1.5). | [Controls](idcode-parser.md) · local review |
+| idparser-004 | For a vertical bond the printed raw position is (−1, −1, −1). The relative output also shows a small tilt. The raw position should be (0, 0, 127). A relative bond along z should be printed as (0, 0, 1.5). | [Controls](idcode-parser.md) · local review |
+| bondlength-001 | Exact lookup gives −1 for the first entry. Approximate lookup selects row 117 and returns 1.9935 Å. Entry 0 matches ID 131168 exactly. Its estimate is 1.9217 Å with a standard deviation of 0.079447 Å. | [Controls](bond-length-set.md) · local review |
+| bondlength-002 | While one reader rebuilds the tables, an exact query for ethane can return −1. For the same input and resource, both readers should see the complete table and return index 4937. | [Controls](bond-length-set.md) · local review |
+| ring-001 | A directly constructed RingCollection throws on a new triangle and after a chain is closed. Both paths should find one three-membered ring, as with explicit neighbour preparation. | [Controls](ring-features.md) · local review |
+| ring-002 | The shared bond of the five- and seven-membered rings has size zero in small-ring aromaticity mode. The smallest ring containing the bond has five members. The shared bond should remain nonaromatic. | [Controls](ring-features.md) · local review |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
+| ring-003 | Six per-member flag queries return false when aromaticity is skipped. Only the ring-level methods throw. | [Controls](ring-features.md) · local review |
 | radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · [PR 278](https://github.com/Actelion/openchemlib/pull/278) open |
 | flexophore-003 | The highest bin starts at 79/80 of the range. Its relative position is documented as 1. | [Controls](flexophore-clusters.md) · [PR 276](https://github.com/Actelion/openchemlib/pull/276) open |
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) merged |
@@ -573,3 +582,15 @@ included standard error. The combined JAR with SHA-256
 `695aa3b69a957a4239e132535990d9ac532429561b73abbaea5a746ebcb9a4ed`
 passed 578 portable checks. Both unchanged comparison builds reproduced
 the 38 required failures at their specified sites for 34 findings.
+
+## December 27 parser, length and ring controls
+
+Four IDCode, two length and two ring changes were checked independently
+and together. Their Java examples were run on three unmodified builds,
+the isolated patches and the combined JAR with SHA-256
+`1da75c53909a310ba313e5cc7244b37cb9f6b070cf8045d41856e3cea7a094be`.
+The first-read timing example was supplemented by a controlled pause
+inside the second resource stream. With the two documentation controls
+included, all 604 portable checks passed on this JAR. Both unchanged
+comparison builds reproduced 46 failures for 42 findings. The ring
+Javadoc change was separately checked for identical bytecode.

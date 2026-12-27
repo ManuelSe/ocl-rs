@@ -220,3 +220,25 @@ The 58 domain observations matched byte for byte with one and four
 workers. There are six additional graph mutations in the trace runner.
 These counts describe selected edits. The suite does not measure a
 repository-wide mutation rate.
+
+## December 27 controls
+
+Six additional changes check distinct numerical and chemical contracts.
+The witnesses are required to pass on the unmodified JAR and report an
+assertion failure at the specified source line with only that edit.
+
+| Edit | Distinguishing check |
+|---|---|
+| Read the delocalization flag as aromaticity | Five-membered donor rings |
+| Ignore the enantiomer reduction | Chain counts below the integer limit |
+| Return a length as its uncertainty | Covalent fallback uncertainty |
+| Omit the square root in a vector norm | Length of the vector (3, 4) |
+| Double the conversion factor from radians to degrees | Quarter-turn text |
+| Repeat byte 2 instead of the high byte of an integer | Independently specified mixed record |
+
+The first trial found that the angle conversion was already exposed
+through formatting, a nested assertion was reached in the length test,
+and the output assertion text occurred twice. The witnesses now identify
+the quarter-turn check, the fallback uncertainty assertion directly in
+the test class and a unique location in the mixed record. No numerical
+expectations or tolerances changed.

@@ -348,6 +348,42 @@
       "mutated": "ebaed5c1f7c5689e3eff78216b7d51d687e7a3aa83ca0fa856fbffa039939633",
       "owner": "com.actelion.research.calc.classification.PrecisionAndRecall",
       "test": "ClassificationAuditTest.shortBinaryTables"
+    },
+    {
+      "assertion": "assertEquals(z != 6, rc.isAromaticAtom(i));",
+      "mutated": "9f6e829f9a60cb6c8e9f4abc7cd67d5f10081a96046594bad732a5ae3c0254f8",
+      "owner": "RingCollection",
+      "test": "RingFeatureTest.aromaticSites"
+    },
+    {
+      "assertion": "assertEquals(count, chain(i + 1, true).getStereoIsomerCount());",
+      "mutated": "5b7047cca09428ca638aa9f2bb14fecbeeeb2b5d589962b327cb2c10c7bd37d0",
+      "owner": "StereoIsomerEnumerator",
+      "test": "StereoEnumerationTest.countBoundaries"
+    },
+    {
+      "assertion": "assertEquals(uncertainty[i] + uncertainty[j], cache.getStdDev(0));",
+      "mutated": "d27a5b30622b06e30651f1959696ec668044f7411ae384f9c914dcbe8f136a52",
+      "owner": "conf/BondLengthSet",
+      "test": "BondLengthChemistryTest.fallbackAndMutation"
+    },
+    {
+      "assertion": "assertEquals(5, a.getNorm());",
+      "mutated": "dfe728cb8c75fd6d26e6b39188807dc9d6f8e36cdc2e5335bd5093e3175b8bb9",
+      "owner": "com.actelion.research.util.DoubleVec",
+      "test": "DoubleVecTest.arithmetic"
+    },
+    {
+      "assertion": "assertEquals(\"90.0 degrees\", new Angle(Math.PI / 2).toString());",
+      "mutated": "8157ef099820c78950e75f38e3b3a47a939216d048169ce15f14ca6766ea167a",
+      "owner": "com.actelion.research.util.Angle",
+      "test": "AngleNormalizationTest.ordinaryOperations"
+    },
+    {
+      "assertion": "assertArrayEquals(wire, sink.toByteArray()); assertFalse(Arrays.equals",
+      "mutated": "06e1d8f54f0d0ceb4b92ea14804cd8fe144f45ad49d48ffbe31dd8fe70d965b6",
+      "owner": "com.actelion.research.util.LittleEndianDataOutputStream",
+      "test": "LittleEndianStreamTest.mixedRecord"
     }
   ]
 }

@@ -142,7 +142,7 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1698,
+        1699,
         2220
       ],
       "LINE": [
@@ -236,15 +236,15 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        292,
+        491,
         820
       ],
       "LINE": [
-        437,
+        695,
         1231
       ],
       "METHOD": [
-        29,
+        37,
         38
       ]
     },
@@ -376,16 +376,30 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        296,
+        346,
         400
       ],
       "LINE": [
-        351,
+        410,
         435
       ],
       "METHOD": [
-        31,
+        36,
         37
+      ]
+    },
+    "com.actelion.research.chem.RingHelper": {
+      "BRANCH": [
+        12,
+        16
+      ],
+      "LINE": [
+        33,
+        37
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.SSSearcher": {
@@ -630,6 +644,20 @@
       "METHOD": [
         9,
         10
+      ]
+    },
+    "com.actelion.research.chem.conf.BondLengthSet": {
+      "BRANCH": [
+        89,
+        94
+      ],
+      "LINE": [
+        127,
+        131
+      ],
+      "METHOD": [
+        23,
+        23
       ]
     },
     "com.actelion.research.chem.conf.BondRotationHelper": {

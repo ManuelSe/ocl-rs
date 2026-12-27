@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 124 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 132 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [IDCode parser](idcode-parser.md) | 30 public callables, record offsets, coordinate fields and printed vectors | idparser-001 through idparser-004, optional query fields |
+| [Bond lengths](bond-length-set.md) | 6,348 resource rows, 10,100 custom rows, concurrent publication | bondlength-001 and bondlength-002, file switching |
+| [Ring features](ring-features.md) | Four modes, direct and prepared paths, 40 azulene variants | ring-001 and ring-002, ring-003 documentation |
 | [Little-endian streams](little-endian-streams.md) | 37 public callables, all byte and 16-bit patterns, mixed reads and malformed inputs | endian-001 and endian-002 |
 | [DoubleVec](doublevec.md) | 53 public callables, tail lengths, cache mutation and ordering | doublevec-001 through doublevec-003 |
 | [Angles](util-angle.md) | Short arcs, winding, endpoint ties and externally timed large inputs | angle-001 through angle-003, multi-turn rounding |
@@ -100,11 +103,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 137 differences across
-124 focused regressions and thirteen related methods. All 120 distinct paired
+time with proposed expectations. The pin produced 145 differences across
+132 focused regressions and thirteen related methods. All 126 distinct paired
 controls passed.
 
-The 579 JUnit methods include eight Bootstrap tests. Additional shared data
+The 605 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -113,38 +116,42 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Fifty-eight domain mutants](../reports/domain-mutations.json) cover torsion,
+[Sixty-four domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys and recall. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units and byte order. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 188 groups with
-at least one measured entry. Thirty-seven have explicit calls and measured entries
-for every public callable. Eleven have no public callable declarations.
-CanonizerBaseValue, Coordinates, DescriptorEncoder, IntArrayComparator, IsotopeHelper,
-MDHIndexTables, PeriodicTable, SortedList, SortedStringList, SortedPair, ParameterizedStringList
-and VDWRadii have no prerequisites missing
-this overlap. Independent review remains open.
+The [component analysis](scope.md#dependency-group-review) found 197 groups with at least one measured entry. In 45 groups every public
+callable was called explicitly and entered. 11 groups have no public callable
+declarations. The same overlap holds for every prerequisite of the following
+17 groups.
+
+Angle, CanonizerBaseValue, Coordinates, DescriptorEncoder, DoubleVec,
+IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
+LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
+PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
+SortedStringList and VDWRadii.
+Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1492 of 13,582 public
-declarations, leaving 12,090 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1558 of 13,582 public
+declarations, leaving 12,024 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 145
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 147
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,380 were entered](../reports/reach.json)
-(23.2%), 1492 were explicitly called (14.5%) and 1470 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,408 were entered](../reports/reach.json)
+(23.5%), 1558 were explicitly called (15.2%) and 1536 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -160,14 +167,14 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2006 / 2388 | 1698 / 2220 |
+| Canonizer | 2006 / 2388 | 1699 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 244 / 338 | 196 / 306 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1413 / 1911 | 1273 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 437 / 1231 | 292 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 695 / 1231 | 491 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -177,7 +184,8 @@ is made from internal execution.
 | MolfileCreator | 248 / 360 | 182 / 291 |
 | MolfileParser | 536 / 793 | 313 / 586 |
 | MolfileV3Creator | 225 / 315 | 161 / 259 |
-| RingCollection | 351 / 435 | 296 / 400 |
+| RingCollection | 410 / 435 | 346 / 400 |
+| RingHelper | 33 / 37 | 12 / 16 |
 | SSSearcher | 773 / 899 | 589 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
@@ -196,6 +204,7 @@ is made from internal execution.
 | TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
 | BondAngleSet | 147 / 265 | 127 / 211 |
+| BondLengthSet | 127 / 131 | 89 / 94 |
 | BondRotationHelper | 118 / 206 | 55 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 62 / 89 | 33 / 48 |

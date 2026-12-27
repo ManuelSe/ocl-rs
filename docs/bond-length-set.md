@@ -116,3 +116,9 @@ this class. Changing the expected results alone failed exactly
 Each isolated patch passed all eight methods with its own corrected
 expectation. Both patches applied together passed with both
 expectations changed. Neither draft alters the reference data.
+
+The first integrated verification rejected two unmapped methods. Reflection
+in a private class loader was invisible to the static call mapper. Both
+tests now compare the final isolated result with a direct public lookup as
+well as the fixed table index. This comparison is made after publication
+and does not replace the observation while the second reader is paused.
