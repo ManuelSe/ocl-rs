@@ -2782,3 +2782,14 @@
    private static final String HEADER = "$RDFILE 1\n$DATM 12/27/26 00:00\n";
    private static final String[] SYMBOL = {"C", "Cl", "F", "H"};
    private static final int[] Z = {6, 17, 9, 1},
+--- a/HistogramTest.java
++++ b/HistogramTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HistogramTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static double total(Matrix m) {
+     assertEquals(3,m.rows());

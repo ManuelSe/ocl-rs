@@ -3,7 +3,7 @@
   "packages": {
     "com.actelion.research.calc": {
       "both": 268,
-      "entered": 273,
+      "entered": 275,
       "explicit": 268,
       "public": 520
     },
@@ -44,9 +44,9 @@
       "public": 2
     },
     "com.actelion.research.calc.histogram": {
-      "both": 0,
-      "entered": 2,
-      "explicit": 0,
+      "both": 31,
+      "entered": 32,
+      "explicit": 31,
       "public": 58
     },
     "com.actelion.research.calc.regression": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 3682,
-    "entered": 4296,
-    "explicit": 3753,
+    "both": 3713,
+    "entered": 4328,
+    "explicit": 3784,
     "public": 10268
   }
 }

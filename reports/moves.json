@@ -1,0 +1,243 @@
+{
+  "blocks": 65536,
+  "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+  "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+  "comparator": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
+  "comparisons": {
+    "accept": {
+      "count": 24273,
+      "difference": 0.002497145742620166,
+      "expected": 0.36787944117144233,
+      "inside": true
+    },
+    "idle": {
+      "count": 21835,
+      "difference": -0.00015767415366485515,
+      "expected": 0.33333333333335236,
+      "inside": true
+    },
+    "rotation": {
+      "count": 21743,
+      "difference": -0.0015614827473767745,
+      "expected": 0.3333333333333143,
+      "inside": true
+    },
+    "rotation.octant0": {
+      "count": 2738,
+      "difference": 0.00011189778646071569,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant1": {
+      "count": 2716,
+      "difference": -0.0002237955729142843,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant2": {
+      "count": 2704,
+      "difference": -0.0004069010416642843,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant3": {
+      "count": 2662,
+      "difference": -0.0010477701822892843,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant4": {
+      "count": 2777,
+      "difference": 0.0007069905598982157,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant5": {
+      "count": 2668,
+      "difference": -0.0009562174479142843,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant6": {
+      "count": 2811,
+      "difference": 0.0012257893880232157,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.octant7": {
+      "count": 2667,
+      "difference": -0.0009714762369767843,
+      "expected": 0.041666666666664284,
+      "inside": true
+    },
+    "rotation.shell0": {
+      "count": 5438,
+      "difference": -0.00035603841143930226,
+      "expected": 0.0833333333333143,
+      "inside": true
+    },
+    "rotation.shell1": {
+      "count": 5509,
+      "difference": 0.0007273356119791713,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "rotation.shell2": {
+      "count": 5390,
+      "difference": -0.0010884602864583287,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "rotation.shell3": {
+      "count": 5406,
+      "difference": -0.0008443196614583287,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "torsion0.quarter0": {
+      "count": 8163,
+      "difference": -0.0004425048828125,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion0.quarter1": {
+      "count": 8140,
+      "difference": -0.00079345703125,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion0.quarter2": {
+      "count": 8246,
+      "difference": 0.000823974609375,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion0.quarter3": {
+      "count": 8334,
+      "difference": 0.002166748046875,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion1.quarter0": {
+      "count": 8141,
+      "difference": -0.0007781982421875,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion1.quarter1": {
+      "count": 8022,
+      "difference": -0.002593994140625,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion1.quarter2": {
+      "count": 8241,
+      "difference": 0.0007476806640625,
+      "expected": 0.125,
+      "inside": true
+    },
+    "torsion1.quarter3": {
+      "count": 8249,
+      "difference": 0.0008697509765625,
+      "expected": 0.125,
+      "inside": true
+    },
+    "translation": {
+      "count": 21958,
+      "difference": 0.0017191569010416852,
+      "expected": 0.3333333333333333,
+      "inside": true
+    },
+    "translation.octant0": {
+      "count": 2824,
+      "difference": 0.0014241536458333356,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant1": {
+      "count": 2747,
+      "difference": 0.00024922688802083565,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant2": {
+      "count": 2744,
+      "difference": 0.00020345052083333565,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant3": {
+      "count": 2734,
+      "difference": 5.0862630208335646e-05,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant4": {
+      "count": 2763,
+      "difference": 0.0004933675130208356,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant5": {
+      "count": 2691,
+      "difference": -0.0006052652994791644,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant6": {
+      "count": 2734,
+      "difference": 5.0862630208335646e-05,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.octant7": {
+      "count": 2721,
+      "difference": -0.00014750162760416435,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "translation.shell0": {
+      "count": 5490,
+      "difference": 0.0004374186197916713,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "translation.shell1": {
+      "count": 5425,
+      "difference": -0.0005544026692708287,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "translation.shell2": {
+      "count": 5503,
+      "difference": 0.0006357828776041713,
+      "expected": 0.08333333333333333,
+      "inside": true
+    },
+    "translation.shell3": {
+      "count": 5540,
+      "difference": 0.0012003580729166713,
+      "expected": 0.08333333333333333,
+      "inside": true
+    }
+  },
+  "controls": {
+    "largestAcceptedSuccesses": 24880,
+    "octantBiasRejected": true,
+    "rejected": 15
+  },
+  "equivalent": true,
+  "first": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "margin": 0.02,
+  "maxDistanceError": 1.8444410139024814e-15,
+  "maxScoreError": 6.217248937900877e-15,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerAtZero": 0.9999990581979377,
+  "probe": "984996898ebfb913989bcf35b85e47e7459eff6645de04087296b89885e822db",
+  "radius": 0.008231830497092146,
+  "raw": "7d89388cbba76136d50dd717155e2614ff76c528b882d0324a29a84bad301d56",
+  "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+  "transitions": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5",
+  "twoRotors": "2f674337999f7106d14e38d0d663a0a07652485b83935d4f707bf4df3b0e7f1c"
+}

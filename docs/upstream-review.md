@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [454 characterizations](../validation/deviations/open.json) remain
+All [461 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -467,6 +467,13 @@ be reviewed when its result changes.
 | rdfile-005 | For a 1,025-record file, getRowCount() reports 1,024 after scanning the field names even though another record is available. The documented unknown value is returned until the file has been read to the end. | [Controls](rd-isotopes.md) · local review |
 | rdfile-006 | Text after the first physical line of a data field is discarded. A continuation marker is returned as part of the value. Line breaks are kept in text unless a plus in column 81 joins two physical lines. | [Controls](rd-isotopes.md) · local review |
 | rdfile-007 | After an I/O failure during header initialization, hasNext() returns true and both record readers throw NullPointerException. The unopened parser should indicate that no record is available. The supplied reader should remain available to its owner. | [Controls](rd-isotopes.md) · local review |
+| histogram-001 | Two of the four input values are lost when negative endpoints are used in a histogram. All four samples must be counted when the range is taken from the data. | [Controls](histogram.md) · local review |
+| histogram-002 | The previous sample count is included in getSumY() after initialize() has been called again. The total should equal the sum of the current frequencies. | [Controls](histogram.md) · local review |
+| histogram-003 | The first bin is counted when the requested range ends just before the histogram begins. The range does not intersect any bin, so the total should be zero. | [Controls](histogram.md) · local review |
+| histogram-004 | For four bins spanning about eight units, a width of about half a unit is returned by getBinWidth(). The width times the number of bins should cover the stored range. | [Controls](histogram.md) · local review |
+| histogram-005 | Three samples are counted by Histogram, but four are reported in its frequency matrix. The matrix frequency row should contain the counts reported by the histogram. | [Controls](histogram.md) · local review |
+| histogram-006 | A runtime exception is thrown by the double overload at a supplied upper edge. The float overload skips that value. The same half-open interval should be used for all overloads. | [Controls](histogram.md) · local review |
+| histogram-007 | An index of 9 is returned for a value inside a histogram with nine bins. Counting that value then fails. The last legal index is 8. | [Controls](histogram.md) · local review |
 
 ## Documentation only
 

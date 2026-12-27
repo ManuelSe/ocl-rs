@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 454 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 461 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Histogram accounting](histogram.md) | Eleven tests for endpoint inclusion, reset and representation | Edge conventions and padding |
+| [Paired rotors](two-rotors.md) | 54 joint-sector contrasts, two molecules | Rare transitions and longer sequences |
+| [Docking moves](docking-moves.md) | 36 proportion checks and rigid-body geometry | Full trajectories and more flexible ligands |
 | [External reaction records](rd-isotopes.md) | 1,152 stereo inputs and seven record parsing issues | Mixed records, registration and I/O errors |
 | [Conformer indexing](conformer-index.md) | Generated fragment torsions and input permutations | Changes to conformer selection |
 | [Zinc coordination](metal-coordination.md) and [strain](docking-strain.md) | Site assignment and call order, two-atom polynomial | Mapped-centroid prerequisite and score migration |
@@ -188,11 +191,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 489 differences across
-454 focused regressions and thirty-five related methods. All 427 distinct paired
+time with proposed expectations. The pin produced 496 differences across
+461 focused regressions and thirty-five related methods. All 430 distinct paired
 controls passed.
 
-The 1519 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1530 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -231,16 +234,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 3753 of 13,582 public
-declarations, leaving 9,829 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 3784 of 13,582 public
+declarations, leaving 9,798 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 254
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 255
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [4,296 were entered](../reports/reach.json)
-(41.8%), 3753 were explicitly called (36.6%) and 3682 were both entered and explicitly called. 71 targets without a measured entry
+Of 10,268 public methods and constructors, [4,328 were entered](../reports/reach.json)
+(42.2%), 3784 were explicitly called (36.9%) and 3713 were both entered and explicitly called. 71 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -250,12 +253,15 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 949 / 1661 | 518 / 900 |
+| Matrix | 962 / 1661 | 523 / 900 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
+| Histogram | 126 / 145 | 46 / 54 |
+| MatrixBasedHistogram | 128 / 147 | 64 / 76 |
 | AbstractDepictor | 806 / 1551 | 460 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |

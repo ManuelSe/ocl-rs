@@ -8587,6 +8587,100 @@
     "com.actelion.research.chem.potentialenergy.BondConstraint#<init>(Lcom/actelion/research/chem/conf/Conformer;[ID)V",
     "com.actelion.research.chem.potentialenergy.BondConstraint#getFGValue([D)D"
   ],
+  "HistogramTest.endpoints": [
+    "com.actelion.research.calc.Matrix#<init>([[D)V",
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.histogram.Histogram#<init>([DI)V",
+    "com.actelion.research.calc.histogram.Histogram#getFrequencies()[I",
+    "com.actelion.research.calc.histogram.Histogram#getSumY()D",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram(Lcom/actelion/research/calc/Matrix;I)Lcom/actelion/research/calc/Matrix;"
+  ],
+  "HistogramTest.formatted": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#setDigits(I)V",
+    "com.actelion.research.calc.histogram.Histogram#toString()Ljava/lang/String;",
+    "com.actelion.research.calc.histogram.Histogram#toStringWithTabs()Ljava/lang/String;"
+  ],
+  "HistogramTest.matrixCells": [
+    "com.actelion.research.calc.Matrix#<init>([[D)V",
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.histogram.Histogram#getFrequencies()[I",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getBordersMostFreqOccBin(Lcom/actelion/research/calc/Matrix;I)[D",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getFromQuadraticMatrix(Lcom/actelion/research/calc/Matrix;DDI)Lcom/actelion/research/calc/histogram/Histogram;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram(Lcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram([DLcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram([[FILcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogramBins(DDI)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getMaxOccBin(Lcom/actelion/research/calc/Matrix;)D",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getMinOccBin(Lcom/actelion/research/calc/Matrix;)D"
+  ],
+  "HistogramTest.matrixView": [
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getFrequency(I)I",
+    "com.actelion.research.calc.histogram.Histogram#getHistogram()Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.Histogram#getSumY()D"
+  ],
+  "HistogramTest.nearLast": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getBinIndex(D)I",
+    "com.actelion.research.calc.histogram.Histogram#getFrequency(I)I",
+    "com.actelion.research.calc.histogram.Histogram#getMaximumX()D"
+  ],
+  "HistogramTest.outsideRange": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getSumFromRange(DD)D"
+  ],
+  "HistogramTest.partialRange": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getSumFromRange(DD)D"
+  ],
+  "HistogramTest.positive": [
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.histogram.Histogram#<init>(Ljava/util/Collection;DDI)V",
+    "com.actelion.research.calc.histogram.Histogram#<init>([DI)V",
+    "com.actelion.research.calc.histogram.Histogram#getBin(I)F",
+    "com.actelion.research.calc.histogram.Histogram#getBinIndex(D)I",
+    "com.actelion.research.calc.histogram.Histogram#getBins()[F",
+    "com.actelion.research.calc.histogram.Histogram#getFrequencies()[I",
+    "com.actelion.research.calc.histogram.Histogram#getFrequency(I)I",
+    "com.actelion.research.calc.histogram.Histogram#getHistogram()Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.Histogram#getMaximumX()D",
+    "com.actelion.research.calc.histogram.Histogram#getMaximumY()D",
+    "com.actelion.research.calc.histogram.Histogram#getMinimumX()D",
+    "com.actelion.research.calc.histogram.Histogram#getNumBins()I",
+    "com.actelion.research.calc.histogram.Histogram#getSumY()D"
+  ],
+  "HistogramTest.reset": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getFrequencies()[I",
+    "com.actelion.research.calc.histogram.Histogram#getMaximumY()D",
+    "com.actelion.research.calc.histogram.Histogram#getSumY()D",
+    "com.actelion.research.calc.histogram.Histogram#initialize([DDDI)V"
+  ],
+  "HistogramTest.upperEdge": [
+    "com.actelion.research.calc.Matrix#<init>([[D)V",
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram(Lcom/actelion/research/calc/Matrix;Lcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram([DLcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram#getHistogram([FLcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;"
+  ],
+  "HistogramTest.width": [
+    "com.actelion.research.calc.histogram.Histogram#<init>([DDDI)V",
+    "com.actelion.research.calc.histogram.Histogram#getBinWidth()D",
+    "com.actelion.research.calc.histogram.Histogram#getMaximumX()D",
+    "com.actelion.research.calc.histogram.Histogram#getMinimumX()D"
+  ],
   "HydrogenAssemblyTest.axisControls": [
     "com.actelion.research.chem.Coordinates#distance(Lcom/actelion/research/chem/Coordinates;)D",
     "com.actelion.research.chem.Coordinates#set(DDD)V",

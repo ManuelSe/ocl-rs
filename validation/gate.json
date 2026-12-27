@@ -457,7 +457,14 @@
     "rdfile-004",
     "rdfile-005",
     "rdfile-006",
-    "rdfile-007"
+    "rdfile-007",
+    "histogram-001",
+    "histogram-002",
+    "histogram-003",
+    "histogram-004",
+    "histogram-005",
+    "histogram-006",
+    "histogram-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -511,6 +511,8 @@ def main():
 
             review.check()
             run(sys.executable, "scripts/test_status.py")
+            run(sys.executable, "scripts/test_two_rotors.py")
+            run(sys.executable, "scripts/test_movement_reports.py")
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_candidate.py")
             run(sys.executable, "scripts/test_record_bench.py")

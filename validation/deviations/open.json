@@ -4558,5 +4558,75 @@
     "evidence": "docs/rd-isotopes.md",
     "observed": "After an I/O failure during header initialization, hasNext() returns true and both record readers throw NullPointerException.",
     "expected": "The unopened parser should indicate that no record is available. The supplied reader should remain available to its owner."
+  },
+  {
+    "id": "histogram-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.endpoints",
+    "control": "HistogramTest.positive",
+    "evidence": "docs/histogram.md",
+    "observed": "Two of the four input values are lost when negative endpoints are used in a histogram.",
+    "expected": "All four samples must be counted when the range is taken from the data."
+  },
+  {
+    "id": "histogram-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.reset",
+    "control": "HistogramTest.positive",
+    "evidence": "docs/histogram.md",
+    "observed": "The previous sample count is included in getSumY() after initialize() has been called again.",
+    "expected": "The total should equal the sum of the current frequencies."
+  },
+  {
+    "id": "histogram-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.outsideRange",
+    "control": "HistogramTest.partialRange",
+    "evidence": "docs/histogram.md",
+    "observed": "The first bin is counted when the requested range ends just before the histogram begins.",
+    "expected": "The range does not intersect any bin, so the total should be zero."
+  },
+  {
+    "id": "histogram-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.width",
+    "control": "HistogramTest.positive",
+    "evidence": "docs/histogram.md",
+    "observed": "For four bins spanning about eight units, a width of about half a unit is returned by getBinWidth().",
+    "expected": "The width times the number of bins should cover the stored range."
+  },
+  {
+    "id": "histogram-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.matrixView",
+    "control": "HistogramTest.matrixCells",
+    "evidence": "docs/histogram.md",
+    "observed": "Three samples are counted by Histogram, but four are reported in its frequency matrix.",
+    "expected": "The matrix frequency row should contain the counts reported by the histogram."
+  },
+  {
+    "id": "histogram-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.upperEdge",
+    "control": "HistogramTest.matrixCells",
+    "evidence": "docs/histogram.md",
+    "observed": "A runtime exception is thrown by the double overload at a supplied upper edge. The float overload skips that value.",
+    "expected": "The same half-open interval should be used for all overloads."
+  },
+  {
+    "id": "histogram-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HistogramTest.nearLast",
+    "control": "HistogramTest.positive",
+    "evidence": "docs/histogram.md",
+    "observed": "An index of 9 is returned for a value inside a histogram with nine bins. Counting that value then fails.",
+    "expected": "The last legal index is 8."
   }
 ]

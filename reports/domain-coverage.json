@@ -44,15 +44,15 @@
     },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        518,
+        523,
         900
       ],
       "LINE": [
-        949,
+        962,
         1661
       ],
       "METHOD": [
-        142,
+        144,
         207
       ]
     },
@@ -96,6 +96,34 @@
       "METHOD": [
         20,
         21
+      ]
+    },
+    "com.actelion.research.calc.histogram.Histogram": {
+      "BRANCH": [
+        46,
+        54
+      ],
+      "LINE": [
+        126,
+        145
+      ],
+      "METHOD": [
+        22,
+        23
+      ]
+    },
+    "com.actelion.research.calc.histogram.MatrixBasedHistogram": {
+      "BRANCH": [
+        64,
+        76
+      ],
+      "LINE": [
+        128,
+        147
+      ],
+      "METHOD": [
+        14,
+        16
       ]
     },
     "com.actelion.research.chem.AbstractDepictor": {

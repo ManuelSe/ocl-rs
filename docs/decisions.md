@@ -1007,3 +1007,16 @@ Use an uncached starting conformer when testing the order of ChemPLP
 calls. Report the pure chlorine stretch separately from the coordinated
 MMFF calculation on butane. Keep the older mapped-centroid correction
 as a prerequisite for backporting the five-coordinate metal proposal.
+
+### 2026-12-27 · Sampling units and histogram limits
+
+Compare paired torsion sectors at each return position within a
+shared seed block. A change in the joint distribution can leave both
+marginals unchanged. Keep proposal frequencies and geometric checks
+separate from claims about converged docking trajectories. Verify the
+stored input digests, counts and decisions on ordinary runs and retain
+explicit commands for fresh sampling.
+
+Keep automatic range padding separate from caller-specified limits.
+Test frequency totals as well as individual assignments. Document
+upper-edge and zero-scale choices for review before accepting changes.

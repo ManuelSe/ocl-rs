@@ -323,6 +323,8 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.calc.histogram.Histogram",
+        "com.actelion.research.calc.histogram.MatrixBasedHistogram",
         "com.actelion.research.chem.conf.ConformerSetGenerator",
         "com.actelion.research.util.datamodel.ByteVec",
         "com.actelion.research.chem.sar.CoreBasedSARAnalyzer",
@@ -914,8 +916,15 @@ def check_tests(cases):
             "rdfile-005",
             "rdfile-006",
             "rdfile-007",
+            "histogram-001",
+            "histogram-002",
+            "histogram-003",
+            "histogram-004",
+            "histogram-005",
+            "histogram-006",
+            "histogram-007",
         }
-        and len(deviations) == len(gate["unresolved"]) == 454,
+        and len(deviations) == len(gate["unresolved"]) == 461,
         "review discrepancy registry",
     )
     for d in deviations:

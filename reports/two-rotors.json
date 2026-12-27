@@ -1,0 +1,786 @@
+{
+  "blocks": 8192,
+  "boundaryTies": 0,
+  "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+  "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+  "comparator": "2f674337999f7106d14e38d0d663a0a07652485b83935d4f707bf4df3b0e7f1c",
+  "comparisons": [
+    {
+      "counts": [
+        877,
+        877
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 0
+    },
+    {
+      "counts": [
+        900,
+        900
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 1
+    },
+    {
+      "counts": [
+        952,
+        952
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 2
+    },
+    {
+      "counts": [
+        893,
+        893
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 3
+    },
+    {
+      "counts": [
+        935,
+        935
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 4
+    },
+    {
+      "counts": [
+        894,
+        894
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 5
+    },
+    {
+      "counts": [
+        906,
+        906
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 6
+    },
+    {
+      "counts": [
+        927,
+        927
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 7
+    },
+    {
+      "counts": [
+        908,
+        908
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 1,
+      "state": 8
+    },
+    {
+      "counts": [
+        929,
+        929
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 0
+    },
+    {
+      "counts": [
+        907,
+        907
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 1
+    },
+    {
+      "counts": [
+        910,
+        910
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 2
+    },
+    {
+      "counts": [
+        905,
+        905
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 3
+    },
+    {
+      "counts": [
+        929,
+        929
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 4
+    },
+    {
+      "counts": [
+        892,
+        892
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 5
+    },
+    {
+      "counts": [
+        901,
+        901
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 6
+    },
+    {
+      "counts": [
+        937,
+        937
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 7
+    },
+    {
+      "counts": [
+        882,
+        882
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 2,
+      "state": 8
+    },
+    {
+      "counts": [
+        926,
+        926
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 0
+    },
+    {
+      "counts": [
+        883,
+        883
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 1
+    },
+    {
+      "counts": [
+        892,
+        892
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 2
+    },
+    {
+      "counts": [
+        916,
+        916
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 3
+    },
+    {
+      "counts": [
+        934,
+        934
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 4
+    },
+    {
+      "counts": [
+        921,
+        921
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 5
+    },
+    {
+      "counts": [
+        911,
+        911
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 6
+    },
+    {
+      "counts": [
+        900,
+        900
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 7
+    },
+    {
+      "counts": [
+        909,
+        909
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCC",
+        "C(CCC)C"
+      ],
+      "slot": 3,
+      "state": 8
+    },
+    {
+      "counts": [
+        877,
+        877
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 0
+    },
+    {
+      "counts": [
+        900,
+        900
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 1
+    },
+    {
+      "counts": [
+        952,
+        952
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 2
+    },
+    {
+      "counts": [
+        893,
+        893
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 3
+    },
+    {
+      "counts": [
+        935,
+        935
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 4
+    },
+    {
+      "counts": [
+        894,
+        894
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 5
+    },
+    {
+      "counts": [
+        906,
+        906
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 6
+    },
+    {
+      "counts": [
+        927,
+        927
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 7
+    },
+    {
+      "counts": [
+        908,
+        908
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 1,
+      "state": 8
+    },
+    {
+      "counts": [
+        929,
+        929
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 0
+    },
+    {
+      "counts": [
+        907,
+        907
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 1
+    },
+    {
+      "counts": [
+        910,
+        910
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 2
+    },
+    {
+      "counts": [
+        905,
+        905
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 3
+    },
+    {
+      "counts": [
+        929,
+        929
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 4
+    },
+    {
+      "counts": [
+        892,
+        892
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 5
+    },
+    {
+      "counts": [
+        901,
+        901
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 6
+    },
+    {
+      "counts": [
+        937,
+        937
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 7
+    },
+    {
+      "counts": [
+        882,
+        882
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 2,
+      "state": 8
+    },
+    {
+      "counts": [
+        926,
+        926
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 0
+    },
+    {
+      "counts": [
+        883,
+        883
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 1
+    },
+    {
+      "counts": [
+        892,
+        892
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 2
+    },
+    {
+      "counts": [
+        916,
+        916
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 3
+    },
+    {
+      "counts": [
+        934,
+        934
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 4
+    },
+    {
+      "counts": [
+        921,
+        921
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 5
+    },
+    {
+      "counts": [
+        911,
+        911
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 6
+    },
+    {
+      "counts": [
+        900,
+        900
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 7
+    },
+    {
+      "counts": [
+        909,
+        909
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "names": [
+        "CCCCCl",
+        "ClCCCC"
+      ],
+      "slot": 3,
+      "state": 8
+    }
+  ],
+  "controls": {
+    "jointShiftRejected": true,
+    "largestAcceptedCount": 429,
+    "rejected": 13
+  },
+  "discordant": [
+    0,
+    0
+  ],
+  "equivalent": true,
+  "first": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+  "frames": 98304,
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "margin": 0.1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerAtZero": 0.9985799672437632,
+  "probe": "3006e57fb2cebdf2b0eff643a051c367f3158f443f9f753c19e68388d7e9b56b",
+  "radius": 0.04761730327896176,
+  "raw": "7590fc8f2e1f4bd07c54e53d4db385092f6be2e1bcef5b5965c3c2b42d134d44",
+  "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+  "transitions": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5"
+}

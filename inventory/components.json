@@ -170,6 +170,7 @@
       "GraphRootFragmentTest",
       "GraphStateTest",
       "HarmonicBondTest",
+      "HistogramTest",
       "HydrogenAssemblyTest",
       "HydrogenHelperTest",
       "IDCodeParserAuditTest",
