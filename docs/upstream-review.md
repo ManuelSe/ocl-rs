@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [509 characterizations](../validation/deviations/open.json) remain
+All [517 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -522,6 +522,14 @@ be reviewed when its result changes.
 | flexmatch-007 | A thrown creation error is lost. The visualization is null or a failure descriptor is returned, yet getRecentException() also returns null. The original cause should remain available after a caught failure and be cleared when another creation starts. | [Controls](flex-matching.md) · local review |
 | flexmatch-008 | When atom mappings are requested for phenol with an explicit O–H bond and a separate water molecule, descriptor creation throws at index 7. The two points should be returned with original atom indices, just as for the implicit hydrogen representation. | [Controls](flex-matching.md) · local review |
 | flexmatch-009 | With smoothing disabled, identical two-point graphs whose only distance occupies bin zero yield NaN despite unit node and histogram scores. When every point is mapped, coverage should be complete even when the total tree length is zero. | [Controls](flex-matching.md) · local review |
+| mapper-001 | An atom pair marked as forbidden in the veto matrix can still be assigned the same mapping number. The forbidden pair should remain unmatched when no other partner is available. The oxygen pair can still be mapped. | [Controls](reaction-mapping.md) · local review |
+| mapper-002 | When two starting sequences are tried, the score returned by the mapper can differ from the score of the mapping written to the reaction. One carbon–carbon cut suffices here. The score of the returned mapping should be −2.0. | [Controls](reaction-mapping.md) · local review |
+| mapper-003 | Both carbon atoms of ethane are mapped, but zero is returned by getMappedAtomCount(). All newly assigned pairs should be counted once. | [Controls](reaction-mapping.md) · local review |
+| mapper-004 | A carbon bearing an explicit carbon-13 label can be paired with an unlabeled carbon during graph expansion. The same isotope constraint as in reaction center mapping should be applied. Oxygen can still be matched. | [Controls](reaction-mapping.md) · local review |
+| mapper-005 | A NullPointerException is thrown when a reaction rule is built from a mapped reaction encoded without coordinates. The same penalty should be returned for the rule with or without the optional coordinates. | [Controls](reaction-mapping.md) · local review |
+| mapper-006 | With setMaximumRuleTries(1), no rule is applied even when the first matching rule improves the mapping. One actual application should be allowed. Unmatched rules should not use up the limit. | [Controls](reaction-mapping.md) · local review |
+| flexmatch-010 | When the base point differs only at the highest matched query index, the two assignments compare equal even though their hash codes can differ. Every assigned pair should be compared. Insertion order and similarity score should remain irrelevant. | [Controls](graph-assignments.md) · local review |
+| chirality-004 | The mirror image has the same IDCode, yet both structures are labelled this enantiomer. The mirror image is superimposable by a half-turn. The structure is meso. | [Controls](inversion-rings.md) · local review |
 
 ## Documentation only
 

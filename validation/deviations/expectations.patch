@@ -2913,3 +2913,36 @@
 +  private static final boolean PIN = false;
    // Single sp3 interactions. The label is the element number plus (3 << 7).
    private static final int C = 390, N = 391, O = 392;
+--- a/ReactionMappingTest.java
++++ b/ReactionMappingTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionMappingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule m(String smiles) {
+     var mol=new SmilesParser().parseMolecule(smiles);
+--- a/AssignmentTest.java
++++ b/AssignmentTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AssignmentTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static SolutionCompleteGraph mapping(int... pairs) {
+     var s = new SolutionCompleteGraph();
+--- a/InversionRingTest.java
++++ b/InversionRingTest.java
+@@ -7,7 +7,7 @@
+
+ class InversionRingTest {
+   // chirality-004. Known enantiomer despite a half-turn to the mirror.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int MESO = cChiralityMeso + 1;
+   private static final int[] ABC = {9, 17, 35};
+   private static final int INVERTED = 0b111000;

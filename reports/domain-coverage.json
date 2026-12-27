@@ -240,11 +240,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1878,
+        1899,
         2220
       ],
       "LINE": [
-        2132,
+        2150,
         2388
       ],
       "METHOD": [
@@ -418,11 +418,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        522,
+        528,
         820
       ],
       "LINE": [
-        754,
+        765,
         1231
       ],
       "METHOD": [
@@ -488,7 +488,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1123,
+        1124,
         1417
       ],
       "LINE": [
@@ -600,11 +600,11 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        359,
+        360,
         400
       ],
       "LINE": [
-        419,
+        420,
         435
       ],
       "METHOD": [
@@ -628,11 +628,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        613,
+        614,
         822
       ],
       "LINE": [
-        787,
+        788,
         899
       ],
       "METHOD": [
@@ -670,11 +670,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        487,
+        488,
         814
       ],
       "LINE": [
-        516,
+        517,
         820
       ],
       "METHOD": [
@@ -3364,7 +3364,7 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        239,
+        240,
         296
       ],
       "LINE": [
@@ -3542,6 +3542,90 @@
       "METHOD": [
         14,
         14
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.ChemicalRule": {
+      "BRANCH": [
+        96,
+        142
+      ],
+      "LINE": [
+        125,
+        157
+      ],
+      "METHOD": [
+        12,
+        14
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.ChemicalRuleEnhancedReactionMapper": {
+      "BRANCH": [
+        40,
+        64
+      ],
+      "LINE": [
+        99,
+        116
+      ],
+      "METHOD": [
+        11,
+        13
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.MappingScorer": {
+      "BRANCH": [
+        105,
+        136
+      ],
+      "LINE": [
+        96,
+        113
+      ],
+      "METHOD": [
+        9,
+        10
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.ReactionCenterMapper": {
+      "BRANCH": [
+        41,
+        50
+      ],
+      "LINE": [
+        84,
+        90
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.RootAtomPairSource": {
+      "BRANCH": [
+        210,
+        282
+      ],
+      "LINE": [
+        316,
+        371
+      ],
+      "METHOD": [
+        21,
+        23
+      ]
+    },
+    "com.actelion.research.chem.reaction.mapping.SimilarityGraphBasedReactionMapper": {
+      "BRANCH": [
+        243,
+        400
+      ],
+      "LINE": [
+        328,
+        418
+      ],
+      "METHOD": [
+        29,
+        32
       ]
     },
     "com.actelion.research.chem.sar.CoreBasedSARAnalyzer": {
@@ -3906,6 +3990,20 @@
       "METHOD": [
         16,
         16
+      ]
+    },
+    "com.actelion.research.util.graph.complete.SolutionCompleteGraph": {
+      "BRANCH": [
+        23,
+        24
+      ],
+      "LINE": [
+        75,
+        76
+      ],
+      "METHOD": [
+        18,
+        18
       ]
     },
     "org.openmolecules.chem.conf.gen.BaseConformer": {

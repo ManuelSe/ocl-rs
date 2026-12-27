@@ -512,7 +512,15 @@
     "flexmatch-006",
     "flexmatch-007",
     "flexmatch-008",
-    "flexmatch-009"
+    "flexmatch-009",
+    "mapper-001",
+    "mapper-002",
+    "mapper-003",
+    "mapper-004",
+    "mapper-005",
+    "mapper-006",
+    "flexmatch-010",
+    "chirality-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

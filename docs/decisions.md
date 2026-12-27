@@ -1066,3 +1066,15 @@ Preserve the configured flexophore threshold when optimistic matching
 is disabled. For coincident point sets restrict the proposed unit
 coverage to complete assignments. The meaning of partial coverage
 at zero extent remains undecided. Check singleton coloring independently.
+
+### 2026-12-27 · Mapping and stereochemical identity
+
+Check a mapper's reported score against the assignment actually written.
+Keep vetoes and isotope constraints separate from an optimality claim.
+Distinguish full assignment equality from the choice of hash function.
+
+Compare canonical partitions separately from whole-molecule chirality.
+Restrict the proposed inversion check to isolated saturated rings with
+paired ranks. Absolute IDs survived the sweep. A V2000 drawing with
+chiral flag zero can change identity when the corrected meso label
+affects interpretation of stereo groups. Include this in review.

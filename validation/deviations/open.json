@@ -5108,5 +5108,85 @@
     "evidence": "docs/flex-matching.md",
     "observed": "With smoothing disabled, identical two-point graphs whose only distance occupies bin zero yield NaN despite unit node and histogram scores.",
     "expected": "When every point is mapped, coverage should be complete even when the total tree length is zero."
+  },
+  {
+    "id": "mapper-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.forbiddenPair",
+    "control": "ReactionMappingTest.oxidation",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "An atom pair marked as forbidden in the veto matrix can still be assigned the same mapping number.",
+    "expected": "The forbidden pair should remain unmatched when no other partner is available. The oxygen pair can still be mapped."
+  },
+  {
+    "id": "mapper-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.winningSequence",
+    "control": "ReactionMappingTest.components",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "When two starting sequences are tried, the score returned by the mapper can differ from the score of the mapping written to the reaction.",
+    "expected": "One carbon–carbon cut suffices here. The score of the returned mapping should be −2.0."
+  },
+  {
+    "id": "mapper-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.centerCounts",
+    "control": "ReactionMappingTest.isotopeControl",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "Both carbon atoms of ethane are mapped, but zero is returned by getMappedAtomCount().",
+    "expected": "All newly assigned pairs should be counted once."
+  },
+  {
+    "id": "mapper-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.isotope",
+    "control": "ReactionMappingTest.isotopeControl",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "A carbon bearing an explicit carbon-13 label can be paired with an unlabeled carbon during graph expansion.",
+    "expected": "The same isotope constraint as in reaction center mapping should be applied. Oxygen can still be matched."
+  },
+  {
+    "id": "mapper-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.ruleWithoutCoordinates",
+    "control": "ReactionMappingTest.ruleControl",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "A NullPointerException is thrown when a reaction rule is built from a mapped reaction encoded without coordinates.",
+    "expected": "The same penalty should be returned for the rule with or without the optional coordinates."
+  },
+  {
+    "id": "mapper-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionMappingTest.oneRule",
+    "control": "ReactionMappingTest.cancellation",
+    "evidence": "docs/reaction-mapping.md",
+    "observed": "With setMaximumRuleTries(1), no rule is applied even when the first matching rule improves the mapping.",
+    "expected": "One actual application should be allowed. Unmatched rules should not use up the limit."
+  },
+  {
+    "id": "flexmatch-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AssignmentTest.assignmentIdentity",
+    "control": "AssignmentTest.permutationControl",
+    "evidence": "docs/graph-assignments.md",
+    "observed": "When the base point differs only at the highest matched query index, the two assignments compare equal even though their hash codes can differ.",
+    "expected": "Every assigned pair should be compared. Insertion order and similarity score should remain irrelevant."
+  },
+  {
+    "id": "chirality-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InversionRingTest.inversionPairs",
+    "control": "InversionRingTest.otherConfigurations",
+    "evidence": "docs/inversion-rings.md",
+    "observed": "The mirror image has the same IDCode, yet both structures are labelled this enantiomer.",
+    "expected": "The mirror image is superimposable by a half-turn. The structure is meso."
   }
 ]

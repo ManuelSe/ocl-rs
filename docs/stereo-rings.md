@@ -48,13 +48,15 @@ Divide each sum by 2n. Reflections contribute zero by construction.
 | 5 | 3,840 | 384 | 0 |
 | 6 | 28,800 | 2,404 | 4 |
 | 7 | 209,664 | 14,976 | 0 |
-| Total | 242,736 | 17,820 | 4 |
+| 8 | 1,370,112 | 85,656 | 24 |
+| Total | 1,612,848 | 103,476 | 28 |
+
+For the [extended local report](../reports/stereo-rings-8.json) use
+`--max-sites 8 --rdkit` in the same environment. Scheduled runs stop
+at seven sites (242,736 inputs, 17,820 classes).
 
 Two fresh JVMs produced byte-identical records. All thirteen corrupt
-controls were rejected. The four mirror-invariant classes in the report
-are **predicted symmetry classes**. The comparison does not read the
-molecule-level chirality flag. Separate tests of the 48 six-site
-traversals in these classes found known-enantiomer labels even though
-a half-turn followed by inversion maps each assignment onto itself.
-This discrepancy needs investigation independently of partition
-agreement. No scientific release decision is implied.
+controls were rejected. All 28 mirror-invariant classes are
+predicted by symmetry. The partition comparison does not read the
+molecule-level chirality flag. The separate [inversion study](inversion-rings.md)
+checks the flag and V2000 import behavior.

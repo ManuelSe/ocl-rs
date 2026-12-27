@@ -151,6 +151,10 @@ def expected_outcomes(outstanding, revision=None):
             "WMFExportTest.horizontalMirror",
             "WMFExportTest.verticalCrops",
         })
+    if "chirality-004" in outstanding:
+        failures.update({
+            "InversionRingTest.v2000ChiralFlag",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

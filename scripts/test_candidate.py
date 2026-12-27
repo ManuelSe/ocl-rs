@@ -99,6 +99,10 @@ class CandidateComparison(unittest.TestCase):
                 "WMFExportTest.horizontalMirror",
                 "WMFExportTest.verticalCrops",
             }),
+            ("chirality-004", {
+                "InversionRingTest.inversionPairs",
+                "InversionRingTest.v2000ChiralFlag",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

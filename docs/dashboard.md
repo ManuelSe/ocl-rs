@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 509 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 517 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Reaction mapping](reaction-mapping.md) | 13 tests covering scoring, vetoes, isotopes, rules and search limits | Chemical provenance of individual atoms |
+| [Graph assignments](graph-assignments.md) and [ring inversion](inversion-rings.md) | 288 false equalities and 432 chirality labels corrected in isolated comparisons | Broader ring systems and import policy |
 | [WMF depiction](wmf-export.md) | 31 tests and 39,200 raster comparisons | Native Windows playback and clipboard integration |
 | [Flexophore matching](flex-matching.md) | 24 tests for point matching, cache lifetime and alignment | Partial matches with zero extent |
 | [Absolute ring parity](stereo-rings.md) | 242,736 inputs, 17,820 stereochemical classes | Molecule-level chirality on mirror-invariant rings |
@@ -202,11 +204,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 555 differences across
-509 focused regressions and forty-six related methods. All 473 distinct paired
+time with proposed expectations. The pin produced 564 differences across
+517 focused regressions and forty-seven related methods. All 480 distinct paired
 controls passed.
 
-The 1693 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1712 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -228,7 +230,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 310 groups with at least one measured entry. In 107 groups every public
+The [component analysis](scope.md#dependency-group-review) found 315 groups with at least one measured entry. In 107 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -245,22 +247,23 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4314 of 13,582 public
-declarations, leaving 9,268 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4362 of 13,582 public
+declarations, leaving 9,220 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 267
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 270
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [4,974 were entered](../reports/reach.json)
-(48.4%), 4314 were explicitly called (42.0%) and 4220 were both entered and explicitly called. 94 targets without a measured entry
+Of 10,268 public methods and constructors, [5,041 were entered](../reports/reach.json)
+(49.1%), 4362 were explicitly called (42.5%) and 4268 were both entered and explicitly called. 94 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | ArrayUtilsCalc | 309 / 646 | 145 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
@@ -285,7 +288,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 198 / 232 | 153 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2132 / 2388 | 1878 / 2220 |
+| Canonizer | 2150 / 2388 | 1899 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -298,12 +301,12 @@ is made from internal execution.
 | ExtendedMolecule | 1655 / 1911 | 1571 / 2043 |
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 754 / 1231 | 522 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1492 / 1667 | 1123 / 1417 |
+| Molecule | 1492 / 1667 | 1124 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -311,12 +314,12 @@ is made from internal execution.
 | MolfileParser | 541 / 793 | 315 / 586 |
 | MolfileV3Creator | 227 / 315 | 161 / 259 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
-| RingCollection | 419 / 435 | 359 / 400 |
+| RingCollection | 420 / 435 | 360 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 787 / 899 | 613 / 822 |
+| SSSearcher | 788 / 899 | 614 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 516 / 820 | 487 / 814 |
+| SmilesParser | 517 / 820 | 488 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |
@@ -513,7 +516,7 @@ is made from internal execution.
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
-| Reaction | 332 / 357 | 239 / 296 |
+| Reaction | 332 / 357 | 240 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 389 / 410 | 296 / 358 |
@@ -526,6 +529,12 @@ is made from internal execution.
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
 | Transformer | 71 / 71 | 40 / 42 |
 | TransformerRule | 71 / 96 | 41 / 76 |
+| ChemicalRule | 125 / 157 | 96 / 142 |
+| ChemicalRuleEnhancedReactionMapper | 99 / 116 | 40 / 64 |
+| MappingScorer | 96 / 113 | 105 / 136 |
+| ReactionCenterMapper | 84 / 90 | 41 / 50 |
+| RootAtomPairSource | 316 / 371 | 210 / 282 |
+| SimilarityGraphBasedReactionMapper | 328 / 418 | 243 / 400 |
 | CoreBasedSARAnalyzer | 127 / 249 | 70 / 162 |
 | SARScaffold | 219 / 348 | 138 / 286 |
 | SARScaffoldGroup | 31 / 33 | 17 / 28 |
@@ -552,6 +561,7 @@ is made from internal execution.
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 742 / 754 | 253 / 257 |
 | CompleteGraphMatcher | 162 / 192 | 73 / 102 |
+| SolutionCompleteGraph | 75 / 76 | 23 / 24 |
 | BaseConformer | 222 / 244 | 132 / 162 |
 | ConformerGenerator | 419 / 441 | 268 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
