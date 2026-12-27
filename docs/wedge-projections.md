@@ -1,6 +1,6 @@
 # Projection checks for graphedit-003
 
-[ProjectionSweepTest](../validation/java/src/test/java/ProjectionSweepTest.java)
+[GraphRescueTest](../validation/java/src/test/java/GraphRescueTest.java)
 checks the removal of a plain hydrogen from a drawn C(H)(Br)(Cl)F
 centre by both subset-copy methods. The output is explicitly returned
 to molecule mode and CIP helpers are ensured. All retained coordinates

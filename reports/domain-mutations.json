@@ -384,6 +384,42 @@
       "mutated": "06e1d8f54f0d0ceb4b92ea14804cd8fe144f45ad49d48ffbe31dd8fe70d965b6",
       "owner": "com.actelion.research.util.LittleEndianDataOutputStream",
       "test": "LittleEndianStreamTest.mixedRecord"
+    },
+    {
+      "assertion": "assertEquals(10, m.getAtomMapNo(0));",
+      "mutated": "234d0d539d88d0f35175a6b0cc171110b68e2c40fc30eb9379a52428822adc59",
+      "owner": "Molecule",
+      "test": "AtomPropertyTest.mapsAndMetadata"
+    },
+    {
+      "assertion": "assertEquals(i + 1, Canonizer.getNeededBits(1 << i));",
+      "mutated": "97197b2e1952fd69c0f6db3124b128f48b8218ef7f3c8ea71f056331674f2906",
+      "owner": "Canonizer",
+      "test": "CanonizerApiTest.rankAndMapping"
+    },
+    {
+      "assertion": "assertEquals(-0.25, copy.getPartialCharge(0));",
+      "mutated": "9d7fbf351d9015170e92d3d117f40cd951c2fb8bb709bf534d0ae711732b7a28",
+      "owner": "Molecule3D",
+      "test": "Molecule3dPropertiesTest.namesAndConstructors"
+    },
+    {
+      "assertion": "assertEquals(placed, p.size(), s);",
+      "mutated": "07aa1e9e11f6fb95b3021d107298a145e5f9bcfd3838a243ef0749e5dd95ea1b",
+      "owner": "conf/HydrogenAssembler",
+      "test": "HydrogenAssemblyTest.zeroAndOne"
+    },
+    {
+      "assertion": "assertEquals(\"iPropyl\", identify(\"i-propyl\"));",
+      "mutated": "562f184e25c62d254ba60b4ebc7c5cfc09104777e2d387430767dabe60d5dcc5",
+      "owner": "NamedSubstituents",
+      "test": "NamedGroupTest.ordinaryCase"
+    },
+    {
+      "assertion": "assertEquals(d <= limit ? d : -1, work[i][j]);",
+      "mutated": "1954b37d136a6991de5cd6c333f49d64cae6823829eb229d62275bfc162be085",
+      "owner": "descriptor/flexophore/calculator/StructureCalculator",
+      "test": "FragmentDistanceTest.pathAndCycle"
     }
   ]
 }

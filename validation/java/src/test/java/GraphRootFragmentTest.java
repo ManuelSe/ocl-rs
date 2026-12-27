@@ -6,8 +6,7 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 
 class GraphRootFragmentTest {
-  // graphedit-002
-  private static final boolean PIN = true;
+  // Additional graph-003 cases, invoked from the existing regression.
 
   private static StereoMolecule complex(boolean reverse) {
     var m = new StereoMolecule();
@@ -17,8 +16,7 @@ class GraphRootFragmentTest {
     return m;
   }
 
-  @Test
-  void crossingMetalEdge() {
+  static void crossingMetalEdge(boolean pinned) {
     for (boolean reverse : new boolean[] {false, true})
       for (int root = 0; root < 3; root++)
         for (int level : new int[] {cHelperNeighbours, cHelperRings, cHelperCIP}) {
@@ -39,7 +37,7 @@ class GraphRootFragmentTest {
             assertEquals(18, dest.getAtomicNo(0));
             assertEquals(src.getAtomicNo(root), dest.getAtomicNo(1));
             int internal = copper ? 0 : 1;
-            boolean spurious = PIN && reverse == copper;
+            boolean spurious = pinned && reverse == copper;
             assertEquals(internal + (spurious ? 1 : 0), dest.getAllBonds());
             if (spurious) {
               assertEquals(supplied ? -1 : 0, dest.getBondAtom(1, internal));

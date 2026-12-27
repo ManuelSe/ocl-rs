@@ -1718,5 +1718,105 @@
     "evidence": "docs/hydrogen-assembly.md",
     "observed": "After a failed preview, a valid bulk addition on ethane reports 12 hydrogens and adds none. A valid atom-specific addition reports three and also adds none.",
     "expected": "The invalid atom should still be rejected. The next valid operation should behave as on a fresh assembler, adding six hydrogens to ethane or three to one carbon."
+  },
+  {
+    "id": "graphedit-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphBondMaskTest.missingEndpoints",
+    "control": "GraphBondMaskTest.retainedIsotopeAndCharge",
+    "evidence": "docs/graph-edits.md",
+    "observed": "An array index error is thrown when destination helpers are built.",
+    "expected": "The selected pair is mapped to atoms 0 and 1."
+  },
+  {
+    "id": "graphedit-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphRescueTest.replaceWedgedHydrogen",
+    "control": "GraphRescueTest.fullCopyAndHydrogenRemoval",
+    "evidence": "docs/graph-edits.md",
+    "observed": "The S configuration becomes R for an up wedge. Its mirror inverts as well.",
+    "expected": "The same CHBrClF stereoisomer should be retained."
+  },
+  {
+    "id": "names-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NamedGroupTest.allyl",
+    "control": "NamedGroupTest.namesAndPrefixes",
+    "evidence": "docs/named-groups.md",
+    "observed": "The allyl entry contains the two characters Al. Reading it as an IDCode throws an array bounds exception.",
+    "expected": "An attachment point and three carbons with a terminal double bond are expected."
+  },
+  {
+    "id": "names-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NamedGroupTest.aliases",
+    "control": "NamedGroupTest.existingAliases",
+    "evidence": "docs/named-groups.md",
+    "observed": "NO2, Nitro, tBu and tButyl are all absent from direct lookup.",
+    "expected": "Each pair should resolve to its own shared structure."
+  },
+  {
+    "id": "names-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NamedGroupTest.localeIndependent",
+    "control": "NamedGroupTest.ordinaryCase",
+    "evidence": "docs/named-groups.md",
+    "observed": "An uppercase I in I-PROPYL prevents lookup with a Turkish locale. A concurrent first lookup can also see a partially populated map.",
+    "expected": "A supported chemical name should give the same result regardless of the default locale or calling thread."
+  },
+  {
+    "id": "stereoedit-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEditTest.switchingModes",
+    "control": "StereoEditTest.freshRanks",
+    "evidence": "docs/stereo-edit.md",
+    "observed": "Two fluorines have different simple ranks after switching to stereoheterotopic ranks and back.",
+    "expected": "Simple ranks should be equal on both requests. Stereoheterotopic ranks distinguish the fluorines."
+  },
+  {
+    "id": "stereoedit-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEditTest.stripAxis",
+    "control": "StereoEditTest.stripCenters",
+    "evidence": "docs/stereo-edit.md",
+    "observed": "The bond group getter returns 0 immediately after stripping. Rebuilding helpers hides the retained group.",
+    "expected": "A stripped axis should have no group, reported as −1."
+  },
+  {
+    "id": "stereoedit-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEditTest.withoutCoordinates",
+    "control": "StereoEditTest.parityOrder",
+    "evidence": "docs/stereo-edit.md",
+    "observed": "Both absolute getters throw NullPointerException on an IDCode decoded without coordinates.",
+    "expected": "Getters should agree with the equivalent decoded drawing and leave the source coordinate-free."
+  },
+  {
+    "id": "stereoedit-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEditTest.sparseGroups",
+    "control": "StereoEditTest.separateGroups",
+    "evidence": "docs/stereo-edit.md",
+    "observed": "After one centre is made absolute the first label is 2 stereo isomers. Recalculation gives two epimers.",
+    "expected": "One fixed centre and one variable centre should be labelled two epimers immediately."
+  },
+  {
+    "id": "graphedit-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphEsrMergeTest.sparseGroups",
+    "control": "GraphEsrMergeTest.inRangeOffsets",
+    "evidence": "docs/graph-esr-merge.md",
+    "observed": "AND groups 0 and 31 become group 0, with a new background highlight on the copied axis.",
+    "expected": "The two independent groups remain distinct and the highlight is unchanged."
   }
 ]

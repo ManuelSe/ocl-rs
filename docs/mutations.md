@@ -242,3 +242,13 @@ and the output assertion text occurred twice. The witnesses now identify
 the quarter-turn check, the fallback uncertainty assertion directly in
 the test class and a unique location in the mixed record. No numerical
 expectations or tolerances changed.
+
+## Atom editing and graph-distance controls
+
+Six additional witnesses pin specific failure sites. Reverse the automatic
+mapping sign test to lose a manual map. Stop counting bits at one to
+underestimate the space for a power of two. Remove the sign from a negative
+partial charge. Reduce implicit hydrogen demand by one with a floor of zero.
+Keep hyphens during name normalization. Stop path relaxation one pass early.
+Each targeted test must pass against the original class and fail at its
+designated assertion when only that class is replaced.

@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1840,
+        1845,
         2220
       ],
       "LINE": [
-        2108,
+        2111,
         2388
       ],
       "METHOD": [
@@ -226,15 +226,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1369,
+        1444,
         2043
       ],
       "LINE": [
-        1506,
+        1579,
         1911
       ],
       "METHOD": [
-        127,
+        129,
         142
       ]
     },
@@ -306,15 +306,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        861,
+        960,
         1417
       ],
       "LINE": [
-        1161,
+        1284,
         1667
       ],
       "METHOD": [
-        207,
+        218,
         232
       ]
     },
@@ -400,6 +400,20 @@
       "METHOD": [
         9,
         14
+      ]
+    },
+    "com.actelion.research.chem.NamedSubstituents": {
+      "BRANCH": [
+        27,
+        28
+      ],
+      "LINE": [
+        34,
+        36
+      ],
+      "METHOD": [
+        7,
+        8
       ]
     },
     "com.actelion.research.chem.RingCollection": {
@@ -516,16 +530,30 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        144,
+        182,
         230
       ],
       "LINE": [
-        186,
+        220,
         238
       ],
       "METHOD": [
-        23,
+        26,
         28
+      ]
+    },
+    "com.actelion.research.chem.StructureInfo": {
+      "BRANCH": [
+        13,
+        14
+      ],
+      "LINE": [
+        24,
+        24
+      ],
+      "METHOD": [
+        9,
+        9
       ]
     },
     "com.actelion.research.chem.StructureSearch": {

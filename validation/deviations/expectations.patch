@@ -1807,3 +1807,58 @@
 
    private static StereoMolecule molecule(String s) {
      var parser = new SmilesParser();
+--- a/GraphBondMaskTest.java
++++ b/GraphBondMaskTest.java
+@@ -7,7 +7,7 @@
+
+ class GraphBondMaskTest {
+   // graphedit-001
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule pair(int z, boolean reverse) {
+     var m = new StereoMolecule();
+--- a/GraphRescueTest.java
++++ b/GraphRescueTest.java
+@@ -7,7 +7,7 @@
+
+ class GraphRescueTest {
+   // graphedit-003
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule halo(int type, int sign, boolean reverse) {
+     var m = new StereoMolecule();
+--- a/NamedGroupTest.java
++++ b/NamedGroupTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class NamedGroupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void attach(String name, String expected) {
+     var group = getSubstituent(name);
+--- a/StereoEditTest.java
++++ b/StereoEditTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StereoEditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int SIMPLE = cHelperSymmetrySimple,
+       HETERO = cHelperSymmetryStereoHeterotopicity;
+   private static final String AXIS = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
+--- a/GraphEsrMergeTest.java
++++ b/GraphEsrMergeTest.java
+@@ -6,7 +6,7 @@
+
+ class GraphEsrMergeTest {
+   // graphedit-004
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule axis() {
+     var m = new SmilesParser().parseMolecule("Brc1cccc(Cl)c1-c1c(F)cccc1I");

@@ -42,7 +42,7 @@ a foreground highlight distinguish the edges after permutation.
 | ID and evidence | Unchanged Java | Candidate expectation |
 | --- | --- | --- |
 | graphedit-001 · [GraphBondMaskTest](../validation/java/src/test/java/GraphBondMaskTest.java) | Selecting N–H gives map [−1,0], selecting N→Cu gives [−1,−1]. Both lead to an array index exception during destination helper construction. | Examine the complete neighbor list for each selected edge, yielding [0,1] in both examples. |
-| graphedit-002 · [GraphRootFragmentTest](../validation/java/src/test/java/GraphRootFragmentTest.java) | A coordination bond crossing the covalent component boundary can be copied with endpoint −1 or silently linked to an existing destination atom. Reversing the bond changes the result. | Keep the existing traversal and retain a bond only when both endpoints belong to the component. Internal coordination bonds survive. |
+| [graph-003](traversal.md) · [GraphRootFragmentTest](../validation/java/src/test/java/GraphRootFragmentTest.java) | A coordination bond crossing the covalent component boundary can be copied with endpoint −1 or silently linked to an existing destination atom. Reversing the bond changes the result. | Keep the existing traversal and retain a bond only when both endpoints belong to the component. Internal coordination bonds survive. |
 | graphedit-003 · [GraphRescueTest](../validation/java/src/test/java/GraphRescueTest.java) | Removing the explicit H of wedged CHBrClF can change S to R or its mirror R to S. | Reconstruct the wedge from known tetrahedral parity after adjusting for the omitted neighbor's position. |
 
 For the first two findings the source is prepared with neighbors, rings
@@ -95,3 +95,8 @@ The tests used `javac -proc:none` and `java -ea -jar <junit-console> execute`
 with the four class selectors. Removing transfer of bond query bits
 during table compression in a scratch build failed only `mixedMarks`
 in the five graph edit tests. No Rust equivalence is implied.
+
+The additional crossing-edge cases reproduce graph-003, already covered by
+[PR 290](https://github.com/Actelion/openchemlib/pull/290). They use that
+regression’s expectation switch. No duplicate draft was created. The
+[projection sweep](wedge-projections.md) runs inside the wedge regression.

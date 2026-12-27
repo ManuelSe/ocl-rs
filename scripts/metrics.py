@@ -273,6 +273,8 @@ read_scope.update(
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
         "com.actelion.research.chem.Molecule3D",
+        "com.actelion.research.chem.NamedSubstituents",
+        "com.actelion.research.chem.StructureInfo",
         "com.actelion.research.chem.conf.HydrogenAssembler",
         "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator",
         "com.actelion.research.chem.TautomerHelper",
@@ -518,8 +520,18 @@ def check_tests(cases):
             "hassembly-001",
             "hassembly-002",
             "hassembly-003",
+            "graphedit-001",
+            "graphedit-003",
+            "names-001",
+            "names-002",
+            "names-003",
+            "stereoedit-001",
+            "stereoedit-002",
+            "stereoedit-003",
+            "stereoedit-004",
+            "graphedit-004",
         }
-        and len(deviations) == len(gate["unresolved"]) == 170,
+        and len(deviations) == len(gate["unresolved"]) == 180,
         "review discrepancy registry",
     )
     for d in deviations:

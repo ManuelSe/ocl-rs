@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [170 characterizations](../validation/deviations/open.json) remain
+All [180 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -177,6 +177,16 @@ be reviewed when its result changes.
 | hassembly-001 | Five positions are returned for methane. Five H atoms are bonded to carbon, two almost coincident, while the insertion count is zero. Water and ammonia also report zero. Methane needs four distinct hydrogens. The preview, the number of new bonds and the returned count should agree. | [Controls](hydrogen-assembly.md) · local review |
 | hassembly-002 | For a diagonal linear molecule the three distances are approximately 0.841, 0.979 and 1.100 Å. The same issue can affect an isolated atom on the auxiliary reference axis. Three equal C–H lengths are required. Rotation about the C–C axis is arbitrary when the other atoms lie exactly on that axis. | [Controls](hydrogen-assembly.md) · local review |
 | hassembly-003 | After a failed preview, a valid bulk addition on ethane reports 12 hydrogens and adds none. A valid atom-specific addition reports three and also adds none. The invalid atom should still be rejected. The next valid operation should behave as on a fresh assembler, adding six hydrogens to ethane or three to one carbon. | [Controls](hydrogen-assembly.md) · local review |
+| graphedit-001 | An array index error is thrown when destination helpers are built. The selected pair is mapped to atoms 0 and 1. | [Controls](graph-edits.md) · local review |
+| graphedit-003 | The S configuration becomes R for an up wedge. Its mirror inverts as well. The same CHBrClF stereoisomer should be retained. | [Controls](graph-edits.md) · local review |
+| names-001 | The allyl entry contains the two characters Al. Reading it as an IDCode throws an array bounds exception. An attachment point and three carbons with a terminal double bond are expected. | [Controls](named-groups.md) · local review |
+| names-002 | NO2, Nitro, tBu and tButyl are all absent from direct lookup. Each pair should resolve to its own shared structure. | [Controls](named-groups.md) · local review |
+| names-003 | An uppercase I in I-PROPYL prevents lookup with a Turkish locale. A concurrent first lookup can also see a partially populated map. A supported chemical name should give the same result regardless of the default locale or calling thread. | [Controls](named-groups.md) · local review |
+| stereoedit-001 | Two fluorines have different simple ranks after switching to stereoheterotopic ranks and back. Simple ranks should be equal on both requests. Stereoheterotopic ranks distinguish the fluorines. | [Controls](stereo-edit.md) · local review |
+| stereoedit-002 | The bond group getter returns 0 immediately after stripping. Rebuilding helpers hides the retained group. A stripped axis should have no group, reported as −1. | [Controls](stereo-edit.md) · local review |
+| stereoedit-003 | Both absolute getters throw NullPointerException on an IDCode decoded without coordinates. Getters should agree with the equivalent decoded drawing and leave the source coordinate-free. | [Controls](stereo-edit.md) · local review |
+| stereoedit-004 | After one centre is made absolute the first label is 2 stereo isomers. Recalculation gives two epimers. One fixed centre and one variable centre should be labelled two epimers immediately. | [Controls](stereo-edit.md) · local review |
+| graphedit-004 | AND groups 0 and 31 become group 0, with a new background highlight on the copied axis. The two independent groups remain distinct and the highlight is unchanged. | [Controls](graph-esr-merge.md) · local review |
 
 ## Documentation only
 
@@ -668,3 +678,13 @@ The five Canonizer drafts include a partial relative-group correction.
 Its [residual cases](canonizer-api.md) remain open. Review the metal hydride
 effects on [atom list identities](atom-functions.md) and the untested
 [serialization combinations](molecule3d.md) before adoption.
+
+### Masked copies, stereo helpers and name lookup
+
+Ten new drafts passed five-build example replay including the isolated
+correction. Graph-003 was also reproduced on a larger mixed fragment.
+The equivalent unpublished patch was omitted from the queue because PR 290
+already covers it. The cumulative snapshot with JAR SHA-256
+`36148deeee4d54523cbb57ec7e53fe5caf264d89e9b72c25e028534b62011503`
+passed 751 portable methods. See the [proposed ESR exception](graph-esr-merge.md)
+and [coordinate-free copy cost](stereo-edit.md) before approval.

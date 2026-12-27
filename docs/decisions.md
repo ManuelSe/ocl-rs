@@ -704,3 +704,26 @@ A thrown exception before the first completed line of fragment extraction
 did not satisfy the coverage check for StructureCalculator. Keep the exception
 and add separate components, seed order and distance matrix checks over
 paths and cycles. No coverage threshold or probe requirement changed.
+
+### 2026-12-27 · Equivalent defects, translations and lookup controls
+
+The new metal fragment cases exercise the same faulty endpoint guard as
+graph-003. The isolated correction was identical to the patch already
+tracked as PR 290. Keep the extra checks within its existing regression.
+Use the same approach for the independent projection grid within
+graphedit-003. Do not count extra inputs as separate findings.
+
+Keep the distinction between coordinate-free absolute parity and ordinary
+IDCode access. For a coordinate-free decode, null IDCode, encoded coordinates
+and Canonizer are documented. For a valid parity request, compare the
+absolute parity to a decode with coordinates, retaining the original input.
+Sparse enhanced stereo group numbers need collision-free translation on
+combination. Rejecting unrepresentable combinations is an explicit candidate
+policy requiring maintainer review.
+
+Use deterministic locale assertions as witnesses for name normalization.
+Keep simultaneous initialization as a separately reported stress test.
+Validate paired control identifiers before staging a review entry. The
+first registry check exposed three mislabelled test classes in the alias
+metadata. The isolated runs had executed the intended methods in the
+correct class. The links were corrected and rechecked before approval.

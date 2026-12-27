@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [170 pinned findings](upstream-review.md),
+the domain matrix. Review the [180 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -207,19 +207,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   and [geometry](molecule-geometry.md) add 33 methods. The combined
   build passed 637 portable checks. The charge allocation remains
   provisional. Free azide and nitrile oxide remain outside its scope.
-- 723 JUnit methods passed on the pin. The 66 additions cover
-  [editing](atom-edits.md), [atom functions](atom-functions.md),
-  [3D properties and distances](molecule3d.md),
-  [canonical stereo](canonizer-api.md), [hydrogen geometry](hydrogen-assembly.md)
-  and additional [valence controls](graph.md) for merged PR 189.
-  Both comparison builds retained all 84 required failures. The combined
-  fixes passed all 722 portable methods. A first coverage attempt reached
-  the recursive clear exception before any completed extraction line.
-  Separate distance and component controls closed this measurement gap.
-  Relative stereo still has 448 unresolved cases. Review 24 new drafts.
-- Hosted run 52096369181 for 5f013d1 matched local evidence, including
-  three corpus summaries, execution order and dispatch counts.
-- 723 JUnit methods passed with 70 killed mutants. The 19 new methods
+- At 5f013d1, all 657 tests passed and 70 mutants were killed. The 19 new methods
   cover [canonical stereo and tautomer modes](canonizer-util.md) and
   [oxidation states](oxidation-states.md). Both comparison builds reproduced
   all 60 outstanding failures. The combined proposal passed 656 portable
@@ -228,7 +216,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   review of one-way transfers. Five new drafts await approval.
 - Hosted runs 52094729906 and 52095493635 for 8ad89e6 and 6cea176 matched
   local evidence including order, dispatch and the three corpus summaries.
-- 723 JUnit methods passed on the pin. The 66 additions cover
+- Hosted run 52098074692 for 993d54b matched local reports, order, dispatch
+  and three corpus summaries.
+- At 993d54b, all 723 tests passed on the pin. The 66 additions cover
   [editing](atom-edits.md), [atom functions](atom-functions.md),
   [3D properties and distances](molecule3d.md),
   [canonical stereo](canonizer-api.md), [hydrogen geometry](hydrogen-assembly.md)
@@ -240,9 +230,17 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Relative stereo still has 448 unresolved cases. Review 24 new drafts.
 - Hosted run 52096369181 for 5f013d1 matched local evidence, including
   three corpus summaries, execution order and dispatch counts.
-- 723 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [Graph editing](graph-edits.md), [wedge projections](wedge-projections.md),
+  [relative group merging](graph-esr-merge.md), [stereo helpers](stereo-edit.md)
+  and [substituent lookup](named-groups.md) add 29 methods. The pin reproduced
+  180 focused discrepancies and thirteen related outcomes. Both comparison
+  builds matched the 94 required failures. The combined candidate passed 751
+  portable methods. Ten new drafts await review. Crossing metal edges were
+  already covered by PR 290. No duplicate draft was added. Review the proposed
+  exception on exceeding 32 ESR groups and the extra copy on parity lookup.
+- 752 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. Seventy [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. Seventy-six [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -259,7 +257,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 170 discrepancies remain pending disposition on the unchanged pin.
+  All 180 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -345,9 +343,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1788 explicit public targets, 2,574 measured method or constructor entries,
-  154 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 260 inputs and the resource digest. Verify rejects 17 damaged
+- 1826 explicit public targets, 2,599 measured method or constructor entries,
+  156 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 267 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

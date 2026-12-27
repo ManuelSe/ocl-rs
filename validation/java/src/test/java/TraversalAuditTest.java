@@ -245,8 +245,8 @@ class TraversalAuditTest {
         }
       }
     }
+    GraphRootFragmentTest.crossingMetalEdge(PIN);
   }
-
   @Test void fragmentCopyControl() {
     for (int code = 0; code < 64; code++) {
       Graph g = new Graph(4, code);
