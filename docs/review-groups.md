@@ -1,0 +1,171 @@
+# Grouped upstream review · 27 December 2026
+
+After PR 298, 266 of the 585 drafts were combined into 109 proposals.
+319 were retained individually. There are 428 review decisions, 157
+fewer than before. The 24 open and 86 merged records were preserved.
+
+## Selection and review
+
+The [earlier worksheet](review-calibration.md#merge-compatibility-and-proposal-size)
+identified candidates by file and test class. The final groups below
+were selected by behavior. Changes to the same class can still need
+separate decisions. For example, a change to atom mapping and a
+correction to a reaction drawing should be reviewed independently.
+
+The local app opens the relevant section for old finding links.
+Each combined draft has one diff, numbered sections, separate Java
+examples and the highest impact rating among its members. Earlier
+browser edits can be downloaded in the relevant section. Each
+combined revision requires its own approval. Individual approvals
+cannot be submitted for superseded drafts.
+
+**Hold molfile-003.** The current draft conflicts with
+[PR 280](https://github.com/Actelion/openchemlib/pull/280) in
+MolfileParser. Approval attempts display a warning and are rejected by
+the server. Publication is also blocked. After resolution of PR 280,
+rebase, verify the allene and substitution cases together, and review
+the replacement revision before removing the hold. A change in the
+GitHub status alone cannot release this draft.
+
+## Verification
+
+The local review repository contains one commit per group on parent
+4a80692d. For each group the changed Java files were compiled against
+the parent. Each member's regression and paired control were run with
+the grouped classes, giving 532 passing method executions. Tests
+that reconstruct their classpath in a child JVM required packaging
+the changed classes in the test JAR. A classpath overlay alone loaded
+the original class in those children.
+
+Each of the 266 Java snippets was run on its parent, individual
+patch and group. The two patched results agreed. Temporary path,
+memory and timing messages were excluded from comparisons of the
+relevant counts. Four-H SMARTS limitations remain as recorded in the
+[hydrogen study](smarts-hydrogen.md). The atom list and hydrogen
+fixes are now in one patch. The prior order dependency between
+the two isolated revisions is superseded by this joint review.
+
+The three conflict groups for docking, mapping and array formatting
+include explicit resolutions. The remaining 427 eligible proposals
+and the 24 open heads were integrated in both forward and reverse
+lexicographic order of identifiers. Both produced Git tree
+`e1ae78f0d0dce1c4ab123b089f4c554f33762a0f`. A fresh offline Maven
+package passed. The candidate run with `--outstanding molfile-003`
+matched all 2,374 portable outcomes, 36 pilot cases and 52 state
+traces. The blocked change was excluded throughout this integration.
+This tests those combinations on one base. It cannot guarantee future
+upstream compatibility, every subset or independent scientific review.
+
+## Review identifiers
+
+| Group | Original drafts | Proposed title |
+| --- | --- | --- |
+| smiles-group-010 | smiles-010, smiles-011 | Preserve atom lists and attached hydrogen counts in automatic SMARTS mode |
+| docking-group-009 | docking-009, docking-010, docking-011 | Use the supplied reference and mapped candidate bonds for MCS docking |
+| mapper-group-001 | mapper-001, mapper-004 | Respect vetoed pairs and isotope labels when extending reaction mappings |
+| arraycalc-group-008 | arraycalc-008, arraycalc-010 | Keep ragged integer rows aligned across the full signed range |
+| phesamath-group-005 | phesamath-005, phesamath-006 | Correct acceptor direction derivatives for terminal and branched sites |
+| rdfile-group-001 | rdfile-001, rdfile-002, rdfile-003, rdfile-004, rdfile-005, rdfile-006, rdfile-007 | Keep RDfile records and their data fields separate during parsing |
+| abstractparser-group-001 | abstractparser-001, abstractparser-002, abstractparser-003 | Handle compressed streams and text encoding in AbstractParser |
+| alignmentshape-group-007 | alignmentshape-007, alignmentshape-008 | Correct the rotation axis and center in flexible overlap gradients |
+| arraycalc-group-002 | arraycalc-002, arraycalc-003 | Avoid overflow and truncation in percentile midpoints |
+| arraycalc-group-004 | arraycalc-004, arraycalc-005 | Compare ragged arrays and repeated values during deduplication |
+| arraycalc-group-009 | arraycalc-009, arraycalc-011 | Preserve ragged row lengths when filling and converting arrays |
+| atomedit-group-001 | atomedit-001, atomedit-002, atomedit-003 | Preserve isotope and valence information during label edits |
+| atomfunc-group-002 | atomfunc-002, atomfunc-003 | Account for explicit hydrogens when classifying amines and amides |
+| bitsettree-group-002 | bitsettree-002, bitsettree-003 | Respect result limits and direct iteration in BitSetTree |
+| bitsettree-group-005 | bitsettree-005, bitsettree-006 | Keep fingerprint searches complete across columns and empty branches |
+| bytevec-group-001 | bytevec-001, bytevec-002 | Treat ByteVec entries as eight bits in counts and binary output |
+| canonical-group-005 | canonical-005, canonical-006 | Normalize equivalent relative and mirror configurations consistently |
+| cdx-group-007 | cdx-007, cdx-008, cdx-009 | Preserve bond orders and wedges when importing CDXML bond displays |
+| cdx-group-010 | cdx-010, cdx-012 | Handle missing and irregular CDXML atom coordinates |
+| compoundfile-group-003 | compoundfile-003, compoundfile-004, compoundfile-005 | Recognize compressed compound extensions in filenames and file filters |
+| compoundfile-group-006 | compoundfile-006, compoundfile-007, compoundfile-008 | Refresh extension filters and their descriptions after changes |
+| dative-group-001 | dative-001, dative-002 | Preserve metal coordination when parsing reaction and isomeric SMILES |
+| depiction-group-004 | depiction-004, depiction-005 | Honor the current font and render context when drawing labels |
+| depictview-group-001 | depictview-001, depictview-005 | Preserve the requested scale in depiction transformations |
+| descrouting-group-002 | descrouting-002, descrouting-003 | Correct duplicate descriptor entries and fingerprint display names |
+| disthist-group-001 | disthist-001, disthist-002 | Preserve median positions and fractional distance histogram weights |
+| divergence-group-001 | divergence-001, divergence-002 | Account for unmatched support in sparse probability divergences |
+| dwar-group-001 | dwar-001, dwar-002, dwar-003 | Write DWAR structures and optional column properties consistently |
+| dwar-group-005 | dwar-005, dwar-006 | Read DWAR rows using only the fields present in each record |
+| dwar-group-008 | dwar-008, dwar-009 | Handle optional DWAR headers and close failed inputs |
+| endian-group-001 | endian-001, endian-002 | Respect byte boundaries and length checks in LittleEndianDataInputStream |
+| enumeration-group-001 | enumeration-001, enumeration-003 | Preserve fixed and relative stereo constraints in isomer enumeration |
+| extfunc-group-003 | extfunc-003, extfunc-004 | Check the full carbon skeleton and the intended nitrogen valence |
+| extfunc-group-005 | extfunc-005, extfunc-006 | Recognize isocyano groups and carboxy carbons by their neighbors |
+| extfunc-group-007 | extfunc-007, extfunc-008, extfunc-009 | Correct functional group and aliphatic ring counts |
+| flexmatch-group-001 | flexmatch-001, flexmatch-002 | Refresh flexophore match settings when the matching context changes |
+| flexmatch-group-005 | flexmatch-005, flexmatch-006 | Keep partial and single-point flexophore matches aligned with atom colors |
+| frag3d-group-001 | frag3d-001, frag3d-002, frag3d-003 | Use all current exit vectors when aligning 3D fragments |
+| fraggen-group-001 | fraggen-001, fraggen-002, fraggen-003 | Preserve rooted and size-one results during fragment enumeration |
+| fragsearch-group-001 | fragsearch-001, fragsearch-002, fragsearch-006 | Recompute fragment hits with the requested order and score cutoff |
+| fragsearch-group-004 | fragsearch-004, fragsearch-005, fragsearch-008 | Keep synthon atom and ring references valid during assembly |
+| hassembly-group-001 | hassembly-001, hassembly-002, hassembly-003 | Handle isolated atoms and failed previews during hydrogen placement |
+| hidden-group-001 | hidden-001, hidden-002 | Protect hidden pharmacophore point state when copying or querying indices |
+| hidden-group-003 | hidden-003, hidden-004 | Keep hidden point indices valid after node swaps |
+| histogram-group-001 | histogram-001, histogram-002, histogram-003 | Reset histogram counts and keep values inside the requested range |
+| histogram-group-004 | histogram-004, histogram-005, histogram-007 | Keep automatically sized histograms and their frequency tables consistent |
+| hose-group-001 | hose-001, hose-002 | Account for explicit hydrogens during HOSE code generation |
+| idparser-group-001 | idparser-001, idparser-002, idparser-003 | Respect IDCode offsets and coordinate fields when decoding |
+| interaction-group-004 | interaction-004, interaction-005 | Assign interaction types consistently with explicit hydrogens and aromatic rings |
+| intvec-group-001 | intvec-001, intvec-002, intvec-003 | Keep IntVec bit and byte writes within their intended range |
+| intvec-group-004 | intvec-004, intvec-005, intvec-006 | Keep IntVec comparisons and cached hashes consistent after edits |
+| intvec-group-008 | intvec-008, intvec-009 | Preserve dense IntVec data during text serialization |
+| intvec-group-010 | intvec-010, intvec-011, intvec-012, intvec-013 | Avoid overflow and sign loss in IntVec norms and similarity calculations |
+| intvec-group-014 | intvec-014, intvec-015, intvec-016, intvec-017 | Use all packed entries when comparing IntVec fingerprints |
+| markush-group-001 | markush-001, markush-002 | Validate Markush attachments and empty substituent sets |
+| matrix-group-003 | matrix-003, matrix-004 | Preserve numeric values in matrix conversions |
+| matrix-group-005 | matrix-005, matrix-006 | Check dimensions and non-finite entries in matrix comparisons |
+| matrix-group-011 | matrix-011, matrix-012, matrix-013 | Respect requested labels and separators in matrix output |
+| mcs-group-001 | mcs-001, mcs-002, mcs-003 | Return MCS mappings and scores for the current input and selected bonds |
+| mcs-group-005 | mcs-005, mcs-006, mcs-007 | Preserve eligible branches and query restrictions in MCSFast |
+| mmcif-group-003 | mmcif-003, mmcif-006 | Accept missing optional mmCIF status and atom site fields |
+| mmp-group-008 | mmp-008, mmp-009 | Write valid MMP JSON for quoted names and decimal values |
+| mol2-group-001 | mol2-001, mol2-002 | Preserve coordinate signs and decimal points in MOL2 output |
+| mol2-group-005 | mol2-005, mol2-006 | Handle record ranges and comments during MOL2 import |
+| moldisthist-group-001 | moldisthist-001, moldisthist-002 | Preserve atom and node data when copying MolDistHist |
+| moldisthist-group-003 | moldisthist-003, moldisthist-004 | Keep mandatory points and distances aligned in flexophore visualizations |
+| moldisthist-group-007 | moldisthist-007, moldisthist-008, moldisthist-009 | Preserve the intended visualization and atom indices when copying flexophores |
+| moldisthist-group-010 | moldisthist-010, moldisthist-011 | Restore coordinates and atom indices when decoding flexophore visualizations |
+| moledit-group-001 | moledit-001, moledit-002 | Preserve ring geometry and alternating bond orders in ring edits |
+| molgrid-group-001 | molgrid-001, molgrid-002 | Keep grid membership and neighbor distances consistent after atom moves |
+| mutator-group-004 | mutator-004, mutator-005 | Delete explicit hydrogens and detached fragments before scoring mutations |
+| names-group-001 | names-001, names-002, names-003 | Correct substituent lookups across aliases and locales |
+| pdb-group-007 | pdb-007, pdb-008 | Keep metal coordination and solvent assignments independent of atom order |
+| pdb-group-009 | pdb-009, pdb-010 | Preserve covalent connectivity during PDB ligand extraction |
+| pdb-group-013 | pdb-013, pdb-014 | Keep PDB reference and caveat records in their own fields |
+| ppnode-group-001 | ppnode-001, ppnode-002, ppnode-003 | Preserve pharmacophore node data across copies and serialization |
+| ppnode-group-005 | ppnode-005, ppnode-006, ppnode-007 | Validate packed pharmacophore interaction identifiers and counts |
+| ppoint-group-002 | ppoint-002, ppoint-003 | Support aliphatic pharmacophore points during decoding and rotation |
+| pptriangle-group-001 | pptriangle-001, pptriangle-002, pptriangle-003 | Correct triangle alignment and skip degenerate pharmacophore matches |
+| precision-group-001 | precision-001, precision-002 | Distinguish missing values and signed infinities in Smile comparisons |
+| ptree-group-002 | ptree-002, ptree-003, ptree-011 | Keep partial and zero-score pharmacophore tree matches separate |
+| ptree-group-004 | ptree-004, ptree-005 | Count each pharmacophore subtree node once during traversal |
+| reaction-group-008 | reaction-008, reaction-009 | Size reaction classification storage for fragment counts and mapping numbers |
+| reaction-group-013 | reaction-013, reaction-014 | Compare alkene and allene reaction centers in mapping order |
+| reactionindex-group-001 | reactionindex-001, reactionindex-002, reactionindex-003 | Count reaction index keys consistently and preserve their encoded width |
+| reactor-group-002 | reactor-002, reactor-003 | Keep mapped product bonds and racemized atoms aligned during reaction assembly |
+| rescale-group-001 | rescale-001, rescale-002 | Respect requested ranges and vector directions during Smile scaling |
+| rigidfragment-group-002 | rigidfragment-002, rigidfragment-003 | Complete cache exports and allow fragment cache reloads |
+| ring-group-001 | ring-001, ring-002 | Keep ring membership and shared bond sizes consistent |
+| rotation-group-002 | rotation-002, rotation-003 | Select valid torsion references near terminal and linear groups |
+| rxsearch-group-001 | rxsearch-001, rxsearch-002 | Honor strict and stereo-free reaction search modes |
+| search-group-002 | search-002, search-003 | Validate search criteria and reject undefined similarity thresholds |
+| search-group-006 | search-006, search-007 | Report search progress against the full input while workers are running |
+| selforganizer-group-004 | selforganizer-004, selforganizer-005, selforganizer-006 | Apply distance corrections symmetrically and handle coincident atoms |
+| shape-group-006 | shape-006, shape-007 | Preserve directions and the full rotation during shape alignment |
+| shredder-group-001 | shredder-001, shredder-002, shredder-004 | Respect the requested fragment size and reset repeated enumerations |
+| smilecorr-group-001 | smilecorr-001, smilecorr-002, smilecorr-003 | Avoid overflow and sign errors in Smile correlations |
+| smilemath-group-003 | smilemath-003, smilemath-004, smilemath-005 | Preserve numeric range in Smile vector calculations |
+| smileroot-group-001 | smileroot-001, smileroot-002 | Handle exact roots and keep solver tolerances fixed |
+| srsearch-group-001 | srsearch-001, srsearch-002, srsearch-003 | Prepare both sides of reaction searches and compare mapped neighbors only |
+| statistics-group-001 | statistics-001, statistics-002, statistics-003 | Preserve histogram bounds and reset outlier counts in StatisticsOverview |
+| statistics-group-004 | statistics-004, statistics-005, statistics-006 | Correct negative summary values and percentile endpoints |
+| subgraph-group-002 | subgraph-002, subgraph-003 | Keep subgraph index equality and hashing consistent |
+| svg-group-001 | svg-001, svg-002, svg-003 | Keep SVG text and element identifiers stable across serializations |
+| svg-group-005 | svg-005, svg-006 | Respect the drawing origin and direct transformations in SVG output |
+| synthon-group-001 | synthon-001, synthon-002, synthon-003 | Preserve synthon orientation and attachment stereochemistry during assembly |
+| treewalk-group-001 | treewalk-001, treewalk-002 | Reset tree walker state and honor occupied atoms during repeated searches |
+| vizhelper-group-001 | vizhelper-001, vizhelper-002, vizhelper-003 | Keep flexophore points aligned during centering and merging |
+| volumegaussian-group-001 | volumegaussian-001, volumegaussian-002, volumegaussian-003 | Preserve volume centers and shifts when coordinates change |

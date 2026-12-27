@@ -9,6 +9,7 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Grouped review](review-groups.md) | 109 groups, 266 examples, 532 focused method runs | molfile-003 held for PR 280 |
 | [SMARTS hydrogen](smarts-hydrogen.md) | Minimum counts 1–3, list recognition, both traversal orders | Four H cannot be represented with the existing mask |
 | [Continuous torsions](return-depth.md#continuous-angles) | 883,456 returned frames checked against archived sectors | 14,568 pairs differ within their sectors |
 | [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |

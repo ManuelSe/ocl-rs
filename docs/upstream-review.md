@@ -8,6 +8,13 @@ be reviewed when its result changes.
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
 
+### Grouped drafts after PR 298
+
+The [group register](review-groups.md) maps 266 original drafts to
+109 combined proposals. With 319 standalone drafts the queue now
+contains 428 drafts. The pinned registry, individual controls and 110
+submitted records are unchanged. Keep molfile-003 on hold for PR 280.
+
 ### Review app reconciliation at build 210
 
 Before PR 292, 106 pinned findings linked to submissions, 588 to

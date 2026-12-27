@@ -63,6 +63,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
+- The [grouped review register](review-groups.md) supersedes the
+  initial worksheet. All 109 combined patches passed their focused
+  checks. The full integration excluding molfile-003 matched 2,374
+  portable outcomes. The app blocks molfile-003 because of PR 280.
+
 - The [December 27 queue analysis](review-calibration.md) separates
   draft volume from severity. It includes a 12-example sample across
   the day and a replay of all 80 initial S3 examples.
@@ -71,7 +76,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   also matched the archived local results for d62d5b5.
 
 - [Automatic SMARTS](smarts-hydrogen.md) lost minimum hydrogen counts.
-  Keep smiles-010 blocked until smiles-011 has merged. Both fixes
+  Review smiles-010 and smiles-011 in the same patch. Both fixes
   together pass the new query controls. Four H remains unresolved.
   The [internal severity scale](review-calibration.md#internal-severity)
   orders the original 592 drafts in either direction. Refresh an existing tab.

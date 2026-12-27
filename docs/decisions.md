@@ -1370,3 +1370,13 @@ the known four-H observations for a separate representation decision.
 
 Report angular differences as well as discrete conformer sectors.
 The same sector can include torsions separated by 48 degrees.
+
+## 2026-12-27 · Pool related unsubmitted corrections
+
+Use a single approval when the fixes address a common behavior and
+their examples pass together. Retain per-finding evidence, original
+links and standalone regression identities. Provide a short summary
+and one numbered section per fix, including individual reproductions
+and results. Keep unrelated decisions separate. Never carry approvals
+over to a new patch. The [group register](review-groups.md) records
+the first consolidation and the publication hold on molfile-003.
