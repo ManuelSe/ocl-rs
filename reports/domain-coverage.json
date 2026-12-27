@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1699,
+        1717,
         2220
       ],
       "LINE": [
-        2006,
+        2021,
         2388
       ],
       "METHOD": [
@@ -212,15 +212,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1273,
+        1275,
         2043
       ],
       "LINE": [
-        1413,
+        1417,
         1911
       ],
       "METHOD": [
-        119,
+        120,
         142
       ]
     },
@@ -292,15 +292,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        605,
+        668,
         1417
       ],
       "LINE": [
-        880,
+        978,
         1667
       ],
       "METHOD": [
-        165,
+        180,
         232
       ]
     },
@@ -404,29 +404,29 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        589,
+        603,
         822
       ],
       "LINE": [
-        773,
+        782,
         899
       ],
       "METHOD": [
-        40,
+        41,
         42
       ]
     },
     "com.actelion.research.chem.SSSearcherWithIndex": {
       "BRANCH": [
-        75,
+        178,
         178
       ],
       "LINE": [
-        140,
+        286,
         286
       ],
       "METHOD": [
-        20,
+        41,
         41
       ]
     },
@@ -1484,11 +1484,11 @@
         22
       ],
       "LINE": [
-        25,
+        26,
         26
       ],
       "METHOD": [
-        7,
+        8,
         8
       ]
     },
@@ -1576,16 +1576,30 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        717,
+        742,
         911
       ],
       "LINE": [
-        623,
+        626,
         668
       ],
       "METHOD": [
         10,
         11
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.type.Charge": {
+      "BRANCH": [
+        109,
+        121
+      ],
+      "LINE": [
+        132,
+        134
+      ],
+      "METHOD": [
+        3,
+        4
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.type.Torsion": {

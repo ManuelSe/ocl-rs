@@ -1602,3 +1602,36 @@
    private static final int[] MODES = {
      MODE_SMALL_RINGS_ONLY,
      MODE_SMALL_AND_LARGE_RINGS,
+--- a/IndexedSearchTest.java
++++ b/IndexedSearchTest.java
+@@ -13,7 +13,7 @@
+
+ @SuppressWarnings("deprecation")
+ class IndexedSearchTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String smiles, boolean fragment) throws Exception {
+     StereoMolecule mol = new SmilesParser().parseMolecule(smiles);
+--- a/ChargeAssignmentTest.java
++++ b/ChargeAssignmentTest.java
+@@ -13,7 +13,7 @@
+
+ class ChargeAssignmentTest {
+   // force-008. Keep the observed loss of charge separate from the proposed allocation.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<String> VARIANTS = List.of(MMFF94, MMFF94S, MMFF94SPLUS);
+   private static final Map<String, Tables> TABLES = new HashMap<>();
+
+--- a/MoleculeGeometryTest.java
++++ b/MoleculeGeometryTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MoleculeGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double TURN = 2 * Math.PI;
+
+   private static StereoMolecule points(double... xyz) {

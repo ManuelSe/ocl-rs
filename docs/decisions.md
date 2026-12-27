@@ -656,3 +656,14 @@ Keep the scheduler-dependent two-thread example separate from this
 controlled test. Compare the fully published table with a direct call
 and a fixed row index, preserving traceability without exempting
 reflection-based probes from the call map.
+
+## 2026-12-27 · Search screening, charge balance and coordinate units
+
+Keep the final graph match authoritative. A descriptor filter must not
+remove real hits. Exercise cached and generated fingerprints separately,
+preserve caller storage and report extra graph work when a bit is
+unsafe for screening. Treat charge conservation and a particular
+allocation as separate questions. Agreement with another implementation
+does not establish conservation. Preserve unsupported typing examples
+as limitations. Test molecular angle differences separately from
+util.Angle because their half-turn endpoint conventions differ.

@@ -1338,5 +1338,75 @@
     "evidence": "docs/ring-features.md",
     "observed": "The shared bond of the five- and seven-membered rings has size zero in small-ring aromaticity mode.",
     "expected": "The smallest ring containing the bond has five members. The shared bond should remain nonaromatic."
+  },
+  {
+    "id": "indexed-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IndexedSearchTest.constructorMode",
+    "control": "IndexedSearchTest.modeControls",
+    "evidence": "docs/indexed-search.md",
+    "observed": "An unlabelled carbon query is counted once in carbon-13 methane despite explicit mass matching. Charge matching and double-bond matching can also change.",
+    "expected": "The constructor mode should be respected whether or not screening is used. With atomic mass matching enabled, the expected count is zero."
+  },
+  {
+    "id": "indexed-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IndexedSearchTest.coldKeyAccess",
+    "control": "IndexedSearchTest.keyControls",
+    "evidence": "docs/indexed-search.md",
+    "observed": "After a fresh class load, 512 keys are reported, but requesting key 0 or 511 throws NullPointerException.",
+    "expected": "A valid static lookup should work independently of constructor order. Key 0 has three atoms and key 511 has two."
+  },
+  {
+    "id": "indexed-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IndexedSearchTest.hexDigits",
+    "control": "IndexedSearchTest.uppercaseControls",
+    "evidence": "docs/indexed-search.md",
+    "observed": "The values 0000000A and 0000000a decode to 10 and 42. Invalid characters such as G are silently accepted.",
+    "expected": "Both spellings of the same hexadecimal digit should decode to 10. Invalid input should return null as for an invalid length."
+  },
+  {
+    "id": "indexed-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IndexedSearchTest.isolatedQueryAtoms",
+    "control": "IndexedSearchTest.allFragmentControls",
+    "evidence": "docs/indexed-search.md",
+    "observed": "With AllFragFp, an N query fails on NC=O even though the graph search finds one match.",
+    "expected": "A nitrogen query permits extra neighbours unless explicitly restricted. Formamide contains one nitrogen."
+  },
+  {
+    "id": "indexed-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IndexedSearchTest.excludedRingSize",
+    "control": "IndexedSearchTest.closureControls",
+    "evidence": "docs/indexed-search.md",
+    "observed": "Cyclohexane with one carbon marked as an exclude group returns zero matches in pentane in both plain and indexed search.",
+    "expected": "Pentane contains the five required carbons with no sixth carbon closing the ring. One overlapping match is expected."
+  },
+  {
+    "id": "force-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChargeAssignmentTest.mixedCarbonGroups",
+    "control": "ChargeAssignmentTest.sulfurControls",
+    "evidence": "docs/mmff-charge-assignment.md",
+    "observed": "Both formal and partial MMFF charges sum to −0.5 for CC(=O)[S-]. RDKit 2025.09.3 reproduces this result.",
+    "expected": "The total charge should remain −1. With Na+ it should sum to zero. Charge conservation alone does not specify the allocation among atoms."
+  },
+  {
+    "id": "geometry-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MoleculeGeometryTest.largeDifference",
+    "control": "MoleculeGeometryTest.orientation",
+    "evidence": "docs/molecule-geometry.md",
+    "observed": "At 2⁶⁰ radians subtraction of a full turn makes no progress. Repeated subtraction at 128 turns also leaves a residual.",
+    "expected": "Reduce finite differences in bounded time using the stored full turn, preserving the signs at both half-turn endpoints."
   }
 ]

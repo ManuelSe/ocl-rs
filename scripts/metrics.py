@@ -272,6 +272,7 @@ read_scope.update(
         "com.actelion.research.calc.CorrelationCalculator",
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.chem.forcefield.mmff.type.Charge",
         "com.actelion.research.chem.RingHelper",
         "com.actelion.research.chem.conf.BondLengthSet",
         "com.actelion.research.util.Angle",
@@ -474,8 +475,15 @@ def check_tests(cases):
             "bondlength-002",
             "ring-001",
             "ring-002",
+            "indexed-001",
+            "indexed-002",
+            "indexed-003",
+            "indexed-004",
+            "indexed-005",
+            "force-008",
+            "geometry-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 132,
+        and len(deviations) == len(gate["unresolved"]) == 139,
         "review discrepancy registry",
     )
     for d in deviations:

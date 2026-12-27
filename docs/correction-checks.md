@@ -82,8 +82,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 605 JUnit methods, the following release check
-requires 46 specific failures among 604 portable methods. Four are
+For the test revision with 638 JUnit methods, the following release check
+requires 53 specific failures among 637 portable methods. Four are
 additional checks of io-006. Every other named ID below has one failure.
 
 ```sh
@@ -108,7 +108,11 @@ additional checks of io-006. Every other named ID below has one failure.
     --outstanding idparser-001 --outstanding idparser-002 \
     --outstanding idparser-003 --outstanding idparser-004 \
     --outstanding bondlength-001 --outstanding bondlength-002 \
-    --outstanding ring-001 --outstanding ring-002
+    --outstanding ring-001 --outstanding ring-002 \
+    --outstanding indexed-001 --outstanding indexed-002 \
+    --outstanding indexed-003 --outstanding indexed-004 \
+    --outstanding indexed-005 --outstanding force-008 \
+    --outstanding geometry-001
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

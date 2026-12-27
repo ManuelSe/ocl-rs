@@ -135,7 +135,14 @@
     "bondlength-001",
     "bondlength-002",
     "ring-001",
-    "ring-002"
+    "ring-002",
+    "indexed-001",
+    "indexed-002",
+    "indexed-003",
+    "indexed-004",
+    "indexed-005",
+    "force-008",
+    "geometry-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

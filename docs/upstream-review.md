@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [132 characterizations](../validation/deviations/open.json) remain
+All [139 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -139,11 +139,19 @@ be reviewed when its result changes.
 | bondlength-002 | While one reader rebuilds the tables, an exact query for ethane can return −1. For the same input and resource, both readers should see the complete table and return index 4937. | [Controls](bond-length-set.md) · local review |
 | ring-001 | A directly constructed RingCollection throws on a new triangle and after a chain is closed. Both paths should find one three-membered ring, as with explicit neighbour preparation. | [Controls](ring-features.md) · local review |
 | ring-002 | The shared bond of the five- and seven-membered rings has size zero in small-ring aromaticity mode. The smallest ring containing the bond has five members. The shared bond should remain nonaromatic. | [Controls](ring-features.md) · local review |
+| indexed-001 | An unlabelled carbon query is counted once in carbon-13 methane despite explicit mass matching. Charge matching and double-bond matching can also change. The constructor mode should be respected whether or not screening is used. With atomic mass matching enabled, the expected count is zero. | [Controls](indexed-search.md) · local review |
+| indexed-002 | After a fresh class load, 512 keys are reported, but requesting key 0 or 511 throws NullPointerException. A valid static lookup should work independently of constructor order. Key 0 has three atoms and key 511 has two. | [Controls](indexed-search.md) · local review |
+| indexed-003 | The values 0000000A and 0000000a decode to 10 and 42. Invalid characters such as G are silently accepted. Both spellings of the same hexadecimal digit should decode to 10. Invalid input should return null as for an invalid length. | [Controls](indexed-search.md) · local review |
+| indexed-004 | With AllFragFp, an N query fails on NC=O even though the graph search finds one match. A nitrogen query permits extra neighbours unless explicitly restricted. Formamide contains one nitrogen. | [Controls](indexed-search.md) · local review |
+| indexed-005 | Cyclohexane with one carbon marked as an exclude group returns zero matches in pentane in both plain and indexed search. Pentane contains the five required carbons with no sixth carbon closing the ring. One overlapping match is expected. | [Controls](indexed-search.md) · local review |
+| force-008 | Both formal and partial MMFF charges sum to −0.5 for CC(=O)[S-]. RDKit 2025.09.3 reproduces this result. The total charge should remain −1. With Na+ it should sum to zero. Charge conservation alone does not specify the allocation among atoms. | [Controls](mmff-charge-assignment.md) · local review |
+| geometry-001 | At 2⁶⁰ radians subtraction of a full turn makes no progress. Repeated subtraction at 128 turns also leaves a residual. Reduce finite differences in bounded time using the stored full turn, preserving the signs at both half-turn endpoints. | [Controls](molecule-geometry.md) · local review |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
+| geometry-002 | The estimate for an unbonded molecule is 60% of the shortest positive distance. | [Controls](molecule-geometry.md) · local review |
 | ring-003 | Six per-member flag queries return false when aromaticity is skipped. Only the ring-level methods throw. | [Controls](ring-features.md) · local review |
 | radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · [PR 278](https://github.com/Actelion/openchemlib/pull/278) open |
 | flexophore-003 | The highest bin starts at 79/80 of the range. Its relative position is documented as 1. | [Controls](flexophore-clusters.md) · [PR 276](https://github.com/Actelion/openchemlib/pull/276) open |
@@ -594,3 +602,15 @@ inside the second resource stream. With the two documentation controls
 included, all 604 portable checks passed on this JAR. Both unchanged
 comparison builds reproduced 46 failures for 42 findings. The ring
 Javadoc change was separately checked for identical bytecode.
+
+## December 27 indexed matching, charge and geometry
+
+Five indexed search changes, a charge proposal and a separate angle
+reduction passed isolated checks. Seven examples ran on the pin,
+2026.12.2, 4a80692d, isolated patches and combined candidates. The
+combined JAR including the angle reduction has SHA-256
+`32da1393f5e1d13d4f5a8de399b597f6115d056efad3fc243e0f8a1b83ad6209`
+and passed 637 portable methods. Both unmodified comparison builds
+reproduced 53 differences for 49 findings. The bond-length documentation
+change has a separate unchanged-output example. Its two compiled classes
+were byte-identical to their parent versions.
