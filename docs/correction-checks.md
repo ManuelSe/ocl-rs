@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Eighty-four additional methods exercise consequences of the same findings.
+Eighty-five additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -87,6 +87,7 @@ Eighty-four additional methods exercise consequences of the same findings.
 | HoseCodeTest.oneExpandedEnd | Expanding ordinary hydrogen at one end must preserve the cut. |
 | HoseCodeTest.expandedComparison | Implicit and explicit hydrogen must agree on the heavy-atom rows. |
 | AcceptorGradientTest.cartesianDifferences | The analytical carbonyl derivative must agree with two central-difference step sizes after rigid transformations. |
+| NativeRefinementTest.lowerFourthConformer | A lower minimum at the final requested conformer must be included even after earlier finite returns. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -153,8 +154,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2017 JUnit methods, the following release check
-requires 590 specific failures among 2016 portable methods. Four are
+For the test revision with 2032 JUnit methods, the following release check
+requires 594 specific failures among 2031 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -199,6 +200,7 @@ on both rotation and Cartesian fixes. With phesamath-001 outstanding,
 corrected and phesamath-003 outstanding, the later scalar assertion at
 `rotationAndAxisDerivative:155` adds one required failure to the two
 dedicated Cartesian regressions. With both fixes in place all three pass.
+For docking-014, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -465,7 +467,9 @@ rejects the comparison.
     --outstanding descrouting-001 --outstanding descrouting-002 \
     --outstanding descrouting-003 --outstanding phesamath-001 \
     --outstanding phesamath-002 --outstanding phesamath-003 \
-    --outstanding srsearch-004 --outstanding cip-003
+    --outstanding docking-014 --outstanding precision-001 \
+    --outstanding precision-002 --outstanding srsearch-004 \
+    --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

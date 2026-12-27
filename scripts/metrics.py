@@ -488,6 +488,7 @@ read_scope.update(
 )
 
 
+read_scope.add("smile.math.Math")
 read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
 
 
@@ -1125,8 +1126,11 @@ def check_tests(cases):
             "phesamath-001",
             "phesamath-002",
             "phesamath-003",
+            "docking-014",
+            "precision-001",
+            "precision-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 601,
+        and len(deviations) == len(gate["unresolved"]) == 604,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -203,6 +203,10 @@ class CandidateComparison(unittest.TestCase):
                 "AcceptorGradientTest.planarControl",
                 "AcceptorGradientTest.cartesianDifferences",
             }),
+            ("docking-014", {
+                "NativeRefinementTest.firstConformer",
+                "NativeRefinementTest.lowerFourthConformer",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

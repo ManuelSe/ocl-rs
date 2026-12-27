@@ -604,7 +604,10 @@
     "descrouting-003",
     "phesamath-001",
     "phesamath-002",
-    "phesamath-003"
+    "phesamath-003",
+    "docking-014",
+    "precision-001",
+    "precision-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

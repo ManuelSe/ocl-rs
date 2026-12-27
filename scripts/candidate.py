@@ -254,6 +254,10 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "AcceptorGradientTest.cartesianDifferences",
         })
+    if "docking-014" in outstanding:
+        failures.update({
+            "NativeRefinementTest.lowerFourthConformer",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

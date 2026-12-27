@@ -1834,15 +1834,15 @@
     },
     "com.actelion.research.chem.docking.DockingEngine": {
       "BRANCH": [
-        94,
+        106,
         138
       ],
       "LINE": [
-        280,
+        326,
         368
       ],
       "METHOD": [
-        15,
+        16,
         18
       ]
     },
@@ -1852,11 +1852,11 @@
         18
       ],
       "LINE": [
-        58,
+        60,
         61
       ],
       "METHOD": [
-        8,
+        9,
         9
       ]
     },
@@ -3326,7 +3326,7 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.IonizableGroupDetector": {
       "BRANCH": [
-        94,
+        95,
         144
       ],
       "LINE": [
@@ -4752,11 +4752,11 @@
     },
     "org.openmolecules.chem.conf.so.ConformationSelfOrganizer": {
       "BRANCH": [
-        256,
+        258,
         336
       ],
       "LINE": [
-        324,
+        325,
         549
       ],
       "METHOD": [
@@ -4866,6 +4866,20 @@
       "METHOD": [
         7,
         7
+      ]
+    },
+    "smile.math.Math": {
+      "BRANCH": [
+        76,
+        1002
+      ],
+      "LINE": [
+        183,
+        1632
+      ],
+      "METHOD": [
+        72,
+        273
       ]
     },
     "smile.regression.RegressionTree": {

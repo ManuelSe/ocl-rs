@@ -260,9 +260,9 @@
       "public": 3
     },
     "com.actelion.research.chem.docking": {
-      "both": 43,
-      "entered": 46,
-      "explicit": 43,
+      "both": 45,
+      "entered": 48,
+      "explicit": 47,
       "public": 52
     },
     "com.actelion.research.chem.docking.receptorpharmacophore": {
@@ -662,9 +662,9 @@
       "public": 123
     },
     "smile.math": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 71,
+      "entered": 71,
+      "explicit": 71,
       "public": 316
     },
     "smile.math.distance": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 4702,
-    "entered": 5609,
-    "explicit": 4802,
+    "both": 4775,
+    "entered": 5682,
+    "explicit": 4877,
     "public": 10268
   }
 }

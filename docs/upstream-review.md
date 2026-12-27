@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [601 characterizations](../validation/deviations/open.json) remain
+All [604 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -642,6 +642,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | phesamath-001 | A 90° turn about z produces NaN in both the matrix and its derivative. At 45° the result is finite but does not preserve lengths. The y,x entry and its derivative with respect to the z component of the axis should both equal 1 at a quarter turn. | [Controls](shape-poses.md) · local review |
 | phesamath-002 | The scalar quaternion (2, 0, 0, 0) moves x from 4 to 1. A scaled quarter turn also changes the rotation direction. The scalar example should leave x at 4. Multiplying a nonzero quaternion by a moderate nonzero scalar should preserve its rotation. | [Controls](shape-poses.md) · local review |
 | phesamath-003 | Moving the neighbouring carbon along its bond gives a derivative of −1.411467 even though the lone pair stays in the same direction. Reversing the comparison vector also leaves the gradient unchanged. The derivative along that bond is zero. Reversing the comparison vector reverses the signed dot product and its gradient. | [Controls](acceptor-gradient.md) · local review |
+| docking-014 | With a one-start limit, a strained planar cyclohexane is scored at zero. With two starts the same refined geometry scores 24.423859. Both ChemPLP and IdoScore show the discrepancy. All minimized conformers up to and including the start limit should contribute to the reference minimum. The first reference already puts this ring above both strain thresholds. | [Controls](native-refinement.md) · local review |
+| precision-001 | Positive and negative infinity compare equal in both orders. Only infinities of the same sign should compare equal. | [Controls](precision.md) · local review |
+| precision-002 | A NaN in one vector compares equal to any number at that position in the other. A missing value should not match a number. | [Controls](precision.md) · local review |
 
 ## Documentation only
 

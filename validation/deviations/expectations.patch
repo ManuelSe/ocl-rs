@@ -3301,3 +3301,25 @@
 +  private static final boolean PIN = false;
    private static final double K = Math.sqrt(.5);
    private static final double[] BASE = {0, 1.5, 0, 0, 0, 0, 1.25, 0, 0, 4, 3, 2};
+--- a/NativeRefinementTest.java
++++ b/NativeRefinementTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class NativeRefinementTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // The heavy atoms form a deliberately planar ring. Explicit hydrogens occur in mirror pairs.
+   private static StereoMolecule ring(int n) {
+--- a/PrecisionTest.java
++++ b/PrecisionTest.java
+@@ -3,7 +3,7 @@
+ import smile.math.Math;
+
+ class PrecisionTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     @Test void infinitySigns() {
+         double pos = Double.POSITIVE_INFINITY, neg = Double.NEGATIVE_INFINITY;

@@ -6028,5 +6028,35 @@
     "evidence": "docs/acceptor-gradient.md",
     "observed": "Moving the neighbouring carbon along its bond gives a derivative of −1.411467 even though the lone pair stays in the same direction. Reversing the comparison vector also leaves the gradient unchanged.",
     "expected": "The derivative along that bond is zero. Reversing the comparison vector reverses the signed dot product and its gradient."
+  },
+  {
+    "id": "docking-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NativeRefinementTest.firstConformer",
+    "control": "NativeRefinementTest.lowStrain",
+    "evidence": "docs/native-refinement.md",
+    "observed": "With a one-start limit, a strained planar cyclohexane is scored at zero. With two starts the same refined geometry scores 24.423859. Both ChemPLP and IdoScore show the discrepancy.",
+    "expected": "All minimized conformers up to and including the start limit should contribute to the reference minimum. The first reference already puts this ring above both strain thresholds."
+  },
+  {
+    "id": "precision-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PrecisionTest.infinitySigns",
+    "control": "PrecisionTest.scalarControls",
+    "evidence": "docs/precision.md",
+    "observed": "Positive and negative infinity compare equal in both orders.",
+    "expected": "Only infinities of the same sign should compare equal."
+  },
+  {
+    "id": "precision-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PrecisionTest.unpairedNaN",
+    "control": "PrecisionTest.arrayControls",
+    "evidence": "docs/precision.md",
+    "observed": "A NaN in one vector compares equal to any number at that position in the other.",
+    "expected": "A missing value should not match a number."
   }
 ]

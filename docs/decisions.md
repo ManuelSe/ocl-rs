@@ -1240,3 +1240,17 @@ Distinguish generated enum valueOf(String) from ordinary overloads by
 descriptor in the dispatch report. Retain all of them in the denominator.
 Add the field-level release rehearsal to the ordinary verification suite.
 No status or trust boundary changes.
+
+## 2026-12-27 · Docking reference and precision controls
+
+Require the lowest valid docking reference across all requested results.
+Include a lower fourth result so a two-item special case cannot pass.
+Keep Java library delegation checks separate from independent Pascal and
+distance identities. Preserve matched missing entries when testing array
+comparisons. Scalar NaN and equality semantics are checked separately.
+
+Run native refinement with the existing docking group under normal JVM
+exception optimization. The initial simultaneous pin and combined replays
+both exceeded 120 seconds while full traces were forced through the ray
+loop. The grouped replay retained every selection and the same per-process
+timeout. Each observed error still has to match its recorded test site.
