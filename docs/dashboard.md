@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 180 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 193 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [PDB assembly](pdb-assembly.md) | 14 methods with metal, water and covalent controls | pdb-006…012, heuristic charge model |
+| [Hydrogen copy maps](graph-hydrogen-maps.md) | 640 comparisons of masked outputs | graphedit-005, helper ordering |
+| [Tautomer state](tautomer-state.md) | 73,792 capped searches and generic reuse | tautomer-004 and tautomer-005, global settings |
+| [Array utilities](array-utilities.md) | 10 methods, 168 shift pairs, cuts and copies | arrayutils-001…003, policy for ragged rows |
 | [Graph copies](graph-edits.md) and [projections](wedge-projections.md) | 256 masks, 11,628 projected copies | graphedit-001 and graphedit-003, helper ordering |
 | [Enhanced stereo merging](graph-esr-merge.md) | 10,000 mixed layouts | graphedit-004, 32-group limit and proposed exception |
 | [Stereo helpers](stereo-edit.md) | 1,560 group assignments, coordinate-free parity checks | stereoedit-001…004, additional parity lookup cost |
@@ -117,11 +121,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 193 differences across
-180 focused regressions and thirteen related methods. All 172 distinct paired
+time with proposed expectations. The pin produced 206 differences across
+193 focused regressions and thirteen related methods. All 185 distinct paired
 controls passed.
 
-The 752 JUnit methods include eight Bootstrap tests. Additional shared data
+The 785 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -140,13 +144,13 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 205 groups with at least one measured entry. In 47 groups every public
+The [component analysis](scope.md#dependency-group-review) found 205 groups with at least one measured entry. In 49 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-18 groups.
+19 groups.
 
-Angle, CanonizerBaseValue, Coordinates, DescriptorEncoder, DoubleVec,
-IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
+Angle, ArrayUtils, CanonizerBaseValue, Coordinates, DescriptorEncoder,
+DoubleVec, IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
 LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
 PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
 SortedStringList, StructureInfo and VDWRadii.
@@ -156,16 +160,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1826 of 13,582 public
-declarations, leaving 11,756 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1876 of 13,582 public
+declarations, leaving 11,706 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 156
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 159
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,599 were entered](../reports/reach.json)
-(25.3%), 1826 were explicitly called (17.8%) and 1800 were both entered and explicitly called. 26 targets without a measured entry
+Of 10,268 public methods and constructors, [2,642 were entered](../reports/reach.json)
+(25.7%), 1876 were explicitly called (18.3%) and 1850 were both entered and explicitly called. 26 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -187,7 +191,7 @@ is made from internal execution.
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1579 / 1911 | 1444 / 2043 |
+| ExtendedMolecule | 1579 / 1911 | 1446 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 702 / 1231 | 495 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
@@ -213,7 +217,8 @@ is made from internal execution.
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
-| TautomerHelper | 283 / 308 | 235 / 290 |
+| TautomerHelper | 306 / 308 | 257 / 290 |
+| TautomerHelper$BondOrders | 19 / 19 | 15 / 16 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |
@@ -227,7 +232,7 @@ is made from internal execution.
 | BondRotationHelper | 118 / 206 | 55 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 62 / 89 | 33 / 48 |
-| HydrogenAssembler | 232 / 255 | 162 / 202 |
+| HydrogenAssembler | 235 / 255 | 166 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | TorsionDB | 241 / 271 | 184 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |
@@ -297,6 +302,7 @@ is made from internal execution.
 | Charge | 132 / 134 | 109 / 121 |
 | Torsion | 35 / 37 | 31 / 40 |
 | InteractionAtomTypeCalculator | 69 / 175 | 53 / 196 |
+| WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
 | CompoundFileParser | 44 / 57 | 20 / 28 |
 | DWARFileParser | 145 / 374 | 71 / 286 |
@@ -307,12 +313,12 @@ is made from internal execution.
 | RXNFileV3Creator | 42 / 46 | 13 / 18 |
 | SDFileParser | 163 / 179 | 87 / 106 |
 | AminoAcids | 45 / 64 | 23 / 36 |
-| AtomRecord | 40 / 50 | 0 / 0 |
+| AtomRecord | 42 / 50 | 0 / 0 |
 | PDBFileEntry | 21 / 221 | 3 / 18 |
 | PDBFileParser | 118 / 301 | 66 / 148 |
-| ProteinSynthesizer | 35 / 35 | 25 / 28 |
-| Residue | 59 / 71 | 23 / 24 |
-| StructureAssembler | 225 / 318 | 129 / 266 |
+| ProteinSynthesizer | 35 / 35 | 26 / 28 |
+| Residue | 68 / 71 | 24 / 24 |
+| StructureAssembler | 307 / 318 | 229 / 266 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
 | MMPReader | 138 / 925 | 71 / 522 |
 | MMPUniqueFragments | 19 / 71 | 6 / 28 |
@@ -344,6 +350,7 @@ is made from internal execution.
 | ReactionSearch | 39 / 178 | 16 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 47 / 64 |
 | Angle | 52 / 52 | 26 / 28 |
+| ArrayUtils | 215 / 217 | 136 / 142 |
 | BitUtils | 42 / 43 | 6 / 6 |
 | DoubleVec | 292 / 292 | 126 / 126 |
 | IntArrayComparator | 11 / 11 | 16 / 16 |

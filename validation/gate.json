@@ -183,7 +183,20 @@
     "stereoedit-002",
     "stereoedit-003",
     "stereoedit-004",
-    "graphedit-004"
+    "graphedit-004",
+    "pdb-006",
+    "pdb-007",
+    "pdb-008",
+    "pdb-009",
+    "pdb-010",
+    "pdb-011",
+    "pdb-012",
+    "graphedit-005",
+    "tautomer-004",
+    "tautomer-005",
+    "arrayutils-001",
+    "arrayutils-002",
+    "arrayutils-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

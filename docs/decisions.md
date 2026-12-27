@@ -727,3 +727,20 @@ Validate paired control identifiers before staging a review entry. The
 first registry check exposed three mislabelled test classes in the alias
 metadata. The isolated runs had executed the intended methods in the
 correct class. The links were corrected and rechecked before approval.
+
+### 2026-12-27 · PDB assembly and bounded enumeration
+
+Use synthetic PDB records with explicit connectivity and change atom serial
+order independently of chemistry. Keep metal-site decisions framed as Java
+heuristics. Compare joined, detached and rejoined states with separate
+checks for temporary markers. Exercise the hydrogen position checks on
+the original and corrected assembly routines.
+
+Track atom correspondence through hydrogen sorting and query conversion.
+Earlier helper calculation changed wedge outcomes in exploratory testing.
+The proposal follows the existing swap and compression order instead.
+Count distinct accepted tautomers when testing a positive limit and warn
+only on an actual truncation. Avoid leaking process-wide test settings.
+Reflective calls to the nonpublic BondOrders class stay separate from
+direct public call coverage. No claim of uniform random shuffling or a
+rectangular input precondition is inferred from ArrayUtils.

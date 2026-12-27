@@ -1818,5 +1818,135 @@
     "evidence": "docs/graph-esr-merge.md",
     "observed": "AND groups 0 and 31 become group 0, with a new background highlight on the copied axis.",
     "expected": "The two independent groups remain distinct and the highlight is unchanged."
+  },
+  {
+    "id": "pdb-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.secondPosition",
+    "control": "PdbAssemblyTest.coordinationControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "For the synthetic C–N and Zn records, the Zn direction is aligned with the second N–H position. Both H positions are retained. Moving Zn onto the first position triggers the usual charge adjustment.",
+    "expected": "The same 36° collision test should be applied to either H. In this example the second position should be removed by the existing charge adjustment."
+  },
+  {
+    "id": "pdb-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.metalSerial",
+    "control": "PdbAssemblyTest.metalControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "With O before Zn the two groups are returned separately and their metal bond is lost. A CONECT record does not repair the split.",
+    "expected": "One ligand should be returned with both atoms and one zero-order metal–ligand bond, as in the opposite serial order."
+  },
+  {
+    "id": "pdb-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.waterFirst",
+    "control": "PdbAssemblyTest.waterControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "When water comes first, one solvent group contains both O and Zn and no bond is built. The reverse order gives a ligand with one metal bond.",
+    "expected": "A group reassigned to zinc should be processed as a ligand regardless of the first atom. Unattached water should remain solvent."
+  },
+  {
+    "id": "pdb-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.recordedBridge",
+    "control": "PdbAssemblyTest.bridgeControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "In the joined result two carbon atoms 1.5 Å apart have no bond and four implicit hydrogens each. The same connection passed as a nonstandard bond survives.",
+    "expected": "The explicit C–C single bond should be retained. Each carbon should have three implicit hydrogens."
+  },
+  {
+    "id": "pdb-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.detachedReuse",
+    "control": "PdbAssemblyTest.detachControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "Two link pseudoatoms are included after switching from detached to joined extraction. A fresh joined extraction returns only the two original carbon atoms.",
+    "expected": "The joined atom count should be two regardless of whether a detached view was previously requested."
+  },
+  {
+    "id": "pdb-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.lowAngles",
+    "control": "PdbAssemblyTest.angleControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "Every nonnegative angle below the upper cutoff passes, even zero. A synthetic water site with two 90° angles and one 120° angle is promoted.",
+    "expected": "The deviation from 111° should be less than 15°. Only the 120° pair qualifies in this example."
+  },
+  {
+    "id": "pdb-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbAssemblyTest.unqualifiedNeighbor",
+    "control": "PdbAssemblyTest.neighborControls",
+    "evidence": "docs/pdb-assembly.md",
+    "observed": "The first site has two protein neighbours and the second has none. The first is nevertheless reassigned when the two waters are close enough.",
+    "expected": "The nearby water must itself be a candidate or already qualify. Neither water should be promoted here."
+  },
+  {
+    "id": "graphedit-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphHydrogenMapTest.normalizedCopy",
+    "control": "GraphHydrogenMapTest.preparedSourceIndices",
+    "evidence": "docs/graph-hydrogen-maps.md",
+    "observed": "A hydrogen converted into a query feature keeps index 1 in a one-atom destination. Retained hydrogen indices can also be swapped.",
+    "expected": "An absent atom maps to −1 and every retained atom maps to its final position."
+  },
+  {
+    "id": "tautomer-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TautomerStateTest.cap",
+    "control": "TautomerStateTest.independentComponents",
+    "evidence": "docs/tautomer-state.md",
+    "observed": "For two ethanal components, the first expansion produces two alternatives in addition to the input. A warning is also printed for an exact fit.",
+    "expected": "A positive limit should include the input. A warning should be printed only when an additional structure cannot be kept."
+  },
+  {
+    "id": "tautomer-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TautomerStateTest.reusableGeneric",
+    "control": "TautomerStateTest.mobileLabels",
+    "evidence": "docs/tautomer-state.md",
+    "observed": "The first and only tautomer is empty after the generic molecule is reused. Edits to the generic result also change later copies.",
+    "expected": "Ethanol should be returned with all three atoms. Mutations of one copy should be independent."
+  },
+  {
+    "id": "arrayutils-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayUtilityTest.membership",
+    "control": "ArrayUtilityTest.matches",
+    "evidence": "docs/array-utilities.md",
+    "observed": "Any two int arrays of the same length are reported as equal by contains.",
+    "expected": "Only the same sequence of integers should match."
+  },
+  {
+    "id": "arrayutils-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayUtilityTest.longShifts",
+    "control": "ArrayUtilityTest.rotations",
+    "evidence": "docs/array-utilities.md",
+    "observed": "Shifting a three-element array by -4 throws. Large positive offsets can overflow as well.",
+    "expected": "Shifts differing by a multiple of the array length are equivalent."
+  },
+  {
+    "id": "arrayutils-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayUtilityTest.rows",
+    "control": "ArrayUtilityTest.aggregates",
+    "evidence": "docs/array-utilities.md",
+    "observed": "The maximum of {{-2}, {-3, 7}} is reported as -2. A shorter second row can throw.",
+    "expected": "Include every value. Return zero if no row has any values, consistent with an empty outer array."
   }
 ]

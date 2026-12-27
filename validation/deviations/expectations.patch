@@ -1862,3 +1862,47 @@
 
    private static StereoMolecule axis() {
      var m = new SmilesParser().parseMolecule("Brc1cccc(Cl)c1-c1c(F)cccc1I");
+--- a/PdbAssemblyTest.java
++++ b/PdbAssemblyTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PdbAssemblyTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String line(
+       boolean het,
+--- a/GraphHydrogenMapTest.java
++++ b/GraphHydrogenMapTest.java
+@@ -6,7 +6,7 @@
+
+ class GraphHydrogenMapTest {
+   // graphedit-005
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule alcohol(boolean protect, boolean spatial) {
+     var m = new StereoMolecule();
+--- a/TautomerStateTest.java
++++ b/TautomerStateTest.java
+@@ -12,7 +12,7 @@
+
+ @Isolated // TautomerHelper's two controls and warning output are process-wide.
+ class TautomerStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(String s) {
+     var parser = new SmilesParser();
+--- a/ArrayUtilityTest.java
++++ b/ArrayUtilityTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ArrayUtilityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void membership() {

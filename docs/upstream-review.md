@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [180 characterizations](../validation/deviations/open.json) remain
+All [193 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -187,6 +187,19 @@ be reviewed when its result changes.
 | stereoedit-003 | Both absolute getters throw NullPointerException on an IDCode decoded without coordinates. Getters should agree with the equivalent decoded drawing and leave the source coordinate-free. | [Controls](stereo-edit.md) · local review |
 | stereoedit-004 | After one centre is made absolute the first label is 2 stereo isomers. Recalculation gives two epimers. One fixed centre and one variable centre should be labelled two epimers immediately. | [Controls](stereo-edit.md) · local review |
 | graphedit-004 | AND groups 0 and 31 become group 0, with a new background highlight on the copied axis. The two independent groups remain distinct and the highlight is unchanged. | [Controls](graph-esr-merge.md) · local review |
+| pdb-006 | For the synthetic C–N and Zn records, the Zn direction is aligned with the second N–H position. Both H positions are retained. Moving Zn onto the first position triggers the usual charge adjustment. The same 36° collision test should be applied to either H. In this example the second position should be removed by the existing charge adjustment. | [Controls](pdb-assembly.md) · local review |
+| pdb-007 | With O before Zn the two groups are returned separately and their metal bond is lost. A CONECT record does not repair the split. One ligand should be returned with both atoms and one zero-order metal–ligand bond, as in the opposite serial order. | [Controls](pdb-assembly.md) · local review |
+| pdb-008 | When water comes first, one solvent group contains both O and Zn and no bond is built. The reverse order gives a ligand with one metal bond. A group reassigned to zinc should be processed as a ligand regardless of the first atom. Unattached water should remain solvent. | [Controls](pdb-assembly.md) · local review |
+| pdb-009 | In the joined result two carbon atoms 1.5 Å apart have no bond and four implicit hydrogens each. The same connection passed as a nonstandard bond survives. The explicit C–C single bond should be retained. Each carbon should have three implicit hydrogens. | [Controls](pdb-assembly.md) · local review |
+| pdb-010 | Two link pseudoatoms are included after switching from detached to joined extraction. A fresh joined extraction returns only the two original carbon atoms. The joined atom count should be two regardless of whether a detached view was previously requested. | [Controls](pdb-assembly.md) · local review |
+| pdb-011 | Every nonnegative angle below the upper cutoff passes, even zero. A synthetic water site with two 90° angles and one 120° angle is promoted. The deviation from 111° should be less than 15°. Only the 120° pair qualifies in this example. | [Controls](pdb-assembly.md) · local review |
+| pdb-012 | The first site has two protein neighbours and the second has none. The first is nevertheless reassigned when the two waters are close enough. The nearby water must itself be a candidate or already qualify. Neither water should be promoted here. | [Controls](pdb-assembly.md) · local review |
+| graphedit-005 | A hydrogen converted into a query feature keeps index 1 in a one-atom destination. Retained hydrogen indices can also be swapped. An absent atom maps to −1 and every retained atom maps to its final position. | [Controls](graph-hydrogen-maps.md) · local review |
+| tautomer-004 | For two ethanal components, the first expansion produces two alternatives in addition to the input. A warning is also printed for an exact fit. A positive limit should include the input. A warning should be printed only when an additional structure cannot be kept. | [Controls](tautomer-state.md) · local review |
+| tautomer-005 | The first and only tautomer is empty after the generic molecule is reused. Edits to the generic result also change later copies. Ethanol should be returned with all three atoms. Mutations of one copy should be independent. | [Controls](tautomer-state.md) · local review |
+| arrayutils-001 | Any two int arrays of the same length are reported as equal by contains. Only the same sequence of integers should match. | [Controls](array-utilities.md) · local review |
+| arrayutils-002 | Shifting a three-element array by -4 throws. Large positive offsets can overflow as well. Shifts differing by a multiple of the array length are equivalent. | [Controls](array-utilities.md) · local review |
+| arrayutils-003 | The maximum of {{-2}, {-3, 7}} is reported as -2. A shorter second row can throw. Include every value. Return zero if no row has any values, consistent with an empty outer array. | [Controls](array-utilities.md) · local review |
 
 ## Documentation only
 
@@ -688,3 +701,14 @@ already covers it. The cumulative snapshot with JAR SHA-256
 `36148deeee4d54523cbb57ec7e53fe5caf264d89e9b72c25e028534b62011503`
 passed 751 portable methods. See the [proposed ESR exception](graph-esr-merge.md)
 and [coordinate-free copy cost](stereo-edit.md) before approval.
+
+### PDB assembly, atom maps, enumeration and arrays
+
+Thirteen additional drafts were replayed individually. Seven address PDB
+assembly. The detached then joined case was retested with the covalent bond
+change alone after guarding temporary markers. The cumulative build includes
+the marker lifetime change before the covalent bond change. Hydrogen map
+tracking was compared over 640 masked copies. See the [enumeration limits](tautomer-state.md)
+and [array contracts](array-utilities.md) for boundary conditions.
+Cumulative JAR SHA-256 `f9a2f7aac9e36f92ba9c4fa2427e9f18a9ea6a56a9321d90c73bdd106c622ef1`
+passed 784 portable methods.

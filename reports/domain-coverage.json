@@ -226,7 +226,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1444,
+        1446,
         2043
       ],
       "LINE": [
@@ -586,16 +586,30 @@
     },
     "com.actelion.research.chem.TautomerHelper": {
       "BRANCH": [
-        235,
+        257,
         290
       ],
       "LINE": [
-        283,
+        306,
         308
       ],
       "METHOD": [
-        20,
+        22,
         22
+      ]
+    },
+    "com.actelion.research.chem.TautomerHelper$BondOrders": {
+      "BRANCH": [
+        15,
+        16
+      ],
+      "LINE": [
+        19,
+        19
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.alignment3d.KabschAlignment": {
@@ -774,11 +788,11 @@
     },
     "com.actelion.research.chem.conf.HydrogenAssembler": {
       "BRANCH": [
-        162,
+        166,
         202
       ],
       "LINE": [
-        232,
+        235,
         255
       ],
       "METHOD": [
@@ -1728,6 +1742,20 @@
         20
       ]
     },
+    "com.actelion.research.chem.interactions.statistics.WaterInteractionHelper": {
+      "BRANCH": [
+        12,
+        12
+      ],
+      "LINE": [
+        10,
+        11
+      ],
+      "METHOD": [
+        2,
+        3
+      ]
+    },
     "com.actelion.research.chem.io.CompoundFileHelper": {
       "BRANCH": [
         48,
@@ -1870,11 +1898,11 @@
     },
     "com.actelion.research.chem.io.pdb.parser.AtomRecord": {
       "LINE": [
-        40,
+        42,
         50
       ],
       "METHOD": [
-        21,
+        22,
         26
       ]
     },
@@ -1908,7 +1936,7 @@
     },
     "com.actelion.research.chem.io.pdb.parser.ProteinSynthesizer": {
       "BRANCH": [
-        25,
+        26,
         28
       ],
       "LINE": [
@@ -1922,11 +1950,11 @@
     },
     "com.actelion.research.chem.io.pdb.parser.Residue": {
       "BRANCH": [
-        23,
+        24,
         24
       ],
       "LINE": [
-        59,
+        68,
         71
       ],
       "METHOD": [
@@ -1936,15 +1964,15 @@
     },
     "com.actelion.research.chem.io.pdb.parser.StructureAssembler": {
       "BRANCH": [
-        129,
+        229,
         266
       ],
       "LINE": [
-        225,
+        307,
         318
       ],
       "METHOD": [
-        16,
+        20,
         20
       ]
     },
@@ -2372,6 +2400,20 @@
       "METHOD": [
         23,
         23
+      ]
+    },
+    "com.actelion.research.util.ArrayUtils": {
+      "BRANCH": [
+        136,
+        142
+      ],
+      "LINE": [
+        215,
+        217
+      ],
+      "METHOD": [
+        42,
+        42
       ]
     },
     "com.actelion.research.util.BitUtils": {
