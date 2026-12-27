@@ -1376,7 +1376,7 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        700,
+        702,
         810
       ],
       "LINE": [
@@ -3610,11 +3610,11 @@
         12
       ],
       "LINE": [
-        59,
+        65,
         65
       ],
       "METHOD": [
-        18,
+        23,
         23
       ]
     },
@@ -3624,11 +3624,11 @@
         12
       ],
       "LINE": [
-        61,
+        65,
         65
       ],
       "METHOD": [
-        19,
+        22,
         22
       ]
     },
@@ -3638,11 +3638,11 @@
         20
       ],
       "LINE": [
-        75,
+        83,
         83
       ],
       "METHOD": [
-        21,
+        27,
         27
       ]
     },
@@ -3652,11 +3652,11 @@
         2
       ],
       "LINE": [
-        58,
+        65,
         65
       ],
       "METHOD": [
-        19,
+        20,
         20
       ]
     },
@@ -3666,11 +3666,11 @@
         2
       ],
       "LINE": [
-        55,
+        64,
         64
       ],
       "METHOD": [
-        18,
+        20,
         20
       ]
     },
@@ -3694,11 +3694,11 @@
         6
       ],
       "LINE": [
-        54,
+        61,
         61
       ],
       "METHOD": [
-        17,
+        21,
         21
       ]
     },
@@ -4470,6 +4470,20 @@
         7
       ]
     },
+    "com.actelion.research.chem.shredder.FragmentGenerator": {
+      "BRANCH": [
+        27,
+        48
+      ],
+      "LINE": [
+        71,
+        141
+      ],
+      "METHOD": [
+        9,
+        10
+      ]
+    },
     "com.actelion.research.chem.shredder.FragmentGeometry3D": {
       "BRANCH": [
         75,
@@ -4496,6 +4510,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.shredder.MoleculeShredder": {
+      "BRANCH": [
+        160,
+        160
+      ],
+      "LINE": [
+        186,
+        186
+      ],
+      "METHOD": [
+        10,
+        10
       ]
     },
     "com.actelion.research.gui.FileHelper": {

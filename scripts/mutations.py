@@ -1023,6 +1023,30 @@ def domain_specs():
             "stereoExchange",
             'assertTrue(found >= 0, "map " + map);',
         ),
+        (
+            "mcs/MCSFast",
+            "nAtmsMCS/Math.max(nAtmsFrag, nAtmsMol)",
+            "nAtmsMCS/Math.min(nAtmsFrag, nAtmsMol)",
+            "FastMcsTest",
+            "reuse",
+            'assertEquals(2.0/3, search.getScore()); search.set(chain("CCCC"), chain("NCN"));',
+        ),
+        (
+            "forcefield/mmff/type/Charge",
+            "-1.0 / nNitrogensIn5Ring",
+            "-1.0",
+            "MmffAromaticResonanceTest",
+            "ringIdentity",
+            "assertArrayEquals(new double[] {0, 0, -.5, 0, 0, -.5, 0, 0}, Charge.getFormalCharges(m));",
+        ),
+        (
+            "shredder/FragmentGenerator",
+            "(cardinality+1) <= mMaxSize",
+            "(cardinality+1) < mMaxSize",
+            "ShredderTest",
+            "connectedSets",
+            "assertEquals( connected(adjacent, 2, 5),",
+        ),
     ]
 
 

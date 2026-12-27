@@ -6858,5 +6858,65 @@
     "evidence": "docs/fast-mcs.md",
     "observed": "Propane is reported to contain a common bond with [C;R]C. Atom and bond restrictions are lost when the fragment is rebuilt.",
     "expected": "The two-atom ring query cannot match a chain. A constraint should survive copying."
+  },
+  {
+    "id": "shredder-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShredderTest.singletonAtoms",
+    "control": "ShredderTest.connectedSets",
+    "evidence": "docs/shredder.md",
+    "observed": "No fragments are returned for ethane when both size limits are set to 1.",
+    "expected": "Two single-atom sets should be returned, one for each carbon index."
+  },
+  {
+    "id": "shredder-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShredderTest.recomputation",
+    "control": "ShredderTest.projections",
+    "evidence": "docs/shredder.md",
+    "observed": "The two bonded pairs of ethanol are counted twice when `computeFragments()` is called after construction.",
+    "expected": "The same two pairs should be returned after each call on an unchanged molecule."
+  },
+  {
+    "id": "shredder-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShredderTest.oneSphere",
+    "control": "ShredderTest.sphereControls",
+    "evidence": "docs/shredder.md",
+    "observed": "For butane, eight or nine fragments are returned in one-sphere mode depending on the order in which the atoms were numbered.",
+    "expected": "With terminal bonds cut, four single atoms, three pairs and two consecutive triples should be returned in every ordering."
+  },
+  {
+    "id": "phesamath-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondDirectionGradientTest.unitDirection",
+    "control": "BondDirectionGradientTest.nondirectionalControls",
+    "evidence": "docs/bond-direction-gradients.md",
+    "observed": "An axial displacement of a donor hydrogen gives a derivative of 0.15 even though the direction stays fixed. Doubling the bond length leaves the reported transverse derivative unchanged.",
+    "expected": "Motion along a bond leaves its direction unchanged. At twice the length, a given transverse motion turns the bond by half as much."
+  },
+  {
+    "id": "stereobond-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HydrogenAxisRemovalTest.terminalWedge",
+    "control": "HydrogenAxisRemovalTest.controls",
+    "evidence": "docs/hydrogen-axis-removal.md",
+    "observed": "An allene with a wedge to H passes validation. Its configuration becomes unknown after removing H with 2D stereo repair enabled.",
+    "expected": "The same configuration should be shown on a remaining single bond, as it is for a tetrahedral centre."
+  },
+  {
+    "id": "phesamath-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TerminalAcceptorGradientTest.nitrile",
+    "control": "TerminalAcceptorGradientTest.branchControls",
+    "evidence": "docs/terminal-acceptor-gradients.md",
+    "observed": "The nitrile nitrogen in acetonitrile gives a nonzero derivative for a displacement along the C≡N bond, even though its direction stays fixed.",
+    "expected": "The axial derivative is zero. For a transverse displacement the direction changes inversely with bond length, giving 0.125 at 1.2 Å in the example."
   }
 ]

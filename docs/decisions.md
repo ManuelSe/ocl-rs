@@ -1314,3 +1314,13 @@ separate from the unchanged Java observation. Require benchmark
 checksums, strict JSON types, feasible sequential timings and an
 untimed reconstruction of the verified outputs. Keep older reports
 as historical records of the earlier driver revision.
+
+## 2026-12-27 · Fragment masks, axis repair and directional scores
+
+Compare connected atom sets in the prepared input order. Separate
+documentation corrections from changes to returned sets. Require
+allene repair to respect wedges owned by adjacent stereocentres and
+retain a no-spare-bond case. Use Cartesian differences of the actual
+normalized score to challenge gradients. Keep undefined directions
+separate from smooth derivatives. The one-neighbour acceptor proposal
+also changes the earlier branch control on the corrected copy only.

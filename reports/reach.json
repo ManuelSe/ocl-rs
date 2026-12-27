@@ -404,9 +404,9 @@
       "public": 19
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
-      "both": 87,
-      "entered": 141,
-      "explicit": 101,
+      "both": 89,
+      "entered": 162,
+      "explicit": 104,
       "public": 180
     },
     "com.actelion.research.chem.phesaflex": {
@@ -458,9 +458,9 @@
       "public": 33
     },
     "com.actelion.research.chem.shredder": {
-      "both": 33,
-      "entered": 38,
-      "explicit": 33,
+      "both": 44,
+      "entered": 49,
+      "explicit": 44,
       "public": 50
     },
     "com.actelion.research.chem.ugly": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5218,
-    "entered": 6163,
-    "explicit": 5322,
+    "both": 5231,
+    "entered": 6195,
+    "explicit": 5336,
     "public": 10268
   }
 }

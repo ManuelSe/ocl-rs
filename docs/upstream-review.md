@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [684 characterizations](../validation/deviations/open.json) remain
+All [690 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -735,11 +735,18 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | mcs-005 | After a two-bond success, propane and hydrazine have no common bond, yet the score is 1.0. A fresh instance throws when the score is requested. A failed search should consistently report zero regardless of the previous comparison. | [Controls](fast-mcs.md) · local review |
 | mcs-006 | The shared five-carbon path is missed in 24 of 120 bond orders. A three-bond path is chosen. A four-bond path exists. Five shared bonds are impossible because only the branched molecule has a degree-three atom. | [Controls](fast-mcs.md) · local review |
 | mcs-007 | Propane is reported to contain a common bond with [C;R]C. Atom and bond restrictions are lost when the fragment is rebuilt. The two-atom ring query cannot match a chain. A constraint should survive copying. | [Controls](fast-mcs.md) · local review |
+| shredder-001 | No fragments are returned for ethane when both size limits are set to 1. Two single-atom sets should be returned, one for each carbon index. | [Controls](shredder.md) · local review |
+| shredder-002 | The two bonded pairs of ethanol are counted twice when `computeFragments()` is called after construction. The same two pairs should be returned after each call on an unchanged molecule. | [Controls](shredder.md) · local review |
+| shredder-003 | For butane, eight or nine fragments are returned in one-sphere mode depending on the order in which the atoms were numbered. With terminal bonds cut, four single atoms, three pairs and two consecutive triples should be returned in every ordering. | [Controls](shredder.md) · local review |
+| phesamath-004 | An axial displacement of a donor hydrogen gives a derivative of 0.15 even though the direction stays fixed. Doubling the bond length leaves the reported transverse derivative unchanged. Motion along a bond leaves its direction unchanged. At twice the length, a given transverse motion turns the bond by half as much. | [Controls](bond-direction-gradients.md) · local review |
+| stereobond-004 | An allene with a wedge to H passes validation. Its configuration becomes unknown after removing H with 2D stereo repair enabled. The same configuration should be shown on a remaining single bond, as it is for a tetrahedral centre. | [Controls](hydrogen-axis-removal.md) · local review |
+| phesamath-005 | The nitrile nitrogen in acetonitrile gives a nonzero derivative for a displacement along the C≡N bond, even though its direction stays fixed. The axial derivative is zero. For a transverse displacement the direction changes inversely with bond length, giving 0.125 at 1.2 Å in the example. | [Controls](terminal-acceptor-gradients.md) · local review |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
+| shredder-004 | FragmentGenerator masks refer to indices after helper preparation in the input molecule. Javadoc only, unchanged bytecode with debug information disabled. | [Controls](shredder.md) · local review |
 | reactor-005 | The two-argument constructor does not enable full mapping. The isolated Javadoc correction leaves bytecode unchanged. | [Controls](reactor.md) · local review |
 | geometry-002 | The estimate for an unbonded molecule is 60% of the shortest positive distance. | [Controls](molecule-geometry.md) · local review |
 | ring-003 | Six per-member flag queries return false when aromaticity is skipped. Only the ring-level methods throw. | [Controls](ring-features.md) · local review |

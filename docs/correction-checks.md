@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-146 additional methods exercise consequences of the same findings.
+153 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -149,6 +149,13 @@ basis. None of these sites authorizes a scientific exception.
 | MmffAromaticResonanceTest.fiveMemberedRings | Use the same aromatic torsion rule for the two equivalent localized drawings. |
 | MmffAromaticResonanceTest.fixedGeometry | Check the MMFF energy and forces at fixed coordinates. |
 | MmffEmpiricalTorsionTest.aromaticClassControl | Apply the empirical second harmonic to the earlier aromatic control. |
+| BondDirectionGradientTest.cartesianScores | Differentiate the normalized bond contribution in each Cartesian coordinate. |
+| BondDirectionGradientTest.remappedCoordinates | Keep the gradient on the mapped donor or exit atoms. |
+| BondDirectionGradientTest.undefinedAndAligned | Preserve the zero directional response at aligned geometry and handle a degenerate bond. |
+| HydrogenAxisRemovalTest.freeOppositeEnd | Replace a removed allene wedge at the available end without disturbing adjacent stereocentres. |
+| TerminalAcceptorGradientTest.terminalGroups | Check one-neighbour gradients at molecular acceptors. |
+| TerminalAcceptorGradientTest.coordinateOrder | Preserve acceptor direction derivatives under coordinate permutations. |
+| AcceptorGradientTest.otherBranches | Apply the transverse projection to the one-neighbour case in the existing control. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -215,8 +222,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2320 JUnit methods, the following release check
-requires 735 specific failures among 2319 portable methods. Four are
+For the test revision with 2348 JUnit methods, the following release check
+requires 748 specific failures among 2347 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -285,6 +292,9 @@ For inventor-001, 3 additional checks are required.
 For inventor-002, 3 additional checks are required.
 For smiles-009, 3 additional checks are required.
 For mmffparam-003, 3 additional checks are required.
+For phesamath-004, 3 additional checks are required.
+For stereobond-004, 1 additional check is required.
+For phesamath-005, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -592,7 +602,10 @@ rejects the comparison.
     --outstanding bondvector-001 --outstanding inventor-002 \
     --outstanding smiles-009 --outstanding mmffparam-003 \
     --outstanding mcs-005 --outstanding mcs-006 \
-    --outstanding mcs-007 --outstanding srsearch-004 \
+    --outstanding mcs-007 --outstanding shredder-001 \
+    --outstanding shredder-002 --outstanding shredder-003 \
+    --outstanding phesamath-004 --outstanding stereobond-004 \
+    --outstanding phesamath-005 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

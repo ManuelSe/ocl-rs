@@ -777,6 +777,12 @@
         "signatures": 7
       },
       {
+        "component": "com.actelion.research.chem.shredder.MoleculeShredder",
+        "dependencies": 16,
+        "dependenciesMissingOverlap": 9,
+        "signatures": 4
+      },
+      {
         "component": "com.actelion.research.util.LittleEndianDataOutputStream",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -820,8 +826,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 335,
-    "withEntries": 389,
+    "withCalls": 337,
+    "withEntries": 391,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -845,10 +851,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 5214,
+      "both": 5227,
       "callable": 9773,
-      "entered": 5976,
-      "explicit": 5318,
+      "entered": 6008,
+      "explicit": 5332,
       "owners": 977
     },
     "restrictedChain": {
@@ -862,7 +868,7 @@
   "groups": {
     "coordinates": {
       "both": 529,
-      "branch": 4729,
+      "branch": 4731,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 620,
@@ -982,24 +988,24 @@
       "public": 292
     },
     "search": {
-      "both": 268,
-      "branch": 2137,
+      "both": 279,
+      "branch": 2324,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 310,
-      "explicit": 268,
-      "line": 4041,
+      "entered": 321,
+      "explicit": 279,
+      "line": 4298,
       "lineTotal": 5840,
       "public": 402
     },
     "shape": {
-      "both": 259,
-      "branch": 908,
+      "both": 261,
+      "branch": 914,
       "branchTotal": 1133,
       "declarations": 488,
-      "entered": 376,
-      "explicit": 274,
-      "line": 3153,
+      "entered": 397,
+      "explicit": 277,
+      "line": 3196,
       "lineTotal": 3389,
       "public": 425
     },
@@ -1015,10 +1021,10 @@
       "public": 1222
     }
   },
-  "inventory": "3a2606fb33fa7310ea74db1d658f18e48a9fbb831782dadb0933dfab9cf9be9d",
+  "inventory": "3a0226a121f97dd103e98156576fbd6f2f6b9d99975e0ada482a6a78b4727228",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "21bcb610f0f87836798a87855f6c410b37d74ae06f6dce1e3d2e32048e096e7f",
+  "records": "08bef9c5118491fa2b386485217158b2cd675799f0853059fb4f3278d6481beb",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1046,5 +1052,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "9d2467b62b426d9d792dcab78e76a52827aff77be322cadaf29d5b672bd9c63c"
+  "tests": "0ceb30eab0e9558665e6532dd6287b2a056957655e7c2a0aaa1be283216e4ed2"
 }

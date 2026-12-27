@@ -684,6 +684,24 @@
       "mutated": "27362c0360d1660c8c381584be1ec306c08efa223d7a88687dd7501dcadb04c5",
       "owner": "IsomericSmilesCreator",
       "test": "ReactionSmilesTest.stereoExchange"
+    },
+    {
+      "assertion": "assertEquals(2.0/3, search.getScore()); search.set(chain(\"CCCC\"), chain(\"NCN\"));",
+      "mutated": "49110814d538e70882b22cb186d3ad38c70631d97f64286f9f5ea2269c653893",
+      "owner": "mcs/MCSFast",
+      "test": "FastMcsTest.reuse"
+    },
+    {
+      "assertion": "assertArrayEquals(new double[] {0, 0, -.5, 0, 0, -.5, 0, 0}, Charge.getFormalCharges(m));",
+      "mutated": "482938d2f11fc027c90cd679b823baab784bf5080240dc2a3494231dfa020cb7",
+      "owner": "forcefield/mmff/type/Charge",
+      "test": "MmffAromaticResonanceTest.ringIdentity"
+    },
+    {
+      "assertion": "assertEquals( connected(adjacent, 2, 5),",
+      "mutated": "3c18aca65c145a7bc158a68c5925ad1455f4801926f37ebc0d940ee6a5c865e1",
+      "owner": "shredder/FragmentGenerator",
+      "test": "ShredderTest.connectedSets"
     }
   ]
 }

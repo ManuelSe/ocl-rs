@@ -687,7 +687,13 @@
     "mmffparam-003",
     "mcs-005",
     "mcs-006",
-    "mcs-007"
+    "mcs-007",
+    "shredder-001",
+    "shredder-002",
+    "shredder-003",
+    "phesamath-004",
+    "stereobond-004",
+    "phesamath-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

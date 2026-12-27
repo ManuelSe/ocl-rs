@@ -353,6 +353,8 @@ read_scope.update(
         "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTreeGenerator",
         "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator",
         "com.actelion.research.chem.descriptor.pharmacophoretree.TreeMatcher",
+        "com.actelion.research.chem.shredder.FragmentGenerator",
+        "com.actelion.research.chem.shredder.MoleculeShredder",
         "com.actelion.research.chem.shredder.FragmentGeometry3D",
         "com.actelion.research.chem.shredder.Fragmenter3D",
         "com.actelion.research.chem.shredder.Fragment3D",
@@ -1244,8 +1246,14 @@ def check_tests(cases):
             "mcs-005",
             "mcs-006",
             "mcs-007",
+            "shredder-001",
+            "shredder-002",
+            "shredder-003",
+            "phesamath-004",
+            "stereobond-004",
+            "phesamath-005",
         }
-        and len(deviations) == len(gate["unresolved"]) == 684,
+        and len(deviations) == len(gate["unresolved"]) == 690,
         "review discrepancy registry",
     )
     for d in deviations:

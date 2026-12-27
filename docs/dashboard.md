@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 684 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 690 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,10 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Connected sets](shredder.md) | 1,024 labelled five-vertex graphs, size bounds, repeated calls | Fragment colours and indices |
+| [Hydrogen removal](hydrogen-axis-removal.md) | 69,120 allene arrangements and 4,416 tetrahedral geometries | No spare wedge or atypical drawings |
+| [Donor and exit vectors](bond-direction-gradients.md) | 3,456 spatial and 1,980 molecular finite differences | Degenerate direction |
+| [Terminal acceptors](terminal-acceptor-gradients.md) | Nitrile, other terminal groups and coordinate order | Multi-neighbour branches separate |
 | [SMARTS ring closures](smarts-closures.md) | 3,200 predicate comparisons | Closing digit vs direct bonds |
 | [MMFF resonance](mmff-aromatic-resonance.md) | 1,600 ring paths and 13,824 derivatives | Proposed empirical coefficient needs review |
 | [MCSFast](fast-mcs.md) | 2,304 tree pairs and 120 bond orders | Complete enumeration costs more |
@@ -284,11 +288,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 830 differences across
-684 focused regressions and 146 related methods. All 624 distinct paired
+time with proposed expectations. The pin produced 843 differences across
+690 focused regressions and 153 related methods. All 630 distinct paired
 controls passed.
 
-The 2320 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2348 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -310,7 +314,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 389 groups with at least one measured entry. In 136 groups every public
+The [component analysis](scope.md#dependency-group-review) found 391 groups with at least one measured entry. In 137 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -328,16 +332,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5322 of 13,582 public
-declarations, leaving 8,260 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5336 of 13,582 public
+declarations, leaving 8,246 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 335
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 337
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,163 were entered](../reports/reach.json)
-(60.0%), 5322 were explicitly called (51.8%) and 5218 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [6,195 were entered](../reports/reach.json)
+(60.3%), 5336 were explicitly called (52.0%) and 5231 were both entered and explicitly called. 105 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -442,7 +446,7 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1096 / 1185 | 700 / 810 |
+| CoordinateInventor | 1096 / 1185 | 702 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
 | DescriptorHandlerFlexophore | 202 / 221 | 85 / 102 |
@@ -605,13 +609,13 @@ is made from internal execution.
 | PPTriangleCreator | 44 / 45 | 28 / 30 |
 | PPTriangleMatcher | 26 / 26 | 20 / 20 |
 | AcceptorPoint | 202 / 204 | 30 / 30 |
-| AliphaticPoint | 59 / 65 | 12 / 12 |
-| AromRingPoint | 61 / 65 | 12 / 12 |
-| ChargePoint | 75 / 83 | 20 / 20 |
-| DonorPoint | 58 / 65 | 2 / 2 |
-| ExitVectorPoint | 55 / 64 | 2 / 2 |
+| AliphaticPoint | 65 / 65 | 12 / 12 |
+| AromRingPoint | 65 / 65 | 12 / 12 |
+| ChargePoint | 83 / 83 | 20 / 20 |
+| DonorPoint | 65 / 65 | 2 / 2 |
+| ExitVectorPoint | 64 / 64 | 2 / 2 |
 | PPGaussian | 71 / 72 | 7 / 8 |
-| SimplePharmacophorePoint | 54 / 61 | 5 / 6 |
+| SimplePharmacophorePoint | 61 / 61 | 5 / 6 |
 | EvaluableFlexibleOverlap | 331 / 339 | 107 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
 | MathHelper | 24 / 24 | 0 / 0 |
@@ -668,8 +672,10 @@ is made from internal execution.
 | SARScaffoldGroup | 31 / 33 | 17 / 28 |
 | Fragment | 27 / 27 | 4 / 4 |
 | Fragment3D | 15 / 15 | 8 / 8 |
+| FragmentGenerator | 71 / 141 | 27 / 48 |
 | FragmentGeometry3D | 149 / 149 | 75 / 77 |
 | Fragmenter3D | 93 / 93 | 48 / 48 |
+| MoleculeShredder | 186 / 186 | 160 / 160 |
 | FileHelper | 11 / 81 | 4 / 44 |
 | ChemDrawCDX | 143 / 188 | 31 / 48 |
 | GenericPolygon | 34 / 34 | 16 / 16 |

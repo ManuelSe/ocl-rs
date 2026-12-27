@@ -388,6 +388,22 @@ def expected_outcomes(outstanding, revision=None):
             "MmffAromaticResonanceTest.fixedGeometry",
             "MmffEmpiricalTorsionTest.aromaticClassControl",
         })
+    if "phesamath-004" in outstanding:
+        failures.update({
+            "BondDirectionGradientTest.cartesianScores",
+            "BondDirectionGradientTest.remappedCoordinates",
+            "BondDirectionGradientTest.undefinedAndAligned",
+        })
+    if "stereobond-004" in outstanding:
+        failures.update({
+            "HydrogenAxisRemovalTest.freeOppositeEnd",
+        })
+    if "phesamath-005" in outstanding:
+        failures.update({
+            "TerminalAcceptorGradientTest.terminalGroups",
+            "TerminalAcceptorGradientTest.coordinateOrder",
+            "AcceptorGradientTest.otherBranches",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

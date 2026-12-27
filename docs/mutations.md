@@ -329,3 +329,12 @@ centres. Require the V2 comparison to fail. Halve the SVG event radius
 without altering the expected default and require the radius assertion
 to fail. Add one to written atom maps and check that the original map
 can no longer be located in the parsed reaction.
+
+### Common structure, ring charge and fragment size
+
+Use the smaller bond count in the MCSFast denominator and require
+the score of a two-bond match against three bonds to fail at 2/3.
+Assign the whole negative charge to each type 76 nitrogen and require
+the formal charge vector with two −0.5 entries to fail. Exclude the
+maximum fragment size and require disagreement with the independent
+connected subset enumeration on five vertices.

@@ -337,6 +337,22 @@ class CandidateComparison(unittest.TestCase):
                 "MmffAromaticResonanceTest.fixedGeometry",
                 "MmffEmpiricalTorsionTest.aromaticClassControl",
             }),
+            ("phesamath-004", {
+                "BondDirectionGradientTest.unitDirection",
+                "BondDirectionGradientTest.cartesianScores",
+                "BondDirectionGradientTest.remappedCoordinates",
+                "BondDirectionGradientTest.undefinedAndAligned",
+            }),
+            ("stereobond-004", {
+                "HydrogenAxisRemovalTest.terminalWedge",
+                "HydrogenAxisRemovalTest.freeOppositeEnd",
+            }),
+            ("phesamath-005", {
+                "TerminalAcceptorGradientTest.nitrile",
+                "TerminalAcceptorGradientTest.terminalGroups",
+                "TerminalAcceptorGradientTest.coordinateOrder",
+                "AcceptorGradientTest.otherBranches",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
