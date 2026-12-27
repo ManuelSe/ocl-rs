@@ -3107,3 +3107,25 @@
    private final DescriptorHandlerPTree handler = new DescriptorHandlerPTree();
 
    private static StereoMolecule mol(String s) throws Exception {
+--- a/DativeStereoTest.java
++++ b/DativeStereoTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DativeStereoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int R = cAtomCIPParityRorM, S = cAtomCIPParitySorP;
+
+   private static SmilesParser parser(int mode) {
+--- a/MmpServiceTest.java
++++ b/MmpServiceTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MmpServiceTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static String id(String s) {
+         return new SmilesParser().parseMolecule(s).getIDCode();
+     }

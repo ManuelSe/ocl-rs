@@ -133,3 +133,27 @@ also matched all report fields except the JAR hash. The two candidate
 passes differed in 104 generated layouts. The four release-to-candidate
 counts were 110, 109, 104 and 107. No difference outside generated
 planar positions was detected.
+
+## Four stored captures
+
+[Combined build 152](../reports/ccd-combined152.json) includes the proposals
+through mmp-009 on 4a80692d, before the dative stereo changes. The number
+identifies a local integration build. Each pass parsed 41,857 development
+records with 2,000,194 atoms and 2,082,114 bonds. Reserved records stayed
+out of scope.
+
+[Replay](../reports/ccd-replay.json) binds the four captures and compares
+the ordered atom and bond data across all six pairings. Only generated
+planar positions differed, within the 204 eligible records. There were
+105 changed layouts between release passes and 106 between candidate
+passes. The cross-build counts in row-major order were 109, 111, 110 and
+109. All 13 deliberate corruptions were rejected. Repeating the comparison
+on the same captures reproduced the report byte for byte. Fresh layout
+generation can change both counts and hashes.
+
+Run with the CCD Python environment and both retained capture directories
+in release, candidate order.
+
+```sh
+python scripts/ccd_replay.py reports/local/ccd-release26 reports/local/ccd-merged152
+```

@@ -323,6 +323,7 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.chem.mmp.MMPServices",
         "com.actelion.research.chem.phesa.VolumeGaussian",
         "com.actelion.research.chem.descriptor.pharmacophoretree.DescriptorHandlerPTree",
         "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreNode",
@@ -1063,8 +1064,16 @@ def check_tests(cases):
             "ptree-009",
             "ptree-010",
             "ptree-011",
+            "dative-001",
+            "dative-002",
+            "dative-003",
+            "mmp-005",
+            "mmp-006",
+            "mmp-007",
+            "mmp-008",
+            "mmp-009",
         }
-        and len(deviations) == len(gate["unresolved"]) == 564,
+        and len(deviations) == len(gate["unresolved"]) == 572,
         "review discrepancy registry",
     )
     for d in deviations:

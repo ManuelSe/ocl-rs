@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Sixty-six additional methods exercise consequences of the same findings.
+Seventy-one additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -69,6 +69,11 @@ Sixty-six additional methods exercise consequences of the same findings.
 | MainGroupStereoTest.isotopeAndAlkylTransfer | Check ligand replacement at boron |
 | MainGroupStereoTest.unspecifiedHydride | Check unknown configuration on an unspecified borate |
 | MainGroupStereoTest.boratePrioritySweep | Check permutations and atomic priorities at boron |
+| DativeStereoTest.productBranches | Separate product arrow tokens from reaction separators |
+| DativeStereoTest.allPhosphorusOrders | Check metal placement in every phosphine order |
+| DativeStereoTest.chelates | Preserve chelate closures |
+| DativeStereoTest.retainedHydrogen | Check metal bonds with retained hydrogen |
+| DativeStereoTest.donorGeometry | Preserve geometry on coordinated donors |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -135,8 +140,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1870 JUnit methods, the following release check
-requires 535 specific failures among 1869 portable methods. Four are
+For the test revision with 1894 JUnit methods, the following release check
+requires 548 specific failures among 1893 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -167,6 +172,9 @@ For mfun-002, 1 additional check is required.
 For mfun-003, 1 additional check is required.
 For boron-001, 6 additional checks are required.
 For cip-003, 3 additional post-pin checks are required.
+For dative-001, 1 additional check is required.
+For dative-002, 1 additional check is required.
+For dative-003, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -414,7 +422,11 @@ rejects the comparison.
     --outstanding ptree-005 --outstanding ptree-006 \
     --outstanding ptree-007 --outstanding ptree-008 \
     --outstanding ptree-009 --outstanding ptree-010 \
-    --outstanding ptree-011 --outstanding srsearch-004 \
+    --outstanding ptree-011 --outstanding dative-001 \
+    --outstanding dative-002 --outstanding dative-003 \
+    --outstanding mmp-005 --outstanding mmp-006 \
+    --outstanding mmp-007 --outstanding mmp-008 \
+    --outstanding mmp-009 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

@@ -573,6 +573,12 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.mmp.MMPServices",
+        "dependencies": 105,
+        "dependenciesMissingOverlap": 79,
+        "signatures": 18
+      },
+      {
         "component": "com.actelion.research.chem.potentialenergy.AngleConstraint",
         "dependencies": 21,
         "dependenciesMissingOverlap": 11,
@@ -670,8 +676,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 282,
-    "withEntries": 328,
+    "withCalls": 283,
+    "withEntries": 330,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -689,23 +695,23 @@
   "groups": {
     "coordinates": {
       "both": 495,
-      "branch": 4625,
+      "branch": 4630,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 600,
+      "entered": 601,
       "explicit": 502,
-      "line": 8074,
+      "line": 8082,
       "lineTotal": 9525,
       "public": 657
     },
     "depiction": {
       "both": 98,
-      "branch": 826,
+      "branch": 830,
       "branchTotal": 1513,
       "declarations": 201,
       "entered": 119,
       "explicit": 101,
-      "line": 1623,
+      "line": 1624,
       "lineTotal": 2450,
       "public": 143
     },
@@ -721,19 +727,19 @@
       "public": 243
     },
     "formats": {
-      "both": 359,
-      "branch": 3947,
+      "both": 360,
+      "branch": 4008,
       "branchTotal": 8525,
       "declarations": 1009,
-      "entered": 444,
-      "explicit": 359,
-      "line": 6129,
+      "entered": 446,
+      "explicit": 360,
+      "line": 6178,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
       "both": 553,
-      "branch": 5876,
+      "branch": 5877,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 566,
@@ -744,29 +750,29 @@
     },
     "identity": {
       "both": 84,
-      "branch": 3012,
+      "branch": 3020,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3665,
+      "line": 3671,
       "lineTotal": 4584,
       "public": 101
     },
     "interface": {
       "both": 149,
-      "branch": 312,
+      "branch": 319,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 216,
+      "entered": 226,
       "explicit": 171,
-      "line": 1324,
+      "line": 1357,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
       "both": 478,
-      "branch": 2013,
+      "branch": 2012,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 499,
@@ -787,13 +793,13 @@
       "public": 289
     },
     "models": {
-      "both": 754,
-      "branch": 4217,
+      "both": 776,
+      "branch": 4563,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 915,
-      "explicit": 763,
-      "line": 8417,
+      "entered": 954,
+      "explicit": 785,
+      "line": 9208,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -832,20 +838,20 @@
     },
     "support": {
       "both": 489,
-      "branch": 1317,
+      "branch": 1336,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 565,
+      "entered": 569,
       "explicit": 489,
-      "line": 3442,
+      "line": 3493,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "f19bdc086e636b71af149309b26331b89d37bb8885925a2d3ade4a3dac668aba",
+  "inventory": "2130240a10b5d121997f84e08bd6c442ac46505001fb266a0cf6e85207ff13d5",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "153fbdad7cb5a9299ee496c731ca807c5586f20a2ac94e7a41a8431032f2cb26",
+  "records": "79c865b5848f4d5f4d97a021c7030066ff47701274386b1fface037642cf81f1",
   "status": "pending-independent-review",
-  "tests": "27dccbb9729d1b2471c6cba85bcc89ddf1edf87c5bb8f9f72d96285458b71921"
+  "tests": "cbf299592250787db4e79ac0c38ae50b88c69fb61675c395ccb80dd588311f6c"
 }

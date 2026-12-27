@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [564 characterizations](../validation/deviations/open.json) remain
+All [572 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -578,6 +578,14 @@ be reviewed when its result changes.
 | ptree-009 | An aromatic ring node loses both explicit flags in the node and tree codecs. The two independently supplied flags should survive a round trip. | [Controls](tree-descriptors.md) · local review |
 | ptree-010 | getVolumes returns the list of weights even after setVolumes is called. The stored per-atom volumes and their weights should be separately accessible. | [Controls](tree-descriptors.md) · local review |
 | ptree-011 | When every candidate has score zero, the chosen match is empty and the normalized result is NaN. An available finite zero score should be retained with the sizes of the matched trees. | [Controls](tree-descriptors.md) · local review |
+| dative-001 | The text is recognised as a reaction but parseReaction throws “Found more than 2 separators”. One product with a zero-order N–Cu bond should be returned for either spelling. | [Controls](dative-stereo.md) · local review |
+| dative-002 | A swap of Br and the platinum attachment leaves the same IDCode. Exchanging two neighbours reverses the handedness. Reversing the marker too should preserve it. | [Controls](dative-stereo.md) · local review |
+| dative-003 | The writer gives N.[Cu+] for N->[Cu+]. The parsed graph loses its only bond. The N–Cu bond should survive export and reimport as a zero-order edge. | [Controls](dative-stereo.md) · local review |
+| mmp-005 | A NullPointerException is thrown when a later property is requested and an earlier column has no long name. The requested column should still be found by its name. | [Controls](mmp-services.md) · local review |
+| mmp-006 | In a transformation from an alcohol to a chloride, the structure of the chloride is written beside the name of the alcohol. The name should identify the structure and coordinates on that row. | [Controls](mmp-services.md) · local review |
+| mmp-007 | When a missing property is requested between A and B, three extra headings are written but no corresponding cells are added to each transformation row. The header and data rows should contain the same number of fields. | [Controls](mmp-services.md) · local review |
+| mmp-008 | Compound names are inserted directly into the JSON string. With a quote in the name, invalid JSON is produced. The original compound name should be recovered after JSON decoding. | [Controls](mmp-services.md) · local review |
+| mmp-009 | With German number formatting, a value of 5.5 is written as 5,5. The same separator is used for averages, where invalid JSON is produced. Decimals in the JSON should be independent of the system locale. | [Controls](mmp-services.md) · local review |
 
 ## Documentation only
 

@@ -567,7 +567,15 @@
     "ptree-008",
     "ptree-009",
     "ptree-010",
-    "ptree-011"
+    "ptree-011",
+    "dative-001",
+    "dative-002",
+    "dative-003",
+    "mmp-005",
+    "mmp-006",
+    "mmp-007",
+    "mmp-008",
+    "mmp-009"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

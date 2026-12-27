@@ -5658,5 +5658,85 @@
     "evidence": "docs/tree-descriptors.md",
     "observed": "When every candidate has score zero, the chosen match is empty and the normalized result is NaN.",
     "expected": "An available finite zero score should be retained with the sizes of the matched trees."
+  },
+  {
+    "id": "dative-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DativeStereoTest.productArrow",
+    "control": "DativeStereoTest.reactionControls",
+    "evidence": "docs/dative-stereo.md",
+    "observed": "The text is recognised as a reaction but parseReaction throws “Found more than 2 separators”.",
+    "expected": "One product with a zero-order N–Cu bond should be returned for either spelling."
+  },
+  {
+    "id": "dative-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DativeStereoTest.phosphorusExchange",
+    "control": "DativeStereoTest.fourLigands",
+    "evidence": "docs/dative-stereo.md",
+    "observed": "A swap of Br and the platinum attachment leaves the same IDCode.",
+    "expected": "Exchanging two neighbours reverses the handedness. Reversing the marker too should preserve it."
+  },
+  {
+    "id": "dative-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DativeStereoTest.emitArrows",
+    "control": "DativeStereoTest.metalNeighbours",
+    "evidence": "docs/dative-stereo.md",
+    "observed": "The writer gives N.[Cu+] for N->[Cu+]. The parsed graph loses its only bond.",
+    "expected": "The N–Cu bond should survive export and reimport as a zero-order edge."
+  },
+  {
+    "id": "mmp-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpServiceTest.shortNameOnly",
+    "control": "MmpServiceTest.metadata",
+    "evidence": "docs/mmp-services.md",
+    "observed": "A NullPointerException is thrown when a later property is requested and an earlier column has no long name.",
+    "expected": "The requested column should still be found by its name."
+  },
+  {
+    "id": "mmp-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpServiceTest.targetName",
+    "control": "MmpServiceTest.validExports",
+    "evidence": "docs/mmp-services.md",
+    "observed": "In a transformation from an alcohol to a chloride, the structure of the chloride is written beside the name of the alcohol.",
+    "expected": "The name should identify the structure and coordinates on that row."
+  },
+  {
+    "id": "mmp-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpServiceTest.absentProperty",
+    "control": "MmpServiceTest.validExports",
+    "evidence": "docs/mmp-services.md",
+    "observed": "When a missing property is requested between A and B, three extra headings are written but no corresponding cells are added to each transformation row.",
+    "expected": "The header and data rows should contain the same number of fields."
+  },
+  {
+    "id": "mmp-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpServiceTest.jsonName",
+    "control": "MmpServiceTest.validExports",
+    "evidence": "docs/mmp-services.md",
+    "observed": "Compound names are inserted directly into the JSON string. With a quote in the name, invalid JSON is produced.",
+    "expected": "The original compound name should be recovered after JSON decoding."
+  },
+  {
+    "id": "mmp-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpServiceTest.jsonLocale",
+    "control": "MmpServiceTest.validExports",
+    "evidence": "docs/mmp-services.md",
+    "observed": "With German number formatting, a value of 5.5 is written as 5,5. The same separator is used for averages, where invalid JSON is produced.",
+    "expected": "Decimals in the JSON should be independent of the system locale."
   }
 ]

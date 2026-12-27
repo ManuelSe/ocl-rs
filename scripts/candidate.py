@@ -209,6 +209,20 @@ def expected_outcomes(outstanding, revision=None):
             "MainGroupStereoTest.unspecifiedHydride",
             "MainGroupStereoTest.boratePrioritySweep",
         })
+    if "dative-001" in outstanding:
+        failures.update({
+            "DativeStereoTest.productBranches",
+        })
+    if "dative-002" in outstanding:
+        failures.update({
+            "DativeStereoTest.allPhosphorusOrders",
+        })
+    if "dative-003" in outstanding:
+        failures.update({
+            "DativeStereoTest.chelates",
+            "DativeStereoTest.retainedHydrogen",
+            "DativeStereoTest.donorGeometry",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

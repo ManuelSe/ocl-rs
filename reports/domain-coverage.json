@@ -58,7 +58,7 @@
     },
     "com.actelion.research.calc.MatrixFunctions": {
       "BRANCH": [
-        282,
+        281,
         288
       ],
       "LINE": [
@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        492,
+        496,
         1086
       ],
       "LINE": [
-        862,
+        863,
         1551
       ],
       "METHOD": [
@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1926,
+        1934,
         2220
       ],
       "LINE": [
-        2173,
+        2179,
         2388
       ],
       "METHOD": [
@@ -446,11 +446,11 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        353,
+        369,
         598
       ],
       "LINE": [
-        377,
+        388,
         577
       ],
       "METHOD": [
@@ -642,7 +642,7 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        361,
+        362,
         400
       ],
       "LINE": [
@@ -726,15 +726,15 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        488,
+        533,
         814
       ],
       "LINE": [
-        517,
+        555,
         820
       ],
       "METHOD": [
-        25,
+        27,
         34
       ]
     },
@@ -2922,29 +2922,43 @@
     },
     "com.actelion.research.chem.mmp.MMPReader": {
       "BRANCH": [
-        71,
+        337,
         522
       ],
       "LINE": [
-        138,
+        736,
         925
       ],
       "METHOD": [
-        11,
+        32,
         36
+      ]
+    },
+    "com.actelion.research.chem.mmp.MMPServices": {
+      "BRANCH": [
+        35,
+        36
+      ],
+      "LINE": [
+        63,
+        64
+      ],
+      "METHOD": [
+        19,
+        19
       ]
     },
     "com.actelion.research.chem.mmp.MMPUniqueFragments": {
       "BRANCH": [
-        6,
+        14,
         28
       ],
       "LINE": [
-        19,
+        34,
         71
       ],
       "METHOD": [
-        4,
+        7,
         9
       ]
     },

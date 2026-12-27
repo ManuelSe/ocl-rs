@@ -157,6 +157,20 @@ class CandidateComparison(unittest.TestCase):
                 "MainGroupStereoTest.unspecifiedHydride",
                 "MainGroupStereoTest.boratePrioritySweep",
             }),
+            ("dative-001", {
+                "DativeStereoTest.productArrow",
+                "DativeStereoTest.productBranches",
+            }),
+            ("dative-002", {
+                "DativeStereoTest.phosphorusExchange",
+                "DativeStereoTest.allPhosphorusOrders",
+            }),
+            ("dative-003", {
+                "DativeStereoTest.emitArrows",
+                "DativeStereoTest.chelates",
+                "DativeStereoTest.retainedHydrogen",
+                "DativeStereoTest.donorGeometry",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

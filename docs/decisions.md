@@ -1132,3 +1132,12 @@ identities were unchanged. A wider production survey remains open.
 Test shifts relative to atom references in both principal-axis paths.
 Preserve custom sphere heights and verify independent copies. Record
 the previously observed orientation fallback separately from offset loss.
+
+### 2026-12-27 · Serialization boundaries
+
+Preserve the OCL root lone-pair convention where the format leaves room
+for interpretation. Exercise coordinated stereocenters under both parser
+and writer changes before recommending deployment. Check property names
+against structure IDs, JSON numbers under multiple locales and table
+widths independently. Compare all four stored CCD captures, retaining
+the raw digests even where generated coordinates can vary.

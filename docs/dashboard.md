@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 564 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 572 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Dative stereo](dative-stereo.md) | 6,300 coordination checks and 210 graph and reaction round trips | Parser and writer order |
+| [Matched pair services](mmp-services.md) | 9 tests and 16 JSON round trips per build | Optional fields and locales |
+| [CCD captures](ccd.md) | 6 pairings of 41,857 records and 13 corruptions | Reserved records untouched |
 | [Pharmacophore trees](tree-descriptors.md) | 25 tests, 242 cap integrations and 576 ordered tree pairs | Stored descriptors and zero-score matches |
 | [Signed Gaussian volumes](volume-gaussians.md) | 6 tests and two orientation paths on 512 poses | Previous principal-axis fallback |
 | [Main-group stereo](main-group-stereo.md) | 168 borate identities, 24 ligand orders per set | Root lone-pair conventions |
@@ -218,11 +221,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 630 differences across
-564 focused regressions and sixty-six related methods. All 517 distinct paired
+time with proposed expectations. The pin produced 643 differences across
+572 focused regressions and seventy-one related methods. All 522 distinct paired
 controls passed.
 
-The 1870 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1894 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -244,7 +247,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 328 groups with at least one measured entry. In 111 groups every public
+The [component analysis](scope.md#dependency-group-review) found 330 groups with at least one measured entry. In 112 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -261,16 +264,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4586 of 13,582 public
-declarations, leaving 8,996 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4609 of 13,582 public
+declarations, leaving 8,973 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 282
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 283
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,286 were entered](../reports/reach.json)
-(51.5%), 4586 were explicitly called (44.7%) and 4492 were both entered and explicitly called. 94 targets without a measured entry
+Of 10,268 public methods and constructors, [5,342 were entered](../reports/reach.json)
+(52.0%), 4609 were explicitly called (44.9%) and 4515 were both entered and explicitly called. 94 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -290,10 +293,11 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1526 / 1661 | 815 / 900 |
-| MatrixFunctions | 557 / 564 | 282 / 288 |
+| MatrixFunctions | 557 / 564 | 281 / 288 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -302,12 +306,12 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 862 / 1551 | 492 / 1086 |
+| AbstractDepictor | 863 / 1551 | 496 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 199 / 232 | 154 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2173 / 2388 | 1926 / 2220 |
+| Canonizer | 2179 / 2388 | 1934 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -321,7 +325,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
-| IsomericSmilesCreator | 377 / 577 | 353 / 598 |
+| IsomericSmilesCreator | 388 / 577 | 369 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -335,13 +339,13 @@ is made from internal execution.
 | Mutation | 54 / 54 | 18 / 19 |
 | Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
-| RingCollection | 420 / 435 | 361 / 400 |
+| RingCollection | 420 / 435 | 362 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
 | SSSearcher | 788 / 899 | 614 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
-| SmilesParser | 517 / 820 | 488 / 814 |
+| SmilesParser | 555 / 820 | 533 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |
@@ -501,8 +505,9 @@ is made from internal execution.
 | MCS | 254 / 269 | 120 / 134 |
 | SubStructSearchExhaustiveTreeWalker | 220 / 220 | 99 / 102 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
-| MMPReader | 138 / 925 | 71 / 522 |
-| MMPUniqueFragments | 19 / 71 | 6 / 28 |
+| MMPReader | 736 / 925 | 337 / 522 |
+| MMPServices | 63 / 64 | 35 / 36 |
+| MMPUniqueFragments | 34 / 71 | 14 / 28 |
 | Lnsrch | 68 / 80 | 43 / 48 |
 | MCHelper | 82 / 83 | 26 / 28 |
 | OptimizerLBFGS | 95 / 97 | 37 / 38 |
