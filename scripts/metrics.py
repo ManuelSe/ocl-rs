@@ -510,6 +510,7 @@ read_scope.update(
         "smile.sort.QuickSelect",
     }
 )
+read_scope.add("com.actelion.research.chem.docking.shape.ShapeDocking")
 read_scope.add("smile.math.Math")
 read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
 
@@ -1191,8 +1192,17 @@ def check_tests(cases):
             "rescale-002",
             "smileroot-001",
             "smileroot-002",
+            "conformerset-003",
+            "molfile-004",
+            "rxn-003",
+            "rxn-004",
+            "rxn-005",
+            "rxn-006",
+            "smilecorr-001",
+            "smilecorr-002",
+            "smilecorr-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 644,
+        and len(deviations) == len(gate["unresolved"]) == 653,
         "review discrepancy registry",
     )
     for d in deviations:

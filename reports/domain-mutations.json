@@ -648,6 +648,24 @@
       "mutated": "544d7896229bc35cce26e5111681191f089394dff5d4274d92a2de25ddb19c96",
       "owner": "RingHelper",
       "test": "RingOrderTest.joinedCycles"
+    },
+    {
+      "assertion": "assertEquals(-width * r * score, g[3], 1e-12);",
+      "mutated": "42b4072467d1358dd986dbb2653b140101658849c1ebf0455eab11291798eaa5",
+      "owner": "phesa/EvaluableOverlap",
+      "test": "RigidOverlapTest.cutoffAndState"
+    },
+    {
+      "assertion": "assertEquals(h,Math.q3(f.clone()));",
+      "mutated": "f1745d97de3d2e688d6fa355bbb6b05dca4bd4145e92c66a981b153a0a348444",
+      "owner": "smile.sort.QuickSelect",
+      "test": "ArrayContractsTest.orderStatistics"
+    },
+    {
+      "assertion": "assertEquals(LN2,Math.JensenShannonDivergence(p,q),EPS);",
+      "mutated": "eec2e7b83e0862c489ce49187109729414ad1c2cc33035ea3beae177070e9c50",
+      "owner": "smile.math.Math",
+      "test": "DivergenceTest.missingMass"
     }
   ]
 }

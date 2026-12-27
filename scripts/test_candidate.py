@@ -267,6 +267,12 @@ class CandidateComparison(unittest.TestCase):
                 "MolDistHistVizHelperTest.hydrogenOrdering",
                 "MolDistHistVizHelperTest.missingCategory",
             }),
+            ("conformerset-003", {
+                "ConformerSubsetTest.reflectedPrefix",
+                "ConformerSubsetTest.orderAndEdits",
+                "ConformerSubsetTest.interleavedPairs",
+                "ConformerSubsetTest.orderedSubsets",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

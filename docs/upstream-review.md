@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [644 characterizations](../validation/deviations/open.json) remain
+All [653 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -685,6 +685,15 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | rescale-002 | A finite (3, 4) vector scaled by 2⁹⁰⁰ becomes (0, 0) after normalization. At 2⁻¹⁰⁰⁰ the coordinates become infinite. Changing the length should leave the unit direction (0.6, 0.8) intact. | [Controls](scaling.md) · local review |
 | smileroot-001 | The cubic x³ returns NaN when bracketed by −1 and 1. The midpoint is already the root zero. | [Controls](solvers.md) · local review |
 | smileroot-002 | The iteration limit is reached even after the bracket is narrower than the requested tolerance. Convergence should be recognized at the requested accuracy. | [Controls](solvers.md) · local review |
+| conformerset-003 | A prefix containing three of four poses expands to four on reading. If a reflected pose is moved or the pair order is swapped, the saved coordinates can also be silently replaced. Each selected pose should be read back in its original position in the list, with its signed geometry preserved to the coordinate precision. | [Controls](shape-docking-sets.md) · local review |
+| molfile-004 | An isotope label is lost when MASS is written as mAsS. A wedge is also missed when CFG is written as cFg. Each spelling should be read in the same way as its uppercase form. | [Controls](reaction-isotope-files.md) · local review |
+| rxn-003 | An RXN file can be left open after its contents have been read. The same happens if the header is rejected. The file should be closed on both paths. Readers supplied by the caller should remain open. | [Controls](reaction-isotope-files.md) · local review |
+| rxn-004 | A V3000 reaction is rejected when the two participant counts are separated by more than one space. Extra whitespace and mixed-case literals are permitted after the fixed V30 prefix. | [Controls](reaction-isotope-files.md) · local review |
+| rxn-005 | Arabic or Persian digits can appear in the V3000 reaction counts when the formatting locale is changed. The same ASCII counts should be written for a given reaction in every locale. | [Controls](reaction-isotope-files.md) · local review |
+| rxn-006 | An RXN product can be returned with missing bonds even though the connection table was rejected by MolfileParser. The reaction read should fail before the incomplete molecule is added. | [Controls](reaction-isotope-files.md) · local review |
+| smilecorr-001 | For 2048 entries in reverse order, the Spearman correlation is 8388607. The correlation of completely reversed ranks should be −1. | [Controls](rank-statistics.md) · local review |
+| smilecorr-002 | Two strictly increasing triples can return a Kendall coefficient of one third or zero. Every pair is concordant. The coefficient must be one. | [Controls](rank-statistics.md) · local review |
+| smilecorr-003 | The correlation of a nonconstant vector with itself becomes zero or infinity under a change of units. A vector with positive finite variance has self-correlation one. | [Controls](rank-statistics.md) · local review |
 
 ## Documentation only
 

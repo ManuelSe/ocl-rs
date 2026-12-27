@@ -3455,3 +3455,36 @@
 
      private static class Cubic implements DifferentiableFunction {
          private final double root;
+--- a/ConformerSubsetTest.java
++++ b/ConformerSubsetTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ConformerSubsetTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Each substituent is unique, so decoding may reorder atoms without obscuring correspondence.
+   private static ConformerSet quartet() {
+--- a/ReactionFileIsotopeTest.java
++++ b/ReactionFileIsotopeTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class ReactionFileIsotopeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] MAP = {17, 3, 45, 19};
+   private static final int[] IDS = {91, 4, 27, 15};
+   private static final String[] SYMBOL = {"C", "O", "C", "C"};
+--- a/RankStatisticsTest.java
++++ b/RankStatisticsTest.java
+@@ -3,7 +3,7 @@
+ import smile.math.Math;
+
+ class RankStatisticsTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final double EPS=2e-15;
+
+     @Test void reversedRanks() {

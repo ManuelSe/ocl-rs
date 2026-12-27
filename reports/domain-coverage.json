@@ -572,25 +572,25 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        315,
+        330,
         586
       ],
       "LINE": [
-        541,
+        560,
         793
       ],
       "METHOD": [
-        45,
+        46,
         55
       ]
     },
     "com.actelion.research.chem.MolfileV3Creator": {
       "BRANCH": [
-        161,
+        166,
         259
       ],
       "LINE": [
-        227,
+        228,
         315
       ],
       "METHOD": [
@@ -880,7 +880,7 @@
     },
     "com.actelion.research.chem.alignment3d.PheSAAlignmentOptimizer": {
       "BRANCH": [
-        44,
+        52,
         60
       ],
       "LINE": [
@@ -1138,15 +1138,15 @@
     },
     "com.actelion.research.chem.conf.ConformerSet": {
       "BRANCH": [
-        35,
+        44,
         48
       ],
       "LINE": [
-        63,
+        87,
         89
       ],
       "METHOD": [
-        8,
+        10,
         10
       ]
     },
@@ -1156,11 +1156,11 @@
         18
       ],
       "LINE": [
-        45,
+        47,
         47
       ],
       "METHOD": [
-        6,
+        7,
         7
       ]
     },
@@ -2192,6 +2192,20 @@
         3
       ]
     },
+    "com.actelion.research.chem.docking.shape.ShapeDocking": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        23,
+        23
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
     "com.actelion.research.chem.forcefield.AbstractForceField": {
       "BRANCH": [
         99,
@@ -2912,15 +2926,15 @@
     },
     "com.actelion.research.chem.io.RXNFileParser": {
       "BRANCH": [
-        58,
+        63,
         70
       ],
       "LINE": [
-        110,
+        117,
         117
       ],
       "METHOD": [
-        10,
+        13,
         13
       ]
     },
@@ -4724,11 +4738,11 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        268,
+        269,
         297
       ],
       "LINE": [
-        419,
+        420,
         441
       ],
       "METHOD": [
@@ -5024,15 +5038,15 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        535,
+        633,
         1002
       ],
       "LINE": [
-        890,
+        1096,
         1632
       ],
       "METHOD": [
-        200,
+        217,
         273
       ]
     },

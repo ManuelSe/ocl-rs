@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-115 additional methods exercise consequences of the same findings.
+118 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -118,6 +118,9 @@ basis. None of these sites authorizes a scientific exception.
 | MolDistHistVizHelperTest.displaySites | Map displayed sites to their original category after compaction. |
 | MolDistHistVizHelperTest.hydrogenOrdering | Assign weights independently of the explicit hydrogen order. |
 | MolDistHistVizHelperTest.missingCategory | Check category lookup when sites have been removed. |
+| ConformerSubsetTest.orderAndEdits | Reordered or edited reflected poses must keep their coordinates. |
+| ConformerSubsetTest.interleavedPairs | Interleaved reflected poses must keep their sequence. |
+| ConformerSubsetTest.orderedSubsets | Require the count, order and geometry of every nonempty ordered selection. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -184,8 +187,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2171 JUnit methods, the following release check
-requires 664 specific failures among 2170 portable methods. Four are
+For the test revision with 2209 JUnit methods, the following release check
+requires 676 specific failures among 2208 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -241,6 +244,7 @@ For alignmentshape-010, 2 additional checks are required.
 For vizhelper-001, 3 additional checks are required.
 For vizhelper-002, 3 additional checks are required.
 For vizhelper-003, 3 additional checks are required.
+For conformerset-003, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -528,8 +532,12 @@ rejects the comparison.
     --outstanding vizhelper-001 --outstanding vizhelper-002 \
     --outstanding vizhelper-003 --outstanding rescale-001 \
     --outstanding rescale-002 --outstanding smileroot-001 \
-    --outstanding smileroot-002 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding smileroot-002 --outstanding conformerset-003 \
+    --outstanding molfile-004 --outstanding rxn-003 \
+    --outstanding rxn-004 --outstanding rxn-005 \
+    --outstanding rxn-006 --outstanding smilecorr-001 \
+    --outstanding smilecorr-002 --outstanding smilecorr-003 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

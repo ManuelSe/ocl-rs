@@ -312,3 +312,12 @@ class and require the sparse label check to fail. Remove the reversal
 after sorting ring lengths and require the first largest-size assertion
 to fail on unequal rings. The witness verifies the class origin for the
 bundled libsvm implementation as well as the chemistry packages.
+
+### Rigid gradients, order statistics and divergence
+
+Reverse the atom term in the overlap gradient and require the analytic
+translation derivative just inside the cutoff to fail. Substitute the
+lower quartile for the upper quartile of a float array and require a
+failure against the sorted copy. Divide the dense Jensen–Shannon sum
+by four and require failure at the independent ln 2 assertion before
+any sparse result is checked.

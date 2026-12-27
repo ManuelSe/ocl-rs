@@ -318,6 +318,12 @@ def expected_outcomes(outstanding, revision=None):
             "MolDistHistVizHelperTest.hydrogenOrdering",
             "MolDistHistVizHelperTest.missingCategory",
         })
+    if "conformerset-003" in outstanding:
+        failures.update({
+            "ConformerSubsetTest.orderAndEdits",
+            "ConformerSubsetTest.interleavedPairs",
+            "ConformerSubsetTest.orderedSubsets",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

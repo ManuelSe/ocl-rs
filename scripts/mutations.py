@@ -975,6 +975,30 @@ def domain_specs():
             "joinedCycles",
             "assertEquals(Math.max(n,m), rings.getLargestRingSize());",
         ),
+        (
+            "phesa/EvaluableOverlap",
+            "grad[i] = (1.0-ppWeight)*atomGrad[i]",
+            "grad[i] = (ppWeight-1.0)*atomGrad[i]",
+            "RigidOverlapTest",
+            "cutoffAndState",
+            "assertEquals(-width * r * score, g[3], 1e-12);",
+        ),
+        (
+            "smile.sort.QuickSelect",
+            "public static float q3(float[] a) {\n        int k = 3 * a.length / 4;",
+            "public static float q3(float[] a) {\n        int k = a.length / 4;",
+            "ArrayContractsTest",
+            "orderStatistics",
+            "assertEquals(h,Math.q3(f.clone()));",
+        ),
+        (
+            "smile.math.Math",
+            "return (KullbackLeiblerDivergence(x, m) + KullbackLeiblerDivergence(y, m)) / 2;",
+            "return (KullbackLeiblerDivergence(x, m) + KullbackLeiblerDivergence(y, m)) / 4;",
+            "DivergenceTest",
+            "missingMass",
+            "assertEquals(LN2,Math.JensenShannonDivergence(p,q),EPS);",
+        ),
     ]
 
 

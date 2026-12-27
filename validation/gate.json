@@ -647,7 +647,16 @@
     "rescale-001",
     "rescale-002",
     "smileroot-001",
-    "smileroot-002"
+    "smileroot-002",
+    "conformerset-003",
+    "molfile-004",
+    "rxn-003",
+    "rxn-004",
+    "rxn-005",
+    "rxn-006",
+    "smilecorr-001",
+    "smilecorr-002",
+    "smilecorr-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

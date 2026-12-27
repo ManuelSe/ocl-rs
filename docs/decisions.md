@@ -1274,3 +1274,12 @@ merging. Preserve the old pin when a later correction needs a merged
 centering change. Separate the return value of a root solver from its
 iteration-limit diagnostic. Require independent entropy and support
 calculations for mixed sparse and dense probabilities.
+
+## 2026-12-27 · Reflection records and deeper sampling
+
+Prioritize geometry, count and order when an irregular reflected set
+cannot be encoded as a compact half-set. Document the individual flag
+limitation. Keep dependent pseudoasymmetric labels separate from raw
+parities. Use the same paired seed for ten return slots and retain early
+exhaustion as a state. No per-pose independence is assumed. Preserve the
+400 predeclared contrasts and their family error budget across replays.
