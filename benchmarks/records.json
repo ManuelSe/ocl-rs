@@ -1,0 +1,11 @@
+{
+  "protocol": "records-v1",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "forks": 3,
+  "workers": [1, 2],
+  "warmupMs": 1200,
+  "measureMs": 800,
+  "minBatches": 12,
+  "operationsPerWorkerBatch": {"copy": 512, "memory": 512, "batch": 512},
+  "ids": ["benzene", "naphthalene", "salt", "glycine", "r", "s", "e", "z"]
+}
