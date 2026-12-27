@@ -869,3 +869,18 @@ local results for 755251f.
 
 OCL-RS changes are pushed to ManuelSe/ocl-rs. The original user brief stays
 outside the index. Its contents are tracked in docs/project-brief.md.
+
+### Review interface and checks
+
+The [queue analysis](review-calibration.md#internal-severity) covers
+141 distinct examples on five builds. The live and offline review
+lists support both directions and keep the draft selected. Navigation
+was checked across 695 records with the queue version held fixed during
+the HTTP traversal. A simulated approval preserved the selected commit's
+revision and text. Individual scores remain local.
+
+[PR 294](https://github.com/Actelion/openchemlib/pull/294) built
+locally. Its [Java 11 job](https://github.com/Actelion/openchemlib/actions/runs/52161478225)
+failed while resolving the Maven publishing plugin before compilation.
+The underlying resolution error is unknown. No change was made to the
+patch or to upstream CI.

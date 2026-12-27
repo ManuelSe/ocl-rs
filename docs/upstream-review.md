@@ -16,7 +16,7 @@ and 592 drafts. Each draft included a Java example. The separate
 [severity scale](review-calibration.md#internal-severity) is for local
 triage. The 010 list change depends on the 011 hydrogen correction.
 
-Through PR 295 the app records 107 submissions and 588 drafts.
+Through PR 298 the app records 110 submissions and 585 drafts.
 The new submissions were checked against the approved text, patch
 commit and individual file contents. The shortest measured interval
 between automated submissions was 74 seconds.
@@ -743,11 +743,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | svg-005 | The entire molecule can be clipped when a rectangle away from the origin is passed to `validateView`. The drawing and its event targets should appear in the requested view. | [Controls](svg-semantics.md) · local review |
 | svg-006 | A null pointer exception is thrown when a labelled molecule is painted after `setTransformation` without a separate view validation. The supplied transform should work for labelled and unlabelled atoms alike. | [Controls](svg-semantics.md) · local review |
 | smiles-005 | F[CH]=[C@]=[CH]Cl causes an index error in checkAlleneInversion. The implicit-H drawing is accepted. Seven atoms should be retained and the same configuration should be read in both cases. | [Controls](reaction-smiles.md) · local review |
-| smiles-006 | Equivalent six-atom spellings are read as opposite configurations. A longer product can also cause an array bounds exception. Each molecule should be read the same way as with a fresh parser. | [Controls](reaction-smiles.md) · local review |
-| smiles-007 | The reactant is written as [ClH:3]. Map 27 is still present on the product proton. Both occurrences of map 27 should be preserved when mapping is requested. | [Controls](reaction-smiles.md) · local review |
+| smiles-006 | Equivalent six-atom spellings are read as opposite configurations. A longer product can also cause an array bounds exception. Each molecule should be read the same way as with a fresh parser. | [Controls](reaction-smiles.md) · [PR 297](https://github.com/Actelion/openchemlib/pull/297) open |
+| smiles-007 | The reactant is written as [ClH:3]. Map 27 is still present on the product proton. Both occurrences of map 27 should be preserved when mapping is requested. | [Controls](reaction-smiles.md) · [PR 298](https://github.com/Actelion/openchemlib/pull/298) open |
 | structurecalc-008 | The terminal carbon of a four-carbon chain stays in the xy plane after a quarter turn around the middle bond. With the axis directed along x, a positive quarter turn moves a unit y offset to z = −1 using the existing rotateC convention. Reversing the endpoints selects the other side. | [Controls](structure-rotation.md) · local review |
 | complexity-001 | For CCCCNNC the counts are 3, 3, 4, 3, 2, 1. A sum of 7 is reported through the first maximum. A uniform chain has a peak size of −1. Through the three-bond peak the sum is 3 + 3 + 4 = 10. For a uniform chain the first size already reaches the maximum. | [Controls](fragment-peaks.md) · local review |
-| smiles-008 | The six explicit hydrogens are retained, but an extra implicit H is assigned to every carbon. No aromatic bonds are found. Six hydrogens and six aromatic bonds should be found, as in the equivalent Kekulé structure. | [Controls](aromatic-hydrogens.md) · local review |
+| smiles-008 | The six explicit hydrogens are retained, but an extra implicit H is assigned to every carbon. No aromatic bonds are found. Six hydrogens and six aromatic bonds should be found, as in the equivalent Kekulé structure. | [Controls](aromatic-hydrogens.md) · [PR 296](https://github.com/Actelion/openchemlib/pull/296) open |
 | complexity-002 | Seven headings are printed over five values. For CCCO, the ratio 0.333 appears under Sum isomorphs and 0.693 under a coverage heading. Five headings should describe the five printed values, ending with the ratio of covered bonds and ln(unique). | [Controls](fragment-peaks.md) · local review |
 | depiction-004 | After a label has been drawn in SansSerif, the same typeface is used on the next surface even when Monospaced has been selected. The label should be measured and drawn in the typeface supplied by the new graphics context. | [Controls](font-rendering.md) · local review |
 | depiction-005 | When the same label is repainted after scaling, its glyphs can still be measured with the previous transform. The glyph vector and the width used for centering should be based on the active font rendering context. | [Controls](font-rendering.md) · local review |

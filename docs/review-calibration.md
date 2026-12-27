@@ -111,3 +111,49 @@ still logs the deliberate number format error while reporting the
 invalid connection table. This replay measures consistency of the
 examples. It gives no estimate of how often these inputs occur or
 whether all callers will accept the proposed behavior.
+
+### Lower levels and controls
+
+The same five-build replay covered all 15 S0 behavior changes, 20
+S1 drafts and 20 S2 drafts. Within each of S1 and S2, sort the original
+cohort by identifier and take the midpoint of each of 20 equal parts,
+rounding the zero-based index down. All 55 examples reproduced on the
+three unchanged builds and changed consistently on the two patched
+builds. This systematic sample cannot establish the accuracy of the
+remaining scores.
+
+Four S0 documentation examples (shredder-004, reactor-005,
+geometry-002 and ring-003) kept identical behavior across all five
+builds. Two additional controls (cip-003 and srsearch-004) reproduced
+a difference only on the newer release and snapshot. For both, the
+patched builds restored the pin result. Including the 80 S3 proposals,
+141 distinct drafts were checked in 705 executions in this exercise.
+
+## Merge compatibility and proposal size
+
+After PR 298 there were 585 drafts and 24 open PRs. All 609 patches
+had the same parent as upstream master at the check, 4a80692d.
+For each pair whose changed paths intersected, run
+`git merge-tree --write-tree --no-messages` on the two patch commits.
+Of 1,517 pairs tested, six produced content conflicts.
+
+| Drafts or PR | Overlap |
+| --- | --- |
+| mapper-001 and mapper-004 | SimilarityGraphBasedReactionMapper |
+| docking-009, docking-010 and docking-011, all three pairs | DockingEngine |
+| arraycalc-008 and arraycalc-010 | ArrayUtilsCalc |
+| molfile-003 and PR 280 | MolfileParser |
+
+The combined test build includes local conflict resolutions. It cannot
+demonstrate that the separate patches merge cleanly, that every subset
+works or that later upstream changes are compatible. The automatic
+SMARTS issue illustrates a behavioral dependency despite clean merging.
+
+The 585 drafts use 214 primary source files and 202 regression test
+files. A local triage worksheet has 313 tentative units, including
+162 singles. Seven groups were reserved explicitly for conflict,
+dependency or closely related behavior review. Remaining drafts were
+grouped by primary path and test file, then divided into groups of up
+to four. Matching files are a prompt to review common behavior. Keep
+independently debatable changes separable. Any combined patch needs a
+new review, tested examples and fresh approval. No approvals transfer.
