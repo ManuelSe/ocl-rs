@@ -568,6 +568,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- The [graph and identity fixture](graph-identity-gaps.md) reached 11 of
+  16 remaining entries in a separate JVM. The other five had no METHOD
+  counter. No supplemental hits were added to official totals.
 - The [bridge formula check](bridges.md#formula-counts-by-bridge-profile)
   agreed in all 5,168 occupied bins. The replay used the original 32
   profile captures and verified hydrogen balance on every record.

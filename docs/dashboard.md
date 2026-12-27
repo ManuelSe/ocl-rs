@@ -9,6 +9,7 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Graph and identity gaps](graph-identity-gaps.md) | 11 separate fixture hits, two generated enum methods and three abstract methods | Excluded from main run totals |
 | [Isotope-resolved bridge counts](bridges.md#formula-counts-by-bridge-profile) | 5,168 profile and composition combinations | Neutral single bonds only |
 | [Traversal maps](traversal-maps.md) | 1,612,848 ring and 287,934 odd-chain records | Synthetic absolute stereochemistry |
 | [Rigid geometry](docking-moves.md#independent-rigid-geometry-replay) | 1,835,008 distances and 131,072 signed triple products | One idealized ligand |

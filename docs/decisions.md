@@ -1226,3 +1226,7 @@ bridged graphs. Use a cycle polynomial independent of the partition
 implementation and verify the neutral hydrogen sum on each record.
 These exploratory checks run from the study documents on retained
 captures and do not change the gate or its acceptance thresholds.
+
+Record the package-level graph and identity fixture separately. A helper
+comparison with synthetic ranks, a generated enum method or a constructor
+call provides limited evidence. Keep the full API denominator intact.
