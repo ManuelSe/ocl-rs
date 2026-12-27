@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 434 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 444 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Scaffold partitions](scaffold-partition.md) | 1,722 site and order decisions | Homotopic exit assignment |
+| [Byte vectors](byte-vector.md) | 18 tests across byte pairs, streams and alternate JVM defaults | Mutable keys, text and score migration |
+| [Docking references](docking-reference.md) | Five regression and control cases plus three-axis frame checks | Symmetric matches and overlapping proposals |
 | [MMFF geometry](mmff-constraint-geometry.md) | Seven tests on flat regions, gradients and report columns | Very short distances and external report parsers |
 | [List valence](atom-list-valence.md) | Nine checks and separate comparisons on 4,340 queries and 552 SAR pairs | Legacy structural valence retained |
 | [Array conversion](array-text.md) | 17 tests and 81 joint row-width controls | Undocumented irregular row behavior |
@@ -182,11 +185,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 460 differences across
-434 focused regressions and twenty-six related methods. All 410 distinct paired
+time with proposed expectations. The pin produced 472 differences across
+444 focused regressions and twenty-eight related methods. All 419 distinct paired
 controls passed.
 
-The 1455 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1487 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -208,7 +211,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 283 groups with at least one measured entry. In 104 groups every public
+The [component analysis](scope.md#dependency-group-review) found 284 groups with at least one measured entry. In 105 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -225,22 +228,23 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 3664 of 13,582 public
-declarations, leaving 9,918 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 3742 of 13,582 public
+declarations, leaving 9,840 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 251
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 253
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [4,217 were entered](../reports/reach.json)
-(41.1%), 3664 were explicitly called (35.7%) and 3593 were both entered and explicitly called. 71 targets without a measured entry
+Of 10,268 public methods and constructors, [4,289 were entered](../reports/reach.json)
+(41.8%), 3742 were explicitly called (36.4%) and 3671 were both entered and explicitly called. 71 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | ArrayUtilsCalc | 309 / 646 | 145 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
@@ -263,7 +267,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1652 / 1911 | 1563 / 2043 |
+| ExtendedMolecule | 1652 / 1911 | 1564 / 2043 |
 | ExtendedMoleculeFunctions | 499 / 1004 | 366 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 754 / 1231 | 522 / 820 |
@@ -281,7 +285,7 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 419 / 435 | 359 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 787 / 899 | 612 / 822 |
+| SSSearcher | 787 / 899 | 613 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 514 / 820 | 487 / 814 |
@@ -343,13 +347,13 @@ is made from internal execution.
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
-| DockingEngine | 273 / 368 | 88 / 138 |
+| DockingEngine | 280 / 368 | 94 / 138 |
 | DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
 | DockingUtils | 76 / 96 | 22 / 38 |
 | LigandPose | 141 / 142 | 40 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 163 / 322 | 76 / 181 |
-| ChemPLP | 161 / 372 | 70 / 186 |
+| ChemPLP | 164 / 372 | 71 / 186 |
 | IdoScore | 49 / 53 | 14 / 16 |
 | ProbeScanning | 122 / 122 | 60 / 61 |
 | ProbeScanning$Probe | 10 / 10 | 0 / 0 |
@@ -489,6 +493,9 @@ is made from internal execution.
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
 | Transformer | 71 / 71 | 40 / 42 |
 | TransformerRule | 71 / 96 | 41 / 76 |
+| CoreBasedSARAnalyzer | 127 / 249 | 70 / 162 |
+| SARScaffold | 219 / 348 | 138 / 286 |
+| SARScaffoldGroup | 31 / 33 | 17 / 28 |
 | FileHelper | 11 / 81 | 4 / 44 |
 | GenericPolygon | 34 / 34 | 16 / 16 |
 | GenericRectangle | 34 / 34 | 22 / 22 |
@@ -503,6 +510,7 @@ is made from internal execution.
 | LittleEndianDataOutputStream | 55 / 55 | 2 / 2 |
 | SmoothingSplineInterpolator | 85 / 85 | 47 / 48 |
 | SortedList | 68 / 68 | 46 / 46 |
+| ByteVec | 312 / 314 | 120 / 120 |
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 742 / 754 | 253 / 257 |

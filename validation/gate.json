@@ -437,7 +437,17 @@
     "arraycalc-010",
     "arraycalc-011",
     "arraycalc-012",
-    "moledit-004"
+    "moledit-004",
+    "sar-001",
+    "bytevec-001",
+    "bytevec-002",
+    "bytevec-003",
+    "bytevec-004",
+    "bytevec-005",
+    "bytevec-006",
+    "docking-009",
+    "docking-010",
+    "docking-011"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

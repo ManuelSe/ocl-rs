@@ -100,6 +100,8 @@ def expected_outcomes(outstanding, revision=None):
             known[test] = failure
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    if "sar-001" in outstanding:
+        failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
         failures.update({"AtomListValenceTest.candidateCharge", "AtomListValenceTest.nextValence"})
     if "canonical-007" in outstanding:

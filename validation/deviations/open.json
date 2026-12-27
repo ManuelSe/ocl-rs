@@ -4358,5 +4358,105 @@
     "evidence": "docs/atom-list-valence.md",
     "observed": "The same N/O list with a single bond to fluorine gives 3 when drawn over C and 1 when drawn over O.",
     "expected": "Two valences are left for nitrogen and one for oxygen. The greater value, 2, should be returned."
+  },
+  {
+    "id": "sar-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScaffoldPartitionTest.externalPiBonds",
+    "control": "ScaffoldPartitionTest.singleBonds",
+    "evidence": "docs/scaffold-partition.md",
+    "observed": "Formamide entered as NC=O and O=CN is assigned to two scaffolds. Conversely NC=O and CN=O are grouped together.",
+    "expected": "Formamide is unchanged by reordering. For the N–C core, a double bond leaving carbon should be distinguished from one leaving nitrogen."
+  },
+  {
+    "id": "bytevec-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.signedBits",
+    "control": "ByteVectorTest.bitControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "A byte with only its top bit set is counted as 25 bits. Bitwise Tanimoto can therefore put extra weight on the highest bit.",
+    "expected": "Only the eight positions in each byte should contribute to the population, intersection and union."
+  },
+  {
+    "id": "bytevec-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.signedDisplay",
+    "control": "ByteVectorTest.displayControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "A negative byte takes 32 positions in both binary strings. Positive bytes take eight.",
+    "expected": "The binary representation should have a fixed eight positions per byte."
+  },
+  {
+    "id": "bytevec-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.equalKeys",
+    "control": "ByteVectorTest.valueControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "Vectors with identical bytes may compare unequal after indexed updates, appending text, construction by size or int array, or edits through a returned array.",
+    "expected": "Equal content should compare equal and have the same hash regardless of construction history."
+  },
+  {
+    "id": "bytevec-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.foreignEquality",
+    "control": "ByteVectorTest.equalityControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "Comparing a ByteVec with null throws NullPointerException. A foreign type triggers ClassCastException.",
+    "expected": "These comparisons should return false under the Java equality contract."
+  },
+  {
+    "id": "bytevec-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.textRoundTrip",
+    "control": "ByteVectorTest.asciiControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "UTF-8 bytes are converted to individual characters. The input text changes, and default charsets with limited repertoires can lose characters before decoding.",
+    "expected": "Text passed to the constructor and append should be recoverable through toStringString."
+  },
+  {
+    "id": "bytevec-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteVectorTest.seededRange",
+    "control": "ByteVectorTest.randomControl",
+    "evidence": "docs/byte-vector.md",
+    "observed": "With seed 0 the interval from 2 to 6 produces 10. A span of 255 is treated as a negative bound.",
+    "expected": "A draw should be at least the minimum and below the maximum. Every nonempty interval between signed byte bounds should be supported."
+  },
+  {
+    "id": "docking-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockingReferenceTest.suppliedReference",
+    "control": "DockingReferenceTest.sameReference",
+    "evidence": "docs/docking-reference.md",
+    "observed": "The same pose and score are returned when the MCS reference is moved by 2 Å.",
+    "expected": "The alignment should follow the supplied pose while the binding site stays fixed."
+  },
+  {
+    "id": "docking-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockingReferenceTest.candidateBonds",
+    "control": "DockingReferenceTest.fullCore",
+    "evidence": "docs/docking-reference.md",
+    "observed": "Bond 2 is selected as a constraint for ethane when butane is used as the reference. Ethane has only bond 0.",
+    "expected": "Only bonds from the matched substructure in the candidate should be constrained."
+  },
+  {
+    "id": "docking-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockingReferenceTest.disjointBonds",
+    "control": "DockingReferenceTest.sameReference",
+    "evidence": "docs/docking-reference.md",
+    "observed": "An IndexOutOfBoundsException is thrown for a C–O chain docked against a butane MCS reference.",
+    "expected": "A DockingFailedException should be returned to the caller for this failed alignment."
   }
 ]

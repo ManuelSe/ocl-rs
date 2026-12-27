@@ -27,10 +27,12 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Twenty-six additional methods exercise consequences of the same findings.
+Twenty-eight additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
+| ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
 | AtomListValenceTest.nextValence | Select the next allowed valence for higher coordination |
 | MixedAxisIdentityTest.mixedAllene | An allene and an axis must be inverted together |
@@ -95,14 +97,15 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1455 JUnit methods, the following release check
-requires 361 specific failures among 1454 portable methods. Four are
+For the test revision with 1487 JUnit methods, the following release check
+requires 373 specific failures among 1486 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
 Repeated racemization adds one failure for racemate-001.
 Six further cases exercise canonical-007.
 Two further cases exercise moledit-004.
+Two further cases exercise sar-001.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -285,7 +288,12 @@ rejects the comparison.
     --outstanding arraycalc-007 --outstanding arraycalc-008 \
     --outstanding arraycalc-009 --outstanding arraycalc-010 \
     --outstanding arraycalc-011 --outstanding arraycalc-012 \
-    --outstanding moledit-004 --outstanding srsearch-004
+    --outstanding moledit-004 --outstanding sar-001 \
+    --outstanding bytevec-001 --outstanding bytevec-002 \
+    --outstanding bytevec-003 --outstanding bytevec-004 \
+    --outstanding bytevec-005 --outstanding bytevec-006 \
+    --outstanding docking-009 --outstanding docking-010 \
+    --outstanding docking-011 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

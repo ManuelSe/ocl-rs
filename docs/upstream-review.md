@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [434 characterizations](../validation/deviations/open.json) remain
+All [444 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -447,6 +447,16 @@ be reviewed when its result changes.
 | arraycalc-011 | An extra null is added when the second list has fewer elements than the first. Each list should be converted to an array of the same length. | [Controls](array-text.md) · local review |
 | arraycalc-012 | For a nonempty list and a width of zero, newlines are appended until memory is exhausted. Invalid widths should be rejected before formatting starts. | [Controls](array-text.md) · local review |
 | moledit-004 | The same N/O list with a single bond to fluorine gives 3 when drawn over C and 1 when drawn over O. Two valences are left for nitrogen and one for oxygen. The greater value, 2, should be returned. | [Controls](atom-list-valence.md) · local review |
+| sar-001 | Formamide entered as NC=O and O=CN is assigned to two scaffolds. Conversely NC=O and CN=O are grouped together. Formamide is unchanged by reordering. For the N–C core, a double bond leaving carbon should be distinguished from one leaving nitrogen. | [Controls](scaffold-partition.md) · local review |
+| bytevec-001 | A byte with only its top bit set is counted as 25 bits. Bitwise Tanimoto can therefore put extra weight on the highest bit. Only the eight positions in each byte should contribute to the population, intersection and union. | [Controls](byte-vector.md) · local review |
+| bytevec-002 | A negative byte takes 32 positions in both binary strings. Positive bytes take eight. The binary representation should have a fixed eight positions per byte. | [Controls](byte-vector.md) · local review |
+| bytevec-003 | Vectors with identical bytes may compare unequal after indexed updates, appending text, construction by size or int array, or edits through a returned array. Equal content should compare equal and have the same hash regardless of construction history. | [Controls](byte-vector.md) · local review |
+| bytevec-004 | Comparing a ByteVec with null throws NullPointerException. A foreign type triggers ClassCastException. These comparisons should return false under the Java equality contract. | [Controls](byte-vector.md) · local review |
+| bytevec-005 | UTF-8 bytes are converted to individual characters. The input text changes, and default charsets with limited repertoires can lose characters before decoding. Text passed to the constructor and append should be recoverable through toStringString. | [Controls](byte-vector.md) · local review |
+| bytevec-006 | With seed 0 the interval from 2 to 6 produces 10. A span of 255 is treated as a negative bound. A draw should be at least the minimum and below the maximum. Every nonempty interval between signed byte bounds should be supported. | [Controls](byte-vector.md) · local review |
+| docking-009 | The same pose and score are returned when the MCS reference is moved by 2 Å. The alignment should follow the supplied pose while the binding site stays fixed. | [Controls](docking-reference.md) · local review |
+| docking-010 | Bond 2 is selected as a constraint for ethane when butane is used as the reference. Ethane has only bond 0. Only bonds from the matched substructure in the candidate should be constrained. | [Controls](docking-reference.md) · local review |
+| docking-011 | An IndexOutOfBoundsException is thrown for a C–O chain docked against a butane MCS reference. A DockingFailedException should be returned to the caller for this failed alignment. | [Controls](docking-reference.md) · local review |
 
 ## Documentation only
 

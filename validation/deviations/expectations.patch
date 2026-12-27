@@ -2705,3 +2705,36 @@
 
    private static StereoMolecule parse(String smiles) {
      SmilesParser p = new SmilesParser();
+--- a/ScaffoldPartitionTest.java
++++ b/ScaffoldPartitionTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ScaffoldPartitionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule parse(String s) {
+     SmilesParser p = new SmilesParser();
+--- a/ByteVectorTest.java
++++ b/ByteVectorTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class ByteVectorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static ByteVec vector(int... values) {
+--- a/DockingReferenceTest.java
++++ b/DockingReferenceTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DockingReferenceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule shell() {
+     StereoMolecule r = new StereoMolecule();

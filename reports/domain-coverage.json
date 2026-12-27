@@ -310,7 +310,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1563,
+        1564,
         2043
       ],
       "LINE": [
@@ -558,7 +558,7 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        612,
+        613,
         822
       ],
       "LINE": [
@@ -1414,11 +1414,11 @@
     },
     "com.actelion.research.chem.docking.DockingEngine": {
       "BRANCH": [
-        88,
+        94,
         138
       ],
       "LINE": [
-        273,
+        280,
         368
       ],
       "METHOD": [
@@ -1498,11 +1498,11 @@
     },
     "com.actelion.research.chem.docking.scoring.ChemPLP": {
       "BRANCH": [
-        70,
+        71,
         186
       ],
       "LINE": [
-        161,
+        164,
         372
       ],
       "METHOD": [
@@ -3404,6 +3404,48 @@
         14
       ]
     },
+    "com.actelion.research.chem.sar.CoreBasedSARAnalyzer": {
+      "BRANCH": [
+        70,
+        162
+      ],
+      "LINE": [
+        127,
+        249
+      ],
+      "METHOD": [
+        12,
+        13
+      ]
+    },
+    "com.actelion.research.chem.sar.SARScaffold": {
+      "BRANCH": [
+        138,
+        286
+      ],
+      "LINE": [
+        219,
+        348
+      ],
+      "METHOD": [
+        22,
+        25
+      ]
+    },
+    "com.actelion.research.chem.sar.SARScaffoldGroup": {
+      "BRANCH": [
+        17,
+        28
+      ],
+      "LINE": [
+        31,
+        33
+      ],
+      "METHOD": [
+        9,
+        9
+      ]
+    },
     "com.actelion.research.gui.FileHelper": {
       "BRANCH": [
         4,
@@ -3598,6 +3640,20 @@
       "METHOD": [
         16,
         16
+      ]
+    },
+    "com.actelion.research.util.datamodel.ByteVec": {
+      "BRANCH": [
+        120,
+        120
+      ],
+      "LINE": [
+        312,
+        314
+      ],
+      "METHOD": [
+        63,
+        63
       ]
     },
     "com.actelion.research.util.datamodel.DoubleArray": {

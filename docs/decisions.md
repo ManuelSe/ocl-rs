@@ -981,3 +981,17 @@ For irregular Java arrays, use the supplied length of each row as the
 independent expectation. Preserve rectangular behavior and expose
 the risk to callers that expect padding. Test invalid line widths
 with a bounded list that detects lack of progress.
+
+### Generated conformer order and docking comparisons
+
+Check restraints against the generated conformer. The input and
+generated atom order can differ after largest-fragment selection and
+canonicalization. Preserve the existing MCS argument order while
+changing how constraints are mapped. Report sensitivity to fragment
+order separately.
+
+Run DockingReferenceTest with the existing ray-loop group in the
+challenge runner. The negative receptor image catches array bounds
+exceptions for out-of-grid ray samples. Forcing full stack traces
+for those expected exceptions caused a timeout. The failure checks
+use ordinary JUnit assertion traces in this group.

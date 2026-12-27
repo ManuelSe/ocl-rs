@@ -56,7 +56,8 @@ def execute(library):
         # In the other tests a full exception trace identifies the failure site.
         rays = {
             name for name in names
-            if name.startswith("DockingEngineTest.") or name == "ShapeTest.carbonCageVersusRemoteCage"
+            if name.startswith(("DockingEngineTest.", "DockingReferenceTest."))
+            or name == "ShapeTest.carbonCageVersusRemoteCage"
         }
         outcomes = {}
         for group, flags in ((names - rays, ["-XX:-OmitStackTraceInFastThrow"]), (rays, [])):
