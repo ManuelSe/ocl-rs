@@ -1,14 +1,18 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 517 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 531 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Mutator](mutator.md) and [stereo](mutator-stereo.md) | 36 tests, 16 flags and 360 ring-deletion products | Axial and enhanced stereochemistry |
+| [Scaffold selection](scaffold-selection.md) | All seven public operations and 396 mutation lists | Macrocycle mutation policy |
+| [Substructure tree walk](tree-walk.md) | 1,008 path searches and 28,694 connected graph traversals | Exception compatibility for disconnected fragments |
+| [MMFF torsion variants](mmff-torsion-variants.md) | All 53 changed keys on 70 paths in 45 molecules | Transfer to other environments |
 | [Reaction mapping](reaction-mapping.md) | 13 tests covering scoring, vetoes, isotopes, rules and search limits | Chemical provenance of individual atoms |
 | [Graph assignments](graph-assignments.md) and [ring inversion](inversion-rings.md) | 288 false equalities and 432 chirality labels corrected in isolated comparisons | Broader ring systems and import policy |
 | [WMF depiction](wmf-export.md) | 31 tests and 39,200 raster comparisons | Native Windows playback and clipboard integration |
 | [Flexophore matching](flex-matching.md) | 24 tests for point matching, cache lifetime and alignment | Partial matches with zero extent |
-| [Absolute ring parity](stereo-rings.md) | 242,736 inputs, 17,820 stereochemical classes | Molecule-level chirality on mirror-invariant rings |
+| [Absolute ring parity](stereo-rings.md) | 1,612,848 inputs, 103,476 stereochemical classes | Molecule-level chirality on mirror-invariant rings |
 | [MMFF stretch-bend](mmff-stretch-bend.md) | 139 molecules and 277 explicit parameter rows | Five rows without positive witnesses |
 | [Structure selections](structure-selection.md) | Spatial cuts and rigid receptor extraction | Charge normalization and atom properties |
 | [Flexophore visualization](visual-codec.md) | 240 spatial isotope cases and isolated ions | Prior shifted mappings and hydrogen remapping |
@@ -204,11 +208,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 564 differences across
-517 focused regressions and forty-seven related methods. All 480 distinct paired
+time with proposed expectations. The pin produced 587 differences across
+531 focused regressions and fifty-six related methods. All 492 distinct paired
 controls passed.
 
-The 1712 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1774 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -230,7 +234,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 315 groups with at least one measured entry. In 107 groups every public
+The [component analysis](scope.md#dependency-group-review) found 319 groups with at least one measured entry. In 108 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -247,22 +251,23 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4362 of 13,582 public
-declarations, leaving 9,220 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4391 of 13,582 public
+declarations, leaving 9,191 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 270
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 274
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,041 were entered](../reports/reach.json)
-(49.1%), 4362 were explicitly called (42.5%) and 4268 were both entered and explicitly called. 94 targets without a measured entry
+Of 10,268 public methods and constructors, [5,090 were entered](../reports/reach.json)
+(49.6%), 4391 were explicitly called (42.8%) and 4297 were both entered and explicitly called. 94 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | ArrayUtilsCalc | 309 / 646 | 145 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
@@ -286,9 +291,9 @@ is made from internal execution.
 | AbstractDepictor | 862 / 1551 | 492 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
-| AtomTypeCalculator | 198 / 232 | 153 / 229 |
+| AtomTypeCalculator | 199 / 232 | 154 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2150 / 2388 | 1899 / 2220 |
+| Canonizer | 2170 / 2388 | 1921 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -298,7 +303,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1655 / 1911 | 1571 / 2043 |
+| ExtendedMolecule | 1673 / 1911 | 1587 / 2043 |
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
@@ -306,19 +311,22 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1492 / 1667 | 1124 / 1417 |
+| Molecule | 1493 / 1667 | 1125 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 183 / 291 |
 | MolfileParser | 541 / 793 | 315 / 586 |
 | MolfileV3Creator | 227 / 315 | 161 / 259 |
+| Mutation | 54 / 54 | 18 / 19 |
+| Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
-| RingCollection | 420 / 435 | 360 / 400 |
+| RingCollection | 420 / 435 | 361 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
 | SSSearcher | 788 / 899 | 614 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
+| ScaffoldHelper | 120 / 121 | 91 / 94 |
 | SmilesParser | 517 / 820 | 488 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
@@ -424,12 +432,12 @@ is made from internal execution.
 | Def | 3 / 3 | 0 / 0 |
 | Dfsb | 16 / 16 | 6 / 6 |
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
-| Torsion | 120 / 139 | 102 / 175 |
+| Torsion | 121 / 139 | 105 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
 | Angle | 40 / 40 | 43 / 45 |
-| Atom | 640 / 668 | 768 / 911 |
+| Atom | 641 / 668 | 769 / 911 |
 | Charge | 133 / 134 | 109 / 121 |
-| Torsion | 37 / 37 | 34 / 40 |
+| Torsion | 37 / 37 | 37 / 40 |
 | BitSetTree | 68 / 153 | 36 / 56 |
 | BitSetTree$BitSetWithRow | 4 / 4 | 0 / 0 |
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
@@ -469,6 +477,7 @@ is made from internal execution.
 | ExhaustiveFragmentGeneratorBonds | 100 / 124 | 36 / 48 |
 | ListWithIntVec | 83 / 83 | 22 / 22 |
 | MCS | 254 / 269 | 120 / 134 |
+| SubStructSearchExhaustiveTreeWalker | 220 / 220 | 99 / 102 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
 | MMPReader | 138 / 925 | 71 / 522 |
 | MMPUniqueFragments | 19 / 71 | 6 / 28 |

@@ -5188,5 +5188,145 @@
     "evidence": "docs/inversion-rings.md",
     "observed": "The mirror image has the same IDCode, yet both structures are labelled this enantiomer.",
     "expected": "The mirror image is superimposable by a half-turn. The structure is meso."
+  },
+  {
+    "id": "scaffold-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScaffoldSelectionTest.largeRings",
+    "control": "ScaffoldSelectionTest.mixedSizes",
+    "evidence": "docs/scaffold-selection.md",
+    "observed": "For cyclooctane, null is returned by both scaffold searches. The same eight-membered ring is retained in the Murcko scaffold if a separate three-membered ring is added to the input.",
+    "expected": "Cyclooctane should be retained as its own scaffold and central ring system."
+  },
+  {
+    "id": "scaffold-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScaffoldSelectionTest.ordinaryHydrogen",
+    "control": "ScaffoldSelectionTest.hydrogenControl",
+    "evidence": "docs/scaffold-selection.md",
+    "observed": "With one explicit hydrogen on cyclopropane, a fourth carbon is produced during in-place skeleton conversion. An ArrayIndexOutOfBoundsException can also be thrown by the central ring search.",
+    "expected": "Both operations should return the three ring atoms as in the implicit hydrogen case."
+  },
+  {
+    "id": "mutator-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.nullList",
+    "control": "MutatorTest.resourceWeights",
+    "evidence": "docs/mutator.md",
+    "observed": "The AtomTypeList overload throws NullPointerException before any mutations can be generated.",
+    "expected": "Both overloads should allow a missing table. The same unweighted choices should be generated."
+  },
+  {
+    "id": "mutator-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.swap",
+    "control": "MutatorTest.swapFilters",
+    "evidence": "docs/mutator.md",
+    "observed": "For a substituted pyridine the methyl and chlorine groups remain at their original sites. The bias callback is shown the exchanged structure.",
+    "expected": "The two scaffold attachments should be exchanged as proposed. Existing configurations should be retained."
+  },
+  {
+    "id": "mutator-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.ringPositions",
+    "control": "MutatorTest.reversibleRings",
+    "evidence": "docs/mutator.md",
+    "observed": "In 2-methyltetrahydrofuran the methyl attachment becomes a double bond. In N-methylpyrrolidine a positively charged nitrogen can be produced.",
+    "expected": "The side chain should remain singly bonded. The two double bonds belong in the ring away from the heteroatom."
+  },
+  {
+    "id": "mutator-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.hydrogenMask",
+    "control": "MutatorTest.implicitAndIsotopeSubstituents",
+    "evidence": "docs/mutator.md",
+    "observed": "The mask has seven slots for toluene with an ordinary hydrogen stored as its eighth atom. The eighth slot is accessed during traversal or deletion.",
+    "expected": "The methyl group should be removed and the six ring atoms should remain."
+  },
+  {
+    "id": "mutator-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.deletionBias",
+    "control": "MutatorTest.biasControls",
+    "evidence": "docs/mutator.md",
+    "observed": "After a terminal deletion in ethanol the provider is given CO.C or CC.O. Three atoms are counted for a two-atom product.",
+    "expected": "Only atoms retained in the proposed product should be counted."
+  },
+  {
+    "id": "mutator-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.uniformFrequencies",
+    "control": "MutatorTest.reversibleRings",
+    "evidence": "docs/mutator.md",
+    "observed": "A common weight of 2 gives an aromatic closure score near 4. For a five-membered closure, atom zero can be counted twice.",
+    "expected": "Equal product and starting frequencies should cancel. Each ring position should contribute once."
+  },
+  {
+    "id": "mutator-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorTest.neighborWeights",
+    "control": "MutatorTest.toggleProducts",
+    "evidence": "docs/mutator.md",
+    "observed": "With just the sulfonamide nitrogen weighted eightfold, both directions have a score of 10. The reported oxygen index is also the central atom index.",
+    "expected": "The nitrogen should contribute to the score alongside the central atom and its carbon neighbor. The reported oxygen should be an oxo group."
+  },
+  {
+    "id": "mutator-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MutatorStereoTest.lostCenters",
+    "control": "MutatorStereoTest.assignedCenters",
+    "evidence": "docs/mutator-stereo.md",
+    "observed": "Both former centers are flagged after deletion. The first validate() fails, but a second check after invalidating just the stereo helpers succeeds.",
+    "expected": "The monosubstituted cyclopentane has equivalent paths around the ring. No tetrahedral configuration is needed."
+  },
+  {
+    "id": "treewalk-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeWalkTest.rejectedSearch",
+    "control": "TreeWalkTest.capacity",
+    "evidence": "docs/tree-walk.md",
+    "observed": "After a successful search, a larger query or a smaller molecule can produce a zero count while matches and the capacity flag still describe the previous search.",
+    "expected": "A zero count should be accompanied by an empty current list and a clear capacity flag."
+  },
+  {
+    "id": "treewalk-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeWalkTest.matchedRoots",
+    "control": "TreeWalkTest.separatedControl",
+    "evidence": "docs/tree-walk.md",
+    "observed": "Two ethane matches are reported in propane despite the shared middle carbon. The walker is configured for non-overlapping matches.",
+    "expected": "Each atom should be used in at most one result. No maximum packing is required."
+  },
+  {
+    "id": "treewalk-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeWalkTest.emptyFragment",
+    "control": "TreeWalkTest.emptyTarget",
+    "evidence": "docs/tree-walk.md",
+    "observed": "An empty query throws an array index exception with both empty and nonempty targets.",
+    "expected": "An empty query should return no matches, in line with SSSearcher."
+  },
+  {
+    "id": "treewalk-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeWalkTest.disconnectedQuery",
+    "control": "TreeWalkTest.separatedControl",
+    "evidence": "docs/tree-walk.md",
+    "observed": "When a disconnected fragment passes the size checks, only one component is visited. Ring closure processing then reads an unassigned index.",
+    "expected": "The single-tree limitation should be documented and reported explicitly. Returning zero could hide a real match."
   }
 ]

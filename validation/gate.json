@@ -520,7 +520,21 @@
     "mapper-005",
     "mapper-006",
     "flexmatch-010",
-    "chirality-004"
+    "chirality-004",
+    "scaffold-001",
+    "scaffold-002",
+    "mutator-001",
+    "mutator-002",
+    "mutator-003",
+    "mutator-004",
+    "mutator-005",
+    "mutator-006",
+    "mutator-007",
+    "mutator-008",
+    "treewalk-001",
+    "treewalk-002",
+    "treewalk-003",
+    "treewalk-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

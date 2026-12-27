@@ -2946,3 +2946,47 @@
    private static final int MESO = cChiralityMeso + 1;
    private static final int[] ABC = {9, 17, 35};
    private static final int INVERTED = 0b111000;
+--- a/ScaffoldSelectionTest.java
++++ b/ScaffoldSelectionTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ScaffoldSelectionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String s) {
+     var m=new SmilesParser(SmilesParser.MODE_MAKE_HYDROGEN_EXPLICIT).parseMolecule(s);
+--- a/MutatorTest.java
++++ b/MutatorTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class MutatorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int MODE = AtomTypeCalculator.cPropertiesForMutator;
+
+   private static StereoMolecule mol(String input) {
+--- a/MutatorStereoTest.java
++++ b/MutatorStereoTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MutatorStereoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule parse(String smiles) {
+     SmilesParser p = new SmilesParser();
+--- a/TreeWalkTest.java
++++ b/TreeWalkTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class TreeWalkTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Small labelled graphs. Zero in the edge matrix means no required bond.
+   private record Graph(String labels, int[][] edges) {

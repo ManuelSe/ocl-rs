@@ -103,6 +103,33 @@ class CandidateComparison(unittest.TestCase):
                 "InversionRingTest.inversionPairs",
                 "InversionRingTest.v2000ChiralFlag",
             }),
+            ("mutator-002", {
+                "MutatorTest.swap",
+                "MutatorTest.swapStereo",
+            }),
+            ("mutator-003", {
+                "MutatorTest.ringPositions",
+                "MutatorTest.pyrrolidine",
+                "MutatorTest.heterocycleOrder",
+            }),
+            ("mutator-005", {
+                "MutatorTest.deletionBias",
+                "MutatorTest.groupBias",
+                "MutatorTest.oxygenBias",
+            }),
+            ("mutator-006", {
+                "MutatorTest.uniformFrequencies",
+                "MutatorTest.fiveAtomClosure",
+                "MutatorTest.substitutedRingWeights",
+            }),
+            ("mutator-007", {
+                "MutatorTest.neighborWeights",
+                "MutatorTest.oxygenIndices",
+            }),
+            ("mutator-008", {
+                "MutatorStereoTest.lostCenters",
+                "MutatorStereoTest.alkeneConfiguration",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

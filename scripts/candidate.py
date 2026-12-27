@@ -155,6 +155,33 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "InversionRingTest.v2000ChiralFlag",
         })
+    if "mutator-002" in outstanding:
+        failures.update({
+            "MutatorTest.swapStereo",
+        })
+    if "mutator-003" in outstanding:
+        failures.update({
+            "MutatorTest.pyrrolidine",
+            "MutatorTest.heterocycleOrder",
+        })
+    if "mutator-005" in outstanding:
+        failures.update({
+            "MutatorTest.groupBias",
+            "MutatorTest.oxygenBias",
+        })
+    if "mutator-006" in outstanding:
+        failures.update({
+            "MutatorTest.fiveAtomClosure",
+            "MutatorTest.substitutedRingWeights",
+        })
+    if "mutator-007" in outstanding:
+        failures.update({
+            "MutatorTest.oxygenIndices",
+        })
+    if "mutator-008" in outstanding:
+        failures.update({
+            "MutatorStereoTest.alkeneConfiguration",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

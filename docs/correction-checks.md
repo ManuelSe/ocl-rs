@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Forty-seven additional methods exercise consequences of the same findings.
+Fifty-six additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -50,6 +50,15 @@ Forty-seven additional methods exercise consequences of the same findings.
 | WMFExportTest.horizontalMirror | Reflect landscape images without crossing rows |
 | WMFExportTest.verticalCrops | Choose the same source rows with and without background color |
 | InversionRingTest.v2000ChiralFlag | Use absolute groups for meso rings when reading V2000 racemate flags |
+| MutatorTest.swapStereo | Preserve stereo across swapped attachments |
+| MutatorTest.pyrrolidine | Place nitrogen correctly in a five-membered ring |
+| MutatorTest.heterocycleOrder | Check the order of heterocycle positions |
+| MutatorTest.groupBias | Apply bias to group deletion |
+| MutatorTest.oxygenBias | Check deletion bias for oxygen |
+| MutatorTest.fiveAtomClosure | Check five-atom closure probabilities |
+| MutatorTest.substitutedRingWeights | Check substituted ring frequencies |
+| MutatorTest.oxygenIndices | Use the corresponding oxygen indices |
+| MutatorStereoTest.alkeneConfiguration | Refresh diagnostics after an alkene edit |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -116,8 +125,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1712 JUnit methods, the following release check
-requires 465 specific failures among 1711 portable methods. Four are
+For the test revision with 1774 JUnit methods, the following release check
+requires 488 specific failures among 1773 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -137,6 +146,12 @@ For wmf-003, 2 additional checks are required.
 For wmf-004, 1 additional check is required.
 For wmf-005, 2 additional checks are required.
 For chirality-004, 1 additional check is required.
+For mutator-002, 1 additional check is required.
+For mutator-003, 2 additional checks are required.
+For mutator-005, 2 additional checks are required.
+For mutator-006, 2 additional checks are required.
+For mutator-007, 1 additional check is required.
+For mutator-008, 1 additional check is required.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -361,6 +376,13 @@ rejects the comparison.
     --outstanding mapper-003 --outstanding mapper-004 \
     --outstanding mapper-005 --outstanding mapper-006 \
     --outstanding flexmatch-010 --outstanding chirality-004 \
+    --outstanding scaffold-001 --outstanding scaffold-002 \
+    --outstanding mutator-001 --outstanding mutator-002 \
+    --outstanding mutator-003 --outstanding mutator-004 \
+    --outstanding mutator-005 --outstanding mutator-006 \
+    --outstanding mutator-007 --outstanding mutator-008 \
+    --outstanding treewalk-001 --outstanding treewalk-002 \
+    --outstanding treewalk-003 --outstanding treewalk-004 \
     --outstanding srsearch-004
 ```
 

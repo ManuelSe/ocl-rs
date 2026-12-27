@@ -212,11 +212,11 @@
     },
     "com.actelion.research.chem.AtomTypeCalculator": {
       "BRANCH": [
-        153,
+        154,
         229
       ],
       "LINE": [
-        198,
+        199,
         232
       ],
       "METHOD": [
@@ -240,11 +240,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1899,
+        1921,
         2220
       ],
       "LINE": [
-        2150,
+        2170,
         2388
       ],
       "METHOD": [
@@ -380,15 +380,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1571,
+        1587,
         2043
       ],
       "LINE": [
-        1655,
+        1673,
         1911
       ],
       "METHOD": [
-        139,
+        140,
         142
       ]
     },
@@ -488,11 +488,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1124,
+        1125,
         1417
       ],
       "LINE": [
-        1492,
+        1493,
         1667
       ],
       "METHOD": [
@@ -584,6 +584,34 @@
         14
       ]
     },
+    "com.actelion.research.chem.Mutation": {
+      "BRANCH": [
+        18,
+        19
+      ],
+      "LINE": [
+        54,
+        54
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.Mutator": {
+      "BRANCH": [
+        638,
+        861
+      ],
+      "LINE": [
+        832,
+        956
+      ],
+      "METHOD": [
+        39,
+        40
+      ]
+    },
     "com.actelion.research.chem.NamedSubstituents": {
       "BRANCH": [
         27,
@@ -600,7 +628,7 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        360,
+        361,
         400
       ],
       "LINE": [
@@ -666,6 +694,20 @@
       "METHOD": [
         19,
         23
+      ]
+    },
+    "com.actelion.research.chem.ScaffoldHelper": {
+      "BRANCH": [
+        91,
+        94
+      ],
+      "LINE": [
+        120,
+        121
+      ],
+      "METHOD": [
+        9,
+        10
       ]
     },
     "com.actelion.research.chem.SmilesParser": {
@@ -2108,11 +2150,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.table.Torsion": {
       "BRANCH": [
-        102,
+        105,
         175
       ],
       "LINE": [
-        120,
+        121,
         139
       ],
       "METHOD": [
@@ -2146,11 +2188,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        768,
+        769,
         911
       ],
       "LINE": [
-        640,
+        641,
         668
       ],
       "METHOD": [
@@ -2174,7 +2216,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Torsion": {
       "BRANCH": [
-        34,
+        37,
         40
       ],
       "LINE": [
@@ -2722,6 +2764,20 @@
       "METHOD": [
         23,
         24
+      ]
+    },
+    "com.actelion.research.chem.mcs.SubStructSearchExhaustiveTreeWalker": {
+      "BRANCH": [
+        99,
+        102
+      ],
+      "LINE": [
+        220,
+        220
+      ],
+      "METHOD": [
+        18,
+        18
       ]
     },
     "com.actelion.research.chem.mmp.MMPFragmenter": {

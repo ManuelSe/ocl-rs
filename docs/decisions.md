@@ -1078,3 +1078,17 @@ Restrict the proposed inversion check to isolated saturated rings with
 paired ranks. Absolute IDs survived the sweep. A V2000 drawing with
 chiral flag zero can change identity when the corrected meso label
 affects interpretation of stereo groups. Include this in review.
+
+### 2026-12-27 · Mutation scope, traversal and parameter coverage
+
+Keep the large-ring guard local to mutation generation. Removing it
+there exposed an explicit-hydrogen failure even though standalone scaffold
+selection can handle larger rings. Preserve mutation proposal order and
+weights as controls. Check stale stereo diagnostics against a fresh
+helper calculation and compare identity separately.
+
+Expose disconnected-query behavior in the tree walk review because
+callers could observe a different exception. Check each MMFF variant
+change against a molecular witness and the energy and gradient harmonics.
+An abstract callback with no bytecode has no JaCoCo line counter.
+Retain its API mapping and exercise it through the concrete caller.

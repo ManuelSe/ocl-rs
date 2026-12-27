@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [517 characterizations](../validation/deviations/open.json) remain
+All [531 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -530,6 +530,20 @@ be reviewed when its result changes.
 | mapper-006 | With setMaximumRuleTries(1), no rule is applied even when the first matching rule improves the mapping. One actual application should be allowed. Unmatched rules should not use up the limit. | [Controls](reaction-mapping.md) · local review |
 | flexmatch-010 | When the base point differs only at the highest matched query index, the two assignments compare equal even though their hash codes can differ. Every assigned pair should be compared. Insertion order and similarity score should remain irrelevant. | [Controls](graph-assignments.md) · local review |
 | chirality-004 | The mirror image has the same IDCode, yet both structures are labelled this enantiomer. The mirror image is superimposable by a half-turn. The structure is meso. | [Controls](inversion-rings.md) · local review |
+| scaffold-001 | For cyclooctane, null is returned by both scaffold searches. The same eight-membered ring is retained in the Murcko scaffold if a separate three-membered ring is added to the input. Cyclooctane should be retained as its own scaffold and central ring system. | [Controls](scaffold-selection.md) · local review |
+| scaffold-002 | With one explicit hydrogen on cyclopropane, a fourth carbon is produced during in-place skeleton conversion. An ArrayIndexOutOfBoundsException can also be thrown by the central ring search. Both operations should return the three ring atoms as in the implicit hydrogen case. | [Controls](scaffold-selection.md) · local review |
+| mutator-001 | The AtomTypeList overload throws NullPointerException before any mutations can be generated. Both overloads should allow a missing table. The same unweighted choices should be generated. | [Controls](mutator.md) · local review |
+| mutator-002 | For a substituted pyridine the methyl and chlorine groups remain at their original sites. The bias callback is shown the exchanged structure. The two scaffold attachments should be exchanged as proposed. Existing configurations should be retained. | [Controls](mutator.md) · local review |
+| mutator-003 | In 2-methyltetrahydrofuran the methyl attachment becomes a double bond. In N-methylpyrrolidine a positively charged nitrogen can be produced. The side chain should remain singly bonded. The two double bonds belong in the ring away from the heteroatom. | [Controls](mutator.md) · local review |
+| mutator-004 | The mask has seven slots for toluene with an ordinary hydrogen stored as its eighth atom. The eighth slot is accessed during traversal or deletion. The methyl group should be removed and the six ring atoms should remain. | [Controls](mutator.md) · local review |
+| mutator-005 | After a terminal deletion in ethanol the provider is given CO.C or CC.O. Three atoms are counted for a two-atom product. Only atoms retained in the proposed product should be counted. | [Controls](mutator.md) · local review |
+| mutator-006 | A common weight of 2 gives an aromatic closure score near 4. For a five-membered closure, atom zero can be counted twice. Equal product and starting frequencies should cancel. Each ring position should contribute once. | [Controls](mutator.md) · local review |
+| mutator-007 | With just the sulfonamide nitrogen weighted eightfold, both directions have a score of 10. The reported oxygen index is also the central atom index. The nitrogen should contribute to the score alongside the central atom and its carbon neighbor. The reported oxygen should be an oxo group. | [Controls](mutator.md) · local review |
+| mutator-008 | Both former centers are flagged after deletion. The first validate() fails, but a second check after invalidating just the stereo helpers succeeds. The monosubstituted cyclopentane has equivalent paths around the ring. No tetrahedral configuration is needed. | [Controls](mutator-stereo.md) · local review |
+| treewalk-001 | After a successful search, a larger query or a smaller molecule can produce a zero count while matches and the capacity flag still describe the previous search. A zero count should be accompanied by an empty current list and a clear capacity flag. | [Controls](tree-walk.md) · local review |
+| treewalk-002 | Two ethane matches are reported in propane despite the shared middle carbon. The walker is configured for non-overlapping matches. Each atom should be used in at most one result. No maximum packing is required. | [Controls](tree-walk.md) · local review |
+| treewalk-003 | An empty query throws an array index exception with both empty and nonempty targets. An empty query should return no matches, in line with SSSearcher. | [Controls](tree-walk.md) · local review |
+| treewalk-004 | When a disconnected fragment passes the size checks, only one component is visited. Ring closure processing then reads an unassigned index. The single-tree limitation should be documented and reported explicitly. Returning zero could hide a real match. | [Controls](tree-walk.md) · local review |
 
 ## Documentation only
 

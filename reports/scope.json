@@ -159,6 +159,12 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.Mutation",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 1,
+        "signatures": 4
+      },
+      {
         "component": "com.actelion.research.chem.StereoIsomerEnumerator",
         "dependencies": 16,
         "dependenciesMissingOverlap": 9,
@@ -646,8 +652,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 270,
-    "withEntries": 315,
+    "withCalls": 274,
+    "withEntries": 319,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -665,12 +671,12 @@
   "groups": {
     "coordinates": {
       "both": 494,
-      "branch": 4604,
+      "branch": 4619,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 598,
+      "entered": 599,
       "explicit": 501,
-      "line": 8044,
+      "line": 8070,
       "lineTotal": 9525,
       "public": 657
     },
@@ -708,24 +714,24 @@
       "public": 614
     },
     "graph": {
-      "both": 537,
-      "branch": 5174,
+      "both": 553,
+      "branch": 5853,
       "branchTotal": 7611,
       "declarations": 880,
-      "entered": 548,
-      "explicit": 537,
-      "line": 6301,
+      "entered": 566,
+      "explicit": 553,
+      "line": 7219,
       "lineTotal": 8400,
       "public": 575
     },
     "identity": {
       "both": 84,
-      "branch": 2985,
+      "branch": 3007,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3642,
+      "line": 3662,
       "lineTotal": 4584,
       "public": 101
     },
@@ -753,23 +759,23 @@
     },
     "mechanics": {
       "both": 261,
-      "branch": 1915,
+      "branch": 1922,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 265,
       "explicit": 283,
-      "line": 2814,
+      "line": 2816,
       "lineTotal": 2919,
       "public": 289
     },
     "models": {
       "both": 672,
-      "branch": 3945,
+      "branch": 3946,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 832,
       "explicit": 681,
-      "line": 7779,
+      "line": 7780,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -785,13 +791,13 @@
       "public": 292
     },
     "search": {
-      "both": 162,
-      "branch": 1234,
+      "both": 175,
+      "branch": 1426,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 173,
-      "explicit": 162,
-      "line": 2019,
+      "entered": 203,
+      "explicit": 175,
+      "line": 2402,
       "lineTotal": 5840,
       "public": 402
     },
@@ -818,10 +824,10 @@
       "public": 1222
     }
   },
-  "inventory": "5f0bbfccb2d3e3c38b9052d0b0ccc3c918e15a911fa5eb9cd656179f4d1d3ebf",
+  "inventory": "8a7b950f5dbe02eb2a6f9a7d64db513ec299ed52c9af35e698bcfda6c7b5e853",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "4a7e17789699a82dfb4eba6708f9a2ad0c06a606dd17e37b525dad7ade7f840b",
+  "records": "d84c913b3f88483a32a8256378bf387723905b679a077ee12e35a8b410f81d41",
   "status": "pending-independent-review",
-  "tests": "a8f987f893e74cb69f07c2101967a356905b9f58b396353d490d404a7fba5143"
+  "tests": "6056b251b423f74792331d6e390a73509e9859dc5f30b401f15de208388369a3"
 }
