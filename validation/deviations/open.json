@@ -6058,5 +6058,155 @@
     "evidence": "docs/precision.md",
     "observed": "A NaN in one vector compares equal to any number at that position in the other.",
     "expected": "A missing value should not match a number."
+  },
+  {
+    "id": "fragsearch-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.slotOrder",
+    "control": "FragmentTreeSearchTest.sameProductDistinctChoices",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "The same ethanol product and two building blocks are returned once in each traversal order.",
+    "expected": "One hit should be retained for a given product, ordered reaction participants and reaction ID."
+  },
+  {
+    "id": "fragsearch-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.cutoff",
+    "control": "FragmentTreeSearchTest.weightedFeatureScore",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "A score of about 0.908 is returned with a requested cutoff of 0.94.",
+    "expected": "Only scores above the specified cutoff should be stored in the result map."
+  },
+  {
+    "id": "fragsearch-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.longPaths",
+    "control": "FragmentTreeSearchTest.minimalPaths",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "A chain of 50 bonds throws an index exception. A longer chain is reduced to the two disconnected markers.",
+    "expected": "Every atom of a linear connector path belongs to the minimal synthon."
+  },
+  {
+    "id": "fragsearch-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.hydrogenMap",
+    "control": "FragmentTreeSearchTest.preparedEnds",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "The reported product index of a reactant hydrogen refers to oxygen in ethanol.",
+    "expected": "Each retained input atom should map to that same atom in the final product."
+  },
+  {
+    "id": "fragsearch-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.mixedRings",
+    "control": "FragmentTreeSearchTest.closureControl",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "Joining two reactants closes one four-membered ring but the existing cyclopropyl group is reported as a second new ring.",
+    "expected": "Only the new ring should be listed and associated with its two linker labels."
+  },
+  {
+    "id": "fragsearch-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.reuse",
+    "control": "FragmentTreeSearchTest.enumeration",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "After ethylamine is removed from the possible products, a reused search still returns it. A new search on the same library does not.",
+    "expected": "The current contents of the synthon lists should be used for each search."
+  },
+  {
+    "id": "fragsearch-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.ringGeneration",
+    "control": "FragmentTreeSearchTest.trimmedClosure",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "When both paths already occupy the entire blocks, neither pharmacophore tree is generated.",
+    "expected": "The same valid closure should work for complete and trimmed paths."
+  },
+  {
+    "id": "fragsearch-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentTreeSearchTest.coldInput",
+    "control": "FragmentTreeSearchTest.preparedEnds",
+    "evidence": "docs/fragment-tree-search.md",
+    "observed": "With directly constructed reactants, the product has a zero-order connection between carbon and oxygen.",
+    "expected": "Two matching double-bond connectors should form a carbonyl regardless of prior helper calls."
+  },
+  {
+    "id": "interaction-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InteractionIsotopesTest.labelledAcids",
+    "control": "InteractionIsotopesTest.ordinaryControls",
+    "evidence": "docs/interaction-profiles.md",
+    "observed": "In deuterated acetic acid, one oxygen is labelled COO and the other COOR. In protonated methyl acetate, an ordinary explicit hydrogen makes the second oxygen lose the ester label.",
+    "expected": "The acid group should be retained on both oxygens after hydrogen isotope substitution. Making the existing proton explicit should leave both ester labels intact."
+  },
+  {
+    "id": "smilemath-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArithmeticTest.totalAndMean",
+    "control": "ArithmeticTest.sumControls",
+    "evidence": "docs/arithmetic.md",
+    "observed": "The smallest int is rejected as a sum. Two largest ints cannot be averaged.",
+    "expected": "Both results are representable in their respective return types."
+  },
+  {
+    "id": "smilemath-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArithmeticTest.largeProducts",
+    "control": "ArithmeticTest.dotControls",
+    "evidence": "docs/arithmetic.md",
+    "observed": "The self dot product of [65536, −1] is 1.",
+    "expected": "The squared norm is 4294967297."
+  },
+  {
+    "id": "smilemath-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArithmeticTest.wideDifferences",
+    "control": "ArithmeticTest.denseControl",
+    "evidence": "docs/arithmetic.md",
+    "observed": "The distance between opposite int endpoints is 1.",
+    "expected": "The difference spans all 4294967295 units."
+  },
+  {
+    "id": "smilemath-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArithmeticTest.unmatchedTail",
+    "control": "ArithmeticTest.sparseControl",
+    "evidence": "docs/arithmetic.md",
+    "observed": "The distance from (3,0) to (0,4) is 3.",
+    "expected": "The distance should be 5."
+  },
+  {
+    "id": "smilemath-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArithmeticTest.shiftedVariance",
+    "control": "ArithmeticTest.varianceControl",
+    "evidence": "docs/arithmetic.md",
+    "observed": "The variance of two identical integers can be negative. Two doubles two units apart can give zero.",
+    "expected": "Equal samples have zero variance. A pair separated by two has sample variance two."
+  },
+  {
+    "id": "mcsmap-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MCSReactionMappingTest.defaultSearcher",
+    "control": "MCSReactionMappingTest.suppliedSearcher",
+    "evidence": "docs/mcs-reaction-mapping.md",
+    "observed": "The convenience method returns null for CO to OC. With a searcher, an explicit product H disappears, query constraints and valence overrides can be lost, and a rejected product match leaves temporary elements on the reactant. Remapping propane after exchanging the two ends yields 1, 2, 1.",
+    "expected": "The same reaction should be returned with paired map numbers on success. A failed product match should leave both molecular graphs intact. Each positive label should occur at most once per side."
   }
 ]

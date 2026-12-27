@@ -488,6 +488,18 @@ read_scope.update(
 )
 
 
+read_scope.update(
+    {
+        "com.actelion.research.chem.chemicalspaces.ptree.PharmTreeSynthonReactionHelper",
+        "com.actelion.research.chem.chemicalspaces.ptree.search.FragmentPTreeSearch",
+        "com.actelion.research.chem.chemicalspaces.ptree.search.SynthonPharmTreeGenerator",
+        "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthon",
+        "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthonLibrary",
+        "com.actelion.research.chem.reaction.MCSReactionMapper",
+        "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator",
+        "smile.math.SparseArray",
+    }
+)
 read_scope.add("smile.math.Math")
 read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
 
@@ -1129,8 +1141,23 @@ def check_tests(cases):
             "docking-014",
             "precision-001",
             "precision-002",
+            "fragsearch-001",
+            "fragsearch-002",
+            "fragsearch-003",
+            "fragsearch-004",
+            "fragsearch-005",
+            "fragsearch-006",
+            "fragsearch-007",
+            "fragsearch-008",
+            "interaction-008",
+            "smilemath-001",
+            "smilemath-002",
+            "smilemath-003",
+            "smilemath-004",
+            "smilemath-005",
+            "mcsmap-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 604,
+        and len(deviations) == len(gate["unresolved"]) == 619,
         "review discrepancy registry",
     )
     for d in deviations:

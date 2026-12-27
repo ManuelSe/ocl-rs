@@ -3323,3 +3323,47 @@
 
      @Test void infinitySigns() {
          double pos = Double.POSITIVE_INFINITY, neg = Double.NEGATIVE_INFINITY;
+--- a/FragmentTreeSearchTest.java
++++ b/FragmentTreeSearchTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentTreeSearchTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String smiles) {
+     var m = new SmilesParser().parseMolecule(smiles);
+--- a/InteractionIsotopesTest.java
++++ b/InteractionIsotopesTest.java
+@@ -12,7 +12,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class InteractionIsotopesTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int ESTER = 2, ACID = 3, CARBONYL = 264, SINGLE = 392 | 8192;
+   private static final int[] LEVELS = {
+     Molecule.cHelperRings, Molecule.cHelperCIP, Molecule.cHelperSymmetrySimple
+--- a/ArithmeticTest.java
++++ b/ArithmeticTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.SparseArray;
+
+ class ArithmeticTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final int LO = Integer.MIN_VALUE, HI = Integer.MAX_VALUE;
+
+     @Test void totalAndMean() {
+--- a/MCSReactionMappingTest.java
++++ b/MCSReactionMappingTest.java
+@@ -11,7 +11,7 @@
+ @ResourceLock(Resources.SYSTEM_OUT)
+ @ResourceLock(Resources.SYSTEM_ERR)
+ class MCSReactionMappingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final MCSReactionMapper mapper = new MCSReactionMapper();
+   private PrintStream out, err, quiet;
+   private ByteArrayOutputStream errors;

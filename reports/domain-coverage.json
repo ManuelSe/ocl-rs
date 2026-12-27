@@ -502,11 +502,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1134,
+        1137,
         1417
       ],
       "LINE": [
-        1500,
+        1504,
         1667
       ],
       "METHOD": [
@@ -670,11 +670,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        614,
+        617,
         822
       ],
       "LINE": [
-        788,
+        790,
         899
       ],
       "METHOD": [
@@ -990,6 +990,76 @@
       "LINE": [
         29,
         29
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
+    "com.actelion.research.chem.chemicalspaces.ptree.PharmTreeSynthonReactionHelper": {
+      "BRANCH": [
+        66,
+        66
+      ],
+      "LINE": [
+        136,
+        136
+      ],
+      "METHOD": [
+        20,
+        21
+      ]
+    },
+    "com.actelion.research.chem.chemicalspaces.ptree.search.FragmentPTreeSearch": {
+      "BRANCH": [
+        92,
+        100
+      ],
+      "LINE": [
+        228,
+        233
+      ],
+      "METHOD": [
+        12,
+        14
+      ]
+    },
+    "com.actelion.research.chem.chemicalspaces.ptree.search.SynthonPharmTreeGenerator": {
+      "BRANCH": [
+        87,
+        92
+      ],
+      "LINE": [
+        189,
+        191
+      ],
+      "METHOD": [
+        10,
+        10
+      ]
+    },
+    "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthon": {
+      "BRANCH": [
+        18,
+        18
+      ],
+      "LINE": [
+        51,
+        51
+      ],
+      "METHOD": [
+        12,
+        12
+      ]
+    },
+    "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthonLibrary": {
+      "BRANCH": [
+        2,
+        2
+      ],
+      "LINE": [
+        18,
+        21
       ],
       "METHOD": [
         7,
@@ -1764,7 +1834,7 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.IonizableGroupDetector2D": {
       "BRANCH": [
-        92,
+        93,
         108
       ],
       "LINE": [
@@ -1792,11 +1862,11 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTree": {
       "BRANCH": [
-        85,
+        94,
         114
       ],
       "LINE": [
-        188,
+        201,
         229
       ],
       "METHOD": [
@@ -1806,7 +1876,7 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTreeGenerator": {
       "BRANCH": [
-        74,
+        75,
         88
       ],
       "LINE": [
@@ -2548,7 +2618,7 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        178,
+        181,
         196
       ],
       "LINE": [
@@ -3076,7 +3146,7 @@
     },
     "com.actelion.research.chem.mcs.MCS": {
       "BRANCH": [
-        120,
+        121,
         134
       ],
       "LINE": [
@@ -3840,9 +3910,23 @@
         44
       ]
     },
+    "com.actelion.research.chem.reaction.MCSReactionMapper": {
+      "BRANCH": [
+        33,
+        84
+      ],
+      "LINE": [
+        83,
+        145
+      ],
+      "METHOD": [
+        10,
+        15
+      ]
+    },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        240,
+        242,
         296
       ],
       "LINE": [
@@ -4870,16 +4954,30 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        76,
+        161,
         1002
       ],
       "LINE": [
-        183,
+        311,
         1632
       ],
       "METHOD": [
-        72,
+        94,
         273
+      ]
+    },
+    "smile.math.SparseArray": {
+      "BRANCH": [
+        5,
+        18
+      ],
+      "LINE": [
+        16,
+        38
+      ],
+      "METHOD": [
+        7,
+        9
       ]
     },
     "smile.regression.RegressionTree": {

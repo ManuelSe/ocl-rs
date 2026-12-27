@@ -607,7 +607,22 @@
     "phesamath-003",
     "docking-014",
     "precision-001",
-    "precision-002"
+    "precision-002",
+    "fragsearch-001",
+    "fragsearch-002",
+    "fragsearch-003",
+    "fragsearch-004",
+    "fragsearch-005",
+    "fragsearch-006",
+    "fragsearch-007",
+    "fragsearch-008",
+    "interaction-008",
+    "smilemath-001",
+    "smilemath-002",
+    "smilemath-003",
+    "smilemath-004",
+    "smilemath-005",
+    "mcsmap-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

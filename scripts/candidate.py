@@ -258,6 +258,25 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "NativeRefinementTest.lowerFourthConformer",
         })
+    if "mcsmap-001" in outstanding:
+        failures.update({
+            "MCSReactionMappingTest.explicitHydrogen",
+            "MCSReactionMappingTest.rejectedProduct",
+            "MCSReactionMappingTest.queryState",
+            "MCSReactionMappingTest.repeatedPair",
+            "MCSReactionMappingTest.valence",
+            "MCSReactionMappingTest.remapReordered",
+            "MCSReactionMappingTest.chainRemapping",
+            "MCSReactionMappingTest.clearVersusRetain",
+            "MCSReactionMappingTest.retainedManualNumbers",
+        })
+    if "interaction-008" in outstanding:
+        failures.update({
+            "InteractionIsotopesTest.protonatedEsters",
+            "InteractionIsotopesTest.substitutionPanel",
+            "InteractionIsotopesTest.donorMetadata",
+            "InteractionIsotopesTest.radialContact",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

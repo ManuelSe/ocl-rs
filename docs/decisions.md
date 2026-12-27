@@ -1254,3 +1254,13 @@ exception optimization. The initial simultaneous pin and combined replays
 both exceeded 120 seconds while full traces were forced through the ray
 loop. The grouped replay retained every selection and the same per-process
 timeout. Each observed error still has to match its recorded test site.
+
+## 2026-12-27 · Remapping and numerical range
+
+Test the reaction mapper's temporary state and remapping together.
+Reserve identifiers on untouched manual sites. Do not infer constraints
+on partly matched manual pairs. Keep no-match inputs as controls.
+Check both oxygen assignments after isotope substitution and test the
+metadata and radial interaction separately. Retain exact sample variance
+anchors for both large common offsets and large opposite signs. The latter
+reject a correction that simply squares differences from the first value.

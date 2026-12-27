@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [604 characterizations](../validation/deviations/open.json) remain
+All [619 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -645,6 +645,21 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | docking-014 | With a one-start limit, a strained planar cyclohexane is scored at zero. With two starts the same refined geometry scores 24.423859. Both ChemPLP and IdoScore show the discrepancy. All minimized conformers up to and including the start limit should contribute to the reference minimum. The first reference already puts this ring above both strain thresholds. | [Controls](native-refinement.md) · local review |
 | precision-001 | Positive and negative infinity compare equal in both orders. Only infinities of the same sign should compare equal. | [Controls](precision.md) · local review |
 | precision-002 | A NaN in one vector compares equal to any number at that position in the other. A missing value should not match a number. | [Controls](precision.md) · local review |
+| fragsearch-001 | The same ethanol product and two building blocks are returned once in each traversal order. One hit should be retained for a given product, ordered reaction participants and reaction ID. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-002 | A score of about 0.908 is returned with a requested cutoff of 0.94. Only scores above the specified cutoff should be stored in the result map. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-003 | A chain of 50 bonds throws an index exception. A longer chain is reduced to the two disconnected markers. Every atom of a linear connector path belongs to the minimal synthon. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-004 | The reported product index of a reactant hydrogen refers to oxygen in ethanol. Each retained input atom should map to that same atom in the final product. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-005 | Joining two reactants closes one four-membered ring but the existing cyclopropyl group is reported as a second new ring. Only the new ring should be listed and associated with its two linker labels. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-006 | After ethylamine is removed from the possible products, a reused search still returns it. A new search on the same library does not. The current contents of the synthon lists should be used for each search. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-007 | When both paths already occupy the entire blocks, neither pharmacophore tree is generated. The same valid closure should work for complete and trimmed paths. | [Controls](fragment-tree-search.md) · local review |
+| fragsearch-008 | With directly constructed reactants, the product has a zero-order connection between carbon and oxygen. Two matching double-bond connectors should form a carbonyl regardless of prior helper calls. | [Controls](fragment-tree-search.md) · local review |
+| interaction-008 | In deuterated acetic acid, one oxygen is labelled COO and the other COOR. In protonated methyl acetate, an ordinary explicit hydrogen makes the second oxygen lose the ester label. The acid group should be retained on both oxygens after hydrogen isotope substitution. Making the existing proton explicit should leave both ester labels intact. | [Controls](interaction-profiles.md) · local review |
+| smilemath-001 | The smallest int is rejected as a sum. Two largest ints cannot be averaged. Both results are representable in their respective return types. | [Controls](arithmetic.md) · local review |
+| smilemath-002 | The self dot product of [65536, −1] is 1. The squared norm is 4294967297. | [Controls](arithmetic.md) · local review |
+| smilemath-003 | The distance between opposite int endpoints is 1. The difference spans all 4294967295 units. | [Controls](arithmetic.md) · local review |
+| smilemath-004 | The distance from (3,0) to (0,4) is 3. The distance should be 5. | [Controls](arithmetic.md) · local review |
+| smilemath-005 | The variance of two identical integers can be negative. Two doubles two units apart can give zero. Equal samples have zero variance. A pair separated by two has sample variance two. | [Controls](arithmetic.md) · local review |
+| mcsmap-001 | The convenience method returns null for CO to OC. With a searcher, an explicit product H disappears, query constraints and valence overrides can be lost, and a rejected product match leaves temporary elements on the reactant. Remapping propane after exchanging the two ends yields 1, 2, 1. The same reaction should be returned with paired map numbers on success. A failed product match should leave both molecular graphs intact. Each positive label should occur at most once per side. | [Controls](mcs-reaction-mapping.md) · local review |
 
 ## Documentation only
 

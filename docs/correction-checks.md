@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Eighty-five additional methods exercise consequences of the same findings.
+Ninety-eight additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -88,6 +88,19 @@ Eighty-five additional methods exercise consequences of the same findings.
 | HoseCodeTest.expandedComparison | Implicit and explicit hydrogen must agree on the heavy-atom rows. |
 | AcceptorGradientTest.cartesianDifferences | The analytical carbonyl derivative must agree with two central-difference step sizes after rigid transformations. |
 | NativeRefinementTest.lowerFourthConformer | A lower minimum at the final requested conformer must be included even after earlier finite returns. |
+| MCSReactionMappingTest.explicitHydrogen | Explicit product hydrogens survive mapping across atom permutations. |
+| MCSReactionMappingTest.rejectedProduct | An unsuccessful match leaves no temporary element markers or query flags on the input. |
+| MCSReactionMappingTest.queryState | Preserve atom lists and atom and bond query features. |
+| MCSReactionMappingTest.repeatedPair | Legacy isotope markers must not cause repeated assignment of an already matched pair. |
+| MCSReactionMappingTest.valence | Mapping must preserve explicit abnormal valence at both ends. |
+| MCSReactionMappingTest.remapReordered | Remapping a reordered molecule must produce valid unique pairs. |
+| MCSReactionMappingTest.chainRemapping | Remapping must preserve pair uniqueness over all tested chain transpositions. |
+| MCSReactionMappingTest.clearVersusRetain | Clear stale automatic numbers on successful assignment and preserve them after no match. |
+| MCSReactionMappingTest.retainedManualNumbers | Fresh assignments must skip retained manual numbers. |
+| InteractionIsotopesTest.protonatedEsters | Making the existing proton explicit must preserve both ester assignments. |
+| InteractionIsotopesTest.substitutionPanel | Individual hydrogen isotope substitutions must preserve heavy-atom types in the panel. |
+| InteractionIsotopesTest.donorMetadata | Check donor metadata after isotopic substitution. |
+| InteractionIsotopesTest.radialContact | Check the radial contact consequences of the oxygen assignments. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -154,8 +167,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2032 JUnit methods, the following release check
-requires 594 specific failures among 2031 portable methods. Four are
+For the test revision with 2088 JUnit methods, the following release check
+requires 622 specific failures among 2087 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -201,6 +214,8 @@ corrected and phesamath-003 outstanding, the later scalar assertion at
 `rotationAndAxisDerivative:155` adds one required failure to the two
 dedicated Cartesian regressions. With both fixes in place all three pass.
 For docking-014, 1 additional check is required.
+For mcsmap-001, 9 additional checks are required.
+For interaction-008, 4 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -468,8 +483,15 @@ rejects the comparison.
     --outstanding descrouting-003 --outstanding phesamath-001 \
     --outstanding phesamath-002 --outstanding phesamath-003 \
     --outstanding docking-014 --outstanding precision-001 \
-    --outstanding precision-002 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding precision-002 --outstanding fragsearch-001 \
+    --outstanding fragsearch-002 --outstanding fragsearch-003 \
+    --outstanding fragsearch-004 --outstanding fragsearch-005 \
+    --outstanding fragsearch-006 --outstanding fragsearch-007 \
+    --outstanding fragsearch-008 --outstanding interaction-008 \
+    --outstanding smilemath-001 --outstanding smilemath-002 \
+    --outstanding smilemath-003 --outstanding smilemath-004 \
+    --outstanding smilemath-005 --outstanding mcsmap-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

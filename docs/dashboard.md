@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 604 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 619 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,10 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Reaction mapping](mcs-reaction-mapping.md) | 210 transpositions, 1,546 unchanged clean assignments | Partial manual matches remain caller policy |
+| [Fragment search](fragment-tree-search.md) | 180 searches per build and 973 qualifying scores | Heuristic pruning |
+| [Interaction profiles](interaction-profiles.md) | 318 hydrogen isotope substitutions, 1,812 atom comparisons | Undefined direction at zero separation |
+| [Vector arithmetic](arithmetic.md) | Isolated corrections and 4,096 sparse support pairs | Floating point rounding and overflow |
 | [Native refinement](native-refinement.md) | Strain reference, pose restraints and contacts | Fixed test poses |
 | [Scalar arithmetic](precision.md) | 325 Pascal coefficients and 100,121 comparison pairs | Supplementary pair sweep, separate vector and scalar contracts |
 | [Sparse classification](linear-svr.md#routine-validation) | 98 grid decisions, including ties, feature gaps and both training orders | Probability calibration disabled |
@@ -248,11 +252,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 689 differences across
-604 focused regressions and eighty-five related methods. All 552 distinct paired
+time with proposed expectations. The pin produced 717 differences across
+619 focused regressions and ninety-eight related methods. All 566 distinct paired
 controls passed.
 
-The 2032 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2088 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -274,7 +278,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 358 groups with at least one measured entry. In 119 groups every public
+The [component analysis](scope.md#dependency-group-review) found 366 groups with at least one measured entry. In 124 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 28 groups.
@@ -292,16 +296,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4877 of 13,582 public
-declarations, leaving 8,705 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4970 of 13,582 public
+declarations, leaving 8,612 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 306
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 316
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,682 were entered](../reports/reach.json)
-(55.3%), 4877 were explicitly called (47.5%) and 4775 were both entered and explicitly called. 102 targets without a measured entry
+Of 10,268 public methods and constructors, [5,774 were entered](../reports/reach.json)
+(56.2%), 4970 were explicitly called (48.4%) and 4866 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -343,7 +347,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1500 / 1667 | 1134 / 1417 |
+| Molecule | 1504 / 1667 | 1137 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -355,7 +359,7 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 420 / 435 | 362 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 788 / 899 | 614 / 822 |
+| SSSearcher | 790 / 899 | 617 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
@@ -379,6 +383,11 @@ is made from internal execution.
 | Transformation | 12 / 15 | 12 / 12 |
 | TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
+| PharmTreeSynthonReactionHelper | 136 / 136 | 66 / 66 |
+| FragmentPTreeSearch | 228 / 233 | 92 / 100 |
+| SynthonPharmTreeGenerator | 189 / 191 | 87 / 92 |
+| PharmTreeSynthon | 51 / 51 | 18 / 18 |
+| PharmTreeSynthonLibrary | 18 / 21 | 2 / 2 |
 | SynthonReactor | 134 / 138 | 54 / 56 |
 | BondAngleSet | 199 / 265 | 161 / 211 |
 | BondLengthSet | 127 / 131 | 89 / 94 |
@@ -434,10 +443,10 @@ is made from internal execution.
 | DescriptorHandlerPTree | 54 / 54 | 23 / 24 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
-| IonizableGroupDetector2D | 110 / 112 | 92 / 108 |
+| IonizableGroupDetector2D | 110 / 112 | 93 / 108 |
 | PharmacophoreNode | 178 / 178 | 54 / 54 |
-| PharmacophoreTree | 188 / 229 | 85 / 114 |
-| PharmacophoreTreeGenerator | 160 / 180 | 74 / 88 |
+| PharmacophoreTree | 201 / 229 | 94 / 114 |
+| PharmacophoreTreeGenerator | 160 / 180 | 75 / 88 |
 | TreeMatcher | 255 / 263 | 91 / 102 |
 | DockingEngine | 326 / 368 | 106 / 138 |
 | DockingEngine$DockingResult | 60 / 61 | 10 / 18 |
@@ -492,7 +501,7 @@ is made from internal execution.
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
 | SplineFunction | 17 / 19 | 2 / 2 |
-| InteractionAtomTypeCalculator | 174 / 175 | 178 / 196 |
+| InteractionAtomTypeCalculator | 174 / 175 | 181 / 196 |
 | InteractionDistanceStatistics | 184 / 195 | 92 / 102 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
@@ -530,7 +539,7 @@ is made from internal execution.
 | ExhaustiveFragmentGeneratorAtoms | 100 / 109 | 43 / 50 |
 | ExhaustiveFragmentGeneratorBonds | 100 / 124 | 36 / 48 |
 | ListWithIntVec | 83 / 83 | 22 / 22 |
-| MCS | 254 / 269 | 120 / 134 |
+| MCS | 254 / 269 | 121 / 134 |
 | SubStructSearchExhaustiveTreeWalker | 220 / 220 | 99 / 102 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
 | MMPReader | 736 / 925 | 337 / 522 |
@@ -587,7 +596,8 @@ is made from internal execution.
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 210 / 1663 | 189 / 1639 |
-| Reaction | 332 / 357 | 240 / 296 |
+| MCSReactionMapper | 83 / 145 | 33 / 84 |
+| Reaction | 332 / 357 | 242 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 389 / 410 | 296 / 358 |
@@ -661,7 +671,8 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 183 / 1632 | 76 / 1002 |
+| Math | 311 / 1632 | 161 / 1002 |
+| SparseArray | 16 / 38 | 5 / 18 |
 | RegressionTree | 58 / 161 | 24 / 82 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
