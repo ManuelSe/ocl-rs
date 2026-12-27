@@ -1,9 +1,10 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 341 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 346 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Generic reactions](reactor.md) | 17 tests including independent product graphs | Five behavior changes and a constructor documentation correction |
 | [SD writing](sd-writer.md) | 192 record and projection checks | sd-004…005, malformed records |
 | [External allene reactions](reaction-allenes.md) | 5,760 RXNs and 480 independent markers | molfile-003, implicit and explicit group assignment |
 | [Rigid fragments](rigid-fragment-state.md) | Seven tests and 18 interruption checks | rigidfragment-001…003, stale persisted weights |
@@ -160,11 +161,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 358 differences across
-341 focused regressions and seventeen related methods. All 325 distinct paired
+time with proposed expectations. The pin produced 363 differences across
+346 focused regressions and seventeen related methods. All 330 distinct paired
 controls passed.
 
-The 1183 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1200 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -178,12 +179,15 @@ charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
 properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping, mmCIF names, fragment overlap and scores, integer sums, product search, row indices, density floors, point labels and pose derivatives. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
+The [record benchmarks](record-benchmarks.md) check ordered identities
+through memory, copying and cached file reads across two CPU configurations.
+
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 263 groups with at least one measured entry. In 87 groups every public
+The [component analysis](scope.md#dependency-group-review) found 264 groups with at least one measured entry. In 88 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -200,16 +204,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2906 of 13,582 public
-declarations, leaving 10,676 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2914 of 13,582 public
+declarations, leaving 10,668 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 225
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 226
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,572 were entered](../reports/reach.json)
-(34.8%), 2906 were explicitly called (28.3%) and 2848 were both entered and explicitly called. 58 targets without a measured entry
+Of 10,268 public methods and constructors, [3,581 were entered](../reports/reach.json)
+(34.9%), 2914 were explicitly called (28.4%) and 2856 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -236,7 +240,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1613 / 1911 | 1516 / 2043 |
+| ExtendedMolecule | 1618 / 1911 | 1521 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 751 / 1231 | 521 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
@@ -259,7 +263,7 @@ is made from internal execution.
 | SmilesParser | 513 / 820 | 485 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 225 / 238 | 188 / 230 |
+| StereoMolecule | 225 / 238 | 190 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
@@ -439,13 +443,14 @@ is made from internal execution.
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
-| Reaction | 328 / 357 | 228 / 296 |
+| Reaction | 328 / 357 | 229 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 389 / 410 | 296 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 174 / 178 | 101 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 48 / 64 |
+| Reactor | 390 / 466 | 330 / 438 |
 | SRSearcher | 211 / 211 | 142 / 152 |
 | SRSearcher$1 | 3 / 3 | 8 / 8 |
 | SRSearcher$2 | 3 / 3 | 8 / 8 |

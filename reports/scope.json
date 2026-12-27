@@ -201,6 +201,12 @@
         "signatures": 18
       },
       {
+        "component": "com.actelion.research.chem.reaction.Reactor",
+        "dependencies": 45,
+        "dependenciesMissingOverlap": 37,
+        "signatures": 8
+      },
+      {
         "component": "com.actelion.research.chem.conf.BondLengthSet",
         "dependencies": 21,
         "dependenciesMissingOverlap": 12,
@@ -526,8 +532,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 225,
-    "withEntries": 263,
+    "withCalls": 226,
+    "withEntries": 264,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -545,12 +551,12 @@
   "groups": {
     "coordinates": {
       "both": 431,
-      "branch": 4303,
+      "branch": 4307,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 575,
       "explicit": 437,
-      "line": 7636,
+      "line": 7641,
       "lineTotal": 9525,
       "public": 657
     },
@@ -589,12 +595,12 @@
     },
     "graph": {
       "both": 380,
-      "branch": 4424,
+      "branch": 4431,
       "branchTotal": 7611,
       "declarations": 880,
-      "entered": 435,
+      "entered": 436,
       "explicit": 380,
-      "line": 5150,
+      "line": 5155,
       "lineTotal": 8400,
       "public": 575
     },
@@ -654,13 +660,13 @@
       "public": 1498
     },
     "reactions": {
-      "both": 157,
-      "branch": 1795,
+      "both": 165,
+      "branch": 2126,
       "branchTotal": 6922,
       "declarations": 421,
-      "entered": 173,
-      "explicit": 157,
-      "line": 2788,
+      "entered": 181,
+      "explicit": 165,
+      "line": 3178,
       "lineTotal": 8574,
       "public": 292
     },
@@ -698,10 +704,10 @@
       "public": 1222
     }
   },
-  "inventory": "c8c1ce789363913c09a58bc2a94a29e246f403b47625d0d1bd9066c0fd143905",
+  "inventory": "109f0b6c01d38f98e607f68339a814328a9dd0811e0b8f4a1a93ddb4f183e554",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "d05a54692f6ad4f8896798cd9c3d234d0b9b64da84b3030a89998d56b5d46148",
+  "records": "3e5efc1896545e2069979db8b52f5a170bc3376a86da11d77ef93eaff55448aa",
   "status": "pending-independent-review",
-  "tests": "b2e06af52d501a8f5d1caf3e151410dfe41c3cff4309bc694779b5a3faab6bb7"
+  "tests": "d3df63167e6a63ed0822e62c0a221183f6cc08e4fd0f34a366091bc533f0420a"
 }

@@ -3428,5 +3428,55 @@
     "evidence": "docs/reaction-allenes.md",
     "observed": "Two independent allene axes return as one AND group. An ungrouped V3000 single-bond CFG=2 can be read as absolute at an allene or linked to STERAC1 at an ordinary center.",
     "expected": "The two axes are independently racemic. A relationship between their configurations must not be introduced. An explicit collection should still take precedence."
+  },
+  {
+    "id": "reactor-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactorTest.emptyMapping",
+    "control": "ReactorTest.reuse",
+    "evidence": "docs/reactor.md",
+    "observed": "An empty match list leads to an access at index zero. When only one input of a pair has been supplied, the missing match list is also dereferenced.",
+    "expected": "All three getters should return empty arrays until there is a complete set of usable matches."
+  },
+  {
+    "id": "reactor-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactorTest.incomingMap",
+    "control": "ReactorTest.labelControls",
+    "evidence": "docs/reactor.md",
+    "observed": "Label 1 on the terminal methyl of butan-2-ol moves oxidation to the end of the chain. Label 2 can even leave a three-membered ring without oxygen.",
+    "expected": "Only the carbon bonded to the hydroxyl group should be oxidized, independent of old map labels."
+  },
+  {
+    "id": "reactor-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactorTest.shiftedRacemate",
+    "control": "ReactorTest.racemateControl",
+    "evidence": "docs/reactor.md",
+    "observed": "With chloride before the organic fragment, the untouched second center is assigned to a racemic group. The reacting center remains absolute.",
+    "expected": "Only the carbon where bromine was replaced should receive the racemization hint."
+  },
+  {
+    "id": "reactor-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactorTest.emptyLimit",
+    "control": "ReactorTest.positiveLimits",
+    "evidence": "docs/reactor.md",
+    "observed": "With a zero limit, product and ID code arrays contain null rows. The mapped reaction array may contain one reaction followed by nulls.",
+    "expected": "Return empty arrays for a zero maximum and reject negative maxima explicitly."
+  },
+  {
+    "id": "reactor-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactorTest.detachedMaps",
+    "control": "ReactorTest.splitProducts",
+    "evidence": "docs/reactor.md",
+    "observed": "Atoms on a detached fragment keep positive reactant map numbers after the fragment has been removed from the products.",
+    "expected": "Every positive reactant map should have a product counterpart. Atoms with no counterpart should have map number zero."
   }
 ]

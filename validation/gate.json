@@ -344,7 +344,12 @@
     "rigidfragment-003",
     "sd-004",
     "sd-005",
-    "molfile-003"
+    "molfile-003",
+    "reactor-001",
+    "reactor-002",
+    "reactor-003",
+    "reactor-004",
+    "reactor-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

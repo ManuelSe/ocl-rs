@@ -238,6 +238,7 @@
       "ReactionRowsTest",
       "ReactionStateTest",
       "ReactionStereoAuditTest",
+      "ReactorTest",
       "RfContactTieTest",
       "RfDensityGridTest",
       "RfFrameTest",

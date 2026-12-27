@@ -327,6 +327,7 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragmentProvider",
         "com.actelion.research.chem.io.SDFileWriter",
         "com.actelion.research.chem.reaction.SRSearcher",
+        "com.actelion.research.chem.reaction.Reactor",
         "com.actelion.research.chem.reaction.SRSearcher$1",
         "com.actelion.research.chem.reaction.SRSearcher$2",
         "com.actelion.research.util.datamodel.IntArray",
@@ -774,8 +775,13 @@ def check_tests(cases):
             "sd-004",
             "sd-005",
             "molfile-003",
+            "reactor-001",
+            "reactor-002",
+            "reactor-003",
+            "reactor-004",
+            "reactor-006",
         }
-        and len(deviations) == len(gate["unresolved"]) == 341,
+        and len(deviations) == len(gate["unresolved"]) == 346,
         "review discrepancy registry",
     )
     for d in deviations:

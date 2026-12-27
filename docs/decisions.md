@@ -887,3 +887,15 @@ For rigid fragments, check relative populations at a known energy
 difference and verify complete delivery to the cache independently.
 Treat an interrupted or failed export as an error. Previously generated
 cache files remain outside the proposed automatic changes.
+
+### Generic products and record throughput
+
+Interpret a maximum of zero as an empty result in the proposed fix.
+Negative caps would be rejected. Keep both choices visible for review
+because the contract omits those boundaries. Correct the boolean
+constructor's documentation according to its longstanding flags without
+changing callers' mapping behavior.
+
+Measure cached file reads separately from in-memory parsing and object
+copying. Require ordered identity agreement in every run. These trials
+provide no estimate of cold disk speed or evidence of a speedup.

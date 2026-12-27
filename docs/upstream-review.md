@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [341 characterizations](../validation/deviations/open.json) remain
+All [346 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -354,11 +354,17 @@ be reviewed when its result changes.
 | sd-004 | The molfile can be reduced to just M  END. The title can be reported as an extra field. Keep the first three molfile lines and start field recognition after them. | [Controls](sd-writer.md) · local review |
 | sd-005 | Reading only ID returns two lines where reading both fields returns just the ID. Field discovery can also invent a column. Selecting fewer columns must not change the value of a retained column. | [Controls](sd-writer.md) · local review |
 | molfile-003 | Two independent allene axes return as one AND group. An ungrouped V3000 single-bond CFG=2 can be read as absolute at an allene or linked to STERAC1 at an ordinary center. The two axes are independently racemic. A relationship between their configurations must not be introduced. An explicit collection should still take precedence. | [Controls](reaction-allenes.md) · local review |
+| reactor-001 | An empty match list leads to an access at index zero. When only one input of a pair has been supplied, the missing match list is also dereferenced. All three getters should return empty arrays until there is a complete set of usable matches. | [Controls](reactor.md) · local review |
+| reactor-002 | Label 1 on the terminal methyl of butan-2-ol moves oxidation to the end of the chain. Label 2 can even leave a three-membered ring without oxygen. Only the carbon bonded to the hydroxyl group should be oxidized, independent of old map labels. | [Controls](reactor.md) · local review |
+| reactor-003 | With chloride before the organic fragment, the untouched second center is assigned to a racemic group. The reacting center remains absolute. Only the carbon where bromine was replaced should receive the racemization hint. | [Controls](reactor.md) · local review |
+| reactor-004 | With a zero limit, product and ID code arrays contain null rows. The mapped reaction array may contain one reaction followed by nulls. Return empty arrays for a zero maximum and reject negative maxima explicitly. | [Controls](reactor.md) · local review |
+| reactor-006 | Atoms on a detached fragment keep positive reactant map numbers after the fragment has been removed from the products. Every positive reactant map should have a product counterpart. Atoms with no counterpart should have map number zero. | [Controls](reactor.md) · local review |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
+| reactor-005 | The two-argument constructor does not enable full mapping. The isolated Javadoc correction leaves bytecode unchanged. | [Controls](reactor.md) · local review |
 | geometry-002 | The estimate for an unbonded molecule is 60% of the shortest positive distance. | [Controls](molecule-geometry.md) · local review |
 | ring-003 | Six per-member flag queries return false when aromaticity is skipped. Only the ring-level methods throw. | [Controls](ring-features.md) · local review |
 | radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · [PR 278](https://github.com/Actelion/openchemlib/pull/278) open |
@@ -958,3 +964,12 @@ and cumulative changes. The parallel export example compares the
 final processed count independently of temporary directory names.
 See [cache behavior](rigid-fragment-state.md), [record handling](sd-writer.md)
 and [stereogroup controls](reaction-allenes.md).
+
+### Generic reaction products
+
+The cumulative snapshot with five additional behavior changes passed
+1,199 portable checks. JAR SHA-256
+`681b9d135761277ed9d764484cb064d991ec2bbec44f45aa1c28e66f5a56588c`.
+The [reaction trials](reactor.md) include parent, isolated and combined
+examples. The constructor documentation proposal leaves class bytes
+unchanged and is excluded from the count of behavioral discrepancies.

@@ -296,15 +296,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1516,
+        1521,
         2043
       ],
       "LINE": [
-        1613,
+        1618,
         1911
       ],
       "METHOD": [
-        132,
+        133,
         142
       ]
     },
@@ -614,7 +614,7 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        188,
+        190,
         230
       ],
       "LINE": [
@@ -3074,7 +3074,7 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        228,
+        229,
         296
       ],
       "LINE": [
@@ -3168,6 +3168,20 @@
       "METHOD": [
         20,
         20
+      ]
+    },
+    "com.actelion.research.chem.reaction.Reactor": {
+      "BRANCH": [
+        330,
+        438
+      ],
+      "LINE": [
+        390,
+        466
+      ],
+      "METHOD": [
+        17,
+        19
       ]
     },
     "com.actelion.research.chem.reaction.SRSearcher": {

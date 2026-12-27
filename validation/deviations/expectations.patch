@@ -2421,3 +2421,14 @@
    private static final int[] X = {-1, 0, 1, -2, 2, -2},
        Y = {0, 0, 0, 1, -1, -1},
        MAP = {34, 13, 57, 63, 26, 0};
+--- a/ReactorTest.java
++++ b/ReactorTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int MAP = MODE_FULLY_MAP_REACTIONS, UNIQUE = MODE_REMOVE_DUPLICATE_PRODUCTS;
+   private static final String EDIT = "[CH3:1][OH:2]>>[CH2:1]=[O:2]";
+   private static final String JOIN = "[CH3:1]Br.[OH2:2]>>[CH3:1][OH:2]";
