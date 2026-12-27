@@ -5328,5 +5328,85 @@
     "evidence": "docs/tree-walk.md",
     "observed": "When a disconnected fragment passes the size checks, only one component is visited. Ring closure processing then reads an unassigned index.",
     "expected": "The single-tree limitation should be documented and reported explicitly. Returning zero could hide a real match."
+  },
+  {
+    "id": "mmffparam-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffStaticPlaneTest.phenylSubstitutedCarbon",
+    "control": "MmffStaticPlaneTest.nitrogenChangesAndAdjacentCarbons",
+    "evidence": "docs/mmff-static-plane.md",
+    "observed": "The carbon coefficient is −0.010 in MMFF94s and MMFF94s+. The standard MMFF94 value is −0.011.",
+    "expected": "The Merck MMFF94s parameter file supplied with Open Babel and the RDKit MMFF94s calculation agree on −0.011."
+  },
+  {
+    "id": "mfun-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.rectangles",
+    "control": "MatrixFunctionsTest.factors",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "A two-by-three matrix is reported as symmetric when its leading square is symmetric. An index error can be thrown for a tall matrix.",
+    "expected": "Both orientations should return false."
+  },
+  {
+    "id": "mfun-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.negativePivot",
+    "control": "MatrixFunctionsTest.factors",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "A factor containing NaN is returned for a symmetric matrix with determinant −3.",
+    "expected": "The same exception should be raised as for a zero pivot."
+  },
+  {
+    "id": "mfun-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.nonpositiveMaximum",
+    "control": "MatrixFunctionsTest.similarity",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "For two orthogonal descriptors, row −1 is returned by the single-result overload. Row 0 is returned when one result is requested from the ranked overload.",
+    "expected": "An existing row should be selected even when no positive similarity is available."
+  },
+  {
+    "id": "mfun-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.missingValue",
+    "control": "MatrixFunctionsTest.threshold",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "A column containing NaN is reported as equal to a column containing 1, even with zero tolerance.",
+    "expected": "A missing value should be distinguished from a number in either order."
+  },
+  {
+    "id": "mfun-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.ragged",
+    "control": "MatrixFunctionsTest.files",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "When the first row has two values, a shorter second row is padded with zero. A third value on the second row is discarded.",
+    "expected": "Rows with inconsistent counts should be rejected."
+  },
+  {
+    "id": "mfun-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixFunctionsTest.csvLifetime",
+    "control": "MatrixFunctionsTest.files",
+    "evidence": "docs/matrix-functions.md",
+    "observed": "The input file is left open after readCSV returns or a row length mismatch is reported. The example can be run on Linux with procfs mounted.",
+    "expected": "The file opened by readCSV should be closed on both paths."
+  },
+  {
+    "id": "torsion-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionPotentialGridTest.discreteDegrees",
+    "control": "TorsionPotentialGridTest.fittedPolynomialsAndDiscreteScores",
+    "evidence": "docs/torsion-potential-grid.md",
+    "observed": "An index of 888 is calculated and an ArrayIndexOutOfBoundsException is thrown. At 2.5° the wrong value is returned without an exception.",
+    "expected": "A discrete score of −1.340155 is expected at 177.5° from the COD counts and the mean frequency across all 7,382 torsion IDs."
   }
 ]

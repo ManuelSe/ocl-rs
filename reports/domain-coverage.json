@@ -56,6 +56,20 @@
         207
       ]
     },
+    "com.actelion.research.calc.MatrixFunctions": {
+      "BRANCH": [
+        282,
+        288
+      ],
+      "LINE": [
+        557,
+        564
+      ],
+      "METHOD": [
+        58,
+        59
+      ]
+    },
     "com.actelion.research.calc.SingularValueDecomposition": {
       "BRANCH": [
         189,
@@ -1192,6 +1206,20 @@
         3
       ]
     },
+    "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionPotential": {
+      "BRANCH": [
+        21,
+        26
+      ],
+      "LINE": [
+        88,
+        96
+      ],
+      "METHOD": [
+        20,
+        20
+      ]
+    },
     "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionTerm": {
       "BRANCH": [
         36,
@@ -2292,6 +2320,20 @@
       "METHOD": [
         8,
         8
+      ]
+    },
+    "com.actelion.research.chem.interactions.SplineFunction": {
+      "BRANCH": [
+        2,
+        2
+      ],
+      "LINE": [
+        17,
+        19
+      ],
+      "METHOD": [
+        9,
+        9
       ]
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {

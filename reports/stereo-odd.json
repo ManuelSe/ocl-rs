@@ -1,0 +1,39 @@
+{
+  "bySize": {
+    "1": {
+      "achiral": 3,
+      "classes": 3,
+      "records": 6,
+      "redundant": 3
+    },
+    "3": {
+      "achiral": 18,
+      "classes": 108,
+      "records": 216,
+      "redundant": 18
+    },
+    "5": {
+      "achiral": 108,
+      "classes": 3888,
+      "records": 7776,
+      "redundant": 108
+    },
+    "7": {
+      "achiral": 648,
+      "classes": 139968,
+      "records": 279936,
+      "redundant": 648
+    }
+  },
+  "capture": "aba742cab00b17141d55f4727910ba034b3fbe3f36718bc91db6987e2ce1bb8d",
+  "chain": "8c3b9a98341052fecf401f0bf799b817f45678552ca109ed659d20b0d21f4f2c",
+  "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+  "comparator": "60ca7290a824a24e11ba884cdb0a6fd8c92da5c3b0daf73bcd3cffaa91f762ce",
+  "controls": 18,
+  "generator": "b562bb9cf07e39ee4c1de72969dcb3a851c517710cf77bf09bed24ffce108fd0",
+  "inputs": "8885a630ac5af6ca5f72ca7c55191a2d4126a6eb810e5203e9b666e0cc728b33",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "71eb43cc0e6929d4a2f7e30da5fb5005fe45aff91ff9427c6cf7ec2a1b8878dd",
+  "rdkit": "2025.09.3"
+}

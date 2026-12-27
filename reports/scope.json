@@ -363,9 +363,15 @@
         "signatures": 8
       },
       {
+        "component": "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionPotential",
+        "dependencies": 26,
+        "dependenciesMissingOverlap": 14,
+        "signatures": 3
+      },
+      {
         "component": "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionTerm",
         "dependencies": 28,
-        "dependenciesMissingOverlap": 16,
+        "dependenciesMissingOverlap": 15,
         "signatures": 3
       },
       {
@@ -575,13 +581,13 @@
       {
         "component": "com.actelion.research.chem.potentialenergy.EmpiricalLigandStrain",
         "dependencies": 64,
-        "dependenciesMissingOverlap": 43,
+        "dependenciesMissingOverlap": 42,
         "signatures": 2
       },
       {
         "component": "com.actelion.research.chem.potentialenergy.TorsionConstraint",
         "dependencies": 29,
-        "dependenciesMissingOverlap": 16,
+        "dependenciesMissingOverlap": 15,
         "signatures": 2
       },
       {
@@ -652,8 +658,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 274,
-    "withEntries": 319,
+    "withCalls": 276,
+    "withEntries": 321,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -670,13 +676,13 @@
   },
   "groups": {
     "coordinates": {
-      "both": 494,
+      "both": 495,
       "branch": 4619,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 599,
-      "explicit": 501,
-      "line": 8070,
+      "entered": 600,
+      "explicit": 502,
+      "line": 8071,
       "lineTotal": 9525,
       "public": 657
     },
@@ -747,13 +753,13 @@
       "public": 1792
     },
     "math": {
-      "both": 421,
-      "branch": 1731,
+      "both": 478,
+      "branch": 2013,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 442,
-      "explicit": 421,
-      "line": 3407,
+      "entered": 499,
+      "explicit": 478,
+      "line": 3964,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -813,21 +819,21 @@
       "public": 425
     },
     "support": {
-      "both": 487,
+      "both": 489,
       "branch": 1317,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 560,
-      "explicit": 487,
-      "line": 3432,
+      "entered": 565,
+      "explicit": 489,
+      "line": 3442,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "8a7b950f5dbe02eb2a6f9a7d64db513ec299ed52c9af35e698bcfda6c7b5e853",
+  "inventory": "f856c0f4d90f483720ad910aeb164e97d8c8b2a799f4fc87217caf643218c3a4",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "d84c913b3f88483a32a8256378bf387723905b679a077ee12e35a8b410f81d41",
+  "records": "453c78c0d263b5956e80e70308e661defb9d5d43f2e0bf65df9028ed337a05a5",
   "status": "pending-independent-review",
-  "tests": "6056b251b423f74792331d6e390a73509e9859dc5f30b401f15de208388369a3"
+  "tests": "6674097a585e1ba989f6e7e70748553163c70d7946ff18b8568d372f736f247a"
 }

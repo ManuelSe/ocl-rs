@@ -323,6 +323,9 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "com.actelion.research.calc.MatrixFunctions",
+        "com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionPotential",
+        "com.actelion.research.chem.interactions.SplineFunction",
         "com.actelion.research.chem.ScaffoldHelper",
         "com.actelion.research.chem.Mutation",
         "com.actelion.research.chem.Mutator",
@@ -1016,8 +1019,16 @@ def check_tests(cases):
             "treewalk-002",
             "treewalk-003",
             "treewalk-004",
+            "mmffparam-001",
+            "mfun-001",
+            "mfun-002",
+            "mfun-003",
+            "mfun-004",
+            "mfun-005",
+            "mfun-006",
+            "torsion-004",
         }
-        and len(deviations) == len(gate["unresolved"]) == 531,
+        and len(deviations) == len(gate["unresolved"]) == 539,
         "review discrepancy registry",
     )
     for d in deviations:

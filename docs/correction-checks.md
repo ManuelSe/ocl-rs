@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Fifty-six additional methods exercise consequences of the same findings.
+Sixty additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -59,6 +59,10 @@ Fifty-six additional methods exercise consequences of the same findings.
 | MutatorTest.substitutedRingWeights | Check substituted ring frequencies |
 | MutatorTest.oxygenIndices | Use the corresponding oxygen indices |
 | MutatorStereoTest.alkeneConfiguration | Refresh diagnostics after an alkene edit |
+| MmffCsvTest.allPackagedTables | Require the corrected MMFF94s carbon coefficient in the packaged CSV |
+| MmffPanelTest.torsionAndOutOfPlaneVariants | Require the corrected carbon coefficient for both static variants |
+| MatrixFunctionsTest.integerForms | Check the sign of integer determinants before accepting factors |
+| MatrixFunctionsTest.signedRows | Check the maximizing row and score for signed descriptors |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -125,8 +129,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1774 JUnit methods, the following release check
-requires 488 specific failures among 1773 portable methods. Four are
+For the test revision with 1796 JUnit methods, the following release check
+requires 500 specific failures among 1795 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -152,6 +156,9 @@ For mutator-005, 2 additional checks are required.
 For mutator-006, 2 additional checks are required.
 For mutator-007, 1 additional check is required.
 For mutator-008, 1 additional check is required.
+For mmffparam-001, 2 additional checks are required.
+For mfun-002, 1 additional check is required.
+For mfun-003, 1 additional check is required.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -383,6 +390,10 @@ rejects the comparison.
     --outstanding mutator-007 --outstanding mutator-008 \
     --outstanding treewalk-001 --outstanding treewalk-002 \
     --outstanding treewalk-003 --outstanding treewalk-004 \
+    --outstanding mmffparam-001 --outstanding mfun-001 \
+    --outstanding mfun-002 --outstanding mfun-003 \
+    --outstanding mfun-004 --outstanding mfun-005 \
+    --outstanding mfun-006 --outstanding torsion-004 \
     --outstanding srsearch-004
 ```
 

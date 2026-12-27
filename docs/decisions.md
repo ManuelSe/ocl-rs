@@ -1092,3 +1092,20 @@ callers could observe a different exception. Check each MMFF variant
 change against a molecular witness and the energy and gradient harmonics.
 An abstract callback with no bytecode has no JaCoCo line counter.
 Retain its API mapping and exercise it through the concrete caller.
+
+### 2026-12-27 · Odd chains, angular bins and coefficient comparisons
+
+Test molecular achirality and redundancy of the middle stereo marker
+independently. Keep the scheduled seven-site comparison separate from
+the five-site pull request job.
+
+Use fitted knot locations to define the proposed discrete torsion bins.
+Preserve continuous interpolation and the original distance lookup.
+Keep the MMFF94s resource byte-identical on the pin. Require the exact
+original row before substituting a proposed value in the scratch
+comparison. Reject any other change to the sampled tables.
+
+Treat paired missing values as equal in column comparisons. Preserve
+the ranked score for nonpositive maxima and the existing sentinel for
+empty input. Distinguish parsing a rectangular table from silently
+discarding or inserting numeric fields.

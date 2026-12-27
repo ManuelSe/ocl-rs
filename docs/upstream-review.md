@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [531 characterizations](../validation/deviations/open.json) remain
+All [539 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -544,6 +544,14 @@ be reviewed when its result changes.
 | treewalk-002 | Two ethane matches are reported in propane despite the shared middle carbon. The walker is configured for non-overlapping matches. Each atom should be used in at most one result. No maximum packing is required. | [Controls](tree-walk.md) · local review |
 | treewalk-003 | An empty query throws an array index exception with both empty and nonempty targets. An empty query should return no matches, in line with SSSearcher. | [Controls](tree-walk.md) · local review |
 | treewalk-004 | When a disconnected fragment passes the size checks, only one component is visited. Ring closure processing then reads an unassigned index. The single-tree limitation should be documented and reported explicitly. Returning zero could hide a real match. | [Controls](tree-walk.md) · local review |
+| mmffparam-001 | The carbon coefficient is −0.010 in MMFF94s and MMFF94s+. The standard MMFF94 value is −0.011. The Merck MMFF94s parameter file supplied with Open Babel and the RDKit MMFF94s calculation agree on −0.011. | [Controls](mmff-static-plane.md) · local review |
+| mfun-001 | A two-by-three matrix is reported as symmetric when its leading square is symmetric. An index error can be thrown for a tall matrix. Both orientations should return false. | [Controls](matrix-functions.md) · local review |
+| mfun-002 | A factor containing NaN is returned for a symmetric matrix with determinant −3. The same exception should be raised as for a zero pivot. | [Controls](matrix-functions.md) · local review |
+| mfun-003 | For two orthogonal descriptors, row −1 is returned by the single-result overload. Row 0 is returned when one result is requested from the ranked overload. An existing row should be selected even when no positive similarity is available. | [Controls](matrix-functions.md) · local review |
+| mfun-004 | A column containing NaN is reported as equal to a column containing 1, even with zero tolerance. A missing value should be distinguished from a number in either order. | [Controls](matrix-functions.md) · local review |
+| mfun-005 | When the first row has two values, a shorter second row is padded with zero. A third value on the second row is discarded. Rows with inconsistent counts should be rejected. | [Controls](matrix-functions.md) · local review |
+| mfun-006 | The input file is left open after readCSV returns or a row length mismatch is reported. The example can be run on Linux with procfs mounted. The file opened by readCSV should be closed on both paths. | [Controls](matrix-functions.md) · local review |
+| torsion-004 | An index of 888 is calculated and an ArrayIndexOutOfBoundsException is thrown. At 2.5° the wrong value is returned without an exception. A discrete score of −1.340155 is expected at 177.5° from the COD counts and the mean frequency across all 7,382 torsion IDs. | [Controls](torsion-potential-grid.md) · local review |
 
 ## Documentation only
 

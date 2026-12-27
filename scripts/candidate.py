@@ -182,6 +182,19 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "MutatorStereoTest.alkeneConfiguration",
         })
+    if "mmffparam-001" in outstanding:
+        failures.update({
+            "MmffCsvTest.allPackagedTables",
+            "MmffPanelTest.torsionAndOutOfPlaneVariants",
+        })
+    if "mfun-002" in outstanding:
+        failures.update({
+            "MatrixFunctionsTest.integerForms",
+        })
+    if "mfun-003" in outstanding:
+        failures.update({
+            "MatrixFunctionsTest.signedRows",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

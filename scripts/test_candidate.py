@@ -130,6 +130,19 @@ class CandidateComparison(unittest.TestCase):
                 "MutatorStereoTest.lostCenters",
                 "MutatorStereoTest.alkeneConfiguration",
             }),
+            ("mmffparam-001", {
+                "MmffStaticPlaneTest.phenylSubstitutedCarbon",
+                "MmffCsvTest.allPackagedTables",
+                "MmffPanelTest.torsionAndOutOfPlaneVariants",
+            }),
+            ("mfun-002", {
+                "MatrixFunctionsTest.negativePivot",
+                "MatrixFunctionsTest.integerForms",
+            }),
+            ("mfun-003", {
+                "MatrixFunctionsTest.nonpositiveMaximum",
+                "MatrixFunctionsTest.signedRows",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

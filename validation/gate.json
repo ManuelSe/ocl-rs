@@ -534,7 +534,15 @@
     "treewalk-001",
     "treewalk-002",
     "treewalk-003",
-    "treewalk-004"
+    "treewalk-004",
+    "mmffparam-001",
+    "mfun-001",
+    "mfun-002",
+    "mfun-003",
+    "mfun-004",
+    "mfun-005",
+    "mfun-006",
+    "torsion-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",
