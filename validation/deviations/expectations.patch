@@ -1459,3 +1459,47 @@
 
    @Test void appendAfterRealize() {
      for (int size = 0; size <= 9; size++) {
+--- a/SearchSpecTest.java
++++ b/SearchSpecTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SearchSpecTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String C = new SmilesParser().parseMolecule("C").getIDCode();
+   private static final String CO = new SmilesParser().parseMolecule("CO").getIDCode();
+   private static final String[] RXN = {C + "!" + CO};
+--- a/SearchExecutionTest.java
++++ b/SearchExecutionTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SearchExecutionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final class Scan {
+     final Queue<Integer> progress = new ConcurrentLinkedQueue<>();
+--- a/StereoEnumerationTest.java
++++ b/StereoEnumerationTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StereoEnumerationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int AXIS = 7;
+   private static final String BIARYL = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
+   private static final int[] HELPERS = {cHelperParities, cHelperCIP, cHelperSymmetrySimple};
+--- a/InitialMinimumTest.java
++++ b/InitialMinimumTest.java
+@@ -10,7 +10,7 @@
+
+ class InitialMinimumTest {
+   // force-007. The original line search rejects an exact zero slope.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @BeforeAll
+   static void setup() {

@@ -82,20 +82,25 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 525 JUnit methods, the following release check
-requires 20 specific failures among 524 portable methods. Four are
+For the test revision with 550 JUnit methods, the following release check
+requires 30 specific failures among 549 portable methods. Four are
 additional checks of io-006. Every other named ID below has one failure.
 
 ```sh
 .cache/venv/bin/python scripts/candidate.py "$OCL_RELEASE" \
-    --outstanding correlation-001 \
-    --outstanding doublearray-001 --outstanding doublearray-002 \
-    --outstanding doublearray-003 --outstanding doublearray-004 \
-    --outstanding graph-003 --outstanding graph-004 \
-    --outstanding molfile-002 --outstanding rxn-002 \
-    --outstanding io-004 --outstanding io-005 --outstanding io-006 \
-    --outstanding coordinates-001 --outstanding flexophore-001 \
-    --outstanding flexophore-002 --outstanding flexophore-004
+    --outstanding correlation-001 --outstanding doublearray-001 \
+    --outstanding doublearray-002 --outstanding doublearray-003 \
+    --outstanding doublearray-004 --outstanding graph-003 \
+    --outstanding graph-004 --outstanding molfile-002 \
+    --outstanding rxn-002 --outstanding io-004 \
+    --outstanding io-005 --outstanding coordinates-001 \
+    --outstanding io-006 --outstanding flexophore-001 \
+    --outstanding flexophore-002 --outstanding flexophore-004 \
+    --outstanding search-002 --outstanding search-003 \
+    --outstanding search-004 --outstanding search-005 \
+    --outstanding search-006 --outstanding search-007 \
+    --outstanding enumeration-001 --outstanding enumeration-002 \
+    --outstanding enumeration-003 --outstanding force-007
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

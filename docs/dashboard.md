@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 106 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 116 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Search workers and specifications](search-execution.md) | 13 methods, both engines, 1, 4 and 8 processors | search-002 through search-007, cancellation races |
+| [Stereo enumeration](stereo-enumeration.md) | 81 four-centre assignments, shared atom and axis groups, fixed configurations and count boundaries | enumeration-001 through enumeration-003 |
+| [MMFF initial state](mmff-initial-minimum.md) and [nonbonded terms](mmff-nonbonded-cutoffs.md) | Exact and displaced starts, singular controls and 896 fields | force-007, saddle points |
 | [Finalized nodes](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) | 5,418 labelled summaries, append and duplicate controls | flexophore-004, real descriptor distributions |
 | [Flexophore clusters](flexophore-clusters.md) | 33,866 graphs and 3,240 pairs of bin bounds | flexophore-002 and documentation in flexophore-003 |
 | [Flexophore indices](flexophore-index.md) | 20,825 point pairs and 41,650 directed lookups | flexophore-001, shared mutable tables |
@@ -94,11 +97,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 119 differences across
-106 focused regressions and thirteen related methods. All 104 distinct paired
+time with proposed expectations. The pin produced 129 differences across
+116 focused regressions and thirteen related methods. All 114 distinct paired
 controls passed.
 
-The 525 JUnit methods include eight Bootstrap tests. Additional shared data
+The 550 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -129,16 +132,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1323 of 13,582 public
-declarations, leaving 12,259 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1379 of 13,582 public
+declarations, leaving 12,203 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 136
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 141
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,214 were entered](../reports/reach.json)
-(21.6%), 1323 were explicitly called (12.9%) and 1301 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,272 were entered](../reports/reach.json)
+(22.1%), 1379 were explicitly called (13.4%) and 1357 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -154,9 +157,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2000 / 2388 | 1678 / 2220 |
+| Canonizer | 2006 / 2388 | 1698 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 244 / 338 | 195 / 306 |
+| CanonizerMesoHelper | 244 / 338 | 196 / 306 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
 | ExtendedMolecule | 1413 / 1911 | 1273 / 2043 |
@@ -165,19 +168,22 @@ is made from internal execution.
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 876 / 1667 | 601 / 1417 |
+| Molecule | 880 / 1667 | 605 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 182 / 291 |
 | MolfileParser | 536 / 793 | 313 / 586 |
 | MolfileV3Creator | 225 / 315 | 161 / 259 |
 | RingCollection | 351 / 435 | 296 / 400 |
-| SSSearcher | 772 / 899 | 588 / 822 |
+| SSSearcher | 773 / 899 | 589 / 822 |
 | SSSearcherWithIndex | 140 / 286 | 75 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 456 / 820 | 429 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
-| StereoMolecule | 184 / 238 | 141 / 230 |
+| StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
+| StereoMolecule | 185 / 238 | 142 / 230 |
+| StructureSearch | 38 / 117 | 15 / 74 |
+| StructureSearchSpecification | 51 / 56 | 47 / 66 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |
@@ -229,8 +235,8 @@ is made from internal execution.
 | InteractionTerm | 29 / 30 | 6 / 10 |
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
-| AbstractForceField | 200 / 210 | 97 / 111 |
-| AngleBend | 55 / 57 | 19 / 22 |
+| AbstractForceField | 202 / 210 | 99 / 111 |
+| AngleBend | 55 / 57 | 20 / 22 |
 | Electrostatic | 46 / 47 | 33 / 36 |
 | ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
 | MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
@@ -241,7 +247,7 @@ is made from internal execution.
 | Separation | 22 / 22 | 16 / 16 |
 | SortedPair | 21 / 21 | 20 / 20 |
 | TorsionAngle | 79 / 81 | 31 / 34 |
-| VanDerWaals | 84 / 84 | 32 / 34 |
+| VanDerWaals | 84 / 84 | 33 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
 | Angle | 76 / 92 | 29 / 48 |
 | Atom | 15 / 15 | 7 / 8 |
@@ -301,6 +307,8 @@ is made from internal execution.
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
 | Reaction | 217 / 357 | 148 / 296 |
 | ReactionEncoder | 308 / 410 | 222 / 358 |
+| ReactionSearch | 39 / 178 | 16 / 110 |
+| ReactionSearchSpecification | 61 / 64 | 47 / 64 |
 | BitUtils | 42 / 43 | 6 / 6 |
 | IntArrayComparator | 11 / 11 | 16 / 16 |
 | SortedList | 68 / 68 | 46 / 46 |

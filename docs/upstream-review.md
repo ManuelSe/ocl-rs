@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [106 characterizations](../validation/deviations/open.json) remain
+All [116 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -113,6 +113,16 @@ be reviewed when its result changes.
 | flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · [PR 277](https://github.com/Actelion/openchemlib/pull/277) open |
 | flexophore-002 | The last distinct cluster is omitted. Include every distinct membership once. | [Controls](flexophore-clusters.md) · [PR 275](https://github.com/Actelion/openchemlib/pull/275) open |
 | flexophore-004 | Adding a new type to a finalized PPNode can exceed its storage. Reserve space before writing. | [Controls](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) · shared with flexophore-002 · [PR 275](https://github.com/Actelion/openchemlib/pull/275) open |
+| search-002 | NaN is accepted for structure, reaction centre and periphery cutoffs. Each threshold must be inside its declared range. | [Controls](search-execution.md) · local review |
+| search-003 | Validation requires a query even in the two modes for external criteria alone. A missing query is valid in TYPE_NO_STRUCTURE and TYPE_NO_REACTION. | [Controls](search-execution.md) · local review |
+| search-004 | The retron getter returns null after a fingerprint is supplied. The corresponding retron fingerprint should be returned. | [Controls](search-execution.md) · local review |
+| search-005 | Two matches are returned for a limit of one, with successful status. Only one match should be returned and the count limit reported. | [Controls](search-execution.md) · local review |
+| search-006 | For 2,048 rows no range is announced and the updates are −2,047 and −1,023. Progress should be based on the same row count as the work queue. | [Controls](search-execution.md) · local review |
+| search-007 | A status request from a row callback throws ArrayIndexOutOfBoundsException. The active state should be reported as running. | [Controls](search-execution.md) · local review |
+| enumeration-001 | An AND group spanning a tetrahedral centre and a biaryl axis is enumerated as two independent choices. Both relative configurations are returned. The centre and axis must be inverted together. Two mirror images are expected, or one when enantiomers are skipped. | [Controls](stereo-enumeration.md) · local review |
+| enumeration-002 | At 31 independent choices a negative count is returned. At 32 the reported count is 1. A count larger than the signed int return type can hold must be reported as unrepresentable. | [Controls](stereo-enumeration.md) · local review |
+| enumeration-003 | isCorrectStereoIsomer accepts the opposite tetrahedral, alkene or biaryl configuration at an already assigned site. Only the original configuration should be accepted at a fixed site, including in the presence of other varying sites. | [Controls](stereo-enumeration.md) · local review |
+| force-007 | Chlorine at its equilibrium distance of 2.02 Å has zero energy and gradient. minimise() returns 2. Return 0 and leave both atoms in place. A shorter or longer bond would increase the energy. | [Controls](mmff-initial-minimum.md) · local review |
 
 ## Documentation only
 
@@ -531,3 +541,16 @@ local revision. All 17 upstream workflows passed and all 17 PRs were
 open at this check. The smallest spacing across 83 queued submissions
 through PR 291 was 74 seconds. PR 275 covers two linked regressions.
 The scientific reference and all pin-specific dispositions are unchanged.
+
+## December 27 search, enumeration and stationary starts
+
+Six search, three stereo enumeration and one MMFF draft were verified
+separately against 4a80692d. Each corrected regression failed on that
+parent and the pin. The paired control passed in each case. Both passed
+with the respective patch. All ten Java examples were compiled for Java 8
+and replayed against the pin, 2026.12.2, 4a80692d, each isolated fix and
+a build including the fifteen previous behavioral proposals. The last
+build passed all 549 portable checks with JAR SHA-256
+`cc0862ca4508d4027c8d49dfbf03d6da0b6c98ad6398b8761888abeb43c9b7b5`.
+The unchanged comparison builds both reproduced 30 failures at the
+specified sites for 26 issues. No approval is inferred from these results.

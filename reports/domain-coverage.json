@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1678,
+        1698,
         2220
       ],
       "LINE": [
-        2000,
+        2006,
         2388
       ],
       "METHOD": [
@@ -170,7 +170,7 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        195,
+        196,
         306
       ],
       "LINE": [
@@ -292,11 +292,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        601,
+        605,
         1417
       ],
       "LINE": [
-        876,
+        880,
         1667
       ],
       "METHOD": [
@@ -390,11 +390,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        588,
+        589,
         822
       ],
       "LINE": [
-        772,
+        773,
         899
       ],
       "METHOD": [
@@ -458,18 +458,60 @@
         9
       ]
     },
+    "com.actelion.research.chem.StereoIsomerEnumerator": {
+      "BRANCH": [
+        121,
+        124
+      ],
+      "LINE": [
+        139,
+        139
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        141,
+        142,
         230
       ],
       "LINE": [
-        184,
+        185,
         238
       ],
       "METHOD": [
         23,
         28
+      ]
+    },
+    "com.actelion.research.chem.StructureSearch": {
+      "BRANCH": [
+        15,
+        74
+      ],
+      "LINE": [
+        38,
+        117
+      ],
+      "METHOD": [
+        5,
+        7
+      ]
+    },
+    "com.actelion.research.chem.StructureSearchSpecification": {
+      "BRANCH": [
+        47,
+        66
+      ],
+      "LINE": [
+        51,
+        56
+      ],
+      "METHOD": [
+        21,
+        21
       ]
     },
     "com.actelion.research.chem.alignment3d.KabschAlignment": {
@@ -1176,11 +1218,11 @@
     },
     "com.actelion.research.chem.forcefield.AbstractForceField": {
       "BRANCH": [
-        97,
+        99,
         111
       ],
       "LINE": [
-        200,
+        202,
         210
       ],
       "METHOD": [
@@ -1190,7 +1232,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.AngleBend": {
       "BRANCH": [
-        19,
+        20,
         22
       ],
       "LINE": [
@@ -1344,7 +1386,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.VanDerWaals": {
       "BRANCH": [
-        32,
+        33,
         34
       ],
       "LINE": [
@@ -2148,6 +2190,34 @@
       "METHOD": [
         13,
         15
+      ]
+    },
+    "com.actelion.research.chem.reaction.ReactionSearch": {
+      "BRANCH": [
+        16,
+        110
+      ],
+      "LINE": [
+        39,
+        178
+      ],
+      "METHOD": [
+        4,
+        10
+      ]
+    },
+    "com.actelion.research.chem.reaction.ReactionSearchSpecification": {
+      "BRANCH": [
+        47,
+        64
+      ],
+      "LINE": [
+        61,
+        64
+      ],
+      "METHOD": [
+        20,
+        20
       ]
     },
     "com.actelion.research.util.BitUtils": {

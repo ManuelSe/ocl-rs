@@ -109,7 +109,17 @@
     "io-006",
     "flexophore-001",
     "flexophore-002",
-    "flexophore-004"
+    "flexophore-004",
+    "search-002",
+    "search-003",
+    "search-004",
+    "search-005",
+    "search-006",
+    "search-007",
+    "enumeration-001",
+    "enumeration-002",
+    "enumeration-003",
+    "force-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

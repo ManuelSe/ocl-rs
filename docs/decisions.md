@@ -609,3 +609,19 @@ Keep Java measurements in a new file per replay. JVM messages remain in
 the CI log. A byte mismatch still fails without filtering or automatic
 acceptance on retry. Save bounded evidence from the first unequal row
 on failure. The unarchived profile 123 discrepancy stays unresolved.
+
+## 2026-12-27 · Search concurrency and molecular controls
+
+Check result membership and cardinality without imposing an order on
+worker completion. Synchronize the exact-match reproduction at data access
+and sample active state inside row filtering. Keep valid full results
+distinct from truncation triggered by an extra match. Record original
+progress arguments without assuming every consumer interprets negatives
+as absolute values.
+
+Count shared stereo groups by type and number across both atoms and axes.
+Keep the alternatives for unrepresentable counts and initial convergence
+subject to review. A stationary gradient alone cannot distinguish a saddle
+from a minimum. Include diagonal linear water as well as collapsed and
+displaced starts. For nonbonded terms test initial membership separately
+from movement of an existing pair across a cutoff.

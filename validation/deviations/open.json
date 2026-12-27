@@ -1078,5 +1078,105 @@
     "evidence": "docs/flexophore-clusters.md",
     "observed": "Adding a distinct interaction to a finalized PPNode throws ArrayIndexOutOfBoundsException during alkane cluster summarization.",
     "expected": "A newly added type survives another realization with the same bytes as adding both types before the first realization."
+  },
+  {
+    "id": "search-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchSpecTest.nanCutoffs",
+    "control": "SearchSpecTest.thresholdEdges",
+    "evidence": "docs/search-execution.md",
+    "observed": "NaN is accepted for structure, reaction centre and periphery cutoffs.",
+    "expected": "Each threshold must be inside its declared range."
+  },
+  {
+    "id": "search-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchSpecTest.externalCriteria",
+    "control": "SearchSpecTest.missingChemicalQuery",
+    "evidence": "docs/search-execution.md",
+    "observed": "Validation requires a query even in the two modes for external criteria alone.",
+    "expected": "A missing query is valid in TYPE_NO_STRUCTURE and TYPE_NO_REACTION."
+  },
+  {
+    "id": "search-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchSpecTest.suppliedRetron",
+    "control": "SearchSpecTest.descriptorRoles",
+    "evidence": "docs/search-execution.md",
+    "observed": "The retron getter returns null after a fingerprint is supplied.",
+    "expected": "The corresponding retron fingerprint should be returned."
+  },
+  {
+    "id": "search-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchExecutionTest.matchLimit",
+    "control": "SearchExecutionTest.filtered",
+    "evidence": "docs/search-execution.md",
+    "observed": "Two matches are returned for a limit of one, with successful status.",
+    "expected": "Only one match should be returned and the count limit reported."
+  },
+  {
+    "id": "search-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchExecutionTest.progressUnits",
+    "control": "SearchExecutionTest.smallScans",
+    "evidence": "docs/search-execution.md",
+    "observed": "For 2,048 rows no range is announced and the updates are −2,047 and −1,023.",
+    "expected": "Progress should be based on the same row count as the work queue."
+  },
+  {
+    "id": "search-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SearchExecutionTest.activeStatus",
+    "control": "SearchExecutionTest.statusEndpoints",
+    "evidence": "docs/search-execution.md",
+    "observed": "A status request from a row callback throws ArrayIndexOutOfBoundsException.",
+    "expected": "The active state should be reported as running."
+  },
+  {
+    "id": "enumeration-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEnumerationTest.sharedAtomAndAxis",
+    "control": "StereoEnumerationTest.independentAtomAndAxis",
+    "evidence": "docs/stereo-enumeration.md",
+    "observed": "An AND group spanning a tetrahedral centre and a biaryl axis is enumerated as two independent choices. Both relative configurations are returned.",
+    "expected": "The centre and axis must be inverted together. Two mirror images are expected, or one when enantiomers are skipped."
+  },
+  {
+    "id": "enumeration-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEnumerationTest.countOverflow",
+    "control": "StereoEnumerationTest.countBoundaries",
+    "evidence": "docs/stereo-enumeration.md",
+    "observed": "At 31 independent choices a negative count is returned. At 32 the reported count is 1.",
+    "expected": "A count larger than the signed int return type can hold must be reported as unrepresentable."
+  },
+  {
+    "id": "enumeration-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoEnumerationTest.fixedConfiguration",
+    "control": "StereoEnumerationTest.varyingConfiguration",
+    "evidence": "docs/stereo-enumeration.md",
+    "observed": "isCorrectStereoIsomer accepts the opposite tetrahedral, alkene or biaryl configuration at an already assigned site.",
+    "expected": "Only the original configuration should be accepted at a fixed site, including in the presence of other varying sites."
+  },
+  {
+    "id": "force-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "InitialMinimumTest.exactInitialMinimum",
+    "control": "InitialMinimumTest.convergenceControls",
+    "evidence": "docs/mmff-initial-minimum.md",
+    "observed": "Chlorine at its equilibrium distance of 2.02 Å has zero energy and gradient. minimise() returns 2.",
+    "expected": "Return 0 and leave both atoms in place. A shorter or longer bond would increase the energy."
   }
 ]
