@@ -4958,5 +4958,155 @@
     "evidence": "docs/matrix-transforms.md",
     "observed": "Extra tabs and line breaks are added when only part of a matrix is formatted.",
     "expected": "The same text should be produced as for a matrix containing just those rows and columns."
+  },
+  {
+    "id": "wmf-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.highByteLabels",
+    "control": "WMFExportTest.labelControls",
+    "evidence": "docs/wmf-export.md",
+    "observed": "The text bytes are B0 FF. In a font name, Élan becomes C9 FF 61 6E.",
+    "expected": "The bytes should be B0 43 for °C and C9 6C 61 6E for Élan."
+  },
+  {
+    "id": "wmf-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.repeatWrite",
+    "control": "WMFExportTest.framingRejectsCorruption",
+    "evidence": "docs/wmf-export.md",
+    "observed": "A one-command file grows from 34 to 40 bytes after the second save. Further drawing commands are placed after the first end record.",
+    "expected": "The same bytes should be written for an unchanged drawing, with one end record at the end of the file."
+  },
+  {
+    "id": "wmf-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.signedVertices",
+    "control": "WMFExportTest.transformedGraphicsState",
+    "evidence": "docs/wmf-export.md",
+    "observed": "The first point of a line translated by (−12, −17) is (−9, −13). A closed polygon can also end at a different point from its start.",
+    "expected": "The translated point should be (−10, −14). A closed path should return to the same rounded vertex."
+  },
+  {
+    "id": "wmf-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.dashedStroke",
+    "control": "WMFExportTest.solidBond",
+    "evidence": "docs/wmf-export.md",
+    "observed": "A bridge between two carbon atoms is exported with its label and no dash contours. A dashed test line is omitted as well.",
+    "expected": "The bond and the gaps between dashes should both be visible."
+  },
+  {
+    "id": "wmf-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.portraitMirror",
+    "control": "WMFExportTest.ordinaryBitmaps",
+    "evidence": "docs/wmf-export.md",
+    "observed": "Mirroring a 2×3 image throws ArrayIndexOutOfBoundsException. A crop of an opaque top row can instead display the bottom row when a white background is supplied.",
+    "expected": "Rows should be mirrored independently. Changing the background should have no effect on the selected opaque pixels."
+  },
+  {
+    "id": "wmf-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFExportTest.attributedInteger",
+    "control": "WMFExportTest.attributedFloat",
+    "evidence": "docs/wmf-export.md",
+    "observed": "The integer overload is entered repeatedly without any text being drawn.",
+    "expected": "The same text outline should be produced at (12, 32) and at (12f, 32f)."
+  },
+  {
+    "id": "flexmatch-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.operandReplacement",
+    "control": "FlexMatchTest.overlap",
+    "evidence": "docs/flex-matching.md",
+    "observed": "After an operand is replaced, direct node and histogram lookups can return scores from the previous comparison. A smaller graph can also display rows from an earlier graph.",
+    "expected": "The first lookup should describe the current query and base, regardless of which scoring method is called first."
+  },
+  {
+    "id": "flexmatch-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.optimisticReset",
+    "control": "FlexMatchTest.overlap",
+    "evidence": "docs/flex-matching.md",
+    "observed": "After optimistic matching is switched on and back off, a one-bin overlap out of seven is still accepted with the default threshold of 0.15.",
+    "expected": "The original threshold should be used when optimistic mode is disabled, including a threshold supplied by the caller."
+  },
+  {
+    "id": "flexmatch-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.maximumSize",
+    "control": "FlexMatchTest.sizeControls",
+    "evidence": "docs/flex-matching.md",
+    "observed": "The handler accepts up to 64 points. Assigning a graph with exactly 64 to the matching objective throws a limit exception.",
+    "expected": "The declared maximum of 64 should be usable on both sides. A 65th point should still be rejected."
+  },
+  {
+    "id": "flexmatch-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.invalidQuery",
+    "control": "FlexMatchTest.invalidBase",
+    "evidence": "docs/flex-matching.md",
+    "observed": "An invalid interaction type in a newly supplied query is reported as a problem with the base.",
+    "expected": "An error raised by query validation should identify the query and preserve the offending type."
+  },
+  {
+    "id": "flexmatch-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.onePointSolution",
+    "control": "FlexMatchTest.handlerReuse",
+    "evidence": "docs/flex-matching.md",
+    "observed": "The score for two identical single points is 1. The recent solution contains no points and getBestMatch returns null.",
+    "expected": "The existing positive score should be accompanied by the accepted mapping between the two points."
+  },
+  {
+    "id": "flexmatch-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.partialColors",
+    "control": "FlexMatchTest.completeColors",
+    "evidence": "docs/flex-matching.md",
+    "observed": "Only one of two matching atoms is colored when the first reference point is unmatched.",
+    "expected": "Both matching atoms should have the same colors and radii as their corresponding reference atoms. Unmatched points should remain uncolored."
+  },
+  {
+    "id": "flexmatch-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.creationFailure",
+    "control": "FlexMatchTest.suppliedConformation",
+    "evidence": "docs/flex-matching.md",
+    "observed": "A thrown creation error is lost. The visualization is null or a failure descriptor is returned, yet getRecentException() also returns null.",
+    "expected": "The original cause should remain available after a caught failure and be cleared when another creation starts."
+  },
+  {
+    "id": "flexmatch-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.retainedHydrogen",
+    "control": "FlexMatchTest.mappedPhenol",
+    "evidence": "docs/flex-matching.md",
+    "observed": "When atom mappings are requested for phenol with an explicit O–H bond and a separate water molecule, descriptor creation throws at index 7.",
+    "expected": "The two points should be returned with original atom indices, just as for the implicit hydrogen representation."
+  },
+  {
+    "id": "flexmatch-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexMatchTest.zeroExtent",
+    "control": "FlexMatchTest.rawPositiveBin",
+    "evidence": "docs/flex-matching.md",
+    "observed": "With smoothing disabled, identical two-point graphs whose only distance occupies bin zero yield NaN despite unit node and histogram scores.",
+    "expected": "When every point is mapped, coverage should be complete even when the total tree length is zero."
   }
 ]

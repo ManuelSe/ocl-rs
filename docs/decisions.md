@@ -1054,3 +1054,15 @@ molecule-level chirality label. Keep this a development comparison.
 Recover the two directed stretch-bend constants by mixed energy
 differences and radial gradient projections. Report literal table
 coverage separately from molecular witnesses for parameter selection.
+
+### 2026-12-27 · Depiction and flexophore boundaries
+
+Treat WMF crop and mirror changes together. Separate changes each lost
+36 cases in which two mistakes compensated. Keep Java2D pixel expectations
+and external reader checks separate from byte layout. No native clipboard
+or Windows playback claim is made.
+
+Preserve the configured flexophore threshold when optimistic matching
+is disabled. For coincident point sets restrict the proposed unit
+coverage to complete assignments. The meaning of partial coverage
+at zero extent remains undecided. Check singleton coloring independently.

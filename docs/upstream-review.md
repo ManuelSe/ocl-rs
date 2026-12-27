@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [494 characterizations](../validation/deviations/open.json) remain
+All [509 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -507,6 +507,21 @@ be reviewed when its result changes.
 | matrix-011 | An IndexOutOfBoundsException is thrown when a table with one label per row is formatted. Each label should be printed at the start of the corresponding row. | [Controls](matrix-transforms.md) · local review |
 | matrix-012 | The separator passed to toStringWithColTags is ignored in both the header and the data. The supplied string should separate adjacent fields. | [Controls](matrix-transforms.md) · local review |
 | matrix-013 | Extra tabs and line breaks are added when only part of a matrix is formatted. The same text should be produced as for a matrix containing just those rows and columns. | [Controls](matrix-transforms.md) · local review |
+| wmf-001 | The text bytes are B0 FF. In a font name, Élan becomes C9 FF 61 6E. The bytes should be B0 43 for °C and C9 6C 61 6E for Élan. | [Controls](wmf-export.md) · local review |
+| wmf-002 | A one-command file grows from 34 to 40 bytes after the second save. Further drawing commands are placed after the first end record. The same bytes should be written for an unchanged drawing, with one end record at the end of the file. | [Controls](wmf-export.md) · local review |
+| wmf-003 | The first point of a line translated by (−12, −17) is (−9, −13). A closed polygon can also end at a different point from its start. The translated point should be (−10, −14). A closed path should return to the same rounded vertex. | [Controls](wmf-export.md) · local review |
+| wmf-004 | A bridge between two carbon atoms is exported with its label and no dash contours. A dashed test line is omitted as well. The bond and the gaps between dashes should both be visible. | [Controls](wmf-export.md) · local review |
+| wmf-005 | Mirroring a 2×3 image throws ArrayIndexOutOfBoundsException. A crop of an opaque top row can instead display the bottom row when a white background is supplied. Rows should be mirrored independently. Changing the background should have no effect on the selected opaque pixels. | [Controls](wmf-export.md) · local review |
+| wmf-006 | The integer overload is entered repeatedly without any text being drawn. The same text outline should be produced at (12, 32) and at (12f, 32f). | [Controls](wmf-export.md) · local review |
+| flexmatch-001 | After an operand is replaced, direct node and histogram lookups can return scores from the previous comparison. A smaller graph can also display rows from an earlier graph. The first lookup should describe the current query and base, regardless of which scoring method is called first. | [Controls](flex-matching.md) · local review |
+| flexmatch-002 | After optimistic matching is switched on and back off, a one-bin overlap out of seven is still accepted with the default threshold of 0.15. The original threshold should be used when optimistic mode is disabled, including a threshold supplied by the caller. | [Controls](flex-matching.md) · local review |
+| flexmatch-003 | The handler accepts up to 64 points. Assigning a graph with exactly 64 to the matching objective throws a limit exception. The declared maximum of 64 should be usable on both sides. A 65th point should still be rejected. | [Controls](flex-matching.md) · local review |
+| flexmatch-004 | An invalid interaction type in a newly supplied query is reported as a problem with the base. An error raised by query validation should identify the query and preserve the offending type. | [Controls](flex-matching.md) · local review |
+| flexmatch-005 | The score for two identical single points is 1. The recent solution contains no points and getBestMatch returns null. The existing positive score should be accompanied by the accepted mapping between the two points. | [Controls](flex-matching.md) · local review |
+| flexmatch-006 | Only one of two matching atoms is colored when the first reference point is unmatched. Both matching atoms should have the same colors and radii as their corresponding reference atoms. Unmatched points should remain uncolored. | [Controls](flex-matching.md) · local review |
+| flexmatch-007 | A thrown creation error is lost. The visualization is null or a failure descriptor is returned, yet getRecentException() also returns null. The original cause should remain available after a caught failure and be cleared when another creation starts. | [Controls](flex-matching.md) · local review |
+| flexmatch-008 | When atom mappings are requested for phenol with an explicit O–H bond and a separate water molecule, descriptor creation throws at index 7. The two points should be returned with original atom indices, just as for the implicit hydrogen representation. | [Controls](flex-matching.md) · local review |
+| flexmatch-009 | With smoothing disabled, identical two-point graphs whose only distance occupies bin zero yield NaN despite unit node and histogram scores. When every point is mapped, coverage should be complete even when the total tree length is zero. | [Controls](flex-matching.md) · local review |
 
 ## Documentation only
 

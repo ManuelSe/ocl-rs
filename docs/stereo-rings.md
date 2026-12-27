@@ -27,6 +27,9 @@ explicit neighbors. H remains last. Repeat after decoding with the
 permutation from original atoms to canonical positions. Check charges,
 single bonds, nonaromaticity, ring sizes, degrees through exact edge lists,
 implicit H, halogen identity, local parities and re-encoded IDCode.
+Require absolute ESR groups, genuine stereocenter flags on the ring
+carbons and no pseudo parities. The three-site F, Cl, Br input is
+frozen as a literal to detect a global reversal of the tag convention.
 
 An isomorphism of these graphs must preserve the unique cycle. Rotate the
 ordered word or reverse it and invert all signs. Require a bijection

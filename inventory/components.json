@@ -147,6 +147,7 @@
       "FileHelperTest",
       "FingerprintTest",
       "FingerprintTreeTest",
+      "FlexMatchTest",
       "FlexibleGeometryTest",
       "FlexibleSearchAuditTest",
       "FlexophoreClusterTest",
@@ -326,7 +327,8 @@
       "UnbondedLengthTest",
       "VectorGeometryAuditTest",
       "VectorSimilarityAuditTest",
-      "VisualCodecTest"
+      "VisualCodecTest",
+      "WMFExportTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

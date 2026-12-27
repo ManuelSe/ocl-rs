@@ -133,6 +133,24 @@ def expected_outcomes(outstanding, revision=None):
             "ExtendedSelectionTest.multipleExcludedMatches",
             "ExtendedSelectionTest.excludedColors",
         })
+    if "wmf-001" in outstanding:
+        failures.update({
+            "WMFExportTest.fontNameBytes",
+        })
+    if "wmf-003" in outstanding:
+        failures.update({
+            "WMFExportTest.closedPath",
+            "WMFExportTest.curvesAndContours",
+        })
+    if "wmf-004" in outstanding:
+        failures.update({
+            "WMFExportTest.queryBridge",
+        })
+    if "wmf-005" in outstanding:
+        failures.update({
+            "WMFExportTest.horizontalMirror",
+            "WMFExportTest.verticalCrops",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

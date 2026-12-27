@@ -18,6 +18,9 @@ class StereoRings {
       seen[a] = true;
       atoms.append(mol.getAtomLabel(a)).append(mol.getImplicitHydrogens(a))
           .append(mol.getAtomRingSize(a));
+      if (mol.isAtomStereoCenter(a) != (i % 2 == 0) || mol.isAtomParityPseudo(a)
+          || mol.getAtomESRType(a) != Molecule.cESRTypeAbs)
+        throw new AssertionError("stereo flags at " + i);
       parity.append(mol.getAtomParity(a));
     }
     String[] edges = new String[mol.getAllBonds()];

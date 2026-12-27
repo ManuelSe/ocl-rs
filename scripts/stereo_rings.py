@@ -95,6 +95,7 @@ def check(sites, smiles, data):
 
 def controls():
     abc = (0, 2, 4)
+    require(next(specimens(3)) == (abc, "[C@@H]1(F)[C@H](Cl)[C@@H]1(Br)"), "ring closure signs")
     require(orbit(abc) == orbit((5, 3, 1)) == orbit((4, 0, 2)), "reversal or rotation")
     require(orbit(abc) != orbit(mirror(abc)), "mirror collapse")
     pair = (0, 2, 4, 1, 3, 5)

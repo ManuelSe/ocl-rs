@@ -170,15 +170,15 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        460,
+        492,
         1086
       ],
       "LINE": [
-        806,
+        862,
         1551
       ],
       "METHOD": [
-        69,
+        71,
         88
       ]
     },
@@ -314,11 +314,11 @@
         26
       ],
       "LINE": [
-        54,
+        59,
         67
       ],
       "METHOD": [
-        13,
+        14,
         15
       ]
     },
@@ -394,11 +394,11 @@
     },
     "com.actelion.research.chem.ExtendedMoleculeFunctions": {
       "BRANCH": [
-        576,
+        577,
         617
       ],
       "LINE": [
-        986,
+        987,
         1004
       ],
       "METHOD": [
@@ -1178,6 +1178,20 @@
         30
       ]
     },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerFlexophore": {
+      "BRANCH": [
+        85,
+        102
+      ],
+      "LINE": [
+        202,
+        221
+      ],
+      "METHOD": [
+        35,
+        35
+      ]
+    },
     "com.actelion.research.chem.descriptor.DescriptorHandlerFunctionalGroups": {
       "BRANCH": [
         42,
@@ -1318,6 +1332,20 @@
         8
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.FlexophoreAtomContributionColors": {
+      "BRANCH": [
+        17,
+        28
+      ],
+      "LINE": [
+        45,
+        53
+      ],
+      "METHOD": [
+        9,
+        9
+      ]
+    },
     "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables": {
       "BRANCH": [
         12,
@@ -1362,15 +1390,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz": {
       "BRANCH": [
-        279,
+        293,
         352
       ],
       "LINE": [
-        565,
+        583,
         643
       ],
       "METHOD": [
-        81,
+        82,
         83
       ]
     },
@@ -1430,6 +1458,20 @@
         74
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher.ObjectiveBlurFlexophoreHardMatchUncovered": {
+      "BRANCH": [
+        207,
+        230
+      ],
+      "LINE": [
+        458,
+        509
+      ],
+      "METHOD": [
+        43,
+        43
+      ]
+    },
     "com.actelion.research.chem.descriptor.flexophore.generator.ConstantsFlexophoreGenerator": {
       "LINE": [
         6,
@@ -1456,15 +1498,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.redgraph.SubGraphIndices": {
       "BRANCH": [
-        80,
+        82,
         82
       ],
       "LINE": [
-        145,
+        149,
         149
       ],
       "METHOD": [
-        22,
+        23,
         23
       ]
     },
@@ -2212,7 +2254,7 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        177,
+        178,
         196
       ],
       "LINE": [
@@ -3586,6 +3628,48 @@
         15
       ]
     },
+    "com.actelion.research.gui.wmf.WMF": {
+      "BRANCH": [
+        51,
+        64
+      ],
+      "LINE": [
+        318,
+        350
+      ],
+      "METHOD": [
+        54,
+        55
+      ]
+    },
+    "com.actelion.research.gui.wmf.WMFGraphics": {
+      "BRANCH": [
+        83,
+        102
+      ],
+      "LINE": [
+        362,
+        415
+      ],
+      "METHOD": [
+        56,
+        64
+      ]
+    },
+    "com.actelion.research.gui.wmf.WMFGraphics2D": {
+      "BRANCH": [
+        82,
+        136
+      ],
+      "LINE": [
+        343,
+        396
+      ],
+      "METHOD": [
+        79,
+        84
+      ]
+    },
     "com.actelion.research.util.Angle": {
       "BRANCH": [
         26,
@@ -3810,6 +3894,20 @@
         120
       ]
     },
+    "com.actelion.research.util.graph.complete.CompleteGraphMatcher": {
+      "BRANCH": [
+        73,
+        102
+      ],
+      "LINE": [
+        162,
+        192
+      ],
+      "METHOD": [
+        16,
+        16
+      ]
+    },
     "org.openmolecules.chem.conf.gen.BaseConformer": {
       "BRANCH": [
         132,
@@ -3826,7 +3924,7 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        267,
+        268,
         297
       ],
       "LINE": [
@@ -4008,7 +4106,7 @@
     },
     "org.openmolecules.chem.conf.so.ConformationSelfOrganizer": {
       "BRANCH": [
-        255,
+        256,
         336
       ],
       "LINE": [

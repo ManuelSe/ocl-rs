@@ -39,7 +39,7 @@
     },
     "com.actelion.research.calc.graph": {
       "both": 0,
-      "entered": 0,
+      "entered": 2,
       "explicit": 0,
       "public": 2
     },
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 945,
-      "entered": 1037,
-      "explicit": 951,
+      "both": 946,
+      "entered": 1038,
+      "explicit": 952,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -170,9 +170,9 @@
       "public": 6
     },
     "com.actelion.research.chem.conf": {
-      "both": 142,
+      "both": 143,
       "entered": 155,
-      "explicit": 142,
+      "explicit": 143,
       "public": 160
     },
     "com.actelion.research.chem.conf.torsionstrain": {
@@ -194,15 +194,15 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 84,
-      "entered": 106,
-      "explicit": 88,
+      "both": 115,
+      "entered": 138,
+      "explicit": 119,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
-      "both": 213,
-      "entered": 235,
-      "explicit": 213,
+      "both": 221,
+      "entered": 248,
+      "explicit": 222,
       "public": 363
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator": {
@@ -212,9 +212,9 @@
       "public": 95
     },
     "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 31,
+      "entered": 41,
+      "explicit": 31,
       "public": 51
     },
     "com.actelion.research.chem.descriptor.flexophore.entity": {
@@ -230,14 +230,14 @@
       "public": 4
     },
     "com.actelion.research.chem.descriptor.flexophore.generator": {
-      "both": 8,
-      "entered": 9,
-      "explicit": 8,
+      "both": 9,
+      "entered": 29,
+      "explicit": 9,
       "public": 74
     },
     "com.actelion.research.chem.descriptor.flexophore.redgraph": {
       "both": 22,
-      "entered": 28,
+      "entered": 31,
       "explicit": 22,
       "public": 37
     },
@@ -339,7 +339,7 @@
     },
     "com.actelion.research.chem.interactions.statistics": {
       "both": 29,
-      "entered": 31,
+      "entered": 35,
       "explicit": 37,
       "public": 48
     },
@@ -536,9 +536,9 @@
       "public": 55
     },
     "com.actelion.research.gui.wmf": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 112,
+      "entered": 164,
+      "explicit": 134,
       "public": 213
     },
     "com.actelion.research.io": {
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 203,
-      "entered": 240,
+      "entered": 246,
       "explicit": 203,
       "public": 715
     },
@@ -596,9 +596,9 @@
       "public": 17
     },
     "com.actelion.research.util.graph.complete": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 20,
+      "entered": 36,
+      "explicit": 20,
       "public": 56
     },
     "com.actelion.research.util.hash": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 4015,
-    "entered": 4652,
-    "explicit": 4086,
+    "both": 4220,
+    "entered": 4974,
+    "explicit": 4314,
     "public": 10268
   }
 }

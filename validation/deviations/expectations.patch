@@ -2892,3 +2892,24 @@
 
    private static Matrix m() {
      return new Matrix(new int[][]{{1,2,3},{4,5,6}});
+--- a/WMFExportTest.java
++++ b/WMFExportTest.java
+@@ -17,7 +17,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class WMFExportTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static byte[] bytes(WMF w) throws IOException {
+     ByteArrayOutputStream out = new ByteArrayOutputStream();
+--- a/FlexMatchTest.java
++++ b/FlexMatchTest.java
+@@ -12,6 +12,6 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexMatchTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   // Single sp3 interactions. The label is the element number plus (3 << 7).
+   private static final int C = 390, N = 391, O = 392;

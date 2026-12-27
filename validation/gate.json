@@ -497,7 +497,22 @@
     "matrix-010",
     "matrix-011",
     "matrix-012",
-    "matrix-013"
+    "matrix-013",
+    "wmf-001",
+    "wmf-002",
+    "wmf-003",
+    "wmf-004",
+    "wmf-005",
+    "wmf-006",
+    "flexmatch-001",
+    "flexmatch-002",
+    "flexmatch-003",
+    "flexmatch-004",
+    "flexmatch-005",
+    "flexmatch-006",
+    "flexmatch-007",
+    "flexmatch-008",
+    "flexmatch-009"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

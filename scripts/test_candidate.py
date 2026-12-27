@@ -81,6 +81,24 @@ class CandidateComparison(unittest.TestCase):
                 "ExtendedSelectionTest.multipleExcludedMatches",
                 "ExtendedSelectionTest.excludedColors",
             }),
+            ("wmf-001", {
+                "WMFExportTest.highByteLabels",
+                "WMFExportTest.fontNameBytes",
+            }),
+            ("wmf-003", {
+                "WMFExportTest.signedVertices",
+                "WMFExportTest.closedPath",
+                "WMFExportTest.curvesAndContours",
+            }),
+            ("wmf-004", {
+                "WMFExportTest.dashedStroke",
+                "WMFExportTest.queryBridge",
+            }),
+            ("wmf-005", {
+                "WMFExportTest.portraitMirror",
+                "WMFExportTest.horizontalMirror",
+                "WMFExportTest.verticalCrops",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

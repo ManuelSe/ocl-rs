@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Forty additional methods exercise consequences of the same findings.
+Forty-six additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -43,6 +43,12 @@ Forty additional methods exercise consequences of the same findings.
 | ExtendedSelectionTest.alkeneSalts | Preserve alkene geometry when keeping a salt component |
 | ExtendedSelectionTest.multipleExcludedMatches | Keep unmatched exclusion sites out of all match results |
 | ExtendedSelectionTest.excludedColors | Color only matched target atoms |
+| WMFExportTest.fontNameBytes | Pack non-ASCII font names without high byte corruption |
+| WMFExportTest.closedPath | Emit the closing edge of a path |
+| WMFExportTest.curvesAndContours | Preserve disjoint contours and flattened curves |
+| WMFExportTest.queryBridge | Draw the dashed query bridge in the exported depiction |
+| WMFExportTest.horizontalMirror | Reflect landscape images without crossing rows |
+| WMFExportTest.verticalCrops | Choose the same source rows with and without background color |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -109,8 +115,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1638 JUnit methods, the following release check
-requires 435 specific failures among 1637 portable methods. Four are
+For the test revision with 1693 JUnit methods, the following release check
+requires 456 specific failures among 1692 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -125,6 +131,10 @@ For statistics-001, 1 additional check is required.
 For doublearray-002, 1 additional check is required.
 For extfunc-010, 1 additional check is required.
 For extfunc-011, 2 additional checks are required.
+For wmf-001, 1 additional check is required.
+For wmf-003, 2 additional checks are required.
+For wmf-004, 1 additional check is required.
+For wmf-005, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -337,7 +347,15 @@ rejects the comparison.
     --outstanding moldisthist-011 --outstanding matrix-008 \
     --outstanding matrix-009 --outstanding matrix-010 \
     --outstanding matrix-011 --outstanding matrix-012 \
-    --outstanding matrix-013 --outstanding srsearch-004
+    --outstanding matrix-013 --outstanding wmf-001 \
+    --outstanding wmf-002 --outstanding wmf-003 \
+    --outstanding wmf-004 --outstanding wmf-005 \
+    --outstanding wmf-006 --outstanding flexmatch-001 \
+    --outstanding flexmatch-002 --outstanding flexmatch-003 \
+    --outstanding flexmatch-004 --outstanding flexmatch-005 \
+    --outstanding flexmatch-006 --outstanding flexmatch-007 \
+    --outstanding flexmatch-008 --outstanding flexmatch-009 \
+    --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed
