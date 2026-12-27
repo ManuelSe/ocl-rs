@@ -100,15 +100,15 @@
     },
     "com.actelion.research.chem.AtomFunctionAnalyzer": {
       "BRANCH": [
-        178,
+        375,
         408
       ],
       "LINE": [
-        196,
+        342,
         354
       ],
       "METHOD": [
-        9,
+        20,
         21
       ]
     },
@@ -142,15 +142,15 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1736,
+        1840,
         2220
       ],
       "LINE": [
-        2033,
+        2108,
         2388
       ],
       "METHOD": [
-        97,
+        103,
         105
       ]
     },
@@ -170,11 +170,11 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        196,
+        202,
         306
       ],
       "LINE": [
-        244,
+        248,
         338
       ],
       "METHOD": [
@@ -226,15 +226,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1343,
+        1369,
         2043
       ],
       "LINE": [
-        1473,
+        1506,
         1911
       ],
       "METHOD": [
-        123,
+        127,
         142
       ]
     },
@@ -250,11 +250,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        492,
+        495,
         820
       ],
       "LINE": [
-        697,
+        702,
         1231
       ],
       "METHOD": [
@@ -306,16 +306,30 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        709,
+        861,
         1417
       ],
       "LINE": [
-        1001,
+        1161,
         1667
       ],
       "METHOD": [
-        183,
+        207,
         232
+      ]
+    },
+    "com.actelion.research.chem.Molecule3D": {
+      "BRANCH": [
+        118,
+        136
+      ],
+      "LINE": [
+        240,
+        254
+      ],
+      "METHOD": [
+        60,
+        61
       ]
     },
     "com.actelion.research.chem.MoleculeNeutralizer": {
@@ -460,11 +474,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        431,
+        438,
         814
       ],
       "LINE": [
-        457,
+        469,
         820
       ],
       "METHOD": [
@@ -728,6 +742,20 @@
       "METHOD": [
         8,
         10
+      ]
+    },
+    "com.actelion.research.chem.conf.HydrogenAssembler": {
+      "BRANCH": [
+        162,
+        202
+      ],
+      "LINE": [
+        232,
+        255
+      ],
+      "METHOD": [
+        12,
+        12
       ]
     },
     "com.actelion.research.chem.conf.SymmetryCorrectedRMSDCalculator": {
@@ -1008,6 +1036,20 @@
       "METHOD": [
         3,
         38
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
+      "BRANCH": [
+        52,
+        660
+      ],
+      "LINE": [
+        47,
+        695
+      ],
+      "METHOD": [
+        4,
+        74
       ]
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator": {

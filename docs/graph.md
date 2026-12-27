@@ -91,3 +91,13 @@ copy of the test class also detected three input mutations individually
 by assertion failure. Replace the edge endpoint k+1 with (k+2) modulo 9,
 the nitrogen charge +1 with −1, or the first order-two edit with order one.
 The scratch probes do not measure upstream mutation coverage.
+
+## Additional graph-002 controls
+
+The same pinned test checks the plain-H partition after setting explicit
+valence one, then returning to the default, at neighbour, ring and CIP levels.
+Compare warm identities against copies for carbon, nitrogen, phosphorus and
+sulfur. A cold carbon valence-two build also checks the singlet flag and IDCode
+round trip. Out-of-range values leave the carbon unchanged. The release
+and snapshot contain [PR 189](https://github.com/Actelion/openchemlib/pull/189)
+and pass the corrected expectations.

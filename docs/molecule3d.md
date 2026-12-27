@@ -108,3 +108,14 @@ serialization interoperability was not tested.
 
 These are local Java findings and proposed changes pending review.
 They do not establish a Rust contract or open the validation gate.
+
+## Fragment graph controls
+
+[FragmentDistanceTest](../validation/java/src/test/java/FragmentDistanceTest.java)
+checks StructureCalculator on interleaved components and a terminal plain
+hydrogen. The groups omit the plain hydrogen and are numbered from one.
+The distance matrix includes it. On chains and cycles of sizes 3 through 12,
+compare every ordered pair to index separation or the shorter arc. Reuse
+the same matrix for decreasing cutoffs down to zero to detect stale entries.
+A disconnected or out-of-range pair has distance −1. These cases also
+exercise the calculator independently of the exception in molecule3d-001.

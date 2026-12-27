@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [146 characterizations](../validation/deviations/open.json) remain
+All [170 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -153,6 +153,30 @@ be reviewed when its result changes.
 | oxidation-001 | Preparing cHelperNeighbours as documented still leaves the ring set null. Simple ring helpers can also miss delocalization. Return −2 for methanol carbon and oxygen. Use the same delocalization information as a caller that requested full ring helpers. | [Controls](oxidation-states.md) · local review |
 | oxidation-002 | Heavy water is assigned −4 on oxygen. An oxygen search for −4 matches, and one for −2 misses. Both O–D bonds contribute −1 to oxygen. The assignment should be −2 in both ordinary and heavy water. | [Controls](oxidation-states.md) · local review |
 | oxidation-003 | The same +1 sign is used for H–H as for O–H. An isolated H atom ignores its charge. Neutral H₂ has zero on each atom. For a free monatomic ion the oxidation state equals its charge. | [Controls](oxidation-states.md) · local review |
+| atomfunc-001 | On a phosphate anion, true is returned by the phosphate-specific method even when charge is considered. The general acid predicate returns false. The charged site should be accepted only when charge is ignored. The neutral OH sites should remain available. | [Controls](atom-functions.md) · local review |
+| atomfunc-002 | An empty neighbour list passes both amine checks. A labelled hydrogen fails the carbon check, even for a nitrogen bonded to a methyl group. At least one carbon substituent is needed for an amine. A labelled hydrogen should preserve the same functional group. | [Controls](atom-functions.md) · local review |
+| atomfunc-003 | The labelled hydrogen appears in the neighbour array. It is rejected as a non-carbon substituent or counted against the coordination limit. The structural basicity heuristic should give the same answer for methylamine and its N-deuterated form. | [Controls](atom-functions.md) · local review |
+| atomfunc-004 | The nitrogen and both oxygens of CH₃–O–N=O are flagged as part of a nitro group. One nitro group is reported by the molecule-level count. The methyl group in methyl nitrite is bonded through oxygen. Nitromethane has the methyl group bonded directly to nitrogen. | [Controls](atom-functions.md) · local review |
+| atomfunc-005 | The same N/O list gives a negative neighbour count of zero or one depending on which element was used before the list was set. When every allowed element has a property, the property should be reported for the list. A mixed list must still fail a property that only some members have. | [Controls](atom-functions.md) · local review |
+| molecule3d-001 | The same clear method is entered repeatedly until StackOverflowError. An empty molecule can be populated again. | [Controls](molecule3d.md) · local review |
+| molecule3d-002 | Writing 1, 2, 0 in sequence leaves the count at 3. The last assigned count is used. | [Controls](molecule3d.md) · local review |
+| molecule3d-003 | Appending a charged nitrogen-15 with x = 4.5 yields x = 0, mass 0 and charge 0. Coordinates, mass, charge and metadata survive the transfer. | [Controls](molecule3d.md) · local review |
+| molecule3d-004 | A triple bond is stored as type 3 with order 0. The type remains 4 and the order remains 3. | [Controls](molecule3d.md) · local review |
+| molecule3d-005 | One movable atom is reported after a second is added. Two are reported after both are removed from a counted pair. The count matches the current number of atoms without RIGID. | [Controls](molecule3d.md) · local review |
+| molecule3d-006 | Compacting a one-atom default molecule throws. A zero bond capacity also prevents subsequent growth. Live atoms and metadata survive and more atoms or bonds can be added. | [Controls](molecule3d.md) · local review |
+| atomedit-001 | After a label is removed from H in a C–H graph, two atoms are still counted. The ordinary terminal hydrogen should be treated as negligible after neighbour preparation. | [Controls](atom-edits.md) · local review |
+| atomedit-002 | Setting the label of carbon-13 to C clears its mass and abnormal valence even when the setter reports no change. Only the display label should be removed. | [Controls](atom-edits.md) · local review |
+| atomedit-003 | The first insertion of D gives mass zero. The same edit at the same point gives mass two. D and T should have mass numbers 2 and 3 on the first insertion. | [Controls](atom-edits.md) · local review |
+| atomedit-004 | After O and F are excluded, allowing N and O matches C and F instead. Only N and O should match. | [Controls](atom-edits.md) · local review |
+| atomedit-005 | Carbon-13 methane retains its isotope IDCode after the mass is cleared. The IDCode should match natural-abundance methane. | [Controls](atom-edits.md) · local review |
+| canonical-002 | Both copy overloads throw NullPointerException. The atoms and bonds should be copied in canonical order. | [Controls](canonizer-api.md) · local review |
+| canonical-003 | The IDCode from the converting Canonizer can differ from a fresh IDCode for the updated molecule. An AND group should be assigned to the correct atom or axis and the IDCode should reflect the conversion. | [Controls](canonizer-api.md) · local review |
+| canonical-004 | The first result is returned for different argument values. Each call should encode its requested coordinates and options. | [Controls](canonizer-api.md) · local review |
+| canonical-005 | Eight normalized IDs are returned for all 16 configurations on a four-centre symmetric chain. There are six classes after chain reversal and global inversion. | [Controls](canonizer-api.md) · local review |
+| canonical-006 | A four-centre chain is assigned eight distinct IDs across all configurations in a single AND group. Six relative classes should remain after accounting for end-for-end traversal and group inversion. | [Controls](canonizer-api.md) · local review |
+| hassembly-001 | Five positions are returned for methane. Five H atoms are bonded to carbon, two almost coincident, while the insertion count is zero. Water and ammonia also report zero. Methane needs four distinct hydrogens. The preview, the number of new bonds and the returned count should agree. | [Controls](hydrogen-assembly.md) · local review |
+| hassembly-002 | For a diagonal linear molecule the three distances are approximately 0.841, 0.979 and 1.100 Å. The same issue can affect an isolated atom on the auxiliary reference axis. Three equal C–H lengths are required. Rotation about the C–C axis is arbitrary when the other atoms lie exactly on that axis. | [Controls](hydrogen-assembly.md) · local review |
+| hassembly-003 | After a failed preview, a valid bulk addition on ethane reports 12 hydrogens and adds none. A valid atom-specific addition reports three and also adds none. The invalid atom should still be rejected. The next valid operation should behave as on a fresh assembler, adding six hydrogens to ethane or three to one carbon. | [Controls](hydrogen-assembly.md) · local review |
 
 ## Documentation only
 
@@ -632,3 +656,15 @@ evaluation](canonizer-util.md) retained the existing reachable pairs and
 reduced one-way starts from 1,304 to 631. Of these, 46 were newly exposed.
 Review is still needed. The combined JAR passed 656 portable tests with SHA-256
 `4d4cc9bb8784f78401c0f9c352f3155ffdb1e361a8d92d26e9b06e8c224e96a6`.
+
+### Atom functions, 3D editing, stereo, isotope and hydrogen updates
+
+Twenty-four drafts were reproduced on the three unchanged builds and on
+individual and cumulative fixes. The combined snapshot JAR with SHA-256
+`7655fda9ca580cd1b23402754b057e6b4c1a3aa4cff9d7882e87f6411ebda514`
+passed all 722 portable methods. The two unchanged comparison builds each
+retained 84 failing outcomes for 80 outstanding findings and related checks.
+The five Canonizer drafts include a partial relative-group correction.
+Its [residual cases](canonizer-api.md) remain open. Review the metal hydride
+effects on [atom list identities](atom-functions.md) and the untested
+[serialization combinations](molecule3d.md) before adoption.

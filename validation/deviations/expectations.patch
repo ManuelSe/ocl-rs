@@ -421,6 +421,13 @@
 +    assertNotEquals(original, m.getIDCode());
      var rebuilt = new StereoMolecule();
      rebuilt.addAtom(16);
+@@ -274,5 +274,5 @@
+     m.invalidateHelperArrays(cHelperCIP);
+     assertEquals(rebuilt.getIDCode(), m.getIDCode());
+-    valenceCache(true);
++    valenceCache(false);
+   }
+
 --- a/InteractionAuditTest.java
 +++ b/InteractionAuditTest.java
 @@ -145,5 +145,5 @@
@@ -1679,3 +1686,124 @@
 
    private static int hydrogen(StereoMolecule m, int mass) {
      int atom = m.addAtom(1);
+--- a/AtomFunctionTest.java
++++ b/AtomFunctionTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AtomFunctionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var m = new SmilesParser().parseMolecule(s);
+--- a/Molecule3dClearTest.java
++++ b/Molecule3dClearTest.java
+@@ -7,7 +7,7 @@
+
+ class Molecule3dClearTest {
+   // molecule3d-001
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Detect re-entry without exhausting the JVM stack in the normal suite.
+   private static final class Guarded extends Molecule3D {
+--- a/Molecule3dHydrogenTest.java
++++ b/Molecule3dHydrogenTest.java
+@@ -6,7 +6,7 @@
+
+ class Molecule3dHydrogenTest {
+   // molecule3d-002
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void replaceCount() {
+--- a/Molecule3dTransferTest.java
++++ b/Molecule3dTransferTest.java
+@@ -9,7 +9,7 @@
+ @Isolated
+ class Molecule3dTransferTest {
+   // molecule3d-003
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D source() {
+     var m = new Molecule3D();
+--- a/Molecule3dFusionTest.java
++++ b/Molecule3dFusionTest.java
+@@ -6,7 +6,7 @@
+
+ class Molecule3dFusionTest {
+   // molecule3d-004
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D pair(int type) {
+     var m = new Molecule3D();
+--- a/Molecule3dOrderTest.java
++++ b/Molecule3dOrderTest.java
+@@ -6,7 +6,7 @@
+
+ class Molecule3dOrderTest {
+   // molecule3d-005
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D ligand(int n) {
+     var m = new Molecule3D();
+--- a/Molecule3dCapacityTest.java
++++ b/Molecule3dCapacityTest.java
+@@ -6,7 +6,7 @@
+
+ class Molecule3dCapacityTest {
+   // molecule3d-006
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void populate(Molecule m) {
+     m.addBond(m.addAtom(6), m.addAtom(8), cBondTypeSingle);
+--- a/AtomEditTest.java
++++ b/AtomEditTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AtomEditTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static StereoMolecule pair(int mass) {
+     var m = new StereoMolecule();
+--- a/StripIsotopeTest.java
++++ b/StripIsotopeTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StripIsotopeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void heavyMass() {
+--- a/CanonizerApiTest.java
++++ b/CanonizerApiTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CanonizerApiTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String AXIS = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
+
+   private static StereoMolecule read(String smiles) {
+--- a/HydrogenAssemblyTest.java
++++ b/HydrogenAssemblyTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HydrogenAssemblyTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String s) {
+     var parser = new SmilesParser();

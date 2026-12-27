@@ -273,6 +273,7 @@ class GraphStateTest {
     assertNotEquals(original, rebuilt.getIDCode());
     m.invalidateHelperArrays(cHelperCIP);
     assertEquals(rebuilt.getIDCode(), m.getIDCode());
+    valenceCache(true);
   }
 
   @Test
@@ -316,5 +317,55 @@ class GraphStateTest {
       }
       fresh(m, smiles.toString());
     }
+  }
+
+  private static void valenceCache(boolean pinned) {
+    for (int level : new int[] {cHelperNeighbours, cHelperRings, cHelperCIP}) {
+      var m = new StereoMolecule();
+      m.addAtom(6);
+      m.addAtom(1);
+      m.addBond(0, 1, cBondTypeSingle);
+      m.ensureHelperArrays(level);
+      assertEquals(1, m.getAtoms());
+      m.setAtomAbnormalValence(1, 1);
+      assertFalse(m.isSimpleHydrogen(1));
+      m.ensureHelperArrays(level);
+      assertEquals(pinned ? 1 : 2, m.getAtoms());
+      assertEquals(pinned ? 0 : 1, m.getBonds());
+      m.setAtomAbnormalValence(1, -1);
+      m.ensureHelperArrays(level);
+      assertTrue(m.isSimpleHydrogen(1));
+      assertEquals(1, m.getAtoms());
+    }
+    for (int[] edit : new int[][] {{6, 2}, {7, 3}, {15, 5}, {16, 6}}) {
+      var m = new StereoMolecule();
+      m.addAtom(edit[0]);
+      String before = m.getIDCode();
+      m.setAtomAbnormalValence(0, edit[1]);
+      m.ensureHelperArrays(cHelperCIP);
+      String after = new StereoMolecule(m).getIDCode();
+      assertNotEquals(before, after);
+      assertEquals(pinned ? before : after, m.getIDCode());
+    }
+  }
+
+  @Test
+  void directValenceConstruction() {
+    var m = new StereoMolecule();
+    m.addAtom(6);
+    m.setAtomAbnormalValence(0, 2);
+    assertEquals(cAtomRadicalStateS, m.getAtomRadical(0));
+    String code = m.getIDCode();
+    var decoded = new com.actelion.research.chem.IDCodeParser().getCompactMolecule(code);
+    assertEquals(cAtomRadicalStateS, decoded.getAtomRadical(0));
+    assertEquals(2, decoded.getAtomAbnormalValence(0));
+    for (int invalid : new int[] {-2, 15}) {
+      m.setAtomAbnormalValence(0, invalid);
+      assertEquals(code, m.getIDCode());
+      assertEquals(2, m.getAtomAbnormalValence(0));
+    }
+    m.setAtomAbnormalValence(0, -1);
+    assertEquals(cAtomRadicalStateNone, m.getAtomRadical(0));
+    assertEquals(4, m.getImplicitHydrogens(0));
   }
 }

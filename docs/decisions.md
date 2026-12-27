@@ -684,3 +684,23 @@ JVMs on the same JAR. Sort by input label and retain the exact assertion
 site check. Use the original Git diff for approval and patch downloads.
 For the CR-separated CanonizerUtil source, derive the readable display
 from both committed blobs and check all three changed calls.
+
+### 2026-12-27 · Atom editing, canonical parity and hydrogen geometry
+
+Exercise atom edits in the same order as the editor and compare against a
+fresh build and actual substructure matches. Separate the list policy from
+the placeholder element. A null list preserves an existing wildcard. Treat
+carbon valence two as the documented singlet when testing an unchanged edit.
+Retain graph-002 as one finding when extending the abnormal valence checks
+to explicit H and alternative elements.
+
+Keep known geometric and stereochemical limits visible. Count equivalence
+under inversion within the same relative group without merging distinct
+absolute configurations. Require both new and lost equivalences to be
+reported. Evaluate assembled hydrogens with local length, angle, count and
+translation checks. Model angles remain distinct from experimental values.
+
+A thrown exception before the first completed line of fragment extraction
+did not satisfy the coverage check for StructureCalculator. Keep the exception
+and add separate components, seed order and distance matrix checks over
+paths and cycles. No coverage threshold or probe requirement changed.

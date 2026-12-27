@@ -1478,5 +1478,245 @@
     "evidence": "docs/oxidation-states.md",
     "observed": "The same +1 sign is used for H–H as for O–H. An isolated H atom ignores its charge.",
     "expected": "Neutral H₂ has zero on each atom. For a free monatomic ion the oxidation state equals its charge."
+  },
+  {
+    "id": "atomfunc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomFunctionTest.phosphateCharge",
+    "control": "AtomFunctionTest.oxygenControls",
+    "evidence": "docs/atom-functions.md",
+    "observed": "On a phosphate anion, true is returned by the phosphate-specific method even when charge is considered. The general acid predicate returns false.",
+    "expected": "The charged site should be accepted only when charge is ignored. The neutral OH sites should remain available."
+  },
+  {
+    "id": "atomfunc-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomFunctionTest.amineHydrogens",
+    "control": "AtomFunctionTest.amineControls",
+    "evidence": "docs/atom-functions.md",
+    "observed": "An empty neighbour list passes both amine checks. A labelled hydrogen fails the carbon check, even for a nitrogen bonded to a methyl group.",
+    "expected": "At least one carbon substituent is needed for an amine. A labelled hydrogen should preserve the same functional group."
+  },
+  {
+    "id": "atomfunc-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomFunctionTest.basicHydrogens",
+    "control": "AtomFunctionTest.chargePolicy",
+    "evidence": "docs/atom-functions.md",
+    "observed": "The labelled hydrogen appears in the neighbour array. It is rejected as a non-carbon substituent or counted against the coordination limit.",
+    "expected": "The structural basicity heuristic should give the same answer for methylamine and its N-deuterated form."
+  },
+  {
+    "id": "atomfunc-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomFunctionTest.nitrites",
+    "control": "AtomFunctionTest.nitroControls",
+    "evidence": "docs/atom-functions.md",
+    "observed": "The nitrogen and both oxygens of CH₃–O–N=O are flagged as part of a nitro group. One nitro group is reported by the molecule-level count.",
+    "expected": "The methyl group in methyl nitrite is bonded through oxygen. Nitromethane has the methyl group bonded directly to nitrogen."
+  },
+  {
+    "id": "atomfunc-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomFunctionTest.inclusionLists",
+    "control": "AtomFunctionTest.listControls",
+    "evidence": "docs/atom-functions.md",
+    "observed": "The same N/O list gives a negative neighbour count of zero or one depending on which element was used before the list was set.",
+    "expected": "When every allowed element has a property, the property should be reported for the list. A mixed list must still fail a property that only some members have."
+  },
+  {
+    "id": "molecule3d-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dClearTest.clearAndExtract",
+    "control": "Molecule3dClearTest.parentReset",
+    "evidence": "docs/molecule3d.md",
+    "observed": "The same clear method is entered repeatedly until StackOverflowError.",
+    "expected": "An empty molecule can be populated again."
+  },
+  {
+    "id": "molecule3d-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dHydrogenTest.replaceCount",
+    "control": "Molecule3dHydrogenTest.bulkFlags",
+    "evidence": "docs/molecule3d.md",
+    "observed": "Writing 1, 2, 0 in sequence leaves the count at 3.",
+    "expected": "The last assigned count is used."
+  },
+  {
+    "id": "molecule3d-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dTransferTest.appendAndCompress",
+    "control": "Molecule3dTransferTest.ordinaryCopy",
+    "evidence": "docs/molecule3d.md",
+    "observed": "Appending a charged nitrogen-15 with x = 4.5 yields x = 0, mass 0 and charge 0.",
+    "expected": "Coordinates, mass, charge and metadata survive the transfer."
+  },
+  {
+    "id": "molecule3d-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dFusionTest.typeAndOffset",
+    "control": "Molecule3dFusionTest.ordinaryFragments",
+    "evidence": "docs/molecule3d.md",
+    "observed": "A triple bond is stored as type 3 with order 0.",
+    "expected": "The type remains 4 and the order remains 3."
+  },
+  {
+    "id": "molecule3d-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dOrderTest.editsAfterCounting",
+    "control": "Molecule3dOrderTest.partitions",
+    "evidence": "docs/molecule3d.md",
+    "observed": "One movable atom is reported after a second is added. Two are reported after both are removed from a counted pair.",
+    "expected": "The count matches the current number of atoms without RIGID."
+  },
+  {
+    "id": "molecule3d-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Molecule3dCapacityTest.shrinkAndReuse",
+    "control": "Molecule3dCapacityTest.exactAndGrowth",
+    "evidence": "docs/molecule3d.md",
+    "observed": "Compacting a one-atom default molecule throws. A zero bond capacity also prevents subsequent growth.",
+    "expected": "Live atoms and metadata survive and more atoms or bonds can be added."
+  },
+  {
+    "id": "atomedit-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomEditTest.bulkRemoval",
+    "control": "AtomEditTest.individualRemoval",
+    "evidence": "docs/atom-edits.md",
+    "observed": "After a label is removed from H in a C–H graph, two atoms are still counted.",
+    "expected": "The ordinary terminal hydrogen should be treated as negligible after neighbour preparation."
+  },
+  {
+    "id": "atomedit-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomEditTest.regularSymbol",
+    "control": "AtomEditTest.customSymbol",
+    "evidence": "docs/atom-edits.md",
+    "observed": "Setting the label of carbon-13 to C clears its mass and abnormal valence even when the setter reports no change.",
+    "expected": "Only the display label should be removed."
+  },
+  {
+    "id": "atomedit-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomEditTest.isotopeInsertion",
+    "control": "AtomEditTest.isotopeEditing",
+    "evidence": "docs/atom-edits.md",
+    "observed": "The first insertion of D gives mass zero. The same edit at the same point gives mass two.",
+    "expected": "D and T should have mass numbers 2 and 3 on the first insertion."
+  },
+  {
+    "id": "atomedit-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomEditTest.replaceList",
+    "control": "AtomEditTest.initialLists",
+    "evidence": "docs/atom-edits.md",
+    "observed": "After O and F are excluded, allowing N and O matches C and F instead.",
+    "expected": "Only N and O should match."
+  },
+  {
+    "id": "atomedit-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StripIsotopeTest.heavyMass",
+    "control": "StripIsotopeTest.hydrogenAndUncached",
+    "evidence": "docs/atom-edits.md",
+    "observed": "Carbon-13 methane retains its isotope IDCode after the mass is cleared.",
+    "expected": "The IDCode should match natural-abundance methane."
+  },
+  {
+    "id": "canonical-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerApiTest.copyWithoutStereo",
+    "control": "CanonizerApiTest.canonicalCopy",
+    "evidence": "docs/canonizer-api.md",
+    "observed": "Both copy overloads throw NullPointerException.",
+    "expected": "The atoms and bonds should be copied in canonical order."
+  },
+  {
+    "id": "canonical-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerApiTest.racemic",
+    "control": "CanonizerApiTest.explicitUnknown",
+    "evidence": "docs/canonizer-api.md",
+    "observed": "The IDCode from the converting Canonizer can differ from a fresh IDCode for the updated molecule.",
+    "expected": "An AND group should be assigned to the correct atom or axis and the IDCode should reflect the conversion."
+  },
+  {
+    "id": "canonical-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerApiTest.coordinateArguments",
+    "control": "CanonizerApiTest.coordinateDefaults",
+    "evidence": "docs/canonizer-api.md",
+    "observed": "The first result is returned for different argument values.",
+    "expected": "Each call should encode its requested coordinates and options."
+  },
+  {
+    "id": "canonical-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerApiTest.symmetricMirrors",
+    "control": "CanonizerApiTest.distinctEnds",
+    "evidence": "docs/canonizer-api.md",
+    "observed": "Eight normalized IDs are returned for all 16 configurations on a four-centre symmetric chain.",
+    "expected": "There are six classes after chain reversal and global inversion."
+  },
+  {
+    "id": "canonical-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerApiTest.tiedGroups",
+    "control": "CanonizerApiTest.relativeParity",
+    "evidence": "docs/canonizer-api.md",
+    "observed": "A four-centre chain is assigned eight distinct IDs across all configurations in a single AND group.",
+    "expected": "Six relative classes should remain after accounting for end-for-end traversal and group inversion."
+  },
+  {
+    "id": "hassembly-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HydrogenAssemblyTest.isolatedCounts",
+    "control": "HydrogenAssemblyTest.zeroAndOne",
+    "evidence": "docs/hydrogen-assembly.md",
+    "observed": "Five positions are returned for methane. Five H atoms are bonded to carbon, two almost coincident, while the insertion count is zero. Water and ammonia also report zero.",
+    "expected": "Methane needs four distinct hydrogens. The preview, the number of new bonds and the returned count should agree."
+  },
+  {
+    "id": "hassembly-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HydrogenAssemblyTest.linearAxis",
+    "control": "HydrogenAssemblyTest.axisControls",
+    "evidence": "docs/hydrogen-assembly.md",
+    "observed": "For a diagonal linear molecule the three distances are approximately 0.841, 0.979 and 1.100 Å. The same issue can affect an isolated atom on the auxiliary reference axis.",
+    "expected": "Three equal C–H lengths are required. Rotation about the C–C axis is arbitrary when the other atoms lie exactly on that axis."
+  },
+  {
+    "id": "hassembly-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HydrogenAssemblyTest.previewFailure",
+    "control": "HydrogenAssemblyTest.previewIsolation",
+    "evidence": "docs/hydrogen-assembly.md",
+    "observed": "After a failed preview, a valid bulk addition on ethane reports 12 hydrogens and adds none. A valid atom-specific addition reports three and also adds none.",
+    "expected": "The invalid atom should still be rejected. The next valid operation should behave as on a fresh assembler, adding six hydrogens to ethane or three to one carbon."
   }
 ]
