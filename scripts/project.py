@@ -2,6 +2,7 @@
 import argparse, platform, re, shutil, sys, tempfile, venv, zipfile
 import xml.etree.ElementTree as ET
 from common import (
+    drawing_flags,
     Path,
     os,
     subprocess,
@@ -168,7 +169,7 @@ def tests(agent=None):
         "test",
         "-DfailIfNoTests=true",
         "-Dsurefire.timeout=120",
-        *(["-DargLine=" + agent] if agent else [])
+        "-DargLine=" + " ".join((*drawing_flags, agent or "")).strip(),
     )
     files = list((pilot / "target/surefire-reports").glob("TEST-*.xml"))
     cases = [c for f in files for c in ET.parse(f).iter("testcase")]

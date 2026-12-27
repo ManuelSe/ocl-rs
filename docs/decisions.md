@@ -788,3 +788,20 @@ fitted seam as observed and leave any change to smoothing for separate review.
 The mutation inventory now requires 82 domain and six graph changes.
 The first collector run rejected the old count of 70 after the additional
 witnesses passed. Retain both the explicit count and exact source checks.
+
+### 2026-12-27 · Drawing environment and upstream controls
+
+Use a headless JVM with dpifactor 1.0 for the JUnit suite, corrected
+comparisons and domain mutation witnesses. A local Xft scale of 124/96
+and an environment without xrdb reached different Linux display paths.
+With xrdb unavailable the 11 drawing tests reproduced the hosted 13 lines
+and seven branches in HiDPIHelper.getUIScaleFactor. With xrdb installed
+the same tests reached 21 lines and ten branches. At a fixed scale all
+eleven passed again, using ten lines and five branches. This change makes
+display selection explicit. It does not change upstream source or chemistry.
+
+Keep CO₂ as a separate known difference on the pinned build. The corrected
+control expects carbonyl oxygen and neutral charge as in upstream PR 186.
+No duplicate proposal was prepared. The pin is unchanged. For alkene and
+allene reaction centers derive inversion from terminal permutations and
+winding, independently of the canonical identity comparison.

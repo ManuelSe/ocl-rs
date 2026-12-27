@@ -4,7 +4,7 @@ import os
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from common import Path, jar, local, pilot, read, require, run, sha, write
+from common import Path, drawing_flags, jar, local, pilot, read, require, run, sha, write
 
 folder = Path("validation/deviations")
 report = local / "challenge.json"
@@ -65,7 +65,7 @@ def execute(library):
             selected.write_text("\n".join(sorted(group)) + "\n")
             result.unlink(missing_ok=True)
             run(
-                "java", "-ea", *flags, "-cp", cp,
+                "java", "-ea", *drawing_flags, *flags, "-cp", cp,
                 "Challenge", selected, result, cwd=pilot, timeout=120,
             )
             batch = read(result)

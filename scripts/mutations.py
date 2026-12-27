@@ -5,6 +5,7 @@ import re
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from common import (
+    drawing_flags,
     Path,
     pilot,
     local,
@@ -812,6 +813,7 @@ def domain_mutant(cp, owner, old, new, suite, method, assertion):
         run(
             "java",
             "-ea",
+            *drawing_flags,
             "-cp",
             cp,
             *args,
@@ -835,6 +837,7 @@ def domain_mutant(cp, owner, old, new, suite, method, assertion):
         result = output(
             "java",
             "-ea",
+            *drawing_flags,
             "-cp",
             tmp + os.pathsep + cp,
             *args,

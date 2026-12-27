@@ -2598,5 +2598,225 @@
     "evidence": "docs/mmff-file-search.md",
     "observed": "Searching for 3 in rows [1, 1) of [3, 3] returns row 1. Empty tables can throw an index exception.",
     "expected": "No row belongs to an empty range. The documented missing-key result is −1."
+  },
+  {
+    "id": "markush-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MarkushEnumerationTest.emptyGroup",
+    "control": "MarkushEnumerationTest.depthAndWarnings",
+    "evidence": "docs/markush-enumeration.md",
+    "observed": "A core with R1 and an empty R1 list passes validation before an ArrayIndexOutOfBoundsException is thrown.",
+    "expected": "The documented preflight must reject a missing variation before enumeration starts."
+  },
+  {
+    "id": "markush-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MarkushEnumerationTest.hydrogenChoice",
+    "control": "MarkushEnumerationTest.isotopeAndPermutation",
+    "evidence": "docs/markush-enumeration.md",
+    "observed": "A hydrogen choice is reported to have multiple neighbors even though there is only one.",
+    "expected": "Ordinary H should count as a neighbor of the attachment atom, just as D and T do."
+  },
+  {
+    "id": "markush-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MarkushEnumerationTest.queryChoice",
+    "control": "MarkushEnumerationTest.combinations",
+    "evidence": "docs/markush-enumeration.md",
+    "observed": "An allowed atom list of nitrogen or oxygen is removed along with atom and bond restrictions.",
+    "expected": "The product should retain restrictions supplied by a selected fragment."
+  },
+  {
+    "id": "markush-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MarkushEnumerationTest.stereo",
+    "control": "MarkushEnumerationTest.retainedWedge",
+    "evidence": "docs/markush-enumeration.md",
+    "observed": "Replacing R1 with methyl on a wedged bond leaves the product center unspecified. Fresh alkene drawings can also lose double-bond geometry.",
+    "expected": "The same configuration as direct substitution should be retained, allowing for changed CIP priorities."
+  },
+  {
+    "id": "abstractparser-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.zip",
+    "control": "Mol2EntryTest.compressedFiles",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "ZIP writes throw ZipException. Reading an existing archive reaches the parser without opening a file entry.",
+    "expected": "Write one named file into the archive and position ZIP input at the first regular file."
+  },
+  {
+    "id": "abstractparser-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.encoding",
+    "control": "Mol2EntryTest.compressedFiles",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "A Greek name is lost on plain and gzip paths under an ASCII default charset.",
+    "expected": "Saving and loading the same molecule should preserve its name regardless of the platform default."
+  },
+  {
+    "id": "abstractparser-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.badGzip",
+    "control": "Mol2EntryTest.compressedFiles",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "An invalid gzip header leaves the underlying file open.",
+    "expected": "Close the owned input even if the decompressor cannot be constructed."
+  },
+  {
+    "id": "mol2-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.axes",
+    "control": "Mol2EntryTest.atomFields",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "A point at (1.25, −2.5, 3.75) is written as (1.25, 2.5, −3.75) after import.",
+    "expected": "Reopening a saved structure should recover its orientation in the same coordinate system."
+  },
+  {
+    "id": "mol2-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.locale",
+    "control": "Mol2EntryTest.chargeTypes",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "Coordinates written with a comma decimal separator fail to parse. A comma in a charge can silently yield zero.",
+    "expected": "Coordinates and charges should use decimal points regardless of the display locale."
+  },
+  {
+    "id": "mol2-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.fullWidth",
+    "control": "Mol2EntryTest.atomFields",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "A full-width name and coordinate are written as a single token. A negative charge can also be joined to a long residue name and silently lost.",
+    "expected": "Each exported field must remain separable when its content fills or exceeds the preferred width."
+  },
+  {
+    "id": "mol2-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.helperState",
+    "control": "Mol2EntryTest.aromaticity",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "Writing can throw when only neighbor information is present. A fresh benzene can also lose all six aromatic atom labels.",
+    "expected": "Saving the same graph should work regardless of the current helper state and should leave source order intact."
+  },
+  {
+    "id": "mol2-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.ranges",
+    "control": "Mol2EntryTest.multipleRecords",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "Selecting a range starting after the first record throws. Empty input can also fail, and atom numbers are carried from one record to the next.",
+    "expected": "Skip entire unselected records, return an empty result if none apply and keep atom IDs local to each molecule."
+  },
+  {
+    "id": "mol2-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "Mol2EntryTest.comments",
+    "control": "Mol2EntryTest.bondTypes",
+    "evidence": "docs/mol2-entry.md",
+    "observed": "An empty atom line throws, and a comment following a bond section can be interpreted as a bond.",
+    "expected": "Whitespace and comment records should not create atoms or edges."
+  },
+  {
+    "id": "co2-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffMolecularLookupTest.carbonDioxideTyping",
+    "control": "MmffMolecularLookupTest.molecularAngles",
+    "evidence": "docs/mmff-molecular-lookups.md",
+    "observed": "The two oxygens in carbon dioxide are typed as carboxylate oxygens. Their assigned formal charges sum to −1.",
+    "expected": "Use the neutral carbonyl types for two-connected carbon and preserve total formal charge zero."
+  },
+  {
+    "id": "reaction-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionStateTest.fragmentPrecedence",
+    "control": "ReactionStateTest.flagsAndClear",
+    "evidence": "docs/reaction-state.md",
+    "observed": "An empty reaction marked as a fragment stays a fragment when only ordinary molecules are added.",
+    "expected": "Use the stored flag while there are no reactants or products. Otherwise report their current fragment state."
+  },
+  {
+    "id": "reaction-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionStateTest.layout",
+    "control": "ReactionStateTest.bounds",
+    "evidence": "docs/reaction-state.md",
+    "observed": "Two horizontal bonds separated by two bond lengths request a new layout. Very distant pairs can be missed in reverse order.",
+    "expected": "Only overlap on both axes should count as contact. Apply the five-bond gap test in either direction."
+  },
+  {
+    "id": "reaction-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionStateTest.participantEdit",
+    "control": "ReactionStateTest.sideLocations",
+    "evidence": "docs/reaction-state.md",
+    "observed": "A mapping raised from 2 to 6 leaves the maximum at 2. Looking up the reaction center can then throw.",
+    "expected": "The maximum should agree with a fresh copy after edits through either participant."
+  },
+  {
+    "id": "reaction-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionStateTest.alkeneOrder",
+    "control": "ReactionStateTest.alkeneControls",
+    "evidence": "docs/reaction-state.md",
+    "observed": "Swapping two substituents at one end can hide an E/Z inversion or flag an unchanged alkene.",
+    "expected": "Mark both alkene carbons for inversion only, independently of atom order."
+  },
+  {
+    "id": "reaction-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionStateTest.alleneOrder",
+    "control": "ReactionStateTest.alleneControls",
+    "evidence": "docs/reaction-state.md",
+    "observed": "Exchanging one ligand pair can hide an allene inversion or flag a retained configuration.",
+    "expected": "Only an actual inversion should mark the central allene atom."
+  },
+  {
+    "id": "docking-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RfContactTieTest.sameDistance",
+    "control": "RfContactTieTest.cutoffAndVisibility",
+    "evidence": "docs/rf-geometry.md",
+    "observed": "Two distinct protein atoms at equal distances produce a single contact even when shortest-only mode is disabled.",
+    "expected": "Both contacts are visible and within the distance cutoff. Both should be present when all contacts are requested."
+  },
+  {
+    "id": "expmap-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RotationVectorTest.identityNeighborhood",
+    "control": "RotationVectorTest.equivalentRotors",
+    "evidence": "docs/rotation-vectors.md",
+    "observed": "A rotation of roughly 2 × 10⁻¹⁶ radians is returned as 1.152575 radians when the equivalent negative quaternion is used. Small rotations in the positive representation can disappear entirely.",
+    "expected": "A quaternion and its negative must describe the same spatial rotation. Very small nonzero angles should survive a round trip."
+  },
+  {
+    "id": "rotationderivatives-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RotationVectorTest.changedLength",
+    "control": "RotationVectorTest.sameLength",
+    "evidence": "docs/rotation-vectors.md",
+    "observed": "After the supplied vector is changed from zero to a quarter turn, the first diagonal derivative is −1.123428.",
+    "expected": "The derivative of cos(z) at π/2 is −1. Using a fresh calculator gives the same analytic result."
   }
 ]

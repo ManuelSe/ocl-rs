@@ -6,6 +6,8 @@ os.chdir(root)
 up = Path("upstream/openchemlib")
 local = Path("reports/local")
 pilot = Path("validation/java")
+# Avoid host display probes when running desktop drawing checks.
+drawing_flags = ("-Djava.awt.headless=true", "-Ddpifactor=1.0")
 source = Path(".cache/source")
 jar = source / "target/openchemlib-2026.12.1.jar"
 

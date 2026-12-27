@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [258 characterizations](../validation/deviations/open.json) remain
+All [280 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -265,6 +265,28 @@ be reviewed when its result changes.
 | transformer-004 | Comparing with null or another type throws. Hash-based lookups can miss equal rules. Return false for unrelated values and use the same ordered map pair for comparison and hashing. | [Controls](transformations.md) · local review |
 | force-017 | The reference for set.sdf.1.sdf is looked up as set.ref.1.ref. A directory sets.sdf.refs is changed as well. The full stem and the reference directory are retained. Only the final suffix becomes .ref. | [Controls](mmff-file-search.md) · local review |
 | force-018 | Searching for 3 in rows [1, 1) of [3, 3] returns row 1. Empty tables can throw an index exception. No row belongs to an empty range. The documented missing-key result is −1. | [Controls](mmff-file-search.md) · local review |
+| markush-001 | A core with R1 and an empty R1 list passes validation before an ArrayIndexOutOfBoundsException is thrown. The documented preflight must reject a missing variation before enumeration starts. | [Controls](markush-enumeration.md) · local review |
+| markush-002 | A hydrogen choice is reported to have multiple neighbors even though there is only one. Ordinary H should count as a neighbor of the attachment atom, just as D and T do. | [Controls](markush-enumeration.md) · local review |
+| markush-003 | An allowed atom list of nitrogen or oxygen is removed along with atom and bond restrictions. The product should retain restrictions supplied by a selected fragment. | [Controls](markush-enumeration.md) · local review |
+| markush-004 | Replacing R1 with methyl on a wedged bond leaves the product center unspecified. Fresh alkene drawings can also lose double-bond geometry. The same configuration as direct substitution should be retained, allowing for changed CIP priorities. | [Controls](markush-enumeration.md) · local review |
+| abstractparser-001 | ZIP writes throw ZipException. Reading an existing archive reaches the parser without opening a file entry. Write one named file into the archive and position ZIP input at the first regular file. | [Controls](mol2-entry.md) · local review |
+| abstractparser-002 | A Greek name is lost on plain and gzip paths under an ASCII default charset. Saving and loading the same molecule should preserve its name regardless of the platform default. | [Controls](mol2-entry.md) · local review |
+| abstractparser-003 | An invalid gzip header leaves the underlying file open. Close the owned input even if the decompressor cannot be constructed. | [Controls](mol2-entry.md) · local review |
+| mol2-001 | A point at (1.25, −2.5, 3.75) is written as (1.25, 2.5, −3.75) after import. Reopening a saved structure should recover its orientation in the same coordinate system. | [Controls](mol2-entry.md) · local review |
+| mol2-002 | Coordinates written with a comma decimal separator fail to parse. A comma in a charge can silently yield zero. Coordinates and charges should use decimal points regardless of the display locale. | [Controls](mol2-entry.md) · local review |
+| mol2-003 | A full-width name and coordinate are written as a single token. A negative charge can also be joined to a long residue name and silently lost. Each exported field must remain separable when its content fills or exceeds the preferred width. | [Controls](mol2-entry.md) · local review |
+| mol2-004 | Writing can throw when only neighbor information is present. A fresh benzene can also lose all six aromatic atom labels. Saving the same graph should work regardless of the current helper state and should leave source order intact. | [Controls](mol2-entry.md) · local review |
+| mol2-005 | Selecting a range starting after the first record throws. Empty input can also fail, and atom numbers are carried from one record to the next. Skip entire unselected records, return an empty result if none apply and keep atom IDs local to each molecule. | [Controls](mol2-entry.md) · local review |
+| mol2-006 | An empty atom line throws, and a comment following a bond section can be interpreted as a bond. Whitespace and comment records should not create atoms or edges. | [Controls](mol2-entry.md) · local review |
+| co2-001 | The two oxygens in carbon dioxide are typed as carboxylate oxygens. Their assigned formal charges sum to −1. Use the neutral carbonyl types for two-connected carbon and preserve total formal charge zero. | [Controls](mmff-molecular-lookups.md) · [PR 186](https://github.com/Actelion/openchemlib/pull/186) merged |
+| reaction-010 | An empty reaction marked as a fragment stays a fragment when only ordinary molecules are added. Use the stored flag while there are no reactants or products. Otherwise report their current fragment state. | [Controls](reaction-state.md) · local review |
+| reaction-011 | Two horizontal bonds separated by two bond lengths request a new layout. Very distant pairs can be missed in reverse order. Only overlap on both axes should count as contact. Apply the five-bond gap test in either direction. | [Controls](reaction-state.md) · local review |
+| reaction-012 | A mapping raised from 2 to 6 leaves the maximum at 2. Looking up the reaction center can then throw. The maximum should agree with a fresh copy after edits through either participant. | [Controls](reaction-state.md) · local review |
+| reaction-013 | Swapping two substituents at one end can hide an E/Z inversion or flag an unchanged alkene. Mark both alkene carbons for inversion only, independently of atom order. | [Controls](reaction-state.md) · local review |
+| reaction-014 | Exchanging one ligand pair can hide an allene inversion or flag a retained configuration. Only an actual inversion should mark the central allene atom. | [Controls](reaction-state.md) · local review |
+| docking-004 | Two distinct protein atoms at equal distances produce a single contact even when shortest-only mode is disabled. Both contacts are visible and within the distance cutoff. Both should be present when all contacts are requested. | [Controls](rf-geometry.md) · local review |
+| expmap-001 | A rotation of roughly 2 × 10⁻¹⁶ radians is returned as 1.152575 radians when the equivalent negative quaternion is used. Small rotations in the positive representation can disappear entirely. A quaternion and its negative must describe the same spatial rotation. Very small nonzero angles should survive a round trip. | [Controls](rotation-vectors.md) · local review |
+| rotationderivatives-001 | After the supplied vector is changed from zero to a quarter turn, the first diagonal derivative is −1.123428. The derivative of cos(z) at π/2 is −1. Using a fresh calculator gives the same analytic result. | [Controls](rotation-vectors.md) · local review |
 
 ## Documentation only
 
@@ -810,3 +832,13 @@ passed 956 portable methods. See [transformations](transformations.md) for
 the filter redesign and [torsion boundaries](torsion-seams.md) for shared
 roles and the spline seam. Review changes to the DWAR projection order,
 the reaction count representation and the protected search callback.
+
+### Markush groups, file readers, mapped reactions and spatial methods
+
+Twenty-one isolated proposals were combined with earlier changes.
+JAR SHA-256 `c780ce7845cc10ffffac66af21ecb90768690188c7a0d76d58f09c2609940a52`
+passed 1,014 portable checks including the already merged carbon dioxide
+correction. The Markush proposal was revised to avoid mutation of reused
+substituents. Review [stereo limitations](markush-enumeration.md),
+[coordinate and encoding conventions](mol2-entry.md) and the additional
+participant scan in [reaction-012](reaction-state.md).

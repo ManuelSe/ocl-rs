@@ -300,11 +300,11 @@
         2043
       ],
       "LINE": [
-        1580,
+        1582,
         1911
       ],
       "METHOD": [
-        129,
+        131,
         142
       ]
     },
@@ -320,11 +320,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        495,
+        521,
         820
       ],
       "LINE": [
-        702,
+        751,
         1231
       ],
       "METHOD": [
@@ -360,6 +360,20 @@
         5
       ]
     },
+    "com.actelion.research.chem.MarkushStructure": {
+      "BRANCH": [
+        99,
+        102
+      ],
+      "LINE": [
+        136,
+        137
+      ],
+      "METHOD": [
+        13,
+        13
+      ]
+    },
     "com.actelion.research.chem.MolecularFormula": {
       "BRANCH": [
         48,
@@ -376,15 +390,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        963,
+        978,
         1417
       ],
       "LINE": [
-        1285,
+        1339,
         1667
       ],
       "METHOD": [
-        218,
+        220,
         232
       ]
     },
@@ -488,11 +502,11 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        346,
+        350,
         400
       ],
       "LINE": [
-        410,
+        413,
         435
       ],
       "METHOD": [
@@ -604,11 +618,11 @@
         230
       ],
       "LINE": [
-        220,
+        222,
         238
       ],
       "METHOD": [
-        26,
+        28,
         28
       ]
     },
@@ -724,6 +738,20 @@
         9
       ]
     },
+    "com.actelion.research.chem.alignment3d.transformation.ExponentialMap": {
+      "BRANCH": [
+        10,
+        12
+      ],
+      "LINE": [
+        43,
+        49
+      ],
+      "METHOD": [
+        7,
+        8
+      ]
+    },
     "com.actelion.research.chem.alignment3d.transformation.Quaternion": {
       "BRANCH": [
         4,
@@ -750,6 +778,20 @@
       "METHOD": [
         10,
         10
+      ]
+    },
+    "com.actelion.research.chem.alignment3d.transformation.RotationDerivatives": {
+      "BRANCH": [
+        4,
+        6
+      ],
+      "LINE": [
+        58,
+        58
+      ],
+      "METHOD": [
+        5,
+        5
       ]
     },
     "com.actelion.research.chem.alignment3d.transformation.Scaling": {
@@ -1708,11 +1750,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.table.Angle": {
       "BRANCH": [
-        29,
+        30,
         48
       ],
       "LINE": [
-        76,
+        78,
         92
       ],
       "METHOD": [
@@ -1842,11 +1884,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        760,
+        766,
         911
       ],
       "LINE": [
-        637,
+        639,
         668
       ],
       "METHOD": [
@@ -1882,6 +1924,20 @@
         3
       ]
     },
+    "com.actelion.research.chem.interactions.InteractionPoint": {
+      "BRANCH": [
+        17,
+        18
+      ],
+      "LINE": [
+        47,
+        47
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
         55,
@@ -1908,6 +1964,20 @@
       "METHOD": [
         2,
         3
+      ]
+    },
+    "com.actelion.research.chem.io.AbstractParser": {
+      "BRANCH": [
+        59,
+        80
+      ],
+      "LINE": [
+        99,
+        107
+      ],
+      "METHOD": [
+        15,
+        18
       ]
     },
     "com.actelion.research.chem.io.CompoundFileHelper": {
@@ -1964,6 +2034,20 @@
       "METHOD": [
         37,
         38
+      ]
+    },
+    "com.actelion.research.chem.io.Mol2FileParser": {
+      "BRANCH": [
+        98,
+        128
+      ],
+      "LINE": [
+        173,
+        186
+      ],
+      "METHOD": [
+        9,
+        10
       ]
     },
     "com.actelion.research.chem.io.ODEFileParser": {
@@ -2676,15 +2760,15 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        148,
+        221,
         296
       ],
       "LINE": [
-        219,
+        325,
         357
       ],
       "METHOD": [
-        30,
+        41,
         41
       ]
     },
@@ -3004,6 +3088,44 @@
       "LINE": [
         33,
         35
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "org.openmolecules.chem.interaction.rf.InteractionGeometry": {
+      "BRANCH": [
+        60,
+        74
+      ],
+      "LINE": [
+        114,
+        120
+      ],
+      "METHOD": [
+        10,
+        11
+      ]
+    },
+    "org.openmolecules.chem.interaction.rf.RFInteraction": {
+      "LINE": [
+        24,
+        27
+      ],
+      "METHOD": [
+        15,
+        18
+      ]
+    },
+    "org.openmolecules.chem.interaction.rf.RFInteractionList": {
+      "BRANCH": [
+        28,
+        54
+      ],
+      "LINE": [
+        43,
+        60
       ],
       "METHOD": [
         4,

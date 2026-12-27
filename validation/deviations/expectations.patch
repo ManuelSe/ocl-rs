@@ -2136,3 +2136,69 @@
 
    private static final class Column implements Searchable {
      final int[] values;
+--- a/MarkushEnumerationTest.java
++++ b/MarkushEnumerationTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MarkushEnumerationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int R1 = 142, R2 = 143;
+
+   private static int r(int number) {
+--- a/Mol2EntryTest.java
++++ b/Mol2EntryTest.java
+@@ -16,7 +16,7 @@
+
+ @ResourceLock(Resources.LOCALE)
+ class Mol2EntryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+   private static final String FIRST = "@<TRIPOS>MOLECULE\n",
+       ATOMS = "@<TRIPOS>ATOM\n",
+--- a/MmffMolecularLookupTest.java
++++ b/MmffMolecularLookupTest.java
+@@ -12,7 +12,7 @@
+
+ class MmffMolecularLookupTest {
+   // CO2 atom typing changed in upstream PR 186 (2f606893).
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String ROOT = "/resources/forcefield/mmff94/";
+
+   // SMILES, zero-based indices, three MMFF types, angle class, row, raw k, effective k, degrees.
+--- a/ReactionStateTest.java
++++ b/ReactionStateTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule m(String text) {
+     var parser = new SmilesParser();
+--- a/RfContactTieTest.java
++++ b/RfContactTieTest.java
+@@ -9,7 +9,7 @@
+
+ class RfContactTieTest {
+   // docking-004
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule waters(double[]... xyz) {
+     var m =
+--- a/RotationVectorTest.java
++++ b/RotationVectorTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RotationVectorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double PI = Math.PI;
+   private static final double E = 1e-6;
+   private static final double MATRIX = 1e-14;
