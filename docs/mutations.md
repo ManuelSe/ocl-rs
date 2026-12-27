@@ -321,3 +321,11 @@ lower quartile for the upper quartile of a float array and require a
 failure against the sorted copy. Divide the dense Jensen–Shannon sum
 by four and require failure at the independent ln 2 assertion before
 any sparse result is checked.
+
+### Empirical torsions, hit targets and atom correspondence
+
+Remove the negative sign in the empirical second harmonic for O/S
+centres. Require the V2 comparison to fail. Halve the SVG event radius
+without altering the expected default and require the radius assertion
+to fail. Add one to written atom maps and check that the original map
+can no longer be located in the parsed reaction.

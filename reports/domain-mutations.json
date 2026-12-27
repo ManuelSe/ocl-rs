@@ -666,6 +666,24 @@
       "mutated": "eec2e7b83e0862c489ce49187109729414ad1c2cc33035ea3beae177070e9c50",
       "owner": "smile.math.Math",
       "test": "DivergenceTest.missingMass"
+    },
+    {
+      "assertion": "assertEquals(p.v2, term.v2, 2e-14, p.smiles);",
+      "mutated": "8e0a3e015ccec35efcd002cc60cf5973dcae2c1cecf0036a46df0a45e7cd453a",
+      "owner": "forcefield/mmff/table/Torsion",
+      "test": "MmffEmpiricalTorsionTest.activeTerms"
+    },
+    {
+      "assertion": "assertEquals(SVGDepictor.DEFAULT_ELEM_WIDTH, coord(circle, \"r\"));",
+      "mutated": "016e7e753911e3a4a96d63fb5d1106398ac28e6d518ea6ac06f7924cc0a929cc",
+      "owner": "SVGDepictor",
+      "test": "SvgSemanticsTest.overlays"
+    },
+    {
+      "assertion": "assertTrue(found >= 0, \"map \" + map);",
+      "mutated": "27362c0360d1660c8c381584be1ec306c08efa223d7a88687dd7501dcadb04c5",
+      "owner": "IsomericSmilesCreator",
+      "test": "ReactionSmilesTest.stereoExchange"
     }
   ]
 }

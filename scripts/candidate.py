@@ -342,6 +342,40 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "ReactionSmilesTest.mappedHydrogenStereo",
         })
+    if "structurecalc-008" in outstanding:
+        failures.update({
+            "StructureRotationTest.obliqueRingSubstituent",
+            "StructureRotationTest.handednessAndEncoding",
+            "StructureRotationTest.explicitHydrogens",
+        })
+    if "complexity-001" in outstanding:
+        failures.update({
+            "FragmentPeakTest.uniform",
+        })
+    if "smiles-008" in outstanding:
+        failures.update({
+            "AromaticHydrogenTest.heterocycles",
+            "AromaticHydrogenTest.fused",
+            "AromaticHydrogenTest.mapped",
+            "AromaticHydrogenTest.aromaticQuery",
+        })
+    if "rotation-006" in outstanding:
+        failures.update({
+            "TorsionRelevanceTest.descriptorBoundary",
+            "TorsionRelevanceTest.proposalAngles",
+        })
+    if "inventor-001" in outstanding:
+        failures.update({
+            "MacrocycleGeometryTest.invention",
+            "MacrocycleGeometryTest.independentSites",
+            "MacrocycleGeometryTest.nearlyLinear",
+        })
+    if "inventor-002" in outstanding:
+        failures.update({
+            "RingTemplateTest.winding",
+            "RingTemplateTest.masks",
+            "RingTemplateTest.fiveTrans",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

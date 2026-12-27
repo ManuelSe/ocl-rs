@@ -291,6 +291,40 @@ class CandidateComparison(unittest.TestCase):
                 "ReactionSmilesTest.protonMap",
                 "ReactionSmilesTest.mappedHydrogenStereo",
             }),
+            ("structurecalc-008", {
+                "StructureRotationTest.orientedBridge",
+                "StructureRotationTest.obliqueRingSubstituent",
+                "StructureRotationTest.handednessAndEncoding",
+                "StructureRotationTest.explicitHydrogens",
+            }),
+            ("complexity-001", {
+                "FragmentPeakTest.plateau",
+                "FragmentPeakTest.uniform",
+            }),
+            ("smiles-008", {
+                "AromaticHydrogenTest.benzene",
+                "AromaticHydrogenTest.heterocycles",
+                "AromaticHydrogenTest.fused",
+                "AromaticHydrogenTest.mapped",
+                "AromaticHydrogenTest.aromaticQuery",
+            }),
+            ("rotation-006", {
+                "TorsionRelevanceTest.spectatorPermutations",
+                "TorsionRelevanceTest.descriptorBoundary",
+                "TorsionRelevanceTest.proposalAngles",
+            }),
+            ("inventor-001", {
+                "MacrocycleGeometryTest.macrocycle",
+                "MacrocycleGeometryTest.invention",
+                "MacrocycleGeometryTest.independentSites",
+                "MacrocycleGeometryTest.nearlyLinear",
+            }),
+            ("inventor-002", {
+                "RingTemplateTest.closureStereo",
+                "RingTemplateTest.winding",
+                "RingTemplateTest.masks",
+                "RingTemplateTest.fiveTrans",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

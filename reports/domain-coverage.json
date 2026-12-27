@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        658,
+        660,
         1086
       ],
       "LINE": [
-        1044,
+        1046,
         1551
       ],
       "METHOD": [
@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1938,
+        1939,
         2220
       ],
       "LINE": [
-        2183,
+        2184,
         2388
       ],
       "METHOD": [
@@ -320,6 +320,20 @@
       "METHOD": [
         52,
         52
+      ]
+    },
+    "com.actelion.research.chem.Depictor": {
+      "BRANCH": [
+        12,
+        16
+      ],
+      "LINE": [
+        37,
+        55
+      ],
+      "METHOD": [
+        10,
+        15
       ]
     },
     "com.actelion.research.chem.Depictor2D": {
@@ -394,11 +408,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1610,
+        1615,
         2043
       ],
       "LINE": [
-        1682,
+        1686,
         1911
       ],
       "METHOD": [
@@ -446,11 +460,11 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        397,
+        405,
         598
       ],
       "LINE": [
-        423,
+        436,
         577
       ],
       "METHOD": [
@@ -516,7 +530,7 @@
     },
     "com.actelion.research.chem.Molecule3D": {
       "BRANCH": [
-        118,
+        119,
         136
       ],
       "LINE": [
@@ -726,15 +740,15 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        537,
+        578,
         814
       ],
       "LINE": [
-        556,
+        596,
         820
       ],
       "METHOD": [
-        27,
+        28,
         34
       ]
     },
@@ -1360,6 +1374,20 @@
         7
       ]
     },
+    "com.actelion.research.chem.coords.CoordinateInventor": {
+      "BRANCH": [
+        699,
+        810
+      ],
+      "LINE": [
+        1096,
+        1185
+      ],
+      "METHOD": [
+        46,
+        48
+      ]
+    },
     "com.actelion.research.chem.descriptor.DescriptorEncoder": {
       "BRANCH": [
         125,
@@ -1782,15 +1810,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
       "BRANCH": [
-        532,
+        534,
         660
       ],
       "LINE": [
-        583,
+        594,
         695
       ],
       "METHOD": [
-        58,
+        61,
         74
       ]
     },
@@ -3172,6 +3200,20 @@
         20
       ]
     },
+    "com.actelion.research.chem.mcs.BondVector2IdCode": {
+      "BRANCH": [
+        43,
+        44
+      ],
+      "LINE": [
+        86,
+        87
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
     "com.actelion.research.chem.mcs.ContainerListWithIntVec": {
       "BRANCH": [
         6,
@@ -3684,6 +3726,20 @@
         2
       ]
     },
+    "com.actelion.research.chem.phesaflex.MetropolisMonteCarloHelper": {
+      "BRANCH": [
+        16,
+        16
+      ],
+      "LINE": [
+        47,
+        47
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
     "com.actelion.research.chem.potentialenergy.AngleConstraint": {
       "BRANCH": [
         1,
@@ -3954,6 +4010,62 @@
       "METHOD": [
         13,
         13
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.ModelExhaustiveStatistics": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        94,
+        94
+      ],
+      "METHOD": [
+        12,
+        12
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.ResultFragmentsStatistic": {
+      "BRANCH": [
+        8,
+        12
+      ],
+      "LINE": [
+        57,
+        57
+      ],
+      "METHOD": [
+        10,
+        10
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.SummaryFragments": {
+      "BRANCH": [
+        14,
+        14
+      ],
+      "LINE": [
+        79,
+        79
+      ],
+      "METHOD": [
+        14,
+        14
+      ]
+    },
+    "com.actelion.research.chem.properties.complexity.SymmetryCalculator": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        12,
+        13
+      ],
+      "METHOD": [
+        1,
+        2
       ]
     },
     "com.actelion.research.chem.reaction.Classification": {
@@ -4316,6 +4428,20 @@
         9
       ]
     },
+    "com.actelion.research.chem.shredder.Fragment": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        27,
+        27
+      ],
+      "METHOD": [
+        13,
+        13
+      ]
+    },
     "com.actelion.research.chem.shredder.Fragment3D": {
       "BRANCH": [
         8,
@@ -4434,25 +4560,25 @@
         102
       ],
       "LINE": [
-        362,
+        363,
         415
       ],
       "METHOD": [
-        56,
+        57,
         64
       ]
     },
     "com.actelion.research.gui.wmf.WMFGraphics2D": {
       "BRANCH": [
-        82,
+        85,
         136
       ],
       "LINE": [
-        343,
+        344,
         396
       ],
       "METHOD": [
-        79,
+        80,
         84
       ]
     },

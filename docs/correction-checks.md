@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-124 additional methods exercise consequences of the same findings.
+140 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -127,6 +127,22 @@ basis. None of these sites authorizes a scientific exception.
 | ReactionSmilesTest.mappedAlleneReadBack | Preserve mapped axial stereo on a fresh parse. |
 | ReactionSmilesTest.longerProduct | Handle a larger product after a shorter reactant using the same parser. |
 | ReactionSmilesTest.mappedHydrogenStereo | Preserve atom mapping and handedness together when hydrogen is written. |
+| StructureRotationTest.obliqueRingSubstituent | Rotate all atoms beyond an oblique bridge, including an attached ring. |
+| StructureRotationTest.handednessAndEncoding | Preserve stereochemistry and encoding under a rigid rotation of the group. |
+| StructureRotationTest.explicitHydrogens | Transport explicit H and D while keeping original indices. |
+| FragmentPeakTest.uniform | Use the first size for a uniform chain and count its distinct fragment. |
+| AromaticHydrogenTest.heterocycles | Check aromaticity and valence of heterocycles with explicit hydrogen. |
+| AromaticHydrogenTest.fused | Preserve the aromatic graph across shared ring bonds. |
+| AromaticHydrogenTest.mapped | Check mapped hydrogen identities together with aromaticity. |
+| AromaticHydrogenTest.aromaticQuery | Require aromatic and saturated query targets to remain distinguishable. |
+| TorsionRelevanceTest.descriptorBoundary | Preserve conformer discrimination after swapping stored bond endpoints. |
+| TorsionRelevanceTest.proposalAngles | Keep the same seeded angular proposals with spectators present. |
+| MacrocycleGeometryTest.invention | Recover E geometry after coordinate invention. |
+| MacrocycleGeometryTest.independentSites | Respect independently constrained sites in the ring. |
+| MacrocycleGeometryTest.nearlyLinear | Keep the geometry distinct where an almost straight bond limits parity assignment. |
+| RingTemplateTest.winding | Check the total turn and closing edge of affected templates. |
+| RingTemplateTest.masks | Check the affected bond masks against independent ring geometry. |
+| RingTemplateTest.fiveTrans | Ensure a 24-membered ring with five E sites closes. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -193,8 +209,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2252 JUnit methods, the following release check
-requires 696 specific failures among 2251 portable methods. Four are
+For the test revision with 2304 JUnit methods, the following release check
+requires 724 specific failures among 2303 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -255,6 +271,12 @@ For mmffparam-002, 3 additional checks are required.
 For smiles-005, 1 additional check is required.
 For smiles-006, 1 additional check is required.
 For smiles-007, 1 additional check is required.
+For structurecalc-008, 3 additional checks are required.
+For complexity-001, 1 additional check is required.
+For smiles-008, 4 additional checks are required.
+For rotation-006, 2 additional checks are required.
+For inventor-001, 3 additional checks are required.
+For inventor-002, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -554,6 +576,12 @@ rejects the comparison.
     --outstanding svg-004 --outstanding svg-005 \
     --outstanding svg-006 --outstanding smiles-005 \
     --outstanding smiles-006 --outstanding smiles-007 \
+    --outstanding structurecalc-008 --outstanding complexity-001 \
+    --outstanding smiles-008 --outstanding complexity-002 \
+    --outstanding depiction-004 --outstanding depiction-005 \
+    --outstanding depiction-006 --outstanding svg-007 \
+    --outstanding rotation-006 --outstanding inventor-001 \
+    --outstanding bondvector-001 --outstanding inventor-002 \
     --outstanding srsearch-004 --outstanding cip-003
 ```
 

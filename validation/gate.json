@@ -670,7 +670,19 @@
     "svg-006",
     "smiles-005",
     "smiles-006",
-    "smiles-007"
+    "smiles-007",
+    "structurecalc-008",
+    "complexity-001",
+    "smiles-008",
+    "complexity-002",
+    "depiction-004",
+    "depiction-005",
+    "depiction-006",
+    "svg-007",
+    "rotation-006",
+    "inventor-001",
+    "bondvector-001",
+    "inventor-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

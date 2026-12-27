@@ -3543,3 +3543,103 @@
    private static final int H = MODE_MAKE_HYDROGEN_EXPLICIT;
    private static final int MAP = MODE_INCLUDE_MAPPING;
    private static final String AXIS = "FC=[C@]=CCl";
+--- a/StructureRotationTest.java
++++ b/StructureRotationTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructureRotationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-12;
+
+   private static Molecule3D chain(int n) {
+--- a/FragmentPeakTest.java
++++ b/FragmentPeakTest.java
+@@ -8,7 +8,7 @@
+ import static org.junit.jupiter.api.Assertions.*;
+
+ class FragmentPeakTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     // Every connected k-edge subgraph of a path is a substring, modulo reversal.
+     private static List<ModelExhaustiveStatistics> rows(String path) {
+--- a/AromaticHydrogenTest.java
++++ b/AromaticHydrogenTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AromaticHydrogenTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int H = MODE_MAKE_HYDROGEN_EXPLICIT;
+   private static final String FULL = "[cH]1[cH][cH][cH][cH][cH]1";
+
+--- a/FragmentReportTest.java
++++ b/FragmentReportTest.java
+@@ -8,7 +8,7 @@
+ import static org.junit.jupiter.api.Assertions.*;
+
+ class FragmentReportTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     private static ResultFragmentsStatistic chain() {
+         // C-C-C-O gives CC and CO, CCC and CCO, then CCCO.
+--- a/FontRenderingTest.java
++++ b/FontRenderingTest.java
+@@ -29,7 +29,7 @@
+ @Isolated // SVG identifiers and global drawing options
+ @SuppressWarnings("deprecation") // Include legacy AWT Depictor on Graphics2D surfaces.
+ class FontRenderingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String LABEL = "ClWWW";
+   private static final GenericRectangle FRAME = new GenericRectangle(0, 0, 330, 240);
+   private static final int MODE = cModeInflateToMaxAVBL | 40;
+--- a/TorsionRelevanceTest.java
++++ b/TorsionRelevanceTest.java
+@@ -10,7 +10,7 @@
+
+ class TorsionRelevanceTest {
+   // rotation-006
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String[] ORDERS = {"C+-", "C-+", "+-C", "-+C", "+C-", "-C+"};
+   private static final int[] DIRECTIONS = {0, 2, 8, 31};
+   private static final double[][] XYZ = {
+--- a/MacrocycleGeometryTest.java
++++ b/MacrocycleGeometryTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MacrocycleGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String ring(int n, boolean trans) {
+     return "C1/C=C" + (trans ? "/" : "\\") + "C".repeat(n - 3) + "1";
+--- a/BondSelectionTest.java
++++ b/BondSelectionTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BondSelectionTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     private static BitArray128 mask(int bits) {
+         BitArray128 result = new BitArray128();
+--- a/RingTemplateTest.java
++++ b/RingTemplateTest.java
+@@ -5,8 +5,8 @@
+ import org.junit.jupiter.api.Test;
+
+ class RingTemplateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String REVERSE = "C1/C=C\\C/C=C\\CC/C=C\\C/C=C\\CCCCC/C=C\\CC1";
+   private static final String FORWARD = "C1/C=C\\CCCCC/C=C\\C/C=C\\CC/C=C\\C/C=C\\CC1";
+
+   private static StereoMolecule read(String text) throws Exception {

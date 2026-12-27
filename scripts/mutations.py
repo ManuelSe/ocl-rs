@@ -999,6 +999,30 @@ def domain_specs():
             "missingMass",
             "assertEquals(LN2,Math.JensenShannonDivergence(p,q),EPS);",
         ),
+        (
+            "forcefield/mmff/table/Torsion",
+            "-Math.sqrt(W[0] * W[1])",
+            "Math.sqrt(W[0] * W[1])",
+            "MmffEmpiricalTorsionTest",
+            "activeTerms",
+            "assertEquals(p.v2, term.v2, 2e-14, p.smiles);",
+        ),
+        (
+            "SVGDepictor",
+            "int r = DEFAULT_ELEM_WIDTH;",
+            "int r = DEFAULT_ELEM_WIDTH / 2;",
+            "SvgSemanticsTest",
+            "overlays",
+            'assertEquals(SVGDepictor.DEFAULT_ELEM_WIDTH, coord(circle, "r"));',
+        ),
+        (
+            "IsomericSmilesCreator",
+            "builder.append(mapNo);",
+            "builder.append(mapNo + 1);",
+            "ReactionSmilesTest",
+            "stereoExchange",
+            'assertTrue(found >= 0, "map " + map);',
+        ),
     ]
 
 

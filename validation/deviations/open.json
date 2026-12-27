@@ -6688,5 +6688,125 @@
     "evidence": "docs/reaction-smiles.md",
     "observed": "The reactant is written as [ClH:3]. Map 27 is still present on the product proton.",
     "expected": "Both occurrences of map 27 should be preserved when mapping is requested."
+  },
+  {
+    "id": "structurecalc-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureRotationTest.orientedBridge",
+    "control": "StructureRotationTest.guardCases",
+    "evidence": "docs/structure-rotation.md",
+    "observed": "The terminal carbon of a four-carbon chain stays in the xy plane after a quarter turn around the middle bond.",
+    "expected": "With the axis directed along x, a positive quarter turn moves a unit y offset to z = −1 using the existing rotateC convention. Reversing the endpoints selects the other side."
+  },
+  {
+    "id": "complexity-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentPeakTest.plateau",
+    "control": "FragmentPeakTest.earlierTie",
+    "evidence": "docs/fragment-peaks.md",
+    "observed": "For CCCCNNC the counts are 3, 3, 4, 3, 2, 1. A sum of 7 is reported through the first maximum. A uniform chain has a peak size of −1.",
+    "expected": "Through the three-bond peak the sum is 3 + 3 + 4 = 10. For a uniform chain the first size already reaches the maximum."
+  },
+  {
+    "id": "smiles-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AromaticHydrogenTest.benzene",
+    "control": "AromaticHydrogenTest.controls",
+    "evidence": "docs/aromatic-hydrogens.md",
+    "observed": "The six explicit hydrogens are retained, but an extra implicit H is assigned to every carbon. No aromatic bonds are found.",
+    "expected": "Six hydrogens and six aromatic bonds should be found, as in the equivalent Kekulé structure."
+  },
+  {
+    "id": "complexity-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentReportTest.columns",
+    "control": "FragmentReportTest.numbers",
+    "evidence": "docs/fragment-peaks.md",
+    "observed": "Seven headings are printed over five values. For CCCO, the ratio 0.333 appears under Sum isomorphs and 0.693 under a coverage heading.",
+    "expected": "Five headings should describe the five printed values, ending with the ratio of covered bonds and ln(unique)."
+  },
+  {
+    "id": "depiction-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FontRenderingTest.fontFace",
+    "control": "FontRenderingTest.vectorLabels",
+    "evidence": "docs/font-rendering.md",
+    "observed": "After a label has been drawn in SansSerif, the same typeface is used on the next surface even when Monospaced has been selected.",
+    "expected": "The label should be measured and drawn in the typeface supplied by the new graphics context."
+  },
+  {
+    "id": "depiction-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FontRenderingTest.renderContext",
+    "control": "FontRenderingTest.vectorLabels",
+    "evidence": "docs/font-rendering.md",
+    "observed": "When the same label is repainted after scaling, its glyphs can still be measured with the previous transform.",
+    "expected": "The glyph vector and the width used for centering should be based on the active font rendering context."
+  },
+  {
+    "id": "depiction-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FontRenderingTest.legacySizes",
+    "control": "FontRenderingTest.legacyLimit",
+    "evidence": "docs/font-rendering.md",
+    "observed": "In the deprecated AWT depictor, the mass number in `[13CH3]O` can be painted at the full carbon label size.",
+    "expected": "The smaller font selected for the isotope should be used even after several switches between cached sizes."
+  },
+  {
+    "id": "svg-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FontRenderingTest.svgInitialSize",
+    "control": "FontRenderingTest.svgNeighbours",
+    "evidence": "docs/font-rendering.md",
+    "observed": "At a bond length of 16, a 10 px label is selected for chlorine. The SVG text is measured and written at 12 px.",
+    "expected": "The same size should be used for measurement, placement and the exported text."
+  },
+  {
+    "id": "rotation-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionRelevanceTest.spectatorPermutations",
+    "control": "TorsionRelevanceTest.connectedControls",
+    "evidence": "docs/torsion-relevance.md",
+    "observed": "Storing the second bond of hexane in reverse changes its weight from 1.0 to 0.5 in the presence of two separate ions. A pair of conformers 10° apart is then treated as equivalent.",
+    "expected": "The smaller branch contains two of eight sites, giving 2 × 2 / 8 = 0.5 in either orientation. The weighted torsion difference is 5°, below the 7.5° tolerance."
+  },
+  {
+    "id": "inventor-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MacrocycleGeometryTest.macrocycle",
+    "control": "MacrocycleGeometryTest.controls",
+    "evidence": "docs/large-stereo.md",
+    "observed": "The two ring neighbours are placed on the same side of the double bond. Z is assigned when stereo is recalculated.",
+    "expected": "The neighbours should be drawn on opposite sides of the double bond and E should be retained."
+  },
+  {
+    "id": "bondvector-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondSelectionTest.discardedSite",
+    "control": "BondSelectionTest.retainedSite",
+    "evidence": "docs/bond-selections.md",
+    "observed": "Taking the C–O bond from [C;R]CO leaves a ring condition on its carbon. The resulting fragment fails to match methanol. Reversing the query changes the result.",
+    "expected": "The ring condition belongs to the omitted atom. Both orders should allow the acyclic target."
+  },
+  {
+    "id": "inventor-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RingTemplateTest.closureStereo",
+    "control": "RingTemplateTest.controls",
+    "evidence": "docs/ring-templates.md",
+    "observed": "The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration.",
+    "expected": "Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others."
   }
 ]

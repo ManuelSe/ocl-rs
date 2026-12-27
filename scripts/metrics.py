@@ -511,6 +511,17 @@ read_scope.update(
     }
 )
 read_scope.add("com.actelion.research.chem.docking.shape.ShapeDocking")
+read_scope.update(
+    "com.actelion.research.chem." + name
+    for name in (
+        "coords.CoordinateInventor", "mcs.BondVector2IdCode", "shredder.Fragment",
+        "Depictor", "phesaflex.MetropolisMonteCarloHelper",
+        "properties.complexity.ModelExhaustiveStatistics",
+        "properties.complexity.ResultFragmentsStatistic",
+        "properties.complexity.SummaryFragments",
+        "properties.complexity.SymmetryCalculator",
+    )
+)
 read_scope.add("smile.math.Math")
 read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
 
@@ -1215,8 +1226,20 @@ def check_tests(cases):
             "smiles-005",
             "smiles-006",
             "smiles-007",
+            "structurecalc-008",
+            "complexity-001",
+            "smiles-008",
+            "complexity-002",
+            "depiction-004",
+            "depiction-005",
+            "depiction-006",
+            "svg-007",
+            "rotation-006",
+            "inventor-001",
+            "bondvector-001",
+            "inventor-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 667,
+        and len(deviations) == len(gate["unresolved"]) == 679,
         "review discrepancy registry",
     )
     for d in deviations:

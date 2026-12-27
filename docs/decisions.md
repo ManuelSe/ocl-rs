@@ -1293,3 +1293,13 @@ CI memory bounded by measuring the actual integer index computation
 on a separately loaded class. Preserve full-size runs as independent
 checks of that instrumentation. Keep the empirical hydrazone typing
 proposal under review given the cross-tool disagreement.
+
+## 2026-12-27 · Ring geometry and fragment evidence
+
+Measure closing length and signed turn independently of toolkit parity.
+Keep the near-linear validity criterion separate from the ring drawing
+fix. Use mapped sites for fragment query constraints, an independent
+substring census for path counts and signed comparisons for zero-valued
+scores. Retain the global size denominator when counting both sides
+of a bridge in the presence of spectator components. Validate connected
+inputs separately.

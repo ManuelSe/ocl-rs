@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [667 characterizations](../validation/deviations/open.json) remain
+All [679 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -708,6 +708,18 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smiles-005 | F[CH]=[C@]=[CH]Cl causes an index error in checkAlleneInversion. The implicit-H drawing is accepted. Seven atoms should be retained and the same configuration should be read in both cases. | [Controls](reaction-smiles.md) · local review |
 | smiles-006 | Equivalent six-atom spellings are read as opposite configurations. A longer product can also cause an array bounds exception. Each molecule should be read the same way as with a fresh parser. | [Controls](reaction-smiles.md) · local review |
 | smiles-007 | The reactant is written as [ClH:3]. Map 27 is still present on the product proton. Both occurrences of map 27 should be preserved when mapping is requested. | [Controls](reaction-smiles.md) · local review |
+| structurecalc-008 | The terminal carbon of a four-carbon chain stays in the xy plane after a quarter turn around the middle bond. With the axis directed along x, a positive quarter turn moves a unit y offset to z = −1 using the existing rotateC convention. Reversing the endpoints selects the other side. | [Controls](structure-rotation.md) · local review |
+| complexity-001 | For CCCCNNC the counts are 3, 3, 4, 3, 2, 1. A sum of 7 is reported through the first maximum. A uniform chain has a peak size of −1. Through the three-bond peak the sum is 3 + 3 + 4 = 10. For a uniform chain the first size already reaches the maximum. | [Controls](fragment-peaks.md) · local review |
+| smiles-008 | The six explicit hydrogens are retained, but an extra implicit H is assigned to every carbon. No aromatic bonds are found. Six hydrogens and six aromatic bonds should be found, as in the equivalent Kekulé structure. | [Controls](aromatic-hydrogens.md) · local review |
+| complexity-002 | Seven headings are printed over five values. For CCCO, the ratio 0.333 appears under Sum isomorphs and 0.693 under a coverage heading. Five headings should describe the five printed values, ending with the ratio of covered bonds and ln(unique). | [Controls](fragment-peaks.md) · local review |
+| depiction-004 | After a label has been drawn in SansSerif, the same typeface is used on the next surface even when Monospaced has been selected. The label should be measured and drawn in the typeface supplied by the new graphics context. | [Controls](font-rendering.md) · local review |
+| depiction-005 | When the same label is repainted after scaling, its glyphs can still be measured with the previous transform. The glyph vector and the width used for centering should be based on the active font rendering context. | [Controls](font-rendering.md) · local review |
+| depiction-006 | In the deprecated AWT depictor, the mass number in `[13CH3]O` can be painted at the full carbon label size. The smaller font selected for the isotope should be used even after several switches between cached sizes. | [Controls](font-rendering.md) · local review |
+| svg-007 | At a bond length of 16, a 10 px label is selected for chlorine. The SVG text is measured and written at 12 px. The same size should be used for measurement, placement and the exported text. | [Controls](font-rendering.md) · local review |
+| rotation-006 | Storing the second bond of hexane in reverse changes its weight from 1.0 to 0.5 in the presence of two separate ions. A pair of conformers 10° apart is then treated as equivalent. The smaller branch contains two of eight sites, giving 2 × 2 / 8 = 0.5 in either orientation. The weighted torsion difference is 5°, below the 7.5° tolerance. | [Controls](torsion-relevance.md) · local review |
+| inventor-001 | The two ring neighbours are placed on the same side of the double bond. Z is assigned when stereo is recalculated. The neighbours should be drawn on opposite sides of the double bond and E should be retained. | [Controls](large-stereo.md) · local review |
+| bondvector-001 | Taking the C–O bond from [C;R]CO leaves a ring condition on its carbon. The resulting fragment fails to match methanol. Reversing the query changes the result. The ring condition belongs to the omitted atom. Both orders should allow the acyclic target. | [Controls](bond-selections.md) · local review |
+| inventor-002 | The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration. Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others. | [Controls](ring-templates.md) · local review |
 
 ## Documentation only
 
