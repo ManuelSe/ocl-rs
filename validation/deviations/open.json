@@ -3368,5 +3368,65 @@
     "evidence": "docs/reaction-rows.md",
     "observed": "Without a product fingerprint a new carbonyl group is missed. If only the reactant fingerprint is missing an unchanged carbonyl can be counted as new.",
     "expected": "A missing optional fingerprint should leave the substructure count to the graph search."
+  },
+  {
+    "id": "rigidfragment-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RigidFragmentStateTest.energyOrder",
+    "control": "RigidFragmentStateTest.fallback",
+    "evidence": "docs/rigid-fragment-state.md",
+    "observed": "At energies of 0 and 1.36 kcal/mol the conformer at 0 receives 9.09% of the population.",
+    "expected": "The stated energy scale gives a tenfold preference for the lower energy, or 90.91%."
+  },
+  {
+    "id": "rigidfragment-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RigidFragmentStateTest.workerCompletion",
+    "control": "RigidFragmentStateTest.singleWorker",
+    "evidence": "docs/rigid-fragment-state.md",
+    "observed": "In the two-worker example no first-fragment calls were observed for four queued records. The precise number depends on thread scheduling.",
+    "expected": "All four records should have been processed before the first cache file was written."
+  },
+  {
+    "id": "rigidfragment-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RigidFragmentStateTest.retryLoad",
+    "control": "RigidFragmentStateTest.storedCoordinates",
+    "evidence": "docs/rigid-fragment-state.md",
+    "observed": "The same one-entry cache loads once but stays empty after clear and reload. Missing files cannot be retried by name.",
+    "expected": "Loading after clear should restore the entry. A failed read should leave a later retry possible."
+  },
+  {
+    "id": "sd-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SDWriterTest.headerText",
+    "control": "SDWriterTest.headerControls",
+    "evidence": "docs/sd-writer.md",
+    "observed": "The molfile can be reduced to just M  END. The title can be reported as an extra field.",
+    "expected": "Keep the first three molfile lines and start field recognition after them."
+  },
+  {
+    "id": "sd-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SDWriterTest.projectedValues",
+    "control": "SDWriterTest.dataControls",
+    "evidence": "docs/sd-writer.md",
+    "observed": "Reading only ID returns two lines where reading both fields returns just the ID. Field discovery can also invent a column.",
+    "expected": "Selecting fewer columns must not change the value of a retained column."
+  },
+  {
+    "id": "molfile-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionAlleneTest.groupRoundTrip",
+    "control": "ReactionAlleneTest.collectionOverrides",
+    "evidence": "docs/reaction-allenes.md",
+    "observed": "Two independent allene axes return as one AND group. An ungrouped V3000 single-bond CFG=2 can be read as absolute at an allene or linked to STERAC1 at an ordinary center.",
+    "expected": "The two axes are independently racemic. A relationship between their configurations must not be introduced. An explicit collection should still take precedence."
   }
 ]

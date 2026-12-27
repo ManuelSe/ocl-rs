@@ -100,6 +100,8 @@ def expected_outcomes(outstanding, revision=None):
             known[test] = failure
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    if "molfile-003" in outstanding:
+        failures.update({"ReactionAlleneTest.eitherOwner", "ReactionAlleneTest.explicitGroupNumber"})
     if "bitarray-001" in outstanding:
         failures.add("FragmentBitArrayTest.generatedPairs")
     if "mcs-004" in outstanding:

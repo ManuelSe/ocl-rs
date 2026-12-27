@@ -345,6 +345,12 @@
         "signatures": 4
       },
       {
+        "component": "com.actelion.research.chem.io.SDFileWriter",
+        "dependencies": 20,
+        "dependenciesMissingOverlap": 14,
+        "signatures": 12
+      },
+      {
         "component": "com.actelion.research.chem.io.pdb.parser.AtomRecord",
         "dependencies": 16,
         "dependenciesMissingOverlap": 10,
@@ -520,8 +526,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 224,
-    "withEntries": 261,
+    "withCalls": 225,
+    "withEntries": 263,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -538,13 +544,13 @@
   },
   "groups": {
     "coordinates": {
-      "both": 410,
-      "branch": 4220,
+      "both": 431,
+      "branch": 4303,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 559,
-      "explicit": 416,
-      "line": 7451,
+      "entered": 575,
+      "explicit": 437,
+      "line": 7636,
       "lineTotal": 9525,
       "public": 657
     },
@@ -571,24 +577,24 @@
       "public": 243
     },
     "formats": {
-      "both": 309,
-      "branch": 3592,
+      "both": 321,
+      "branch": 3615,
       "branchTotal": 8525,
       "declarations": 1009,
-      "entered": 386,
-      "explicit": 309,
-      "line": 5584,
+      "entered": 399,
+      "explicit": 321,
+      "line": 5645,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
       "both": 380,
-      "branch": 4420,
+      "branch": 4424,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 435,
       "explicit": 380,
-      "line": 5148,
+      "line": 5150,
       "lineTotal": 8400,
       "public": 575
     },
@@ -605,12 +611,12 @@
     },
     "interface": {
       "both": 14,
-      "branch": 78,
+      "branch": 79,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 37,
+      "entered": 38,
       "explicit": 14,
-      "line": 239,
+      "line": 249,
       "lineTotal": 13901,
       "public": 1792
     },
@@ -692,10 +698,10 @@
       "public": 1222
     }
   },
-  "inventory": "394ba78320a85a3875b4f826bfa013858dda4012543638e467ca53a74cb81857",
+  "inventory": "c8c1ce789363913c09a58bc2a94a29e246f403b47625d0d1bd9066c0fd143905",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "ec638f45f56c32202847b327add0e0ad86c8ec73287f9071317d55de586e67c0",
+  "records": "d05a54692f6ad4f8896798cd9c3d234d0b9b64da84b3030a89998d56b5d46148",
   "status": "pending-independent-review",
-  "tests": "0281aec94f0ab25d9096ed8cdc6c12ff5c2110d1de8754406e7c5b739a9b80a7"
+  "tests": "b2e06af52d501a8f5d1caf3e151410dfe41c3cff4309bc694779b5a3faab6bb7"
 }

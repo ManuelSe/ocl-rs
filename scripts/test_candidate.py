@@ -48,6 +48,8 @@ class CandidateComparison(unittest.TestCase):
     def test_related_fragment_failures(self):
         for finding, cases in (
             ("mcs-004", {"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}),
+            ("molfile-003", {"ReactionAlleneTest.groupRoundTrip", "ReactionAlleneTest.eitherOwner",
+                             "ReactionAlleneTest.explicitGroupNumber"}),
             ("bitarray-001", {"FragmentBitArrayTest.sizeTransitions",
                                "FragmentBitArrayTest.generatedPairs"}),
         ):

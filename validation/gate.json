@@ -338,7 +338,13 @@
     "bitarray-003",
     "rxsearch-001",
     "rxsearch-002",
-    "rxsearch-003"
+    "rxsearch-003",
+    "rigidfragment-001",
+    "rigidfragment-002",
+    "rigidfragment-003",
+    "sd-004",
+    "sd-005",
+    "molfile-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

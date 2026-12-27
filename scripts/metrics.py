@@ -323,6 +323,9 @@ read_scope.update(
         "org.openmolecules.chem.conf.gen.RigidFragment",
         "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics",
         "com.actelion.research.chem.mcs.MCS",
+        "org.openmolecules.chem.conf.gen.RigidFragmentCache",
+        "org.openmolecules.chem.conf.gen.RigidFragmentProvider",
+        "com.actelion.research.chem.io.SDFileWriter",
         "com.actelion.research.chem.reaction.SRSearcher",
         "com.actelion.research.chem.reaction.SRSearcher$1",
         "com.actelion.research.chem.reaction.SRSearcher$2",
@@ -765,8 +768,14 @@ def check_tests(cases):
             "rxsearch-001",
             "rxsearch-002",
             "rxsearch-003",
+            "rigidfragment-001",
+            "rigidfragment-002",
+            "rigidfragment-003",
+            "sd-004",
+            "sd-005",
+            "molfile-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 335,
+        and len(deviations) == len(gate["unresolved"]) == 341,
         "review discrepancy registry",
     )
     for d in deviations:

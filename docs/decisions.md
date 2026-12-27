@@ -873,3 +873,17 @@ keys is a compatibility cost of the proposed fix. No stored keys were
 changed here. Record changed adaptive sampling separately from the
 results using database torsions. Add nine targeted source mutations
 and require the precise assertion responsible for each detection.
+
+### 2026-12-27 · Field projection and stereogroup ownership
+
+Require an SD property to retain its value under column projection.
+Interpret titles and multiline values in context. Keep implicit allene
+racemic markers independent of explicit collections and test the parser
+and writer together. The combined snapshot needed a manual resolution
+in MolfileParser to preserve both the substitution count and allene
+state resets. The isolated proposals are unchanged.
+
+For rigid fragments, check relative populations at a known energy
+difference and verify complete delivery to the cache independently.
+Treat an interrupted or failed export as an error. Previously generated
+cache files remain outside the proposed automatic changes.

@@ -446,7 +446,7 @@
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        182,
+        183,
         291
       ],
       "LINE": [
@@ -460,7 +460,7 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        313,
+        314,
         586
       ],
       "LINE": [
@@ -478,11 +478,11 @@
         259
       ],
       "LINE": [
-        225,
+        227,
         315
       ],
       "METHOD": [
-        9,
+        10,
         14
       ]
     },
@@ -614,11 +614,11 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        184,
+        188,
         230
       ],
       "LINE": [
-        223,
+        225,
         238
       ],
       "METHOD": [
@@ -2174,16 +2174,30 @@
     },
     "com.actelion.research.chem.io.SDFileParser": {
       "BRANCH": [
-        87,
+        88,
         106
       ],
       "LINE": [
-        163,
+        168,
         179
       ],
       "METHOD": [
         20,
         20
+      ]
+    },
+    "com.actelion.research.chem.io.SDFileWriter": {
+      "BRANCH": [
+        20,
+        20
+      ],
+      "LINE": [
+        54,
+        54
+      ],
+      "METHOD": [
+        14,
+        14
       ]
     },
     "com.actelion.research.chem.io.pdb.calc.AminoAcids": {
@@ -3448,6 +3462,34 @@
       "METHOD": [
         14,
         14
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.RigidFragmentCache": {
+      "BRANCH": [
+        76,
+        98
+      ],
+      "LINE": [
+        189,
+        213
+      ],
+      "METHOD": [
+        24,
+        24
+      ]
+    },
+    "org.openmolecules.chem.conf.gen.RigidFragmentProvider": {
+      "BRANCH": [
+        119,
+        126
+      ],
+      "LINE": [
+        184,
+        194
+      ],
+      "METHOD": [
+        8,
+        8
       ]
     },
     "org.openmolecules.chem.conf.gen.RotatableBond": {

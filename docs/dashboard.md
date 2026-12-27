@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 335 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 341 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [SD writing](sd-writer.md) | 192 record and projection checks | sd-004…005, malformed records |
+| [External allene reactions](reaction-allenes.md) | 5,760 RXNs and 480 independent markers | molfile-003, implicit and explicit group assignment |
+| [Rigid fragments](rigid-fragment-state.md) | Seven tests and 18 interruption checks | rigidfragment-001…003, stale persisted weights |
 | [Connected fragments](fragment-generators.md) | Eight tests including root-specific enumeration | fraggen-001…004, partial output after failure |
 | [Fragment masks](fragment-bit-array.md) | Eight tests on 128-bit storage and persistence | bitarray-001…003, legacy files |
 | [Torsion strategy](generator-state.md) | Ten tests and 152 local generator comparisons | conformergen-001…004, changed adaptive sampling |
@@ -157,11 +160,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 350 differences across
-335 focused regressions and fifteen related methods. All 319 distinct paired
+time with proposed expectations. The pin produced 358 differences across
+341 focused regressions and seventeen related methods. All 325 distinct paired
 controls passed.
 
-The 1161 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1183 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -180,7 +183,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 261 groups with at least one measured entry. In 86 groups every public
+The [component analysis](scope.md#dependency-group-review) found 263 groups with at least one measured entry. In 87 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -197,16 +200,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2873 of 13,582 public
-declarations, leaving 10,709 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2906 of 13,582 public
+declarations, leaving 10,676 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 224
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 225
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,542 were entered](../reports/reach.json)
-(34.5%), 2873 were explicitly called (28.0%) and 2815 were both entered and explicitly called. 58 targets without a measured entry
+Of 10,268 public methods and constructors, [3,572 were entered](../reports/reach.json)
+(34.8%), 2906 were explicitly called (28.3%) and 2848 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -244,9 +247,9 @@ is made from internal execution.
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
-| MolfileCreator | 248 / 360 | 182 / 291 |
-| MolfileParser | 536 / 793 | 313 / 586 |
-| MolfileV3Creator | 225 / 315 | 161 / 259 |
+| MolfileCreator | 248 / 360 | 183 / 291 |
+| MolfileParser | 536 / 793 | 314 / 586 |
+| MolfileV3Creator | 227 / 315 | 161 / 259 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 413 / 435 | 350 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
@@ -256,7 +259,7 @@ is made from internal execution.
 | SmilesParser | 513 / 820 | 485 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 223 / 238 | 184 / 230 |
+| StereoMolecule | 225 / 238 | 188 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
@@ -370,7 +373,8 @@ is made from internal execution.
 | RXNFileCreator | 32 / 36 | 9 / 12 |
 | RXNFileParser | 110 / 117 | 58 / 70 |
 | RXNFileV3Creator | 42 / 46 | 13 / 18 |
-| SDFileParser | 163 / 179 | 87 / 106 |
+| SDFileParser | 168 / 179 | 88 / 106 |
+| SDFileWriter | 54 / 54 | 20 / 20 |
 | AminoAcids | 45 / 64 | 23 / 36 |
 | MMCIFBlock | 19 / 19 | 6 / 6 |
 | MMCIFElement | 45 / 45 | 34 / 36 |
@@ -463,6 +467,8 @@ is made from internal execution.
 | ConformerGenerator | 388 / 441 | 246 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
 | RigidFragment | 33 / 34 | 7 / 8 |
+| RigidFragmentCache | 189 / 213 | 76 / 98 |
+| RigidFragmentProvider | 184 / 194 | 119 / 126 |
 | RotatableBond | 138 / 206 | 80 / 148 |
 | TorsionSet | 52 / 52 | 21 / 24 |
 | TorsionSetEliminationRule | 19 / 19 | 12 / 12 |

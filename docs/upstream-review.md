@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [335 characterizations](../validation/deviations/open.json) remain
+All [341 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -348,6 +348,12 @@ be reviewed when its result changes.
 | rxsearch-001 | A reaction matches when optional fields follow its code. The same query misses the row when only the code is supplied. Optional mapping and coordinates should have no effect on strict identity. | [Controls](reaction-rows.md) · local review |
 | rxsearch-002 | With a single reactant and product, different products can give the same query key. A source keyed by the complete stereo-free reaction misses even an identical query. Ignore stereo, retain participant identities, direction and multiplicity. | [Controls](reaction-rows.md) · local review |
 | rxsearch-003 | Without a product fingerprint a new carbonyl group is missed. If only the reactant fingerprint is missing an unchanged carbonyl can be counted as new. A missing optional fingerprint should leave the substructure count to the graph search. | [Controls](reaction-rows.md) · local review |
+| rigidfragment-001 | At energies of 0 and 1.36 kcal/mol the conformer at 0 receives 9.09% of the population. The stated energy scale gives a tenfold preference for the lower energy, or 90.91%. | [Controls](rigid-fragment-state.md) · local review |
+| rigidfragment-002 | In the two-worker example no first-fragment calls were observed for four queued records. The precise number depends on thread scheduling. All four records should have been processed before the first cache file was written. | [Controls](rigid-fragment-state.md) · local review |
+| rigidfragment-003 | The same one-entry cache loads once but stays empty after clear and reload. Missing files cannot be retried by name. Loading after clear should restore the entry. A failed read should leave a later retry possible. | [Controls](rigid-fragment-state.md) · local review |
+| sd-004 | The molfile can be reduced to just M  END. The title can be reported as an extra field. Keep the first three molfile lines and start field recognition after them. | [Controls](sd-writer.md) · local review |
+| sd-005 | Reading only ID returns two lines where reading both fields returns just the ID. Field discovery can also invent a column. Selecting fewer columns must not change the value of a retained column. | [Controls](sd-writer.md) · local review |
+| molfile-003 | Two independent allene axes return as one AND group. An ungrouped V3000 single-bond CFG=2 can be read as absolute at an allene or linked to STERAC1 at an ordinary center. The two axes are independently racemic. A relationship between their configurations must not be introduced. An explicit collection should still take precedence. | [Controls](reaction-allenes.md) · local review |
 
 ## Documentation only
 
@@ -941,3 +947,14 @@ The full atom generator examples were run sequentially with 4 GiB
 heap and default capacity. See [memory cost](fragment-generators.md),
 [record compatibility](fragment-bit-array.md), [changed adaptive searches](generator-state.md)
 and [required row key rebuilding](reaction-rows.md).
+
+### SD field projection, allene groups and fragment cache behavior
+
+The cumulative snapshot build with six further proposals passed 1,182
+portable checks. JAR SHA-256
+`dc367153866aef967e5928502a8edfdfc81483ec47a3b518e228d7f31d7b98a2`.
+The examples ran on the three unchanged builds, each isolated patch
+and cumulative changes. The parallel export example compares the
+final processed count independently of temporary directory names.
+See [cache behavior](rigid-fragment-state.md), [record handling](sd-writer.md)
+and [stereogroup controls](reaction-allenes.md).

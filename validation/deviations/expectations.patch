@@ -2388,3 +2388,36 @@
    private static final String EDIT = "[CH3:1][OH:2]>>[CH2:1]=[O:2]";
    private static final String HIT = "C[CH2:7][OH:5]>>[O:5]=[CH:7]C";
    private static final String BACK = "[O:5]=[CH:7]C>>C[CH2:7][OH:5]";
+--- a/RigidFragmentStateTest.java
++++ b/RigidFragmentStateTest.java
+@@ -15,7 +15,7 @@
+ @ResourceLock("java.lang.System.out")
+ @ResourceLock("java.lang.System.err")
+ class RigidFragmentStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static StereoMolecule molecule(String smiles) {
+--- a/SDWriterTest.java
++++ b/SDWriterTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class SDWriterTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static StereoMolecule pair(String title) {
+--- a/ReactionAlleneTest.java
++++ b/ReactionAlleneTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionAlleneTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] X = {-1, 0, 1, -2, 2, -2},
+       Y = {0, 0, 0, 1, -1, -1},
+       MAP = {34, 13, 57, 63, 26, 0};

@@ -27,10 +27,12 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Fifteen additional methods exercise consequences of the same findings.
+Seventeen additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| ReactionAlleneTest.eitherOwner | Either marker belongs to the allene center |
+| ReactionAlleneTest.explicitGroupNumber | An implicit group cannot reuse an explicit group number |
 | McsGrowthTest.equalMaxima | Loss of a tied alternative after pruning |
 | FragmentBitArrayTest.generatedPairs | Bond membership disagrees with cached length after a generated copy |
 | MolSubstitutionAuditTest.doubleBondAndTwoConstraints | Bond multiplicity and two constrained sites |
@@ -84,10 +86,11 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1161 JUnit methods, the following release check
-requires 251 specific failures among 1160 portable methods. Four are
+For the test revision with 1183 JUnit methods, the following release check
+requires 259 specific failures among 1182 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
+The explicit and implicit group cases add two failures for molfile-003.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -221,6 +224,9 @@ rejects the comparison.
     --outstanding bitarray-001 --outstanding bitarray-002 \
     --outstanding bitarray-003 --outstanding rxsearch-001 \
     --outstanding rxsearch-002 --outstanding rxsearch-003 \
+    --outstanding rigidfragment-001 --outstanding rigidfragment-002 \
+    --outstanding rigidfragment-003 --outstanding sd-004 \
+    --outstanding sd-005 --outstanding molfile-003 \
     --outstanding srsearch-004
 ```
 
