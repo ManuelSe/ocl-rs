@@ -656,7 +656,21 @@
     "rxn-006",
     "smilecorr-001",
     "smilecorr-002",
-    "smilecorr-003"
+    "smilecorr-003",
+    "quickselect-001",
+    "mmffparam-002",
+    "arrayrows-001",
+    "depiction-002",
+    "depiction-003",
+    "svg-001",
+    "svg-002",
+    "svg-003",
+    "svg-004",
+    "svg-005",
+    "svg-006",
+    "smiles-005",
+    "smiles-006",
+    "smiles-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-118 additional methods exercise consequences of the same findings.
+124 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -121,6 +121,12 @@ basis. None of these sites authorizes a scientific exception.
 | ConformerSubsetTest.orderAndEdits | Reordered or edited reflected poses must keep their coordinates. |
 | ConformerSubsetTest.interleavedPairs | Interleaved reflected poses must keep their sequence. |
 | ConformerSubsetTest.orderedSubsets | Require the count, order and geometry of every nonempty ordered selection. |
+| MmffHydrazoneTest.mappedChargeIncrements | Mapped hydrazone charges must agree across atom insertion orders. |
+| MmffHydrazoneTest.singleTorsion | Require the second harmonic selected for C=N–N–H. |
+| MmffHydrazoneTest.wholeMolecule | Check the energy at fixed geometry across the three MMFF variants. |
+| ReactionSmilesTest.mappedAlleneReadBack | Preserve mapped axial stereo on a fresh parse. |
+| ReactionSmilesTest.longerProduct | Handle a larger product after a shorter reactant using the same parser. |
+| ReactionSmilesTest.mappedHydrogenStereo | Preserve atom mapping and handedness together when hydrogen is written. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -187,8 +193,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2209 JUnit methods, the following release check
-requires 676 specific failures among 2208 portable methods. Four are
+For the test revision with 2252 JUnit methods, the following release check
+requires 696 specific failures among 2251 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -245,6 +251,10 @@ For vizhelper-001, 3 additional checks are required.
 For vizhelper-002, 3 additional checks are required.
 For vizhelper-003, 3 additional checks are required.
 For conformerset-003, 3 additional checks are required.
+For mmffparam-002, 3 additional checks are required.
+For smiles-005, 1 additional check is required.
+For smiles-006, 1 additional check is required.
+For smiles-007, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -537,6 +547,13 @@ rejects the comparison.
     --outstanding rxn-004 --outstanding rxn-005 \
     --outstanding rxn-006 --outstanding smilecorr-001 \
     --outstanding smilecorr-002 --outstanding smilecorr-003 \
+    --outstanding quickselect-001 --outstanding mmffparam-002 \
+    --outstanding arrayrows-001 --outstanding depiction-002 \
+    --outstanding depiction-003 --outstanding svg-001 \
+    --outstanding svg-002 --outstanding svg-003 \
+    --outstanding svg-004 --outstanding svg-005 \
+    --outstanding svg-006 --outstanding smiles-005 \
+    --outstanding smiles-006 --outstanding smiles-007 \
     --outstanding srsearch-004 --outstanding cip-003
 ```
 

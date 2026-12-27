@@ -234,3 +234,23 @@ PYTEST
 4. Independently test the complete production path against missing, stale
    and substituted evidence before connecting it to the port command.
    Never derive trust from a value supplied by a candidate.
+
+## Split integrity
+
+The earlier rehearsal checked development IDs. A renamed record could
+therefore evade that check. The reviewed scope now also specifies the
+grouping convention and provides the family and both byte digests for
+each development and reserved ID. One side may contain several IDs from
+one family. No family or input digest may occur on both sides. Check the
+raw input against the transformed bytes in both directions, including
+records expected to be rejected. This requires a common byte digest
+convention across both sets.
+
+The synthetic test repeats each of five overlap scenarios for both
+an accepted and a rejected record. Every test recomputes the review
+bindings. Missing grouping information, malformed development entries
+and duplicate IDs are also rejected. No reserved data were used.
+This check cannot authenticate a grouping claim or establish that two
+different serializations of the same structure have the same family.
+The [cross-source composition overlap](ccd.md) still needs disposition
+before release evaluation.

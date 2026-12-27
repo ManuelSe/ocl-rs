@@ -119,21 +119,33 @@ def positive(value):
 
 def check_corpus(plan, evidence):
     """Account for each selected record in order, including expected parse failures."""
-    fields(plan, ["development", "reserved"])
-    development = names(plan["development"])
-    reserved = plan["reserved"]
-    require(isinstance(reserved, list) and reserved, "missing reserved records")
+    fields(plan, ["development", "reserved", "grouping"])
+    label(plan["grouping"])
     seen = set()
-    for row in reserved:
-        fields(row, ["id", "raw", "transformed", "status", "result"])
-        label(row["id"])
-        require(row["id"] not in development | seen, "repeated or leaked case")
-        seen.add(row["id"])
-        for key in ("raw", "transformed", "result"):
-            fingerprint(row[key])
-        require(row["status"] in ("ok", "rejected"), "unreviewed outcome")
+    partitions = {}
+    for split in ("development", "reserved"):
+        rows = plan[split]
+        require(isinstance(rows, list) and rows, "missing split")
+        for row in rows:
+            needed = ["id", "raw", "transformed", "family"]
+            if split == "reserved":
+                needed.extend(["status", "result"])
+            fields(row, needed)
+            label(row["id"])
+            require(row["id"] not in seen, "repeated or leaked case")
+            seen.add(row["id"])
+            # Raw and transformed are both hashes of bytes. The same input
+            # may be normalized on one path and supplied directly on another.
+            for key in ("raw", "transformed", "family"):
+                fingerprint(row[key])
+                kind = "family" if key == "family" else "content"
+                owner = partitions.setdefault((kind, row[key]), split)
+                require(owner == split, "split overlap")
+            if split == "reserved":
+                fingerprint(row["result"])
+                require(row["status"] in ("ok", "rejected"), "unreviewed outcome")
     fields(evidence, ["records"])
-    require(evidence["records"] == reserved, "unexpected release observations")
+    require(evidence["records"] == plan["reserved"], "unexpected release observations")
 
 
 def check_benchmark(plan, evidence):

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [653 characterizations](../validation/deviations/open.json) remain
+All [667 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -694,6 +694,20 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smilecorr-001 | For 2048 entries in reverse order, the Spearman correlation is 8388607. The correlation of completely reversed ranks should be −1. | [Controls](rank-statistics.md) · local review |
 | smilecorr-002 | Two strictly increasing triples can return a Kendall coefficient of one third or zero. Every pair is concordant. The coefficient must be one. | [Controls](rank-statistics.md) · local review |
 | smilecorr-003 | The correlation of a nonconstant vector with itself becomes zero or infinity under a change of units. A vector with positive finite variance has self-correlation one. | [Controls](rank-statistics.md) · local review |
+| quickselect-001 | Selecting the third quartile of 715827883 zeros fails with index −536870911. A large right-hand partition can also have a negative pivot. Both indices should stay inside the array. Every rank of a constant array should give the same value. | [Controls](large-ranks.md) · local review |
+| mmffparam-002 | In C=NN the terminal nitrogen is typed as an ordinary amine. Its two hydrogens receive type 23, and each C=N–N–H torsion has a 3.6 kcal/mol second harmonic. The NN=C and HNNC types are 10 and 28. Those entries select 6.0 kcal/mol for the torsion. The Open Babel definitions and RDKit agree on those types, although the Open Babel executable reproduces 8 and 23. | [Controls](mmff-empirical-torsions.md) · local review |
+| arrayrows-001 | Different row lengths can be accepted as equal. Reversing the arguments throws an index exception. A failed copy can change earlier rows. Incompatible row lengths should be rejected in either order before any values are copied. | [Controls](matrix-shapes.md) · local review |
+| depiction-002 | Atom highlights are clipped at the edges even when their colours are supplied before the view is validated. The radius of each visible atom background should be included in the fit. | [Controls](svg-semantics.md) · local review |
+| depiction-003 | The SMARTS query `[O;!H1]` is drawn like an unrestricted oxygen query. Excluding neutral oxygen produces the same problem. A query marker should be shown when a constraint has no short label. | [Controls](svg-semantics.md) · local review |
+| svg-001 | An extra closing group tag is written on the second call to `toString()` in nonlegacy mode. In legacy mode, event elements and their IDs are duplicated. The same SVG should be returned on repeated reads of one drawing. | [Controls](svg-semantics.md) · local review |
+| svg-002 | Two drawings can be given the same generated ID. The root ID of the first can even differ from the prefix on its atom and bond event targets. The ID should stay with the drawing once assigned. | [Controls](svg-semantics.md) · local review |
+| svg-003 | An atom annotation containing a supplementary Unicode character can produce malformed SVG. The character should survive XML escaping intact. | [Controls](svg-semantics.md) · local review |
+| svg-004 | At a bond length of 32 pixels the requested 1.92 pixel stroke is reduced to a single pixel. The two decimal places used in rounding should be retained. | [Controls](svg-semantics.md) · local review |
+| svg-005 | The entire molecule can be clipped when a rectangle away from the origin is passed to `validateView`. The drawing and its event targets should appear in the requested view. | [Controls](svg-semantics.md) · local review |
+| svg-006 | A null pointer exception is thrown when a labelled molecule is painted after `setTransformation` without a separate view validation. The supplied transform should work for labelled and unlabelled atoms alike. | [Controls](svg-semantics.md) · local review |
+| smiles-005 | F[CH]=[C@]=[CH]Cl causes an index error in checkAlleneInversion. The implicit-H drawing is accepted. Seven atoms should be retained and the same configuration should be read in both cases. | [Controls](reaction-smiles.md) · local review |
+| smiles-006 | Equivalent six-atom spellings are read as opposite configurations. A longer product can also cause an array bounds exception. Each molecule should be read the same way as with a fresh parser. | [Controls](reaction-smiles.md) · local review |
+| smiles-007 | The reactant is written as [ClH:3]. Map 27 is still present on the product proton. Both occurrences of map 27 should be preserved when mapping is requested. | [Controls](reaction-smiles.md) · local review |
 
 ## Documentation only
 

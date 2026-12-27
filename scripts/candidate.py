@@ -324,6 +324,24 @@ def expected_outcomes(outstanding, revision=None):
             "ConformerSubsetTest.interleavedPairs",
             "ConformerSubsetTest.orderedSubsets",
         })
+    if "mmffparam-002" in outstanding:
+        failures.update({
+            "MmffHydrazoneTest.mappedChargeIncrements",
+            "MmffHydrazoneTest.singleTorsion",
+            "MmffHydrazoneTest.wholeMolecule",
+        })
+    if "smiles-005" in outstanding:
+        failures.update({
+            "ReactionSmilesTest.mappedAlleneReadBack",
+        })
+    if "smiles-006" in outstanding:
+        failures.update({
+            "ReactionSmilesTest.longerProduct",
+        })
+    if "smiles-007" in outstanding:
+        failures.update({
+            "ReactionSmilesTest.mappedHydrogenStereo",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

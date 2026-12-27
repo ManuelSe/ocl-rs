@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [653 pinned findings](upstream-review.md),
+the domain matrix. Review the [667 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -10,12 +10,12 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,209 passed, zero skipped |
-| Proposed corrections on the pin | 771 expected differences across 653 findings, 595 distinct paired controls passed |
-| Combined local proposals | 2,208 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 2,252 passed, zero skipped |
+| Proposed corrections on the pin | 791 expected differences across 667 findings, 608 distinct paired controls passed |
+| Combined local proposals | 2,251 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 117 detected at their required assertions |
-| Public methods and constructors | 6,022 of 10,268 entered, 5,082 both explicitly called and entered |
-| Dependency groups | 377 of 748 entered, 133 with complete callable overlap, zero signed off |
+| Public methods and constructors | 6,070 of 10,268 entered, 5,138 both explicitly called and entered |
+| Dependency groups | 378 of 748 entered, 133 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -568,6 +568,16 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- [Reaction SMILES](reaction-smiles.md) cover allene parsing, parser reuse
+  and mapped hydrogen. The four aromatic hydrogen cases need separate
+  investigation. [Query markers and SVG](svg-semantics.md) include 100
+  nontrivial atom masks. [Hydrazones](mmff-empirical-torsions.md)
+  distinguish the reference typing from the Open Babel executable.
+  [Large indices](large-ranks.md) were also tested on actual arrays.
+  [Row shapes](matrix-shapes.md) include empty rows and partial writes.
+  [Release rehearsal](release-checks.md) checks split leakage by input
+  bytes and family. The [return audit](return-depth.md) has only synthetic
+  evidence at this checkpoint. Hosted CI matched through 0d37569.
 - [Isotope-dependent arms](isotopic-arms.md) and [mixed axis files](mixed-axis-files.md)
   extend independent priorities and external record checks. The former
   extends the known cip-003 case and the latter verifies the axial OR
@@ -627,7 +637,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 2209 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 2252 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 117 [targeted](mutations.md)
   mutants were caught.
@@ -646,7 +656,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 653 discrepancies remain pending disposition on the unchanged pin.
+  All 667 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -732,9 +742,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 5186 explicit public targets, 6,022 measured method or constructor entries,
-  326 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 453 inputs and the resource digest. Verify rejects 17 damaged
+- 5242 explicit public targets, 6,070 measured method or constructor entries,
+  327 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 461 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
@@ -772,3 +782,13 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 OCL-RS changes are pushed to ManuelSe/ocl-rs. The original user brief stays
 outside the index. Its contents are tracked in docs/project-brief.md.
+
+### Coverage attribution follow-up
+
+The first 2,252-test verification rejected two missing API mappings.
+The large-index test now checks the corresponding real int array
+overloads directly. The empirical torsion table check reads each
+central pair through the public API in addition to parsing the CSVs.
+Only the code-source check lacks a mapped API call. No attribution
+exception was added. The [hosted 2,209-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52151377803)
+matched the local reports for 0d37569.

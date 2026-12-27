@@ -57,10 +57,12 @@ class ReleaseEvidence(unittest.TestCase):
                 ),
             },
             release=dict(
-                development=["pilot"],
+                grouping="Synthetic family assignments v1",
+                development=[dict(id="pilot", raw=digest("pilot"),
+                                  transformed=digest(["pilot"]), family=digest("group0"))],
                 reserved=[
                     dict(id=name, raw=digest(name), transformed=digest([name]),
-                         status=status, result=digest([name, status]))
+                         family=digest("group1"), status=status, result=digest([name, status]))
                     for name, status in [("A", "ok"), ("B", "rejected")]
                 ],
             ),
@@ -379,8 +381,38 @@ class ReleaseEvidence(unittest.TestCase):
             edit(self.reports["release"]["evidence"]["records"])
             self.assertFalse(self.remeasure("release"))
         self.build()
-        self.scope["release"]["development"].append("B")
+        self.scope["release"]["development"][0]["id"] = "B"
         self.assertFalse(self.remeasure("release"))
+
+    def test_split_overlap(self):
+        # Include the expected rejection. It also belongs to the holdout.
+        for index in (0, 1):
+            for src, dst in (("raw", "raw"), ("raw", "transformed"),
+                             ("transformed", "raw"), ("transformed", "transformed"),
+                             ("family", "family")):
+                with self.subTest(index=index, src=src, dst=dst):
+                    self.build()
+                    plan = self.scope["release"]
+                    plan["development"][0][dst] = plan["reserved"][index][src]
+                    self.assertFalse(self.remeasure("release"))
+
+    def test_split_manifest(self):
+        for change in (
+            lambda plan: plan.pop("grouping"),
+            lambda plan: plan.update(grouping=" "),
+            lambda plan: plan.update(development=[]),
+            lambda plan: plan["development"][0].pop("family"),
+            lambda plan: plan["development"][0].update(raw="bad"),
+            lambda plan: plan["development"].append(plan["development"][0]),
+        ):
+            self.build()
+            change(self.scope["release"])
+            self.assertFalse(self.remeasure("release"))
+        self.build()
+        plan = self.scope["release"]
+        # Multiple records in one family are expected on the same side.
+        plan["development"].append(dict(plan["development"][0], id="second"))
+        self.assertTrue(self.remeasure("release"))
 
     def test_benchmark_protocol(self):
         for field, value in [

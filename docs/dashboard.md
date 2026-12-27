@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 653 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 667 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,12 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [Reaction SMILES](reaction-smiles.md) | 492 mapped hydrogen checks and 13 tests | Four aromatic cases require separate attention |
+| [SVG semantics](svg-semantics.md) | 100 masks and 600 image comparisons per build | Font portability remains open |
+| [Empirical torsions](mmff-empirical-torsions.md) | 25 fallback branches and 216 hydrazone inputs | Open Babel disagrees on terminal nitrogen |
+| [Large indices](large-ranks.md) | Real arrays and 8,320 small selections | Routine CI uses bytecode probes for large bounds |
+| [Row shapes](matrix-shapes.md) | 4,096 pairs | Null and aliased rows excluded |
+| [Release partitions](release-checks.md) | Ten overlap challenges, including expected rejections | Synthetic data only |
 | [Isotope-dependent arms](isotopic-arms.md) | 64 mass assignments and 512 SMILES checks | Explicit ordinary hydrogen intersects cip-003 |
 | [Mixed-axis records](mixed-axis-files.md) | 224 MOL round trips and 112 external RXN records | Axial OR helper behavior differs by version |
 | [Reaction isotope files](reaction-isotope-files.md) | 1,152 external records and 13 parser methods | No general CTfile grammar claim |
@@ -266,11 +272,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 771 differences across
-653 focused regressions and 118 related methods. All 595 distinct paired
+time with proposed expectations. The pin produced 791 differences across
+667 focused regressions and 124 related methods. All 608 distinct paired
 controls passed.
 
-The 2209 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2252 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -292,7 +298,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 377 groups with at least one measured entry. In 133 groups every public
+The [component analysis](scope.md#dependency-group-review) found 378 groups with at least one measured entry. In 133 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -310,16 +316,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5186 of 13,582 public
-declarations, leaving 8,396 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5242 of 13,582 public
+declarations, leaving 8,340 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 326
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 327
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,022 were entered](../reports/reach.json)
-(58.6%), 5186 were explicitly called (50.5%) and 5082 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [6,070 were entered](../reports/reach.json)
+(59.1%), 5242 were explicitly called (51.1%) and 5138 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -338,12 +344,12 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 863 / 1551 | 496 / 1086 |
+| AbstractDepictor | 1044 / 1551 | 658 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 199 / 232 | 154 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2182 / 2388 | 1937 / 2220 |
+| Canonizer | 2183 / 2388 | 1938 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -357,7 +363,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
-| IsomericSmilesCreator | 389 / 577 | 371 / 598 |
+| IsomericSmilesCreator | 423 / 577 | 397 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -375,7 +381,7 @@ is made from internal execution.
 | RingHelper | 33 / 37 | 12 / 16 |
 | SSSearcher | 790 / 899 | 617 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
-| SVGDepictor | 98 / 123 | 15 / 24 |
+| SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
 | SmilesParser | 556 / 820 | 537 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
@@ -509,10 +515,10 @@ is made from internal execution.
 | Def | 3 / 3 | 0 / 0 |
 | Dfsb | 16 / 16 | 6 / 6 |
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
-| com.actelion.research.chem.forcefield.mmff.table.Torsion | 121 / 139 | 105 / 175 |
+| com.actelion.research.chem.forcefield.mmff.table.Torsion | 139 / 139 | 151 / 175 |
 | com.actelion.research.chem.forcefield.mmff.table.VanDerWaals | 19 / 19 | 0 / 0 |
 | com.actelion.research.chem.forcefield.mmff.type.Angle | 40 / 40 | 43 / 45 |
-| com.actelion.research.chem.forcefield.mmff.type.Atom | 641 / 668 | 769 / 911 |
+| com.actelion.research.chem.forcefield.mmff.type.Atom | 656 / 668 | 798 / 911 |
 | com.actelion.research.chem.forcefield.mmff.type.Charge | 133 / 134 | 109 / 121 |
 | com.actelion.research.chem.forcefield.mmff.type.Torsion | 37 / 37 | 37 / 40 |
 | BitSetTree | 68 / 153 | 36 / 56 |
@@ -691,7 +697,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1096 / 1632 | 633 / 1002 |
+| Math | 1239 / 1632 | 721 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
 | RegressionTree | 58 / 161 | 24 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |

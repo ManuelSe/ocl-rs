@@ -1283,3 +1283,13 @@ limitation. Keep dependent pseudoasymmetric labels separate from raw
 parities. Use the same paired seed for ten return slots and retain early
 exhaustion as a state. No per-pose independence is assumed. Preserve the
 400 predeclared contrasts and their family error budget across replays.
+
+## 2026-12-27 · Split membership and reproducible boundary checks
+
+Check cross-partition family and byte overlap even when IDs differ.
+Allow related examples on the same side. Keep grouping methodology
+and its assessment with the independent scope reviewer. Keep routine
+CI memory bounded by measuring the actual integer index computation
+on a separately loaded class. Preserve full-size runs as independent
+checks of that instrumentation. Keep the empirical hydrazone typing
+proposal under review given the cross-tool disagreement.

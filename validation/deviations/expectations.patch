@@ -3488,3 +3488,58 @@
      private static final double EPS=2e-15;
 
      @Test void reversedRanks() {
+--- a/QuickSelectLimitTest.java
++++ b/QuickSelectLimitTest.java
+@@ -10,7 +10,7 @@
+ import smile.sort.QuickSelect;
+
+ class QuickSelectLimitTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Run the actual int-index calculations without reserving a multi-GB array.
+   // Replace the reported length, seed the lower bound and stop before array access.
+--- a/MmffHydrazoneTest.java
++++ b/MmffHydrazoneTest.java
+@@ -9,7 +9,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class MmffHydrazoneTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final Tables STANDARD = Tables.newMMFF94(MMFF94);
+
+   private static MMFFMolecule prepare(StereoMolecule m) throws Exception {
+--- a/MatrixShapesTest.java
++++ b/MatrixShapesTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.Math;
+
+ class MatrixShapesTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     @Test void mismatchedRows() {
+         int[][] x={{1},{2}}, y={{1},{2,3}};
+--- a/SvgSemanticsTest.java
++++ b/SvgSemanticsTest.java
+@@ -18,7 +18,7 @@
+
+ @Isolated // The three style factors and automatically allocated IDs are static.
+ class SvgSemanticsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final GenericRectangle FRAME = new GenericRectangle(0, 0, 240, 180);
+   private static final int MODE = cModeInflateToMaxAVBL | 44;
+   private static final int MARK = 0xff1199dd;
+--- a/ReactionSmilesTest.java
++++ b/ReactionSmilesTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionSmilesTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int H = MODE_MAKE_HYDROGEN_EXPLICIT;
+   private static final int MAP = MODE_INCLUDE_MAPPING;
+   private static final String AXIS = "FC=[C@]=CCl";

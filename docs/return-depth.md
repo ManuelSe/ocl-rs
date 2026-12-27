@@ -52,3 +52,16 @@ bound and the two adjacent integer counts at the strict boundary. It
 also challenges the parser with missing, invalid and post-exhaustion
 records. A synthetic shift affects only the weighted chlorine case and
 must be detected in both the pose and exhaustion categories.
+
+## Independent recount
+
+After both captures and the comparison, run
+`python3 scripts/audit_return_depth.py`. The recount reconstructs the
+path for each traversal, checks the element order and graph, then uses
+the oriented angle between plane normals for each torsion. The open
+interval from 0.5 to 2.5 Å is a corruption guard for the four bonds
+in these two molecules. It is not a general chemistry criterion.
+A pose within 1e-10 radians of a state boundary requires investigation.
+The audit verifies the count and order of comparisons, discordances,
+exhaustion, block counts, hashes and the decision for every contrast.
+The ordinary verification command runs synthetic controls only.

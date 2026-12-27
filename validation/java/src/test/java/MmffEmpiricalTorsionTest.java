@@ -70,9 +70,14 @@ class MmffEmpiricalTorsionTest {
         assertNotNull(in);
         String[] lines = new String(in.readAllBytes(), StandardCharsets.US_ASCII).split("\\R");
         assertEquals(file.endsWith("Plus") ? 930 : 926, lines.length - 2);
+        String variant = file.equals("torsion") ? MMFF94 : file.endsWith("Plus") ? MMFF94SPLUS : MMFF94S;
+        var loaded = Tables.newMMFF94(variant).torsion;
+        assertEquals(lines.length - 2, loaded.length());
         for (int r = 2; r < lines.length; r++) {
           String[] row = lines[r].split(",");
           int j = Integer.parseInt(row[2]), k = Integer.parseInt(row[3]);
+          assertEquals(j, loaded.get(r - 2, 2));
+          assertEquals(k, loaded.get(r - 2, 3));
           pairs.add(100 * j + k);
           pairs.add(100 * k + j);
         }

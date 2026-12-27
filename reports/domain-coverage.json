@@ -184,15 +184,15 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        496,
+        658,
         1086
       ],
       "LINE": [
-        863,
+        1044,
         1551
       ],
       "METHOD": [
-        71,
+        78,
         88
       ]
     },
@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1937,
+        1938,
         2220
       ],
       "LINE": [
-        2182,
+        2183,
         2388
       ],
       "METHOD": [
@@ -446,15 +446,15 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        371,
+        397,
         598
       ],
       "LINE": [
-        389,
+        423,
         577
       ],
       "METHOD": [
-        27,
+        30,
         30
       ]
     },
@@ -698,15 +698,15 @@
     },
     "com.actelion.research.chem.SVGDepictor": {
       "BRANCH": [
-        15,
+        24,
         24
       ],
       "LINE": [
-        98,
+        113,
         123
       ],
       "METHOD": [
-        19,
+        21,
         23
       ]
     },
@@ -2542,11 +2542,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.table.Torsion": {
       "BRANCH": [
-        105,
+        151,
         175
       ],
       "LINE": [
-        121,
+        139,
         139
       ],
       "METHOD": [
@@ -2580,11 +2580,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        769,
+        798,
         911
       ],
       "LINE": [
-        641,
+        656,
         668
       ],
       "METHOD": [
@@ -5038,15 +5038,15 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        633,
+        721,
         1002
       ],
       "LINE": [
-        1096,
+        1239,
         1632
       ],
       "METHOD": [
-        217,
+        248,
         273
       ]
     },

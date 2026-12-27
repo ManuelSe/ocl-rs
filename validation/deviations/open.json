@@ -6548,5 +6548,145 @@
     "evidence": "docs/rank-statistics.md",
     "observed": "The correlation of a nonconstant vector with itself becomes zero or infinity under a change of units.",
     "expected": "A vector with positive finite variance has self-correlation one."
+  },
+  {
+    "id": "quickselect-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "QuickSelectLimitTest.largeIndices",
+    "control": "QuickSelectLimitTest.ordinaryRanks",
+    "evidence": "docs/large-ranks.md",
+    "observed": "Selecting the third quartile of 715827883 zeros fails with index −536870911. A large right-hand partition can also have a negative pivot.",
+    "expected": "Both indices should stay inside the array. Every rank of a constant array should give the same value."
+  },
+  {
+    "id": "mmffparam-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffHydrazoneTest.hydrazones",
+    "control": "MmffHydrazoneTest.exclusionsAndPrecedence",
+    "evidence": "docs/mmff-empirical-torsions.md",
+    "observed": "In C=NN the terminal nitrogen is typed as an ordinary amine. Its two hydrogens receive type 23, and each C=N–N–H torsion has a 3.6 kcal/mol second harmonic.",
+    "expected": "The NN=C and HNNC types are 10 and 28. Those entries select 6.0 kcal/mol for the torsion. The Open Babel definitions and RDKit agree on those types, although the Open Babel executable reproduces 8 and 23."
+  },
+  {
+    "id": "arrayrows-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixShapesTest.mismatchedRows",
+    "control": "MatrixShapesTest.matchingRows",
+    "evidence": "docs/matrix-shapes.md",
+    "observed": "Different row lengths can be accepted as equal. Reversing the arguments throws an index exception. A failed copy can change earlier rows.",
+    "expected": "Incompatible row lengths should be rejected in either order before any values are copied."
+  },
+  {
+    "id": "depiction-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.highlightBounds",
+    "control": "SvgSemanticsTest.transparent",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "Atom highlights are clipped at the edges even when their colours are supplied before the view is validated.",
+    "expected": "The radius of each visible atom background should be included in the fit."
+  },
+  {
+    "id": "depiction-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.missingQueryMarks",
+    "control": "SvgSemanticsTest.queryLabels",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "The SMARTS query `[O;!H1]` is drawn like an unrestricted oxygen query. Excluding neutral oxygen produces the same problem.",
+    "expected": "A query marker should be shown when a constraint has no short label."
+  },
+  {
+    "id": "svg-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.serialization",
+    "control": "SvgSemanticsTest.overlays",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "An extra closing group tag is written on the second call to `toString()` in nonlegacy mode. In legacy mode, event elements and their IDs are duplicated.",
+    "expected": "The same SVG should be returned on repeated reads of one drawing."
+  },
+  {
+    "id": "svg-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.implicitIds",
+    "control": "SvgSemanticsTest.explicitId",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "Two drawings can be given the same generated ID. The root ID of the first can even differ from the prefix on its atom and bond event targets.",
+    "expected": "The ID should stay with the drawing once assigned."
+  },
+  {
+    "id": "svg-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.unicode",
+    "control": "SvgSemanticsTest.atomText",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "An atom annotation containing a supplementary Unicode character can produce malformed SVG.",
+    "expected": "The character should survive XML escaping intact."
+  },
+  {
+    "id": "svg-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.widths",
+    "control": "SvgSemanticsTest.styleControls",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "At a bond length of 32 pixels the requested 1.92 pixel stroke is reduced to a single pixel.",
+    "expected": "The two decimal places used in rounding should be retained."
+  },
+  {
+    "id": "svg-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.shifted",
+    "control": "SvgSemanticsTest.overlays",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "The entire molecule can be clipped when a rectangle away from the origin is passed to `validateView`.",
+    "expected": "The drawing and its event targets should appear in the requested view."
+  },
+  {
+    "id": "svg-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvgSemanticsTest.explicitTransform",
+    "control": "SvgSemanticsTest.transformedGeometry",
+    "evidence": "docs/svg-semantics.md",
+    "observed": "A null pointer exception is thrown when a labelled molecule is painted after `setTransformation` without a separate view validation.",
+    "expected": "The supplied transform should work for labelled and unlabelled atoms alike."
+  },
+  {
+    "id": "smiles-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSmilesTest.bracketHydrogens",
+    "control": "ReactionSmilesTest.explicitAlleneControls",
+    "evidence": "docs/reaction-smiles.md",
+    "observed": "F[CH]=[C@]=[CH]Cl causes an index error in checkAlleneInversion. The implicit-H drawing is accepted.",
+    "expected": "Seven atoms should be retained and the same configuration should be read in both cases."
+  },
+  {
+    "id": "smiles-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSmilesTest.reusedHand",
+    "control": "ReactionSmilesTest.freshAllenes",
+    "evidence": "docs/reaction-smiles.md",
+    "observed": "Equivalent six-atom spellings are read as opposite configurations. A longer product can also cause an array bounds exception.",
+    "expected": "Each molecule should be read the same way as with a fresh parser."
+  },
+  {
+    "id": "smiles-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSmilesTest.protonMap",
+    "control": "ReactionSmilesTest.retainedIsotopeAndCharge",
+    "evidence": "docs/reaction-smiles.md",
+    "observed": "The reactant is written as [ClH:3]. Map 27 is still present on the product proton.",
+    "expected": "Both occurrences of map 27 should be preserved when mapping is requested."
   }
 ]

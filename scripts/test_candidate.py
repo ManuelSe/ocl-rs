@@ -273,6 +273,24 @@ class CandidateComparison(unittest.TestCase):
                 "ConformerSubsetTest.interleavedPairs",
                 "ConformerSubsetTest.orderedSubsets",
             }),
+            ("mmffparam-002", {
+                "MmffHydrazoneTest.hydrazones",
+                "MmffHydrazoneTest.mappedChargeIncrements",
+                "MmffHydrazoneTest.singleTorsion",
+                "MmffHydrazoneTest.wholeMolecule",
+            }),
+            ("smiles-005", {
+                "ReactionSmilesTest.bracketHydrogens",
+                "ReactionSmilesTest.mappedAlleneReadBack",
+            }),
+            ("smiles-006", {
+                "ReactionSmilesTest.reusedHand",
+                "ReactionSmilesTest.longerProduct",
+            }),
+            ("smiles-007", {
+                "ReactionSmilesTest.protonMap",
+                "ReactionSmilesTest.mappedHydrogenStereo",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
