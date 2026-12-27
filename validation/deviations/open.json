@@ -3138,5 +3138,95 @@
     "evidence": "docs/flexible-geometry.md",
     "observed": "The six-atom example throws. For two chlorine atoms the added overlap is 50.5048.",
     "expected": "The six-atom example should return a finite overlap. Two chlorine atoms 1 Å from the volume center should contribute about 35.061."
+  },
+  {
+    "id": "mcs-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "McsGrowthTest.branchOrder",
+    "control": "McsGrowthTest.blockedNitrogen",
+    "evidence": "docs/mcs-candidate-growth.md",
+    "observed": "For pentan-1-amine and pentan-3-amine the result is three bonds in 24 of 120 bond orders. A separate pair can lose one of two equal maxima.",
+    "expected": "The shared five-carbon path has four bonds. Different branching prevents a full match."
+  },
+  {
+    "id": "srsearch-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubreactionTest.oneSidedCode",
+    "control": "SubreactionTest.missingInput",
+    "evidence": "docs/subreaction.md",
+    "observed": "A reaction with no products is rejected through the object setter, but the same reaction throws after encoding.",
+    "expected": "Missing sides should give no match through either overload."
+  },
+  {
+    "id": "srsearch-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubreactionTest.emptyProduct",
+    "control": "SubreactionTest.emptyReactant",
+    "evidence": "docs/subreaction.md",
+    "observed": "An empty product molecule on either side of the search causes an exception. An empty reactant molecule gives no match.",
+    "expected": "An empty product molecule should also give no match."
+  },
+  {
+    "id": "srsearch-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubreactionTest.unmappedDelta",
+    "control": "SubreactionTest.mappedDelta",
+    "evidence": "docs/subreaction.md",
+    "observed": "A substitution matches when only carbon is mapped on both sides. The hit disappears when the two other target atoms are also mapped.",
+    "expected": "Mapping an extra pair in the target should preserve a query that leaves this pair unspecified."
+  },
+  {
+    "id": "intarray-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntegerBufferTest.smallGrowth",
+    "control": "IntegerBufferTest.operations",
+    "evidence": "docs/integer-buffer.md",
+    "observed": "Appending to a full zero- or one-slot buffer throws ArrayIndexOutOfBoundsException.",
+    "expected": "Append at the next index and preserve previous values."
+  },
+  {
+    "id": "intarray-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntegerBufferTest.fullWords",
+    "control": "IntegerBufferTest.wordControls",
+    "evidence": "docs/integer-buffer.md",
+    "observed": "Only 20 of the 32 bits in each word are set.",
+    "expected": "Set every bit, including the sign bit."
+  },
+  {
+    "id": "intarray-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntegerBufferTest.sameLength",
+    "control": "IntegerBufferTest.resizing",
+    "evidence": "docs/integer-buffer.md",
+    "observed": "A no-op resize returns null, losing the reference on assignment.",
+    "expected": "Return the existing array at the requested length."
+  },
+  {
+    "id": "intarray-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntegerBufferTest.localeTransfer",
+    "control": "IntegerBufferTest.wireControls",
+    "evidence": "docs/integer-buffer.md",
+    "observed": "Arabic digits and a localized sign in a UTF-8 record cause NumberFormatException.",
+    "expected": "Write plain decimal tokens so the reader can recover the signed values."
+  },
+  {
+    "id": "intarray-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntegerBufferTest.valueIdentity",
+    "control": "IntegerBufferTest.hashControls",
+    "evidence": "docs/integer-buffer.md",
+    "observed": "Equal arrays give different hash codes after insertion and direct edits. Null and unrelated comparisons throw.",
+    "expected": "Use the current occupied prefix for hashCode and return false for unrelated types."
   }
 ]

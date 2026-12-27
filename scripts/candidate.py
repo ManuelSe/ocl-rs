@@ -72,13 +72,37 @@ def compare_graphs(library, reference, scratch):
     states.compare(traces(states.baseline), traces(scratch / "states.jsonl"))
 
 
-def expected_outcomes(outstanding):
+# The pin passes these regressions. Require the observed failure site only
+# when requested explicitly for a checkout on which it was reproduced.
+post_pin = {
+    "srsearch-004": (
+        "SubreactionTest.productMode",
+        "org.opentest4j.AssertionFailedError check:45",
+        {
+            "fca222ead6ce1ecb0e0c419c4e0e546bb68f46c9",
+            "4a80692d978b4b6fa38967e702209d8f57c986aa",
+        },
+    ),
+}
+
+
+def expected_outcomes(outstanding, revision=None):
     issues = {item["id"]: item["test"] for item in read(challenge.folder / "open.json")}
     known = read(challenge.folder / "observations.json")
     names = challenge.methods() - {"PilotTest.origin"}
     require(len(set(outstanding)) == len(outstanding), "duplicate finding")
+    for finding, (test, failure, revisions) in post_pin.items():
+        require(finding not in issues and test in names and test not in known,
+                "post-pin case must pass on pin")
+        if finding in outstanding:
+            require(revision in revisions, "unverified post-pin revision")
+            issues[finding] = test
+            known[test] = failure
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    if "mcs-004" in outstanding:
+        # The same pruning can drop a tied alternative while preserving size.
+        failures.add("McsGrowthTest.equalMaxima")
     # These four cases independently assert the same positive count semantics.
     # Only this exact set accompanies io-006. Its paired control must still pass.
     if "io-006" in outstanding:
@@ -107,7 +131,7 @@ def main():
     parser.add_argument("checkout", type=Path, help="clean checkout after a fresh Maven build")
     parser.add_argument(
         "--outstanding", action="append", default=[], metavar="ID",
-        help="require this focused regression to reproduce the exact pinned failure",
+        help="require this focused regression to reproduce the exact recorded failure",
     )
     args = parser.parse_args()
     checkout = args.checkout.resolve()
@@ -118,7 +142,7 @@ def main():
     reference = identity(checkout, library)
     before = sha(library)
     print(reference, before)
-    expected = expected_outcomes(args.outstanding)
+    expected = expected_outcomes(args.outstanding, reference["sha"])
     with TemporaryDirectory() as tmp:
         compare_graphs(library, reference, Path(tmp))
     compare_tests(expected, challenge.execute(library))

@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 312 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 321 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Branch growth](mcs-candidate-growth.md) | 120 orderings and 20,000 local tree pairs | mcs-004, cost on larger differences |
+| [Subreaction queries](subreaction.md) | 512 map combinations and 16 tests | srsearch-001…003 on pin, srsearch-004 only on two later builds |
+| [Integer buffers](integer-buffer.md) | 512 mixed edits and 1,000 serialized records | intarray-001…005, lookup performance |
 | [Common substructures](common-substructure.md) | 3,969 path pairs and 1,280 ring cases | mcs-001…003, branch pruning |
 | [Fragment lists](fragment-lists.md) | 8,192 insertion attempts and bounded EOF | fragmentlist-001…003, pool ownership |
 | [Vector orientation](pharmacophore-vectors.md) | 21 tests and 200 replay samples | ppoint-001…006, shape-004…007, encoding compatibility |
@@ -150,11 +153,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 325 differences across
-312 focused regressions and thirteen related methods. All 296 distinct paired
+time with proposed expectations. The pin produced 335 differences across
+321 focused regressions and fourteen related methods. All 305 distinct paired
 controls passed.
 
-The 1092 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1122 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -173,7 +176,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 250 groups with at least one measured entry. In 81 groups every public
+The [component analysis](scope.md#dependency-group-review) found 251 groups with at least one measured entry. In 81 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -190,16 +193,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2679 of 13,582 public
-declarations, leaving 10,903 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2725 of 13,582 public
+declarations, leaving 10,857 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 213
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 214
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,357 were entered](../reports/reach.json)
-(32.7%), 2679 were explicitly called (26.1%) and 2625 were both entered and explicitly called. 54 targets without a measured entry
+Of 10,268 public methods and constructors, [3,395 were entered](../reports/reach.json)
+(33.1%), 2725 were explicitly called (26.5%) and 2671 were both entered and explicitly called. 54 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -233,7 +236,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1339 / 1667 | 980 / 1417 |
+| Molecule | 1340 / 1667 | 981 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -243,10 +246,10 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 413 / 435 | 350 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 785 / 899 | 609 / 822 |
+| SSSearcher | 787 / 899 | 611 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 470 / 820 | 440 / 814 |
+| SmilesParser | 513 / 820 | 485 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 223 / 238 | 184 / 230 |
@@ -423,13 +426,16 @@ is made from internal execution.
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
-| Reaction | 325 / 357 | 221 / 296 |
+| Reaction | 325 / 357 | 222 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
-| ReactionEncoder | 308 / 410 | 222 / 358 |
+| ReactionEncoder | 312 / 410 | 238 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 39 / 178 | 16 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 47 / 64 |
+| SRSearcher | 211 / 211 | 142 / 152 |
+| SRSearcher$1 | 3 / 3 | 8 / 8 |
+| SRSearcher$2 | 3 / 3 | 8 / 8 |
 | Transformer | 71 / 71 | 40 / 42 |
 | TransformerRule | 71 / 96 | 41 / 76 |
 | Angle | 52 / 52 | 26 / 28 |
@@ -443,6 +449,7 @@ is made from internal execution.
 | LittleEndianDataOutputStream | 55 / 55 | 2 / 2 |
 | SortedList | 68 / 68 | 46 / 46 |
 | DoubleArray | 134 / 137 | 50 / 52 |
+| IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 133 / 754 | 41 / 257 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
 | RotatableBond | 138 / 206 | 78 / 148 |

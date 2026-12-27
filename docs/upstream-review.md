@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [312 characterizations](../validation/deviations/open.json) remain
+All [321 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -319,6 +319,21 @@ be reviewed when its result changes.
 | alignmentshape-007 | At 1.2 radians the returned derivative is 0.0546, while a central difference gives 0.0364. The angular velocity of a rotating atom depends on a unit axis and its perpendicular distance from that axis. | [Controls](flexible-geometry.md) · local review |
 | alignmentshape-008 | The y derivative changes from −0.1610 to −1.8045. The relative geometry is unchanged. The derivative should remain −0.1610. | [Controls](flexible-geometry.md) · local review |
 | alignmentshape-009 | The six-atom example throws. For two chlorine atoms the added overlap is 50.5048. The six-atom example should return a finite overlap. Two chlorine atoms 1 Å from the volume center should contribute about 35.061. | [Controls](flexible-geometry.md) · local review |
+| mcs-004 | For pentan-1-amine and pentan-3-amine the result is three bonds in 24 of 120 bond orders. A separate pair can lose one of two equal maxima. The shared five-carbon path has four bonds. Different branching prevents a full match. | [Controls](mcs-candidate-growth.md) · local review |
+| srsearch-001 | A reaction with no products is rejected through the object setter, but the same reaction throws after encoding. Missing sides should give no match through either overload. | [Controls](subreaction.md) · local review |
+| srsearch-002 | An empty product molecule on either side of the search causes an exception. An empty reactant molecule gives no match. An empty product molecule should also give no match. | [Controls](subreaction.md) · local review |
+| srsearch-003 | A substitution matches when only carbon is mapped on both sides. The hit disappears when the two other target atoms are also mapped. Mapping an extra pair in the target should preserve a query that leaves this pair unspecified. | [Controls](subreaction.md) · local review |
+| intarray-001 | Appending to a full zero- or one-slot buffer throws ArrayIndexOutOfBoundsException. Append at the next index and preserve previous values. | [Controls](integer-buffer.md) · local review |
+| intarray-002 | Only 20 of the 32 bits in each word are set. Set every bit, including the sign bit. | [Controls](integer-buffer.md) · local review |
+| intarray-003 | A no-op resize returns null, losing the reference on assignment. Return the existing array at the requested length. | [Controls](integer-buffer.md) · local review |
+| intarray-004 | Arabic digits and a localized sign in a UTF-8 record cause NumberFormatException. Write plain decimal tokens so the reader can recover the signed values. | [Controls](integer-buffer.md) · local review |
+| intarray-005 | Equal arrays give different hash codes after insertion and direct edits. Null and unrelated comparisons throw. Use the current occupied prefix for hashCode and return false for unrelated types. | [Controls](integer-buffer.md) · local review |
+
+## Regressions on later revisions
+
+| ID | Failing revisions | Control and follow-up |
+| --- | --- | --- |
+| srsearch-004 | fca222ea and 4a80692d | [Product isotope and charge mode](subreaction.md) passes on the pin. Local review. |
 
 ## Documentation only
 
@@ -894,3 +909,12 @@ release, snapshot, isolated change and a cumulative build. Review
 and [optimizer paths](flexible-geometry.md) before submission. The
 [branched search extension](common-substructure.md) identified additional
 misses beyond the path and cycle controls.
+
+### Branch alternatives, product search and integer storage
+
+Ten additional proposals were combined in snapshot JAR SHA-256
+`261bf9f3e336b8ae8dbb051ad7573dcfebf9bfe3eba299c93c4bca819db5e07e`.
+The cumulative build passed all 1,121 portable checks. Both comparison
+revisions reproduced the newer product mode failure at check:45.
+Review [the branching cost](mcs-candidate-growth.md), [mapping and isotope
+semantics](subreaction.md) and [mutable array lookups](integer-buffer.md).

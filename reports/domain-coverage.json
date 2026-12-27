@@ -390,11 +390,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        980,
+        981,
         1417
       ],
       "LINE": [
-        1339,
+        1340,
         1667
       ],
       "METHOD": [
@@ -530,11 +530,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        609,
+        611,
         822
       ],
       "LINE": [
-        785,
+        787,
         899
       ],
       "METHOD": [
@@ -572,15 +572,15 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        440,
+        485,
         814
       ],
       "LINE": [
-        470,
+        513,
         820
       ],
       "METHOD": [
-        22,
+        24,
         34
       ]
     },
@@ -2990,7 +2990,7 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        221,
+        222,
         296
       ],
       "LINE": [
@@ -3032,11 +3032,11 @@
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        222,
+        238,
         358
       ],
       "LINE": [
-        308,
+        312,
         410
       ],
       "METHOD": [
@@ -3084,6 +3084,48 @@
       "METHOD": [
         20,
         20
+      ]
+    },
+    "com.actelion.research.chem.reaction.SRSearcher": {
+      "BRANCH": [
+        142,
+        152
+      ],
+      "LINE": [
+        211,
+        211
+      ],
+      "METHOD": [
+        21,
+        21
+      ]
+    },
+    "com.actelion.research.chem.reaction.SRSearcher$1": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        3,
+        3
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.reaction.SRSearcher$2": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        3,
+        3
+      ],
+      "METHOD": [
+        2,
+        2
       ]
     },
     "com.actelion.research.chem.reaction.Transformer": {
@@ -3266,6 +3308,20 @@
       "METHOD": [
         29,
         29
+      ]
+    },
+    "com.actelion.research.util.datamodel.IntArray": {
+      "BRANCH": [
+        77,
+        80
+      ],
+      "LINE": [
+        216,
+        221
+      ],
+      "METHOD": [
+        41,
+        41
       ]
     },
     "com.actelion.research.util.datamodel.IntVec": {

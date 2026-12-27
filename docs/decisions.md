@@ -844,3 +844,17 @@ For common substructure searches, compare selected edges as well as
 the matched atoms. A ring closure is an extra edge even if both atoms
 are present. Preserve original component indices and test prior results
 after a search has failed.
+
+### 2026-12-27 · Require version-specific evidence
+
+Count the second mcs-004 assertion as a related failure. Correct maximum
+size does not guarantee that all tied structures were retained. Check
+both sites explicitly on unchanged comparisons. The more exhaustive
+proposal can take more than eight times as many searches for two
+substitutions. Review that cost before accepting the change.
+
+Keep srsearch-004 out of the pinned difference registry. A passing
+test on the pin became a failure at the same assertion on two later
+revisions. The candidate runner can require this exact failure on those
+two revisions only. Its default remains strict. A newly passing result
+there requires investigation, as does failure on any other candidate.

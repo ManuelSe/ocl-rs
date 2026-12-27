@@ -2311,3 +2311,36 @@
 
    private static StereoMolecule molecule(double l, double shift) {
      StereoMolecule m = new SmilesParser().parseMolecule("O=C(Cl)C(=O)Cl");
+--- a/McsGrowthTest.java
++++ b/McsGrowthTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class McsGrowthTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule chain(String word) {
+     var m = new StereoMolecule();
+--- a/SubreactionTest.java
++++ b/SubreactionTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SubreactionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int DEFAULT = SSSearcher.cDefaultMatchMode;
+   private static final String EDIT = "[CH3:1][OH:2]>>[CH2:1]=[O:2]";
+   private static final String HIT = "C[CH2:20][OH:7]>>[O:7]=[CH:20]C";
+--- a/IntegerBufferTest.java
++++ b/IntegerBufferTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class IntegerBufferTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void smallGrowth() throws Exception {

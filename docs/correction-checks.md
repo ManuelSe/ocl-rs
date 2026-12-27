@@ -82,9 +82,17 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1092 JUnit methods, the following release check
-requires 225 specific failures among 1091 portable methods. Four are
-additional checks of io-006. Every other named ID below has one failure.
+For the test revision with 1122 JUnit methods, the following release check
+requires 236 specific failures among 1121 portable methods. Four are
+additional checks of io-006. A tied alternative gives a second failure
+for mcs-004. Every other named ID below has one failure.
+
+The explicit srsearch-004 entry is valid only for the two unchanged
+commits fca222ea and 4a80692d. The pin passes this [product-mode
+check](subreaction.md). Its expected result is kept separate from
+the pinned failures. Omit that option for any other candidate. An
+unexpected pass, a different failure site or a failed paired control
+rejects the comparison.
 
 ```sh
 .cache/venv/bin/python scripts/candidate.py "$OCL_RELEASE" \
@@ -198,7 +206,12 @@ additional checks of io-006. Every other named ID below has one failure.
     --outstanding mcs-003 --outstanding fragmentlist-001 \
     --outstanding fragmentlist-002 --outstanding fragmentlist-003 \
     --outstanding alignmentshape-007 --outstanding alignmentshape-008 \
-    --outstanding alignmentshape-009
+    --outstanding alignmentshape-009 --outstanding mcs-004 \
+    --outstanding srsearch-001 --outstanding srsearch-002 \
+    --outstanding srsearch-003 --outstanding intarray-001 \
+    --outstanding intarray-002 --outstanding intarray-003 \
+    --outstanding intarray-004 --outstanding intarray-005 \
+    --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

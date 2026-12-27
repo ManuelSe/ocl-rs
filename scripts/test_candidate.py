@@ -28,6 +28,31 @@ class CandidateComparison(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     candidate.compare_tests(expected, {**expected, key: "pass"})
 
+    def test_post_pin_regression(self):
+        finding = "srsearch-004"
+        test, failure, revisions = candidate.post_pin[finding]
+        control = "SubreactionTest.modeControls"
+        for rev in (None, "0" * 40, candidate.lock["sha"]):
+            with self.assertRaises(ValueError):
+                candidate.expected_outcomes([finding], rev)
+        for rev in revisions:
+            self.assertEqual("pass", candidate.expected_outcomes([], rev)[test])
+            expected = candidate.expected_outcomes([finding], rev)
+            self.assertEqual({test: failure}, {k: v for k, v in expected.items() if v != "pass"})
+            self.assertEqual("pass", expected[control])
+            candidate.compare_tests(expected, expected.copy())
+            for change in ({test: "pass"}, {test: failure + "0"}, {control: failure}):
+                with self.assertRaises(ValueError):
+                    candidate.compare_tests(expected, {**expected, **change})
+
+    def test_branched_search(self):
+        expected = candidate.expected_outcomes(["mcs-004"])
+        failures = {k for k, v in expected.items() if v != "pass"}
+        self.assertEqual({"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}, failures)
+        for key in failures:
+            with self.assertRaises(ValueError):
+                candidate.compare_tests(expected, {**expected, key: "pass"})
+
     def test_single_failure(self):
         item = read(challenge.folder / "open.json")[0]
         test, control = item["test"], item["control"]
