@@ -951,11 +951,35 @@ def domain_specs():
             "rotationControls",
             "assertArrayEquals(target, xyz(v(2, -1, 4).rotate(f)), 1e-12);",
         ),
+        (
+            "org.machinelearning.svm.libsvm.svm",
+            "sum -= model.rho[0];",
+            "sum += model.rho[0];",
+            "LinearSvmTest",
+            "epsilonTube",
+            "assertEquals(intercept + slope*x, predicted, 0.0);",
+        ),
+        (
+            "org.machinelearning.svm.libsvm.svm",
+            "if(dec_values[p] > 0)",
+            "if(dec_values[p] >= 0)",
+            "LinearSvmTest",
+            "sparseMargin",
+            "assertEquals(expected, svm.svm_predict_values(model,input,value));",
+        ),
+        (
+            "RingHelper",
+            "Collections.reverse(liRing);",
+            "/* retained shortest first */",
+            "RingOrderTest",
+            "joinedCycles",
+            "assertEquals(Math.max(n,m), rings.getLargestRingSize());",
+        ),
     ]
 
 
 def qualified_owner(owner):
-    if owner.startswith(("com.actelion.research.", "org.openmolecules.chem.")):
+    if owner.startswith(("com.actelion.research.", "org.openmolecules.chem.", "org.machinelearning.", "smile.")):
         return owner
     return "com.actelion.research.chem." + owner.replace("/", ".")
 

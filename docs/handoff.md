@@ -10,12 +10,12 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,012 passed, zero skipped |
+| JUnit on the unchanged pin | 2,017 passed, zero skipped |
 | Proposed corrections on the pin | 685 expected differences across 601 findings, 549 distinct paired controls passed |
-| Combined local proposals | 2,011 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 111 detected at their required assertions |
-| Public methods and constructors | 5,588 of 10,268 entered, 4,685 both explicitly called and entered |
-| Dependency groups | 352 of 748 entered, 116 with complete callable overlap, zero signed off |
+| Combined local proposals | 2,016 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 114 detected at their required assertions |
+| Public methods and constructors | 5,609 of 10,268 entered, 4,702 both explicitly called and entered |
+| Dependency groups | 357 of 748 entered, 119 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -568,6 +568,12 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- The Java suite now includes the [linear SVR cases](linear-svr.md),
+  two-feature classification, connected ring pairs and identity mode
+  lookup. Three more [targeted mutations](mutations.md) were caught.
+  The release rehearsal now includes the field edits in normal verify.
+  The two earlier hosted runs through cb02985 matched local artifacts.
+  The unmodified comparison builds reproduced 590 expected failures.
 - The [linear SVR probe](linear-svr.md) passed on all four builds and
   the mapper resolved 14 targets in org.machinelearning. This is a
   standalone check outside the 2,012-test measurement.
@@ -588,9 +594,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 2012 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 2017 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
-  include 110 field assertions and 29 identity relations. 111 [targeted](mutations.md)
+  include 110 field assertions and 29 identity relations. 114 [targeted](mutations.md)
   mutants were caught.
 - [Ensemble replay](ensembles.md) produced 400 frames twice across 104
   streams. A separate screen checked 4,096 first torsion proposals.
@@ -693,9 +699,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 4785 explicit public targets, 5,588 measured method or constructor entries,
-  301 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 425 inputs and the resource digest. Verify rejects 17 damaged
+- 4802 explicit public targets, 5,609 measured method or constructor entries,
+  305 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 427 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

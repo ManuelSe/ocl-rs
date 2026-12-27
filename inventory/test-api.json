@@ -13427,6 +13427,39 @@
     "com.actelion.research.calc.Matrix#<init>([[D)V",
     "com.actelion.research.calc.Matrix#getArray()[[D"
   ],
+  "LinearSvmTest.epsilonTube": [
+    "org.machinelearning.svm.libsvm.svm#svm_check_parameter(Lorg/machinelearning/svm/libsvm/svm_problem;Lorg/machinelearning/svm/libsvm/svm_parameter;)Ljava/lang/String;",
+    "org.machinelearning.svm.libsvm.svm#svm_check_probability_model(Lorg/machinelearning/svm/libsvm/svm_model;)I",
+    "org.machinelearning.svm.libsvm.svm#svm_get_nr_sv(Lorg/machinelearning/svm/libsvm/svm_model;)I",
+    "org.machinelearning.svm.libsvm.svm#svm_get_sv_indices(Lorg/machinelearning/svm/libsvm/svm_model;[I)V",
+    "org.machinelearning.svm.libsvm.svm#svm_get_svm_type(Lorg/machinelearning/svm/libsvm/svm_model;)I",
+    "org.machinelearning.svm.libsvm.svm#svm_load_model(Ljava/lang/String;)Lorg/machinelearning/svm/libsvm/svm_model;",
+    "org.machinelearning.svm.libsvm.svm#svm_predict(Lorg/machinelearning/svm/libsvm/svm_model;[Lorg/machinelearning/svm/libsvm/svm_node;)D",
+    "org.machinelearning.svm.libsvm.svm#svm_predict_values(Lorg/machinelearning/svm/libsvm/svm_model;[Lorg/machinelearning/svm/libsvm/svm_node;[D)D",
+    "org.machinelearning.svm.libsvm.svm#svm_save_model(Ljava/lang/String;Lorg/machinelearning/svm/libsvm/svm_model;)V",
+    "org.machinelearning.svm.libsvm.svm#svm_train(Lorg/machinelearning/svm/libsvm/svm_problem;Lorg/machinelearning/svm/libsvm/svm_parameter;)Lorg/machinelearning/svm/libsvm/svm_model;",
+    "org.machinelearning.svm.libsvm.svm_node#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_parameter#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_problem#<init>()V"
+  ],
+  "LinearSvmTest.parameterBoundaries": [
+    "org.machinelearning.svm.libsvm.svm#svm_check_parameter(Lorg/machinelearning/svm/libsvm/svm_problem;Lorg/machinelearning/svm/libsvm/svm_parameter;)Ljava/lang/String;",
+    "org.machinelearning.svm.libsvm.svm_node#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_parameter#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_parameter#clone()Ljava/lang/Object;",
+    "org.machinelearning.svm.libsvm.svm_problem#<init>()V"
+  ],
+  "LinearSvmTest.sparseMargin": [
+    "org.machinelearning.svm.libsvm.svm#svm_get_labels(Lorg/machinelearning/svm/libsvm/svm_model;[I)V",
+    "org.machinelearning.svm.libsvm.svm#svm_get_nr_class(Lorg/machinelearning/svm/libsvm/svm_model;)I",
+    "org.machinelearning.svm.libsvm.svm#svm_predict(Lorg/machinelearning/svm/libsvm/svm_model;[Lorg/machinelearning/svm/libsvm/svm_node;)D",
+    "org.machinelearning.svm.libsvm.svm#svm_predict_probability(Lorg/machinelearning/svm/libsvm/svm_model;[Lorg/machinelearning/svm/libsvm/svm_node;[D)D",
+    "org.machinelearning.svm.libsvm.svm#svm_predict_values(Lorg/machinelearning/svm/libsvm/svm_model;[Lorg/machinelearning/svm/libsvm/svm_node;[D)D",
+    "org.machinelearning.svm.libsvm.svm#svm_train(Lorg/machinelearning/svm/libsvm/svm_problem;Lorg/machinelearning/svm/libsvm/svm_parameter;)Lorg/machinelearning/svm/libsvm/svm_model;",
+    "org.machinelearning.svm.libsvm.svm_node#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_parameter#<init>()V",
+    "org.machinelearning.svm.libsvm.svm_problem#<init>()V"
+  ],
   "LittleEndianStreamTest.afterCarriageReturn": [
     "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
     "com.actelion.research.util.LittleEndianDataInputStream#read([BII)I",
@@ -22861,6 +22894,21 @@
     "com.actelion.research.chem.RingCollection#isDelocalizedBond(I)Z",
     "com.actelion.research.chem.RingCollection#isHeteroAromaticAtom(I)Z",
     "com.actelion.research.chem.RingCollection#isHeteroAromaticBond(I)Z",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "RingOrderTest.identityModes": [
+    "com.actelion.research.chem.CanonizerUtil$IDCODE_TYPE#valueOf(Ljava/lang/String;)Lcom/actelion/research/chem/CanonizerUtil$IDCODE_TYPE;",
+    "com.actelion.research.chem.CanonizerUtil$IDCODE_TYPE#values()[Lcom/actelion/research/chem/CanonizerUtil$IDCODE_TYPE;"
+  ],
+  "RingOrderTest.joinedCycles": [
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#getBonds()I",
+    "com.actelion.research.chem.RingCollection#getSize()I",
+    "com.actelion.research.chem.RingHelper#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
+    "com.actelion.research.chem.RingHelper#getLargestRingSize()I",
+    "com.actelion.research.chem.RingHelper#getRingCollection()Lcom/actelion/research/chem/RingCollection;",
     "com.actelion.research.chem.SmilesParser#<init>()V",
     "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"

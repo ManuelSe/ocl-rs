@@ -307,6 +307,58 @@ class ReleaseEvidence(unittest.TestCase):
         self.bind()
         return self.evaluate()
 
+    def test_nested_field_integrity(self):
+        """Delete, null or substitute every position, then rebuild the digests."""
+        def paths(obj, prefix=()):
+            if isinstance(obj, (dict, list)):
+                for key in (obj.keys() if isinstance(obj, dict) else range(len(obj))):
+                    yield prefix + (key,)
+                    yield from paths(obj[key], prefix + (key,))
+
+        def payload(role):
+            if role in self.reports:
+                return self.reports[role]["evidence"]
+            return getattr(self, role)
+
+        # bind() writes these fields unconditionally. Test stale digests separately.
+        generated = {("packet", "scope"), ("packet", "observations"),
+                     ("review", "scope"), ("review", "packet")}
+        allowed = {
+            ("graph/mutation", ("observed", "edge", 0)),
+            ("graph/mutation", ("observed", "edge", 1)),
+            ("runs", ("calls", "T.control", 0)),
+        }
+        accepted = set()
+        for role in [*self.reports, "scope", "runs", "packet", "review"]:
+            self.build()
+            for path in paths(payload(role)):
+                if (role, path[0]) in generated:
+                    continue
+                for op in ("omit", "null", "container"):
+                    self.build()
+                    obj = payload(role)
+                    for key in path[:-1]:
+                        obj = obj[key]
+                    key = path[-1]
+                    if op == "omit":
+                        del obj[key]
+                    elif op == "null":
+                        obj[key] = None
+                    else:
+                        obj[key] = [] if type(obj[key]) != list else {}
+                    if role in self.reports:
+                        ok = self.remeasure(role)
+                    else:
+                        self.bind()
+                        ok = self.evaluate()
+                    if ok:
+                        self.assertEqual(op, "omit", (role, path))
+                        accepted.add((role, path))
+        self.assertEqual(accepted, allowed)
+        self.build()
+        self.reports["graph/mutation"]["evidence"]["observed"]["edge"] = []
+        self.assertFalse(self.remeasure("graph/mutation"))
+
     def test_all_rebound_evidence_substitutions(self):
         for role, other in permutations(self.reports, 2):
             with self.subTest(role=role, other=other):

@@ -98,3 +98,14 @@ Match the XML by owner, name and descriptor against unentered rows in
 `reports/local/api-scope.jsonl` for graph and identity. Eleven of the 16
 had a covered METHOD counter. The remaining five are the two generated
 methods and three abstract declarations above. No denominator changes.
+
+## Follow-up on public calls
+
+[RingOrderTest](../validation/java/src/test/java/RingOrderTest.java)
+joins two saturated rings by a single bond. The joining edge is a
+bridge. It cannot belong to any cycle. The only two cycles have the
+chosen lengths, so their maximum is known before parsing. Check both
+orders and ties for every size from three through eight, including a
+repeat read. This gives 36 cases. The separate enum test checks name
+lookup, declaration order and rejection of a lowercase spelling. The
+package-only probe above remains separate.

@@ -303,3 +303,12 @@ reach exactly the third notice and fail on the second XML order. The
 writer mutant must reach four and fail on the triple export before
 reading the corresponding two inputs. Both still require the exact
 assertion line, class origin and normal exit from the witness.
+
+### Linear models and connected rings
+
+Change subtraction of the learned SVR offset to addition and require
+the translated-line assertion to fail. Send an exact zero to the first
+class and require the sparse label check to fail. Remove the reversal
+after sorting ring lengths and require the first largest-size assertion
+to fail on unequal rings. The witness verifies the class origin for the
+bundled libsvm implementation as well as the chemistry packages.

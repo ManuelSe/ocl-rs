@@ -4540,6 +4540,20 @@
         18
       ]
     },
+    "org.machinelearning.svm.libsvm.svm": {
+      "BRANCH": [
+        235,
+        580
+      ],
+      "LINE": [
+        426,
+        899
+      ],
+      "METHOD": [
+        23,
+        35
+      ]
+    },
     "org.openmolecules.chem.conf.gen.BaseConformer": {
       "BRANCH": [
         132,
@@ -4852,6 +4866,20 @@
       "METHOD": [
         7,
         7
+      ]
+    },
+    "smile.regression.RegressionTree": {
+      "BRANCH": [
+        24,
+        82
+      ],
+      "LINE": [
+        58,
+        161
+      ],
+      "METHOD": [
+        6,
+        20
       ]
     }
   },

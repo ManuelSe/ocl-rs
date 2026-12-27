@@ -123,7 +123,7 @@
     },
     "com.actelion.research.chem": {
       "both": 971,
-      "entered": 1065,
+      "entered": 1066,
       "explicit": 977,
       "public": 1180
     },
@@ -614,9 +614,9 @@
       "public": 53
     },
     "org.machinelearning.svm.libsvm": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 17,
+      "entered": 20,
+      "explicit": 17,
       "public": 25
     },
     "org.openmolecules.chem.conf.gen": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 4685,
-    "entered": 5588,
-    "explicit": 4785,
+    "both": 4702,
+    "entered": 5609,
+    "explicit": 4802,
     "public": 10268
   }
 }

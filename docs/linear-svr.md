@@ -99,3 +99,26 @@ public class LinearProbe {
     }
 }
 ```
+
+## Routine validation
+
+[LinearSvmTest](../validation/java/src/test/java/LinearSvmTest.java)
+now runs the 48 exact fits and persistence comparisons as part of JUnit.
+The parameter check separately rejects negative epsilon, nonpositive cost,
+stopping tolerance or cache size, an unknown kernel and an unsupported
+shrinking flag. A cloned scalar parameter is changed in each case.
+
+For binary classification with a linear kernel and cost 2, use opposite
+training points ±(1,1) with matching ±1 labels. By symmetry the minimum
+norm separator has zero intercept and weights (1/2, 1/2). Reducing both
+weights would incur a larger hinge penalty than the norm saving. Each
+coordinate pair in the integer grid from −3 to 3 therefore has decision
+value (x+y)/2. Only feature indices 3 and 101 are present in training.
+Add three orthogonal features, then move the sum to index 101 alone.
+Both representations must give the same label.
+
+Check both training orders and all 98 decisions. The positive label is
+first and an exact tie votes for the second label on this pin. That tie
+rule and the untouched probability buffer when calibration is disabled
+are compatibility observations. The two-label model and exact values
+do not test probabilistic training or cross-validation.

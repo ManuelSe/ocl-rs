@@ -9,7 +9,9 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
-| [Linear SVR](linear-svr.md) | 48 exact fits per build, model round trips and orthogonal features | Separate from the regression wrapper |
+| [Sparse classification](linear-svr.md#routine-validation) | 98 grid decisions, including ties, feature gaps and both training orders | Probability calibration disabled |
+| [Ring ordering](graph-identity-gaps.md) | 36 ordered pairs, two reads per molecule | Single inter-ring bond |
+| [Linear SVR](linear-svr.md) | 48 exact fits per build and model round trips | Separate from the regression wrapper |
 | [Graph and identity gaps](graph-identity-gaps.md) | 11 separate fixture hits, two generated enum methods and three abstract methods | Excluded from main run totals |
 | [Isotope-resolved bridge counts](bridges.md#formula-counts-by-bridge-profile) | 5,168 profile and composition combinations | Neutral single bonds only |
 | [Traversal maps](traversal-maps.md) | 1,612,848 ring and 287,934 odd-chain records | Synthetic absolute stereochemistry |
@@ -248,7 +250,7 @@ time with proposed expectations. The pin produced 685 differences across
 601 focused regressions and eighty-four related methods. All 549 distinct paired
 controls passed.
 
-The 2012 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2017 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -257,7 +259,7 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[105 domain mutants](../reports/domain-mutations.json) cover torsion,
+[108 domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
 properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping, mmCIF names, fragment overlap and scores, integer sums, product search, row indices, density floors, point labels, pose derivatives, mapping penalties, carbonyl attachments, match capacity, plane energy, covariance and similarity ties. Each [targeted check](mutations.md) requires a passing
@@ -270,33 +272,34 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 352 groups with at least one measured entry. In 116 groups every public
+The [component analysis](scope.md#dependency-group-review) found 357 groups with at least one measured entry. In 119 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-25 groups.
+28 groups.
 
 Angle, ArrayUtils, BadAtomTypeException, BadRingAromException, BinaryDecoder,
 BinaryEncoder, CanonizerBaseValue, ClassificationData, Coordinates, Csv,
 DescriptorEncoder, DoubleVec, IntArrayComparator, IsotopeHelper,
 LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
 ParameterizedStringList, PeriodicTable, ReactionSearchSpecification,
-SortedList, SortedPair, SortedStringList, StructureInfo and VDWRadii.
+SortedList, SortedPair, SortedStringList, StructureInfo, VDWRadii, svm_node,
+svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4785 of 13,582 public
-declarations, leaving 8,797 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4802 of 13,582 public
+declarations, leaving 8,780 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 301
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 305
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,588 were entered](../reports/reach.json)
-(54.4%), 4785 were explicitly called (46.6%) and 4685 were both entered and explicitly called. 100 targets without a measured entry
+Of 10,268 public methods and constructors, [5,609 were entered](../reports/reach.json)
+(54.6%), 4802 were explicitly called (46.8%) and 4702 were both entered and explicitly called. 100 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -632,6 +635,7 @@ is made from internal execution.
 | IntVec | 742 / 754 | 253 / 257 |
 | CompleteGraphMatcher | 162 / 192 | 73 / 102 |
 | SolutionCompleteGraph | 75 / 76 | 23 / 24 |
+| svm | 426 / 899 | 235 / 580 |
 | BaseConformer | 222 / 244 | 132 / 162 |
 | ConformerGenerator | 419 / 441 | 268 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
@@ -655,6 +659,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
+| RegressionTree | 58 / 161 | 24 / 82 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
 on the pin. Standalone runner, full ensemble, historical and cross-toolkit JVMs are excluded.

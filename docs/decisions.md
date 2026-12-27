@@ -1230,3 +1230,13 @@ captures and do not change the gate or its acceptance thresholds.
 Record the package-level graph and identity fixture separately. A helper
 comparison with synthetic ranks, a generated enum method or a constructor
 call provides limited evidence. Keep the full API denominator intact.
+
+### 2026-12-27 · Regular tests for sparse models and joined rings
+
+Include the public SVR and ring probes in routine validation. Keep the
+package-private fixture separate. Exercise both measurement and error
+behavior and leave model selection outside the regression assertions.
+Distinguish generated enum valueOf(String) from ordinary overloads by
+descriptor in the dispatch report. Retain all of them in the denominator.
+Add the field-level release rehearsal to the ordinary verification suite.
+No status or trust boundary changes.

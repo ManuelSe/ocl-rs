@@ -488,6 +488,9 @@ read_scope.update(
 )
 
 
+read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
+
+
 def mappings(api=None):
     tests = loads(output(*java("Evidence", pilot / "src", jar)))
     if api is None:

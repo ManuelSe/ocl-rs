@@ -179,9 +179,14 @@ def report(index, calls, hits, measured):
             enum = (
                 index.flags[owner] & ENUM
                 and index.flags[key] & STATIC
-                and signature == "values()[L" + owner.replace(".", "/") + ";"
+                and signature in (
+                    "values()[L" + owner.replace(".", "/") + ";",
+                    "valueOf(Ljava/lang/String;)L" + owner.replace(".", "/") + ";",
+                )
             )
-            row["kind"] = "enum-values" if enum else "concrete"
+            row["kind"] = "concrete"
+            if enum:
+                row["kind"] = "enum-values" if signature.startswith("values(") else "enum-valueOf"
             continue
         row["kind"] = (
             "interface" if index.flags[owner] & INTERFACE else "abstract-class"
@@ -234,15 +239,21 @@ def controls():
     records.extend(
         ["C Mode 16385 Object", "M Mode#values()[LMode; 9", "M C#copy()LC; 1"]
     )
+    lookup = "Mode#valueOf(Ljava/lang/String;)LMode;"
+    records.extend(["M " + lookup + " 9", "M Mode#valueOf(I)LMode; 9"])
     index = Hierarchy(line.replace(" ", "\t") for line in records)
     key = "I#f()LObject;"
     calls = {key: {"test"}, "D#f()LT;": {"other"}, "D#<init>()V": {"test"}}
     hits = {"Other#f()LObject;", "D#f()LT;", "D#<init>()V", "E#f(I)LT;"}
     enum, concrete = "Mode#values()[LMode;", "C#copy()LC;"
+    calls[lookup] = {"test"}
+    calls["Mode#valueOf(I)LMode;"] = {"test"}
     calls[enum], calls[concrete] = {"test"}, {"test"}
     rows = report(index, calls, hits, hits | {concrete})
     require(
         rows[enum]["kind"] == "enum-values"
+        and rows[lookup]["kind"] == "enum-valueOf"
+        and rows["Mode#valueOf(I)LMode;"]["kind"] == "concrete"
         and not rows[enum]["method_counter"]
         and rows[concrete]["kind"] == "concrete"
         and rows[concrete]["method_counter"],

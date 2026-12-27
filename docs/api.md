@@ -55,8 +55,8 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 5,588 of 10,268
-public methods and constructors. Of 4785 explicit targets, 4685 were entered.
+Current [measured coverage](../reports/reach.json) spans 5,609 of 10,268
+public methods and constructors. Of 4802 explicit targets, 4702 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen
@@ -79,7 +79,7 @@ for 19 of the 22 targets at that point. These are candidates for inspection. A m
 counter alone cannot identify the calling test or the receiver.
 
 
-## Current gap breakdown
+## Gap breakdown at 2,012 tests
 
 For the 2,012-test run, join all 4,680 unentered method and constructor
 IDs in `api-scope.jsonl` to the JaCoCo XML by binary class, name and

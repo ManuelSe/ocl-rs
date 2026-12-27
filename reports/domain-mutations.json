@@ -630,6 +630,24 @@
       "mutated": "d1f7c0879269816636e752d4f7c03a00fe48dfbc4c285aeea1865a446031a5ad",
       "owner": "phesa/PheSAAlignment",
       "test": "ShapePoseTest.rotationControls"
+    },
+    {
+      "assertion": "assertEquals(intercept + slope*x, predicted, 0.0);",
+      "mutated": "414cd2b7a754f9611715e6e1c1ec1215bfc3ef6b553b1b9c58824169fe0d36fd",
+      "owner": "org.machinelearning.svm.libsvm.svm",
+      "test": "LinearSvmTest.epsilonTube"
+    },
+    {
+      "assertion": "assertEquals(expected, svm.svm_predict_values(model,input,value));",
+      "mutated": "71e8a79841c8d2431a652ffbf858ff2129f9183a15e4118fb70b5133058dce7e",
+      "owner": "org.machinelearning.svm.libsvm.svm",
+      "test": "LinearSvmTest.sparseMargin"
+    },
+    {
+      "assertion": "assertEquals(Math.max(n,m), rings.getLargestRingSize());",
+      "mutated": "544d7896229bc35cce26e5111681191f089394dff5d4274d92a2de25ddb19c96",
+      "owner": "RingHelper",
+      "test": "RingOrderTest.joinedCycles"
     }
   ]
 }
