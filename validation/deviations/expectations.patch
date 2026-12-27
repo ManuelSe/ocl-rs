@@ -2245,3 +2245,69 @@
 +  private static final boolean PIN = false;
    private static final int[] ORDER = {0, 1, 2, 3};
    private static final int[] UP_DOWN = {cBondTypeUp, cBondTypeDown};
+--- a/PoseDihedralTest.java
++++ b/PoseDihedralTest.java
+@@ -9,7 +9,7 @@
+
+ class PoseDihedralTest {
+   // docking-007
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final class Linear extends AbstractScoringEngine {
+     final double[] weights;
+--- a/IdoRestraintTest.java
++++ b/IdoRestraintTest.java
+@@ -12,7 +12,7 @@
+
+ class IdoRestraintTest {
+   // docking-008
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule methane() {
+     var m = new StereoMolecule();
+--- a/PharmacophoreVectorTest.java
++++ b/PharmacophoreVectorTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PharmacophoreVectorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 2e-14;
+   private static final double[][] TURN = {{0, 1, 0}, {-1, 0, 0}, {0, 0, 1}};
+   private static final Rotation R = new Rotation(TURN);
+--- a/CommonSubstructureTest.java
++++ b/CommonSubstructureTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CommonSubstructureTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String text) {
+     var p = new SmilesParser();
+--- a/FragmentListTest.java
++++ b/FragmentListTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentListTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ListWithIntVec sample(int... indices) {
+     var a = new ListWithIntVec(3,19);
+--- a/FlexibleGeometryTest.java
++++ b/FlexibleGeometryTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexibleGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(double l, double shift) {
+     StereoMolecule m = new SmilesParser().parseMolecule("O=C(Cl)C(=O)Cl");

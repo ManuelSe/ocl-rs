@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [291 characterizations](../validation/deviations/open.json) remain
+All [312 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -298,6 +298,27 @@ be reviewed when its result changes.
 | stereobond-001 | The wedge to ordinary H is retained at all four tested helper levels. The same bond to D, T or Br is cleared. After conversion no wedge should be reported for this allene center. | [Controls](stereo-bond-projections.md) · local review |
 | stereobond-002 | The recognized projection is rejected for its parallel vertical bonds. The ordinary wedge used on redraw still preserves parity. An explicitly drawn Fischer projection should validate and be recoverable from parity in the same geometry. | [Controls](stereo-bond-projections.md) · local review |
 | stereobond-003 | The unknown marker is lost during initial validation. Both endpoints are flagged as problematic after rebuilding helpers. The same unspecified axis should remain valid across helper rebuilds, while an unmarked axis should remain invalid. | [Controls](stereo-bond-projections.md) · local review |
+| docking-007 | At zero angle, the reported slope for the carbon height is 1.8 Å per radian. The radius and a central difference both give 1.2 Å per radian. | [Controls](docking-pose-terms.md) · local review |
+| docking-008 | Moving the methane carbon by 1.5 Å with 0.5 Å allowed gives zero energy. A spring constant of 50 gives 25. The gradient should point outward beyond the allowed radius. | [Controls](docking-pose-terms.md) · local review |
+| ppoint-001 | Connection 17 becomes 0 in the copy. The same loss occurs when a shape is copied. The numeric connection label survives a copy. | [Controls](pharmacophore-vectors.md) · local review |
+| ppoint-002 | An aliphatic point becomes an aromatic ring. Its interaction similarity to the original drops to zero. The type and functionality survive an encode/decode cycle. | [Controls](pharmacophore-vectors.md) · local review |
+| ppoint-003 | Even an identity rotation returns null. A donor reference then throws when its direction is compared to this value. An identity transform gives the same overlap as the untransformed pair. | [Controls](pharmacophore-vectors.md) · local review |
+| ppoint-004 | The center moves with the sequence, while the direction remains on the original axis. Applying steps together gives the same center and vector as applying each step independently. | [Controls](pharmacophore-vectors.md) · local review |
+| ppoint-005 | A charge point with no neighbour list can be built and positioned, but encoding, copying and remapping throw. An absent list can be handled like an empty list when iterating over neighbours. | [Controls](pharmacophore-vectors.md) · local review |
+| ppoint-006 | A shift of two units is lost at the next transformation. The final x coordinate is 2 instead of 4. Starting at 1 and adding 2 then 1 should give 4, including on a copy. | [Controls](pharmacophore-vectors.md) · local review |
+| shape-004 | A volume with one atomic Gaussian throws on copy unless getCOM has been called first. Copying a volume should be independent of whether its center has been requested. | [Controls](pharmacophore-vectors.md) · local review |
+| shape-005 | The ring feature for benzene remains after removeRings. Remove the aromatic ring feature while preserving atoms and unrelated points in order. | [Controls](pharmacophore-vectors.md) · local review |
+| shape-006 | An axial donor ends up at x = 1 but points toward negative x after orientation. The center and direction should undergo the same rotation about the origin. | [Controls](pharmacophore-vectors.md) · local review |
+| shape-007 | Applying the returned transformation to the original coordinates gives different positions from those in the volume. The returned transform should reproduce the actual movement, even when the two sides tie. | [Controls](pharmacophore-vectors.md) · local review |
+| mcs-001 | After CCCO and CCO have been matched, the old atom map and score can still be read when CCCO and NNN are compared. A fresh no-match score throws a null pointer exception. A failed search should leave a null mapping and a zero score. A partially matched bond array should have its own score. | [Controls](common-substructure.md) · local review |
+| mcs-002 | Butane and cyclopropane give one common bond. Cyclopropane and propane produce a target mask with three selected bonds. Each pair should have two consecutive common single bonds and exactly two bonds marked on both sides. | [Controls](common-substructure.md) · local review |
+| mcs-003 | For NN.CCO against FCCO the first bond is marked and the C–O bond is omitted. Only three atom entries are returned. Indices should refer to the fragment provided by the caller, with removed atoms marked as unmatched. | [Controls](common-substructure.md) · local review |
+| fragmentlist-001 | Copying a two-word source into one word can leave a listed atom absent from the bit set. Self-copy clears both representations. Keep self-copy unchanged and reject mismatched widths before either representation is changed. | [Controls](fragment-lists.md) · local review |
+| fragmentlist-002 | Comparisons with null and unrelated types throw instead of returning false. Return false for both and preserve vector equality for subclasses. | [Controls](fragment-lists.md) · local review |
+| fragmentlist-003 | A truncated IDCode causes repeated reads after EOF and unbounded buffer growth. Signal EOF as soon as the delimiter is known to be missing. | [Controls](fragment-lists.md) · local review |
+| alignmentshape-007 | At 1.2 radians the returned derivative is 0.0546, while a central difference gives 0.0364. The angular velocity of a rotating atom depends on a unit axis and its perpendicular distance from that axis. | [Controls](flexible-geometry.md) · local review |
+| alignmentshape-008 | The y derivative changes from −0.1610 to −1.8045. The relative geometry is unchanged. The derivative should remain −0.1610. | [Controls](flexible-geometry.md) · local review |
+| alignmentshape-009 | The six-atom example throws. For two chlorine atoms the added overlap is 50.5048. The six-atom example should return a finite overlap. Two chlorine atoms 1 Å from the volume center should contribute about 35.061. | [Controls](flexible-geometry.md) · local review |
 
 ## Documentation only
 
@@ -862,3 +883,14 @@ passed 1,043 portable checks. Each draft example was also run separately
 on all three unchanged builds, its own patch and the cumulative build.
 See [the structure source policy](fingerprint-tree.md), [output holders](rf-density.md)
 and [shared Fischer bonds](stereo-bond-projections.md) for remaining limitations.
+
+### Fragment search, point vectors and pose derivatives
+
+The cumulative snapshot JAR with 21 additional proposals has SHA-256
+`97131cee094fe509dc232de468dab9d5c531374f09d674858fe2767bfeeb8ddb`.
+It passed all 1,091 portable checks. Each example also ran on the pin,
+release, snapshot, isolated change and a cumulative build. Review
+[point encodings and coupled orientation fixes](pharmacophore-vectors.md)
+and [optimizer paths](flexible-geometry.md) before submission. The
+[branched search extension](common-substructure.md) identified additional
+misses beyond the path and cycle controls.

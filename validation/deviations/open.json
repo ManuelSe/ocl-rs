@@ -2928,5 +2928,215 @@
     "evidence": "docs/stereo-bond-projections.md",
     "observed": "The unknown marker is lost during initial validation. Both endpoints are flagged as problematic after rebuilding helpers.",
     "expected": "The same unspecified axis should remain valid across helper rebuilds, while an unmarked axis should remain invalid."
+  },
+  {
+    "id": "docking-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PoseDihedralTest.nonUnitAxis",
+    "control": "PoseDihedralTest.unitAxis",
+    "evidence": "docs/docking-pose-terms.md",
+    "observed": "At zero angle, the reported slope for the carbon height is 1.8 Å per radian.",
+    "expected": "The radius and a central difference both give 1.2 Å per radian."
+  },
+  {
+    "id": "docking-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IdoRestraintTest.idoAppliesConstraints",
+    "control": "IdoRestraintTest.plpAppliesConstraints",
+    "evidence": "docs/docking-pose-terms.md",
+    "observed": "Moving the methane carbon by 1.5 Å with 0.5 Å allowed gives zero energy.",
+    "expected": "A spring constant of 50 gives 25. The gradient should point outward beyond the allowed radius."
+  },
+  {
+    "id": "ppoint-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.exitCopy",
+    "control": "PharmacophoreVectorTest.exitFields",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "Connection 17 becomes 0 in the copy. The same loss occurs when a shape is copied.",
+    "expected": "The numeric connection label survives a copy."
+  },
+  {
+    "id": "ppoint-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.aliphaticEncoding",
+    "control": "PharmacophoreVectorTest.groupedPoints",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "An aliphatic point becomes an aromatic ring. Its interaction similarity to the original drops to zero.",
+    "expected": "The type and functionality survive an encode/decode cycle."
+  },
+  {
+    "id": "ppoint-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.aliphaticRotation",
+    "control": "PharmacophoreVectorTest.similarity",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "Even an identity rotation returns null. A donor reference then throws when its direction is compared to this value.",
+    "expected": "An identity transform gives the same overlap as the untransformed pair."
+  },
+  {
+    "id": "ppoint-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.sequenceDirection",
+    "control": "PharmacophoreVectorTest.separateTransforms",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "The center moves with the sequence, while the direction remains on the original axis.",
+    "expected": "Applying steps together gives the same center and vector as applying each step independently."
+  },
+  {
+    "id": "ppoint-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.absentNeighbours",
+    "control": "PharmacophoreVectorTest.charges",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "A charge point with no neighbour list can be built and positioned, but encoding, copying and remapping throw.",
+    "expected": "An absent list can be handled like an empty list when iterating over neighbours."
+  },
+  {
+    "id": "ppoint-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.centerLifetime",
+    "control": "PharmacophoreVectorTest.coordinateUpdate",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "A shift of two units is lost at the next transformation. The final x coordinate is 2 instead of 4.",
+    "expected": "Starting at 1 and adding 2 then 1 should give 4, including on a copy."
+  },
+  {
+    "id": "shape-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.lazyCopy",
+    "control": "PharmacophoreVectorTest.preparedCopy",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "A volume with one atomic Gaussian throws on copy unless getCOM has been called first.",
+    "expected": "Copying a volume should be independent of whether its center has been requested."
+  },
+  {
+    "id": "shape-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.removeRings",
+    "control": "PharmacophoreVectorTest.nonRings",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "The ring feature for benzene remains after removeRings.",
+    "expected": "Remove the aromatic ring feature while preserving atoms and unrelated points in order."
+  },
+  {
+    "id": "shape-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.canonicalDirection",
+    "control": "PharmacophoreVectorTest.canonicalControl",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "An axial donor ends up at x = 1 but points toward negative x after orientation.",
+    "expected": "The center and direction should undergo the same rotation about the origin."
+  },
+  {
+    "id": "shape-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreVectorTest.symmetricReplay",
+    "control": "PharmacophoreVectorTest.canonicalControl",
+    "evidence": "docs/pharmacophore-vectors.md",
+    "observed": "Applying the returned transformation to the original coordinates gives different positions from those in the volume.",
+    "expected": "The returned transform should reproduce the actual movement, even when the two sides tie."
+  },
+  {
+    "id": "mcs-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CommonSubstructureTest.searchReuse",
+    "control": "CommonSubstructureTest.exclusions",
+    "evidence": "docs/common-substructure.md",
+    "observed": "After CCCO and CCO have been matched, the old atom map and score can still be read when CCCO and NNN are compared. A fresh no-match score throws a null pointer exception.",
+    "expected": "A failed search should leave a null mapping and a zero score. A partially matched bond array should have its own score."
+  },
+  {
+    "id": "mcs-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CommonSubstructureTest.ringEdges",
+    "control": "CommonSubstructureTest.ringMode",
+    "evidence": "docs/common-substructure.md",
+    "observed": "Butane and cyclopropane give one common bond. Cyclopropane and propane produce a target mask with three selected bonds.",
+    "expected": "Each pair should have two consecutive common single bonds and exactly two bonds marked on both sides."
+  },
+  {
+    "id": "mcs-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CommonSubstructureTest.disconnected",
+    "control": "CommonSubstructureTest.largestOnly",
+    "evidence": "docs/common-substructure.md",
+    "observed": "For NN.CCO against FCCO the first bond is marked and the C–O bond is omitted. Only three atom entries are returned.",
+    "expected": "Indices should refer to the fragment provided by the caller, with removed atoms marked as unmatched."
+  },
+  {
+    "id": "fragmentlist-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentListTest.differentWidths",
+    "control": "FragmentListTest.reuse",
+    "evidence": "docs/fragment-lists.md",
+    "observed": "Copying a two-word source into one word can leave a listed atom absent from the bit set. Self-copy clears both representations.",
+    "expected": "Keep self-copy unchanged and reject mismatched widths before either representation is changed."
+  },
+  {
+    "id": "fragmentlist-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentListTest.otherObjects",
+    "control": "FragmentListTest.order",
+    "evidence": "docs/fragment-lists.md",
+    "observed": "Comparisons with null and unrelated types throw instead of returning false.",
+    "expected": "Return false for both and preserve vector equality for subclasses."
+  },
+  {
+    "id": "fragmentlist-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentListTest.truncatedId",
+    "control": "FragmentListTest.persistence",
+    "evidence": "docs/fragment-lists.md",
+    "observed": "A truncated IDCode causes repeated reads after EOF and unbounded buffer growth.",
+    "expected": "Signal EOF as soon as the delimiter is known to be missing."
+  },
+  {
+    "id": "alignmentshape-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleGeometryTest.torsionDerivative",
+    "control": "FlexibleGeometryTest.unitBond",
+    "evidence": "docs/flexible-geometry.md",
+    "observed": "At 1.2 radians the returned derivative is 0.0546, while a central difference gives 0.0364.",
+    "expected": "The angular velocity of a rotating atom depends on a unit axis and its perpendicular distance from that axis."
+  },
+  {
+    "id": "alignmentshape-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleGeometryTest.commonTranslation",
+    "control": "FlexibleGeometryTest.centeredPivot",
+    "evidence": "docs/flexible-geometry.md",
+    "observed": "The y derivative changes from −0.1610 to −1.8045.",
+    "expected": "The relative geometry is unchanged. The derivative should remain −0.1610."
+  },
+  {
+    "id": "alignmentshape-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleGeometryTest.referenceVolume",
+    "control": "FlexibleGeometryTest.atomicOverlap",
+    "evidence": "docs/flexible-geometry.md",
+    "observed": "The six-atom example throws. For two chlorine atoms the added overlap is 50.5048.",
+    "expected": "The six-atom example should return a finite overlap. Two chlorine atoms 1 Å from the volume center should contribute about 35.061."
   }
 ]

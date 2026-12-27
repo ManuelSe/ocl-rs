@@ -327,6 +327,12 @@
         "signatures": 2
       },
       {
+        "component": "com.actelion.research.chem.docking.scoring.idoscore.StrainTerm",
+        "dependencies": 20,
+        "dependenciesMissingOverlap": 12,
+        "signatures": 2
+      },
+      {
         "component": "com.actelion.research.chem.interactions.InteractionPoint",
         "dependencies": 19,
         "dependenciesMissingOverlap": 12,
@@ -367,6 +373,18 @@
         "dependencies": 41,
         "dependenciesMissingOverlap": 25,
         "signatures": 2
+      },
+      {
+        "component": "com.actelion.research.chem.mcs.ContainerListWithIntVec",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 6,
+        "signatures": 5
+      },
+      {
+        "component": "com.actelion.research.chem.mcs.MCSFunctions",
+        "dependencies": 45,
+        "dependenciesMissingOverlap": 36,
+        "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.mmp.MMPFragmenter",
@@ -472,8 +490,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 204,
-    "withEntries": 243,
+    "withCalls": 213,
+    "withEntries": 250,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -490,12 +508,12 @@
   },
   "groups": {
     "coordinates": {
-      "both": 331,
-      "branch": 4099,
+      "both": 332,
+      "branch": 4100,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 512,
-      "explicit": 336,
+      "explicit": 337,
       "line": 7225,
       "lineTotal": 9525,
       "public": 657
@@ -512,13 +530,13 @@
       "public": 143
     },
     "docking": {
-      "both": 138,
-      "branch": 924,
+      "both": 152,
+      "branch": 932,
       "branchTotal": 1558,
       "declarations": 358,
-      "entered": 180,
-      "explicit": 142,
-      "line": 2408,
+      "entered": 184,
+      "explicit": 158,
+      "line": 2428,
       "lineTotal": 3265,
       "public": 243
     },
@@ -535,12 +553,12 @@
     },
     "graph": {
       "both": 380,
-      "branch": 4405,
+      "branch": 4417,
       "branchTotal": 7611,
       "declarations": 880,
-      "entered": 434,
+      "entered": 435,
       "explicit": 380,
-      "line": 5135,
+      "line": 5145,
       "lineTotal": 8400,
       "public": 575
     },
@@ -579,7 +597,7 @@
     },
     "mechanics": {
       "both": 240,
-      "branch": 1894,
+      "branch": 1895,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 254,
@@ -589,13 +607,13 @@
       "public": 289
     },
     "models": {
-      "both": 258,
-      "branch": 1737,
+      "both": 270,
+      "branch": 1739,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 335,
-      "explicit": 263,
-      "line": 3390,
+      "entered": 348,
+      "explicit": 275,
+      "line": 3435,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -611,43 +629,43 @@
       "public": 292
     },
     "search": {
-      "both": 99,
-      "branch": 1026,
+      "both": 143,
+      "branch": 1150,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 115,
-      "explicit": 99,
-      "line": 1542,
+      "entered": 155,
+      "explicit": 143,
+      "line": 1816,
       "lineTotal": 5840,
       "public": 402
     },
     "shape": {
-      "both": 72,
-      "branch": 606,
+      "both": 157,
+      "branch": 696,
       "branchTotal": 1133,
       "declarations": 488,
-      "entered": 213,
-      "explicit": 79,
-      "line": 1851,
+      "entered": 296,
+      "explicit": 172,
+      "line": 2271,
       "lineTotal": 3389,
       "public": 425
     },
     "support": {
       "both": 241,
-      "branch": 691,
+      "branch": 719,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 290,
+      "entered": 309,
       "explicit": 241,
-      "line": 1729,
+      "line": 1849,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "c82043d0218c3e316c58a4cf9529b1f9a968600ebe8dc01857a9694def0d622e",
+  "inventory": "0cffde8fcef962ef667b591cf279c8dd1882ee39acddc4851b73c67a8959918a",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "2fe742969dce90371599128afd946da921cd7356fcc4c67f21f93a6d61528f07",
+  "records": "b416f525f6b9e70d1768f50c5be92ed2c7fb2464c52ad6d014d559379f4d4cec",
   "status": "pending-independent-review",
-  "tests": "ebbd078c4fa1e17325d39a3c83fae6cb8b2570e7f39898303231e283936a3eea"
+  "tests": "c6e58447b9fb673f240cc95c8a34c101ccdb34ea0ca70764176a87c9ed1a64a6"
 }

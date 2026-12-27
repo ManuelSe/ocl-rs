@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 291 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 312 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Common substructures](common-substructure.md) | 3,969 path pairs and 1,280 ring cases | mcs-001…003, branch pruning |
+| [Fragment lists](fragment-lists.md) | 8,192 insertion attempts and bounded EOF | fragmentlist-001…003, pool ownership |
+| [Vector orientation](pharmacophore-vectors.md) | 21 tests and 200 replay samples | ppoint-001…006, shape-004…007, encoding compatibility |
+| [Pose and restraint](docking-pose-terms.md) | Five tests with analytic and numerical controls | docking-007…008, optimizer trajectories |
+| [Flexible shape geometry](flexible-geometry.md) | Six tests including shifted volumes | alignmentshape-007…009, isolated search paths |
 | [Fragment fingerprint index](fingerprint-tree.md) | 64 exact queries and 12,800 local comparisons | bitsettree-001…006, missing descriptors and performance |
 | [RF scores and densities](rf-density.md) | 832 grid combinations and 163,805 local samples | docking-005…006, missing map policy |
 | [Stereo projections](stereo-bond-projections.md) | 3,888 Fischer views and helper transitions | stereobond-001…003, shared horizontal wedges |
@@ -145,11 +150,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 304 differences across
-291 focused regressions and thirteen related methods. All 276 distinct paired
+time with proposed expectations. The pin produced 325 differences across
+312 focused regressions and thirteen related methods. All 296 distinct paired
 controls passed.
 
-The 1044 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1092 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -168,7 +173,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 243 groups with at least one measured entry. In 78 groups every public
+The [component analysis](scope.md#dependency-group-review) found 250 groups with at least one measured entry. In 81 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -185,16 +190,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2513 of 13,582 public
-declarations, leaving 11,069 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2679 of 13,582 public
+declarations, leaving 10,903 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 204
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 213
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,197 were entered](../reports/reach.json)
-(31.1%), 2513 were explicitly called (24.5%) and 2469 were both entered and explicitly called. 44 targets without a measured entry
+Of 10,268 public methods and constructors, [3,357 were entered](../reports/reach.json)
+(32.7%), 2679 were explicitly called (26.1%) and 2625 were both entered and explicitly called. 54 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -221,14 +226,14 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1612 / 1911 | 1512 / 2043 |
+| ExtendedMolecule | 1613 / 1911 | 1516 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 751 / 1231 | 521 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1339 / 1667 | 979 / 1417 |
+| Molecule | 1339 / 1667 | 980 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -238,7 +243,7 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 413 / 435 | 350 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 785 / 899 | 607 / 822 |
+| SSSearcher | 785 / 899 | 609 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 470 / 820 | 440 / 814 |
@@ -263,7 +268,7 @@ is made from internal execution.
 | Translation | 29 / 29 | 0 / 0 |
 | BondAngleSet | 152 / 265 | 133 / 211 |
 | BondLengthSet | 127 / 131 | 89 / 94 |
-| BondRotationHelper | 191 / 206 | 98 / 126 |
+| BondRotationHelper | 191 / 206 | 99 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 62 / 89 | 33 / 48 |
 | HydrogenAssembler | 235 / 255 | 166 / 202 |
@@ -296,11 +301,11 @@ is made from internal execution.
 | DockingEngine | 273 / 368 | 88 / 138 |
 | DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
 | DockingUtils | 76 / 96 | 22 / 38 |
-| LigandPose | 141 / 142 | 39 / 42 |
+| LigandPose | 141 / 142 | 40 / 42 |
 | ScoringTask | 28 / 29 | 11 / 12 |
 | NegativeReceptorImage | 163 / 322 | 76 / 181 |
 | ChemPLP | 161 / 372 | 70 / 186 |
-| IdoScore | 44 / 53 | 12 / 16 |
+| IdoScore | 49 / 53 | 14 / 16 |
 | ProbeScanning | 122 / 122 | 60 / 61 |
 | ProbeScanning$Probe | 10 / 10 | 0 / 0 |
 | HBTerm | 131 / 133 | 57 / 60 |
@@ -336,7 +341,7 @@ is made from internal execution.
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
 | Torsion | 120 / 139 | 102 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
-| Angle | 39 / 40 | 38 / 45 |
+| Angle | 39 / 40 | 39 / 45 |
 | Atom | 639 / 668 | 766 / 911 |
 | Charge | 132 / 134 | 109 / 121 |
 | Torsion | 36 / 37 | 34 / 40 |
@@ -345,7 +350,7 @@ is made from internal execution.
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
-| InteractionAtomTypeCalculator | 69 / 175 | 55 / 196 |
+| InteractionAtomTypeCalculator | 70 / 175 | 58 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
@@ -371,20 +376,32 @@ is made from internal execution.
 | ProteinSynthesizer | 35 / 35 | 26 / 28 |
 | Residue | 68 / 71 | 24 / 24 |
 | StructureAssembler | 307 / 318 | 231 / 266 |
+| ContainerListWithIntVec | 28 / 28 | 6 / 6 |
+| ListWithIntVec | 83 / 83 | 22 / 22 |
+| MCS | 254 / 269 | 120 / 134 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
 | MMPReader | 138 / 925 | 71 / 522 |
 | MMPUniqueFragments | 19 / 71 | 6 / 28 |
 | Lnsrch | 68 / 80 | 43 / 48 |
 | MCHelper | 82 / 83 | 26 / 28 |
 | OptimizerLBFGS | 95 / 97 | 37 / 38 |
+| AtomicGaussian | 32 / 32 | 0 / 0 |
 | DescriptorHandlerShape | 92 / 153 | 21 / 36 |
 | DescriptorHandlerShapeOneConf | 6 / 11 | 0 / 0 |
 | EvaluableOverlap | 152 / 196 | 38 / 50 |
+| Gaussian3D | 52 / 63 | 2 / 2 |
 | PheSAAlignment | 121 / 176 | 35 / 47 |
-| ShapeVolume | 241 / 316 | 61 / 84 |
+| ShapeVolume | 303 / 316 | 79 / 84 |
 | IonizableGroupDetector | 114 / 152 | 93 / 144 |
-| ChargePoint | 58 / 83 | 12 / 20 |
-| EvaluableFlexibleOverlap | 303 / 339 | 98 / 134 |
+| AcceptorPoint | 100 / 204 | 20 / 30 |
+| AliphaticPoint | 59 / 65 | 12 / 12 |
+| AromRingPoint | 61 / 65 | 12 / 12 |
+| ChargePoint | 75 / 83 | 20 / 20 |
+| DonorPoint | 58 / 65 | 2 / 2 |
+| ExitVectorPoint | 55 / 64 | 2 / 2 |
+| PPGaussian | 71 / 72 | 7 / 8 |
+| SimplePharmacophorePoint | 41 / 61 | 3 / 6 |
+| EvaluableFlexibleOverlap | 331 / 339 | 107 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
 | AngleConstraint | 33 / 34 | 1 / 2 |
 | BondConstraint | 22 / 22 | 0 / 0 |
@@ -402,6 +419,7 @@ is made from internal execution.
 | PropertyCalculator | 19 / 26 | 14 / 14 |
 | SolubilityPredictor | 16 / 40 | 6 / 18 |
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
+| ListWithIntVecIdCode | 45 / 45 | 2 / 2 |
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
@@ -425,7 +443,7 @@ is made from internal execution.
 | LittleEndianDataOutputStream | 55 / 55 | 2 / 2 |
 | SortedList | 68 / 68 | 46 / 46 |
 | DoubleArray | 134 / 137 | 50 / 52 |
-| IntVec | 90 / 754 | 26 / 257 |
+| IntVec | 133 / 754 | 41 / 257 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
 | RotatableBond | 138 / 206 | 78 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |

@@ -828,3 +828,19 @@ keyed by the two build recipes. Link the workspace cache path to that
 repository on hosted runners only. Leave the exported source, generated
 results and comparison outputs outside this cache. Cold starts still
 require network access.
+
+### 2026-12-27 · Separate alignment geometry from search behavior
+
+Test torsion and rotation derivatives against analytic displacements and
+finite differences. A corrected derivative can change the sequence of
+optimizer steps. Keep the earlier trajectory checks unchanged. Record
+the two isolated differences and a separate score-based replay alongside
+the combined results. Check shape rotation against transformed coordinates
+and point directions. At symmetric ties both shape-006 and shape-007
+are needed for agreement. An aliphatic point needs a distinct type
+identifier. The proposed identifier cannot be read by old decoders.
+
+For common substructure searches, compare selected edges as well as
+the matched atoms. A ring closure is an extra edge even if both atoms
+are present. Preserve original component indices and test prior results
+after a search has failed.
