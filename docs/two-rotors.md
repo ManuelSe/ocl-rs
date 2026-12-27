@@ -59,3 +59,88 @@ directory. Its source and the JAR were checked against the recorded
 digests. Both raw streams remain local. Equal sectors do not imply
 identical Cartesian coordinates between traversals, realistic relative
 populations, or transfer to rings, flexible branches or later returns.
+
+## Exploratory check of complete three-return sequences
+
+A second calculation from the plane normals gives all 54 published counts.
+For both compounds, the three ordered joint states were distinct in every
+block. All 9 × 8 × 7 = 504 possible ordered triples without repetition
+were seen, with counts from 6 to 33. Shifting one traversal forward by a
+block with wraparound gives 8,177 disagreements out of 8,192 per compound.
+That control preserves the entire histogram and breaks the pairing.
+
+Even across compounds the sector triples were identical at each seed.
+The [pure random strategy](../upstream/openchemlib/src/main/java/org/openmolecules/chem/conf/gen/TorsionSetStrategyRandom.java#L74)
+draws discrete indices without frequency weighting and retries previously
+seen sets. The same random stream can therefore lead to identical sector
+choices across molecules with similar options. Different coordinates and
+physical populations remain possible. Treat the block as the sample unit.
+No additional independent observations or prespecified tests are claimed.
+
+Run this separate check from the checkout root after generating the two
+captures. It binds the inputs to the original graph-checked report and
+uses consecutive bond vectors. Their cross products define the two plane
+normals. The triple product gives the sign. Synthetic orthogonal triples
+check handedness and a planar zigzag checks the anti label.
+
+```python
+from collections import Counter
+from hashlib import sha256
+import json
+import math
+from pathlib import Path
+
+def cross(a, b):
+    x, y, z = a
+    i, j, k = b
+    return y*k-z*j, z*i-x*k, x*j-y*i
+
+def dot(a, b):
+    return math.fsum(i*j for i, j in zip(a, b, strict=True))
+
+def label(a, b, c):
+    n, m = cross(a, b), cross(b, c)
+    assert math.hypot(*n) > 0 and math.hypot(*m) > 0
+    phi = math.degrees(math.atan2(math.hypot(*b)*dot(a, m), dot(n, m)))
+    assert phi not in (-120, 0, 120)
+    return 0 if abs(phi) > 120 else (1 if phi > 0 else 2)
+
+assert label((1,0,0), (0,1,0), (0,0,1)) == 1
+assert label((1,0,0), (0,1,0), (0,0,-1)) == 2
+assert label((1,0,0), (0,1,0), (1,0,0)) == 0
+report = json.loads(Path("reports/two-rotors.json").read_text())
+paths = {"CCCCC":"01234", "C(CCC)C":"40123", "CCCCCl":"01234", "ClCCCC":"43210"}
+streams = {k: [] for k in paths}
+raw = Path("reports/local/two-rotors-1.txt").read_bytes()
+assert sha256(raw).hexdigest() == report["raw"]
+assert raw == Path("reports/local/two-rotors-2.txt").read_bytes()
+lines = iter(raw.decode().splitlines())
+for block in range(8192):
+    seed = int(sha256(f"ocl-two-rotors-v1/{block}".encode()).hexdigest()[:12], 16)
+    for name, order in paths.items():
+        seq = []
+        for slot in (1, 2, 3):
+            f = next(lines).split()
+            assert len(f) == 33 and f[:3] == [str(slot), str(seed), name]
+            points = [tuple(map(float, f[i:i+3])) for i in range(4, 23, 4)]
+            p = [points[int(i)] for i in order]
+            edges = [tuple(v-u for u,v in zip(a,b)) for a,b in zip(p,p[1:])]
+            seq.append(3*label(*edges[:3]) + label(*edges[1:]))
+        streams[name].append(tuple(seq))
+assert next(lines, None) is None
+for cell in report["comparisons"]:
+    assert cell["counts"] == [
+        sum(s[cell["slot"]-1] == cell["state"] for s in streams[name])
+        for name in cell["names"]
+    ]
+for a,b in (("CCCCC","C(CCC)C"), ("CCCCCl","ClCCCC")):
+    x,y = streams[a], streams[b]
+    assert x == y
+    shifted = sum(s != t for s,t in zip(x, y[1:]+y[:1]))
+    assert shifted > 0
+    counts = Counter(x)
+    print(a, len(counts), min(counts.values()), max(counts.values()),
+          sum(len(set(s)) < 3 for s in x), shifted)
+print("cross-compound mismatches",
+      sum(s != t for s,t in zip(streams["CCCCC"], streams["CCCCCl"])))
+```

@@ -284,6 +284,7 @@
       "PredictionAuditTest",
       "ProbeScoreAuditTest",
       "PseudoStereoTest",
+      "PublicSignatureTest",
       "PublicationAuditTest",
       "RDIsotopeTest",
       "RacemateStateTest",

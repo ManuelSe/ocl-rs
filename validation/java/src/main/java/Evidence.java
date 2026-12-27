@@ -29,8 +29,10 @@ public class Evidence {
         if (caller != null && e instanceof ExecutableElement) {
           String pkg = Inventory.elements.getPackageOf(e).getQualifiedName().toString();
           if (pkg.isEmpty()
-              || pkg.startsWith("com.actelion.research.")
-              || pkg.startsWith("org.openmolecules.")) calls.get(caller).add(Inventory.id(e));
+              || (e.getEnclosingElement() instanceof TypeElement owner
+                  && Inventory.binary.containsKey(Inventory.name(owner)))) {
+            calls.get(caller).add(Inventory.id(e));
+          }
         }
       }
 
@@ -56,6 +58,7 @@ public class Evidence {
   }
 
   public static void main(String[] args) throws Exception {
+    Inventory.compiled(Path.of(args[1]));
     var compiler = ToolProvider.getSystemJavaCompiler();
     var diagnostics = new DiagnosticCollector<JavaFileObject>();
     try (var files = compiler.getStandardFileManager(diagnostics, Locale.ROOT, null);
@@ -86,8 +89,9 @@ public class Evidence {
         (name, id) -> {
           var ids = new TreeSet<String>();
           follow(id, ids);
-          ids.removeIf(
-              i -> !i.startsWith("com.actelion.research.") && !i.startsWith("org.openmolecules."));
+          // Drop test helpers. Keep every upstream namespace and let the source
+          // inventory reject a mismatch in the resolved descriptor.
+          ids.removeIf(i -> !Inventory.binary.containsKey(i.substring(0, i.indexOf('#'))));
           result.put(name, ids);
         });
     System.out.println(Runner.JSON.toJson(result));

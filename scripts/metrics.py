@@ -489,7 +489,7 @@ read_scope.update(
 
 
 def mappings(api=None):
-    tests = loads(output(*java("Evidence", pilot / "src")))
+    tests = loads(output(*java("Evidence", pilot / "src", jar)))
     if api is None:
         api = read("inventory/generated.json")["api"]
     ids = set().union(*tests.values())

@@ -70,3 +70,75 @@ experiments. The first capture used the identical Java probe from a
 scratch directory. Its source, build and JAR digests matched at start
 and finish. The raw data remain local. These idealized contacts do not
 establish full-search ranking, enrichment or protein binding accuracy.
+
+## Independent rigid geometry replay
+
+For the idealized ethane fixture, check all 28 labelled pair distances
+and two signed scalar triple products per pose without using the reported
+rotation, translation or score. The C–C axis separates two triangles of
+hydrogens. Each hydrogen has axial offset 1.09/3 Å and radial distance
+1.09 √(8/9) Å. Across triangles, the radial separation is one radius
+at 60 degrees or two radii at 180 degrees. A scalar triple product
+of the axial bond and two C–H vectors is the axial length times the
+signed area of the projected parallelogram. The two carbon sites use
+opposite axis directions.
+
+Use the original 10⁻⁹ Å distance bound. The three bond vectors have
+lengths below 2 Å. Allowing each to move by 10⁻⁹ Å changes the determinant
+by at most 12 × 10⁻⁹ Å³ to first order. Use 2 × 10⁻⁸ Å³ for this separate
+diagnostic. The original per-site and score requirements still apply.
+
+The 1,835,008 distances and 131,072 triple products deviated by at most
+3.11 × 10⁻¹⁵ Å and 2.89 × 10⁻¹⁵ Å³ respectively. Reflecting the final
+pose preserved every distance and changed the triple products by about
+2.817 Å³. Moving just one hydrogen by 0.001 Å failed the distance check.
+Labels are fixed for this test. Ethane is achiral.
+
+Run the following from the checkout root with the retained captures.
+The second capture contributes only to the byte comparison.
+
+```python
+from hashlib import sha256
+from itertools import combinations
+from pathlib import Path
+import json
+import math
+
+cc, ch = 1.54, 1.09
+r = ch * math.sqrt(8/9)
+v = cc*r*r*math.sqrt(3)/2
+def distance(i, j):
+    if j == 1:
+        return cc
+    if i < 2:
+        return ch if i == (j-2)//3 else math.hypot(cc+ch/3, r)
+    if (i-2)//3 == (j-2)//3:
+        return math.sqrt(3)*r
+    return math.hypot(cc+2*ch/3, 2*r if (i,j) in {(2,6),(3,7),(4,5)} else r)
+
+pairs = [(i,j,distance(i,j)) for i,j in combinations(range(8),2)]
+def errors(p):
+    def det(i,j,k,l):
+        a,b,c = [[x-y for x,y in zip(p[h], p[i])] for h in (j,k,l)]
+        return sum(a[t]*(b[t-2]*c[t-1]-b[t-1]*c[t-2]) for t in range(3))
+    return (max(abs(math.dist(p[i],p[j])-d) for i,j,d in pairs),
+            max(abs(det(0,1,2,3)+v), abs(det(1,0,5,6)-v)))
+
+raw = Path("reports/local/moves-1.txt").read_bytes()
+assert raw == Path("reports/local/moves-2.txt").read_bytes()
+assert sha256(raw).hexdigest() == json.loads(Path("reports/moves.json").read_text())["raw"]
+largest = (0,0)
+for n,line in enumerate(raw.splitlines(),1):
+    xyz = list(map(float, line.split()[7:31]))
+    assert len(xyz) == 24 and all(map(math.isfinite,xyz))
+    p = [xyz[j:j+3] for j in range(0,24,3)]
+    d,t = errors(p)
+    assert d <= 1e-9 and t <= 2e-8
+    largest = max(largest[0],d), max(largest[1],t)
+assert n == 65536
+mirror = errors([(-x,y,z) for x,y,z in p])
+assert mirror[0] == d and mirror[1] > 2e-8
+p[2][0] += 0.001
+assert errors(p)[0] > 1e-9
+print(n*28, n*2, largest, mirror)
+```

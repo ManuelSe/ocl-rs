@@ -4080,7 +4080,7 @@
     },
     "com.actelion.research.chem.reaction.mapping.RootAtomPairSource": {
       "BRANCH": [
-        210,
+        213,
         282
       ],
       "LINE": [
@@ -4210,11 +4210,11 @@
         48
       ],
       "LINE": [
-        141,
+        143,
         188
       ],
       "METHOD": [
-        9,
+        10,
         13
       ]
     },

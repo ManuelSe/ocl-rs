@@ -9,7 +9,10 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
-| [Access paths](scope.md) | 9,773 on public chains, 6 inherited and 489 with restricted declaring types | Parameter visibility and indirect coverage |
+| [Rigid geometry](docking-moves.md#independent-rigid-geometry-replay) | 1,835,008 distances and 131,072 signed triple products | One idealized ligand |
+| [Three-return sequences](two-rotors.md#exploratory-check-of-complete-three-return-sequences) | 98,304 frames, 504 distinct sequences per compound | Shared seeds also couple compounds |
+| [Signature visibility](scope.md#parameter-and-result-types) | 10,268 descriptors checked against bytecode, five client calls compiled | Generic arguments and exceptions |
+| [Access paths](scope.md) | 9,773 on public chains, 6 inherited and 489 with restricted declaring types | Receiver construction and indirect coverage |
 | [CDX clipboard](cdx-export.md) | 6 tests, 940 drawings, 960 reactions and 240 property combinations | External rendering |
 | [Neighbour codes](hose-code.md) | 16 tests and 98 heavy-atom rows | Cut-mode identity after H expansion |
 | [Shape optimiser](shape-optimizer.md) | Positive counts and exit vectors in both orders | Fewer poses can change the maximum |
@@ -241,7 +244,7 @@ time with proposed expectations. The pin produced 685 differences across
 601 focused regressions and eighty-four related methods. All 549 distinct paired
 controls passed.
 
-The 2008 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2012 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -263,7 +266,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 345 groups with at least one measured entry. In 116 groups every public
+The [component analysis](scope.md#dependency-group-review) found 352 groups with at least one measured entry. In 116 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -280,40 +283,21 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4775 of 13,582 public
-declarations, leaving 8,807 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4785 of 13,582 public
+declarations, leaving 8,797 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 298
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 301
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,553 were entered](../reports/reach.json)
-(54.1%), 4775 were explicitly called (46.5%) and 4675 were both entered and explicitly called. 100 targets without a measured entry
+Of 10,268 public methods and constructors, [5,588 were entered](../reports/reach.json)
+(54.4%), 4785 were explicitly called (46.6%) and 4685 were both entered and explicitly called. 100 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
-| ArrayUtilsCalc | 309 / 646 | 145 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
@@ -432,7 +416,7 @@ is made from internal execution.
 | MolDistHistVizHiddenPPPoints | 80 / 80 | 22 / 22 |
 | PPNode | 248 / 254 | 92 / 98 |
 | PPNodeViz | 101 / 104 | 11 / 12 |
-| GeometryCalculator | 39 / 40 | 8 / 8 |
+| com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
 | StructureCalculator | 583 / 695 | 532 / 660 |
 | ObjectiveBlurFlexophoreHardMatchUncovered | 458 / 509 | 207 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
@@ -477,22 +461,22 @@ is made from internal execution.
 | Separation | 22 / 22 | 16 / 16 |
 | SortedPair | 21 / 21 | 20 / 20 |
 | TorsionAngle | 80 / 81 | 32 / 34 |
-| VanDerWaals | 84 / 84 | 33 / 34 |
+| com.actelion.research.chem.forcefield.mmff.VanDerWaals | 84 / 84 | 33 / 34 |
 | Vector3 | 63 / 64 | 9 / 12 |
-| Angle | 83 / 92 | 34 / 48 |
-| Atom | 15 / 15 | 7 / 8 |
+| com.actelion.research.chem.forcefield.mmff.table.Angle | 83 / 92 | 34 / 48 |
+| com.actelion.research.chem.forcefield.mmff.table.Atom | 15 / 15 | 7 / 8 |
 | Bndk | 7 / 7 | 0 / 0 |
-| Charge | 26 / 26 | 20 / 22 |
+| com.actelion.research.chem.forcefield.mmff.table.Charge | 26 / 26 | 20 / 22 |
 | CovRad | 7 / 7 | 0 / 0 |
 | Def | 3 / 3 | 0 / 0 |
 | Dfsb | 16 / 16 | 6 / 6 |
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
-| Torsion | 121 / 139 | 105 / 175 |
-| VanDerWaals | 19 / 19 | 0 / 0 |
-| Angle | 40 / 40 | 43 / 45 |
-| Atom | 641 / 668 | 769 / 911 |
-| Charge | 133 / 134 | 109 / 121 |
-| Torsion | 37 / 37 | 37 / 40 |
+| com.actelion.research.chem.forcefield.mmff.table.Torsion | 121 / 139 | 105 / 175 |
+| com.actelion.research.chem.forcefield.mmff.table.VanDerWaals | 19 / 19 | 0 / 0 |
+| com.actelion.research.chem.forcefield.mmff.type.Angle | 40 / 40 | 43 / 45 |
+| com.actelion.research.chem.forcefield.mmff.type.Atom | 641 / 668 | 769 / 911 |
+| com.actelion.research.chem.forcefield.mmff.type.Charge | 133 / 134 | 109 / 121 |
+| com.actelion.research.chem.forcefield.mmff.type.Torsion | 37 / 37 | 37 / 40 |
 | BitSetTree | 68 / 153 | 36 / 56 |
 | BitSetTree$BitSetWithRow | 4 / 4 | 0 / 0 |
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
@@ -520,7 +504,7 @@ is made from internal execution.
 | SDFileParser | 168 / 179 | 88 / 106 |
 | SDFileWriter | 54 / 54 | 20 / 20 |
 | AminoAcids | 45 / 64 | 23 / 36 |
-| GeometryCalculator | 35 / 36 | 8 / 8 |
+| com.actelion.research.chem.io.pdb.calc.GeometryCalculator | 35 / 36 | 8 / 8 |
 | MoleculeGrid | 127 / 132 | 58 / 64 |
 | MMCIFBlock | 19 / 19 | 6 / 6 |
 | MMCIFElement | 45 / 45 | 34 / 36 |
@@ -611,7 +595,7 @@ is made from internal execution.
 | ChemicalRuleEnhancedReactionMapper | 99 / 116 | 40 / 64 |
 | MappingScorer | 96 / 113 | 105 / 136 |
 | ReactionCenterMapper | 84 / 90 | 41 / 50 |
-| RootAtomPairSource | 316 / 371 | 210 / 282 |
+| RootAtomPairSource | 316 / 371 | 213 / 282 |
 | SimilarityGraphBasedReactionMapper | 328 / 418 | 243 / 400 |
 | CoreBasedSARAnalyzer | 127 / 249 | 70 / 162 |
 | SARScaffold | 219 / 348 | 138 / 286 |
@@ -620,13 +604,13 @@ is made from internal execution.
 | FragmentGeometry3D | 149 / 149 | 75 / 77 |
 | Fragmenter3D | 93 / 93 | 48 / 48 |
 | FileHelper | 11 / 81 | 4 / 44 |
-| ChemDrawCDX | 141 / 188 | 31 / 48 |
+| ChemDrawCDX | 143 / 188 | 31 / 48 |
 | GenericPolygon | 34 / 34 | 16 / 16 |
 | GenericRectangle | 34 / 34 | 22 / 22 |
 | WMF | 318 / 350 | 51 / 64 |
 | WMFGraphics | 362 / 415 | 83 / 102 |
 | WMFGraphics2D | 343 / 396 | 82 / 136 |
-| Angle | 52 / 52 | 26 / 28 |
+| com.actelion.research.util.Angle | 52 / 52 | 26 / 28 |
 | ArrayUtils | 215 / 217 | 136 / 142 |
 | BinaryDecoder | 40 / 44 | 14 / 14 |
 | BinaryEncoder | 60 / 60 | 24 / 24 |

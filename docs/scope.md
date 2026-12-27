@@ -67,11 +67,11 @@ field-only groups.
 | Formats | 614 | 383 | 485 | 383 | 6,722 / 10,688 | 4,226 / 8,525 |
 | Graph | 575 | 553 | 566 | 553 | 7,235 / 8,400 | 5,886 / 7,611 |
 | Identity | 101 | 86 | 94 | 84 | 3,674 / 4,584 | 3,023 / 3,872 |
-| Interface | 1,792 | 182 | 270 | 160 | 1,742 / 13,901 | 389 / 7,307 |
-| Math | 2,015 | 478 | 500 | 478 | 3,966 / 18,603 | 2,014 / 9,863 |
+| Interface | 1,792 | 183 | 273 | 161 | 1,749 / 13,901 | 389 / 7,307 |
+| Math | 2,015 | 481 | 523 | 481 | 4,208 / 18,603 | 2,108 / 9,863 |
 | Mechanics | 289 | 283 | 265 | 261 | 2,816 / 2,919 | 1,922 / 2,233 |
 | Models | 1,498 | 825 | 1,008 | 810 | 9,524 / 14,651 | 4,733 / 7,856 |
-| Reactions | 292 | 202 | 244 | 202 | 4,471 / 8,574 | 3,022 / 6,922 |
+| Reactions | 292 | 208 | 253 | 208 | 4,512 / 8,574 | 3,034 / 6,922 |
 | Search | 402 | 200 | 231 | 200 | 2,818 / 5,840 | 1,629 / 3,244 |
 | Shape | 425 | 252 | 363 | 237 | 3,044 / 3,389 | 879 / 1,133 |
 | Support | 1,222 | 501 | 581 | 501 | 3,774 / 10,015 | 1,466 / 4,396 |
@@ -134,7 +134,7 @@ The summary groups counts under `declaringTypes`. Public declarations
 stay in the denominator in all three groups.
 
 * `publicChain` includes 9,773 members on public types with public enclosing
-  types. Parameter visibility and constructor availability still need review.
+  types. See the parameter analysis below. Receiver construction still needs review.
 * `inheritedByPublic` includes six methods on a nonpublic type listed as
   inherited by a public type. All six are on ChemDrawCDX.CDXNode. The
   [CDX panel](cdx-export.md) calls four through CDXReactionStep. The property
@@ -153,3 +153,67 @@ public chain agreed with the source traversal at this pin. The source check
 uses dollar-separated binary names. Top-level names containing a literal
 dollar need review on future pins. A declaring class can appear under
 multiple routes, so owner counts are not additive.
+
+## Parameter and result types
+
+The `signatures` block in the [scope report](../reports/scope.json) counts
+methods and constructors whose erased parameter or result types include
+an OCL type without a public enclosing chain. Array entries use the element
+type. Each side counts a method once regardless of repeated arguments.
+The last column counts members with a Java, JavaFX, W3C or XML type on
+either side. These external types have no OCL visibility classification.
+
+| Declaring type | Restricted parameter | Restricted return | Either | External |
+|---|---:|---:|---:|---:|
+| Public chain | 2 | 3 | 5 | 2,966 |
+| Inherited by a public type | 3 | 0 | 3 | 2 |
+| Restricted chain | 40 | 14 | 53 | 163 |
+
+For an independent check, read the JAR with ASM 9.7.1. Match each source
+callable by binary owner, method name and descriptor. Use
+`Type.getArgumentTypes` and `Type.getReturnType`, strip array dimensions
+and compare the distinct object names on each side against the enclosing
+class check above. All 10,268 matched, including constructors. Generic
+arguments, declared exceptions, modules and receiver construction are
+outside this check.
+
+A separate client package compiled the following method using
+`javac --release 8 -proc:none` and the pilot classpath. Import
+`CommonSubGraphHelper` from `com.actelion.research.chem.reaction`,
+`RootAtomPairSource` from its `mapping` subpackage, `RegressionTree` from
+`smile.regression` and `ChemDrawCDX` from
+`com.actelion.research.gui.clipboard.external`.
+
+```java
+void invoke(RootAtomPairSource pairs, RegressionTree tree, ChemDrawCDX writer,
+            ChemDrawCDX.CDXReactionStep step, java.io.DataOutput out) throws Exception {
+    Object x = CommonSubGraphHelper.getMCS(null, null, null);
+    Object y = pairs.nextPair();
+    Object z = tree.getRoot();
+    writer.dump(step);
+    writer.write(out, step);
+}
+```
+
+This is a compilation probe only. The null arguments exercise overload
+resolution. Four separate attempts to declare a field using
+`CommonSubGraphHelper.Result`, `RootAtomPair` in the mapping package,
+`RegressionTree.Node` or `ChemDrawCDX.CDXNode` were rejected for access.
+All five methods remain in scope. [PublicSignatureTest](../validation/java/src/test/java/PublicSignatureTest.java)
+and [CdxExportTest](../validation/java/src/test/java/CdxExportTest.java)
+exercise them through public entry points.
+
+* The largest common connected fragment of CCCO and CCCOC has four
+  atoms. The other candidates have only two or three atoms. Moving the
+  two winning molecules independently must move both reported indices.
+  An empty reaction has no winner.
+* An isolated carbon has no unmapped neighbour to grow a root pair.
+  Check that skipping the pair leaves both map arrays clear. Methanol
+  supplies a bonded control.
+* Two constant response groups separated at the middle of a single
+  feature admit a two-leaf tree with zero training error. Rotating rows
+  and their labels together preserves every prediction. One permitted
+  leaf is rejected by this training API.
+* The CDX traversal prints parent and child headers followed by two end
+  markers. Compare the complete stream, preserving embedded line breaks.
+  Independent binary checks of the write path remain in the CDX panel.

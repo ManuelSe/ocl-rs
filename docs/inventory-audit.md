@@ -78,3 +78,20 @@ Checks now require the pinned access flags and an owner, a source or
 inherited method name for bridges, resolved call targets and the two
 expected HiDPI assets. All three optional tables were exercised in the
 [atom type suite](atom-type-audit.md). This is engineering review only.
+
+## Attributing calls outside the chemistry packages
+
+The first public signature probe exposed a gap in the test index.
+`PublicSignatureTest.twoLeaves` ran but had zero attributed calls because
+the filter recognized only com.actelion.research and org.openmolecules.
+The unmapped-suite check failed as intended. The pinned JAR also includes
+Smile and org.machinelearning.
+
+[Evidence](../validation/java/src/main/java/Evidence.java) now checks the
+declaring binary name against the compiled JAR, follows test helpers in
+the unnamed package, then keeps upstream owners. The source inventory
+still checks every resolved descriptor. Comparing both selectors on the
+same expanded suite preserved every prior call and added exactly three
+targets to twoLeaves. These are the four-argument RegressionTree
+constructor taking double[][], double[], int and int, getRoot() and
+predict(double[]). No helper or assertion library was added to the map.

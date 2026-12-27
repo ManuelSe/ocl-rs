@@ -4,6 +4,7 @@ from copy import deepcopy
 import unittest
 from binary_inventory import reconcile
 from common import read
+from scope import signature_types, signature_summary
 from scope import owner_routes, owner_summary, component_reach, targets, domain
 from resource_inventory import audit, classify
 
@@ -177,6 +178,30 @@ class InventoryTest(unittest.TestCase):
             sum(bool(row.get("calls")) for row in rows.values()),
             sum(c["explicit"] for c in counts.values()),
         )
+
+    def test_signature_types(self):
+        types = {"a.One", "a.One$Hidden", "a.Other"}
+        visible = {"a.One"}
+        key = "a.One#f([[La/One$Hidden;La/Other;La/Other;[I)[La/Other;"
+        self.assertEqual(signature_types(key, types, visible), {
+            "restrictedParameters": ["a.One$Hidden", "a.Other"],
+            "restrictedReturn": ["a.Other"],
+        })
+        key = "a.One#g(La/One;Ljava/lang/String;)[[Ljava/lang/String;"
+        self.assertEqual(signature_types(key, types, visible), {
+            "externalParameters": ["java.lang.String"],
+            "externalReturn": ["java.lang.String"],
+        })
+        self.assertEqual(signature_types("a.One#<init>(I[B)V", types, visible), {})
+        with self.assertRaisesRegex(ValueError, "unclassified descriptor"):
+            signature_types("a.One#f()La/Missing;", types, visible)
+        rows = targets(self.data, {}, set())
+        counts = signature_summary(rows)
+        self.assertEqual(counts["publicChain"]["restrictedParameters"], 2)
+        self.assertEqual(counts["publicChain"]["restrictedReturn"], 3)
+        self.assertEqual(counts["publicChain"]["restrictedEither"], 5)
+        self.assertEqual(counts["inheritedByPublic"]["restrictedEither"], 3)
+        self.assertEqual(counts["restrictedChain"]["restrictedEither"], 53)
 
     def test_component_reach(self):
         groups = {

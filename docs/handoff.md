@@ -10,12 +10,12 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,008 passed, zero skipped |
+| JUnit on the unchanged pin | 2,012 passed, zero skipped |
 | Proposed corrections on the pin | 685 expected differences across 601 findings, 549 distinct paired controls passed |
-| Combined local proposals | 2,007 portable checks passed, pin-specific origin check excluded |
+| Combined local proposals | 2,011 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 111 detected at their required assertions |
-| Public methods and constructors | 5,553 of 10,268 entered, 4,675 both explicitly called and entered |
-| Dependency groups | 345 of 748 entered, 116 with complete callable overlap, zero signed off |
+| Public methods and constructors | 5,588 of 10,268 entered, 4,685 both explicitly called and entered |
+| Dependency groups | 352 of 748 entered, 116 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -558,7 +558,20 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   combined proposals passed all 2,007 portable checks. The Cartesian
   correction is awaiting review. No active optimizer caller was found.
   Hosted checks passed through ae311bd, including the clustering controls.
-- 2008 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [Signature analysis](scope.md#parameter-and-result-types) checked
+  10,268 descriptors and added four tests. The original package filter
+  omitted three regression tree calls. The [JAR-based index](inventory-audit.md)
+  recovered all three without losing any existing call. Combined fixes
+  passed 2,011 portable checks. Both unchanged comparisons reproduced
+  590 failures. Hosted artifacts matched through 63b71ab.
+- The exploratory [two-rotor replay](two-rotors.md) found identical
+  sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
+  checked all 28 pair distances per pose and rejected a mirror image by
+  signed volume. Both checks use retained development captures.
+- Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
+  ambiguous class names. All 353 rows matched the class coverage report
+  individually, including both line and branch counts.
+- 2012 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 111 [targeted](mutations.md)
   mutants were caught.
@@ -663,9 +676,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 4775 explicit public targets, 5,553 measured method or constructor entries,
-  298 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 424 inputs and the resource digest. Verify rejects 17 damaged
+- 4785 explicit public targets, 5,588 measured method or constructor entries,
+  301 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 425 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

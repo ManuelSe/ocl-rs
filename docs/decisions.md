@@ -1196,3 +1196,19 @@ and [carbonyl derivative](acceptor-gradient.md) proposals. The earlier
 rotation assertion can mask the derivative error. Retain two independent
 Cartesian regressions and keep the original observations on the pin.
 The public derivative is tested directly. No optimizer impact is assumed.
+
+### 2026-12-27 · Signature visibility
+
+Separate the visibility of a declaring type from that of its parameters
+and return type. Record both sides of erased signatures. A client can
+consume a restricted result as Object or pass a public subtype, so keep
+these declarations in the denominator. Classify external types separately
+and reject unknown packages until the mapping has been reviewed.
+
+Keep the full three-return comparison exploratory. The two compounds
+share seeds and gave the same ordered sector triples. Count the 8,192
+blocks once. Preserve the original margins, hypotheses and raw digests.
+
+Use the pinned JAR to identify upstream owners in the Java test index.
+The existing check for methods without a mapped call caught the omitted
+Smile package. Preserve that check and the separate source-ID check.

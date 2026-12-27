@@ -1,5 +1,5 @@
 {
-  "classification": "37b2b39c3692daedf0b081263ea37679b2e5445b94ecc057942c5a42c4326f4a",
+  "classification": "2f437bd4468aaccfffa8231b7606481a5da7b2896dda46385998e26adb40b995",
   "components": {
     "allCalledAndEntered": [
       {
@@ -700,8 +700,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 298,
-    "withEntries": 345,
+    "withCalls": 301,
+    "withEntries": 352,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -725,16 +725,16 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 4671,
+      "both": 4681,
       "callable": 9773,
-      "entered": 5400,
-      "explicit": 4771,
+      "entered": 5417,
+      "explicit": 4781,
       "owners": 977
     },
     "restrictedChain": {
       "both": 0,
       "callable": 489,
-      "entered": 147,
+      "entered": 165,
       "explicit": 0,
       "owners": 191
     }
@@ -807,24 +807,24 @@
       "public": 101
     },
     "interface": {
-      "both": 160,
+      "both": 161,
       "branch": 389,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 270,
-      "explicit": 182,
-      "line": 1742,
+      "entered": 273,
+      "explicit": 183,
+      "line": 1749,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
-      "both": 478,
-      "branch": 2014,
+      "both": 481,
+      "branch": 2108,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 500,
-      "explicit": 478,
-      "line": 3966,
+      "entered": 523,
+      "explicit": 481,
+      "line": 4208,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -851,13 +851,13 @@
       "public": 1498
     },
     "reactions": {
-      "both": 202,
-      "branch": 3022,
+      "both": 208,
+      "branch": 3034,
       "branchTotal": 6922,
       "declarations": 421,
-      "entered": 244,
-      "explicit": 202,
-      "line": 4471,
+      "entered": 253,
+      "explicit": 208,
+      "line": 4512,
       "lineTotal": 8574,
       "public": 292
     },
@@ -895,10 +895,36 @@
       "public": 1222
     }
   },
-  "inventory": "0fd8854fc1e8eac503349153b953cb42fdc0d55acc407e8aea013577fbab2f99",
+  "inventory": "3c71126e29521faccf517e0224cd46755f6ee104ec0d7c351b7ea1229e85740e",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "0989d14ab839f10969c71b2a362e181f298663460e4330a1708908890b98dc5a",
+  "records": "7dda91a272cd5c5468e3cdd42c53098980039f215a112ba003da94b811a62cba",
+  "signatures": {
+    "inheritedByPublic": {
+      "externalEither": 2,
+      "externalParameters": 2,
+      "externalReturn": 0,
+      "restrictedEither": 3,
+      "restrictedParameters": 3,
+      "restrictedReturn": 0
+    },
+    "publicChain": {
+      "externalEither": 2966,
+      "externalParameters": 1984,
+      "externalReturn": 1354,
+      "restrictedEither": 5,
+      "restrictedParameters": 2,
+      "restrictedReturn": 3
+    },
+    "restrictedChain": {
+      "externalEither": 163,
+      "externalParameters": 118,
+      "externalReturn": 63,
+      "restrictedEither": 53,
+      "restrictedParameters": 40,
+      "restrictedReturn": 14
+    }
+  },
   "status": "pending-independent-review",
-  "tests": "8185265d6819947b2f287132e134d201f4c5473ddeb24c8c2f7e9f4b50f1d8e0"
+  "tests": "d443d9b9ec13972c9a864650ba625525bb353b5eea87b400b3233db32cddcde5"
 }

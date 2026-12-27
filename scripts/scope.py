@@ -1,6 +1,7 @@
 """Make the gap between API evidence and reviewed behavior explicit."""
 
 from collections import Counter, defaultdict
+import re
 import xml.etree.ElementTree as ET
 
 from common import dump, jar, local, lock, require, sha, write
@@ -58,7 +59,7 @@ def domain(owner):
     return "graph"
 
 
-def owner_routes(api):
+def type_access(api):
     """Classify declaring names, not whether arbitrary Java calls type check."""
     types = {name: row for name, row in api.items() if "#" not in name}
     visible = set()
@@ -74,6 +75,11 @@ def owner_routes(api):
             for method in row["inherited"]:
                 inherited[method].append(name)
 
+    return types, visible, inherited
+
+
+def owner_routes(api, access=None):
+    types, visible, inherited = access or type_access(api)
     result = {}
     for key, row in api.items():
         if row["kind"] not in ("METHOD", "CONSTRUCTOR") or "public" not in row["modifiers"]:
@@ -88,6 +94,41 @@ def owner_routes(api):
         else:
             result[key] = "restrictedChain"
     return result
+
+
+def signature_types(key, types, visible):
+    """Track erased object types independently of the declaring class."""
+    descriptor = key.split("#", 1)[1].split("(", 1)[1]
+    arguments, result = descriptor.split(")")
+    fields = {}
+    for side, text in (("Parameters", arguments), ("Return", result)):
+        names = {name.replace("/", ".") for name in re.findall(r"L([^;]+);", text)}
+        for name in names:
+            require(name in types or name.startswith(("java.", "javax.", "javafx.",
+                                                     "org.w3c.", "org.xml.")),
+                    "unclassified descriptor type " + name)
+        restricted = sorted(name for name in names if name in types and name not in visible)
+        external = sorted(name for name in names if name not in types)
+        if restricted:
+            fields["restricted" + side] = restricted
+        if external:
+            fields["external" + side] = external
+    return fields
+
+
+def signature_summary(rows):
+    counts = defaultdict(Counter)
+    for row in rows.values():
+        if "calls" not in row:
+            continue
+        bucket = counts[row["declaringType"]]
+        for prefix in ("restricted", "external"):
+            args = prefix + "Parameters" in row
+            ret = prefix + "Return" in row
+            bucket[prefix + "Parameters"] += args
+            bucket[prefix + "Return"] += ret
+            bucket[prefix + "Either"] += args or ret
+    return dict(counts)
 
 
 def owner_summary(rows):
@@ -108,7 +149,9 @@ def owner_summary(rows):
 def targets(inventory, calls, hits):
     api = inventory["api"]
     require(inventory["pin"] == lock["sha"], "scope pin")
-    routes = owner_routes(api)
+    access = type_access(api)
+    routes = owner_routes(api, access)
+    types, visible, _ = access
     witnesses = defaultdict(list)
     for test, names in sorted(calls.items()):
         require(
@@ -133,6 +176,7 @@ def targets(inventory, calls, hits):
             "mismatched source " + key,
         )
         if row["kind"] in ("METHOD", "CONSTRUCTOR"):
+            entry.update(signature_types(key, types, visible))
             entry.update(declaringType=routes[key], entered=key in hits, calls=witnesses.pop(key, []))
         result[key] = entry
     require(not witnesses, "unknown public callable")
@@ -246,6 +290,7 @@ def capture(inventory, calls, hits, xml, totals, folder=local):
             records=sha(table),
             groups=groups,
             declaringTypes=owner_summary(rows),
+            signatures=signature_summary(rows),
             components=component_reach(inventory["components"], rows),
         ),
     )
