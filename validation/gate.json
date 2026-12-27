@@ -575,7 +575,8 @@
     "mmp-006",
     "mmp-007",
     "mmp-008",
-    "mmp-009"
+    "mmp-009",
+    "smiles-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

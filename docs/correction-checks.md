@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Seventy-one additional methods exercise consequences of the same findings.
+Seventy-six additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -74,6 +74,11 @@ Seventy-one additional methods exercise consequences of the same findings.
 | DativeStereoTest.chelates | Preserve chelate closures |
 | DativeStereoTest.retainedHydrogen | Check metal bonds with retained hydrogen |
 | DativeStereoTest.donorGeometry | Preserve geometry on coordinated donors |
+| AromaticSmilesTest.alternativeAssignments | Equivalent Kekulé assignments must produce a single aromatic spelling. |
+| AromaticSmilesTest.reindexing | Atom relabeling must preserve the aromatic string. |
+| AromaticSmilesTest.sixRing | The 13 six-membered ring classes must give 13 distinct strings. |
+| AromaticSmilesTest.fusedRings | The 76 fused-ring classes must give 76 distinct strings. |
+| SmilesAuditTest.aromaticAndSalt | Naphthalene must retain its spelling after reading a Kekulé traversal. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -140,8 +145,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1894 JUnit methods, the following release check
-requires 548 specific failures among 1893 portable methods. Four are
+For the test revision with 1903 JUnit methods, the following release check
+requires 554 specific failures among 1902 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -175,6 +180,7 @@ For cip-003, 3 additional post-pin checks are required.
 For dative-001, 1 additional check is required.
 For dative-002, 1 additional check is required.
 For dative-003, 3 additional checks are required.
+For smiles-004, 5 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -426,8 +432,8 @@ rejects the comparison.
     --outstanding dative-002 --outstanding dative-003 \
     --outstanding mmp-005 --outstanding mmp-006 \
     --outstanding mmp-007 --outstanding mmp-008 \
-    --outstanding mmp-009 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding mmp-009 --outstanding smiles-004 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

@@ -223,6 +223,14 @@ def expected_outcomes(outstanding, revision=None):
             "DativeStereoTest.retainedHydrogen",
             "DativeStereoTest.donorGeometry",
         })
+    if "smiles-004" in outstanding:
+        failures.update({
+            "AromaticSmilesTest.alternativeAssignments",
+            "AromaticSmilesTest.reindexing",
+            "AromaticSmilesTest.sixRing",
+            "AromaticSmilesTest.fusedRings",
+            "SmilesAuditTest.aromaticAndSalt",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

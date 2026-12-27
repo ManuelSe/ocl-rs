@@ -81,6 +81,7 @@
       "AngleDifferenceTest",
       "AngleNormalizationTest",
       "AngleOrderingTest",
+      "AromaticSmilesTest",
       "ArrayCalculationsTest",
       "ArrayTextTest",
       "ArrayUtilityTest",

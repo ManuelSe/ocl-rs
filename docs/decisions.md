@@ -1141,3 +1141,15 @@ and writer changes before recommending deployment. Check property names
 against structure IDs, JSON numbers under multiple locales and table
 widths independently. Compare all four stored CCD captures, retaining
 the raw digests even where generated coordinates can vary.
+
+### 2026-12-27 · Text stability and scientific exceptions
+
+Separate molecular identity, first spelling, rewrite stability and atom
+permutation in canonical SMILES comparisons. Record migration impact even
+when an equivalent structure is recovered. Preserve the failure locations
+of unrelated tests when extending the correction suite.
+
+In the synthetic review packet, distinguish an exception from a resolution
+by testing the observed result against an independent expected result.
+Use distinct named inputs for the reproduction and control. Replay only
+the prespecified deterministic projections, retaining the raw run hashes.

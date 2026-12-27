@@ -64,6 +64,54 @@ def check_measurement(role, plan, evidence, tests):
     require(covered >= minimum, "below reviewed minimum")
 
 
+def fingerprint(value):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), "bad digest")
+
+
+def check_science(plan, evidence, decision, tests):
+    """Use reviewed, comparator-normalized outcomes for the two named cases."""
+    fields(plan, ["reproduction", "control", "basis"])
+    label(plan["basis"])
+    fields(evidence, ["reproduction", "control"])
+    witnesses = set()
+    inputs = set()
+    for key in ("reproduction", "control"):
+        expected = plan[key]
+        fields(expected, ["test", "case", "pinned", "scientific"])
+        label(expected["test"])
+        witnesses.add(expected["test"])
+        for field in ("case", "pinned", "scientific"):
+            fingerprint(expected[field])
+        inputs.add(expected["case"])
+        observed = evidence[key]
+        fields(observed, ["test", "case", "characterization", "correction"])
+        require(observed["test"] == expected["test"], "wrong scientific witness")
+        require(observed["case"] == expected["case"], "wrong scientific case")
+        require(observed["characterization"] == expected["pinned"], "unexpected pin")
+        require(observed["correction"] == expected["scientific"], "incorrect result")
+        mismatch = key == "reproduction" and decision["status"] == "bounded-exception"
+        require((expected["pinned"] != expected["scientific"]) == mismatch,
+                "disposition contradicts observation")
+    require(len(witnesses) == len(inputs) == 2 and witnesses <= tests,
+            "missing reproduction or control")
+
+
+def check_replay(plan, evidence, tests):
+    """Compare only reviewed deterministic projections, keeping raw hashes separately."""
+    fields(plan, ["projections", "rationale"])
+    label(plan["rationale"])
+    expected = plan["projections"]
+    require(keys(expected) <= tests, "unknown replay test")
+    for value in expected.values():
+        fingerprint(value)
+    captures = keys(evidence)
+    require(len(captures) >= 2, "missing replay")
+    for capture in evidence.values():
+        fields(capture, ["raw", "projections"])
+        fingerprint(capture["raw"])
+        require(capture["projections"] == expected, "different replay")
+
+
 def check_packet(scope, runs, packet, review, trusted, reports):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
@@ -77,7 +125,7 @@ def check_packet(scope, runs, packet, review, trusted, reports):
     )
     fields(
         scope,
-        "binding authors components signatures domains tests unknowns artifacts measurements discrepancies".split(),
+        "binding authors components signatures domains tests unknowns artifacts measurements discrepancies replay".split(),
     )
     fields(runs, "binding passed skipped failed calls artifacts".split())
     require(review["decision"] == "accepted", "pending review")
@@ -139,6 +187,14 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         keys(report["evidence"])
         if role in measurements:
             check_measurement(role, scope["measurements"][role], report["evidence"], tests)
+        elif role == "replay":
+            check_replay(scope["replay"], report["evidence"], tests)
+        elif role == "ci":
+            ci = report["evidence"]
+            fields(ci, ["run", "passed", "failed", "skipped"])
+            label(ci["run"])
+            require(names(ci["passed"]) == tests and ci["failed"] == ci["skipped"] == [],
+                    "incomplete CI")
         require(digest(report) == result["output"], "different report output")
 
     components = keys(scope["components"])
@@ -191,8 +247,8 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         require(decision["status"] in {"resolved", "bounded-exception"}, "open finding")
         label(decision["bounds"])
         label(decision["reason"])
-        pair = names(scope["discrepancies"][issue])
-        require(len(pair) == 2 and pair <= tests, "missing reproduction or control")
+        check_science(scope["discrepancies"][issue],
+                      reports[issue + "/scientific"]["evidence"], decision, tests)
 
 
 def consistent(scope, runs, packet, review, trusted, reports):

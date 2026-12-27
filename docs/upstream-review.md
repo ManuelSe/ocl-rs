@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [572 characterizations](../validation/deviations/open.json) remain
+All [573 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -586,6 +586,7 @@ be reviewed when its result changes.
 | mmp-007 | When a missing property is requested between A and B, three extra headings are written but no corresponding cells are added to each transformation row. The header and data rows should contain the same number of fields. | [Controls](mmp-services.md) · local review |
 | mmp-008 | Compound names are inserted directly into the JSON string. With a quote in the name, invalid JSON is produced. The original compound name should be recovered after JSON decoding. | [Controls](mmp-services.md) · local review |
 | mmp-009 | With German number formatting, a value of 5.5 is written as 5,5. The same separator is used for averages, where invalid JSON is produced. Decimals in the JSON should be independent of the system locale. | [Controls](mmp-services.md) · local review |
+| smiles-004 | Three spellings are cycled through for the example in #180, although the IDCode stays the same. Reordering atoms can change the output too. The same aromatic SMILES should be produced on every pass. | [Controls](aromatic-smiles.md) · local review |
 
 ## Documentation only
 

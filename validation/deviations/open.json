@@ -5738,5 +5738,15 @@
     "evidence": "docs/mmp-services.md",
     "observed": "With German number formatting, a value of 5.5 is written as 5,5. The same separator is used for averages, where invalid JSON is produced.",
     "expected": "Decimals in the JSON should be independent of the system locale."
+  },
+  {
+    "id": "smiles-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AromaticSmilesTest.reportedCycle",
+    "control": "AromaticSmilesTest.stableControls",
+    "evidence": "docs/aromatic-smiles.md",
+    "observed": "Three spellings are cycled through for the example in #180, although the IDCode stays the same. Reordering atoms can change the output too.",
+    "expected": "The same aromatic SMILES should be produced on every pass."
   }
 ]

@@ -1221,6 +1221,17 @@
 +        int parity = marker.equals("@@") ? cAtomCIPParitySorP : cAtomCIPParityRorM;
          String tail = methyl ? "([13CH3:42])[C:73]" : "([CH3:42])[13C:73]";
          var m = parse("[NH3+:11][C" + marker + "H:31]" + tail + "(=[O:17])[O-:5]", false);
+@@ -130,7 +130,7 @@
+         String replay = createSmiles(d);
+         if (s.equals("c1ccc2ccccc2c1") && written.equals(kekule)) {
+-          // The traversal distinguishes Kekulé assignments. Test the pinned spellings separately.
+-          assertEquals("c1ccc(cccc2)c2c1", aromatic);
+-          assertEquals("c1cc2ccccc2cc1", replay);
++          // smiles-004. Both carbon assignments must give the same aromatic traversal.
++          assertFalse(replay.isEmpty());
++          assertEquals(aromatic, replay);
+           assertEquals(d.getIDCode(), parse(replay, false).getIDCode());
+         } else assertEquals(aromatic, replay);
 @@ -173,14 +173,14 @@
        assertArrayEquals(new int[] {7, 8}, q.getAtomList(0));
        assertEquals(mode == MODE_CREATE_SMARTS ? 0 : 11, q.getAtomMapNo(0));
@@ -3129,3 +3140,14 @@
      private static String id(String s) {
          return new SmilesParser().parseMolecule(s).getIDCode();
      }
+--- a/AromaticSmilesTest.java
++++ b/AromaticSmilesTest.java
+@@ -9,7 +9,7 @@
+ class AromaticSmilesTest {
+   // smiles-004. Observed text multiplicities and periods are isolated
+   // from the graph predictions. No canonical spelling is prescribed.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(String text) {
+     var p = new SmilesParser();

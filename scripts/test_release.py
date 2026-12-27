@@ -54,7 +54,15 @@ class ReleaseEvidence(unittest.TestCase):
                     minimum=1, rationale="One surviving synthetic mutation allowed",
                 ),
             },
-            discrepancies={"D": ["T.edge", "T.control"]},
+            discrepancies={"D": dict(
+                basis="Independent fixture calculation",
+                reproduction=dict(test="T.edge", case=digest("edge input"),
+                                  pinned=digest(3), scientific=digest(4)),
+                control=dict(test="T.control", case=digest("ordinary input"),
+                             pinned=digest(1), scientific=digest(1)),
+            )},
+            replay=dict(projections={"T.normal": digest("normal output")},
+                        rationale="Exact deterministic fixture output"),
         )
         self.reports = {
             role: dict(
@@ -75,6 +83,19 @@ class ReleaseEvidence(unittest.TestCase):
         self.reports["graph/mutation"]["evidence"] = dict(
             observed={"edge": ["T.edge", "T.control"], "default": []}, total=2, covered=1
         )
+        self.reports["D/scientific"]["evidence"] = dict(
+            reproduction=dict(test="T.edge", case=digest("edge input"),
+                              characterization=digest(3), correction=digest(4)),
+            control=dict(test="T.control", case=digest("ordinary input"),
+                         characterization=digest(1), correction=digest(1)),
+        )
+        self.reports["ci"]["evidence"] = dict(
+            run="fixture-run", passed=list(self.scope["tests"]), failed=[], skipped=[]
+        )
+        self.reports["replay"]["evidence"] = {
+            run: dict(raw=digest(run), projections={"T.normal": digest("normal output")})
+            for run in ("first", "second")
+        }
         self.runs = dict(
             binding=dict(binding),
             passed=list(self.scope["tests"]),
@@ -161,6 +182,8 @@ class ReleaseEvidence(unittest.TestCase):
         test = "T.alternate"
         self.scope["tests"].append(test)
         self.runs["passed"].append(test)
+        self.reports["ci"]["evidence"]["passed"].append(test)
+        self.runs["artifacts"]["ci"]["output"] = digest(self.reports["ci"])
         self.runs["calls"][test] = ["C.h"]
         self.scope["signatures"]["C.h"]["normal"].append(test)
         self.group("C.other", test=test)
@@ -251,6 +274,63 @@ class ReleaseEvidence(unittest.TestCase):
         self.runs["artifacts"][role]["output"] = digest(self.reports[role])
         self.bind()
         return self.evaluate()
+
+    def test_science_observations(self):
+        role = "D/scientific"
+        for field, value in [
+            ("test", "T.control"), ("case", digest("ordinary input")),
+            ("characterization", digest(4)), ("correction", digest(3)),
+            ("correction", None), ("extra", True),
+        ]:
+            with self.subTest(field=field):
+                self.build()
+                self.reports[role]["evidence"]["reproduction"][field] = value
+                self.assertFalse(self.remeasure(role))
+        for key in ("test", "case"):
+            self.build()
+            plan = self.scope["discrepancies"]["D"]
+            actual = self.reports[role]["evidence"]
+            actual["control"][key] = plan["control"][key] = plan["reproduction"][key]
+            self.assertFalse(self.remeasure(role))
+        self.build()
+        self.scope["discrepancies"]["D"]["control"]["pinned"] = digest(2)
+        self.reports[role]["evidence"]["control"]["characterization"] = digest(2)
+        self.assertFalse(self.remeasure(role))
+
+    def test_resolution_requires_agreement(self):
+        role = "D/scientific"
+        decision = self.packet["dispositions"]["D"]
+        decision["status"] = "resolved"
+        self.assertFalse(self.remeasure(role))
+        self.scope["discrepancies"]["D"]["reproduction"]["pinned"] = digest(4)
+        self.reports[role]["evidence"]["reproduction"]["characterization"] = digest(4)
+        self.assertTrue(self.remeasure(role))
+        decision["status"] = "bounded-exception"
+        self.assertFalse(self.remeasure(role))
+
+    def test_replay_projections(self):
+        for key, value in [
+            ("projections", {}), ("projections", {"T.edge": digest("normal output")}),
+            ("projections", {"T.normal": digest("drift")}), ("raw", "invalid"),
+        ]:
+            self.build()
+            self.reports["replay"]["evidence"]["second"][key] = value
+            self.assertFalse(self.remeasure("replay"))
+        self.build()
+        runs = self.reports["replay"]["evidence"]
+        runs["first"]["raw"] = runs["second"]["raw"]
+        self.assertTrue(self.remeasure("replay"))
+        del runs["second"]
+        self.assertFalse(self.remeasure("replay"))
+
+    def test_ci_cases(self):
+        for key, value in [
+            ("passed", ["T.normal"]), ("passed", ["T.normal", "T.edge", "T.edge"]),
+            ("failed", ["T.normal"]), ("skipped", ["T.control"]), ("run", " "),
+        ]:
+            self.build()
+            self.reports["ci"]["evidence"][key] = value
+            self.assertFalse(self.remeasure("ci"))
 
     def test_rebound_coverage(self):
         for name, observed, total, covered in [

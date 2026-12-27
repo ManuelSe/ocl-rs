@@ -88,6 +88,29 @@ raw JaCoCo and mutation logs, bindings to reviewed class identities
 and verification of how each mutant failed remain necessary. The
 other roles still require domain-specific content checks.
 
+## Reproduction, replay and CI
+
+A discrepancy has distinct test names and case hashes for the reproduction
+and control. The reviewed scope records the scientific basis, pinned outcome
+and independent expectation for each. The observed characterization must
+match the pin, and the corrected outcome must match the expectation.
+For a bounded exception only the reproduction may differ from its scientific
+expectation and it must do so. For resolution both must agree on the reviewed
+pin. A fix on another branch does not resolve a difference on this pin.
+
+CI must report every required test exactly once with no skips or failures.
+At least two named captures must reproduce the reviewed deterministic
+projection for each selected replay test. Raw hashes may agree or differ.
+The checker cannot establish that two labels actually represent different
+runs. Independent execution records and reviewed comparator rules remain
+necessary.
+
+A separate attack replaced just the inner evidence with each of the other
+eight payloads while preserving the outer role and recalculating all digests.
+The six checked roles rejected 48 substitutions. The remaining 24 passed
+because benchmark, release corpus and stochastic payloads still accepted
+generic evidence. This test goes beyond swapping sealed reports.
+
 ## Before production use
 
 1. Reconcile unresolved inventory entries, compiled-only declarations,

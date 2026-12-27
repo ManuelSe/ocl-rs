@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 572 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 573 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Aromatic traversal](aromatic-smiles.md) | 9 tests, 4,999 NCI records and 1,370 synthetic inputs | Migration of 1,189 initial strings |
+| [Evidence rehearsal](release-checks.md) | Checked discrepancy pairs, repeat captures and complete CI results | Synthetic inputs and review |
 | [Dative stereo](dative-stereo.md) | 6,300 coordination checks and 210 graph and reaction round trips | Parser and writer order |
 | [Matched pair services](mmp-services.md) | 9 tests and 16 JSON round trips per build | Optional fields and locales |
 | [CCD captures](ccd.md) | 6 pairings of 41,857 records and 13 corruptions | Reserved records untouched |
@@ -221,11 +223,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 643 differences across
-572 focused regressions and seventy-one related methods. All 522 distinct paired
+time with proposed expectations. The pin produced 649 differences across
+573 focused regressions and seventy-six related methods. All 523 distinct paired
 controls passed.
 
-The 1894 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1903 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -294,6 +296,7 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1526 / 1661 | 815 / 900 |
@@ -325,7 +328,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
-| IsomericSmilesCreator | 388 / 577 | 369 / 598 |
+| IsomericSmilesCreator | 389 / 577 | 371 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -345,7 +348,7 @@ is made from internal execution.
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
-| SmilesParser | 555 / 820 | 533 / 814 |
+| SmilesParser | 556 / 820 | 537 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |

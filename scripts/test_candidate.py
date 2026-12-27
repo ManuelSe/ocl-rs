@@ -171,6 +171,14 @@ class CandidateComparison(unittest.TestCase):
                 "DativeStereoTest.retainedHydrogen",
                 "DativeStereoTest.donorGeometry",
             }),
+            ("smiles-004", {
+                "AromaticSmilesTest.reportedCycle",
+                "AromaticSmilesTest.alternativeAssignments",
+                "AromaticSmilesTest.reindexing",
+                "AromaticSmilesTest.sixRing",
+                "AromaticSmilesTest.fusedRings",
+                "SmilesAuditTest.aromaticAndSalt",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
