@@ -44,11 +44,11 @@
     },
     "com.actelion.research.calc.SingularValueDecomposition": {
       "BRANCH": [
-        182,
+        189,
         235
       ],
       "LINE": [
-        249,
+        266,
         279
       ],
       "METHOD": [
@@ -226,11 +226,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1446,
+        1448,
         2043
       ],
       "LINE": [
-        1579,
+        1580,
         1911
       ],
       "METHOD": [
@@ -718,11 +718,11 @@
     },
     "com.actelion.research.chem.conf.BondAngleSet": {
       "BRANCH": [
-        127,
+        133,
         211
       ],
       "LINE": [
-        147,
+        152,
         265
       ],
       "METHOD": [
@@ -746,15 +746,15 @@
     },
     "com.actelion.research.chem.conf.BondRotationHelper": {
       "BRANCH": [
-        55,
+        98,
         126
       ],
       "LINE": [
-        118,
+        191,
         206
       ],
       "METHOD": [
-        12,
+        23,
         23
       ]
     },
@@ -816,7 +816,7 @@
     },
     "com.actelion.research.chem.conf.TorsionDB": {
       "BRANCH": [
-        184,
+        189,
         227
       ],
       "LINE": [
@@ -844,30 +844,44 @@
     },
     "com.actelion.research.chem.conf.TorsionDescriptorHelper": {
       "BRANCH": [
-        75,
+        103,
         152
       ],
       "LINE": [
-        129,
+        157,
         192
       ],
       "METHOD": [
-        16,
+        17,
         18
       ]
     },
     "com.actelion.research.chem.conf.TorsionDetail": {
       "BRANCH": [
-        151,
+        155,
         236
       ],
       "LINE": [
-        191,
+        193,
         242
       ],
       "METHOD": [
         14,
         14
+      ]
+    },
+    "com.actelion.research.chem.conf.TorsionPrediction": {
+      "BRANCH": [
+        109,
+        156
+      ],
+      "LINE": [
+        239,
+        239
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.conf.TorsionRelevanceHelper": {
@@ -914,15 +928,15 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerFunctionalGroups": {
       "BRANCH": [
-        15,
+        42,
         52
       ],
       "LINE": [
-        13,
+        54,
         58
       ],
       "METHOD": [
-        6,
+        12,
         13
       ]
     },
@@ -1372,16 +1386,44 @@
     },
     "com.actelion.research.chem.forcefield.mmff.AngleBend": {
       "BRANCH": [
-        20,
+        21,
         22
       ],
       "LINE": [
-        55,
+        57,
         57
       ],
       "METHOD": [
         5,
         5
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.BondStretch": {
+      "BRANCH": [
+        13,
+        14
+      ],
+      "LINE": [
+        37,
+        37
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
+    "com.actelion.research.chem.forcefield.mmff.Csv": {
+      "BRANCH": [
+        14,
+        16
+      ],
+      "LINE": [
+        27,
+        35
+      ],
+      "METHOD": [
+        2,
+        3
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.Electrostatic": {
@@ -1400,11 +1442,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94": {
       "BRANCH": [
-        45,
+        53,
         62
       ],
       "LINE": [
-        88,
+        92,
         93
       ],
       "METHOD": [
@@ -1414,11 +1456,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.MMFFExternalPositionConstraint": {
       "BRANCH": [
-        5,
+        9,
         10
       ],
       "LINE": [
-        32,
+        34,
         35
       ],
       "METHOD": [
@@ -1674,7 +1716,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Angle": {
       "BRANCH": [
-        36,
+        38,
         45
       ],
       "LINE": [
@@ -1688,11 +1730,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        742,
+        760,
         911
       ],
       "LINE": [
-        626,
+        637,
         668
       ],
       "METHOD": [
@@ -1716,11 +1758,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Torsion": {
       "BRANCH": [
-        31,
+        34,
         40
       ],
       "LINE": [
-        35,
+        36,
         37
       ],
       "METHOD": [
@@ -1898,39 +1940,53 @@
     },
     "com.actelion.research.chem.io.pdb.parser.AtomRecord": {
       "LINE": [
-        42,
+        50,
         50
       ],
       "METHOD": [
-        22,
+        26,
         26
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.parser.ModelParser": {
+      "BRANCH": [
+        26,
+        30
+      ],
+      "LINE": [
+        51,
+        52
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.io.pdb.parser.PDBFileEntry": {
       "BRANCH": [
-        3,
+        7,
         18
       ],
       "LINE": [
-        21,
+        205,
         221
       ],
       "METHOD": [
-        10,
+        112,
         112
       ]
     },
     "com.actelion.research.chem.io.pdb.parser.PDBFileParser": {
       "BRANCH": [
-        66,
+        131,
         148
       ],
       "LINE": [
-        118,
+        290,
         301
       ],
       "METHOD": [
-        4,
+        8,
         9
       ]
     },
@@ -2332,6 +2388,34 @@
         12
       ]
     },
+    "com.actelion.research.chem.reaction.ClassificationData": {
+      "BRANCH": [
+        21,
+        22
+      ],
+      "LINE": [
+        116,
+        116
+      ],
+      "METHOD": [
+        30,
+        30
+      ]
+    },
+    "com.actelion.research.chem.reaction.FunctionalGroupClassifier": {
+      "BRANCH": [
+        117,
+        1639
+      ],
+      "LINE": [
+        119,
+        1663
+      ],
+      "METHOD": [
+        13,
+        44
+      ]
+    },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
         148,
@@ -2544,15 +2628,15 @@
     },
     "org.openmolecules.chem.conf.gen.RotatableBond": {
       "BRANCH": [
-        56,
+        78,
         148
       ],
       "LINE": [
-        97,
+        138,
         206
       ],
       "METHOD": [
-        17,
+        21,
         22
       ]
     },

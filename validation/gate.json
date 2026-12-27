@@ -196,7 +196,22 @@
     "tautomer-005",
     "arrayutils-001",
     "arrayutils-002",
-    "arrayutils-003"
+    "arrayutils-003",
+    "pdb-013",
+    "pdb-014",
+    "pdb-015",
+    "pdb-016",
+    "pdb-017",
+    "pdb-018",
+    "rotation-001",
+    "rotation-002",
+    "rotation-003",
+    "rotation-004",
+    "rotation-005",
+    "functional-001",
+    "functional-002",
+    "force-009",
+    "force-010"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

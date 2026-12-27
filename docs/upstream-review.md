@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [193 characterizations](../validation/deviations/open.json) remain
+All [208 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -200,6 +200,21 @@ be reviewed when its result changes.
 | arrayutils-001 | Any two int arrays of the same length are reported as equal by contains. Only the same sequence of integers should match. | [Controls](array-utilities.md) · local review |
 | arrayutils-002 | Shifting a three-element array by -4 throws. Large positive offsets can overflow as well. Shifts differing by a multiple of the array length are equivalent. | [Controls](array-utilities.md) · local review |
 | arrayutils-003 | The maximum of {{-2}, {-3, 7}} is reported as -2. A shorter second row can throw. Include every value. Return zero if no row has any values, consistent with an empty outer array. | [Controls](array-utilities.md) · local review |
+| pdb-013 | The warning replaces the split identifiers. The caveat field remains null, even when a CAVEAT record is present. The split identifiers and the caveat should be available independently. | [Controls](pdb-entry.md) · local review |
+| pdb-014 | One short record and one extended pair are reported as three ordinary references. The extended getter is null. The ordinary getter should contain one row. The extended getter should retain both labelled rows of the pair in input order. | [Controls](pdb-entry.md) · local review |
+| pdb-015 | With a French or German format locale, 03-MAY-23 cannot be parsed and the subsequent identifier is skipped. The English month code should be recognized in all three tested locales. The entry ID should remain 1ABC. | [Controls](pdb-entry.md) · local review |
+| pdb-016 | With two operators, all three lists contain only the row for serial 2. Each list should contain rows for serials 1 and 2 in input order so both operators can be reconstructed. | [Controls](pdb-entry.md) · local review |
+| pdb-017 | getRemarks dereferences a null map. Formatting calls that method. Missing site, name, synonym and formula maps cause the same problem in their convenience getters. Absent sections should behave like empty maps for ID lists and lookups. A valid entry should be printable. | [Controls](pdb-entry.md) · local review |
+| pdb-018 | The reader created by parse(File) remains usable at EOF after a successful call or after a malformed numeric field is rejected. The file overload should release the reader it creates on either exit path. Readers passed directly by a caller should stay open. | [Controls](pdb-entry.md) · local review |
+| rotation-001 | A 90-degree rotation of the larger side moves a separate oxygen atom one coordinate unit along z. A torsion change should affect only the component containing the bond. | [Controls](bond-rotation.md) · local review |
+| rotation-002 | The second neighbour of oxygen is accessed even when hydrogen is implicit. An O–D or C=N bond can also be chosen as the axis. A rotatable terminal bond needs a single bond and a reference atom on each side. | [Controls](bond-rotation.md) · local review |
+| rotation-003 | The terminal reference of hex-3-yne can be atom 3 on the axis through atoms 1 and 4. Atom 5 supplies the outer direction. An axial atom has zero perpendicular projection in the linear limit. | [Controls](bond-rotation.md) · local review |
+| rotation-004 | The octahedral fallback gives 45, 135, 315 and 0 degrees. Four equivalent positions should be separated by quarter turns. Each range should span 15 degrees on either side. | [Controls](bond-rotation.md) · local review |
+| rotation-005 | Seven atoms on the rotating side are counted against four non-hydrogen atoms for the whole molecule. The score for equal halves should remain 1.0 regardless of ordinary hydrogen representation. | [Controls](bond-rotation.md) · local review |
+| functional-001 | 128 occurrences give −128, and 256 give zero, which can be reported as a failed descriptor. The reported count should be the number of occurrences. | [Controls](functional-hierarchy.md) · local review |
+| functional-002 | Methanol is labelled as a carbonyl fragment and its group is treated as unrelated to the ethanol group. The dictionary gives CH3-OH and a first shared parent at level one. Similarity must be symmetric. | [Controls](functional-hierarchy.md) · local review |
+| force-009 | The same 90° water geometry gives 3.66105 or 120.83546 kcal/mol. A carbon with implicit hydrogens can also bypass validation. Each ordering should give 3.66105 kcal/mol, with fixed indices and returned coordinates in caller order. | [Controls](mmff-inputs.md) · local review |
+| force-010 | An angle, two stretches and the coupling are numbered 1, 2, 2, 3. Each row in the report gets a consecutive number, including zero energies. | [Controls](mmff-detail-rows.md) · local review |
 
 ## Documentation only
 
@@ -712,3 +727,14 @@ tracking was compared over 640 masked copies. See the [enumeration limits](tauto
 and [array contracts](array-utilities.md) for boundary conditions.
 Cumulative JAR SHA-256 `f9a2f7aac9e36f92ba9c4fa2427e9f18a9ea6a56a9321d90c73bdd106c622ef1`
 passed 784 portable methods.
+
+### PDB entries, functional groups, rotation and force fields
+
+All fifteen changes were tested separately against the snapshot. Together
+with the preceding proposals, JAR SHA-256
+`51feaa81f82a629d2fa3b17e891e4f31d2a7839a8f7ae1638683e8486306ab18`
+passed 832 portable checks. The [MMFF input](mmff-inputs.md) comparison
+found 672 incorrect methanol energies in 720 orderings before correction
+and none afterwards. The [functional group](functional-hierarchy.md)
+comparison checks optimal assignments separately from dictionary lookup.
+These experiments leave compatibility and scientific review open.

@@ -1906,3 +1906,58 @@
 
    @Test
    void membership() {
+--- a/PdbEntryTest.java
++++ b/PdbEntryTest.java
+@@ -16,7 +16,7 @@
+
+ class PdbEntryTest {
+   @TempDir Path dir;
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String ATOM =
+       "HETATM    1 NI    NI A   1       0.000   0.000   0.000  1.00 15.00          NI  ";
+   private static final String HEADER =
+--- a/BondRotationTest.java
++++ b/BondRotationTest.java
+@@ -10,7 +10,7 @@
+
+ @Isolated // The fragment constructor consults the shared TorsionDB.
+ class BondRotationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-12;
+
+   private static StereoMolecule read(String s) {
+--- a/FunctionalHierarchyTest.java
++++ b/FunctionalHierarchyTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FunctionalHierarchyTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final DescriptorHandlerFunctionalGroups HANDLER = new DescriptorHandlerFunctionalGroups();
+
+   private static StereoMolecule alcohols(int n) {
+--- a/MmffInputOrderTest.java
++++ b/MmffInputOrderTest.java
+@@ -11,7 +11,7 @@
+
+ class MmffInputOrderTest {
+   // force-009
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<String> VARIANTS = List.of(MMFF94, MMFF94S, MMFF94SPLUS);
+
+   @BeforeAll
+--- a/MmffDetailNumberTest.java
++++ b/MmffDetailNumberTest.java
+@@ -10,7 +10,7 @@
+
+ class MmffDetailNumberTest {
+   // force-010
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ForceFieldMMFF94 water(String name, double x) throws Exception {
+     initialize(name);

@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 193 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 208 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [PDB entries](pdb-entry.md) | 112 entry and 26 atom record methods | pdb-013…018, metadata and atom state |
+| [Functional groups](functional-hierarchy.md) | 39,609 oracle scores and 523,776 unordered pairs | functional-001…002, historical similarity changes |
+| [Bond rotation](bond-rotation.md) | 960 shuffled rotations and 25 relevance comparisons | rotation-001…005, reference choice |
+| [MMFF inputs](mmff-inputs.md) and [energy rows](mmff-detail-rows.md) | 46,405 table values, 675 geometries, 720 methanol orders | force-009…010, caller order |
 | [PDB assembly](pdb-assembly.md) | 14 methods with metal, water and covalent controls | pdb-006…012, heuristic charge model |
 | [Hydrogen copy maps](graph-hydrogen-maps.md) | 640 comparisons of masked outputs | graphedit-005, helper ordering |
 | [Tautomer state](tautomer-state.md) | 73,792 capped searches and generic reuse | tautomer-004 and tautomer-005, global settings |
@@ -121,11 +125,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 206 differences across
-193 focused regressions and thirteen related methods. All 185 distinct paired
+time with proposed expectations. The pin produced 221 differences across
+208 focused regressions and thirteen related methods. All 199 distinct paired
 controls passed.
 
-The 785 JUnit methods include eight Bootstrap tests. Additional shared data
+The 833 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -144,32 +148,32 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 205 groups with at least one measured entry. In 49 groups every public
+The [component analysis](scope.md#dependency-group-review) found 208 groups with at least one measured entry. In 55 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-19 groups.
+20 groups.
 
-Angle, ArrayUtils, CanonizerBaseValue, Coordinates, DescriptorEncoder,
-DoubleVec, IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
-LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
-PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
-SortedStringList, StructureInfo and VDWRadii.
+Angle, ArrayUtils, CanonizerBaseValue, ClassificationData, Coordinates,
+DescriptorEncoder, DoubleVec, IntArrayComparator, IsotopeHelper,
+LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
+ParameterizedStringList, PeriodicTable, ReactionSearchSpecification,
+SortedList, SortedPair, SortedStringList, StructureInfo and VDWRadii.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1876 of 13,582 public
-declarations, leaving 11,706 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2093 of 13,582 public
+declarations, leaving 11,489 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 159
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 164
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,642 were entered](../reports/reach.json)
-(25.7%), 1876 were explicitly called (18.3%) and 1850 were both entered and explicitly called. 26 targets without a measured entry
+Of 10,268 public methods and constructors, [2,814 were entered](../reports/reach.json)
+(27.4%), 2093 were explicitly called (20.4%) and 2058 were both entered and explicitly called. 35 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -178,7 +182,7 @@ is made from internal execution.
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 152 / 1661 | 77 / 900 |
-| SingularValueDecomposition | 249 / 279 | 182 / 235 |
+| SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
 | AbstractDepictor | 769 / 1551 | 437 / 1086 |
@@ -191,7 +195,7 @@ is made from internal execution.
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1579 / 1911 | 1446 / 2043 |
+| ExtendedMolecule | 1580 / 1911 | 1448 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 702 / 1231 | 495 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
@@ -227,21 +231,22 @@ is made from internal execution.
 | Transformation | 12 / 15 | 12 / 12 |
 | TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
-| BondAngleSet | 147 / 265 | 127 / 211 |
+| BondAngleSet | 152 / 265 | 133 / 211 |
 | BondLengthSet | 127 / 131 | 89 / 94 |
-| BondRotationHelper | 118 / 206 | 55 / 126 |
+| BondRotationHelper | 191 / 206 | 98 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 62 / 89 | 33 / 48 |
 | HydrogenAssembler | 235 / 255 | 166 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| TorsionDB | 241 / 271 | 184 / 227 |
+| TorsionDB | 241 / 271 | 189 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |
-| TorsionDescriptorHelper | 129 / 192 | 75 / 152 |
-| TorsionDetail | 191 / 242 | 151 / 236 |
+| TorsionDescriptorHelper | 157 / 192 | 103 / 152 |
+| TorsionDetail | 193 / 242 | 155 / 236 |
+| TorsionPrediction | 239 / 239 | 109 / 156 |
 | TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
-| DescriptorHandlerFunctionalGroups | 13 / 58 | 15 / 52 |
+| DescriptorHandlerFunctionalGroups | 54 / 58 | 42 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
 | DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 15 / 20 |
@@ -274,10 +279,12 @@ is made from internal execution.
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
 | AbstractForceField | 202 / 210 | 99 / 111 |
-| AngleBend | 55 / 57 | 20 / 22 |
+| AngleBend | 57 / 57 | 21 / 22 |
+| BondStretch | 37 / 37 | 13 / 14 |
+| Csv | 27 / 35 | 14 / 16 |
 | Electrostatic | 46 / 47 | 33 / 36 |
-| ForceFieldMMFF94 | 88 / 93 | 45 / 62 |
-| MMFFExternalPositionConstraint | 32 / 35 | 5 / 10 |
+| ForceFieldMMFF94 | 92 / 93 | 53 / 62 |
+| MMFFExternalPositionConstraint | 34 / 35 | 9 / 10 |
 | MMFFPositionConstraint | 46 / 48 | 18 / 22 |
 | OutOfPlane | 72 / 72 | 65 / 66 |
 | PeriodicTable | 25 / 25 | 36 / 36 |
@@ -297,10 +304,10 @@ is made from internal execution.
 | HerschbachLaurie | 6 / 6 | 0 / 0 |
 | Torsion | 120 / 139 | 102 / 175 |
 | VanDerWaals | 19 / 19 | 0 / 0 |
-| Angle | 39 / 40 | 36 / 45 |
-| Atom | 626 / 668 | 742 / 911 |
+| Angle | 39 / 40 | 38 / 45 |
+| Atom | 637 / 668 | 760 / 911 |
 | Charge | 132 / 134 | 109 / 121 |
-| Torsion | 35 / 37 | 31 / 40 |
+| Torsion | 36 / 37 | 34 / 40 |
 | InteractionAtomTypeCalculator | 69 / 175 | 53 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
@@ -313,9 +320,10 @@ is made from internal execution.
 | RXNFileV3Creator | 42 / 46 | 13 / 18 |
 | SDFileParser | 163 / 179 | 87 / 106 |
 | AminoAcids | 45 / 64 | 23 / 36 |
-| AtomRecord | 42 / 50 | 0 / 0 |
-| PDBFileEntry | 21 / 221 | 3 / 18 |
-| PDBFileParser | 118 / 301 | 66 / 148 |
+| AtomRecord | 50 / 50 | 0 / 0 |
+| ModelParser | 51 / 52 | 26 / 30 |
+| PDBFileEntry | 205 / 221 | 7 / 18 |
+| PDBFileParser | 290 / 301 | 131 / 148 |
 | ProteinSynthesizer | 35 / 35 | 26 / 28 |
 | Residue | 68 / 71 | 24 / 24 |
 | StructureAssembler | 307 / 318 | 229 / 266 |
@@ -345,6 +353,8 @@ is made from internal execution.
 | PropertyCalculator | 19 / 26 | 14 / 14 |
 | SolubilityPredictor | 16 / 40 | 6 / 18 |
 | TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
+| ClassificationData | 116 / 116 | 21 / 22 |
+| FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
 | Reaction | 217 / 357 | 148 / 296 |
 | ReactionEncoder | 308 / 410 | 222 / 358 |
 | ReactionSearch | 39 / 178 | 16 / 110 |
@@ -360,7 +370,7 @@ is made from internal execution.
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntVec | 90 / 754 | 26 / 257 |
 | ConformerGenerator | 330 / 441 | 216 / 297 |
-| RotatableBond | 97 / 206 | 56 / 148 |
+| RotatableBond | 138 / 206 | 78 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace

@@ -36,7 +36,6 @@ def execute(library):
             copyfile(pilot / "src/test/java" / name, tmp / name)
         run("git", "apply", "--no-index", patch.resolve(), cwd=tmp)
         selected, result = tmp / "selected", tmp / "result"
-        selected.write_text("\n".join(sorted(names)) + "\n")
         deps = (pilot / "target/cp").read_text().strip().split(os.pathsep)
         require(Path(deps[0]).resolve() == jar.resolve(), "unexpected classpath")
         cp = os.pathsep.join(
@@ -52,8 +51,28 @@ def execute(library):
             "javac", "-proc:none", "-cp", cp, "-d", tmp,
             folder / "Challenge.java", *(tmp / f for f in files), timeout=60,
         )
-        run("java", "-ea", "-cp", cp, "Challenge", selected, result, cwd=pilot, timeout=120)
-        return read(result)
+        # NegativeReceptorImage catches bounds exceptions inside its ray loop.
+        # Keep the normal JVM optimization for this workload in its own process.
+        # In the other tests a full exception trace identifies the failure site.
+        rays = {
+            name for name in names
+            if name.startswith("DockingEngineTest.") or name == "ShapeTest.carbonCageVersusRemoteCage"
+        }
+        outcomes = {}
+        for group, flags in ((names - rays, ["-XX:-OmitStackTraceInFastThrow"]), (rays, [])):
+            if not group:
+                continue
+            selected.write_text("\n".join(sorted(group)) + "\n")
+            result.unlink(missing_ok=True)
+            run(
+                "java", "-ea", *flags, "-cp", cp,
+                "Challenge", selected, result, cwd=pilot, timeout=120,
+            )
+            batch = read(result)
+            require(batch.keys() == group, "incomplete comparison batch")
+            outcomes.update(batch)
+        require(outcomes.keys() == names, "incomplete comparison")
+        return dict(sorted(outcomes.items()))
 
 
 def validate(outcomes):

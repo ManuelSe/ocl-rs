@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [193 pinned findings](upstream-review.md),
+the domain matrix. Review the [208 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -245,7 +245,17 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   portable methods passed together on the proposed fixes. Thirteen drafts
   are pending review. Metal collision checks cover Java charge heuristics
   only. The all-empty nested array policy also needs review.
-- 785 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- Hosted runs [52098950488](https://github.com/ManuelSe/ocl-rs/actions/runs/52098950488)
+  and [52099685134](https://github.com/ManuelSe/ocl-rs/actions/runs/52099685134)
+  matched local results for 0c022da and 790a69d, including order,
+  dispatch and corpus checks.
+- The next 48 tests cover [PDB metadata](pdb-entry.md), [functional group
+  similarity](functional-hierarchy.md), [rotations](bond-rotation.md) and
+  [MMFF input order](mmff-inputs.md). Fifteen more drafts await review.
+  The release and snapshot each produced 122 required failures. The
+  cumulative candidate passed all 832 portable checks. Review the effect
+  on similarity scores and atom index handling before approval.
+- 833 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. Seventy-six [targeted](mutations.md)
   mutants were caught.
@@ -264,7 +274,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 193 discrepancies remain pending disposition on the unchanged pin.
+  All 208 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -350,9 +360,9 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 1876 explicit public targets, 2,642 measured method or constructor entries,
-  159 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 271 inputs and the resource digest. Verify rejects 17 damaged
+- 2093 explicit public targets, 2,814 measured method or constructor entries,
+  164 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 279 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -1948,5 +1948,155 @@
     "evidence": "docs/array-utilities.md",
     "observed": "The maximum of {{-2}, {-3, 7}} is reported as -2. A shorter second row can throw.",
     "expected": "Include every value. Return zero if no row has any values, consistent with an empty outer array."
+  },
+  {
+    "id": "pdb-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.caveat",
+    "control": "PdbEntryTest.splitControls",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "The warning replaces the split identifiers. The caveat field remains null, even when a CAVEAT record is present.",
+    "expected": "The split identifiers and the caveat should be available independently."
+  },
+  {
+    "id": "pdb-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.extendedReferences",
+    "control": "PdbEntryTest.referenceControls",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "One short record and one extended pair are reported as three ordinary references. The extended getter is null.",
+    "expected": "The ordinary getter should contain one row. The extended getter should retain both labelled rows of the pair in input order."
+  },
+  {
+    "id": "pdb-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.localizedHeader",
+    "control": "PdbEntryTest.headerControls",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "With a French or German format locale, 03-MAY-23 cannot be parsed and the subsequent identifier is skipped.",
+    "expected": "The English month code should be recognized in all three tested locales. The entry ID should remain 1ABC."
+  },
+  {
+    "id": "pdb-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.matrixTriplets",
+    "control": "PdbEntryTest.matrixControls",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "With two operators, all three lists contain only the row for serial 2.",
+    "expected": "Each list should contain rows for serials 1 and 2 in input order so both operators can be reconstructed."
+  },
+  {
+    "id": "pdb-017",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.absentMaps",
+    "control": "PdbEntryTest.populatedMaps",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "getRemarks dereferences a null map. Formatting calls that method. Missing site, name, synonym and formula maps cause the same problem in their convenience getters.",
+    "expected": "Absent sections should behave like empty maps for ID lists and lookups. A valid entry should be printable."
+  },
+  {
+    "id": "pdb-018",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbEntryTest.ownedStreams",
+    "control": "PdbEntryTest.suppliedReader",
+    "evidence": "docs/pdb-entry.md",
+    "observed": "The reader created by parse(File) remains usable at EOF after a successful call or after a malformed numeric field is rejected.",
+    "expected": "The file overload should release the reader it creates on either exit path. Readers passed directly by a caller should stay open."
+  },
+  {
+    "id": "rotation-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondRotationTest.spectators",
+    "control": "BondRotationTest.kinematics",
+    "evidence": "docs/bond-rotation.md",
+    "observed": "A 90-degree rotation of the larger side moves a separate oxygen atom one coordinate unit along z.",
+    "expected": "A torsion change should affect only the component containing the bond."
+  },
+  {
+    "id": "rotation-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondRotationTest.terminalSelection",
+    "control": "BondRotationTest.terminalHydrogens",
+    "evidence": "docs/bond-rotation.md",
+    "observed": "The second neighbour of oxygen is accessed even when hydrogen is implicit. An O–D or C=N bond can also be chosen as the axis.",
+    "expected": "A rotatable terminal bond needs a single bond and a reference atom on each side."
+  },
+  {
+    "id": "rotation-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondRotationTest.extendedReference",
+    "control": "BondRotationTest.normalTorsions",
+    "evidence": "docs/bond-rotation.md",
+    "observed": "The terminal reference of hex-3-yne can be atom 3 on the axis through atoms 1 and 4.",
+    "expected": "Atom 5 supplies the outer direction. An axial atom has zero perpendicular projection in the linear limit."
+  },
+  {
+    "id": "rotation-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondRotationTest.octahedral",
+    "control": "BondRotationTest.predictions",
+    "evidence": "docs/bond-rotation.md",
+    "observed": "The octahedral fallback gives 45, 135, 315 and 0 degrees.",
+    "expected": "Four equivalent positions should be separated by quarter turns. Each range should span 15 degrees on either side."
+  },
+  {
+    "id": "rotation-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondRotationTest.relevance",
+    "control": "BondRotationTest.normalTorsions",
+    "evidence": "docs/bond-rotation.md",
+    "observed": "Seven atoms on the rotating side are counted against four non-hydrogen atoms for the whole molecule.",
+    "expected": "The score for equal halves should remain 1.0 regardless of ordinary hydrogen representation."
+  },
+  {
+    "id": "functional-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FunctionalHierarchyTest.manyOccurrences",
+    "control": "FunctionalHierarchyTest.smallCounts",
+    "evidence": "docs/functional-hierarchy.md",
+    "observed": "128 occurrences give −128, and 256 give zero, which can be reported as a failed descriptor.",
+    "expected": "The reported count should be the number of occurrences."
+  },
+  {
+    "id": "functional-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FunctionalHierarchyTest.dictionaryAndScores",
+    "control": "FunctionalHierarchyTest.fragments",
+    "evidence": "docs/functional-hierarchy.md",
+    "observed": "Methanol is labelled as a carbonyl fragment and its group is treated as unrelated to the ethanol group.",
+    "expected": "The dictionary gives CH3-OH and a first shared parent at level one. Similarity must be symmetric."
+  },
+  {
+    "id": "force-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffInputOrderTest.freshMolecules",
+    "control": "MmffInputOrderTest.preparedWater",
+    "evidence": "docs/mmff-inputs.md",
+    "observed": "The same 90° water geometry gives 3.66105 or 120.83546 kcal/mol. A carbon with implicit hydrogens can also bypass validation.",
+    "expected": "Each ordering should give 3.66105 kcal/mol, with fixed indices and returned coordinates in caller order."
+  },
+  {
+    "id": "force-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffDetailNumberTest.zeroRows",
+    "control": "MmffDetailNumberTest.nonzeroAndFiltered",
+    "evidence": "docs/mmff-detail-rows.md",
+    "observed": "An angle, two stretches and the coupling are numbered 1, 2, 2, 3.",
+    "expected": "Each row in the report gets a consecutive number, including zero energies."
   }
 ]

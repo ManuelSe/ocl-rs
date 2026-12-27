@@ -744,3 +744,17 @@ only on an actual truncation. Avoid leaking process-wide test settings.
 Reflective calls to the nonpublic BondOrders class stay separate from
 direct public call coverage. No claim of uniform random shuffling or a
 rectangular input precondition is inferred from ArrayUtils.
+
+### 2026-12-27 · Index order and exception evidence
+
+Keep caller indices explicit through MMFF preparation. Test coordinate and
+fixed-atom mappings across permutations, in addition to total energy.
+Separate functional group identity, occurrence counts and assignment scores.
+A hierarchy change can affect stored thresholds even if symmetry improves.
+
+HotSpot omitted the stack of a frequently thrown exception in the formic acid
+probe. The correction replay now preserves full traces for that batch. With
+full traces globally enabled, the bounds checks caught in the receptor ray
+loop exceeded the process limit. Run those docking and cage methods in a
+second JVM with normal exception optimization. Require exact test membership
+per batch and overall, retaining the existing site checks and timeouts.

@@ -115,3 +115,6 @@ A scratch build reversed the radial derivative, replaced the CSV
 character field by X and suppressed torsion type 40. The two stretch
 checks, full table comparison and oriented path test rejected the
 changes. These are additional local challenges.
+
+The permutation evidence concerns complete molecular graphs. Query fragments
+that lose explicit atoms during helper construction are outside this check.
