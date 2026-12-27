@@ -119,7 +119,15 @@
     "enumeration-001",
     "enumeration-002",
     "enumeration-003",
-    "force-007"
+    "force-007",
+    "endian-001",
+    "endian-002",
+    "doublevec-001",
+    "doublevec-002",
+    "doublevec-003",
+    "angle-001",
+    "angle-002",
+    "angle-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

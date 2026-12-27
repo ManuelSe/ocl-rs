@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [116 characterizations](../validation/deviations/open.json) remain
+All [124 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -123,6 +123,14 @@ be reviewed when its result changes.
 | enumeration-002 | At 31 independent choices a negative count is returned. At 32 the reported count is 1. A count larger than the signed int return type can hold must be reported as unrepresentable. | [Controls](stereo-enumeration.md) · local review |
 | enumeration-003 | isCorrectStereoIsomer accepts the opposite tetrahedral, alkene or biaryl configuration at an already assigned site. Only the original configuration should be accepted at a fixed site, including in the presence of other varying sites. | [Controls](stereo-enumeration.md) · local review |
 | force-007 | Chlorine at its equilibrium distance of 2.02 Å has zero energy and gradient. minimise() returns 2. Return 0 and leave both atoms in place. A shorter or longer bond would increase the energy. | [Controls](mmff-initial-minimum.md) · local review |
+| endian-001 | A negative length is reported on standard error. The call returns normally with the buffer unchanged. The DataInput contract requires an IndexOutOfBoundsException for a negative length. | [Controls](little-endian-streams.md) · local review |
+| endian-002 | For A, CR, B, C the line is A, the bulk read returns C and the next typed read returns B. B should be returned first. A lone carriage return terminates the line without consuming the next record. | [Controls](little-endian-streams.md) · local review |
+| doublevec-001 | An ArrayIndexOutOfBoundsException is printed when a partial block is read. A short second vector also produces a partial sum. Equal lengths should be handled quietly. An attempt to read beyond a shorter second vector should propagate the declared exception. | [Controls](doublevec.md) · local review |
+| doublevec-002 | An old self-product is used after a write. Vectors without a stored product yield NaN even for identical nonzero inputs. The inverse metric and the direct distance should agree for current entries, including changes made through an exposed array. | [Controls](doublevec.md) · local review |
+| doublevec-003 | A common prefix is treated as a tie in one direction. A NaN is treated as tied with every finite value. A proper prefix sorts before a longer vector. Tied vectors must compare the same way against a third vector. | [Controls](doublevec.md) · local review |
+| angle-001 | Neither direction is recognized across the wrap boundary. 170° is smaller than −170° along the shorter arc. The reverse comparison should agree. | [Controls](util-angle.md) · local review |
+| angle-002 | The primitive overload returns 2π for 4π minus 0. The object overload returns 0. Both representations denote the same direction and should give zero. | [Controls](util-angle.md) · local review |
+| angle-003 | Construction from 2⁶⁰ radians never progresses. At 128 turns a small residual is already visible. Normalize a finite input to [−π, π) in bounded time using the existing double-precision period. | [Controls](util-angle.md) · local review |
 
 ## Documentation only
 
@@ -554,3 +562,14 @@ build passed all 549 portable checks with JAR SHA-256
 `cc0862ca4508d4027c8d49dfbf03d6da0b6c98ad6398b8761888abeb43c9b7b5`.
 The unchanged comparison builds both reproduced 30 failures at the
 specified sites for 26 issues. No approval is inferred from these results.
+
+## December 27 stream and numerical support
+
+Eight further proposals were staged for local review. The two stream,
+three vector and three angle examples were replayed on the pin, 2026.12.2,
+4a80692d, the individual patches and a combined build. The normalization
+probe used a two-second external timeout. The vector tail comparison
+included standard error. The combined JAR with SHA-256
+`695aa3b69a957a4239e132535990d9ac532429561b73abbaea5a746ebcb9a4ed`
+passed 578 portable checks. Both unchanged comparison builds reproduced
+the 38 required failures at their specified sites for 34 findings.

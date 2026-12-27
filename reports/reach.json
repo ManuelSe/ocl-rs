@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 22,
-      "entered": 63,
-      "explicit": 22,
+      "both": 135,
+      "entered": 171,
+      "explicit": 135,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 1357,
-    "entered": 2272,
-    "explicit": 1379,
+    "both": 1470,
+    "entered": 2380,
+    "explicit": 1492,
     "public": 10268
   }
 }

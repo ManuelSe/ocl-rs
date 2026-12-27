@@ -1503,3 +1503,58 @@
 
    @BeforeAll
    static void setup() {
+--- a/LittleEndianStreamTest.java
++++ b/LittleEndianStreamTest.java
+@@ -12,7 +12,7 @@
+
+ @SuppressWarnings("deprecation")
+ class LittleEndianStreamTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static byte[] hex(String bytes) {
+     return HexFormat.of().parseHex(bytes.replace(" ", ""));
+--- a/DoubleVecTest.java
++++ b/DoubleVecTest.java
+@@ -12,7 +12,7 @@
+
+ @Isolated // One test temporarily redirects stderr to check an upstream diagnostic.
+ class DoubleVecTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static DoubleVec v(double... data) {
+     return new DoubleVec(data, true);
+--- a/AngleOrderingTest.java
++++ b/AngleOrderingTest.java
+@@ -5,7 +5,7 @@
+
+ class AngleOrderingTest {
+   // angle-001. A crossing currently makes both directions false.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void directions(int a, int b, boolean greater, boolean smaller) {
+     var x = new Angle(Math.toRadians(a));
+--- a/AngleDifferenceTest.java
++++ b/AngleDifferenceTest.java
+@@ -6,7 +6,7 @@
+
+ class AngleDifferenceTest {
+   // angle-002. Raw inputs currently receive at most one turn of correction.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double TURN = 2 * Math.PI;
+   private static final BigDecimal HALF = new BigDecimal(Math.PI);
+
+--- a/AngleNormalizationTest.java
++++ b/AngleNormalizationTest.java
+@@ -5,7 +5,7 @@
+
+ class AngleNormalizationTest {
+   // angle-003. Pin accumulates error with repeated whole-turn subtraction.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double TURN = 2 * Math.PI;
+
+   @Test

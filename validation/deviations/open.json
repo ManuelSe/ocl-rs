@@ -1178,5 +1178,85 @@
     "evidence": "docs/mmff-initial-minimum.md",
     "observed": "Chlorine at its equilibrium distance of 2.02 Å has zero energy and gradient. minimise() returns 2.",
     "expected": "Return 0 and leave both atoms in place. A shorter or longer bond would increase the energy."
+  },
+  {
+    "id": "endian-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LittleEndianStreamTest.negativeLength",
+    "control": "LittleEndianStreamTest.sliceBoundaries",
+    "evidence": "docs/little-endian-streams.md",
+    "observed": "A negative length is reported on standard error. The call returns normally with the buffer unchanged.",
+    "expected": "The DataInput contract requires an IndexOutOfBoundsException for a negative length."
+  },
+  {
+    "id": "endian-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LittleEndianStreamTest.afterCarriageReturn",
+    "control": "LittleEndianStreamTest.lineTerminators",
+    "evidence": "docs/little-endian-streams.md",
+    "observed": "For A, CR, B, C the line is A, the bulk read returns C and the next typed read returns B.",
+    "expected": "B should be returned first. A lone carriage return terminates the line without consuming the next record."
+  },
+  {
+    "id": "doublevec-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleVecTest.fastTail",
+    "control": "DoubleVecTest.subsets",
+    "evidence": "docs/doublevec.md",
+    "observed": "An ArrayIndexOutOfBoundsException is printed when a partial block is read. A short second vector also produces a partial sum.",
+    "expected": "Equal lengths should be handled quietly. An attempt to read beyond a shorter second vector should propagate the declared exception."
+  },
+  {
+    "id": "doublevec-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleVecTest.cachedMutation",
+    "control": "DoubleVecTest.subsets",
+    "evidence": "docs/doublevec.md",
+    "observed": "An old self-product is used after a write. Vectors without a stored product yield NaN even for identical nonzero inputs.",
+    "expected": "The inverse metric and the direct distance should agree for current entries, including changes made through an exposed array."
+  },
+  {
+    "id": "doublevec-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleVecTest.ordering",
+    "control": "DoubleVecTest.subsets",
+    "evidence": "docs/doublevec.md",
+    "observed": "A common prefix is treated as a tie in one direction. A NaN is treated as tied with every finite value.",
+    "expected": "A proper prefix sorts before a longer vector. Tied vectors must compare the same way against a third vector."
+  },
+  {
+    "id": "angle-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AngleOrderingTest.acrossBoundary",
+    "control": "AngleOrderingTest.ordinaryAndTies",
+    "evidence": "docs/util-angle.md",
+    "observed": "Neither direction is recognized across the wrap boundary.",
+    "expected": "170° is smaller than −170° along the shorter arc. The reverse comparison should agree."
+  },
+  {
+    "id": "angle-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AngleDifferenceTest.unwrappedArguments",
+    "control": "AngleDifferenceTest.normalizedPairs",
+    "evidence": "docs/util-angle.md",
+    "observed": "The primitive overload returns 2π for 4π minus 0. The object overload returns 0.",
+    "expected": "Both representations denote the same direction and should give zero."
+  },
+  {
+    "id": "angle-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AngleNormalizationTest.manyTurns",
+    "control": "AngleNormalizationTest.ordinaryOperations",
+    "evidence": "docs/util-angle.md",
+    "observed": "Construction from 2⁶⁰ radians never progresses. At 128 turns a small residual is already visible.",
+    "expected": "Normalize a finite input to [−π, π) in bounded time using the existing double-precision period."
   }
 ]

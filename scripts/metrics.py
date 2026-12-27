@@ -272,6 +272,10 @@ read_scope.update(
         "com.actelion.research.calc.CorrelationCalculator",
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.util.Angle",
+        "com.actelion.research.util.DoubleVec",
+        "com.actelion.research.util.LittleEndianDataInputStream",
+        "com.actelion.research.util.LittleEndianDataOutputStream",
         "com.actelion.research.chem.StructureSearch",
         "com.actelion.research.chem.StructureSearchSpecification",
         "com.actelion.research.chem.reaction.ReactionSearch",
@@ -452,8 +456,16 @@ def check_tests(cases):
             "enumeration-002",
             "enumeration-003",
             "force-007",
+            "endian-001",
+            "endian-002",
+            "doublevec-001",
+            "doublevec-002",
+            "doublevec-003",
+            "angle-001",
+            "angle-002",
+            "angle-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 116,
+        and len(deviations) == len(gate["unresolved"]) == 124,
         "review discrepancy registry",
     )
     for d in deviations:

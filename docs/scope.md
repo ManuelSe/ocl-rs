@@ -65,7 +65,7 @@ field-only groups.
 | Reactions | 292 | 59 | 73 | 59 | 735 / 8,574 | 495 / 6,922 |
 | Search | 402 | 50 | 67 | 50 | 1,154 / 5,840 | 783 / 3,244 |
 | Shape | 425 | 79 | 213 | 72 | 1,851 / 3,389 | 606 / 1,133 |
-| Support | 1,222 | 73 | 126 | 73 | 972 / 10,015 | 355 / 4,396 |
+| Support | 1,222 | 186 | 234 | 186 | 1,375 / 10,015 | 499 / 4,396 |
 
 Two earlier coverage runs differed by two mechanics lines and two
 branches. Public entries and assertions

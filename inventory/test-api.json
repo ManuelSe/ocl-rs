@@ -127,6 +127,59 @@
     "com.actelion.research.chem.conf.Conformer#getCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
     "org.openmolecules.chem.conf.gen.ConformerGenerator#addHydrogenAtoms(Lcom/actelion/research/chem/StereoMolecule;)V"
   ],
+  "AngleDifferenceTest.normalizedPairs": [
+    "com.actelion.research.util.Angle#<init>()V",
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#difference(DD)D",
+    "com.actelion.research.util.Angle#difference(Lcom/actelion/research/util/Angle;Lcom/actelion/research/util/Angle;)D",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#mean(Lcom/actelion/research/util/Angle;Lcom/actelion/research/util/Angle;)D"
+  ],
+  "AngleDifferenceTest.unwrappedArguments": [
+    "com.actelion.research.util.Angle#difference(DD)D"
+  ],
+  "AngleNormalizationTest.manyTurns": [
+    "com.actelion.research.util.Angle#<init>()V",
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#add(D)V",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#setValue(D)V",
+    "com.actelion.research.util.Angle#subtract(D)V"
+  ],
+  "AngleNormalizationTest.ordinaryOperations": [
+    "com.actelion.research.util.Angle#<init>()V",
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#<init>(Lcom/actelion/research/util/Angle;)V",
+    "com.actelion.research.util.Angle#add(Lcom/actelion/research/util/Angle;)V",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#normalize()V",
+    "com.actelion.research.util.Angle#subtract(Lcom/actelion/research/util/Angle;)V",
+    "com.actelion.research.util.Angle#toDegrees()D",
+    "com.actelion.research.util.Angle#toString()Ljava/lang/String;"
+  ],
+  "AngleNormalizationTest.trigonometry": [
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#arccos(D)Lcom/actelion/research/util/Angle;",
+    "com.actelion.research.util.Angle#arcsin(D)Lcom/actelion/research/util/Angle;",
+    "com.actelion.research.util.Angle#arctan(DD)Lcom/actelion/research/util/Angle;",
+    "com.actelion.research.util.Angle#cos()D",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#sin()D",
+    "com.actelion.research.util.Angle#tan()D"
+  ],
+  "AngleOrderingTest.acrossBoundary": [
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#isGreaterThan(Lcom/actelion/research/util/Angle;)Z",
+    "com.actelion.research.util.Angle#isSmallerThan(Lcom/actelion/research/util/Angle;)Z"
+  ],
+  "AngleOrderingTest.ordinaryAndTies": [
+    "com.actelion.research.util.Angle#<init>()V",
+    "com.actelion.research.util.Angle#<init>(D)V",
+    "com.actelion.research.util.Angle#getValue()D",
+    "com.actelion.research.util.Angle#isGreaterThan(Lcom/actelion/research/util/Angle;)Z",
+    "com.actelion.research.util.Angle#isSmallerThan(Lcom/actelion/research/util/Angle;)Z"
+  ],
   "AssignmentPanelTest.augmentingPath": [
     "com.actelion.research.chem.descriptor.pharmacophoretree.HungarianAlgorithm#clearCovers([I[I)V",
     "com.actelion.research.chem.descriptor.pharmacophoretree.HungarianAlgorithm#convertPath([[I[[II)V",
@@ -2006,6 +2059,128 @@
     "com.actelion.research.util.datamodel.DoubleArray#toString()Ljava/lang/String;",
     "com.actelion.research.util.datamodel.DoubleArray#toString(II)Ljava/lang/String;"
   ],
+  "DoubleVecTest.arithmetic": [
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#add(Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#cubicDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#devide(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#distance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;I)D",
+    "com.actelion.research.util.DoubleVec#euclideanDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#euclideanDistance([D[D)D",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#getCosine(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getManhattanBlockDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getNorm()D",
+    "com.actelion.research.util.DoubleVec#getTanimotoSimilarity(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#minus(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#mult(D)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#mult(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#multEl(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#norm2One()V",
+    "com.actelion.research.util.DoubleVec#plus(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#sub(Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;"
+  ],
+  "DoubleVecTest.boundsAndFormatting": [
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#addNoise(DDD)V",
+    "com.actelion.research.util.DoubleVec#addRNDvalue(D)V",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#get(I)D",
+    "com.actelion.research.util.DoubleVec#initRND([[D)V",
+    "com.actelion.research.util.DoubleVec#set([I)V",
+    "com.actelion.research.util.DoubleVec#setRNDvalue(D)V",
+    "com.actelion.research.util.DoubleVec#toString()Ljava/lang/String;",
+    "com.actelion.research.util.DoubleVec#toString(I)Ljava/lang/String;"
+  ],
+  "DoubleVecTest.cachedMutation": [
+    "com.actelion.research.util.DoubleVec#<init>(Lcom/actelion/research/util/DoubleVec;Z)V",
+    "com.actelion.research.util.DoubleVec#<init>([D)V",
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#<init>([I)V",
+    "com.actelion.research.util.DoubleVec#addNoise(DDD)V",
+    "com.actelion.research.util.DoubleVec#addRNDvalue(D)V",
+    "com.actelion.research.util.DoubleVec#clone()Ljava/lang/Object;",
+    "com.actelion.research.util.DoubleVec#distance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;I)D",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#get(I)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistanceDotProd(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#initRND(DD)V",
+    "com.actelion.research.util.DoubleVec#initRND([[D)V",
+    "com.actelion.research.util.DoubleVec#norm2One()V",
+    "com.actelion.research.util.DoubleVec#reduce(Ljava/util/Vector;)V",
+    "com.actelion.research.util.DoubleVec#set(D)V",
+    "com.actelion.research.util.DoubleVec#set(ID)V",
+    "com.actelion.research.util.DoubleVec#set(IID)V",
+    "com.actelion.research.util.DoubleVec#set([D)V",
+    "com.actelion.research.util.DoubleVec#set([I)V",
+    "com.actelion.research.util.DoubleVec#setRNDvalue(D)V",
+    "com.actelion.research.util.DoubleVec#setRNDvalue(DD)V",
+    "com.actelion.research.util.DoubleVec#toArray()[D"
+  ],
+  "DoubleVecTest.exceptionalDoubles": [
+    "com.actelion.research.util.DoubleVec#<init>(I)V",
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#compareTo(Lcom/actelion/research/util/DoubleVec;)I",
+    "com.actelion.research.util.DoubleVec#devide(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)Lcom/actelion/research/util/DoubleVec;",
+    "com.actelion.research.util.DoubleVec#equal(Lcom/actelion/research/util/DoubleVec;)Z",
+    "com.actelion.research.util.DoubleVec#equals(Lcom/actelion/research/util/DoubleVec;)Z",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#getNorm()D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#norm2One()V",
+    "com.actelion.research.util.DoubleVec#overlapDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D"
+  ],
+  "DoubleVecTest.fastTail": [
+    "com.actelion.research.util.DoubleVec#<init>(I)V",
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#distance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;I)D",
+    "com.actelion.research.util.DoubleVec#getEuclideanDistanceFast(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#set(ID)V"
+  ],
+  "DoubleVecTest.ordering": [
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#compareTo(Lcom/actelion/research/util/DoubleVec;)I",
+    "com.actelion.research.util.DoubleVec#equal(Lcom/actelion/research/util/DoubleVec;)Z",
+    "com.actelion.research.util.DoubleVec#equals(Lcom/actelion/research/util/DoubleVec;)Z"
+  ],
+  "DoubleVecTest.storage": [
+    "com.actelion.research.util.DoubleVec#<init>(I)V",
+    "com.actelion.research.util.DoubleVec#<init>(Lcom/actelion/research/util/DoubleVec;)V",
+    "com.actelion.research.util.DoubleVec#<init>(Lcom/actelion/research/util/DoubleVec;Z)V",
+    "com.actelion.research.util.DoubleVec#<init>(Ljava/util/Vector;)V",
+    "com.actelion.research.util.DoubleVec#<init>(Ljava/util/Vector;Z)V",
+    "com.actelion.research.util.DoubleVec#<init>([D)V",
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#<init>([I)V",
+    "com.actelion.research.util.DoubleVec#clone()Ljava/lang/Object;",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#get(I)D",
+    "com.actelion.research.util.DoubleVec#reduce(Ljava/util/Vector;)V",
+    "com.actelion.research.util.DoubleVec#set(D)V",
+    "com.actelion.research.util.DoubleVec#set(ID)V",
+    "com.actelion.research.util.DoubleVec#set(IID)V",
+    "com.actelion.research.util.DoubleVec#set([D)V",
+    "com.actelion.research.util.DoubleVec#set([I)V",
+    "com.actelion.research.util.DoubleVec#size()I",
+    "com.actelion.research.util.DoubleVec#toArray()[D"
+  ],
+  "DoubleVecTest.subsets": [
+    "com.actelion.research.util.DoubleVec#<init>([DZ)V",
+    "com.actelion.research.util.DoubleVec#compareTo(Lcom/actelion/research/util/DoubleVec;)I",
+    "com.actelion.research.util.DoubleVec#distance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;I)D",
+    "com.actelion.research.util.DoubleVec#equal(Lcom/actelion/research/util/DoubleVec;)Z",
+    "com.actelion.research.util.DoubleVec#equals(Lcom/actelion/research/util/DoubleVec;)Z",
+    "com.actelion.research.util.DoubleVec#euclideanDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#get()[D",
+    "com.actelion.research.util.DoubleVec#getEuclideanDistanceFast(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistance([D[D)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoDistanceDotProd(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#getTanimotoSimilarity([D[D)D",
+    "com.actelion.research.util.DoubleVec#mult(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D",
+    "com.actelion.research.util.DoubleVec#overlapDistance(Lcom/actelion/research/util/DoubleVec;Lcom/actelion/research/util/DoubleVec;)D"
+  ],
   "DrawPanelTest.circle": [
     "com.actelion.research.chem.AbstractDepictor#getAtomX(I)D",
     "com.actelion.research.chem.AbstractDepictor#getAtomY(I)D",
@@ -3607,6 +3782,143 @@
     "com.actelion.research.calc.LUDecomposition#<init>(Lcom/actelion/research/calc/Matrix;)V",
     "com.actelion.research.calc.Matrix#<init>([[D)V",
     "com.actelion.research.calc.Matrix#getArray()[[D"
+  ],
+  "LittleEndianStreamTest.afterCarriageReturn": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#read([BII)I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readByte()B",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLine()Ljava/lang/String;",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I"
+  ],
+  "LittleEndianStreamTest.everyOctetAndWord": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readBoolean()Z",
+    "com.actelion.research.util.LittleEndianDataInputStream#readByte()B",
+    "com.actelion.research.util.LittleEndianDataInputStream#readChar()C",
+    "com.actelion.research.util.LittleEndianDataInputStream#readShort()S",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedShort()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeByte(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeChar(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeShort(I)V"
+  ],
+  "LittleEndianStreamTest.floatingBits": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readDouble()D",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFloat()F",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeDouble(D)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeFloat(F)V"
+  ],
+  "LittleEndianStreamTest.fragmentedReads": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#read([BII)I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFully([B)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLong()J",
+    "com.actelion.research.util.LittleEndianDataInputStream#skipBytes(I)I"
+  ],
+  "LittleEndianStreamTest.lifecycle": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#close()V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#close()V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#flush()V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeInt(I)V"
+  ],
+  "LittleEndianStreamTest.lineTerminators": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#read([BII)I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLine()Ljava/lang/String;",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedShort()I"
+  ],
+  "LittleEndianStreamTest.mixedRecord": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readBoolean()Z",
+    "com.actelion.research.util.LittleEndianDataInputStream#readByte()B",
+    "com.actelion.research.util.LittleEndianDataInputStream#readChar()C",
+    "com.actelion.research.util.LittleEndianDataInputStream#readDouble()D",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFloat()F",
+    "com.actelion.research.util.LittleEndianDataInputStream#readInt()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLong()J",
+    "com.actelion.research.util.LittleEndianDataInputStream#readShort()S",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedShort()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#size()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#write(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeBoolean(Z)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeByte(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeChar(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeDouble(D)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeFloat(F)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeInt(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeLong(J)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeShort(I)V"
+  ],
+  "LittleEndianStreamTest.negativeLength": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFully([BII)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I"
+  ],
+  "LittleEndianStreamTest.sliceBoundaries": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#read([BII)I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFully([B)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFully([BII)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#size()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#write([B)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#write([BII)V"
+  ],
+  "LittleEndianStreamTest.streamFailures": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#close()V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLong()J",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#flush()V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#size()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeLong(J)V"
+  ],
+  "LittleEndianStreamTest.textFormats": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readChar()C",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUTF()Ljava/lang/String;",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUTF(Ljava/io/DataInput;)Ljava/lang/String;",
+    "com.actelion.research.util.LittleEndianDataInputStream#skipBytes(I)I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#size()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeBytes(Ljava/lang/String;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeChars(Ljava/lang/String;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeUTF(Ljava/lang/String;)V"
+  ],
+  "LittleEndianStreamTest.truncatedFields": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readBoolean()Z",
+    "com.actelion.research.util.LittleEndianDataInputStream#readByte()B",
+    "com.actelion.research.util.LittleEndianDataInputStream#readChar()C",
+    "com.actelion.research.util.LittleEndianDataInputStream#readDouble()D",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFloat()F",
+    "com.actelion.research.util.LittleEndianDataInputStream#readFully([BII)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readInt()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLong()J",
+    "com.actelion.research.util.LittleEndianDataInputStream#readShort()S",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedByte()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readUnsignedShort()I"
+  ],
+  "LittleEndianStreamTest.utfLengthBoundary": [
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#size()I",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeUTF(Ljava/lang/String;)V"
+  ],
+  "LittleEndianStreamTest.wideIntegers": [
+    "com.actelion.research.util.LittleEndianDataInputStream#<init>(Ljava/io/InputStream;)V",
+    "com.actelion.research.util.LittleEndianDataInputStream#readInt()I",
+    "com.actelion.research.util.LittleEndianDataInputStream#readLong()J",
+    "com.actelion.research.util.LittleEndianDataOutputStream#<init>(Ljava/io/OutputStream;)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeInt(I)V",
+    "com.actelion.research.util.LittleEndianDataOutputStream#writeLong(J)V"
   ],
   "LookupPanelTest.lookupOwnershipAndMissingMass": [
     "com.actelion.research.chem.IsotopeHelper#<init>()V",

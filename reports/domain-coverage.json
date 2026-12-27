@@ -2220,6 +2220,20 @@
         20
       ]
     },
+    "com.actelion.research.util.Angle": {
+      "BRANCH": [
+        26,
+        28
+      ],
+      "LINE": [
+        52,
+        52
+      ],
+      "METHOD": [
+        23,
+        23
+      ]
+    },
     "com.actelion.research.util.BitUtils": {
       "BRANCH": [
         6,
@@ -2234,6 +2248,20 @@
         8
       ]
     },
+    "com.actelion.research.util.DoubleVec": {
+      "BRANCH": [
+        126,
+        126
+      ],
+      "LINE": [
+        292,
+        292
+      ],
+      "METHOD": [
+        56,
+        56
+      ]
+    },
     "com.actelion.research.util.IntArrayComparator": {
       "BRANCH": [
         16,
@@ -2246,6 +2274,34 @@
       "METHOD": [
         2,
         2
+      ]
+    },
+    "com.actelion.research.util.LittleEndianDataInputStream": {
+      "BRANCH": [
+        2,
+        2
+      ],
+      "LINE": [
+        33,
+        33
+      ],
+      "METHOD": [
+        19,
+        19
+      ]
+    },
+    "com.actelion.research.util.LittleEndianDataOutputStream": {
+      "BRANCH": [
+        2,
+        2
+      ],
+      "LINE": [
+        55,
+        55
+      ],
+      "METHOD": [
+        18,
+        18
       ]
     },
     "com.actelion.research.util.SortedList": {

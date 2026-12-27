@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 116 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 124 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Little-endian streams](little-endian-streams.md) | 37 public callables, all byte and 16-bit patterns, mixed reads and malformed inputs | endian-001 and endian-002 |
+| [DoubleVec](doublevec.md) | 53 public callables, tail lengths, cache mutation and ordering | doublevec-001 through doublevec-003 |
+| [Angles](util-angle.md) | Short arcs, winding, endpoint ties and externally timed large inputs | angle-001 through angle-003, multi-turn rounding |
 | [Search workers and specifications](search-execution.md) | 13 methods, both engines, 1, 4 and 8 processors | search-002 through search-007, cancellation races |
 | [Stereo enumeration](stereo-enumeration.md) | 81 four-centre assignments, shared atom and axis groups, fixed configurations and count boundaries | enumeration-001 through enumeration-003 |
 | [MMFF initial state](mmff-initial-minimum.md) and [nonbonded terms](mmff-nonbonded-cutoffs.md) | Exact and displaced starts, singular controls and 896 fields | force-007, saddle points |
@@ -97,11 +100,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 129 differences across
-116 focused regressions and thirteen related methods. All 114 distinct paired
+time with proposed expectations. The pin produced 137 differences across
+124 focused regressions and thirteen related methods. All 120 distinct paired
 controls passed.
 
-The 550 JUnit methods include eight Bootstrap tests. Additional shared data
+The 579 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -132,16 +135,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1379 of 13,582 public
-declarations, leaving 12,203 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1492 of 13,582 public
+declarations, leaving 12,090 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 141
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 145
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,272 were entered](../reports/reach.json)
-(22.1%), 1379 were explicitly called (13.4%) and 1357 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,380 were entered](../reports/reach.json)
+(23.2%), 1492 were explicitly called (14.5%) and 1470 were both entered and explicitly called. 22 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -309,8 +312,12 @@ is made from internal execution.
 | ReactionEncoder | 308 / 410 | 222 / 358 |
 | ReactionSearch | 39 / 178 | 16 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 47 / 64 |
+| Angle | 52 / 52 | 26 / 28 |
 | BitUtils | 42 / 43 | 6 / 6 |
+| DoubleVec | 292 / 292 | 126 / 126 |
 | IntArrayComparator | 11 / 11 | 16 / 16 |
+| LittleEndianDataInputStream | 33 / 33 | 2 / 2 |
+| LittleEndianDataOutputStream | 55 / 55 | 2 / 2 |
 | SortedList | 68 / 68 | 46 / 46 |
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntVec | 90 / 754 | 26 / 257 |

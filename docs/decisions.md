@@ -625,3 +625,19 @@ subject to review. A stationary gradient alone cannot distinguish a saddle
 from a minimum. Include diagonal linear water as well as collapsed and
 displaced starts. For nonbonded terms test initial membership separately
 from movement of an existing pair across a cutoff.
+
+## 2026-12-27 · Byte streams and numerical support
+
+Use a separate byte oracle for little-endian primitives. Check the sequence
+seen by mixed raw and typed reads after CR lookahead. Keep diagnostic
+output separate from successful arithmetic. Inverse Tanimoto distance
+is compared with the dot-product formula after each mutation and after
+further writes through previously returned storage. Retain the original
+signed-zero convention in comparisons.
+
+Use the stored double-precision period to check turn reduction. Execute
+the non-progressing constructor only in a time-limited child process.
+Keep a finite residue witness and a subtraction identity in ordinary
+tests so the suite remains bounded. Retain the measured rounding changes
+for review. A bounded reduction does not establish physically meaningful
+phase accuracy for angles beyond the precision of the input.
