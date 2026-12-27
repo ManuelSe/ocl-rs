@@ -157,3 +157,40 @@ in release, candidate order.
 ```sh
 python scripts/ccd_replay.py reports/local/ccd-release26 reports/local/ccd-merged152
 ```
+
+## Composition overlap with other development data
+
+The [overlap audit](../reports/corpus-overlap.json) uses only the split
+manifest and development reference from CCD. The seven damaged examples
+include repeated IDs, wrong partition, malformed family keys, missing and
+extra rows, changed IDs and altered composition. All were rejected. The
+reference and release capture directories gave identical reports. Use
+the [RDKit environment and NCI, chain](chains.md) and [alkane](alkanes.md)
+inputs after all three development panels have been prepared.
+
+```sh
+.cache/comparison/bin/python scripts/corpus_overlap.py reports/local/ccd-merged152
+```
+
+Partition membership was recomputed for every manifest key. Composition
+was independently reconstructed from all 41,857 development atom tables.
+The four placeholder sites in ASX and GLX have atomic number zero, written
+X in the source dictionary and * in RDKit. Use the original X spelling.
+All 4,999 NCI rows enter the calculation with sanitization disabled
+because this comparison needs only element counts. That includes the
+eight validation rejections. Every CNO chain and every carbon skeleton
+through 18 atoms receives its original weight.
+
+| External development data | Rows | Families in common with reserved CCD | Reserved CCD rows in those families |
+| --- | ---: | ---: | ---: |
+| NCI | 4,999 | 275 | 3,081 |
+| CNO chains | 265,719 | 36 | 715 |
+| Carbon skeletons | 103,447 | 4 | 13 |
+| Combined | 374,165 | 282 | 3,104 |
+
+Family counts overlap across panels. Of the 10,569 reserved rows, 7,465
+are outside the combined family overlap with these three sources.
+This does not establish exact duplicates, scaffold independence or global
+novelty. No membership changed. Preserve all reserved cases and report
+the overlap strata separately in a future reviewed evaluation. No reserved
+structures were loaded or submitted to either toolkit by this audit.

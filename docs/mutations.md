@@ -293,3 +293,13 @@ fails the check.
 | SynthonReactor | Reverse the rotation cross product | Signed quarter turn |
 | PPTriangleCreator | Lower the minimum edge length | Triangle just below 2.5 Å excluded |
 | PPTriangleMatcher | Swap the conformer IDs | Reference index seven |
+| CDXParser | Read a double bond as single | Handwritten XML for a double bond |
+| ChemDrawCDX | Export the triple bond bit as double | Raw order field from a two-atom graph |
+| PheSAAlignment | Reverse the sine sign | Right-handed Cartesian rotation |
+
+The two CDX mutations reach the same test through different inputs.
+XmlReader prints a JAXP notice per document. The reader mutant must
+reach exactly the third notice and fail on the second XML order. The
+writer mutant must reach four and fail on the triple export before
+reading the corresponding two inputs. Both still require the exact
+assertion line, class origin and normal exit from the witness.

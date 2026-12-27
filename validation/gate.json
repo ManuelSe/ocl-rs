@@ -596,7 +596,14 @@
     "hose-001",
     "hose-002",
     "cdx-001",
-    "cdx-002"
+    "cdx-002",
+    "cdx-003",
+    "cdx-004",
+    "descrouting-001",
+    "descrouting-002",
+    "descrouting-003",
+    "phesamath-001",
+    "phesamath-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

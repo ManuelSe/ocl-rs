@@ -1176,3 +1176,15 @@ so that a matching reader error cannot mask a writer error. Keep geometry,
 property, neighbourhood and optimisation proposals separately reviewable.
 For stochastic loop coverage add an input with a deterministic convergence
 path while preserving the earlier random case.
+
+### 2026-12-27 · Composition overlap and higher bond orders
+
+Audit development overlap with the CCD split using heavy-element
+composition and original multiplicities. Preserve all reserved rows and
+report overlap separately. Composition does not identify a structure.
+
+Use independently written binary and XML inputs to separate bond reader
+and writer behavior. Preserve existing unsupported fractional handling.
+Record full-name aliases for descriptor routing and the dependency on
+upstream #242 for quaternion normalization. Separate rotation derivatives
+from the Cartesian chain rule applied downstream.

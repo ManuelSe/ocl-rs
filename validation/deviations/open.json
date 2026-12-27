@@ -5948,5 +5948,75 @@
     "evidence": "docs/cdx-export.md",
     "observed": "Neither carbon-13 nor the negative oxygen charge is written for labelled methoxide.",
     "expected": "The isotope and charge should be included even without a stereocentre."
+  },
+  {
+    "id": "cdx-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxBondOrderTest.highOutput",
+    "control": "CdxBondOrderTest.commonOrders",
+    "evidence": "docs/cdx-orders.md",
+    "observed": "Both order four and order five produce the unspecified CDX order 65535.",
+    "expected": "The CDX order field should contain 8 for quadruple and 16 for quintuple bonds."
+  },
+  {
+    "id": "cdx-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxBondOrderTest.highInput",
+    "control": "CdxBondOrderTest.otherOrders",
+    "evidence": "docs/cdx-orders.md",
+    "observed": "Bond orders 4 and 5 in CDX and CDXML are imported with order zero.",
+    "expected": "The original quadruple and quintuple orders should be retained."
+  },
+  {
+    "id": "descrouting-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorRoutingTest.defaultPose",
+    "control": "DescriptorRoutingTest.factoryPoseControl",
+    "evidence": "docs/descriptor-routing.md",
+    "observed": "The default handler accepts flat ethanol. A fresh handler under the same key rejects it.",
+    "expected": "Both entry points should require a supplied 3D pose with explicit hydrogens. Only regular PheSA should generate poses for flat input."
+  },
+  {
+    "id": "descrouting-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorRoutingTest.duplicate",
+    "control": "DescriptorRoutingTest.registry",
+    "evidence": "docs/descriptor-routing.md",
+    "observed": "The same DescriptorInfo appears twice in the public list. Iteration produces duplicate entries even though lookup succeeds.",
+    "expected": "Every short name should occur once. The first position of every descriptor should be preserved."
+  },
+  {
+    "id": "descrouting-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorRoutingTest.widthLabels",
+    "control": "DescriptorRoutingTest.dimensions",
+    "evidence": "docs/descriptor-routing.md",
+    "observed": "The long names indicate 512 and 1024 bits. The standard handlers produce 1024 and 2048 bits, respectively.",
+    "expected": "The displayed lengths should agree with both the hash widths and the stored arrays."
+  },
+  {
+    "id": "phesamath-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapePoseTest.rotationAndAxisDerivative",
+    "control": "ShapePoseTest.rotationControls",
+    "evidence": "docs/shape-poses.md",
+    "observed": "A 90° turn about z produces NaN in both the matrix and its derivative. At 45° the result is finite but does not preserve lengths.",
+    "expected": "The y,x entry and its derivative with respect to the z component of the axis should both equal 1 at a quarter turn."
+  },
+  {
+    "id": "phesamath-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapePoseTest.scaledQuaternions",
+    "control": "ShapePoseTest.moleculeControls",
+    "evidence": "docs/shape-poses.md",
+    "observed": "The scalar quaternion (2, 0, 0, 0) moves x from 4 to 1. A scaled quarter turn also changes the rotation direction.",
+    "expected": "The scalar example should leave x at 4. Multiplying a nonzero quaternion by a moderate nonzero scalar should preserve its rotation."
   }
 ]

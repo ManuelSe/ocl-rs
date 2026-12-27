@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [593 characterizations](../validation/deviations/open.json) remain
+All [600 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -607,6 +607,13 @@ be reviewed when its result changes.
 | hose-002 | The first shell beyond the root contains both carbon atoms after hydrogen expansion. Only the root carbon should be retained in either representation. | [Controls](hose-code.md) · local review |
 | cdx-001 | Moving a drawing upward changes both exported coordinates of the second atom from 11534336 to −116508. The same normalized positions should be written after a translation. | [Controls](cdx-export.md) · local review |
 | cdx-002 | Neither carbon-13 nor the negative oxygen charge is written for labelled methoxide. The isotope and charge should be included even without a stereocentre. | [Controls](cdx-export.md) · local review |
+| cdx-003 | Both order four and order five produce the unspecified CDX order 65535. The CDX order field should contain 8 for quadruple and 16 for quintuple bonds. | [Controls](cdx-orders.md) · local review |
+| cdx-004 | Bond orders 4 and 5 in CDX and CDXML are imported with order zero. The original quadruple and quintuple orders should be retained. | [Controls](cdx-orders.md) · local review |
+| descrouting-001 | The default handler accepts flat ethanol. A fresh handler under the same key rejects it. Both entry points should require a supplied 3D pose with explicit hydrogens. Only regular PheSA should generate poses for flat input. | [Controls](descriptor-routing.md) · local review |
+| descrouting-002 | The same DescriptorInfo appears twice in the public list. Iteration produces duplicate entries even though lookup succeeds. Every short name should occur once. The first position of every descriptor should be preserved. | [Controls](descriptor-routing.md) · local review |
+| descrouting-003 | The long names indicate 512 and 1024 bits. The standard handlers produce 1024 and 2048 bits, respectively. The displayed lengths should agree with both the hash widths and the stored arrays. | [Controls](descriptor-routing.md) · local review |
+| phesamath-001 | A 90° turn about z produces NaN in both the matrix and its derivative. At 45° the result is finite but does not preserve lengths. The y,x entry and its derivative with respect to the z component of the axis should both equal 1 at a quarter turn. | [Controls](shape-poses.md) · local review |
+| phesamath-002 | The scalar quaternion (2, 0, 0, 0) moves x from 4 to 1. A scaled quarter turn also changes the rotation direction. The scalar example should leave x at 4. Multiplying a nonzero quaternion by a moderate nonzero scalar should preserve its rotation. | [Controls](shape-poses.md) · local review |
 
 ## Documentation only
 

@@ -3249,3 +3249,36 @@
 +    private static final boolean PIN = false;
      private static final int ORIGIN = 1 << 20;
      private final ChemDrawCDX writer = new ChemDrawCDX();
+--- a/CdxBondOrderTest.java
++++ b/CdxBondOrderTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CdxBondOrderTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final int[] TYPES = {0, Molecule.cBondTypeSingle, Molecule.cBondTypeDouble,
+             Molecule.cBondTypeTriple, Molecule.cBondTypeQuadruple, Molecule.cBondTypeQuintuple};
+
+--- a/DescriptorRoutingTest.java
++++ b/DescriptorRoutingTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DescriptorRoutingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final DescriptorHandlerFactory TWO = DescriptorHandlerStandard2DFactory.getFactory();
+   private static final DescriptorHandlerFactory FULL = DescriptorHandlerStandardFactory.getFactory();
+
+--- a/ShapePoseTest.java
++++ b/ShapePoseTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ShapePoseTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Coordinates v(double x, double y, double z) {
+     return new Coordinates(x, y, z);

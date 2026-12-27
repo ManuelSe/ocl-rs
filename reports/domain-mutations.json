@@ -612,6 +612,24 @@
       "mutated": "d4762ef83f9af8858f8743335a9cbe71976562d087eedf1325e46843358bd036",
       "owner": "phesa/pharmacophore/PPTriangleMatcher",
       "test": "PharmacophoreTriangleTest.limitsAndLabels"
+    },
+    {
+      "assertion": "assertEquals(TYPES[i],parse(\"\"+i).getBondType(0));",
+      "mutated": "e22a966bdfc0871c7f92810db0978fd9618552ac699b7d994350e12b67ff639a",
+      "owner": "io/CDXParser",
+      "test": "CdxBondOrderTest.commonOrders"
+    },
+    {
+      "assertion": "assertEquals(1<<(i-1),written(24,i));",
+      "mutated": "08d1044beb785ebd1bbc2bc9492391874c6cc9471eb2a08e3b6503d869cdb42d",
+      "owner": "com.actelion.research.gui.clipboard.external.ChemDrawCDX",
+      "test": "CdxBondOrderTest.commonOrders"
+    },
+    {
+      "assertion": "assertArrayEquals(target, xyz(v(2, -1, 4).rotate(f)), 1e-12);",
+      "mutated": "d1f7c0879269816636e752d4f7c03a00fe48dfbc4c285aeea1865a446031a5ad",
+      "owner": "phesa/PheSAAlignment",
+      "test": "ShapePoseTest.rotationControls"
     }
   ]
 }

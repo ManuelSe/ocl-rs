@@ -502,11 +502,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1132,
+        1134,
         1417
       ],
       "LINE": [
-        1498,
+        1500,
         1667
       ],
       "METHOD": [
@@ -912,11 +912,11 @@
         12
       ],
       "LINE": [
-        59,
+        69,
         94
       ],
       "METHOD": [
-        10,
+        15,
         16
       ]
     },
@@ -1334,15 +1334,15 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerFunctionalGroups": {
       "BRANCH": [
-        42,
+        44,
         52
       ],
       "LINE": [
-        54,
+        57,
         58
       ],
       "METHOD": [
-        12,
+        13,
         13
       ]
     },
@@ -1362,43 +1362,85 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerLongCFP": {
       "BRANCH": [
-        26,
+        28,
         34
       ],
       "LINE": [
-        46,
+        52,
         53
       ],
       "METHOD": [
-        6,
+        8,
         8
       ]
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512": {
       "BRANCH": [
-        15,
+        16,
         20
       ],
       "LINE": [
-        17,
+        18,
         18
       ],
       "METHOD": [
-        8,
+        9,
         9
       ]
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerSkeletonSpheres": {
       "BRANCH": [
-        38,
+        40,
         54
       ],
       "LINE": [
-        67,
+        73,
         75
       ],
       "METHOD": [
-        11,
+        13,
+        13
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerStandard2DFactory": {
+      "BRANCH": [
+        31,
+        32
+      ],
+      "LINE": [
+        37,
+        37
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHandlerStandardFactory": {
+      "BRANCH": [
+        19,
+        20
+      ],
+      "LINE": [
+        27,
+        27
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.DescriptorHelper": {
+      "BRANCH": [
+        22,
+        22
+      ],
+      "LINE": [
+        31,
+        32
+      ],
+      "METHOD": [
+        12,
         13
       ]
     },
@@ -2560,6 +2602,48 @@
         18
       ]
     },
+    "com.actelion.research.chem.io.CDX2CDXML": {
+      "BRANCH": [
+        50,
+        152
+      ],
+      "LINE": [
+        122,
+        311
+      ],
+      "METHOD": [
+        21,
+        36
+      ]
+    },
+    "com.actelion.research.chem.io.CDXMLParser": {
+      "BRANCH": [
+        85,
+        213
+      ],
+      "LINE": [
+        202,
+        308
+      ],
+      "METHOD": [
+        26,
+        31
+      ]
+    },
+    "com.actelion.research.chem.io.CDXParser": {
+      "BRANCH": [
+        20,
+        35
+      ],
+      "LINE": [
+        46,
+        65
+      ],
+      "METHOD": [
+        10,
+        13
+      ]
+    },
     "com.actelion.research.chem.io.CompoundFileFilter": {
       "BRANCH": [
         28,
@@ -3128,26 +3212,40 @@
     },
     "com.actelion.research.chem.phesa.DescriptorHandlerShape": {
       "BRANCH": [
-        21,
+        28,
         36
       ],
       "LINE": [
-        95,
+        135,
         153
       ],
       "METHOD": [
-        25,
+        29,
         32
       ]
     },
     "com.actelion.research.chem.phesa.DescriptorHandlerShapeOneConf": {
       "LINE": [
-        6,
+        11,
         11
       ],
       "METHOD": [
-        3,
+        4,
         4
+      ]
+    },
+    "com.actelion.research.chem.phesa.EncodeFunctions": {
+      "BRANCH": [
+        4,
+        4
+      ],
+      "LINE": [
+        26,
+        27
+      ],
+      "METHOD": [
+        8,
+        9
       ]
     },
     "com.actelion.research.chem.phesa.EvaluableOverlap": {
@@ -3180,16 +3278,26 @@
     },
     "com.actelion.research.chem.phesa.PheSAAlignment": {
       "BRANCH": [
-        37,
+        45,
         47
       ],
       "LINE": [
-        133,
+        174,
         176
       ],
       "METHOD": [
-        20,
+        26,
         26
+      ]
+    },
+    "com.actelion.research.chem.phesa.PheSAAlignment$PheSAResult": {
+      "LINE": [
+        59,
+        59
+      ],
+      "METHOD": [
+        10,
+        10
       ]
     },
     "com.actelion.research.chem.phesa.ShapeVolume": {
@@ -3218,11 +3326,11 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.IonizableGroupDetector": {
       "BRANCH": [
-        93,
+        94,
         144
       ],
       "LINE": [
-        114,
+        115,
         152
       ],
       "METHOD": [
@@ -3274,15 +3382,15 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint": {
       "BRANCH": [
-        20,
+        25,
         30
       ],
       "LINE": [
-        100,
+        166,
         204
       ],
       "METHOD": [
-        20,
+        21,
         22
       ]
     },
@@ -3410,6 +3518,16 @@
       "METHOD": [
         10,
         10
+      ]
+    },
+    "com.actelion.research.chem.phesaflex.MathHelper": {
+      "LINE": [
+        24,
+        24
+      ],
+      "METHOD": [
+        2,
+        2
       ]
     },
     "com.actelion.research.chem.potentialenergy.AngleConstraint": {
@@ -3710,15 +3828,15 @@
     },
     "com.actelion.research.chem.reaction.FunctionalGroupClassifier": {
       "BRANCH": [
-        117,
+        189,
         1639
       ],
       "LINE": [
-        119,
+        210,
         1663
       ],
       "METHOD": [
-        13,
+        21,
         44
       ]
     },

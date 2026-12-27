@@ -1,0 +1,80 @@
+{
+  "inputs": {
+    "alkanes": "a7a6d855132ad8b013e6abd591cdb89e55044bac00dd46ef4fb6d2c2e65e1970",
+    "chains": "df79725e5001c2b02299888fe164837e73630298c023a21309588da0597664cb",
+    "nci": "91e71c015f14939837f2943dcc904f7c87e5a3a0124d82b05c28ad2f23004def",
+    "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+    "split": "6a9f6283b5675082aad3d931366a7c7adc02638bf12183e14cf8a74450582035"
+  },
+  "overlap": {
+    "alkanes": {
+      "development": {
+        "ccdRows": 86,
+        "families": 14,
+        "panelRows": 92729
+      },
+      "families": 18,
+      "holdout": {
+        "ccdRows": 13,
+        "families": 4,
+        "panelRows": 10718
+      },
+      "records": 103447
+    },
+    "chains": {
+      "development": {
+        "ccdRows": 2168,
+        "families": 151,
+        "panelRows": 110331
+      },
+      "families": 363,
+      "holdout": {
+        "ccdRows": 715,
+        "families": 36,
+        "panelRows": 26093
+      },
+      "records": 265719
+    },
+    "combined": {
+      "development": {
+        "ccdRows": 11993,
+        "families": 1128,
+        "panelRows": 206309
+      },
+      "families": 2416,
+      "holdout": {
+        "ccdRows": 3104,
+        "families": 282,
+        "panelRows": 37567
+      },
+      "records": 374165
+    },
+    "nci": {
+      "development": {
+        "ccdRows": 11699,
+        "families": 1075,
+        "panelRows": 3249
+      },
+      "families": 2190,
+      "holdout": {
+        "ccdRows": 3081,
+        "families": 275,
+        "panelRows": 756
+      },
+      "records": 4999
+    }
+  },
+  "partitions": {
+    "development": {
+      "families": 15345,
+      "records": 41857
+    },
+    "holdout": {
+      "families": 3842,
+      "records": 10569
+    }
+  },
+  "rdkit": "2025.09.3",
+  "rejectedControls": 7,
+  "validator": "d011c9e625704647d381a94429ddbc9abdeb2d358342683bd96dcbe85fc9108b"
+}

@@ -927,6 +927,30 @@ def domain_specs():
             "limitsAndLabels",
             "assertEquals(7, result.getRefConformerIndex());",
         ),
+        (
+            "io/CDXParser",
+            "return StereoMolecule.cBondTypeDouble;",
+            "return StereoMolecule.cBondTypeSingle;",
+            "CdxBondOrderTest",
+            "commonOrders",
+            'assertEquals(TYPES[i],parse(""+i).getBondType(0));',
+        ),
+        (
+            "com.actelion.research.gui.clipboard.external.ChemDrawCDX",
+            "btype = 4;",
+            "btype = 2;",
+            "CdxBondOrderTest",
+            "commonOrders",
+            "assertEquals(1<<(i-1),written(24,i));",
+        ),
+        (
+            "phesa/PheSAAlignment",
+            "double s = Math.sin(theta);",
+            "double s = -Math.sin(theta);",
+            "ShapePoseTest",
+            "rotationControls",
+            "assertArrayEquals(target, xyz(v(2, -1, 4).rotate(f)), 1e-12);",
+        ),
     ]
 
 
@@ -1006,7 +1030,16 @@ def domain_mutant(cp, owner, old, new, suite, method, assertion):
             cwd=pilot,
             timeout=40,
         )
-        require(result == "caught", "unverified failure " + test_id)
+        # XmlReader prints one line per document. The reader stops at the
+        # second XML example, the writer before the third pair of documents.
+        prefix = ""
+        if test_id == "CdxBondOrderTest.commonOrders":
+            documents = {
+                "io/CDXParser": 3,
+                "com.actelion.research.gui.clipboard.external.ChemDrawCDX": 4,
+            }[owner]
+            prefix = "Using JAXP/SAX XML parser.\n" * documents
+        require(result == prefix + "caught", "unverified failure " + test_id)
         return dict(
             owner=owner, mutated=sha(mutant), test=test_id, assertion=assertion
         )
