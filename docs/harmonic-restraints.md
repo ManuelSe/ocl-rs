@@ -50,9 +50,13 @@ atom array to
 [StatisticalTorsionTerm](../upstream/openchemlib/src/main/java/com/actelion/research/chem/conf/torsionstrain/StatisticalTorsionTerm.java).
 The helper then skips both terminal atoms. At 270° a central derivative
 also has the wrong sign. The candidate differentiates the signed torsion
-directly for the four explicit atoms in the restraint. The existing
-threshold on plane normals is preserved. No change to statistical torsion
-energies or virtual atoms is included.
+in the shared helper. The existing threshold on plane normals is preserved.
+Statistical torsions also call this helper. For their two reversed bond
+vectors V = 2C − A − B the derivative propagates with coefficient 2
+to C and −1 to A and B. A quarter-turn example checks both virtual
+terminals directly, including the missing center contributions.
+The separate conversion from bond vectors to absolute virtual positions
+and the statistical spline units are outside this correction.
 
 ## Evidence
 

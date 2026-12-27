@@ -2,6 +2,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import com.actelion.research.chem.*;
 import com.actelion.research.chem.conf.Conformer;
+import com.actelion.research.chem.conf.torsionstrain.StatisticalTorsionTerm;
 import com.actelion.research.chem.potentialenergy.TorsionConstraint;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
@@ -48,8 +49,36 @@ class TorsionDerivativeTest {
     return g;
   }
 
+  // The helper accepts the two reversed bond vectors as a virtual terminal.
+  // For V=2C-A-B the center receives twice dφ/dV and both rear sites receive its negative.
+  private static void virtualTerminals() {
+    var m = new SmilesParser().parseMolecule("CC(C)C(C)C");
+    m.ensureHelperArrays(Molecule.cHelperCIP);
+    var c = new Conformer(m);
+    c.getCoordinates(0).set(-1, -.5, 1);
+    c.getCoordinates(1).set(0, 0, 0);
+    c.getCoordinates(2).set(1, -.5, -1);
+    c.getCoordinates(3).set(1, 0, 0);
+    c.getCoordinates(4).set(.5, 1, .5);
+    c.getCoordinates(5).set(.5, -1, .5);
+    var coords =
+        new Coordinates[] {
+          new Coordinates(0, 1, 0),
+          c.getCoordinates(1),
+          c.getCoordinates(3),
+          new Coordinates(1, 0, -1)
+        };
+    double[] g = new double[18];
+    StatisticalTorsionTerm.getCartesianTorsionGradient(
+        new int[] {-1, 1, 3, -1}, c, g, 1, coords, new int[][] {{0, 2}, {4, 5}});
+    double center = PIN ? -1 : 1;
+    assertArrayEquals(
+        new double[] {0, 0, -1, 0, 0, center, 0, 0, -1, 0, -center, 0, 0, 1, 0, 0, 1, 0}, g, 1e-12);
+  }
+
   @Test
   void signedDerivatives() {
+    virtualTerminals();
     for (double angle : new double[] {45, 90, 179.9999, 180, 180.0001, 230, 270}) {
       var c = geometry(angle);
       for (int pass = 0; pass < 2; pass++) {
