@@ -180,6 +180,90 @@
     "com.actelion.research.util.Angle#isGreaterThan(Lcom/actelion/research/util/Angle;)Z",
     "com.actelion.research.util.Angle#isSmallerThan(Lcom/actelion/research/util/Angle;)Z"
   ],
+  "ArrayCalculationsTest.copies": [
+    "com.actelion.research.calc.ArrayUtilsCalc#cat([I[I)[I",
+    "com.actelion.research.calc.ArrayUtilsCalc#copy([B)[B",
+    "com.actelion.research.calc.ArrayUtilsCalc#copy([I)[I",
+    "com.actelion.research.calc.ArrayUtilsCalc#copy([Ljava/lang/Object;)[Ljava/lang/Object;",
+    "com.actelion.research.calc.ArrayUtilsCalc#copyIntArray(Ljava/util/List;)Ljava/util/List;",
+    "com.actelion.research.calc.ArrayUtilsCalc#reverse([I)[I",
+    "com.actelion.research.calc.ArrayUtilsCalc#reverse([Ljava/lang/Object;)V"
+  ],
+  "ArrayCalculationsTest.correlations": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getCentered([D)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getCorrPearson(Lcom/actelion/research/calc/Matrix;Lcom/actelion/research/calc/Matrix;)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getCorrPearson(Ljava/util/List;)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getCorrPearson([D[D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getCorrPearsonStandardized([D[D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getCovarianceCentered([D[D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getMean([D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getMean([I)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getNormalized([D)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getStandardDeviation([D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getVariance([D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#getVariance([I)D",
+    "com.actelion.research.calc.Matrix#<init>(Z[D)V",
+    "com.actelion.research.util.datamodel.PointDouble#<init>(DD)V"
+  ],
+  "ArrayCalculationsTest.doubleMidpoint": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getMedian([D)Lcom/actelion/research/calc/statistics/median/ModelMedianDouble;",
+    "com.actelion.research.calc.ArrayUtilsCalc#getPercentileFromSorted([DD)D"
+  ],
+  "ArrayCalculationsTest.equality": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getGiniCoefficient([D)D"
+  ],
+  "ArrayCalculationsTest.inequality": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getGiniCoefficient([D)D"
+  ],
+  "ArrayCalculationsTest.integerMidpoint": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getMedian([I)Lcom/actelion/research/calc/statistics/median/ModelMedianInteger;",
+    "com.actelion.research.calc.ArrayUtilsCalc#getPercentileFromSorted([ID)I"
+  ],
+  "ArrayCalculationsTest.lengths": [
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([BI)[B",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([DI)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([II)[I",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([Ljava/lang/String;I)[Ljava/lang/String;",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([ZI)[Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([[DII)[[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([[ZI)[[Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#resize([[ZII)[[Z"
+  ],
+  "ArrayCalculationsTest.membership": [
+    "com.actelion.research.calc.ArrayUtilsCalc#contains([II)Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#containsAll([I[I)Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#equals([I[I)Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#findIdentical([I[I)Z",
+    "com.actelion.research.calc.ArrayUtilsCalc#getOverlap([I[I)Ljava/util/List;",
+    "com.actelion.research.calc.ArrayUtilsCalc#getUnique([I)[I",
+    "com.actelion.research.calc.ArrayUtilsCalc#getUnique([I[I)Ljava/util/List;"
+  ],
+  "ArrayCalculationsTest.orderedDuplicates": [
+    "com.actelion.research.calc.ArrayUtilsCalc#removeDoubletsInt(Ljava/util/List;)V"
+  ],
+  "ArrayCalculationsTest.overlap": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getOverlap([I[I)Ljava/util/List;"
+  ],
+  "ArrayCalculationsTest.percentiles": [
+    "com.actelion.research.calc.ArrayUtilsCalc#getMedian([D)Lcom/actelion/research/calc/statistics/median/ModelMedianDouble;",
+    "com.actelion.research.calc.ArrayUtilsCalc#getMedian([I)Lcom/actelion/research/calc/statistics/median/ModelMedianInteger;"
+  ],
+  "ArrayCalculationsTest.permutations": [
+    "com.actelion.research.calc.ArrayUtilsCalc#removeDoubletsInt(Ljava/util/List;)V",
+    "com.actelion.research.calc.ArrayUtilsCalc#removeDoubletsIntOrderIndepend(Ljava/util/List;)V"
+  ],
+  "ArrayCalculationsTest.unorderedDuplicates": [
+    "com.actelion.research.calc.ArrayUtilsCalc#removeDoubletsIntOrderIndepend(Ljava/util/List;)V"
+  ],
+  "ArrayCalculationsTest.weightedWindows": [
+    "com.actelion.research.calc.ArrayUtilsCalc#extractCol([[DI)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#filter([B[D)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#filter([I[D)[D",
+    "com.actelion.research.calc.ArrayUtilsCalc#sum([B)I",
+    "com.actelion.research.calc.ArrayUtilsCalc#sum([D)D",
+    "com.actelion.research.calc.ArrayUtilsCalc#sum([I)I",
+    "com.actelion.research.calc.ArrayUtilsCalc#sum([J)I"
+  ],
   "ArrayUtilityTest.aggregates": [
     "com.actelion.research.util.ArrayUtils#max([D)D",
     "com.actelion.research.util.ArrayUtils#max([F)F",
@@ -7052,6 +7136,211 @@
     "com.actelion.research.chem.Molecule#setAtomMass(II)V",
     "com.actelion.research.chem.StereoMolecule#<init>()V"
   ],
+  "GraphConstructionTest.amideControls": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getRotatableBondCount()I",
+    "com.actelion.research.chem.ExtendedMolecule#isAllylicAtom(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isAmideTypeBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isFlatNitrogen(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isPseudoRotatableBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isPyramidalBridgeHead(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isStabilizedAtom(I)Z",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V"
+  ],
+  "GraphConstructionTest.aromaticMode": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#getBonds()I",
+    "com.actelion.research.chem.ExtendedMolecule#isDelocalizedAtom(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isDelocalizedBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isHeteroAromaticAtom(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isHeteroAromaticBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isRingAtom(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isRingBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#setDaylightAromaticityMode(Z)V",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V"
+  ],
+  "GraphConstructionTest.attachmentLimits": [
+    "com.actelion.research.chem.Molecule#<init>()V",
+    "com.actelion.research.chem.Molecule#<init>(II)V",
+    "com.actelion.research.chem.Molecule#addAtom(DD)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#addRing(DDIZD)Z",
+    "com.actelion.research.chem.Molecule#addRingToAtom(IIZD)Z",
+    "com.actelion.research.chem.Molecule#addRingToBond(IIZD)Z",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I"
+  ],
+  "GraphConstructionTest.copyAndClear": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>()V",
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getChiralText()Ljava/lang/String;",
+    "com.actelion.research.chem.ExtendedMolecule#getCompactCopy()Lcom/actelion/research/chem/ExtendedMolecule;",
+    "com.actelion.research.chem.Molecule#copyMoleculeProperties(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.Molecule#deleteMolecule()V",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomCIPParity(I)I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondCIPParity(I)I",
+    "com.actelion.research.chem.Molecule#getChirality()I",
+    "com.actelion.research.chem.Molecule#getMaxAtoms()I",
+    "com.actelion.research.chem.Molecule#getMaxBonds()I",
+    "com.actelion.research.chem.Molecule#getName()Ljava/lang/String;",
+    "com.actelion.research.chem.Molecule#setAtomCIPParity(II)V",
+    "com.actelion.research.chem.Molecule#setAtomicNo(II)V",
+    "com.actelion.research.chem.Molecule#setBondCIPParity(II)V",
+    "com.actelion.research.chem.Molecule#setChirality(I)V",
+    "com.actelion.research.chem.Molecule#setName(Ljava/lang/String;)V",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V"
+  ],
+  "GraphConstructionTest.editorScale": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingCount(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingSize(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getImplicitHydrogens()I",
+    "com.actelion.research.chem.Molecule#<init>()V",
+    "com.actelion.research.chem.Molecule#<init>(II)V",
+    "com.actelion.research.chem.Molecule#addAtom(DD)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#addRing(DDIZD)Z",
+    "com.actelion.research.chem.Molecule#addRingToBond(IIZD)Z",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#getAtomY(I)D",
+    "com.actelion.research.chem.Molecule#getBondAtom(II)I",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I"
+  ],
+  "GraphConstructionTest.elements": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>()V",
+    "com.actelion.research.chem.ExtendedMolecule#isAlkaliMetal(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isChalcogene(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isEarthAlkaliMetal(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isHalogene(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isNitrogenFamily(I)Z",
+    "com.actelion.research.chem.Molecule#<init>()V",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#getAtomicNoFromLabel(Ljava/lang/String;)I",
+    "com.actelion.research.chem.Molecule#isAtomicNoMetal(I)Z",
+    "com.actelion.research.chem.Molecule#isAtomicNoOrganic(I)Z",
+    "com.actelion.research.chem.Molecule#isAtomicNoTransitionMetal(I)Z",
+    "com.actelion.research.chem.Molecule#isPurelyOrganic()Z",
+    "com.actelion.research.chem.Molecule#suggestBondType(II)I"
+  ],
+  "GraphConstructionTest.excludedNeighbours": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#getConnAtoms(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getExcludedNeighbourCount(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getNonHydrogenNeighbourCount(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getNotExcludedConnAtoms(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getOccupiedValence(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#validateAtomQueryFeatures()V",
+    "com.actelion.research.chem.ExtendedMolecule#validateBondQueryFeatures()V",
+    "com.actelion.research.chem.Molecule#removeQueryFeatures()Z",
+    "com.actelion.research.chem.Molecule#setAtomQueryFeature(IJZ)V",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V"
+  ],
+  "GraphConstructionTest.lowLevelConstruction": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(II)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getConnBondOrder(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getFreeValence(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getImplicitHigherValence(IZ)I",
+    "com.actelion.research.chem.ExtendedMolecule#getLowestFreeValence(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#normalizeAmbiguousBonds()Z",
+    "com.actelion.research.chem.ExtendedMolecule#supportsImplicitHydrogen(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#validate()V",
+    "com.actelion.research.chem.Molecule#adaptBondTypeToQueryFeatures(I)V",
+    "com.actelion.research.chem.Molecule#getBondQueryFeatures(I)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.Molecule#setAllAtoms(I)V",
+    "com.actelion.research.chem.Molecule#setAllBonds(I)V",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.Molecule#setAtomicNo(II)V",
+    "com.actelion.research.chem.Molecule#setBondAtom(III)V",
+    "com.actelion.research.chem.Molecule#setBondQueryFeature(IIZ)V",
+    "com.actelion.research.chem.Molecule#setBondType(II)V",
+    "com.actelion.research.chem.Molecule#setHelperValidity(I)V"
+  ],
+  "GraphConstructionTest.multipleBondSelfMatch": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getBonds()I",
+    "com.actelion.research.chem.ExtendedMolecule#isAmideTypeBond(I)Z",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V"
+  ],
+  "GraphConstructionTest.scaledRings": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingCount(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingSize(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getImplicitHydrogens()I",
+    "com.actelion.research.chem.Molecule#<init>()V",
+    "com.actelion.research.chem.Molecule#<init>(II)V",
+    "com.actelion.research.chem.Molecule#addAtom(DD)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#addRing(DDIZD)Z",
+    "com.actelion.research.chem.Molecule#addRingToAtom(IIZD)Z",
+    "com.actelion.research.chem.Molecule#addRingToBond(IIZD)Z",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#getAtomY(I)D",
+    "com.actelion.research.chem.Molecule#getBondAtom(II)I",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I"
+  ],
+  "GraphConstructionTest.sharedAlkene": [
+    "com.actelion.research.chem.ExtendedMolecule#<init>(Lcom/actelion/research/chem/Molecule;)V",
+    "com.actelion.research.chem.ExtendedMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingCount(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getAtomRingSize(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getImplicitHydrogens()I",
+    "com.actelion.research.chem.ExtendedMolecule#getOccupiedValence(I)I",
+    "com.actelion.research.chem.Molecule#<init>(II)V",
+    "com.actelion.research.chem.Molecule#addAtom(DD)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#addRingToBond(IIZD)Z",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAllBonds()I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#getAtomY(I)D",
+    "com.actelion.research.chem.Molecule#getBondAtom(II)I",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I"
+  ],
+  "GraphConstructionTest.substituentVector": [
+    "com.actelion.research.chem.Molecule#<init>(II)V",
+    "com.actelion.research.chem.Molecule#addAtom(DD)I",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#addSubstituent(Lcom/actelion/research/chem/StereoMolecule;IDI)V",
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.Molecule#getAtomX(I)D",
+    "com.actelion.research.chem.Molecule#getAtomY(I)D",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondType(I)I",
+    "com.actelion.research.chem.Molecule#isStereoBond(II)Z",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V"
+  ],
   "GraphEditTest.bondActions": [
     "com.actelion.research.chem.Molecule#addAtom(I)I",
     "com.actelion.research.chem.Molecule#addBond(III)I",
@@ -8467,6 +8756,277 @@
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#getTotalEnergy()D",
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#getTotalEnergy([D)D",
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#table(Ljava/lang/String;)Lcom/actelion/research/chem/forcefield/mmff/Tables;"
+  ],
+  "IntScoresTest.bitScores": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getEuclidDistBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getOverlap(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)I",
+    "com.actelion.research.util.datamodel.IntVec#getOverlappingBitCount([I[I)I",
+    "com.actelion.research.util.datamodel.IntVec#getScoreFracBitsCommonQuery(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getScoreFracBitsInCommonBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistBitWise([I[I)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvBitWise([I[I)D"
+  ],
+  "IntScoresTest.cosineControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getCosine(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.cosineDirection": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getCosine(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.countControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBase(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDist(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDist([I[I)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInv(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#mult(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#mult([I[I)D"
+  ],
+  "IntScoresTest.deltaControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#cubicDistance(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#manhattanBlockDistance(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.euclideanControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getEuclidDist(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getEuclidDistFast(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getNorm()D"
+  ],
+  "IntScoresTest.overlapControl": [
+    "com.actelion.research.util.datamodel.IntVec#getSimilarityBytewiseOverlap([I[I)D"
+  ],
+  "IntScoresTest.overlapRounding": [
+    "com.actelion.research.util.datamodel.IntVec#getSimilarityBytewiseOverlap([I[I)D"
+  ],
+  "IntScoresTest.packedProductControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvByteWise([I[I)D",
+    "com.actelion.research.util.datamodel.IntVec#multByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#multByteWise([I[I)D"
+  ],
+  "IntScoresTest.packedQueryControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBaseByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.queryBitsControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBaseBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.queryPopulation": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBaseBitWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBaseBitWise([I[I)D"
+  ],
+  "IntScoresTest.unsignedProducts": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInvByteWise([I[I)D",
+    "com.actelion.research.util.datamodel.IntVec#multByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#multByteWise([I[I)D"
+  ],
+  "IntScoresTest.unsignedQuery": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getScoreQueryInBaseByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.wideDeltas": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#cubicDistance(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#manhattanBlockDistance(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D"
+  ],
+  "IntScoresTest.wideProducts": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDist(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDist([I[I)D",
+    "com.actelion.research.util.datamodel.IntVec#getTanimotoDistInv(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#mult(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#mult([I[I)D"
+  ],
+  "IntScoresTest.wideSquares": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getEuclidDist(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getEuclidDistFast(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)D",
+    "com.actelion.research.util.datamodel.IntVec#getNorm()D"
+  ],
+  "IntWordsTest.allBits": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getBitsSet()I",
+    "com.actelion.research.util.datamodel.IntVec#setAllBits([I)V"
+  ],
+  "IntWordsTest.bitFieldBoundaries": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#extractForGivenResolution(Lcom/actelion/research/util/datamodel/IntVec;II)[I",
+    "com.actelion.research.util.datamodel.IntVec#isBitSet(II)Z",
+    "com.actelion.research.util.datamodel.IntVec#isBitSet([II)Z",
+    "com.actelion.research.util.datamodel.IntVec#setBit([II)V",
+    "com.actelion.research.util.datamodel.IntVec#toDoubleBitWise()[D"
+  ],
+  "IntWordsTest.bitRanges": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(I)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#AND(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#OR(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#OR(Ljava/util/List;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#allFieldsEquals(I)Z",
+    "com.actelion.research.util.datamodel.IntVec#clear()V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getBitsSet()I",
+    "com.actelion.research.util.datamodel.IntVec#isBitSet(I)Z",
+    "com.actelion.research.util.datamodel.IntVec#setBits(II)V",
+    "com.actelion.research.util.datamodel.IntVec#switchBit(I)V",
+    "com.actelion.research.util.datamodel.IntVec#unsetBit(I)V"
+  ],
+  "IntWordsTest.byteControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getByte([II)I",
+    "com.actelion.research.util.datamodel.IntVec#incrementByte([II)V",
+    "com.actelion.research.util.datamodel.IntVec#maskByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#setByte([III)V",
+    "com.actelion.research.util.datamodel.IntVec#setBytes(III)V",
+    "com.actelion.research.util.datamodel.IntVec#setBytes([II)V"
+  ],
+  "IntWordsTest.byteLayouts": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#getByte(I)I",
+    "com.actelion.research.util.datamodel.IntVec#getByte([II)I",
+    "com.actelion.research.util.datamodel.IntVec#getByteVec()[B",
+    "com.actelion.research.util.datamodel.IntVec#getByteVec(I)[B",
+    "com.actelion.research.util.datamodel.IntVec#getByteVec([I)[B",
+    "com.actelion.research.util.datamodel.IntVec#getByteWise()[I",
+    "com.actelion.research.util.datamodel.IntVec#getInt([B)I",
+    "com.actelion.research.util.datamodel.IntVec#toIntByteWise()[I",
+    "com.actelion.research.util.datamodel.IntVec#toStringBytes()Ljava/lang/String;"
+  ],
+  "IntWordsTest.denseControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#readBitStringDense(Ljava/io/File;)Ljava/util/List;",
+    "com.actelion.research.util.datamodel.IntVec#readBitStringDense(Ljava/lang/String;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#toStringBinary()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#toStringBinary(I)Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#toStringBinary(IZ)Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#toStringBinaryDense()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#toStringHex()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#writeBitStringDense(Ljava/io/File;Ljava/util/List;)V"
+  ],
+  "IntWordsTest.equalsOther": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#equals(Ljava/lang/Object;)Z"
+  ],
+  "IntWordsTest.hashAfterMutation": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#calculateHashCode()V",
+    "com.actelion.research.util.datamodel.IntVec#copy(Lcom/actelion/research/util/datamodel/IntVec;)V",
+    "com.actelion.research.util.datamodel.IntVec#hashCode()I",
+    "com.actelion.research.util.datamodel.IntVec#reduce(Ljava/util/List;)V",
+    "com.actelion.research.util.datamodel.IntVec#resize(I)V"
+  ],
+  "IntWordsTest.hashControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(Lcom/actelion/research/util/datamodel/IntVec;)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#allFieldsEquals(I)Z",
+    "com.actelion.research.util.datamodel.IntVec#calculateHashCode()V",
+    "com.actelion.research.util.datamodel.IntVec#calculateHashCode(Lcom/actelion/research/util/datamodel/IntVec;)I",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#get(I)I",
+    "com.actelion.research.util.datamodel.IntVec#hashCode()I",
+    "com.actelion.research.util.datamodel.IntVec#reduce(Ljava/util/List;)V",
+    "com.actelion.research.util.datamodel.IntVec#resize(I)V",
+    "com.actelion.research.util.datamodel.IntVec#set(I)V",
+    "com.actelion.research.util.datamodel.IntVec#set(II)V",
+    "com.actelion.research.util.datamodel.IntVec#set(Lcom/actelion/research/util/datamodel/IntVec;)V",
+    "com.actelion.research.util.datamodel.IntVec#toArray()[I"
+  ],
+  "IntWordsTest.incrementCarry": [
+    "com.actelion.research.util.datamodel.IntVec#getByte([II)I",
+    "com.actelion.research.util.datamodel.IntVec#incrementByte([II)V",
+    "com.actelion.research.util.datamodel.IntVec#setByte([III)V"
+  ],
+  "IntWordsTest.lastEmpty": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#readBitStringDense(Ljava/io/File;)Ljava/util/List;",
+    "com.actelion.research.util.datamodel.IntVec#writeBitStringDense(Ljava/io/File;Ljava/util/List;)V"
+  ],
+  "IntWordsTest.localizedWire": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#read(Ljava/io/InputStream;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#toString()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#write2String()Ljava/lang/String;"
+  ],
+  "IntWordsTest.orderingControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(Lcom/actelion/research/util/datamodel/IntVec;)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#compareTo(Lcom/actelion/research/util/datamodel/IntVec;)I",
+    "com.actelion.research.util.datamodel.IntVec#equal(Lcom/actelion/research/util/datamodel/IntVec;)Z"
+  ],
+  "IntWordsTest.packsBits": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([IZ)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([Z)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getBitWise()[I",
+    "com.actelion.research.util.datamodel.IntVec#getBitsSet()I",
+    "com.actelion.research.util.datamodel.IntVec#getIndicesBitsSet()Ljava/util/List;",
+    "com.actelion.research.util.datamodel.IntVec#getSizeForBits(I)I",
+    "com.actelion.research.util.datamodel.IntVec#isValidBitIndex(I)Z",
+    "com.actelion.research.util.datamodel.IntVec#size()I",
+    "com.actelion.research.util.datamodel.IntVec#sizeBits()I",
+    "com.actelion.research.util.datamodel.IntVec#sizeBytes()I"
+  ],
+  "IntWordsTest.prefixOrder": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#compareTo(Lcom/actelion/research/util/datamodel/IntVec;)I"
+  ],
+  "IntWordsTest.signedByte": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(I)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#get(I)I",
+    "com.actelion.research.util.datamodel.IntVec#setByte(II)V",
+    "com.actelion.research.util.datamodel.IntVec#subtractByteWise(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;"
+  ],
+  "IntWordsTest.textControl": [
+    "com.actelion.research.util.datamodel.IntVec#<init>()V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#hashCode()I",
+    "com.actelion.research.util.datamodel.IntVec#read(Ljava/io/File;)[Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#read(Ljava/io/InputStream;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#read(Ljava/lang/String;)V",
+    "com.actelion.research.util.datamodel.IntVec#toString()Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#toString(I)Ljava/lang/String;",
+    "com.actelion.research.util.datamodel.IntVec#write2String()Ljava/lang/String;"
+  ],
+  "IntWordsTest.unpackedFlag": [
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([IZ)V",
+    "com.actelion.research.util.datamodel.IntVec#get()[I"
+  ],
+  "IntWordsTest.vectorArithmetic": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(I)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>(Ljava/util/List;)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#add(Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#allFieldsEquals(I)Z",
+    "com.actelion.research.util.datamodel.IntVec#devide(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#get()[I",
+    "com.actelion.research.util.datamodel.IntVec#getNumberAbove([II)I",
+    "com.actelion.research.util.datamodel.IntVec#getRND(I)[I",
+    "com.actelion.research.util.datamodel.IntVec#minus(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#mult(D)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#multEl(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#norm2One()V",
+    "com.actelion.research.util.datamodel.IntVec#plus(Lcom/actelion/research/util/datamodel/IntVec;Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;",
+    "com.actelion.research.util.datamodel.IntVec#setRNDvalue(D)V",
+    "com.actelion.research.util.datamodel.IntVec#setRNDvalue(DD)V",
+    "com.actelion.research.util.datamodel.IntVec#sub(Lcom/actelion/research/util/datamodel/IntVec;)Lcom/actelion/research/util/datamodel/IntVec;"
   ],
   "IntegerBufferTest.fullWords": [
     "com.actelion.research.util.datamodel.IntArray#setAllBits([I)V"
@@ -17859,6 +18419,49 @@
     "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "SplineBoundaryTest.affine": [
+    "com.actelion.research.util.FastSpline#derivative()Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.FastSpline#value(D)D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#<init>()V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getLambda()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getResiduals()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getSigma()[D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getSmoothing()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#interpolate([D[D)Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setLambda(D)V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setSigma([D)V"
+  ],
+  "SplineBoundaryTest.continuity": [
+    "com.actelion.research.util.FastSpline#derivative()Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.FastSpline#value(D)D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#<init>()V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#interpolate([D[D)Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setLambda(D)V"
+  ],
+  "SplineBoundaryTest.endpoint": [
+    "com.actelion.research.util.FastSpline#derivative()Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.FastSpline#value(D)D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#<init>()V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getSmoothing()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#interpolate([D[D)Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setLambda(D)V"
+  ],
+  "SplineBoundaryTest.inputs": [
+    "com.actelion.research.util.FastSpline#value(D)D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#<init>()V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getResiduals()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#interpolate([D[D)Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setSigma([D)V"
+  ],
+  "SplineBoundaryTest.residuals": [
+    "com.actelion.research.util.FastSpline#value(D)D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#<init>()V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getResiduals()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#getSmoothing()D",
+    "com.actelion.research.util.SmoothingSplineInterpolator#interpolate([D[D)Lcom/actelion/research/util/FastSpline;",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setLambda(D)V",
+    "com.actelion.research.util.SmoothingSplineInterpolator#setSigma([D)V"
   ],
   "StandardizationAuditTest.acidControls": [
     "com.actelion.research.chem.ExtendedMolecule#getImplicitHydrogens(I)I",

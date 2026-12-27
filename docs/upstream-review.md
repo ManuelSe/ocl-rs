@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [397 characterizations](../validation/deviations/open.json) remain
+All [425 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -410,6 +410,34 @@ be reviewed when its result changes.
 | polygon-001 | The first point added to a zero-capacity polygon throws ArrayIndexOutOfBoundsException. An initially empty polygon should accept a first point, then grow normally. | [Controls](generic-geometry.md) · local review |
 | interaction-004 | Methanesulfonic acid changes from SO3 to SO2. The PO3 label disappears from methylphosphonic acid. The same group should be assigned for implicit and explicit ordinary hydrogen. | [Controls](interaction-statistics.md) · local review |
 | interaction-005 | A fresh methanol molecule retains an unassigned oxygen type. With only neighbour helpers an aromaticity check throws. The same types should be assigned as after ring helpers have been requested. | [Controls](interaction-statistics.md) · local review |
+| interaction-006 | For 0, 1, 0 and λ = 0.005 the fitted peak is 1.141521. The endpoint second derivatives are 0 and −17.171161. With a natural boundary at both ends the peak is 0.957845 and both endpoint curvatures vanish. | [Controls](spline-boundaries.md) · local review |
+| interaction-007 | For three equally weighted points the reported residual is 0.095898. The squared errors sum to 0.138814. The diagnostic should include the error at every input with positive sigma. | [Controls](spline-boundaries.md) · local review |
+| intvec-001 | Only the lowest 20 bits of each 32-bit word are set. Existing upper bits are cleared. All 32 positions should be set in every word. | [Controls](int-words.md) · local review |
+| intvec-002 | An underflow in the last byte can overwrite all three neighboring results. Only the low eight bits of a value belong in the selected byte. | [Controls](int-words.md) · local review |
+| intvec-003 | Incrementing 255 can set the low bit of an adjacent byte. An increment should affect only the selected byte. Its value should still wrap to zero. | [Controls](int-words.md) · local review |
+| intvec-004 | After copying, reducing or resizing, an equal fresh vector can receive a different hash and occupy another set entry. The hash of a changed vector should agree with its current words. | [Controls](int-words.md) · local review |
+| intvec-005 | With a shared prefix, the shorter vector compares equal to the longer one. In reverse order an array exception is thrown. The first unequal word determines order. A shorter matching prefix should sort first. | [Controls](int-words.md) · local review |
+| intvec-006 | Comparing with null or a different type throws an exception. Both comparisons should return false under the Java equality contract. | [Controls](int-words.md) · local review |
+| intvec-007 | Passing false still compresses zero and one into bits and rejects ordinary integer values. With binary disabled the input words should be copied as in the single-argument constructor. | [Controls](int-words.md) · local review |
+| intvec-008 | An empty final vector is dropped when the dense file is read back. Zero-word records should round-trip like empty records between nonempty vectors. | [Controls](int-words.md) · local review |
+| intvec-009 | Arabic digits emitted into the serialized payload cannot be parsed from UTF-8 by IntVec.read. Serialized data should use the same decimal digits as the length and hash fields regardless of display locale. | [Controls](int-words.md) · local review |
+| arraycalc-001 | The same Gini coefficient is returned for equal incomes and for a sample where all income is held by one person. For the sample [0, 0, 0, 4] the population coefficient is 0.75. | [Controls](array-calculations.md) · local review |
+| arraycalc-002 | An integer median can be outside the sample range even when both values are the same. Equal integer endpoints must have that same median. | [Controls](array-calculations.md) · local review |
+| arraycalc-003 | An infinite median is returned for two equal finite doubles near the upper limit. The median of two copies of the same finite number should be finite and equal to it. | [Controls](array-calculations.md) · local review |
+| arraycalc-004 | Two identical arrays can be left in the list when the last array has a different length. Retain one copy of each distinct ordered array. | [Controls](array-calculations.md) · local review |
+| arraycalc-005 | An array can be removed as a duplicate of a proper subset. Reversing the input order can change the result. Remove only permutations with identical multiplicities. | [Controls](array-calculations.md) · local review |
+| arraycalc-006 | An overlap is reported even when the first array is empty. An empty input cannot share any element with another array. | [Controls](array-calculations.md) · local review |
+| intvec-010 | A vector containing 65536 has zero norm. Its distance to the zero vector is also returned as zero. The norm and distance should both equal 65536 and the squared distance should be 4294967296. | [Controls](int-scores.md) · local review |
+| intvec-011 | Doubling both positive one-component vectors can change their similarity from 2/3 to −2/3. Common positive rescaling should preserve the count Tanimoto ratio. | [Controls](int-scores.md) · local review |
+| intvec-012 | Opposite unit vectors yield NaN. A vector of length five has a self-cosine of 0.2. Opposite unit directions have cosine −1. A nonzero vector has cosine 1 with itself. | [Controls](int-scores.md) · local review |
+| intvec-013 | The span from Integer.MIN_VALUE to Integer.MAX_VALUE is treated as one. A negative cubic distance can also be returned. Absolute differences should be nonnegative and cover the entire signed int range. | [Controls](int-scores.md) · local review |
+| intvec-014 | The dot product of packed counts 255 and 1 is −1 in the high byte and 255 in the low byte. Inverse Tanimoto can exceed 1. A simultaneous permutation of byte positions should preserve the product and inverse Tanimoto score. | [Controls](int-scores.md) · local review |
+| intvec-015 | One query count against 255 base counts can give a deficit of 2 in the highest byte. The query is covered by the base, so its deficit is zero regardless of byte position. | [Controls](int-scores.md) · local review |
+| intvec-016 | One missing bit out of four scores 1/6 when the bits are split between two words. A zero query word makes the score NaN. The documented ratio is total missing bits divided by total query bits, which is 1/4 here. | [Controls](int-scores.md) · local review |
+| intvec-017 | After 2²⁴ shared counts, 64 additional counts in only one operand are lost. Moving those counts to the front changes the result. Both orders should give the same ratio of summed minima to summed maxima. | [Controls](int-scores.md) · local review |
+| moledit-001 | A saturated ring reports success with just one atom. An aromatic ring can throw an array index exception. The supplied bond length should set the scale without changing the number of vertices. | [Controls](graph-construction.md) · local review |
+| moledit-002 | The shared edge and its two neighbors are all double bonds. The resulting composition is C6H4. The original double bond needs single bonds on either side. Three double bonds give C6H6. | [Controls](graph-construction.md) · local review |
+| moledit-003 | The bond being classified also satisfies the neighboring multiple bond check. An amide-type bond requires another relevant neighbor. An isolated imine, nitrile or nitrogen molecule does not have one. | [Controls](graph-construction.md) · local review |
 
 ## Documentation only
 

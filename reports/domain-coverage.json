@@ -1,5 +1,19 @@
 {
   "classes": {
+    "com.actelion.research.calc.ArrayUtilsCalc": {
+      "BRANCH": [
+        145,
+        384
+      ],
+      "LINE": [
+        309,
+        646
+      ],
+      "METHOD": [
+        49,
+        108
+      ]
+    },
     "com.actelion.research.calc.CorrelationCalculator": {
       "BRANCH": [
         48,
@@ -30,15 +44,15 @@
     },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        514,
+        518,
         900
       ],
       "LINE": [
-        942,
+        949,
         1661
       ],
       "METHOD": [
-        141,
+        142,
         207
       ]
     },
@@ -296,15 +310,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1522,
+        1554,
         2043
       ],
       "LINE": [
-        1620,
+        1643,
         1911
       ],
       "METHOD": [
-        133,
+        139,
         142
       ]
     },
@@ -404,15 +418,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        981,
+        1112,
         1417
       ],
       "LINE": [
-        1340,
+        1492,
         1667
       ],
       "METHOD": [
-        220,
+        231,
         232
       ]
     },
@@ -516,7 +530,7 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        350,
+        352,
         400
       ],
       "LINE": [
@@ -3558,6 +3572,20 @@
         18
       ]
     },
+    "com.actelion.research.util.SmoothingSplineInterpolator": {
+      "BRANCH": [
+        47,
+        48
+      ],
+      "LINE": [
+        85,
+        85
+      ],
+      "METHOD": [
+        11,
+        11
+      ]
+    },
     "com.actelion.research.util.SortedList": {
       "BRANCH": [
         46,
@@ -3602,15 +3630,15 @@
     },
     "com.actelion.research.util.datamodel.IntVec": {
       "BRANCH": [
-        41,
+        253,
         257
       ],
       "LINE": [
-        133,
+        742,
         754
       ],
       "METHOD": [
-        31,
+        120,
         120
       ]
     },

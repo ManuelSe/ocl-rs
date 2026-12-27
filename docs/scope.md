@@ -1,5 +1,14 @@
 # Public API evidence by area
 
+Use `python3 scripts/project.py status` for a quick count. **Explicit**
+means a mapped call in a test or reference runner. **Entered** means
+a recorded execution, including indirect calls. **Both** is their
+intersection. Each percentage uses all public methods and constructors,
+so a small area and a large area contribute according to their sizes.
+The summary checks the pin, inventory, call map, classification and
+overlap bounds before reporting. It cannot establish scientific coverage
+or independent acceptance.
+
 Run `python3 scripts/project.py coverage-java` after setup and inventory.
 The [summary](../reports/scope.json) includes the digest of
 `reports/local/api-scope.jsonl`. Each of its 13,582 rows records the
@@ -56,16 +65,16 @@ field-only groups.
 | Depiction | 143 | 100 | 118 | 97 | 1,562 / 2,450 | 794 / 1,513 |
 | Docking | 243 | 199 | 206 | 185 | 2,620 / 3,265 | 1,094 / 1,558 |
 | Formats | 614 | 353 | 439 | 353 | 6,061 / 10,688 | 3,899 / 8,525 |
-| Graph | 575 | 437 | 489 | 437 | 5,611 / 8,400 | 4,755 / 7,611 |
+| Graph | 575 | 492 | 502 | 492 | 5,786 / 8,400 | 4,920 / 7,611 |
 | Identity | 101 | 86 | 94 | 84 | 3,612 / 4,584 | 2,954 / 3,872 |
 | Interface | 1,792 | 37 | 52 | 37 | 282 / 13,901 | 96 / 7,307 |
-| Math | 2,015 | 182 | 194 | 182 | 1,587 / 18,603 | 879 / 9,863 |
+| Math | 2,015 | 230 | 241 | 230 | 1,876 / 18,603 | 1,015 / 9,863 |
 | Mechanics | 289 | 258 | 254 | 240 | 2,792 / 2,919 | 1,895 / 2,233 |
 | Models | 1,498 | 433 | 531 | 425 | 4,466 / 14,651 | 2,141 / 7,856 |
 | Reactions | 292 | 165 | 181 | 165 | 3,182 / 8,574 | 2,136 / 6,922 |
 | Search | 402 | 161 | 173 | 161 | 2,018 / 5,840 | 1,231 / 3,244 |
 | Shape | 425 | 172 | 296 | 157 | 2,271 / 3,389 | 696 / 1,133 |
-| Support | 1,222 | 281 | 351 | 281 | 2,123 / 10,015 | 827 / 4,396 |
+| Support | 1,222 | 393 | 444 | 393 | 2,744 / 10,015 | 1,049 / 4,396 |
 
 Two earlier coverage runs differed by two mechanics lines and two
 branches. Public entries and assertions

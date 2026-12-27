@@ -956,3 +956,15 @@ to a single-bond oxygen includes broader motifs than an isolated acid.
 The proposed alcohol correction excludes multiple-bond oxygen without
 changing single-bond policies. Retain unresolved overlap as a separate
 condition when a zero-length correction has no defined direction.
+
+### Public coverage and numerical compatibility
+
+Expose the overlap of mapped calls and measured entries in project
+status. Keep the denominator and provenance visible. No percentage
+of the full scientific gate is inferred from this count.
+
+Keep the original fitted chemistry tables on their existing spline
+endpoint convention. Evaluate the public mathematical endpoint
+equation separately. Leave ambiguous score directions open pending
+a decision on ranking semantics. Reversing the order could change
+which candidate is selected even when every score stays in range.

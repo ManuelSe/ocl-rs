@@ -2617,3 +2617,58 @@
 +  private static final boolean PIN = false;
    private static final String RESOURCE =
        "/resources/interactionstatistics/InteractionStatistics.txt";
+--- a/SplineBoundaryTest.java
++++ b/SplineBoundaryTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SplineBoundaryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void affine() {
+--- a/IntWordsTest.java
++++ b/IntWordsTest.java
+@@ -13,7 +13,7 @@
+
+ @ResourceLock(Resources.LOCALE)
+ class IntWordsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static IntVec words(int... data) {
+--- a/ArrayCalculationsTest.java
++++ b/ArrayCalculationsTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ArrayCalculationsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test void inequality() {
+     // Independent formula from the area under the empirical Lorenz curve.
+--- a/IntScoresTest.java
++++ b/IntScoresTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class IntScoresTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static IntVec v(int... data) {
+     return new IntVec(data);
+--- a/GraphConstructionTest.java
++++ b/GraphConstructionTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class GraphConstructionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ExtendedMolecule graph(String s) {
+     SmilesParser parser = new SmilesParser();

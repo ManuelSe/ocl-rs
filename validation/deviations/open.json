@@ -3988,5 +3988,285 @@
     "evidence": "docs/interaction-statistics.md",
     "observed": "A fresh methanol molecule retains an unassigned oxygen type. With only neighbour helpers an aromaticity check throws.",
     "expected": "The same types should be assigned as after ring helpers have been requested."
+  },
+  {
+    "id": "interaction-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SplineBoundaryTest.endpoint",
+    "control": "SplineBoundaryTest.affine",
+    "evidence": "docs/spline-boundaries.md",
+    "observed": "For 0, 1, 0 and λ = 0.005 the fitted peak is 1.141521. The endpoint second derivatives are 0 and −17.171161.",
+    "expected": "With a natural boundary at both ends the peak is 0.957845 and both endpoint curvatures vanish."
+  },
+  {
+    "id": "interaction-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SplineBoundaryTest.residuals",
+    "control": "SplineBoundaryTest.inputs",
+    "evidence": "docs/spline-boundaries.md",
+    "observed": "For three equally weighted points the reported residual is 0.095898. The squared errors sum to 0.138814.",
+    "expected": "The diagnostic should include the error at every input with positive sigma."
+  },
+  {
+    "id": "intvec-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.allBits",
+    "control": "IntWordsTest.bitRanges",
+    "evidence": "docs/int-words.md",
+    "observed": "Only the lowest 20 bits of each 32-bit word are set. Existing upper bits are cleared.",
+    "expected": "All 32 positions should be set in every word."
+  },
+  {
+    "id": "intvec-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.signedByte",
+    "control": "IntWordsTest.byteControl",
+    "evidence": "docs/int-words.md",
+    "observed": "An underflow in the last byte can overwrite all three neighboring results.",
+    "expected": "Only the low eight bits of a value belong in the selected byte."
+  },
+  {
+    "id": "intvec-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.incrementCarry",
+    "control": "IntWordsTest.byteControl",
+    "evidence": "docs/int-words.md",
+    "observed": "Incrementing 255 can set the low bit of an adjacent byte.",
+    "expected": "An increment should affect only the selected byte. Its value should still wrap to zero."
+  },
+  {
+    "id": "intvec-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.hashAfterMutation",
+    "control": "IntWordsTest.hashControl",
+    "evidence": "docs/int-words.md",
+    "observed": "After copying, reducing or resizing, an equal fresh vector can receive a different hash and occupy another set entry.",
+    "expected": "The hash of a changed vector should agree with its current words."
+  },
+  {
+    "id": "intvec-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.prefixOrder",
+    "control": "IntWordsTest.orderingControl",
+    "evidence": "docs/int-words.md",
+    "observed": "With a shared prefix, the shorter vector compares equal to the longer one. In reverse order an array exception is thrown.",
+    "expected": "The first unequal word determines order. A shorter matching prefix should sort first."
+  },
+  {
+    "id": "intvec-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.equalsOther",
+    "control": "IntWordsTest.orderingControl",
+    "evidence": "docs/int-words.md",
+    "observed": "Comparing with null or a different type throws an exception.",
+    "expected": "Both comparisons should return false under the Java equality contract."
+  },
+  {
+    "id": "intvec-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.unpackedFlag",
+    "control": "IntWordsTest.packsBits",
+    "evidence": "docs/int-words.md",
+    "observed": "Passing false still compresses zero and one into bits and rejects ordinary integer values.",
+    "expected": "With binary disabled the input words should be copied as in the single-argument constructor."
+  },
+  {
+    "id": "intvec-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.lastEmpty",
+    "control": "IntWordsTest.denseControl",
+    "evidence": "docs/int-words.md",
+    "observed": "An empty final vector is dropped when the dense file is read back.",
+    "expected": "Zero-word records should round-trip like empty records between nonempty vectors."
+  },
+  {
+    "id": "intvec-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntWordsTest.localizedWire",
+    "control": "IntWordsTest.textControl",
+    "evidence": "docs/int-words.md",
+    "observed": "Arabic digits emitted into the serialized payload cannot be parsed from UTF-8 by IntVec.read.",
+    "expected": "Serialized data should use the same decimal digits as the length and hash fields regardless of display locale."
+  },
+  {
+    "id": "arraycalc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.inequality",
+    "control": "ArrayCalculationsTest.equality",
+    "evidence": "docs/array-calculations.md",
+    "observed": "The same Gini coefficient is returned for equal incomes and for a sample where all income is held by one person.",
+    "expected": "For the sample [0, 0, 0, 4] the population coefficient is 0.75."
+  },
+  {
+    "id": "arraycalc-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.integerMidpoint",
+    "control": "ArrayCalculationsTest.percentiles",
+    "evidence": "docs/array-calculations.md",
+    "observed": "An integer median can be outside the sample range even when both values are the same.",
+    "expected": "Equal integer endpoints must have that same median."
+  },
+  {
+    "id": "arraycalc-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.doubleMidpoint",
+    "control": "ArrayCalculationsTest.percentiles",
+    "evidence": "docs/array-calculations.md",
+    "observed": "An infinite median is returned for two equal finite doubles near the upper limit.",
+    "expected": "The median of two copies of the same finite number should be finite and equal to it."
+  },
+  {
+    "id": "arraycalc-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.orderedDuplicates",
+    "control": "ArrayCalculationsTest.permutations",
+    "evidence": "docs/array-calculations.md",
+    "observed": "Two identical arrays can be left in the list when the last array has a different length.",
+    "expected": "Retain one copy of each distinct ordered array."
+  },
+  {
+    "id": "arraycalc-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.unorderedDuplicates",
+    "control": "ArrayCalculationsTest.permutations",
+    "evidence": "docs/array-calculations.md",
+    "observed": "An array can be removed as a duplicate of a proper subset. Reversing the input order can change the result.",
+    "expected": "Remove only permutations with identical multiplicities."
+  },
+  {
+    "id": "arraycalc-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayCalculationsTest.overlap",
+    "control": "ArrayCalculationsTest.membership",
+    "evidence": "docs/array-calculations.md",
+    "observed": "An overlap is reported even when the first array is empty.",
+    "expected": "An empty input cannot share any element with another array."
+  },
+  {
+    "id": "intvec-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.wideSquares",
+    "control": "IntScoresTest.euclideanControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "A vector containing 65536 has zero norm. Its distance to the zero vector is also returned as zero.",
+    "expected": "The norm and distance should both equal 65536 and the squared distance should be 4294967296."
+  },
+  {
+    "id": "intvec-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.wideProducts",
+    "control": "IntScoresTest.countControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "Doubling both positive one-component vectors can change their similarity from 2/3 to −2/3.",
+    "expected": "Common positive rescaling should preserve the count Tanimoto ratio."
+  },
+  {
+    "id": "intvec-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.cosineDirection",
+    "control": "IntScoresTest.cosineControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "Opposite unit vectors yield NaN. A vector of length five has a self-cosine of 0.2.",
+    "expected": "Opposite unit directions have cosine −1. A nonzero vector has cosine 1 with itself."
+  },
+  {
+    "id": "intvec-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.wideDeltas",
+    "control": "IntScoresTest.deltaControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "The span from Integer.MIN_VALUE to Integer.MAX_VALUE is treated as one. A negative cubic distance can also be returned.",
+    "expected": "Absolute differences should be nonnegative and cover the entire signed int range."
+  },
+  {
+    "id": "intvec-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.unsignedProducts",
+    "control": "IntScoresTest.packedProductControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "The dot product of packed counts 255 and 1 is −1 in the high byte and 255 in the low byte. Inverse Tanimoto can exceed 1.",
+    "expected": "A simultaneous permutation of byte positions should preserve the product and inverse Tanimoto score."
+  },
+  {
+    "id": "intvec-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.unsignedQuery",
+    "control": "IntScoresTest.packedQueryControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "One query count against 255 base counts can give a deficit of 2 in the highest byte.",
+    "expected": "The query is covered by the base, so its deficit is zero regardless of byte position."
+  },
+  {
+    "id": "intvec-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.queryPopulation",
+    "control": "IntScoresTest.queryBitsControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "One missing bit out of four scores 1/6 when the bits are split between two words. A zero query word makes the score NaN.",
+    "expected": "The documented ratio is total missing bits divided by total query bits, which is 1/4 here."
+  },
+  {
+    "id": "intvec-017",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IntScoresTest.overlapRounding",
+    "control": "IntScoresTest.overlapControl",
+    "evidence": "docs/int-scores.md",
+    "observed": "After 2²⁴ shared counts, 64 additional counts in only one operand are lost. Moving those counts to the front changes the result.",
+    "expected": "Both orders should give the same ratio of summed minima to summed maxima."
+  },
+  {
+    "id": "moledit-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphConstructionTest.scaledRings",
+    "control": "GraphConstructionTest.editorScale",
+    "evidence": "docs/graph-construction.md",
+    "observed": "A saturated ring reports success with just one atom. An aromatic ring can throw an array index exception.",
+    "expected": "The supplied bond length should set the scale without changing the number of vertices."
+  },
+  {
+    "id": "moledit-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphConstructionTest.sharedAlkene",
+    "control": "GraphConstructionTest.editorScale",
+    "evidence": "docs/graph-construction.md",
+    "observed": "The shared edge and its two neighbors are all double bonds. The resulting composition is C6H4.",
+    "expected": "The original double bond needs single bonds on either side. Three double bonds give C6H6."
+  },
+  {
+    "id": "moledit-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphConstructionTest.multipleBondSelfMatch",
+    "control": "GraphConstructionTest.amideControls",
+    "evidence": "docs/graph-construction.md",
+    "observed": "The bond being classified also satisfies the neighboring multiple bond check.",
+    "expected": "An amide-type bond requires another relevant neighbor. An isolated imine, nitrile or nitrogen molecule does not have one."
   }
 ]

@@ -292,12 +292,43 @@ def rules():
     print("11 skills, closed gate and phase rules passed")
 
 
+def coverage_summary(report, summary):
+    """Report callable overlap only for the matching inventory and test map."""
+    for key, path in [
+        ("inventory", "inventory/generated.json"),
+        ("tests", "inventory/test-api.json"),
+        ("classification", "scripts/scope.py"),
+    ]:
+        require(report[key] == sha(path), "stale coverage " + key)
+    require(report["pin"] == lock["sha"], "different coverage pin")
+    groups = report["groups"].values()
+    fields = ("declarations", "public", "explicit", "entered", "both")
+    counts = {field: sum(g[field] for g in groups) for field in fields}
+    require(counts["declarations"] == summary["public"], "public inventory")
+    total = counts["public"]
+    require(total > 0, "empty coverage")
+    for g in groups:
+        require(all(type(g[k]) is int for k in fields), "invalid coverage counts")
+        require(0 <= g["both"] <= min(g["explicit"], g["entered"]), "invalid overlap")
+        union = g["explicit"] + g["entered"] - g["both"]
+        require(union <= g["public"] <= g["declarations"], "invalid coverage union")
+    return "Public methods and constructors | " + " | ".join(
+        f"{key} {counts[key]:,}/{total:,} ({counts[key] / total:.1%})"
+        for key in ("explicit", "entered", "both")
+    )
+
+
 def status():
     print(
         "Java Reference Validation 1.0 in progress | Rust CLOSED | comprehensive coverage and independent sign-off missing"
     )
     try:
-        print(read("inventory/generated.json")["summary"])
+        summary = read("inventory/generated.json")["summary"]
+        try:
+            print(coverage_summary(read("reports/scope.json"), summary))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            print("Matching coverage report unavailable")
+        print(summary)
         for issue in read("validation/deviations/open.json"):
             print(issue["id"], issue["status"], issue["test"])
         print(
@@ -479,6 +510,7 @@ def main():
             import review
 
             review.check()
+            run(sys.executable, "scripts/test_status.py")
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_candidate.py")
             run(sys.executable, "scripts/test_record_bench.py")
