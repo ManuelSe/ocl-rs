@@ -1380,3 +1380,11 @@ and one numbered section per fix, including individual reproductions
 and results. Keep unrelated decisions separate. Never carry approvals
 over to a new patch. The [group register](review-groups.md) records
 the first consolidation and the publication hold on molfile-003.
+
+## 2026-12-27 · Separate confidence from impact
+
+Use the [confidence rubric](review-calibration.md#confidence-audit-after-pr-299)
+for internal review. The highest severity and weakest confidence
+determine a combined draft’s position. Retain each member’s rationale,
+exposure and compatibility risk. Keep grades outside published text
+and approval inputs. A high grade does not override a conflict hold.

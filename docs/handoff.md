@@ -63,6 +63,11 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
 
+- The [confidence audit](review-calibration.md#confidence-audit-after-pr-299)
+  covered 585 findings. After PR 299, 37 of 427 drafts are S3-A.
+  Keep molfile-003 blocked. The local review app supports both sort
+  priorities and a focused S3-A queue. The audit has no gate effect.
+
 - The [grouped review register](review-groups.md) supersedes the
   initial worksheet. All 109 combined patches passed their focused
   checks. The full integration excluding molfile-003 matched 2,374

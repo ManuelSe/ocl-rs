@@ -8,6 +8,13 @@ be reviewed when its result changes.
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
 
+### Confidence review after PR 299
+
+The [local audit](review-calibration.md#confidence-audit-after-pr-299)
+covers the original 428 decisions. The app tracks 111 submissions and
+427 drafts. PR 299 was checked against the approved title, body,
+head commit and changed files.
+
 ### Grouped drafts after PR 298
 
 The [group register](review-groups.md) maps 266 original drafts to
@@ -729,7 +736,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | rescale-002 | A finite (3, 4) vector scaled by 2⁹⁰⁰ becomes (0, 0) after normalization. At 2⁻¹⁰⁰⁰ the coordinates become infinite. Changing the length should leave the unit direction (0.6, 0.8) intact. | [Controls](scaling.md) · local review |
 | smileroot-001 | The cubic x³ returns NaN when bracketed by −1 and 1. The midpoint is already the root zero. | [Controls](solvers.md) · local review |
 | smileroot-002 | The iteration limit is reached even after the bracket is narrower than the requested tolerance. Convergence should be recognized at the requested accuracy. | [Controls](solvers.md) · local review |
-| conformerset-003 | A prefix containing three of four poses expands to four on reading. If a reflected pose is moved or the pair order is swapped, the saved coordinates can also be silently replaced. Each selected pose should be read back in its original position in the list, with its signed geometry preserved to the coordinate precision. | [Controls](shape-docking-sets.md) · local review |
+| conformerset-003 | A prefix containing three of four poses expands to four on reading. If a reflected pose is moved or the pair order is swapped, the saved coordinates can also be silently replaced. Each selected pose should be read back in its original position in the list, with its signed geometry preserved to the coordinate precision. | [Controls](shape-docking-sets.md) · [PR 299](https://github.com/Actelion/openchemlib/pull/299) open |
 | molfile-004 | An isotope label is lost when MASS is written as mAsS. A wedge is also missed when CFG is written as cFg. Each spelling should be read in the same way as its uppercase form. | [Controls](reaction-isotope-files.md) · local review |
 | rxn-003 | An RXN file can be left open after its contents have been read. The same happens if the header is rejected. The file should be closed on both paths. Readers supplied by the caller should remain open. | [Controls](reaction-isotope-files.md) · local review |
 | rxn-004 | A V3000 reaction is rejected when the two participant counts are separated by more than one space. Extra whitespace and mixed-case literals are permitted after the fixed V30 prefix. | [Controls](reaction-isotope-files.md) · local review |

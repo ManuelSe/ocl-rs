@@ -157,3 +157,45 @@ grouped by primary path and test file, then divided into groups of up
 to four. Matching files are a prompt to review common behavior. Keep
 independently debatable changes separable. Any combined patch needs a
 new review, tested examples and fresh approval. No approvals transfer.
+
+## Confidence audit after PR 299
+
+The original 428 decisions covered 585 individual findings. The
+conformer-set proposal became PR 299 and was included in the review.
+The remaining 427 drafts contain 584 findings. The following snapshot
+counts each draft once. Scores are local triage estimates.
+
+| Impact | A | B | C | D | Pending |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S3 | 37 | 21 | 1 | 1 | 60 |
+| S2 | 112 | 121 | 23 | 5 | 261 |
+| S1 | 31 | 36 | 13 | 14 | 94 |
+| S0 | 0 | 1 | 0 | 11 | 12 |
+| Total | 180 | 179 | 37 | 31 | 427 |
+
+The audit considered the recorded input, behavior, expected result,
+proposed change and controls for each finding. Source, documentation
+and callers were checked selectively. The notes identify a practical
+exposure or caller and a compatibility question for each finding.
+They cannot establish production frequency. Confidence describes the
+diagnosis. Neither patch safety nor independent scientific sign-off
+follows from these labels.
+
+- A requires a clear contradiction of a contract, mathematical
+  invariant or established chemical principle on a supported example.
+- B indicates strong evidence with a reasonable alternative interpretation.
+- C leaves intended behavior or input support unclear.
+- D covers improvements in presentation, documentation or robustness.
+
+Take the highest impact and weakest confidence in each group.
+For instance, strong evidence for some RDfile record losses coexists
+with an open question about mixed record types and a defensive
+change for failed reads. The group is S3-D. Each constituent retains
+its own explanation and grade. A new revision must be reassessed.
+
+All 46 Java examples in the 37 pending S3-A proposals were rerun
+against 4a80692d and their corresponding corrections. The observed
+output, first diagnostic line and exit status matched the previous
+observations on each side. Keep molfile-003 blocked by PR 280.
+Review the dative writer with both parser corrections. Review
+stored key compatibility before accepting canonicalization changes.
