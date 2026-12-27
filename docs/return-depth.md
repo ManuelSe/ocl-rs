@@ -64,4 +64,104 @@ in these two molecules. It is not a general chemistry criterion.
 A pose within 1e-10 radians of a state boundary requires investigation.
 The audit verifies the count and order of comparisons, discordances,
 exhaustion, block counts, hashes and the decision for every contrast.
-The ordinary verification command runs synthetic controls only.
+Ordinary verification runs synthetic controls and recounts the compact
+state archive. The slow Java capture and the independent geometric
+remeasurement are separate commands.
+
+## Observation on December 27
+
+Both passes of 983,040 ordered slots were identical, with raw SHA-256
+`3700bb1187efeec75f6887c59eea39fd31977d7bf93399d5e6410724378687ec`.
+Only one pass contributes to the [results](../reports/return-depth.json).
+The independent plane-normal calculation confirmed 883,456 poses and
+99,584 exhausted slots, including padding. No angular ties were seen.
+There were zero discordant paired sequences in any of the four groups.
+All 400 observed absolute frequency differences were zero. The 99%
+simultaneous radius of 0.04286642 is below the development margin of
+0.10. The lower bound on power at zero is 0.99999844 under the stated
+sampling assumptions.
+
+Each row below counts one traversal per block. Its partner gave the
+same counts. All returned at least seven poses. None returned ten.
+
+| Strategy | Molecule | Seven poses | Eight | Nine | Distinct sequences |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Pure random | Pentane | 0 | 7 | 12,281 | 12,071 |
+| Pure random | 1-chlorobutane | 0 | 7 | 12,281 | 12,071 |
+| Likelihood weighted | Pentane | 17 | 477 | 11,794 | 5,280 |
+| Likelihood weighted | 1-chlorobutane | 0 | 115 | 12,173 | 6,136 |
+
+No ordered state was repeated before exhaustion within any stream.
+As an exploratory pairing check, rotating the second traversal by
+one seed caused 12,288 sequence differences in each row except
+weighted pentane, which had 12,284. Under pure random selection the
+two compounds gave identical sequences within each seed. Under weighted
+selection they differed in 12,137 blocks. Every weighted first pose
+fell in state zero. All nine states were represented in the first slot
+under pure random selection. Seed pairing matters. The two compounds
+cannot be treated as independent replications of this result.
+
+## Compact replay
+
+`python3 scripts/depth_archive.py` checks the [index](../reports/return-depth-index.json)
+and compares the [ordered state rows](../reports/return-depth.txt)
+with all 400 cells, paired discordance and the stopping rule. Each row
+has the decimal seed, one space and eight ten-digit streams. Pure
+random comes first, then likelihood weighted. Within each strategy
+the order is CCCCC, C(CCC)C, CCCCCl, ClCCCC. The digit is three times
+the first sector plus the second, with 9 reserved for exhaustion.
+
+To regenerate after the two local captures and independent recount,
+run `python3 scripts/depth_archive.py --export`. It writes only under
+`reports/local`. The archive retains state and seed association. The
+original coordinates are required to recheck the angle assignments.
+The index catches drift and provides no independent authentication.
+
+Twelve archive edits were rejected. They covered count, state, group,
+decision, type and source changes, unexpected fields, wrong key order,
+a resumed stream, an altered state and a damaged checksum. All except
+the checksum case used recomputed hashes. An initial trial imported
+the older local helper and accepted a Boolean tie count. Repeating
+with the repository module rejected it. The stricter type checks
+also distinguish a Boolean state or decision from a number.
+
+## Early returns and retry limits
+
+These additional checks were chosen after the capture. They do not
+alter the development margin, block count or decision. Two new captures
+covered every one of the 1,246 streams with fewer than nine poses and
+the first 16 complete streams in each of the eight groups. Both
+[passes](../reports/return-stops.json) gave the same [records](../reports/return-stops.txt)
+using four and three workers. Each row lists seed, strategy, traversal,
+counted poses, reported poses, potential poses, permutations, generated
+sets and the reported failure counter. All streams reported nine
+permutations. The 34
+seven-pose streams and 1,212 eight-pose streams produced exactly that
+many sets. All reported failure counters were zero, including the 128
+nine-pose controls. This does not exclude steric adjustments. For
+example, the strategy checks the previous strain only after the
+maximum-count exit and compares it with a threshold. The stored
+sectors also allow angles displaced from their original peaks. Rerun with `python3 scripts/return_stops.py`.
+
+The random strategy explicitly allows a stop after 64 unsuccessful
+attempts to draw a new index set. For the pure random arm, an
+[independent draw model](../validation/differential/UniformStop.java)
+uses Java Random and a nine-entry seen table. It consumes three
+single-choice draws for the rigid fragments and two three-way torsion
+draws per attempt. No OCL classes are used. The predicted count
+matched each of the 49,152 pure random streams, including the seven
+early seeds shared between compounds and traversal orders. This
+model does not cover the weighted arm.
+
+```sh
+java validation/differential/UniformStop.java <reports/return-depth.txt
+```
+
+The output was `12288 7 [1, 0, 0]`. Compared with the 64-attempt model,
+one seed changed with 63 attempts and none with 65. The middle count
+is the number of mismatches with observed stream lengths. To distinguish
+both boundaries, scan positive seeds in order for the first counts
+that differ between adjacent limits in the draw model. The resulting
+[separate tests](../validation/java/src/test/java/UniformReturnTest.java)
+require nine returns at 24061 and eight at 22578. These two cases are
+diagnostic controls outside the statistical sample.

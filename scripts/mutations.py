@@ -1047,6 +1047,22 @@ def domain_specs():
             "connectedSets",
             "assertEquals( connected(adjacent, 2, 5),",
         ),
+        (
+            "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom",
+            "MAX_TRIES_FOR_NEW = 64",
+            "MAX_TRIES_FOR_NEW = 63",
+            "UniformReturnTest",
+            "lastChance",
+            "assertEquals(9, observed(24061));",
+        ),
+        (
+            "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom",
+            "MAX_TRIES_FOR_NEW = 64",
+            "MAX_TRIES_FOR_NEW = 65",
+            "UniformReturnTest",
+            "noExtraDraw",
+            "assertEquals(8, observed(22578));",
+        ),
     ]
 
 

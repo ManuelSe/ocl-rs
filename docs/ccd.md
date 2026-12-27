@@ -204,3 +204,16 @@ This does not establish exact duplicates, scaffold independence or global
 novelty. No membership changed. Preserve all reserved cases and report
 the overlap strata separately in a future reviewed evaluation. No reserved
 structures were loaded or submitted to either toolkit by this audit.
+
+## December 27 replay through build 208
+
+The [combined build](../reports/ccd-combined208.json) through
+phesamath-006 passed both captures on all 41,857 development inputs.
+The [four-way replay](../reports/ccd-replay208.json) preserved ordered
+atoms and bonds. Only generated planar coordinates changed. The counts
+were 105 between release passes, 106 between combined passes and 106,
+109, 107 and 109 across the two builds in row-major order. All 13
+corruption checks were rejected. Replaying the same captures twice
+gave identical report bytes. Use the command above with
+`reports/local/ccd-merged208` as the second directory. All 10,569
+reserved entries stayed outside Java evaluation.

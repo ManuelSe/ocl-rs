@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-153 additional methods exercise consequences of the same findings.
+158 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -156,6 +156,11 @@ basis. None of these sites authorizes a scientific exception.
 | TerminalAcceptorGradientTest.terminalGroups | Check one-neighbour gradients at molecular acceptors. |
 | TerminalAcceptorGradientTest.coordinateOrder | Preserve acceptor direction derivatives under coordinate permutations. |
 | AcceptorGradientTest.otherBranches | Apply the transverse projection to the one-neighbour case in the existing control. |
+| SmartsGuessTest.symbolLists | Detect positive symbol lists in both query-capable modes. |
+| SmartsGuessTest.reaction | Reparse the complete reaction when an atom list reveals a query. |
+| AcceptorSumGradientTest.spatialScores | Check each coordinate of the normalized sum against the displaced score. |
+| AcceptorSumGradientTest.zeroLengthsAndCancellation | Check the zero convention separately for vanishing bonds or resultants. |
+| AcceptorSumGradientTest.almostOpposite | Retain the large directional response for nearly cancelling contributions. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -222,8 +227,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2348 JUnit methods, the following release check
-requires 748 specific failures among 2347 portable methods. Four are
+For the test revision with 2365 JUnit methods, the following release check
+requires 757 specific failures among 2364 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -295,6 +300,13 @@ For mmffparam-003, 3 additional checks are required.
 For phesamath-004, 3 additional checks are required.
 For stereobond-004, 1 additional check is required.
 For phesamath-005, 3 additional checks are required.
+For smiles-010, 2 additional checks are required.
+For phesamath-006, 3 additional checks are required.
+The shared AcceptorGradientTest.otherBranches assertion fails first
+at line 81 when phesamath-005 remains. If only phesamath-006 remains
+it fails at line 78 on a later loop iteration. The method is counted
+once. Both, either and neither proposal were checked against the
+same corrected expectations.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -605,7 +617,9 @@ rejects the comparison.
     --outstanding mcs-007 --outstanding shredder-001 \
     --outstanding shredder-002 --outstanding shredder-003 \
     --outstanding phesamath-004 --outstanding stereobond-004 \
-    --outstanding phesamath-005 --outstanding srsearch-004 \
+    --outstanding phesamath-005 --outstanding smiles-010 \
+    --outstanding structurecalc-009 --outstanding structurecalc-010 \
+    --outstanding phesamath-006 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

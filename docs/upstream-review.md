@@ -1,9 +1,20 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [690 characterizations](../validation/deviations/open.json) remain
+All [694 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
+
+### Review app reconciliation at build 208
+
+The 694 pin characterizations and 694 app entries happen to have
+equal totals. They are different sets. Of the characterizations, 106
+are linked to submissions, 587 to drafts and one to upstream PR 186.
+The app contains 103 submissions and 591 drafts, including seven
+documentation changes and two later-version regressions across the
+two queues. Related cases can share a proposal. The HTTP and offline
+copies were checked, including the raw and rendered bodies of the
+latest drafts. Every pending proposal has a fenced Java example.
 
 ### Review app reconciliation at build 201
 
@@ -741,6 +752,10 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | phesamath-004 | An axial displacement of a donor hydrogen gives a derivative of 0.15 even though the direction stays fixed. Doubling the bond length leaves the reported transverse derivative unchanged. Motion along a bond leaves its direction unchanged. At twice the length, a given transverse motion turns the bond by half as much. | [Controls](bond-direction-gradients.md) · local review |
 | stereobond-004 | An allene with a wedge to H passes validation. Its configuration becomes unknown after removing H with 2D stereo repair enabled. The same configuration should be shown on a remaining single bond, as it is for a tetrahedral centre. | [Controls](hydrogen-axis-removal.md) · local review |
 | phesamath-005 | The nitrile nitrogen in acetonitrile gives a nonzero derivative for a displacement along the C≡N bond, even though its direction stays fixed. The axial derivative is zero. For a transverse displacement the direction changes inversely with bond length, giving 0.125 at 1.2 Å in the example. | [Controls](terminal-acceptor-gradients.md) · local review |
+| smiles-010 | Trimethylamine is matched by [C,N][NH2] in guess mode. isSmarts() returns false. Methylamine should match and trimethylamine should be rejected. The comma marks a query. | [Controls](smarts-guess.md) · local review |
+| structurecalc-009 | A null result is returned by `extractFragments()` even for a six-carbon chain. One component should be returned at this size, as specified in the method documentation. | [Controls](component-extraction.md) · local review |
+| structurecalc-010 | A C≡N bond is reported with order zero after the two atoms are copied. Wedge bonds are also reduced to plain single bonds. The stored bond type and the direction from the first endpoint to the second should be retained. | [Controls](component-extraction.md) · local review |
+| phesamath-006 | Stretching a C–O bond in dimethyl ether leaves the oxygen direction unchanged, yet an axial derivative of −1/3 is returned for the first carbon. The axial derivative is zero. Turning one of the two bonds turns the bisector by half as much. This gives a transverse derivative of 1/(6√2) in the example. | [Controls](acceptor-sum-gradients.md) · local review |
 
 ## Documentation only
 

@@ -1324,3 +1324,23 @@ retain a no-spare-bond case. Use Cartesian differences of the actual
 normalized score to challenge gradients. Keep undefined directions
 separate from smooth derivatives. The one-neighbour acceptor proposal
 also changes the earlier branch control on the corrected copy only.
+
+## 2026-12-27 · Parser detection, extraction and shared assertions
+
+Use independent amine matches to establish the direction of SMARTS
+differences. Track reaction reclassification as part of that proposal.
+Keep the null-returning extraction stub distinct from a failure to copy
+bond metadata. Retain the original failure in the shared acceptor
+control when both defects remain. Check the second site only after the
+one-neighbour fix has been applied. Never count a second failure in
+a method that stops at its first assertion.
+
+## 2026-12-27 · Preserving paired development results
+
+Keep the per-seed ordering of all ten positions including exhausted
+slots so the statistical decisions can be checked without the local
+coordinate captures. Check the geometry separately against those
+captures. Replaying a generator stop condition or choosing extra seeds
+to challenge retry limits is exploratory work. It does not add to the
+number of independent blocks or change the prespecified comparison.
+Keep the held-out CCD partition outside the development rerun.

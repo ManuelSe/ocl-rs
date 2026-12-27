@@ -338,3 +338,11 @@ Assign the whole negative charge to each type 76 nitrogen and require
 the formal charge vector with two −0.5 entries to fail. Exclude the
 maximum fragment size and require disagreement with the independent
 connected subset enumeration on five vertices.
+
+### Random torsion retry boundary
+
+At seed 24061 the last distinct index set needs attempt 64. Lowering
+the retry count to 63 must reduce the number of returned poses to
+eight. At seed 22578 a 65th attempt would add a ninth pose. Both
+mutations are required to fail at the corresponding count assertions
+in [the boundary checks](return-depth.md#early-returns-and-retry-limits).

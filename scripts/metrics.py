@@ -101,7 +101,7 @@ def summarize(xml, folder):
 
 read_scope = {
     "com.actelion.research.chem." + n
-    for n in "Molecule ExtendedMolecule StereoMolecule SmilesParser Canonizer RingCollection IDCodeParser IDCodeParserWithoutCoordinateInvention MolfileCreator MolfileV3Creator MolfileParser io.SDFileParser SSSearcher reaction.Reaction reaction.ReactionEncoder descriptor.DescriptorHandlerLongFFP512 prediction.CLogPPredictor prediction.SolubilityPredictor conf.BondAngleSet forcefield.mmff.ForceFieldMMFF94 phesa.PheSAAlignment phesa.ShapeVolume docking.receptorpharmacophore.NegativeReceptorImage AbstractDepictor SVGDepictor Depictor2D docking.ScoringTask docking.scoring.plp.PLPTerm conf.SymmetryCorrectedRMSDCalculator".split()
+    for n in "Molecule ExtendedMolecule StereoMolecule SmilesParser SmilesAtomParser Canonizer RingCollection IDCodeParser IDCodeParserWithoutCoordinateInvention MolfileCreator MolfileV3Creator MolfileParser io.SDFileParser SSSearcher reaction.Reaction reaction.ReactionEncoder descriptor.DescriptorHandlerLongFFP512 prediction.CLogPPredictor prediction.SolubilityPredictor conf.BondAngleSet forcefield.mmff.ForceFieldMMFF94 phesa.PheSAAlignment phesa.ShapeVolume docking.receptorpharmacophore.NegativeReceptorImage AbstractDepictor SVGDepictor Depictor2D docking.ScoringTask docking.scoring.plp.PLPTerm conf.SymmetryCorrectedRMSDCalculator".split()
 }
 
 
@@ -1252,8 +1252,12 @@ def check_tests(cases):
             "phesamath-004",
             "stereobond-004",
             "phesamath-005",
+            "smiles-010",
+            "structurecalc-009",
+            "structurecalc-010",
+            "phesamath-006",
         }
-        and len(deviations) == len(gate["unresolved"]) == 690,
+        and len(deviations) == len(gate["unresolved"]) == 694,
         "review discrepancy registry",
     )
     for d in deviations:

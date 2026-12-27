@@ -404,6 +404,17 @@ def expected_outcomes(outstanding, revision=None):
             "TerminalAcceptorGradientTest.coordinateOrder",
             "AcceptorGradientTest.otherBranches",
         })
+    if "smiles-010" in outstanding:
+        failures.update({
+            "SmartsGuessTest.symbolLists",
+            "SmartsGuessTest.reaction",
+        })
+    if "phesamath-006" in outstanding:
+        failures.update({
+            "AcceptorSumGradientTest.spatialScores",
+            "AcceptorSumGradientTest.zeroLengthsAndCancellation",
+            "AcceptorSumGradientTest.almostOpposite",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
@@ -443,6 +454,13 @@ def expected_outcomes(outstanding, revision=None):
                 "changed rotation failure")
         failures.add(shared)
         known[shared] = "org.opentest4j.AssertionFailedError rotationAndAxisDerivative:155"
+    # With terminal acceptors fixed the next neighbour count fails instead.
+    if "phesamath-006" in outstanding and "phesamath-005" not in outstanding:
+        shared = "AcceptorGradientTest.otherBranches"
+        require(known[shared] == "org.opentest4j.AssertionFailedError otherBranches:81",
+                "changed terminal acceptor failure")
+        failures.add(shared)
+        known[shared] = "org.opentest4j.AssertionFailedError otherBranches:78"
     require(failures <= names & known.keys(), "missing characterization")
     return {key: known[key] if key in failures else "pass" for key in names}
 

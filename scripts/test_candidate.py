@@ -353,6 +353,18 @@ class CandidateComparison(unittest.TestCase):
                 "TerminalAcceptorGradientTest.coordinateOrder",
                 "AcceptorGradientTest.otherBranches",
             }),
+            ("smiles-010", {
+                "SmartsGuessTest.amine",
+                "SmartsGuessTest.symbolLists",
+                "SmartsGuessTest.reaction",
+            }),
+            ("phesamath-006", {
+                "AcceptorGradientTest.otherBranches",
+                "AcceptorSumGradientTest.orthogonalArms",
+                "AcceptorSumGradientTest.spatialScores",
+                "AcceptorSumGradientTest.zeroLengthsAndCancellation",
+                "AcceptorSumGradientTest.almostOpposite",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
@@ -383,6 +395,23 @@ class CandidateComparison(unittest.TestCase):
             for key in cases:
                 with self.assertRaises(ValueError):
                     candidate.compare_tests(expected, {**expected, key: "pass"})
+
+    def test_terminal_and_multi_neighbour_failure_order(self):
+        key = "AcceptorGradientTest.otherBranches"
+        terminal = "org.opentest4j.AssertionFailedError otherBranches:81"
+        later = "org.opentest4j.AssertionFailedError otherBranches:78"
+        for remaining, failure in (
+            ([], "pass"),
+            (["phesamath-005"], terminal),
+            (["phesamath-006"], later),
+            (["phesamath-006", "phesamath-005"], terminal),
+        ):
+            with self.subTest(remaining=remaining):
+                expected = candidate.expected_outcomes(remaining)
+                self.assertEqual(failure, expected[key])
+                for incorrect in {terminal, later, "pass"} - {failure}:
+                    with self.assertRaises(ValueError):
+                        candidate.compare_tests(expected, {**expected, key: incorrect})
 
     def test_rotation_and_cartesian_failure_order(self):
         key = "ShapePoseTest.rotationAndAxisDerivative"

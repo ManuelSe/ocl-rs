@@ -702,6 +702,18 @@
       "mutated": "3c18aca65c145a7bc158a68c5925ad1455f4801926f37ebc0d940ee6a5c865e1",
       "owner": "shredder/FragmentGenerator",
       "test": "ShredderTest.connectedSets"
+    },
+    {
+      "assertion": "assertEquals(9, observed(24061));",
+      "mutated": "90c8656df4285ef7f3495f81127a6c4e0e8caf9ab325f9fe31d2b2f614d76eeb",
+      "owner": "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom",
+      "test": "UniformReturnTest.lastChance"
+    },
+    {
+      "assertion": "assertEquals(8, observed(22578));",
+      "mutated": "2f85a7d84147fdb172f1808041750abd9987bf66202a5d63f49fb4b173be1b75",
+      "owner": "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom",
+      "test": "UniformReturnTest.noExtraDraw"
     }
   ]
 }

@@ -6,7 +6,7 @@ from itertools import combinations
 import math
 
 import return_depth as protocol
-from common import local, read, require, sha
+from common import dump, local, read, require, sha
 
 # Independent path maps in paired order.
 PAIRS = (("CCCCC", "C(CCC)C"), ("CCCCCl", "ClCCCC"))
@@ -105,7 +105,8 @@ def check(report, bins, different):
     for m in (2,3):
         for g,names in enumerate(PAIRS):
             total=different[m,g]
-            require(next(groups,None)==dict(mode=m,names=list(names),discordant=total),"group")
+            expected = dict(mode=m, names=list(names), discordant=total)
+            require(dump(next(groups, None)) == dump(expected), "group")
             last=[0,0]
             for slot in range(1,11):
                 distance=0
@@ -115,8 +116,9 @@ def check(report, bins, different):
                     distance+=abs(delta)
                     accept=abs(delta)<=702
                     passed &= accept
-                    require(next(cells,None)==dict(mode=m,names=list(names),slot=slot,state=state,
-                            counts=counts,effect=delta/n,inside=accept),"cell")
+                    expected = dict(mode=m, names=list(names), slot=slot, state=state,
+                                    counts=counts, effect=delta/n, inside=accept)
+                    require(dump(next(cells, None)) == dump(expected), "cell")
                 require(distance<=2*total, "traversal difference")
                 for i in range(2):
                     require(sum(bins[m,g,slot,s,i] for s in range(10))==n,"mass")

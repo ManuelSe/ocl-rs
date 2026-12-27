@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 690 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 694 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,10 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [CCD comparison 208](ccd.md#december-27-replay-through-build-208) | 41,857 development inputs across four captures | Generated positions vary |
+| [SMARTS guessing](smarts-guess.md) | 180 lists with an amino group and 2,880 searches | 72 extra matches, separate H case under review |
+| [Component extraction](component-extraction.md) | 4,320 orders across three paths, both enantiomers | Clear recursion and null compatibility |
+| [Multi-neighbour acceptors](acceptor-sum-gradients.md) | 5,184 randomized and 6,960 molecular derivatives | Nearly cancelling directions |
 | [Connected sets](shredder.md) | 1,024 labelled five-vertex graphs, size bounds, repeated calls | Fragment colours and indices |
 | [Hydrogen removal](hydrogen-axis-removal.md) | 69,120 allene arrangements and 4,416 tetrahedral geometries | No spare wedge or atypical drawings |
 | [Donor and exit vectors](bond-direction-gradients.md) | 3,456 spatial and 1,980 molecular finite differences | Degenerate direction |
@@ -36,7 +40,7 @@
 | [Reaction isotope files](reaction-isotope-files.md) | 1,152 external records and 13 parser methods | No general CTfile grammar claim |
 | [Shape docking and subsets](shape-docking-sets.md) | 64 ordered selections and rigid transport checks | Explicit fallback loses individual reflection flags |
 | [Rank statistics](rank-statistics.md) | 10,201 scale pairs and 125 integer triples | Finite inputs |
-| [Return depth](return-depth.md) | 400 prespecified contrasts and synthetic controls | Separate development capture |
+| [Return depth](return-depth.md) | 400 contrasts, 983,040 slots, two strategies | Two compounds, shared seed blocks |
 | [CDX import](cdxml-import.md) | Ten isolated corrections, 90 Java example runs | No JavaScript execution or recovery of missing stereo |
 | [Pharmacophore subsets](subflexophores.md) | 1,024 ordered subsets and 320 hard point checks | Synthetic geometry |
 | [Pharmacophore operations](visual-histogram-operations.md) | Centering, merge ownership and category mapping | Mixed-mode merging unresolved |
@@ -288,11 +292,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 843 differences across
-690 focused regressions and 153 related methods. All 630 distinct paired
+time with proposed expectations. The pin produced 852 differences across
+694 focused regressions and 158 related methods. All 634 distinct paired
 controls passed.
 
-The 2348 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2365 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -332,16 +336,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5336 of 13,582 public
-declarations, leaving 8,246 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5343 of 13,582 public
+declarations, leaving 8,239 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 337
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,195 were entered](../reports/reach.json)
-(60.3%), 5336 were explicitly called (52.0%) and 5231 were both entered and explicitly called. 105 targets without a measured entry
+Of 10,268 public methods and constructors, [6,206 were entered](../reports/reach.json)
+(60.4%), 5343 were explicitly called (52.0%) and 5239 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -400,7 +404,8 @@ is made from internal execution.
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
-| SmilesParser | 605 / 820 | 585 / 814 |
+| SmilesAtomParser | 286 / 468 | 241 / 517 |
+| SmilesParser | 629 / 820 | 603 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |
@@ -477,7 +482,7 @@ is made from internal execution.
 | PPNodeViz | 101 / 104 | 11 / 12 |
 | PPNodeVizTriangle | 25 / 28 | 3 / 6 |
 | com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
-| StructureCalculator | 594 / 695 | 534 / 660 |
+| StructureCalculator | 624 / 695 | 551 / 660 |
 | ObjectiveBlurFlexophoreHardMatchUncovered | 458 / 509 | 207 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
@@ -712,9 +717,9 @@ is made from internal execution.
 | TorsionSet | 52 / 52 | 21 / 24 |
 | TorsionSetEliminationRule | 19 / 19 | 12 / 12 |
 | TorsionSetEncoder | 87 / 87 | 40 / 40 |
-| TorsionSetStrategy | 176 / 216 | 103 / 138 |
+| TorsionSetStrategy | 179 / 216 | 108 / 138 |
 | TorsionSetStrategyLikelySystematic | 61 / 72 | 39 / 54 |
-| TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
+| TorsionSetStrategyRandom | 34 / 35 | 24 / 26 |
 | AxialStereoRule | 56 / 103 | 52 / 94 |
 | ConformationSelfOrganizer | 325 / 549 | 258 / 336 |
 | DistanceRule | 366 / 389 | 221 / 256 |

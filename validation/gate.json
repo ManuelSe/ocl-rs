@@ -693,7 +693,11 @@
     "shredder-003",
     "phesamath-004",
     "stereobond-004",
-    "phesamath-005"
+    "phesamath-005",
+    "smiles-010",
+    "structurecalc-009",
+    "structurecalc-010",
+    "phesamath-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -1,0 +1,48 @@
+{
+  "archive": "889a36907f22496d264e674f38f39e3735e8dd34933b7ecb4698b815ef52081f",
+  "counts": [
+    [
+      7,
+      7,
+      9,
+      9,
+      7,
+      0,
+      34
+    ],
+    [
+      8,
+      8,
+      9,
+      9,
+      8,
+      0,
+      1212
+    ],
+    [
+      9,
+      9,
+      9,
+      9,
+      9,
+      0,
+      128
+    ]
+  ],
+  "digest": "ef078f7bb99806bb44a2424af75276de74afff5c097c7c2ead45ce3499c2017e",
+  "inputs": {
+    "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+    "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+    "comparator": "2c0c6804237c0ea1565397c002a797d3ebf4490399b795f704db663736c50e1b",
+    "first": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+    "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "probe": "c3ceb36580de4d8cd7fbba4ae23321e8e6ee955baca7517d2d75b763c951a681",
+    "rotors": "2f674337999f7106d14e38d0d663a0a07652485b83935d4f707bf4df3b0e7f1c",
+    "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+    "transitions": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5"
+  },
+  "java": "a59b82557260bc7a4d300000c6d0e10e12787ab93c3003e26c21b9cf17b89cfb",
+  "records": 1374,
+  "script": "9a31895002b64a0d859aa5a01cee6584cbc55086cd7dbdf2cbd275d94fa0bc45"
+}

@@ -52,6 +52,17 @@ def verify(directory):
         "rotors": "scripts/two_rotors.py",
         "probe": protocol.PROBE,
     }
+    expected = set(inputs) | {
+        "runtime", "build", "jar", "pin", "raw", "blocks", "slots", "frames", "exhausted",
+        "boundaryTies", "comparisons", "groups", "margin", "radius", "powerAtZero", "equivalent",
+    }
+    require(set(report) == expected, "report fields")
+    for field in ("build", "jar", "raw"):
+        value = report[field]
+        require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), field)
+    require(isinstance(report["runtime"], str) and report["runtime"].strip(), "runtime")
+    for field in ("blocks", "slots", "frames", "exhausted", "boundaryTies"):
+        require(type(report[field]) is int, field)
     for name, path in inputs.items():
         require(report[name] == sha(path), f"changed protocol input {name}")
     require(report["pin"] == protocol.powered.lock["sha"], "changed pin")
