@@ -58,9 +58,57 @@ def domain(owner):
     return "graph"
 
 
+def owner_routes(api):
+    """Classify declaring names, not whether arbitrary Java calls type check."""
+    types = {name: row for name, row in api.items() if "#" not in name}
+    visible = set()
+    inherited = defaultdict(list)
+    for name, row in sorted(types.items()):
+        require(row["kind"] in {"CLASS", "INTERFACE", "ENUM"}, "invalid type " + name)
+        parent, nested, _ = name.rpartition("$")
+        # Verified against InnerClasses on this pin. A dollar in a future
+        # top-level name needs explicit review rather than a guessed parent.
+        require(not nested or parent in types, "missing enclosing type " + name)
+        if "public" in row["modifiers"] and (not nested or parent in visible):
+            visible.add(name)
+            for method in row["inherited"]:
+                inherited[method].append(name)
+
+    result = {}
+    for key, row in api.items():
+        if row["kind"] not in ("METHOD", "CONSTRUCTOR") or "public" not in row["modifiers"]:
+            continue
+        owner = key.split("#")[0]
+        require(owner in types, "missing declaring type " + owner)
+        if owner in visible:
+            result[key] = "publicChain"
+        elif key in inherited:
+            require(row["kind"] == "METHOD", "inherited constructor " + key)
+            result[key] = "inheritedByPublic"
+        else:
+            result[key] = "restrictedChain"
+    return result
+
+
+def owner_summary(rows):
+    counts = defaultdict(Counter)
+    owners = defaultdict(set)
+    for key, row in rows.items():
+        if "calls" in row:
+            route = row["declaringType"]
+            owners[route].add(key.split("#")[0])
+            bucket = counts[route]
+            bucket["callable"] += 1
+            bucket["explicit"] += bool(row["calls"])
+            bucket["entered"] += row["entered"]
+            bucket["both"] += bool(row["calls"]) and row["entered"]
+    return {k: dict(v, owners=len(owners[k])) for k, v in sorted(counts.items())}
+
+
 def targets(inventory, calls, hits):
     api = inventory["api"]
     require(inventory["pin"] == lock["sha"], "scope pin")
+    routes = owner_routes(api)
     witnesses = defaultdict(list)
     for test, names in sorted(calls.items()):
         require(
@@ -85,7 +133,7 @@ def targets(inventory, calls, hits):
             "mismatched source " + key,
         )
         if row["kind"] in ("METHOD", "CONSTRUCTOR"):
-            entry.update(entered=key in hits, calls=witnesses.pop(key, []))
+            entry.update(declaringType=routes[key], entered=key in hits, calls=witnesses.pop(key, []))
         result[key] = entry
     require(not witnesses, "unknown public callable")
     require(set(owners) <= components.keys(), "unknown component")
@@ -197,6 +245,7 @@ def capture(inventory, calls, hits, xml, totals, folder=local):
             classification=sha(__file__),
             records=sha(table),
             groups=groups,
+            declaringTypes=owner_summary(rows),
             components=component_reach(inventory["components"], rows),
         ),
     )

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [583 characterizations](../validation/deviations/open.json) remain
+All [593 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -597,6 +597,16 @@ be reviewed when its result changes.
 | diastereo-001 | Only one of the two middle carbons is given a stereo bond. Swapping just the hydrogen bonds changes which carbon is chosen. The two sites should be equivalent after racemisation. A stereo bond should be assigned at each middle carbon. | [Controls](diastereotopic-atoms.md) · local review |
 | diastereo-002 | Four hydrogens are counted before expansion and eight afterwards. Methane contains four hydrogen atoms in either representation. | [Controls](diastereotopic-atoms.md) · local review |
 | descriptor-005 | A failed binary skeleton fingerprint compared with ethanol gives NaN in one order and an exception in reverse. Both comparisons should give zero, following the base fingerprint handler. | [Controls](binary-skeleton.md) · local review |
+| phesaopt-001 | With identical positions and a shared feature, a single exit vector on the fit shape gives a score of 0.8333333. Swapping the inputs gives zero. The existing mismatch rule should give zero in both directions. The issue concerns the count check even when the similarity mode is asymmetric. | [Controls](shape-optimizer.md) · local review |
+| phesaopt-002 | One requested optimisation per route gives two per route. With enough candidates the default limits of 10 and 50 give 11 and 51 optimisations. Each route should optimise at most its requested positive count. If fewer candidates are available, all of them should still be processed. | [Controls](shape-optimizer.md) · local review |
+| geometrycalc-001 | When the first atom supplies the shift, two atoms at x = 1 and 2 end up at 2 and 4. Adding the same shift to each atom must preserve their separation. The new positions should be 2 and 3. | [Controls](geometry-and-grid.md) · local review |
+| geometrycalc-002 | A single point at 1e40 has a reported lower bound near 3.4e38. This is a numeric edge case well beyond ordinary molecular scales. For a single point, both corners of its box must equal the point. | [Controls](geometry-and-grid.md) · local review |
+| molgrid-001 | An atom at 1.5 is missed with a cutoff of 2, while an atom at 0.625 is accepted with a cutoff of 0.5. The first query should return the atom at index 0. The second should return -1. | [Controls](geometry-and-grid.md) · local review |
+| molgrid-002 | A move inside the existing grid throws NullPointerException when the first cell is empty. With an occupied first cell the search may stall and leave stale entries. After relocation the moved index should appear in its new cell alone, with all other indices retained. | [Controls](geometry-and-grid.md) · local review |
+| hose-001 | A third, empty row is returned for the two remaining atoms. A fresh copy of the original drawing can throw ArrayIndexOutOfBoundsException. One row should be returned per atom in the prepared atom list, even on the first call. | [Controls](hose-code.md) · local review |
+| hose-002 | The first shell beyond the root contains both carbon atoms after hydrogen expansion. Only the root carbon should be retained in either representation. | [Controls](hose-code.md) · local review |
+| cdx-001 | Moving a drawing upward changes both exported coordinates of the second atom from 11534336 to −116508. The same normalized positions should be written after a translation. | [Controls](cdx-export.md) · local review |
+| cdx-002 | Neither carbon-13 nor the negative oxygen charge is written for labelled methoxide. The isotope and charge should be included even without a stereocentre. | [Controls](cdx-export.md) · local review |
 
 ## Documentation only
 

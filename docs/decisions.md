@@ -1166,3 +1166,13 @@ Use an ordered reserved corpus with explicit rejection outcomes in the
 synthetic rehearsal. Check work, warmup and result identity per benchmark
 fork. Exercise a bounded paired binary statistic with a conservative
 family error bound. These fixtures confer no release approval.
+
+### 2026-12-27 · Access paths and serialization
+
+Classify the full declaring type chain and distinguish inherited members.
+Keep every public member in the inventory. Exercise four inherited
+methods through a real caller. Inspect CDX tags and references directly
+so that a matching reader error cannot mask a writer error. Keep geometry,
+property, neighbourhood and optimisation proposals separately reviewable.
+For stochastic loop coverage add an input with a deterministic convergence
+path while preserving the earlier random case.

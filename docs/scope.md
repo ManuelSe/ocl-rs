@@ -61,20 +61,20 @@ field-only groups.
 <!-- table -->
 | Area | Methods and constructors | Explicit | Entered | Both | Class lines | Branches |
 |---|---:|---:|---:|---:|---:|---:|
-| Coordinates | 657 | 507 | 601 | 500 | 8,082 / 9,525 | 4,630 / 5,867 |
+| Coordinates | 657 | 524 | 612 | 517 | 8,158 / 9,525 | 4,648 / 5,867 |
 | Depiction | 143 | 101 | 119 | 98 | 1,624 / 2,450 | 830 / 1,513 |
 | Docking | 243 | 200 | 210 | 186 | 2,846 / 3,265 | 1,209 / 1,558 |
-| Formats | 614 | 360 | 446 | 360 | 6,180 / 10,688 | 4,016 / 8,525 |
+| Formats | 614 | 379 | 457 | 379 | 6,265 / 10,688 | 4,058 / 8,525 |
 | Graph | 575 | 553 | 566 | 553 | 7,233 / 8,400 | 5,884 / 7,611 |
 | Identity | 101 | 86 | 94 | 84 | 3,674 / 4,584 | 3,023 / 3,872 |
-| Interface | 1,792 | 171 | 226 | 149 | 1,357 / 13,901 | 319 / 7,307 |
+| Interface | 1,792 | 181 | 270 | 159 | 1,738 / 13,901 | 386 / 7,307 |
 | Math | 2,015 | 478 | 500 | 478 | 3,966 / 18,603 | 2,014 / 9,863 |
 | Mechanics | 289 | 283 | 265 | 261 | 2,816 / 2,919 | 1,922 / 2,233 |
-| Models | 1,498 | 797 | 965 | 788 | 9,273 / 14,651 | 4,597 / 7,856 |
+| Models | 1,498 | 805 | 972 | 796 | 9,303 / 14,651 | 4,603 / 7,856 |
 | Reactions | 292 | 202 | 244 | 202 | 4,380 / 8,574 | 2,950 / 6,922 |
 | Search | 402 | 200 | 231 | 200 | 2,818 / 5,840 | 1,629 / 3,244 |
-| Shape | 425 | 210 | 329 | 195 | 2,714 / 3,389 | 829 / 1,133 |
-| Support | 1,222 | 498 | 578 | 498 | 3,725 / 10,015 | 1,431 / 4,396 |
+| Shape | 425 | 219 | 338 | 204 | 2,761 / 3,389 | 850 / 1,133 |
+| Support | 1,222 | 501 | 581 | 501 | 3,774 / 10,015 | 1,464 / 4,396 |
 
 Two earlier coverage runs differed by two mechanics lines and two
 branches. Public entries and assertions
@@ -126,3 +126,30 @@ entered 250 more lines and covered 77 more branches. No line lost an
 instruction or branch hit. The changed lines occurred in PPNode (133),
 MolDistHistViz (96), PPNodeViz (11), ConstantsFlexophoreGenerator (5),
 ArrayUtilsCalc (4) and InteractionAtomTypeCalculator (1).
+
+## Public members of nonpublic types
+
+Each callable in the local table has a `declaringType` classification.
+The summary groups counts under `declaringTypes`. Public declarations
+stay in the denominator in all three groups.
+
+* `publicChain` includes 9,773 members on public types with public enclosing
+  types. Parameter visibility and constructor availability still need review.
+* `inheritedByPublic` includes six methods on a nonpublic type listed as
+  inherited by a public type. All six are on ChemDrawCDX.CDXNode. The
+  [CDX panel](cdx-export.md) calls four through CDXReactionStep. The property
+  overload of add and the visitor walk are exercised indirectly. The method
+  signatures themselves refer to private types.
+* `restrictedChain` includes 489 public members without either route in the
+  inventory, including local and anonymous implementations. Exercise these
+  through callers or package-level fixtures where appropriate. No exclusion
+  or equivalence has been inferred.
+
+The split was checked against the JAR with ASM 9.7.1. For each source type,
+use the nested class's own InnerClasses entry for access flags and enclosing
+class, falling back to the class header for a top-level declaration. Local
+and anonymous classes give no public path. All 10,268 decisions about the
+public chain agreed with the source traversal at this pin. The source check
+uses dollar-separated binary names. Top-level names containing a literal
+dollar need review on future pins. A declaring class can appear under
+multiple routes, so owner counts are not additive.

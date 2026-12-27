@@ -880,15 +880,15 @@
     },
     "com.actelion.research.chem.alignment3d.PheSAAlignmentOptimizer": {
       "BRANCH": [
-        26,
+        44,
         60
       ],
       "LINE": [
-        96,
+        150,
         164
       ],
       "METHOD": [
-        5,
+        8,
         9
       ]
     },
@@ -1262,6 +1262,20 @@
         10
       ]
     },
+    "com.actelion.research.chem.contrib.HoseCodeCreator": {
+      "BRANCH": [
+        33,
+        39
+      ],
+      "LINE": [
+        49,
+        63
+      ],
+      "METHOD": [
+        5,
+        6
+      ]
+    },
     "com.actelion.research.chem.contrib.HydrogenHandler": {
       "BRANCH": [
         66,
@@ -1582,6 +1596,20 @@
       "METHOD": [
         37,
         38
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        39,
+        40
+      ],
+      "METHOD": [
+        8,
+        9
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
@@ -2728,6 +2756,34 @@
         6
       ]
     },
+    "com.actelion.research.chem.io.pdb.calc.GeometryCalculator": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        35,
+        36
+      ],
+      "METHOD": [
+        7,
+        8
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.calc.MoleculeGrid": {
+      "BRANCH": [
+        58,
+        64
+      ],
+      "LINE": [
+        127,
+        132
+      ],
+      "METHOD": [
+        15,
+        15
+      ]
+    },
     "com.actelion.research.chem.io.pdb.mmcif.MMCIFBlock": {
       "BRANCH": [
         6,
@@ -3076,11 +3132,11 @@
         36
       ],
       "LINE": [
-        92,
+        95,
         153
       ],
       "METHOD": [
-        23,
+        25,
         32
       ]
     },
@@ -3096,11 +3152,11 @@
     },
     "com.actelion.research.chem.phesa.EvaluableOverlap": {
       "BRANCH": [
-        38,
+        40,
         50
       ],
       "LINE": [
-        152,
+        153,
         196
       ],
       "METHOD": [
@@ -3124,11 +3180,11 @@
     },
     "com.actelion.research.chem.phesa.PheSAAlignment": {
       "BRANCH": [
-        35,
+        37,
         47
       ],
       "LINE": [
-        131,
+        133,
         176
       ],
       "METHOD": [
@@ -3316,15 +3372,15 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp.SimplePharmacophorePoint": {
       "BRANCH": [
-        3,
+        5,
         6
       ],
       "LINE": [
-        41,
+        52,
         61
       ],
       "METHOD": [
-        12,
+        16,
         21
       ]
     },
@@ -4028,6 +4084,20 @@
       "METHOD": [
         3,
         12
+      ]
+    },
+    "com.actelion.research.gui.clipboard.external.ChemDrawCDX": {
+      "BRANCH": [
+        31,
+        48
+      ],
+      "LINE": [
+        141,
+        188
+      ],
+      "METHOD": [
+        9,
+        13
       ]
     },
     "com.actelion.research.gui.generic.GenericPolygon": {

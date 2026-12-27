@@ -240,6 +240,16 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "DiastereotopicAtomTest.expandedCounts",
         })
+    if "hose-001" in outstanding:
+        failures.update({
+            "HoseCodeTest.deletion",
+            "HoseCodeTest.freshAndGrowing",
+        })
+    if "hose-002" in outstanding:
+        failures.update({
+            "HoseCodeTest.oneExpandedEnd",
+            "HoseCodeTest.expandedComparison",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

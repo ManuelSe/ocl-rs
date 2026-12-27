@@ -586,7 +586,17 @@
     "pptriangle-004",
     "diastereo-001",
     "diastereo-002",
-    "descriptor-005"
+    "descriptor-005",
+    "phesaopt-001",
+    "phesaopt-002",
+    "geometrycalc-001",
+    "geometrycalc-002",
+    "molgrid-001",
+    "molgrid-002",
+    "hose-001",
+    "hose-002",
+    "cdx-001",
+    "cdx-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

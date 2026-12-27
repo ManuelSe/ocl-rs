@@ -4,7 +4,7 @@ from copy import deepcopy
 import unittest
 from binary_inventory import reconcile
 from common import read
-from scope import component_reach, targets, domain
+from scope import owner_routes, owner_summary, component_reach, targets, domain
 from resource_inventory import audit, classify
 
 
@@ -136,6 +136,47 @@ class InventoryTest(unittest.TestCase):
         altered = dict(self.data, pin="other")
         with self.assertRaisesRegex(ValueError, "scope pin"):
             targets(altered, calls, set())
+
+    def test_owner_routes(self):
+        def record(kind, modifiers, *inherited):
+            return dict(kind=kind, modifiers=modifiers, inherited=list(inherited))
+
+        api = {
+            "a.Base": record("CLASS", "[]"),
+            "a.Base#x()V": record("METHOD", "[public]"),
+            "a.Base#<init>()V": record("CONSTRUCTOR", "[public]"),
+            "a.Base$Nested": record("CLASS", "[public, static]"),
+            "a.Base$Nested#y()V": record("METHOD", "[public]"),
+            "a.Visible": record("CLASS", "[public]", "a.Base#x()V"),
+            "a.Visible$Inner": record("INTERFACE", "[public]"),
+            "a.Visible$Inner#z()I": record("METHOD", "[public, abstract]"),
+        }
+        self.assertEqual(owner_routes(api), {
+            "a.Base#x()V": "inheritedByPublic",
+            "a.Base#<init>()V": "restrictedChain",
+            "a.Base$Nested#y()V": "restrictedChain",
+            "a.Visible$Inner#z()I": "publicChain",
+        })
+        for name in ("a.Visible", "a.Base$Nested"):
+            damaged = dict(api)
+            del damaged[name]
+            with self.assertRaises(ValueError):
+                owner_routes(damaged)
+        api["a.Visible"]["inherited"].append("a.Base#<init>()V")
+        with self.assertRaisesRegex(ValueError, "inherited constructor"):
+            owner_routes(api)
+
+    def test_declaring_type_counts(self):
+        rows = targets(self.data, read("inventory/test-api.json"), set())
+        counts = owner_summary(rows)
+        self.assertEqual(10268, sum(c["callable"] for c in counts.values()))
+        self.assertEqual(489, counts["restrictedChain"]["callable"])
+        self.assertEqual(6, counts["inheritedByPublic"]["callable"])
+        self.assertEqual(0, sum(c["entered"] for c in counts.values()))
+        self.assertEqual(
+            sum(bool(row.get("calls")) for row in rows.values()),
+            sum(c["explicit"] for c in counts.values()),
+        )
 
     def test_component_reach(self):
         groups = {

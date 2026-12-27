@@ -188,6 +188,16 @@ class CandidateComparison(unittest.TestCase):
                 "DiastereotopicAtomTest.partialCounts",
                 "DiastereotopicAtomTest.expandedCounts",
             }),
+            ("hose-001", {
+                "HoseCodeTest.copiedDrawing",
+                "HoseCodeTest.deletion",
+                "HoseCodeTest.freshAndGrowing",
+            }),
+            ("hose-002", {
+                "HoseCodeTest.ethaneExpansion",
+                "HoseCodeTest.oneExpandedEnd",
+                "HoseCodeTest.expandedComparison",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

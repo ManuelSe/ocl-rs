@@ -5848,5 +5848,105 @@
     "evidence": "docs/binary-skeleton.md",
     "observed": "A failed binary skeleton fingerprint compared with ethanol gives NaN in one order and an exception in reverse.",
     "expected": "Both comparisons should give zero, following the base fingerprint handler."
+  },
+  {
+    "id": "phesaopt-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeOptimizerTest.fitOnlyExits",
+    "control": "ShapeOptimizerTest.matchedAndReversed",
+    "evidence": "docs/shape-optimizer.md",
+    "observed": "With identical positions and a shared feature, a single exit vector on the fit shape gives a score of 0.8333333. Swapping the inputs gives zero.",
+    "expected": "The existing mismatch rule should give zero in both directions. The issue concerns the count check even when the similarity mode is asymmetric."
+  },
+  {
+    "id": "phesaopt-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeOptimizerTest.positiveCounts",
+    "control": "ShapeOptimizerTest.availabilityAndZero",
+    "evidence": "docs/shape-optimizer.md",
+    "observed": "One requested optimisation per route gives two per route. With enough candidates the default limits of 10 and 50 give 11 and 51 optimisations.",
+    "expected": "Each route should optimise at most its requested positive count. If fewer candidates are available, all of them should still be processed."
+  },
+  {
+    "id": "geometrycalc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeometryCalculatorTest.liveDisplacement",
+    "control": "GeometryCalculatorTest.rigidMotion",
+    "evidence": "docs/geometry-and-grid.md",
+    "observed": "When the first atom supplies the shift, two atoms at x = 1 and 2 end up at 2 and 4.",
+    "expected": "Adding the same shift to each atom must preserve their separation. The new positions should be 2 and 3."
+  },
+  {
+    "id": "geometrycalc-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GeometryCalculatorTest.doubleBounds",
+    "control": "GeometryCalculatorTest.boxes",
+    "evidence": "docs/geometry-and-grid.md",
+    "observed": "A single point at 1e40 has a reported lower bound near 3.4e38. This is a numeric edge case well beyond ordinary molecular scales.",
+    "expected": "For a single point, both corners of its box must equal the point."
+  },
+  {
+    "id": "molgrid-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LocalGridTest.cutoff",
+    "control": "LocalGridTest.closeControl",
+    "evidence": "docs/geometry-and-grid.md",
+    "observed": "An atom at 1.5 is missed with a cutoff of 2, while an atom at 0.625 is accepted with a cutoff of 0.5.",
+    "expected": "The first query should return the atom at index 0. The second should return -1."
+  },
+  {
+    "id": "molgrid-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LocalGridTest.relocation",
+    "control": "LocalGridTest.sameCell",
+    "evidence": "docs/geometry-and-grid.md",
+    "observed": "A move inside the existing grid throws NullPointerException when the first cell is empty. With an occupied first cell the search may stall and leave stale entries.",
+    "expected": "After relocation the moved index should appear in its new cell alone, with all other indices retained."
+  },
+  {
+    "id": "hose-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HoseCodeTest.copiedDrawing",
+    "control": "HoseCodeTest.preparedEthanol",
+    "evidence": "docs/hose-code.md",
+    "observed": "A third, empty row is returned for the two remaining atoms. A fresh copy of the original drawing can throw ArrayIndexOutOfBoundsException.",
+    "expected": "One row should be returned per atom in the prepared atom list, even on the first call."
+  },
+  {
+    "id": "hose-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HoseCodeTest.ethaneExpansion",
+    "control": "HoseCodeTest.uncutControls",
+    "evidence": "docs/hose-code.md",
+    "observed": "The first shell beyond the root contains both carbon atoms after hydrogen expansion.",
+    "expected": "Only the root carbon should be retained in either representation."
+  },
+  {
+    "id": "cdx-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxExportTest.bounds",
+    "control": "CdxExportTest.diagonal",
+    "evidence": "docs/cdx-export.md",
+    "observed": "Moving a drawing upward changes both exported coordinates of the second atom from 11534336 to −116508.",
+    "expected": "The same normalized positions should be written after a translation."
+  },
+  {
+    "id": "cdx-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxExportTest.atomFields",
+    "control": "CdxExportTest.methaneAndChiralLabel",
+    "evidence": "docs/cdx-export.md",
+    "observed": "Neither carbon-13 nor the negative oxygen charge is written for labelled methoxide.",
+    "expected": "The isotope and charge should be included even without a stereocentre."
   }
 ]

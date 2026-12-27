@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Seventy-nine additional methods exercise consequences of the same findings.
+Eighty-three additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -82,6 +82,10 @@ Seventy-nine additional methods exercise consequences of the same findings.
 | DiastereotopicAtomTest.sourceBonds | Each marked H must give a wedge on the corresponding source bond. |
 | DiastereotopicAtomTest.freshOrder | Equivalent explicit hydrogens must retain equal IDs under atom and bond swaps. |
 | DiastereotopicAtomTest.expandedCounts | Converting every implicit hydrogen to an explicit atom must preserve the total. |
+| HoseCodeTest.deletion | After deletion the HOSE row count must reflect the remaining atoms. |
+| HoseCodeTest.freshAndGrowing | New and extended drawings need the same row count as prepared drawings. |
+| HoseCodeTest.oneExpandedEnd | Expanding ordinary hydrogen at one end must preserve the cut. |
+| HoseCodeTest.expandedComparison | Implicit and explicit hydrogen must agree on the heavy-atom rows. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -148,8 +152,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1940 JUnit methods, the following release check
-requires 567 specific failures among 1939 portable methods. Four are
+For the test revision with 1983 JUnit methods, the following release check
+requires 581 specific failures among 1982 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -186,6 +190,8 @@ For dative-003, 3 additional checks are required.
 For smiles-004, 5 additional checks are required.
 For diastereo-001, 2 additional checks are required.
 For diastereo-002, 1 additional check is required.
+For hose-001, 2 additional checks are required.
+For hose-002, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -443,6 +449,11 @@ rejects the comparison.
     --outstanding pptriangle-002 --outstanding pptriangle-003 \
     --outstanding pptriangle-004 --outstanding diastereo-001 \
     --outstanding diastereo-002 --outstanding descriptor-005 \
+    --outstanding phesaopt-001 --outstanding phesaopt-002 \
+    --outstanding geometrycalc-001 --outstanding geometrycalc-002 \
+    --outstanding molgrid-001 --outstanding molgrid-002 \
+    --outstanding hose-001 --outstanding hose-002 \
+    --outstanding cdx-001 --outstanding cdx-002 \
     --outstanding srsearch-004 --outstanding cip-003
 ```
 

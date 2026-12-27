@@ -3195,3 +3195,57 @@
      private final DescriptorHandlerBinarySkelSpheres handler = new DescriptorHandlerBinarySkelSpheres();
 
      @Test void metadata() {
+--- a/ShapeOptimizerTest.java
++++ b/ShapeOptimizerTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ShapeOptimizerTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Coordinates xyz(double x, double y, double z) {
+     return new Coordinates(x, y, z);
+--- a/GeometryCalculatorTest.java
++++ b/GeometryCalculatorTest.java
+@@ -8,7 +8,7 @@
+
+ // Unqualified calls use PDB, qualified calls exercise flexophore.
+ class GeometryCalculatorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-12;
+
+   private static Molecule3D points(double... xyz) {
+--- a/LocalGridTest.java
++++ b/LocalGridTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class LocalGridTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule points(double... xyz) {
+     var m = new StereoMolecule();
+--- a/HoseCodeTest.java
++++ b/HoseCodeTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HoseCodeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int FULL = FULL_HOSE_CODE, CUT = HOSE_CODE_CUT_C_SP3_SP3;
+
+   private static StereoMolecule model(String text) {
+--- a/CdxExportTest.java
++++ b/CdxExportTest.java
+@@ -10,6 +10,6 @@
+ import org.junit.jupiter.api.Test;
+
+ class CdxExportTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final int ORIGIN = 1 << 20;
+     private final ChemDrawCDX writer = new ChemDrawCDX();

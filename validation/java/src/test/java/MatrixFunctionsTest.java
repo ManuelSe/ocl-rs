@@ -272,4 +272,9 @@ class MatrixFunctionsTest {
         }
         fail("No descriptor observation without intervening garbage collection");
     }
+
+    @Test void oneClusterNeedsUpdate() {
+        // Neither candidate starting row equals the unique one-cluster mean.
+        check(getKMeanClusters(m(r(1,2),r(5,6)),1),r(3,4));
+    }
 }

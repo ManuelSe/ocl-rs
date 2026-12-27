@@ -128,9 +128,9 @@
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
-      "both": 14,
-      "entered": 23,
-      "explicit": 15,
+      "both": 31,
+      "entered": 34,
+      "explicit": 32,
       "public": 36
     },
     "com.actelion.research.chem.alignment3d.transformation": {
@@ -182,9 +182,9 @@
       "public": 6
     },
     "com.actelion.research.chem.contrib": {
-      "both": 9,
-      "entered": 9,
-      "explicit": 9,
+      "both": 12,
+      "entered": 12,
+      "explicit": 12,
       "public": 22
     },
     "com.actelion.research.chem.coords": {
@@ -206,9 +206,9 @@
       "public": 363
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator": {
-      "both": 54,
-      "entered": 63,
-      "explicit": 55,
+      "both": 62,
+      "entered": 70,
+      "explicit": 63,
       "public": 95
     },
     "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher": {
@@ -350,9 +350,9 @@
       "public": 271
     },
     "com.actelion.research.chem.io.pdb.calc": {
-      "both": 4,
-      "entered": 24,
-      "explicit": 4,
+      "both": 23,
+      "entered": 35,
+      "explicit": 23,
       "public": 59
     },
     "com.actelion.research.chem.io.pdb.mmcif": {
@@ -392,9 +392,9 @@
       "public": 16
     },
     "com.actelion.research.chem.phesa": {
-      "both": 87,
-      "entered": 151,
-      "explicit": 87,
+      "both": 96,
+      "entered": 156,
+      "explicit": 96,
       "public": 194
     },
     "com.actelion.research.chem.phesa.pharmacophore": {
@@ -405,7 +405,7 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
       "both": 81,
-      "entered": 135,
+      "entered": 139,
       "explicit": 95,
       "public": 180
     },
@@ -482,9 +482,9 @@
       "public": 72
     },
     "com.actelion.research.gui.clipboard.external": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 10,
+      "entered": 44,
+      "explicit": 10,
       "public": 81
     },
     "com.actelion.research.gui.dnd": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 4552,
-    "entered": 5374,
-    "explicit": 4646,
+    "both": 4618,
+    "entered": 5459,
+    "explicit": 4712,
     "public": 10268
   }
 }

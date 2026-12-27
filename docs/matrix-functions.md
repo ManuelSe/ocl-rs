@@ -55,3 +55,14 @@ affected only the named assertions, including integerForms for mfun-002
 and signedRows for mfun-003. All six Java examples were compiled for
 Java 8 and executed separately on the three parents, each isolated
 correction and the combined build.
+
+## Reproducible cluster coverage
+
+Hosted runs for f451024 and 3352e86 covered one additional branch at
+MatrixFunctions.java line 920. The first centre is a random input row.
+For rows (1,2), (3,4), (5,6) the middle row is already the final centre,
+so the loop can terminate after either one or two iterations. The mean
+does not depend on the draw. Retain that test and add the two outer
+rows alone. Neither possible starting row equals the mean. The new
+case must enter the loop again and then terminate at (3,4). It changes
+neither the generator nor its seed.
