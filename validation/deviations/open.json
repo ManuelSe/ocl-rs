@@ -2818,5 +2818,115 @@
     "evidence": "docs/rotation-vectors.md",
     "observed": "After the supplied vector is changed from zero to a quarter turn, the first diagonal derivative is −1.123428.",
     "expected": "The derivative of cos(z) at π/2 is −1. Using a fresh calculator gives the same analytic result."
+  },
+  {
+    "id": "docking-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RfDensityGridTest.gridCenters",
+    "control": "RfDensityGridTest.affineFields",
+    "evidence": "docs/rf-density.md",
+    "observed": "The first two values at 0° and 7.5° are 1.5 and 1.0. Both angle and torsion are affected.",
+    "expected": "The lower boundary should retain the first value, 1. At the second center the result should be 2."
+  },
+  {
+    "id": "docking-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RfScoringTest.absentGeometryFactor",
+    "control": "RfScoringTest.scaledScoreAndUncertainty",
+    "evidence": "docs/rf-density.md",
+    "observed": "The water score equals its positive raw value while the factor holder retains 2.0.",
+    "expected": "The effective multiplier for an unscaled score and uncertainty is 1.0."
+  },
+  {
+    "id": "bitsettree-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.repeatedValues",
+    "control": "FingerprintTreeTest.fullCube",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "Duplicate fingerprints above the bin size cause IndexOutOfBoundsException.",
+    "expected": "All matching rows must remain searchable, even with identical descriptors."
+  },
+  {
+    "id": "bitsettree-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.resultCap",
+    "control": "FingerprintTreeTest.limitControls",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "A one-row limit can return all matching rows in the last leaf.",
+    "expected": "Stop as soon as the requested total is reached, including entries already collected."
+  },
+  {
+    "id": "bitsettree-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.directNext",
+    "control": "FingerprintTreeTest.lookAhead",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "The iterator returns null before the first lookup and after exhaustion.",
+    "expected": "Return the next matching row or throw NoSuchElementException when exhausted."
+  },
+  {
+    "id": "bitsettree-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.serialization",
+    "control": "FingerprintTreeTest.empty",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "A populated tree fails during Java serialization, even though an empty tree can be saved.",
+    "expected": "Round-trip row identifiers and bit values through the object stream."
+  },
+  {
+    "id": "bitsettree-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.multipleStructures",
+    "control": "FingerprintTreeTest.singleRows",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "A hit confined to the second structure is missed. Empty rows or missing descriptors can prevent construction.",
+    "expected": "Search each supplied descriptor independently with its source row number. Skip absent descriptors."
+  },
+  {
+    "id": "bitsettree-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FingerprintTreeTest.emptyBranch",
+    "control": "FingerprintTreeTest.branches",
+    "evidence": "docs/fingerprint-tree.md",
+    "observed": "An explicitly built node reports all rows contain bits 0 and 1 even if the only row has just bit 0.",
+    "expected": "Check the entire query on the populated child."
+  },
+  {
+    "id": "stereobond-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoBondProjectionTest.stripHydrogen",
+    "control": "StereoBondProjectionTest.directedWedge",
+    "evidence": "docs/stereo-bond-projections.md",
+    "observed": "The wedge to ordinary H is retained at all four tested helper levels. The same bond to D, T or Br is cleared.",
+    "expected": "After conversion no wedge should be reported for this allene center."
+  },
+  {
+    "id": "stereobond-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoBondProjectionTest.fischerRoundTrip",
+    "control": "StereoBondProjectionTest.recognition",
+    "evidence": "docs/stereo-bond-projections.md",
+    "observed": "The recognized projection is rejected for its parallel vertical bonds. The ordinary wedge used on redraw still preserves parity.",
+    "expected": "An explicitly drawn Fischer projection should validate and be recoverable from parity in the same geometry."
+  },
+  {
+    "id": "stereobond-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StereoBondProjectionTest.unknownAxis",
+    "control": "StereoBondProjectionTest.biarylSelection",
+    "evidence": "docs/stereo-bond-projections.md",
+    "observed": "The unknown marker is lost during initial validation. Both endpoints are flagged as problematic after rebuilding helpers.",
+    "expected": "The same unspecified axis should remain valid across helper rebuilds, while an unmarked axis should remain invalid."
   }
 ]

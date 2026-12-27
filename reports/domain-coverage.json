@@ -156,11 +156,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1845,
+        1848,
         2220
       ],
       "LINE": [
-        2111,
+        2112,
         2388
       ],
       "METHOD": [
@@ -296,15 +296,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1448,
+        1512,
         2043
       ],
       "LINE": [
-        1582,
+        1612,
         1911
       ],
       "METHOD": [
-        131,
+        132,
         142
       ]
     },
@@ -390,7 +390,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        978,
+        979,
         1417
       ],
       "LINE": [
@@ -530,11 +530,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        606,
+        607,
         822
       ],
       "LINE": [
-        784,
+        785,
         899
       ],
       "METHOD": [
@@ -614,11 +614,11 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        182,
+        184,
         230
       ],
       "LINE": [
-        222,
+        223,
         238
       ],
       "METHOD": [
@@ -1924,6 +1924,58 @@
         3
       ]
     },
+    "com.actelion.research.chem.hyperspace.BitSetTree": {
+      "BRANCH": [
+        36,
+        56
+      ],
+      "LINE": [
+        68,
+        153
+      ],
+      "METHOD": [
+        11,
+        16
+      ]
+    },
+    "com.actelion.research.chem.hyperspace.BitSetTree$BitSetWithRow": {
+      "LINE": [
+        4,
+        4
+      ],
+      "METHOD": [
+        1,
+        1
+      ]
+    },
+    "com.actelion.research.chem.hyperspace.BitSetTree$Node": {
+      "BRANCH": [
+        56,
+        62
+      ],
+      "LINE": [
+        107,
+        109
+      ],
+      "METHOD": [
+        14,
+        14
+      ]
+    },
+    "com.actelion.research.chem.hyperspace.BitSetTree$SuperSetIterator": {
+      "BRANCH": [
+        30,
+        36
+      ],
+      "LINE": [
+        51,
+        55
+      ],
+      "METHOD": [
+        4,
+        4
+      ]
+    },
     "com.actelion.research.chem.interactions.InteractionPoint": {
       "BRANCH": [
         17,
@@ -3110,26 +3162,50 @@
     },
     "org.openmolecules.chem.interaction.rf.RFInteraction": {
       "LINE": [
-        24,
+        27,
         27
       ],
       "METHOD": [
-        15,
+        18,
         18
       ]
     },
     "org.openmolecules.chem.interaction.rf.RFInteractionList": {
       "BRANCH": [
-        28,
+        38,
         54
       ],
       "LINE": [
-        43,
+        52,
         60
       ],
       "METHOD": [
         4,
         4
+      ]
+    },
+    "org.openmolecules.chem.interaction.rf.RFKnowledgeBase": {
+      "BRANCH": [
+        23,
+        26
+      ],
+      "LINE": [
+        84,
+        90
+      ],
+      "METHOD": [
+        22,
+        22
+      ]
+    },
+    "org.openmolecules.chem.interaction.rf.RFKnowledgeBase$RFDetail": {
+      "LINE": [
+        17,
+        17
+      ],
+      "METHOD": [
+        7,
+        7
       ]
     }
   },

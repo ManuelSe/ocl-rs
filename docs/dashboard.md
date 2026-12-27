@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 280 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 291 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Fragment fingerprint index](fingerprint-tree.md) | 64 exact queries and 12,800 local comparisons | bitsettree-001…006, missing descriptors and performance |
+| [RF scores and densities](rf-density.md) | 832 grid combinations and 163,805 local samples | docking-005…006, missing map policy |
+| [Stereo projections](stereo-bond-projections.md) | 3,888 Fischer views and helper transitions | stereobond-001…003, shared horizontal wedges |
 | [Markush enumeration](markush-enumeration.md) | 2,688 wedge and 960 mixed cases | markush-001…004, performance and axial centers |
 | [MOL2 and archives](mol2-entry.md) | 17 tests and 200 shuffled exports | mol2-001…006 and abstractparser-001…003, legacy charset |
 | [MMFF molecular parameters](mmff-molecular-lookups.md) | 288 directional angle lookups | co2-001, neutral carbon dioxide on the pin |
@@ -142,11 +145,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 293 differences across
-280 focused regressions and thirteen related methods. All 265 distinct paired
+time with proposed expectations. The pin produced 304 differences across
+291 focused regressions and thirteen related methods. All 276 distinct paired
 controls passed.
 
-The 1015 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1044 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -165,7 +168,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 242 groups with at least one measured entry. In 77 groups every public
+The [component analysis](scope.md#dependency-group-review) found 243 groups with at least one measured entry. In 78 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -182,16 +185,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2449 of 13,582 public
-declarations, leaving 11,133 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2513 of 13,582 public
+declarations, leaving 11,069 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 203
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 204
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,143 were entered](../reports/reach.json)
-(30.6%), 2449 were explicitly called (23.9%) and 2405 were both entered and explicitly called. 44 targets without a measured entry
+Of 10,268 public methods and constructors, [3,197 were entered](../reports/reach.json)
+(31.1%), 2513 were explicitly called (24.5%) and 2469 were both entered and explicitly called. 44 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -208,7 +211,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2111 / 2388 | 1845 / 2220 |
+| Canonizer | 2112 / 2388 | 1848 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 248 / 338 | 202 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -218,14 +221,14 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1582 / 1911 | 1448 / 2043 |
+| ExtendedMolecule | 1612 / 1911 | 1512 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 751 / 1231 | 521 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1339 / 1667 | 978 / 1417 |
+| Molecule | 1339 / 1667 | 979 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -235,13 +238,13 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 413 / 435 | 350 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 784 / 899 | 606 / 822 |
+| SSSearcher | 785 / 899 | 607 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
 | SmilesParser | 470 / 820 | 440 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 222 / 238 | 182 / 230 |
+| StereoMolecule | 223 / 238 | 184 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
@@ -337,6 +340,10 @@ is made from internal execution.
 | Atom | 639 / 668 | 766 / 911 |
 | Charge | 132 / 134 | 109 / 121 |
 | Torsion | 36 / 37 | 34 / 40 |
+| BitSetTree | 68 / 153 | 36 / 56 |
+| BitSetTree$BitSetWithRow | 4 / 4 | 0 / 0 |
+| BitSetTree$Node | 107 / 109 | 56 / 62 |
+| BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
 | InteractionAtomTypeCalculator | 69 / 175 | 55 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
@@ -423,8 +430,10 @@ is made from internal execution.
 | RotatableBond | 138 / 206 | 78 / 148 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
 | InteractionGeometry | 114 / 120 | 60 / 74 |
-| RFInteraction | 24 / 27 | 0 / 0 |
-| RFInteractionList | 43 / 60 | 28 / 54 |
+| RFInteraction | 27 / 27 | 0 / 0 |
+| RFInteractionList | 52 / 60 | 38 / 54 |
+| RFKnowledgeBase | 84 / 90 | 23 / 26 |
+| RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
 on the pin. Standalone runner, full ensemble, historical and cross-toolkit JVMs are excluded.

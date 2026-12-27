@@ -283,7 +283,18 @@
     "reaction-014",
     "docking-004",
     "expmap-001",
-    "rotationderivatives-001"
+    "rotationderivatives-001",
+    "docking-005",
+    "docking-006",
+    "bitsettree-001",
+    "bitsettree-002",
+    "bitsettree-003",
+    "bitsettree-004",
+    "bitsettree-005",
+    "bitsettree-006",
+    "stereobond-001",
+    "stereobond-002",
+    "stereobond-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

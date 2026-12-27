@@ -8,6 +8,7 @@ import org.openmolecules.chem.interaction.rf.RFKnowledgeBase;
 import org.openmolecules.chem.interaction.rf.RFKnowledgeBase.RFDetail;
 
 class RfKnowledgeTest {
+  @TempDir Path temp;
   @Test
   void packagedInventory() {
     var kb = RFKnowledgeBase.getInstance();
@@ -37,7 +38,7 @@ class RfKnowledgeTest {
   }
 
   @Test
-  void localRoundTrip(@TempDir Path temp) {
+  void localRoundTrip() {
     var original = RFKnowledgeBase.createEmptyInstance();
     int ligand = 190, protein = 16, key = 65536 * protein + ligand;
     assertTrue(original.getInteractionKeySet().isEmpty());

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [280 characterizations](../validation/deviations/open.json) remain
+All [291 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -287,6 +287,17 @@ be reviewed when its result changes.
 | docking-004 | Two distinct protein atoms at equal distances produce a single contact even when shortest-only mode is disabled. Both contacts are visible and within the distance cutoff. Both should be present when all contacts are requested. | [Controls](rf-geometry.md) · local review |
 | expmap-001 | A rotation of roughly 2 × 10⁻¹⁶ radians is returned as 1.152575 radians when the equivalent negative quaternion is used. Small rotations in the positive representation can disappear entirely. A quaternion and its negative must describe the same spatial rotation. Very small nonzero angles should survive a round trip. | [Controls](rotation-vectors.md) · local review |
 | rotationderivatives-001 | After the supplied vector is changed from zero to a quarter turn, the first diagonal derivative is −1.123428. The derivative of cos(z) at π/2 is −1. Using a fresh calculator gives the same analytic result. | [Controls](rotation-vectors.md) · local review |
+| docking-005 | The first two values at 0° and 7.5° are 1.5 and 1.0. Both angle and torsion are affected. The lower boundary should retain the first value, 1. At the second center the result should be 2. | [Controls](rf-density.md) · local review |
+| docking-006 | The water score equals its positive raw value while the factor holder retains 2.0. The effective multiplier for an unscaled score and uncertainty is 1.0. | [Controls](rf-density.md) · local review |
+| bitsettree-001 | Duplicate fingerprints above the bin size cause IndexOutOfBoundsException. All matching rows must remain searchable, even with identical descriptors. | [Controls](fingerprint-tree.md) · local review |
+| bitsettree-002 | A one-row limit can return all matching rows in the last leaf. Stop as soon as the requested total is reached, including entries already collected. | [Controls](fingerprint-tree.md) · local review |
+| bitsettree-003 | The iterator returns null before the first lookup and after exhaustion. Return the next matching row or throw NoSuchElementException when exhausted. | [Controls](fingerprint-tree.md) · local review |
+| bitsettree-004 | A populated tree fails during Java serialization, even though an empty tree can be saved. Round-trip row identifiers and bit values through the object stream. | [Controls](fingerprint-tree.md) · local review |
+| bitsettree-005 | A hit confined to the second structure is missed. Empty rows or missing descriptors can prevent construction. Search each supplied descriptor independently with its source row number. Skip absent descriptors. | [Controls](fingerprint-tree.md) · local review |
+| bitsettree-006 | An explicitly built node reports all rows contain bits 0 and 1 even if the only row has just bit 0. Check the entire query on the populated child. | [Controls](fingerprint-tree.md) · local review |
+| stereobond-001 | The wedge to ordinary H is retained at all four tested helper levels. The same bond to D, T or Br is cleared. After conversion no wedge should be reported for this allene center. | [Controls](stereo-bond-projections.md) · local review |
+| stereobond-002 | The recognized projection is rejected for its parallel vertical bonds. The ordinary wedge used on redraw still preserves parity. An explicitly drawn Fischer projection should validate and be recoverable from parity in the same geometry. | [Controls](stereo-bond-projections.md) · local review |
+| stereobond-003 | The unknown marker is lost during initial validation. Both endpoints are flagged as problematic after rebuilding helpers. The same unspecified axis should remain valid across helper rebuilds, while an unmarked axis should remain invalid. | [Controls](stereo-bond-projections.md) · local review |
 
 ## Documentation only
 
@@ -842,3 +853,12 @@ correction. The Markush proposal was revised to avoid mutation of reused
 substituents. Review [stereo limitations](markush-enumeration.md),
 [coordinate and encoding conventions](mol2-entry.md) and the additional
 participant scan in [reaction-012](reaction-state.md).
+
+### Fingerprint trees, density grids and stereo drawing
+
+Eleven isolated changes were added to the cumulative snapshot build.
+JAR SHA-256 `1dcd51280e65f749d1b7883cfa93f0060d144fda73cca54324a6fee5115a67f0`
+passed 1,043 portable checks. Each draft example was also run separately
+on all three unchanged builds, its own patch and the cumulative build.
+See [the structure source policy](fingerprint-tree.md), [output holders](rf-density.md)
+and [shared Fischer bonds](stereo-bond-projections.md) for remaining limitations.

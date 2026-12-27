@@ -805,3 +805,26 @@ control expects carbonyl oxygen and neutral charge as in upstream PR 186.
 No duplicate proposal was prepared. The pin is unchanged. For alkene and
 allene reaction centers derive inversion from terminal permutations and
 winding, independently of the canonical identity comparison.
+
+### 2026-12-27 · Fingerprint membership and geometry outputs
+
+Use direct bit inclusion for screening and compare row membership independently
+of split order. Duplicated descriptors remain distinct entries. A cap counts
+entries already in the collector. The structure source proposal indexes each
+available structure, allowing repeated row IDs. Review that policy before adoption.
+
+For a finite positive unscaled RF score, use one as the effective multiplier.
+This would affect callers using an untouched output slot to infer absent
+geometry data. Record that compatibility question separately from interpolation
+accuracy. Exercise parity, drawing and validation as separate observations.
+A correct parity alone does not guarantee that validation will accept a drawing.
+
+### 2026-12-27 · Reuse Maven dependencies on hosted jobs
+
+Hosted run 52105201475 reported HTTP 429 while fetching Maven. The
+differential job then failed to resolve the dependency plugin during setup.
+Use the existing pinned setup-java action to cache Maven's local repository
+keyed by the two build recipes. Link the workspace cache path to that
+repository on hosted runners only. Leave the exported source, generated
+results and comparison outputs outside this cache. Cold starts still
+require network access.
