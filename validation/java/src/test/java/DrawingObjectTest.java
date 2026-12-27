@@ -428,11 +428,7 @@ class DrawingObjectTest {
               new StereoMolecule(),
               GenericEditorArea.MODE_REACTION,
               stub(GenericUIHelper.class),
-              stub(GenericCanvas.class)) {
-            void undo() {
-              restoreState();
-            }
-          };
+              stub(GenericCanvas.class));
       var list = editor.getDrawingObjects();
       list.add(a);
       var copy = new DrawingObjectList(new DrawingObjectList(list));
@@ -442,7 +438,11 @@ class DrawingObjectTest {
           new GenericMouseEvent(
               GenericMouseEvent.MOUSE_PRESSED, 1, 1, 40, 0, false, false, false, false, editor));
       assertEquals(PIN || deletable, list.isEmpty());
-      editor.undo();
+      editor.eventHappened(
+          new GenericMouseEvent(
+              GenericMouseEvent.MOUSE_RELEASED, 1, 1, 40, 0, false, false, false, false, editor));
+      editor.eventHappened(
+          new GenericKeyEvent(GenericKeyEvent.KEY_PRESSED, 'z', false, true, false, true, editor));
       assertEquals(1, editor.getDrawingObjects().size());
       assertNotSame(a, editor.getDrawingObjects().get(0));
       assertEquals(PIN || deletable, editor.getDrawingObjects().get(0).isDeletable());

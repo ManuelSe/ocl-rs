@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 675,
-      "entered": 819,
-      "explicit": 678,
+      "both": 716,
+      "entered": 859,
+      "explicit": 722,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -260,9 +260,9 @@
       "public": 3
     },
     "com.actelion.research.chem.docking": {
-      "both": 38,
+      "both": 39,
       "entered": 46,
-      "explicit": 38,
+      "explicit": 39,
       "public": 52
     },
     "com.actelion.research.chem.docking.receptorpharmacophore": {
@@ -356,9 +356,9 @@
       "public": 59
     },
     "com.actelion.research.chem.io.pdb.mmcif": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 14,
+      "entered": 16,
+      "explicit": 14,
       "public": 17
     },
     "com.actelion.research.chem.io.pdb.parser": {
@@ -386,9 +386,9 @@
       "public": 10
     },
     "com.actelion.research.chem.optimization": {
-      "both": 5,
-      "entered": 10,
-      "explicit": 5,
+      "both": 12,
+      "entered": 13,
+      "explicit": 15,
       "public": 16
     },
     "com.actelion.research.chem.phesa": {
@@ -440,9 +440,9 @@
       "public": 35
     },
     "com.actelion.research.chem.reaction": {
-      "both": 88,
-      "entered": 102,
-      "explicit": 88,
+      "both": 109,
+      "entered": 123,
+      "explicit": 109,
       "public": 225
     },
     "com.actelion.research.chem.reaction.mapping": {
@@ -500,9 +500,9 @@
       "public": 132
     },
     "com.actelion.research.gui.editor": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 4,
+      "entered": 6,
+      "explicit": 4,
       "public": 157
     },
     "com.actelion.research.gui.fx": {
@@ -512,21 +512,21 @@
       "public": 100
     },
     "com.actelion.research.gui.generic": {
-      "both": 1,
-      "entered": 13,
-      "explicit": 1,
+      "both": 8,
+      "entered": 26,
+      "explicit": 8,
       "public": 148
     },
     "com.actelion.research.gui.hidpi": {
       "both": 0,
-      "entered": 0,
+      "entered": 2,
       "explicit": 0,
       "public": 66
     },
     "com.actelion.research.gui.swing": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 1,
+      "entered": 1,
+      "explicit": 1,
       "public": 108
     },
     "com.actelion.research.gui.table": {
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 177,
-      "entered": 211,
+      "entered": 213,
       "explicit": 177,
       "public": 715
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 2058,
-    "entered": 2814,
-    "explicit": 2093,
+    "both": 2154,
+    "entered": 2918,
+    "explicit": 2195,
     "public": 10268
   }
 }

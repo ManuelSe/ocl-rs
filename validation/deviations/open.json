@@ -2098,5 +2098,185 @@
     "evidence": "docs/mmff-detail-rows.md",
     "observed": "An angle, two stretches and the coupling are numbered 1, 2, 2, 3.",
     "expected": "Each row in the report gets a consecutive number, including zero energies."
+  },
+  {
+    "id": "mmcif-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.templateIdentity",
+    "control": "MmcifEntryTest.templateControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "One ligand with four atoms is returned for residues numbered 1A and 1B. A template edge can also disappear at residue zero or below.",
+    "expected": "C1 and O1 should be bonded within each residue, regardless of the sign of the author number."
+  },
+  {
+    "id": "mmcif-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.firstItem",
+    "control": "MmcifEntryTest.headerControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "An identifier immediately after the data header is lost. A loop in the same position can fail to parse.",
+    "expected": "The first item should be read with or without an intervening comment."
+  },
+  {
+    "id": "mmcif-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.missingDate",
+    "control": "MmcifEntryTest.dateControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "A status block with only a status code throws NullPointerException.",
+    "expected": "Leave the date unset and continue reading the entry."
+  },
+  {
+    "id": "mmcif-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.tokens",
+    "control": "MmcifEntryTest.tokenControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "Whitespace and entire line boundaries are lost in semicolon text. A hash on its own line truncates the value.",
+    "expected": "Keep embedded line breaks and spaces. Recognize delimiters in their proper context."
+  },
+  {
+    "id": "mmcif-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.nameCase",
+    "control": "MmcifEntryTest.nameControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "Uppercase category and field names lose the entry ID. Uppercase loop headers can also lose atom records.",
+    "expected": "Match names without regard to case and preserve the case of values."
+  },
+  {
+    "id": "mmcif-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.optionalColumns",
+    "control": "MmcifEntryTest.atomFields",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "An absent occupancy, insertion code or B column is read at array index −1.",
+    "expected": "Read the remaining fields with safe defaults for omitted columns."
+  },
+  {
+    "id": "mmcif-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifEntryTest.ownedFile",
+    "control": "MmcifEntryTest.streamControls",
+    "evidence": "docs/mmcif-entry.md",
+    "observed": "The file descriptor remains open after a normal read and after a parse error.",
+    "expected": "The parser should close files it opens. A reader supplied by the caller should remain open."
+  },
+  {
+    "id": "force-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MonteCarloPoseTest.singleSiteRotation",
+    "control": "MonteCarloPoseTest.rigidMoves",
+    "evidence": "docs/optimization-boundaries.md",
+    "observed": "The last three entries of the water pose become NaN after the first proposal with seed 1024.",
+    "expected": "The input pose remains finite. For zero radius the proposed fix leaves it unchanged."
+  },
+  {
+    "id": "force-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LbfgsBoundaryTest.exactStop",
+    "control": "LbfgsBoundaryTest.strictThreshold",
+    "evidence": "docs/optimization-boundaries.md",
+    "observed": "The state becomes NaN when the tolerance is zero, even from the minimum itself.",
+    "expected": "The minimum x = 0 is retained when no gradient direction remains."
+  },
+  {
+    "id": "drawing-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingObjectTest.descriptors",
+    "control": "DrawingObjectTest.wire",
+    "evidence": "docs/drawing-objects.md",
+    "observed": "An extra quote appears before the label and all coordinates become zero. Font size and style revert to defaults.",
+    "expected": "A label, its coordinates, font and arrow endpoints should survive saving and reopening a drawing."
+  },
+  {
+    "id": "drawing-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingObjectTest.fractionalLength",
+    "control": "DrawingObjectTest.distances",
+    "evidence": "docs/drawing-objects.md",
+    "observed": "Lengths can be truncated to zero or reported as NaN for large arrows.",
+    "expected": "A distance of 0.375 horizontally and 0.5 vertically gives a length of 0.625."
+  },
+  {
+    "id": "drawing-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingObjectTest.scaledBounds",
+    "control": "DrawingObjectTest.rendering",
+    "evidence": "docs/drawing-objects.md",
+    "observed": "At double scale a point 50% beyond the right edge is accepted.",
+    "expected": "The hit box should match the width measured at the display font size."
+  },
+  {
+    "id": "drawing-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingObjectTest.protection",
+    "control": "DrawingObjectTest.copies",
+    "evidence": "docs/drawing-objects.md",
+    "observed": "Protected arrows become deletable when saved for undo and can also be removed directly.",
+    "expected": "A protected arrow should remain protected after a list copy and a click with the Delete tool."
+  },
+  {
+    "id": "drawing-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingObjectTest.serializedArrow",
+    "control": "DrawingObjectTest.distances",
+    "evidence": "docs/drawing-objects.md",
+    "observed": "Reading its length throws a NullPointerException.",
+    "expected": "The original length, coordinates and selection and protection flags should survive a round trip."
+  },
+  {
+    "id": "reaction-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionClassifierTest.diagnostics",
+    "control": "ReactionClassifierTest.changes",
+    "evidence": "docs/reaction-classification.md",
+    "observed": "An existing errout.txt is overwritten. A directory at that path causes a null pointer exception.",
+    "expected": "Classification should leave unrelated files alone and work without write access."
+  },
+  {
+    "id": "reaction-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionClassifierTest.previousResult",
+    "control": "ReactionClassifierTest.freshFailure",
+    "evidence": "docs/reaction-classification.md",
+    "observed": "A prior successful result is still returned after an invalid index request or an overused atom map.",
+    "expected": "After a failed classification the result should be null, as on a fresh instance."
+  },
+  {
+    "id": "reaction-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionClassifierTest.fragmentCapacity",
+    "control": "ReactionClassifierTest.smallerChains",
+    "evidence": "docs/reaction-classification.md",
+    "observed": "A 64-atom unmapped chain throws an array bounds exception before the fragment limit is reached.",
+    "expected": "Allow 64 entries and return the existing fragment limit code above 64."
+  },
+  {
+    "id": "reaction-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionClassifierTest.largeLabels",
+    "control": "ReactionClassifierTest.ordinaryLabels",
+    "evidence": "docs/reaction-classification.md",
+    "observed": "Changing only the mapping number from 511 to 512 causes an array bounds exception.",
+    "expected": "An equivalent substitution should give the same classification with either label."
   }
 ]

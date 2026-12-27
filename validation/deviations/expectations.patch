@@ -1961,3 +1961,57 @@
 
    private static ForceFieldMMFF94 water(String name, double x) throws Exception {
      initialize(name);
+--- a/MmcifEntryTest.java
++++ b/MmcifEntryTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class MmcifEntryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+   private static final String FIELDS =
+       "group_PDB id label_atom_id label_alt_id label_seq_id auth_comp_id auth_asym_id auth_seq_id"
+--- a/MonteCarloPoseTest.java
++++ b/MonteCarloPoseTest.java
+@@ -9,7 +9,7 @@
+
+ class MonteCarloPoseTest {
+   // force-011
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 2e-14;
+
+   private static StereoMolecule molecule(String s) {
+--- a/LbfgsBoundaryTest.java
++++ b/LbfgsBoundaryTest.java
+@@ -5,7 +5,7 @@
+
+ class LbfgsBoundaryTest {
+   // force-012
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Bowl implements Evaluable {
+     private double[] x;
+--- a/DrawingObjectTest.java
++++ b/DrawingObjectTest.java
+@@ -13,7 +13,7 @@
+
+ @Isolated // Check wire format in two locales, restoring FORMAT after the test.
+ class DrawingObjectTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ReactionArrow arrow(double a, double b, double c, double d) {
+     var r = new ReactionArrow();
+--- a/ReactionClassifierTest.java
++++ b/ReactionClassifierTest.java
+@@ -11,6 +11,6 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class ReactionClassifierTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir static Path folder;
+   private static final Map<String, String> outcomes = new TreeMap<>();

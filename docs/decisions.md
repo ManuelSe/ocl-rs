@@ -758,3 +758,16 @@ full traces globally enabled, the bounds checks caught in the receptor ray
 loop exceeded the process limit. Run those docking and cage methods in a
 second JVM with normal exception optimization. Require exact test membership
 per batch and overall, retaining the existing site checks and timeouts.
+
+### 2026-12-27 · Isolate classifier I/O and exercise public undo
+
+Use a child JVM with its own temporary directory when a public API opens
+a fixed relative filename. Reuse the exact candidate library location and
+append child coverage when measured. The parent asserts the observed state.
+Keep the current input labels and error codes in separate regression cases
+from the result of a previous call. A proposed mapping limit requires review.
+
+Send mouse press, release and the undo shortcut through the editor's public
+event API. The initial test used protected restoreState, which the public
+inventory correctly rejected. Releasing the mouse is part of this sequence
+because shortcut events are ignored while the button is held.

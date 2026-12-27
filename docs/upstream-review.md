@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [208 characterizations](../validation/deviations/open.json) remain
+All [226 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -215,6 +215,24 @@ be reviewed when its result changes.
 | functional-002 | Methanol is labelled as a carbonyl fragment and its group is treated as unrelated to the ethanol group. The dictionary gives CH3-OH and a first shared parent at level one. Similarity must be symmetric. | [Controls](functional-hierarchy.md) · local review |
 | force-009 | The same 90° water geometry gives 3.66105 or 120.83546 kcal/mol. A carbon with implicit hydrogens can also bypass validation. Each ordering should give 3.66105 kcal/mol, with fixed indices and returned coordinates in caller order. | [Controls](mmff-inputs.md) · local review |
 | force-010 | An angle, two stretches and the coupling are numbered 1, 2, 2, 3. Each row in the report gets a consecutive number, including zero energies. | [Controls](mmff-detail-rows.md) · local review |
+| mmcif-001 | One ligand with four atoms is returned for residues numbered 1A and 1B. A template edge can also disappear at residue zero or below. C1 and O1 should be bonded within each residue, regardless of the sign of the author number. | [Controls](mmcif-entry.md) · local review |
+| mmcif-002 | An identifier immediately after the data header is lost. A loop in the same position can fail to parse. The first item should be read with or without an intervening comment. | [Controls](mmcif-entry.md) · local review |
+| mmcif-003 | A status block with only a status code throws NullPointerException. Leave the date unset and continue reading the entry. | [Controls](mmcif-entry.md) · local review |
+| mmcif-004 | Whitespace and entire line boundaries are lost in semicolon text. A hash on its own line truncates the value. Keep embedded line breaks and spaces. Recognize delimiters in their proper context. | [Controls](mmcif-entry.md) · local review |
+| mmcif-005 | Uppercase category and field names lose the entry ID. Uppercase loop headers can also lose atom records. Match names without regard to case and preserve the case of values. | [Controls](mmcif-entry.md) · local review |
+| mmcif-006 | An absent occupancy, insertion code or B column is read at array index −1. Read the remaining fields with safe defaults for omitted columns. | [Controls](mmcif-entry.md) · local review |
+| mmcif-007 | The file descriptor remains open after a normal read and after a parse error. The parser should close files it opens. A reader supplied by the caller should remain open. | [Controls](mmcif-entry.md) · local review |
+| force-011 | The last three entries of the water pose become NaN after the first proposal with seed 1024. The input pose remains finite. For zero radius the proposed fix leaves it unchanged. | [Controls](optimization-boundaries.md) · local review |
+| force-012 | The state becomes NaN when the tolerance is zero, even from the minimum itself. The minimum x = 0 is retained when no gradient direction remains. | [Controls](optimization-boundaries.md) · local review |
+| drawing-001 | An extra quote appears before the label and all coordinates become zero. Font size and style revert to defaults. A label, its coordinates, font and arrow endpoints should survive saving and reopening a drawing. | [Controls](drawing-objects.md) · local review |
+| drawing-002 | Lengths can be truncated to zero or reported as NaN for large arrows. A distance of 0.375 horizontally and 0.5 vertically gives a length of 0.625. | [Controls](drawing-objects.md) · local review |
+| drawing-003 | At double scale a point 50% beyond the right edge is accepted. The hit box should match the width measured at the display font size. | [Controls](drawing-objects.md) · local review |
+| drawing-004 | Protected arrows become deletable when saved for undo and can also be removed directly. A protected arrow should remain protected after a list copy and a click with the Delete tool. | [Controls](drawing-objects.md) · local review |
+| drawing-005 | Reading its length throws a NullPointerException. The original length, coordinates and selection and protection flags should survive a round trip. | [Controls](drawing-objects.md) · local review |
+| reaction-006 | An existing errout.txt is overwritten. A directory at that path causes a null pointer exception. Classification should leave unrelated files alone and work without write access. | [Controls](reaction-classification.md) · local review |
+| reaction-007 | A prior successful result is still returned after an invalid index request or an overused atom map. After a failed classification the result should be null, as on a fresh instance. | [Controls](reaction-classification.md) · local review |
+| reaction-008 | A 64-atom unmapped chain throws an array bounds exception before the fragment limit is reached. Allow 64 entries and return the existing fragment limit code above 64. | [Controls](reaction-classification.md) · local review |
+| reaction-009 | Changing only the mapping number from 511 to 512 causes an array bounds exception. An equivalent substitution should give the same classification with either label. | [Controls](reaction-classification.md) · local review |
 
 ## Documentation only
 
@@ -738,3 +756,15 @@ found 672 incorrect methanol energies in 720 orderings before correction
 and none afterwards. The [functional group](functional-hierarchy.md)
 comparison checks optimal assignments separately from dictionary lookup.
 These experiments leave compatibility and scientific review open.
+
+### mmCIF, pose proposals, optimization, drawing and reaction classification
+
+The cumulative JAR with SHA-256
+`083ff2fd278ffc62cf7d28eede0c6763dc73ea676234cdbcb14c502e281c5114`
+passed 877 portable checks. Each of the 18 additional changes was tested
+in isolation. For reaction-009 the fresh classifier is important, because
+reaction-007 affects the result returned after an early error. Debug output
+was confined to a disposable working directory for the unchanged classifier.
+Legacy serialized arrows lack coordinates. See [drawing objects](drawing-objects.md)
+for the fallback and [reaction classification](reaction-classification.md)
+for the proposed new return code.

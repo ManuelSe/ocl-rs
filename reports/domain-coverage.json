@@ -98,6 +98,20 @@
         88
       ]
     },
+    "com.actelion.research.chem.AbstractDrawingObject": {
+      "BRANCH": [
+        39,
+        46
+      ],
+      "LINE": [
+        77,
+        77
+      ],
+      "METHOD": [
+        16,
+        16
+      ]
+    },
     "com.actelion.research.chem.AtomFunctionAnalyzer": {
       "BRANCH": [
         375,
@@ -222,6 +236,34 @@
       "METHOD": [
         13,
         15
+      ]
+    },
+    "com.actelion.research.chem.DrawingObjectFactory": {
+      "BRANCH": [
+        10,
+        10
+      ],
+      "LINE": [
+        15,
+        15
+      ],
+      "METHOD": [
+        1,
+        1
+      ]
+    },
+    "com.actelion.research.chem.DrawingObjectList": {
+      "BRANCH": [
+        14,
+        14
+      ],
+      "LINE": [
+        25,
+        27
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.chem.ExtendedMolecule": {
@@ -610,6 +652,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.TextDrawingObject": {
+      "BRANCH": [
+        57,
+        69
+      ],
+      "LINE": [
+        143,
+        152
+      ],
+      "METHOD": [
+        28,
+        31
       ]
     },
     "com.actelion.research.chem.alignment3d.KabschAlignment": {
@@ -1938,6 +1994,62 @@
         6
       ]
     },
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFBlock": {
+      "BRANCH": [
+        6,
+        6
+      ],
+      "LINE": [
+        19,
+        19
+      ],
+      "METHOD": [
+        3,
+        3
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFElement": {
+      "BRANCH": [
+        34,
+        36
+      ],
+      "LINE": [
+        45,
+        45
+      ],
+      "METHOD": [
+        5,
+        5
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFParser": {
+      "BRANCH": [
+        82,
+        100
+      ],
+      "LINE": [
+        144,
+        148
+      ],
+      "METHOD": [
+        12,
+        13
+      ]
+    },
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFTable": {
+      "BRANCH": [
+        21,
+        22
+      ],
+      "LINE": [
+        39,
+        39
+      ],
+      "METHOD": [
+        6,
+        6
+      ]
+    },
     "com.actelion.research.chem.io.pdb.parser.AtomRecord": {
       "LINE": [
         50,
@@ -1964,11 +2076,11 @@
     },
     "com.actelion.research.chem.io.pdb.parser.PDBFileEntry": {
       "BRANCH": [
-        7,
+        14,
         18
       ],
       "LINE": [
-        205,
+        218,
         221
       ],
       "METHOD": [
@@ -2020,7 +2132,7 @@
     },
     "com.actelion.research.chem.io.pdb.parser.StructureAssembler": {
       "BRANCH": [
-        229,
+        231,
         266
       ],
       "LINE": [
@@ -2074,17 +2186,45 @@
         9
       ]
     },
+    "com.actelion.research.chem.optimization.Lnsrch": {
+      "BRANCH": [
+        43,
+        48
+      ],
+      "LINE": [
+        68,
+        80
+      ],
+      "METHOD": [
+        2,
+        3
+      ]
+    },
+    "com.actelion.research.chem.optimization.MCHelper": {
+      "BRANCH": [
+        26,
+        28
+      ],
+      "LINE": [
+        82,
+        83
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
     "com.actelion.research.chem.optimization.OptimizerLBFGS": {
       "BRANCH": [
-        35,
+        37,
         38
       ],
       "LINE": [
-        93,
+        95,
         97
       ],
       "METHOD": [
-        4,
+        5,
         5
       ]
     },
@@ -2388,6 +2528,16 @@
         12
       ]
     },
+    "com.actelion.research.chem.reaction.Classification": {
+      "LINE": [
+        14,
+        14
+      ],
+      "METHOD": [
+        1,
+        1
+      ]
+    },
     "com.actelion.research.chem.reaction.ClassificationData": {
       "BRANCH": [
         21,
@@ -2422,12 +2572,40 @@
         296
       ],
       "LINE": [
-        217,
+        219,
         357
       ],
       "METHOD": [
-        29,
+        30,
         41
+      ]
+    },
+    "com.actelion.research.chem.reaction.ReactionArrow": {
+      "BRANCH": [
+        49,
+        61
+      ],
+      "LINE": [
+        128,
+        135
+      ],
+      "METHOD": [
+        16,
+        16
+      ]
+    },
+    "com.actelion.research.chem.reaction.ReactionClassifier": {
+      "BRANCH": [
+        439,
+        1621
+      ],
+      "LINE": [
+        657,
+        2108
+      ],
+      "METHOD": [
+        16,
+        37
       ]
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
