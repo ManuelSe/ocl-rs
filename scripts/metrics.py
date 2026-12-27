@@ -500,6 +500,16 @@ read_scope.update(
         "smile.math.SparseArray",
     }
 )
+read_scope.update(
+    {
+        "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreGenerator",
+        "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizFrag",
+        "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHelper",
+        "com.actelion.research.chem.descriptor.flexophore.MDHFeature",
+        "com.actelion.research.chem.descriptor.flexophore.PPNodeVizTriangle",
+        "smile.sort.QuickSelect",
+    }
+)
 read_scope.add("smile.math.Math")
 read_scope.update({"org.machinelearning.svm.libsvm.svm", "smile.regression.RegressionTree"})
 
@@ -1156,8 +1166,33 @@ def check_tests(cases):
             "smilemath-004",
             "smilemath-005",
             "mcsmap-001",
+            "cdx-005",
+            "cdx-006",
+            "cdx-007",
+            "cdx-008",
+            "cdx-009",
+            "cdx-010",
+            "cdx-011",
+            "cdx-012",
+            "cdx-013",
+            "cdx-014",
+            "divergence-001",
+            "divergence-002",
+            "subflex-001",
+            "subflex-002",
+            "subflex-003",
+            "alignmentshape-010",
+            "smilearray-001",
+            "smilearray-002",
+            "vizhelper-001",
+            "vizhelper-002",
+            "vizhelper-003",
+            "rescale-001",
+            "rescale-002",
+            "smileroot-001",
+            "smileroot-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 619,
+        and len(deviations) == len(gate["unresolved"]) == 644,
         "review discrepancy registry",
     )
     for d in deviations:

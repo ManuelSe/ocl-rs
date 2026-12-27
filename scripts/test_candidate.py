@@ -226,6 +226,47 @@ class CandidateComparison(unittest.TestCase):
                 "InteractionIsotopesTest.donorMetadata",
                 "InteractionIsotopesTest.radialContact",
             }),
+            ("divergence-001", {
+                "DivergenceTest.missingSupport",
+                "DivergenceTest.asymmetricOrder",
+                "DivergenceTest.smallDenominator",
+            }),
+            ("subflex-001", {
+                "SubFlexophoreTest.reversedParent",
+                "SubFlexophoreTest.repeatedType",
+                "SubFlexophoreTest.explicitSwap",
+            }),
+            ("subflex-002", {
+                "SubFlexophoreTest.hardFragment",
+                "SubFlexophoreTest.hardMask",
+            }),
+            ("subflex-003", {
+                "SubFlexophoreTest.duplicateHit",
+                "SubFlexophoreTest.duplicateControlHit",
+            }),
+            ("alignmentshape-010", {
+                "RigidOverlapTest.copyEvaluation",
+                "RigidOverlapTest.copyBeforeEvaluation",
+                "RigidOverlapTest.separatePoses",
+            }),
+            ("vizhelper-001", {
+                "MolDistHistVizHelperTest.ordinaryHydrogen",
+                "MolDistHistVizHelperTest.pointOnly",
+                "MolDistHistVizHelperTest.attachedCopy",
+                "MolDistHistVizHelperTest.emptyPoints",
+            }),
+            ("vizhelper-002", {
+                "MolDistHistVizHelperTest.moleculeMerge",
+                "MolDistHistVizHelperTest.pointOwnership",
+                "MolDistHistVizHelperTest.mergeMode",
+                "MolDistHistVizHelperTest.rejectingMerge",
+            }),
+            ("vizhelper-003", {
+                "MolDistHistVizHelperTest.shiftedWeight",
+                "MolDistHistVizHelperTest.displaySites",
+                "MolDistHistVizHelperTest.hydrogenOrdering",
+                "MolDistHistVizHelperTest.missingCategory",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

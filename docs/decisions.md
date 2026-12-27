@@ -1264,3 +1264,13 @@ Check both oxygen assignments after isotope substitution and test the
 metadata and radial interaction separately. Retain exact sample variance
 anchors for both large common offsets and large opposite signs. The latter
 reject a correction that simply squares differences from the first value.
+
+## 2026-12-27 · External CDX records and numerical assertions
+
+Use independent byte records for signed values. Test coordinates before
+any canonical identity request that might repair them. Check original
+atom indices and node ownership after subset sorting, centering and
+merging. Preserve the old pin when a later correction needs a merged
+centering change. Separate the return value of a root solver from its
+iteration-limit diagnostic. Require independent entropy and support
+calculations for mixed sparse and dense probabilities.

@@ -3367,3 +3367,91 @@
    private final MCSReactionMapper mapper = new MCSReactionMapper();
    private PrintStream out, err, quiet;
    private ByteArrayOutputStream errors;
+--- a/CdxImportTest.java
++++ b/CdxImportTest.java
+@@ -13,7 +13,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class CdxImportTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String doc(String content) {
+     return "<CDXML><page id='1'><fragment id='2'>" + content + "</fragment></page></CDXML>";
+--- a/DivergenceTest.java
++++ b/DivergenceTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.SparseArray;
+
+ class DivergenceTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final double INF = Double.POSITIVE_INFINITY;
+     private static final double LN2 = StrictMath.log(2.);
+     private static final double EPS = 2e-15;
+--- a/SubFlexophoreTest.java
++++ b/SubFlexophoreTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SubFlexophoreTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int C = 390, N = 391, O = 392, S = 400;
+   private static final int[] TYPES = {C, N, O, S};
+   // Orthogonal edges of length 3, 4 and 12 angstrom from site 0.
+--- a/RigidOverlapTest.java
++++ b/RigidOverlapTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RigidOverlapTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double HEIGHT = 2.82842712475;
+   private static final double ALPHA = 2.41798793102;
+   private static final double CARBON = 1.77f, OXYGEN = 1.50f;
+--- a/ArrayMathTest.java
++++ b/ArrayMathTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.Math;
+
+ class ArrayMathTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     @Test void concatenation() {
+         int[][] a = {{1},{2,3}};
+--- a/MolDistHistVizHelperTest.java
++++ b/MolDistHistVizHelperTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MolDistHistVizHelperTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int C = 390, N = 391, O = 392;
+
+   private static PPNodeViz point(int type, int index, Coordinates xyz) {
+--- a/ScalingTest.java
++++ b/ScalingTest.java
+@@ -3,7 +3,7 @@
+ import smile.math.Math;
+
+ class ScalingTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private static final double MAX = Double.MAX_VALUE;
+
+     @Test void customRange() {
+--- a/SolverTest.java
++++ b/SolverTest.java
+@@ -5,7 +5,7 @@
+ import smile.math.DifferentiableFunction;
+
+ class SolverTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     private static class Cubic implements DifferentiableFunction {
+         private final double root;

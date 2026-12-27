@@ -277,6 +277,47 @@ def expected_outcomes(outstanding, revision=None):
             "InteractionIsotopesTest.donorMetadata",
             "InteractionIsotopesTest.radialContact",
         })
+    if "divergence-001" in outstanding:
+        failures.update({
+            "DivergenceTest.asymmetricOrder",
+            "DivergenceTest.smallDenominator",
+        })
+    if "subflex-001" in outstanding:
+        failures.update({
+            "SubFlexophoreTest.repeatedType",
+            "SubFlexophoreTest.explicitSwap",
+        })
+    if "subflex-002" in outstanding:
+        failures.update({
+            "SubFlexophoreTest.hardMask",
+        })
+    if "subflex-003" in outstanding:
+        failures.update({
+            "SubFlexophoreTest.duplicateControlHit",
+        })
+    if "alignmentshape-010" in outstanding:
+        failures.update({
+            "RigidOverlapTest.copyBeforeEvaluation",
+            "RigidOverlapTest.separatePoses",
+        })
+    if "vizhelper-001" in outstanding:
+        failures.update({
+            "MolDistHistVizHelperTest.pointOnly",
+            "MolDistHistVizHelperTest.attachedCopy",
+            "MolDistHistVizHelperTest.emptyPoints",
+        })
+    if "vizhelper-002" in outstanding:
+        failures.update({
+            "MolDistHistVizHelperTest.pointOwnership",
+            "MolDistHistVizHelperTest.mergeMode",
+            "MolDistHistVizHelperTest.rejectingMerge",
+        })
+    if "vizhelper-003" in outstanding:
+        failures.update({
+            "MolDistHistVizHelperTest.displaySites",
+            "MolDistHistVizHelperTest.hydrogenOrdering",
+            "MolDistHistVizHelperTest.missingCategory",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

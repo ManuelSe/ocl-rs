@@ -6208,5 +6208,255 @@
     "evidence": "docs/mcs-reaction-mapping.md",
     "observed": "The convenience method returns null for CO to OC. With a searcher, an explicit product H disappears, query constraints and valence overrides can be lost, and a rejected product match leaves temporary elements on the reactant. Remapping propane after exchanging the two ends yields 1, 2, 1.",
     "expected": "The same reaction should be returned with paired map numbers on success. A failed product match should leave both molecular graphs intact. Each positive label should occur at most once per side."
+  },
+  {
+    "id": "cdx-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.reuse",
+    "control": "CdxImportTest.separateInputs",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "Four atoms are found in a fresh molecule when the same two-atom drawing is read twice with one parser.",
+    "expected": "Only the two atoms in the current input should be added."
+  },
+  {
+    "id": "cdx-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.cleanBytes",
+    "control": "CdxImportTest.coordinates",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "Overlapping atoms are left in place when a drawing is read from bytes with coordinate cleaning enabled.",
+    "expected": "The same cleanup should be applied as for string input."
+  },
+  {
+    "id": "cdx-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.styles",
+    "control": "CdxImportTest.ordinaryBonds",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "A double bond is dropped when Solid or Dash is specified. With Bold it is read as a single bond.",
+    "expected": "All three displays are allowed for a double bond."
+  },
+  {
+    "id": "cdx-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.wavy",
+    "control": "CdxImportTest.ordinaryBonds",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "A wavy double bond is imported with type −1 and order zero. A double bond next to a wavy single can also be reduced to a single.",
+    "expected": "The crossed double bond and adjacent multiple bonds should retain their orders."
+  },
+  {
+    "id": "cdx-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.hollow",
+    "control": "CdxImportTest.wedgeEnds",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "The bond is dropped when a hollow wedge is used. An attached substituent can disappear with it.",
+    "expected": "The connection and wedge direction should be preserved."
+  },
+  {
+    "id": "cdx-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.spacedPosition",
+    "control": "CdxImportTest.coordinates",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "A nonfinite coordinate is produced when two spaces are used between x and y.",
+    "expected": "The same coordinates should be read as with a single separator."
+  },
+  {
+    "id": "cdx-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.lightIons",
+    "control": "CdxImportTest.salts",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "Only sodium is kept when sodium fluoride is imported. The resulting charge is +1.",
+    "expected": "Both ions should be retained and the total charge should be zero."
+  },
+  {
+    "id": "cdx-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.omittedPosition",
+    "control": "CdxImportTest.coordinates",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "A CDXML fragment is rejected with a null pointer exception if a node position is omitted.",
+    "expected": "Positions may be omitted and a layout should be generated."
+  },
+  {
+    "id": "cdx-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.isotopeLocale",
+    "control": "CdxImportTest.inputForms",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "A carbon-13 label is lost when the default locale is Turkish or Azerbaijani.",
+    "expected": "The same isotope should be read in every locale."
+  },
+  {
+    "id": "cdx-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxImportTest.signedCharge",
+    "control": "CdxImportTest.inputForms",
+    "evidence": "docs/cdxml-import.md",
+    "observed": "Methoxide oxygen is assigned a charge of +255 when its CDX charge byte is 0xff.",
+    "expected": "The signed charge should be −1."
+  },
+  {
+    "id": "divergence-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DivergenceTest.missingSupport",
+    "control": "DivergenceTest.klControls",
+    "evidence": "docs/divergence.md",
+    "observed": "Comparing (0.5, 0.5) with (1, 0) returns a negative divergence. The dense to sparse overload also exchanges the arguments.",
+    "expected": "Positive mass assigned zero probability by the second distribution gives positive infinity. The order of the arguments matters."
+  },
+  {
+    "id": "divergence-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DivergenceTest.missingMass",
+    "control": "DivergenceTest.jsControls",
+    "evidence": "docs/divergence.md",
+    "observed": "The divergence between two disjoint point masses is halved when either argument is sparse.",
+    "expected": "The result is ln(2) in all representations."
+  },
+  {
+    "id": "subflex-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubFlexophoreTest.reversedParent",
+    "control": "SubFlexophoreTest.orderedParent",
+    "evidence": "docs/subflexophores.md",
+    "observed": "After sorting, child point 0 has interaction type 390 but the reported parent has type 391.",
+    "expected": "Looking up the reported parent should recover the same interaction type, coordinates and original atoms."
+  },
+  {
+    "id": "subflex-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubFlexophoreTest.hardFragment",
+    "control": "SubFlexophoreTest.hardControl",
+    "evidence": "docs/subflexophores.md",
+    "observed": "A hard acceptor loses its classification in both subset methods. Looking up a donor without a backing molecule then throws.",
+    "expected": "The selected points should still be interpreted as hard pharmacophore labels."
+  },
+  {
+    "id": "subflex-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubFlexophoreTest.duplicateHit",
+    "control": "SubFlexophoreTest.classCounts",
+    "evidence": "docs/subflexophores.md",
+    "observed": "After a duplicate is rejected, the active list contains one index but the count is two. A rejected inactive hit halves the ratio.",
+    "expected": "Each counter should match the number of distinct indices accepted in that class."
+  },
+  {
+    "id": "alignmentshape-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RigidOverlapTest.copyEvaluation",
+    "control": "RigidOverlapTest.smoothOverlap",
+    "evidence": "docs/rigid-overlap.md",
+    "observed": "A copied evaluator throws when its objective and gradient are requested. Translating the copy by one unit also changes the source pose.",
+    "expected": "Both the public copy constructor and clone should produce a usable evaluator with the original pose and weight. Each pose should be adjustable independently."
+  },
+  {
+    "id": "smilearray-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayMathTest.concatenation",
+    "control": "ArrayMathTest.arrayControls",
+    "evidence": "docs/array-math.md",
+    "observed": "Two arrays containing three values produce four entries. Five values throw an index exception.",
+    "expected": "The result should contain exactly the supplied entries in order."
+  },
+  {
+    "id": "smilearray-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayMathTest.wideDeviations",
+    "control": "ArrayMathTest.madControls",
+    "evidence": "docs/array-math.md",
+    "observed": "The median absolute deviation of the integer endpoints and zero is reported as zero.",
+    "expected": "The absolute differences from zero are 2147483648, 0 and 2147483647. The middle value is 2147483647."
+  },
+  {
+    "id": "vizhelper-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolDistHistVizHelperTest.ordinaryHydrogen",
+    "control": "MolDistHistVizHelperTest.isotopeControl",
+    "evidence": "docs/visual-histogram-operations.md",
+    "observed": "The carbon is moved from x = 4 to zero. Its hydrogen stays at x = 3.",
+    "expected": "The hydrogen should be moved to x = −1 so the C–H distance is preserved."
+  },
+  {
+    "id": "vizhelper-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolDistHistVizHelperTest.moleculeMerge",
+    "control": "MolDistHistVizHelperTest.maxima",
+    "evidence": "docs/visual-histogram-operations.md",
+    "observed": "Two valid points on a C–O pair are rejected. Without a molecule, points may be shared and hard labels changed on the first input.",
+    "expected": "Both points should be kept in the result and editing the result should leave the inputs alone."
+  },
+  {
+    "id": "vizhelper-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolDistHistVizHelperTest.shiftedWeight",
+    "control": "MolDistHistVizHelperTest.weightControls",
+    "evidence": "docs/visual-histogram-operations.md",
+    "observed": "The oxygen is given the low weight intended for carbon. A point on the last atom can also cause an array bounds exception.",
+    "expected": "The first category should be assigned to oxygen, the first retained atom."
+  },
+  {
+    "id": "rescale-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScalingTest.customRange",
+    "control": "ScalingTest.defaultRange",
+    "evidence": "docs/scaling.md",
+    "observed": "The two range arguments are ignored. All columns are scaled to [0, 1].",
+    "expected": "For a range from −2 to 6 the endpoints should be −2 and 6 and a constant column should use the midpoint 2."
+  },
+  {
+    "id": "rescale-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScalingTest.extremeLengths",
+    "control": "ScalingTest.normControls",
+    "evidence": "docs/scaling.md",
+    "observed": "A finite (3, 4) vector scaled by 2⁹⁰⁰ becomes (0, 0) after normalization. At 2⁻¹⁰⁰⁰ the coordinates become infinite.",
+    "expected": "Changing the length should leave the unit direction (0.6, 0.8) intact."
+  },
+  {
+    "id": "smileroot-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SolverTest.stationaryRoot",
+    "control": "SolverTest.safeguardedNewton",
+    "evidence": "docs/solvers.md",
+    "observed": "The cubic x³ returns NaN when bracketed by −1 and 1.",
+    "expected": "The midpoint is already the root zero."
+  },
+  {
+    "id": "smileroot-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SolverTest.requestedTolerance",
+    "control": "SolverTest.bracketControls",
+    "evidence": "docs/solvers.md",
+    "observed": "The iteration limit is reached even after the bracket is narrower than the requested tolerance.",
+    "expected": "Convergence should be recognized at the requested accuracy."
   }
 ]

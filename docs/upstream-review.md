@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [619 characterizations](../validation/deviations/open.json) remain
+All [644 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -660,6 +660,31 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smilemath-004 | The distance from (3,0) to (0,4) is 3. The distance should be 5. | [Controls](arithmetic.md) · local review |
 | smilemath-005 | The variance of two identical integers can be negative. Two doubles two units apart can give zero. Equal samples have zero variance. A pair separated by two has sample variance two. | [Controls](arithmetic.md) · local review |
 | mcsmap-001 | The convenience method returns null for CO to OC. With a searcher, an explicit product H disappears, query constraints and valence overrides can be lost, and a rejected product match leaves temporary elements on the reactant. Remapping propane after exchanging the two ends yields 1, 2, 1. The same reaction should be returned with paired map numbers on success. A failed product match should leave both molecular graphs intact. Each positive label should occur at most once per side. | [Controls](mcs-reaction-mapping.md) · local review |
+| cdx-005 | Four atoms are found in a fresh molecule when the same two-atom drawing is read twice with one parser. Only the two atoms in the current input should be added. | [Controls](cdxml-import.md) · local review |
+| cdx-006 | Overlapping atoms are left in place when a drawing is read from bytes with coordinate cleaning enabled. The same cleanup should be applied as for string input. | [Controls](cdxml-import.md) · local review |
+| cdx-007 | A double bond is dropped when Solid or Dash is specified. With Bold it is read as a single bond. All three displays are allowed for a double bond. | [Controls](cdxml-import.md) · local review |
+| cdx-008 | A wavy double bond is imported with type −1 and order zero. A double bond next to a wavy single can also be reduced to a single. The crossed double bond and adjacent multiple bonds should retain their orders. | [Controls](cdxml-import.md) · local review |
+| cdx-009 | The bond is dropped when a hollow wedge is used. An attached substituent can disappear with it. The connection and wedge direction should be preserved. | [Controls](cdxml-import.md) · local review |
+| cdx-010 | A nonfinite coordinate is produced when two spaces are used between x and y. The same coordinates should be read as with a single separator. | [Controls](cdxml-import.md) · local review |
+| cdx-011 | Only sodium is kept when sodium fluoride is imported. The resulting charge is +1. Both ions should be retained and the total charge should be zero. | [Controls](cdxml-import.md) · local review |
+| cdx-012 | A CDXML fragment is rejected with a null pointer exception if a node position is omitted. Positions may be omitted and a layout should be generated. | [Controls](cdxml-import.md) · local review |
+| cdx-013 | A carbon-13 label is lost when the default locale is Turkish or Azerbaijani. The same isotope should be read in every locale. | [Controls](cdxml-import.md) · local review |
+| cdx-014 | Methoxide oxygen is assigned a charge of +255 when its CDX charge byte is 0xff. The signed charge should be −1. | [Controls](cdxml-import.md) · local review |
+| divergence-001 | Comparing (0.5, 0.5) with (1, 0) returns a negative divergence. The dense to sparse overload also exchanges the arguments. Positive mass assigned zero probability by the second distribution gives positive infinity. The order of the arguments matters. | [Controls](divergence.md) · local review |
+| divergence-002 | The divergence between two disjoint point masses is halved when either argument is sparse. The result is ln(2) in all representations. | [Controls](divergence.md) · local review |
+| subflex-001 | After sorting, child point 0 has interaction type 390 but the reported parent has type 391. Looking up the reported parent should recover the same interaction type, coordinates and original atoms. | [Controls](subflexophores.md) · local review |
+| subflex-002 | A hard acceptor loses its classification in both subset methods. Looking up a donor without a backing molecule then throws. The selected points should still be interpreted as hard pharmacophore labels. | [Controls](subflexophores.md) · local review |
+| subflex-003 | After a duplicate is rejected, the active list contains one index but the count is two. A rejected inactive hit halves the ratio. Each counter should match the number of distinct indices accepted in that class. | [Controls](subflexophores.md) · local review |
+| alignmentshape-010 | A copied evaluator throws when its objective and gradient are requested. Translating the copy by one unit also changes the source pose. Both the public copy constructor and clone should produce a usable evaluator with the original pose and weight. Each pose should be adjustable independently. | [Controls](rigid-overlap.md) · local review |
+| smilearray-001 | Two arrays containing three values produce four entries. Five values throw an index exception. The result should contain exactly the supplied entries in order. | [Controls](array-math.md) · local review |
+| smilearray-002 | The median absolute deviation of the integer endpoints and zero is reported as zero. The absolute differences from zero are 2147483648, 0 and 2147483647. The middle value is 2147483647. | [Controls](array-math.md) · local review |
+| vizhelper-001 | The carbon is moved from x = 4 to zero. Its hydrogen stays at x = 3. The hydrogen should be moved to x = −1 so the C–H distance is preserved. | [Controls](visual-histogram-operations.md) · local review |
+| vizhelper-002 | Two valid points on a C–O pair are rejected. Without a molecule, points may be shared and hard labels changed on the first input. Both points should be kept in the result and editing the result should leave the inputs alone. | [Controls](visual-histogram-operations.md) · local review |
+| vizhelper-003 | The oxygen is given the low weight intended for carbon. A point on the last atom can also cause an array bounds exception. The first category should be assigned to oxygen, the first retained atom. | [Controls](visual-histogram-operations.md) · local review |
+| rescale-001 | The two range arguments are ignored. All columns are scaled to [0, 1]. For a range from −2 to 6 the endpoints should be −2 and 6 and a constant column should use the midpoint 2. | [Controls](scaling.md) · local review |
+| rescale-002 | A finite (3, 4) vector scaled by 2⁹⁰⁰ becomes (0, 0) after normalization. At 2⁻¹⁰⁰⁰ the coordinates become infinite. Changing the length should leave the unit direction (0.6, 0.8) intact. | [Controls](scaling.md) · local review |
+| smileroot-001 | The cubic x³ returns NaN when bracketed by −1 and 1. The midpoint is already the root zero. | [Controls](solvers.md) · local review |
+| smileroot-002 | The iteration limit is reached even after the bracket is narrower than the requested tolerance. Convergence should be recognized at the requested accuracy. | [Controls](solvers.md) · local review |
 
 ## Documentation only
 

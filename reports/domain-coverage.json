@@ -1598,6 +1598,20 @@
         9
       ]
     },
+    "com.actelion.research.chem.descriptor.flexophore.MDHFeature": {
+      "BRANCH": [
+        12,
+        16
+      ],
+      "LINE": [
+        47,
+        49
+      ],
+      "METHOD": [
+        15,
+        15
+      ]
+    },
     "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables": {
       "BRANCH": [
         12,
@@ -1642,11 +1656,11 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz": {
       "BRANCH": [
-        294,
+        302,
         352
       ],
       "LINE": [
-        584,
+        590,
         643
       ],
       "METHOD": [
@@ -1666,6 +1680,34 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizFrag": {
+      "BRANCH": [
+        2,
+        4
+      ],
+      "LINE": [
+        22,
+        22
+      ],
+      "METHOD": [
+        8,
+        8
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHelper": {
+      "BRANCH": [
+        50,
+        50
+      ],
+      "LINE": [
+        97,
+        97
+      ],
+      "METHOD": [
+        6,
+        6
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHiddenPPPoints": {
@@ -1708,6 +1750,20 @@
       "METHOD": [
         37,
         38
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.PPNodeVizTriangle": {
+      "BRANCH": [
+        3,
+        6
+      ],
+      "LINE": [
+        25,
+        28
+      ],
+      "METHOD": [
+        12,
+        12
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator": {
@@ -1774,6 +1830,20 @@
       "METHOD": [
         7,
         7
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreGenerator": {
+      "BRANCH": [
+        82,
+        82
+      ],
+      "LINE": [
+        145,
+        145
+      ],
+      "METHOD": [
+        12,
+        12
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.redgraph.SubGraphIndices": {
@@ -2674,43 +2744,43 @@
     },
     "com.actelion.research.chem.io.CDX2CDXML": {
       "BRANCH": [
-        50,
+        59,
         152
       ],
       "LINE": [
-        122,
+        136,
         311
       ],
       "METHOD": [
-        21,
+        22,
         36
       ]
     },
     "com.actelion.research.chem.io.CDXMLParser": {
       "BRANCH": [
-        85,
+        153,
         213
       ],
       "LINE": [
-        202,
+        270,
         308
       ],
       "METHOD": [
-        26,
+        29,
         31
       ]
     },
     "com.actelion.research.chem.io.CDXParser": {
       "BRANCH": [
-        20,
+        33,
         35
       ],
       "LINE": [
-        46,
+        60,
         65
       ],
       "METHOD": [
-        10,
+        12,
         13
       ]
     },
@@ -3320,15 +3390,15 @@
     },
     "com.actelion.research.chem.phesa.EvaluableOverlap": {
       "BRANCH": [
-        40,
+        45,
         50
       ],
       "LINE": [
-        153,
+        195,
         196
       ],
       "METHOD": [
-        10,
+        14,
         14
       ]
     },
@@ -3338,11 +3408,11 @@
         2
       ],
       "LINE": [
-        56,
+        63,
         63
       ],
       "METHOD": [
-        20,
+        22,
         22
       ]
     },
@@ -3376,11 +3446,11 @@
         84
       ],
       "LINE": [
-        303,
+        306,
         316
       ],
       "METHOD": [
-        35,
+        36,
         37
       ]
     },
@@ -3554,11 +3624,11 @@
         6
       ],
       "LINE": [
-        52,
+        54,
         61
       ],
       "METHOD": [
-        16,
+        17,
         21
       ]
     },
@@ -4954,21 +5024,21 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        161,
+        535,
         1002
       ],
       "LINE": [
-        311,
+        890,
         1632
       ],
       "METHOD": [
-        94,
+        200,
         273
       ]
     },
     "smile.math.SparseArray": {
       "BRANCH": [
-        5,
+        6,
         18
       ],
       "LINE": [
@@ -4992,6 +5062,20 @@
       "METHOD": [
         6,
         20
+      ]
+    },
+    "smile.sort.QuickSelect": {
+      "BRANCH": [
+        88,
+        88
+      ],
+      "LINE": [
+        148,
+        148
+      ],
+      "METHOD": [
+        16,
+        16
       ]
     }
   },

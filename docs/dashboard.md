@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 619 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 644 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,14 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [CDX import](cdxml-import.md) | Ten isolated corrections, 90 Java example runs | No JavaScript execution or recovery of missing stereo |
+| [Pharmacophore subsets](subflexophores.md) | 1,024 ordered subsets and 320 hard point checks | Synthetic geometry |
+| [Pharmacophore operations](visual-histogram-operations.md) | Centering, merge ownership and category mapping | Mixed-mode merging unresolved |
+| [Rigid overlap](rigid-overlap.md) | 1,536 smooth numerical gradient checks | Older pin needs #230 for off-center copies |
+| [Divergences](divergence.md) | 961 pairs across four storage combinations | Nonnegative, sorted, unique entries |
+| [Array operations](array-math.md) | 1,092 order-statistic inputs, 2,401 deviation samples | Upper median convention |
+| [Scaling](scaling.md) | 153 output intervals and 2,043 binary scales | Extreme prior means |
+| [Solvers](solvers.md) | Exact stationary roots, stopping accuracy and 32 tridiagonal systems | No universal convergence claim |
 | [Reaction mapping](mcs-reaction-mapping.md) | 210 transpositions, 1,546 unchanged clean assignments | Partial manual matches remain caller policy |
 | [Fragment search](fragment-tree-search.md) | 180 searches per build and 973 qualifying scores | Heuristic pruning |
 | [Interaction profiles](interaction-profiles.md) | 318 hydrogen isotope substitutions, 1,812 atom comparisons | Undefined direction at zero separation |
@@ -252,11 +260,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 717 differences across
-619 focused regressions and ninety-eight related methods. All 566 distinct paired
+time with proposed expectations. The pin produced 759 differences across
+644 focused regressions and 115 related methods. All 587 distinct paired
 controls passed.
 
-The 2088 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2171 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -278,34 +286,34 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 366 groups with at least one measured entry. In 124 groups every public
+The [component analysis](scope.md#dependency-group-review) found 377 groups with at least one measured entry. In 131 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-28 groups.
+29 groups.
 
 Angle, ArrayUtils, BadAtomTypeException, BadRingAromException, BinaryDecoder,
 BinaryEncoder, CanonizerBaseValue, ClassificationData, Coordinates, Csv,
-DescriptorEncoder, DoubleVec, IntArrayComparator, IsotopeHelper,
-LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
-ParameterizedStringList, PeriodicTable, ReactionSearchSpecification,
-SortedList, SortedPair, SortedStringList, StructureInfo, VDWRadii, svm_node,
-svm_parameter and svm_problem.
+DescriptorEncoder, DoubleVec, IndexCoordinates, IntArrayComparator,
+IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
+MDHIndexTables, ParameterizedStringList, PeriodicTable,
+ReactionSearchSpecification, SortedList, SortedPair, SortedStringList,
+StructureInfo, VDWRadii, svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4970 of 13,582 public
-declarations, leaving 8,612 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5160 of 13,582 public
+declarations, leaving 8,422 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 316
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 325
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,774 were entered](../reports/reach.json)
-(56.2%), 4970 were explicitly called (48.4%) and 4866 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [5,996 were entered](../reports/reach.json)
+(58.4%), 5160 were explicitly called (50.3%) and 5056 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -426,19 +434,24 @@ is made from internal execution.
 | DistHist | 121 / 128 | 45 / 54 |
 | DistHistHelper | 91 / 92 | 40 / 50 |
 | FlexophoreAtomContributionColors | 45 / 53 | 17 / 28 |
+| MDHFeature | 47 / 49 | 12 / 16 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
 | MolDistHist | 248 / 257 | 91 / 100 |
 | MolDistHistHelper | 154 / 155 | 82 / 86 |
-| MolDistHistViz | 584 / 643 | 294 / 352 |
+| MolDistHistViz | 590 / 643 | 302 / 352 |
 | MolDistHistVizEncoder | 96 / 99 | 37 / 38 |
+| MolDistHistVizFrag | 22 / 22 | 2 / 4 |
+| MolDistHistVizHelper | 97 / 97 | 50 / 50 |
 | MolDistHistVizHiddenPPPoints | 80 / 80 | 22 / 22 |
 | PPNode | 248 / 254 | 92 / 98 |
 | PPNodeViz | 101 / 104 | 11 / 12 |
+| PPNodeVizTriangle | 25 / 28 | 3 / 6 |
 | com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
 | StructureCalculator | 583 / 695 | 532 / 660 |
 | ObjectiveBlurFlexophoreHardMatchUncovered | 458 / 509 | 207 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
+| SubFlexophoreGenerator | 145 / 145 | 82 / 82 |
 | SubGraphIndices | 149 / 149 | 82 / 82 |
 | DescriptorHandlerPTree | 54 / 54 | 23 / 24 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
@@ -505,9 +518,9 @@ is made from internal execution.
 | InteractionDistanceStatistics | 184 / 195 | 92 / 102 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
-| CDX2CDXML | 122 / 311 | 50 / 152 |
-| CDXMLParser | 202 / 308 | 85 / 213 |
-| CDXParser | 46 / 65 | 20 / 35 |
+| CDX2CDXML | 136 / 311 | 59 / 152 |
+| CDXMLParser | 270 / 308 | 153 / 213 |
+| CDXParser | 60 / 65 | 33 / 35 |
 | CompoundFileFilter | 56 / 57 | 28 / 30 |
 | CompoundFileHelper | 363 / 364 | 281 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
@@ -552,11 +565,11 @@ is made from internal execution.
 | DescriptorHandlerShape | 135 / 153 | 28 / 36 |
 | DescriptorHandlerShapeOneConf | 11 / 11 | 0 / 0 |
 | EncodeFunctions | 26 / 27 | 4 / 4 |
-| EvaluableOverlap | 153 / 196 | 40 / 50 |
-| Gaussian3D | 56 / 63 | 2 / 2 |
+| EvaluableOverlap | 195 / 196 | 45 / 50 |
+| Gaussian3D | 63 / 63 | 2 / 2 |
 | PheSAAlignment | 174 / 176 | 45 / 47 |
 | PheSAAlignment$PheSAResult | 59 / 59 | 0 / 0 |
-| ShapeVolume | 303 / 316 | 79 / 84 |
+| ShapeVolume | 306 / 316 | 79 / 84 |
 | VolumeGaussian | 62 / 62 | 0 / 0 |
 | IonizableGroupDetector | 115 / 152 | 95 / 144 |
 | PPTriangle | 146 / 146 | 52 / 64 |
@@ -569,7 +582,7 @@ is made from internal execution.
 | DonorPoint | 58 / 65 | 2 / 2 |
 | ExitVectorPoint | 55 / 64 | 2 / 2 |
 | PPGaussian | 71 / 72 | 7 / 8 |
-| SimplePharmacophorePoint | 52 / 61 | 5 / 6 |
+| SimplePharmacophorePoint | 54 / 61 | 5 / 6 |
 | EvaluableFlexibleOverlap | 331 / 339 | 107 / 134 |
 | FlexibleShapeAlignment | 103 / 111 | 37 / 48 |
 | MathHelper | 24 / 24 | 0 / 0 |
@@ -671,9 +684,10 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 311 / 1632 | 161 / 1002 |
-| SparseArray | 16 / 38 | 5 / 18 |
+| Math | 890 / 1632 | 535 / 1002 |
+| SparseArray | 16 / 38 | 6 / 18 |
 | RegressionTree | 58 / 161 | 24 / 82 |
+| QuickSelect | 148 / 148 | 88 / 88 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
 on the pin. Standalone runner, full ensemble, historical and cross-toolkit JVMs are excluded.
