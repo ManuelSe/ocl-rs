@@ -142,7 +142,14 @@
     "indexed-004",
     "indexed-005",
     "force-008",
-    "geometry-001"
+    "geometry-001",
+    "canonizerutil-001",
+    "tautomer-001",
+    "tautomer-002",
+    "tautomer-003",
+    "oxidation-001",
+    "oxidation-002",
+    "oxidation-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

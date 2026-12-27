@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [139 characterizations](../validation/deviations/open.json) remain
+All [146 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -146,6 +146,13 @@ be reviewed when its result changes.
 | indexed-005 | Cyclohexane with one carbon marked as an exclude group returns zero matches in pentane in both plain and indexed search. Pentane contains the five required carbons with no sixth carbon closing the ring. One overlapping match is expected. | [Controls](indexed-search.md) · local review |
 | force-008 | Both formal and partial MMFF charges sum to −0.5 for CC(=O)[S-]. RDKit 2025.09.3 reproduces this result. The total charge should remain −1. With Na+ it should sum to zero. Charge conservation alone does not specify the allocation among atoms. | [Controls](mmff-charge-assignment.md) · local review |
 | geometry-001 | At 2⁶⁰ radians subtraction of a full turn makes no progress. Repeated subtraction at 128 turns also leaves a residual. Reduce finite differences in bounded time using the stored full turn, preserving the signs at both half-turn endpoints. | [Controls](molecule-geometry.md) · local review |
+| canonizerutil-001 | After reflection, NOSTEREO, BACKBONE and NOSTEREO_TAUTOMER return different IDCodes with assigned tetrahedral parities. The three stereo-free modes should return a single representation without assigned parity. NORMAL and TAUTOMER should distinguish stable enantiomers. | [Controls](canonizer-util.md) · local review |
+| tautomer-001 | The labels are 0|0|0 for CC#N and 4|0|0 for C=C=N. The two structures are already enumerated from either input. A triple bond has two π bonds. The four π electrons should be recorded in both representations. | [Controls](canonizer-util.md) · local review |
+| tautomer-002 | Ethynol gives two forms, ketene one, and OD-substituted ethynol three. The extra form contains a triple bond to neutral oxygen. Two isotope transfers can lose a D or T, and sulfur can retain an isotope while two extra ordinary hydrogens appear. The direct pair should be found from either starting structure. Every product must retain the H, D and T inventory and valid valences. | [Controls](canonizer-util.md) · local review |
+| tautomer-003 | Replacing OH by OD or OT in ethynol adds a product with bond order three at uncharged oxygen. The same problem occurs in OC#N. Only single and double bonds to neutral oxygen are expected. Isotopic substitution should preserve these two bond-order alternatives. | [Controls](canonizer-util.md) · local review |
+| oxidation-001 | Preparing cHelperNeighbours as documented still leaves the ring set null. Simple ring helpers can also miss delocalization. Return −2 for methanol carbon and oxygen. Use the same delocalization information as a caller that requested full ring helpers. | [Controls](oxidation-states.md) · local review |
+| oxidation-002 | Heavy water is assigned −4 on oxygen. An oxygen search for −4 matches, and one for −2 misses. Both O–D bonds contribute −1 to oxygen. The assignment should be −2 in both ordinary and heavy water. | [Controls](oxidation-states.md) · local review |
+| oxidation-003 | The same +1 sign is used for H–H as for O–H. An isolated H atom ignores its charge. Neutral H₂ has zero on each atom. For a free monatomic ion the oxidation state equals its charge. | [Controls](oxidation-states.md) · local review |
 
 ## Documentation only
 
@@ -614,3 +621,14 @@ and passed 637 portable methods. Both unmodified comparison builds
 reproduced 53 differences for 49 findings. The bond-length documentation
 change has a separate unchanged-output example. Its two compiled classes
 were byte-identical to their parent versions.
+
+### Stereo, tautomer enumeration and oxidation states
+
+Five drafts cover seven findings. The fenced Java examples were compiled for
+Java 8 and replayed on the pin, release, snapshot, isolated changes and combined
+build. The three tautomer corrections are proposed together. Testing reverse
+transfer and isotope relocation together exposed 32 invalid cases in 3,714 checks. The [joint
+evaluation](canonizer-util.md) retained the existing reachable pairs and
+reduced one-way starts from 1,304 to 631. Of these, 46 were newly exposed.
+Review is still needed. The combined JAR passed 656 portable tests with SHA-256
+`4d4cc9bb8784f78401c0f9c352f3155ffdb1e361a8d92d26e9b06e8c224e96a6`.

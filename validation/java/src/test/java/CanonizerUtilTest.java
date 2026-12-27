@@ -302,7 +302,7 @@ class CanonizerUtilTest {
   private static void sulfurInventory(boolean reuse) {
     // Ordinary H in each input, excluding the single D or T bound to sulfur.
     var cases = Map.of("SC=C", 3, "SC=N", 2, "SC(N)=O", 2, "SC#C", 1, "SC#N", 0);
-    for (var entry : cases.entrySet())
+    for (var entry : new TreeMap<>(cases).entrySet())
       for (int mass : new int[] {2, 3}) {
         String base = entry.getKey();
         String input = "[" + mass + "H]" + base;

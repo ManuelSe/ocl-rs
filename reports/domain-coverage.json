@@ -142,11 +142,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1717,
+        1736,
         2220
       ],
       "LINE": [
-        2021,
+        2033,
         2388
       ],
       "METHOD": [
@@ -182,6 +182,20 @@
         19
       ]
     },
+    "com.actelion.research.chem.CanonizerUtil": {
+      "BRANCH": [
+        27,
+        28
+      ],
+      "LINE": [
+        66,
+        67
+      ],
+      "METHOD": [
+        12,
+        12
+      ]
+    },
     "com.actelion.research.chem.Coordinates": {
       "BRANCH": [
         78,
@@ -212,15 +226,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1275,
+        1343,
         2043
       ],
       "LINE": [
-        1417,
+        1473,
         1911
       ],
       "METHOD": [
-        120,
+        123,
         142
       ]
     },
@@ -236,11 +250,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        491,
+        492,
         820
       ],
       "LINE": [
-        695,
+        697,
         1231
       ],
       "METHOD": [
@@ -292,15 +306,15 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        668,
+        709,
         1417
       ],
       "LINE": [
-        978,
+        1001,
         1667
       ],
       "METHOD": [
-        180,
+        183,
         232
       ]
     },
@@ -404,11 +418,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        603,
+        606,
         822
       ],
       "LINE": [
-        782,
+        784,
         899
       ],
       "METHOD": [
@@ -446,11 +460,11 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        429,
+        431,
         814
       ],
       "LINE": [
-        456,
+        457,
         820
       ],
       "METHOD": [
@@ -488,11 +502,11 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        142,
+        144,
         230
       ],
       "LINE": [
-        185,
+        186,
         238
       ],
       "METHOD": [
@@ -526,6 +540,20 @@
       "METHOD": [
         21,
         21
+      ]
+    },
+    "com.actelion.research.chem.TautomerHelper": {
+      "BRANCH": [
+        235,
+        290
+      ],
+      "LINE": [
+        283,
+        308
+      ],
+      "METHOD": [
+        20,
+        22
       ]
     },
     "com.actelion.research.chem.alignment3d.KabschAlignment": {

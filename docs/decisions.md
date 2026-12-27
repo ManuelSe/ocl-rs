@@ -667,3 +667,20 @@ allocation as separate questions. Agreement with another implementation
 does not establish conservation. Preserve unsupported typing examples
 as limitations. Test molecular angle differences separately from
 util.Angle because their half-turn endpoint conventions differ.
+
+## 2026-12-27 · Combined tautomer correction and reproducible challenges
+
+Keep triple-bond electron accounting, the direct reverse step and isotope
+capacity together for upstream review. The reverse step alone exposed
+invalid products in 32 of 3,714 examples. Changing isotope restoration
+alone would miss the direct reverse transition. Track all three findings
+individually on the pin. Retain the 46 newly exposed one-way cases in
+the scope discussion. Do not infer full tautomer equivalence or update
+stored identifiers.
+
+Run ordered witness inputs whenever several assertions can independently
+distinguish the proposed behavior. Map iteration order varied between
+JVMs on the same JAR. Sort by input label and retain the exact assertion
+site check. Use the original Git diff for approval and patch downloads.
+For the CR-separated CanonizerUtil source, derive the readable display
+from both committed blobs and check all three changed calls.

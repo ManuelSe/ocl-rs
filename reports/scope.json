@@ -274,8 +274,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 148,
-    "withEntries": 199,
+    "withCalls": 150,
+    "withEntries": 201,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -326,34 +326,34 @@
     },
     "formats": {
       "both": 109,
-      "branch": 2732,
+      "branch": 2734,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 188,
       "explicit": 109,
-      "line": 4024,
+      "line": 4025,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
-      "both": 234,
-      "branch": 3167,
+      "both": 247,
+      "branch": 3526,
       "branchTotal": 7611,
       "declarations": 880,
-      "entered": 343,
-      "explicit": 234,
-      "line": 3831,
+      "entered": 359,
+      "explicit": 247,
+      "line": 4212,
       "lineTotal": 8400,
       "public": 575
     },
     "identity": {
-      "both": 59,
-      "branch": 2711,
+      "both": 68,
+      "branch": 2765,
       "branchTotal": 3872,
       "declarations": 137,
-      "entered": 79,
-      "explicit": 59,
-      "line": 3342,
+      "entered": 88,
+      "explicit": 70,
+      "line": 3443,
       "lineTotal": 4584,
       "public": 101
     },
@@ -414,12 +414,12 @@
     },
     "search": {
       "both": 74,
-      "branch": 900,
+      "branch": 903,
       "branchTotal": 3244,
       "declarations": 524,
       "entered": 89,
       "explicit": 74,
-      "line": 1309,
+      "line": 1311,
       "lineTotal": 5840,
       "public": 402
     },
@@ -446,10 +446,10 @@
       "public": 1222
     }
   },
-  "inventory": "dc5e2fbb4863ee52c3e888eacc963dfde39e3b33e310dacdebe4fb9c67fb2570",
+  "inventory": "2e332e38938d5d8b267a57a5a63746197597e18c830ba7faa3a8c95d1b6e513c",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "fb485996c707ca207c9f9ac1f6b53d3cc8b2c82ae895a6e864227d442476b004",
+  "records": "15ebac2eb70a4353079b760de6d4ef3c220cdb1ee38b39ae0a95fa64aff0de52",
   "status": "pending-independent-review",
-  "tests": "772f38272d68df43c69cc159d31edf88f4b7a5933023260cf1c679248f92a0b6"
+  "tests": "a643f35055551eb1535cd7dfb7bbf4f986e94acc78ebe56b6a7f63965bdd4c25"
 }

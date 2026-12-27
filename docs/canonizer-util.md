@@ -224,3 +224,15 @@ For example, `C#CC=C=O` now yields itself, `C#CC#CO` and
 `C=C=C=C=O`. The last still yields only itself. This is a remaining
 limitation of longer transfer paths. The proposed change covers the
 direct three-atom step and leaves that longer-path logic in place.
+
+## Order of failure witnesses
+
+A release replay of the proposed assertions first stopped at a different
+sulfur check. In 12 fresh JVMs per unmodified build, the unspecified
+iteration order of Map.of exposed either excess hydrogen or the product
+count first. The counts of first failures at the product-count assertion
+were 3 on the pin, 7 on 2026.12.2 and 6 on 4a80692d. The other runs first
+encountered a hydrogen discrepancy. Iterating by sorted input label made
+the product-count failure first in all 36 repeats. The patched build passed
+12 of 12 before and after ordering. The cases, expected values and recorded
+failure line were retained.

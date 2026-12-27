@@ -1408,5 +1408,75 @@
     "evidence": "docs/molecule-geometry.md",
     "observed": "At 2⁶⁰ radians subtraction of a full turn makes no progress. Repeated subtraction at 128 turns also leaves a residual.",
     "expected": "Reduce finite differences in bounded time using the stored full turn, preserving the signs at both half-turn endpoints."
+  },
+  {
+    "id": "canonizerutil-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerUtilTest.spatialStereo",
+    "control": "CanonizerUtilTest.identityModes",
+    "evidence": "docs/canonizer-util.md",
+    "observed": "After reflection, NOSTEREO, BACKBONE and NOSTEREO_TAUTOMER return different IDCodes with assigned tetrahedral parities.",
+    "expected": "The three stereo-free modes should return a single representation without assigned parity. NORMAL and TAUTOMER should distinguish stable enantiomers."
+  },
+  {
+    "id": "tautomer-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerUtilTest.triplePi",
+    "control": "CanonizerUtilTest.regionControls",
+    "evidence": "docs/canonizer-util.md",
+    "observed": "The labels are 0|0|0 for CC#N and 4|0|0 for C=C=N. The two structures are already enumerated from either input.",
+    "expected": "A triple bond has two π bonds. The four π electrons should be recorded in both representations."
+  },
+  {
+    "id": "tautomer-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerUtilTest.reverseTransfer",
+    "control": "CanonizerUtilTest.regionControls",
+    "evidence": "docs/canonizer-util.md",
+    "observed": "Ethynol gives two forms, ketene one, and OD-substituted ethynol three. The extra form contains a triple bond to neutral oxygen. Two isotope transfers can lose a D or T, and sulfur can retain an isotope while two extra ordinary hydrogens appear.",
+    "expected": "The direct pair should be found from either starting structure. Every product must retain the H, D and T inventory and valid valences."
+  },
+  {
+    "id": "tautomer-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CanonizerUtilTest.singleDonation",
+    "control": "CanonizerUtilTest.regionControls",
+    "evidence": "docs/canonizer-util.md",
+    "observed": "Replacing OH by OD or OT in ethynol adds a product with bond order three at uncharged oxygen. The same problem occurs in OC#N.",
+    "expected": "Only single and double bonds to neutral oxygen are expected. Isotopic substitution should preserve these two bond-order alternatives."
+  },
+  {
+    "id": "oxidation-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "OxidationHelperTest.documentedMinimum",
+    "control": "OxidationHelperTest.completeRingHelpers",
+    "evidence": "docs/oxidation-states.md",
+    "observed": "Preparing cHelperNeighbours as documented still leaves the ring set null. Simple ring helpers can also miss delocalization.",
+    "expected": "Return −2 for methanol carbon and oxygen. Use the same delocalization information as a caller that requested full ring helpers."
+  },
+  {
+    "id": "oxidation-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "OxidationIsotopeTest.retainedHydrogen",
+    "control": "OxidationIsotopeTest.ordinaryWater",
+    "evidence": "docs/oxidation-states.md",
+    "observed": "Heavy water is assigned −4 on oxygen. An oxygen search for −4 matches, and one for −2 misses.",
+    "expected": "Both O–D bonds contribute −1 to oxygen. The assignment should be −2 in both ordinary and heavy water."
+  },
+  {
+    "id": "oxidation-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "OxidationHydrogenTest.freeIonsAndPairs",
+    "control": "OxidationHydrogenTest.unlikeElements",
+    "evidence": "docs/oxidation-states.md",
+    "observed": "The same +1 sign is used for H–H as for O–H. An isolated H atom ignores its charge.",
+    "expected": "Neutral H₂ has zero on each atom. For a free monatomic ion the oxidation state equals its charge."
   }
 ]

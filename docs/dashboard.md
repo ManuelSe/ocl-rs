@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 139 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 146 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Tautomer and stereo modes](canonizer-util.md) | 24,763 mapped pairs retained, 10,988 starts | 631 one-way starts including 46 newly exposed, tautomer-001…003 and canonizerutil-001 |
+| [Oxidation states](oxidation-states.md) | 42 charge balances with explicit and implicit H, 256 isotope and label cases | oxidation-001…003, missing values above atomic number 103 |
 | [Indexed searches](indexed-search.md) | 38 public callables, 2,178 chain queries and 1,300 ring checks | indexed-001 through indexed-005, screening cost |
 | [MMFF charge assignment](mmff-charge-assignment.md) | 93 mapped comparisons covering 639 atoms | force-008, free azide and nitrile oxide |
 | [Molecule geometry](molecule-geometry.md) | Length defaults, 9,409 wrapped differences, torsions and wedge reflection | geometry-001, geometry-002 documentation |
@@ -106,11 +108,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 152 differences across
-139 focused regressions and thirteen related methods. All 133 distinct paired
+time with proposed expectations. The pin produced 159 differences across
+146 focused regressions and thirteen related methods. All 138 distinct paired
 controls passed.
 
-The 638 JUnit methods include eight Bootstrap tests. Additional shared data
+The 657 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -129,7 +131,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 199 groups with at least one measured entry. In 45 groups every public
+The [component analysis](scope.md#dependency-group-review) found 201 groups with at least one measured entry. In 45 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 17 groups.
@@ -145,16 +147,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 1620 of 13,582 public
-declarations, leaving 11,962 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 1644 of 13,582 public
+declarations, leaving 11,938 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 148
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 150
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [2,456 were entered](../reports/reach.json)
-(23.9%), 1620 were explicitly called (15.8%) and 1598 were both entered and explicitly called. 22 targets without a measured entry
+Of 10,268 public methods and constructors, [2,481 were entered](../reports/reach.json)
+(24.2%), 1644 were explicitly called (16.0%) and 1620 were both entered and explicitly called. 24 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -170,18 +172,19 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 196 / 354 | 178 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2021 / 2388 | 1717 / 2220 |
+| Canonizer | 2033 / 2388 | 1736 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 244 / 338 | 196 / 306 |
+| CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
-| ExtendedMolecule | 1417 / 1911 | 1275 / 2043 |
+| ExtendedMolecule | 1473 / 1911 | 1343 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 695 / 1231 | 491 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 697 / 1231 | 492 / 820 |
 | IsomericSmilesCreator | 371 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 978 / 1667 | 668 / 1417 |
+| Molecule | 1001 / 1667 | 709 / 1417 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 182 / 291 |
@@ -189,15 +192,16 @@ is made from internal execution.
 | MolfileV3Creator | 225 / 315 | 161 / 259 |
 | RingCollection | 410 / 435 | 346 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 782 / 899 | 603 / 822 |
+| SSSearcher | 784 / 899 | 606 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 98 / 123 | 15 / 24 |
-| SmilesParser | 456 / 820 | 429 / 814 |
+| SmilesParser | 457 / 820 | 431 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 185 / 238 | 142 / 230 |
+| StereoMolecule | 186 / 238 | 144 / 230 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
+| TautomerHelper | 283 / 308 | 235 / 290 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 96 / 164 | 26 / 60 |
 | Quaternion | 59 / 94 | 4 / 12 |

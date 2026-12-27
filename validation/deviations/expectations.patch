@@ -1635,3 +1635,47 @@
    private static final double TURN = 2 * Math.PI;
 
    private static StereoMolecule points(double... xyz) {
+--- a/CanonizerUtilTest.java
++++ b/CanonizerUtilTest.java
+@@ -12,7 +12,7 @@
+
+ @Isolated // Only the missing-input test temporarily captures stderr.
+ class CanonizerUtilTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<IDCODE_TYPE> GENERIC = List.of(TAUTOMER, NOSTEREO_TAUTOMER);
+   private static final int[] HELPERS = {
+     cHelperNone, cHelperNeighbours, cHelperRings, cHelperParities, cHelperCIP, cHelperSymmetrySimple
+--- a/OxidationHelperTest.java
++++ b/OxidationHelperTest.java
+@@ -6,7 +6,7 @@
+
+ class OxidationHelperTest {
+   // oxidation-001. getOxidationState documents only cHelperNeighbours.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule methanol(int level) {
+     var m = new StereoMolecule();
+--- a/OxidationIsotopeTest.java
++++ b/OxidationIsotopeTest.java
+@@ -6,7 +6,7 @@
+
+ class OxidationIsotopeTest {
+   // oxidation-002. Retained H participates in both the H count and neighbor loop.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static boolean matches(StereoMolecule m, int z, int oxidation) {
+     var q = new StereoMolecule();
+--- a/OxidationHydrogenTest.java
++++ b/OxidationHydrogenTest.java
+@@ -6,7 +6,7 @@
+
+ class OxidationHydrogenTest {
+   // oxidation-003. The pin ignores the charge of a free H ion and polarizes H-H.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static int hydrogen(StereoMolecule m, int mass) {
+     int atom = m.addAtom(1);

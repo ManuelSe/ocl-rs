@@ -272,6 +272,8 @@ read_scope.update(
         "com.actelion.research.calc.CorrelationCalculator",
         "com.actelion.research.calc.classification.PrecisionAndRecall",
         "com.actelion.research.chem.SortedStringList",
+        "com.actelion.research.chem.TautomerHelper",
+        "com.actelion.research.chem.CanonizerUtil",
         "com.actelion.research.chem.forcefield.mmff.type.Charge",
         "com.actelion.research.chem.RingHelper",
         "com.actelion.research.chem.conf.BondLengthSet",
@@ -482,8 +484,15 @@ def check_tests(cases):
             "indexed-005",
             "force-008",
             "geometry-001",
+            "canonizerutil-001",
+            "tautomer-001",
+            "tautomer-002",
+            "tautomer-003",
+            "oxidation-001",
+            "oxidation-002",
+            "oxidation-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 139,
+        and len(deviations) == len(gate["unresolved"]) == 146,
         "review discrepancy registry",
     )
     for d in deviations:
