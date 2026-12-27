@@ -8,7 +8,7 @@
     "comparators": {
       "scripts/alkanes.py": "9756e42e530dad760879719006bb8316fd687cea7bc26d474f24209972178eff",
       "scripts/binary_inventory.py": "1a22ae52ca65d898568ca03e9aba331996dab744cc8436121842b6af0f81fae8",
-      "scripts/bridges.py": "a7e42af8ca84deb957a8624e258d7f2c30dba94a7e47453fd6c8724fcf7b3b41",
+      "scripts/bridges.py": "0c2303719ce03fcfcc87823c5dafa72c91bc8d8bb1d3196c3fcc06d2e5006c50",
       "scripts/candidate.py": "45f013fede9f5a521e397e96248f9a5e4baf10ecaa2426ed99f34aadcd742071",
       "scripts/catalog.py": "bd390b0ed23e3c805e1e30446ac4737677c953f0f6cad7cf00e3d4f3bdec6873",
       "scripts/ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
@@ -30,7 +30,7 @@
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
       "scripts/populations.py": "21aa8f5b59ffd0a0e4bf8e323fcb475a28f66a99a9d7f68804d338092511f03c",
       "scripts/powered.py": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
-      "scripts/project.py": "5bb8a072ab74a525591052c82d40ea84dcf90f20ce97f6f2171e470d682c73f3",
+      "scripts/project.py": "b46a70448c0d0f66b6a0e5403b8252aa7eb71aad4859eb0c427b5f86b157ddff",
       "scripts/radii.py": "d7d4c882bc079b86665e9d137439a312026e20eef637c680ffbffe3712d7d611",
       "scripts/release.py": "34410798f2f450cf861ff0c75bdb09aab581e5b62aa19173c183c739be29883b",
       "scripts/requirements.txt": "eeee65f69622878f48408f368aa5a70563a97cfcea0594116d957df6b5521929",
@@ -44,6 +44,7 @@
       "scripts/states.py": "3cfac06be11d4a20a2231598d181e0e60833fdd4bed3e58e6c7b26fbf3e53b97",
       "scripts/stereo_chains.py": "8c3b9a98341052fecf401f0bf799b817f45678552ca109ed659d20b0d21f4f2c",
       "scripts/stereo_exchange.py": "a4ccb1edb24a03b7bb5a951daec742a769f61ccb8165740b8572e2615354845a",
+      "scripts/test_bridges.py": "3716bc3a6c7ac001477ba0d17ec6cf56ab2334e058b2ee7d1f0f1ad09f6855ba",
       "scripts/test_candidate.py": "8675d2612254a8eefec36c49da1b6ba9926d87496844d67c1925234f13b9ddcd",
       "scripts/test_inventory.py": "84d78d1722a54e21d03001365ff7c308869788b8f2cd627b23d7ee7bee7844ac",
       "scripts/test_maven.py": "ee9c55a64cae1ef506b15ba43101c1aa25b62f13fe2fb442f01b7e102a2527a5",
@@ -213,7 +214,7 @@
       "validation/reference/provisional.json": "52a924a3e4d9628efab55d9dd83c32e00698761c281a58527cc24d34a9bf3ec8",
       "validation/reference/states.provisional.jsonl": "f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a",
       "validation/regression/AlkaneCorpus.java": "6fd4568303138c07bfc4a5b8b295e7229fe68574575a728aae476f016edb702d",
-      "validation/regression/BridgeCorpus.java": "998abedfbe7f8565db61b9ceb7a0862589ff6278699fca28b22694148730b68a",
+      "validation/regression/BridgeCorpus.java": "2c3759b776dd446539ac80c7962a90101802887e60ecf2cee5065f70e7059495",
       "validation/regression/ChainCorpus.java": "90acd1ef35f3455b52b6616d4e8de2e62a44e99c274aef9999929a5cd6c97d53",
       "validation/regression/ElementRadii.java": "9788975b0e8a098b4265cdd476b946bc614cbd35c780bbcd4f26bdee09bcf581",
       "validation/regression/FlexophoreGraphs.java": "d0125fe5c63e832f628d75e4c551acfc7d2fd2210ddfd882975ea4cabf812334",
@@ -235,6 +236,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "9250ed54a10919e2aa533d0a7554a034a378cb15a58ba4d2ef9481ca2d6d5eaf",
+  "scope": "0ac5818c0d319e0a94ae70d1535932e94ad572e79b701e22aa1bc0e1e85065e1",
   "status": "pending-independent-review"
 }

@@ -85,3 +85,31 @@ An inside-out Fisher–Yates shuffle uses a Java Random seeded with
 are drawn separately, then a separate bit selects each bond orientation.
 The same mapped graph, ring, hydrogen and identity checks apply. Both
 full runs reproduced all original per-profile input and output digests.
+
+## Replay diagnostics on December 27
+
+The first attempt of [run 52003990487](https://github.com/ManuelSe/ocl-rs/actions/runs/52003990487/attempts/1)
+reported different output digests for profile 123. The failed job did
+not save the streams, so the cause remains unresolved. The same profile
+reproduced the earlier 256-row capture in 240 fresh local JVMs. A
+separate stress run with different JVM compilation settings reproduced
+186,880 rows. Neither result rules out an intermittent difference.
+
+The old probe wrote data to standard output. A controlled JVM warning
+added bytes to that stream even with identical chemical records. The
+current probe creates a dedicated ASCII file, allowing launcher messages
+to stay in the job log. Write failures propagate to the driver. The
+[transport tests](../scripts/test_bridges.py) enable JVM logging on
+standard output in one process and still require byte-identical files.
+
+The comparator still fails on the first unequal replay. In a failed CI
+job the bridge artifact contains one diagnostic JSON file per mismatched
+profile. It gives the 1-based row, affected columns, stream hashes,
+source hashes, and the first 256 bytes of each differing synthetic row
+in hex. A missing side is null. The tests inject a changed IDCode, three
+changed measurements, truncation and a long malformed row. They also
+check removal of stale diagnostics after a clean replay.
+
+Both complete runs at limits 7 and 10 reproduced the previous inputs,
+output digests, orbit counts and mapped measurements for every profile.
+Only the probe and driver hashes changed in the full report.

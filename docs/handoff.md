@@ -1,4 +1,4 @@
-# Java Reference Validation 1.0 · 2026-12-26
+# Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
 the domain matrix. Review the [106 pinned findings](upstream-review.md),
@@ -43,6 +43,12 @@ The state trace SHA-256 remains
 f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 
 ## Results and boundaries
+
+- The [bridge replay](bridges.md#replay-diagnostics-on-december-27) now records
+  bounded mismatch evidence. Full sweeps reproduced all original digests
+  for 20,032 and 2,936,384 inputs. The first CI mismatch remains unresolved.
+- All [17 approved changes](upstream-review.md#december-27-submission-check)
+  were submitted and passed their upstream workflows.
 
 - [Bridged graphs](bridges.md) covered 32 profiles through ten atoms.
   The [MMP](mmp-fragments.md) and [reader](sd-reader.md) panels added
@@ -275,7 +281,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 1323 explicit public targets, 2,214 measured method or constructor entries,
   136 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 220 inputs and the resource digest. Verify rejects 17 damaged
+  binds 221 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

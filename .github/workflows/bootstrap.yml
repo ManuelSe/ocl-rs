@@ -62,6 +62,13 @@ jobs:
           python3 scripts/project.py evidence-java
           python3 scripts/project.py upstream-check --local HEAD
           python3 scripts/project.py status
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bridge-replay-small
+          path: reports/local/bridges-7/replay-*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - if: github.event_name != 'schedule'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -127,3 +134,10 @@ jobs:
           python3 scripts/corpus_order.py --full
           python3 scripts/alkanes.py --carbons 18 --trials 10
           python3 scripts/labellings.py reports/local/alkanes-18-10
+      - if: failure() && github.event_name == 'schedule'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bridge-replay-full
+          path: reports/local/bridges-10/replay-*.json
+          if-no-files-found: ignore
+          retention-days: 14

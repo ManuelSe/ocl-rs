@@ -1,4 +1,4 @@
-# OpenChemLib review queue · 2026-12-26
+# OpenChemLib review queue · 2026-12-27
 
 All [106 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
@@ -97,29 +97,29 @@ be reviewed when its result changes.
 | force-006 | MMFF Vector3.equals can declare two vectors equal while their hash codes differ. The comparison also fails transitivity. Use a transitive equality relation compatible with hashCode and preserve the documented tolerance in an explicit proximity comparison. | [Controls](vector-geometry.md) · [PR 271](https://github.com/Actelion/openchemlib/pull/271) merged |
 | idcoords-001 | A horizontal F–Cl bond of relative length 1.5 is decoded by parseCoordinates() with length 1.26316 and a nonzero y difference. The coordinate-only path should reproduce the full decoder on the same canonical graph. | [Controls](coordinate-decoding.md) · [PR 273](https://github.com/Actelion/openchemlib/pull/273) merged |
 | conformerset-001 | The byte-array ConformerSet constructor uses index −1 after the last pose in a multi-pose record and after a single pose with the enantiomer suffix. Read the same poses and reflected copies as the String constructor. | [Controls](conformer-set.md) · [PR 272](https://github.com/Actelion/openchemlib/pull/272) merged |
-| correlation-001 | Two columns of different lengths are reported as having three valid pairs after an earlier calculation on two three-row columns. No rows were used for a mismatched pair. Counts for equal lengths should reflect the valid rows even if there are too few to calculate a coefficient. | [Controls](statistics-audit.md) · local review |
-| doublearray-001 | Constructing a DoubleArray from an int array raises ArrayStoreException. Every int is exactly representable as a double. The same ordered values should be available as with the IntArray constructor. | [Controls](statistics-audit.md) · local review |
-| doublearray-002 | Appending a value immediately after median() raises ArrayIndexOutOfBoundsException. Adding 4 to a column containing 2 should give a median of 3 regardless of whether the previous median was read. | [Controls](statistics-audit.md) · local review |
-| doublearray-003 | DoubleArray.toList() includes unused slots and still returns old values after clear(). The list should have size() entries in insertion order and be empty after clear(). | [Controls](statistics-audit.md) · local review |
-| doublearray-004 | When the source and destination are the same nonempty DoubleArray with spare capacity, the loop keeps extending its own bound. Append the original values once and return the last index. | [Controls](statistics-audit.md) · local review |
-| graph-003 | Copying the first endpoint of a metal-ligand bond in isolation adds a self-loop, a link to an unrelated atom or an invalid endpoint. Only bonds between two copied atoms belong to the fragment. | [Controls](traversal.md) · local review |
-| graph-004 | Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked. Return the size and membership of the component containing the requested root on every call. | [Controls](traversal.md) · local review |
-| molfile-002 | A pair of stereocentres with known relative configuration is split into two independent racemic centres on writing and reading a V2000 molfile. Retain wedges for the largest AND group, as specified in the writer comment. | [Controls](reaction-stereo.md) · local review |
-| rxn-002 | A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped. Write the two counts in adjacent three-character fields so every declared participant is recovered. | [Controls](reaction-stereo.md) · local review |
-| io-004 | M RBC 3 in V2000 and RBCNT=3 in V3000 both yield the chain-only mask. Ethane is matched and norbornane is rejected. Match both norbornane bridgeheads and reject both ethane carbons. | [Controls](mol-query.md) · local review |
-| io-005 | The same two elements in reverse order stop matching. An exclusion of oxygen and carbon can accept a target list containing carbon. Atom list order must be immaterial to set inclusion, exclusion and canonical identity. | [Controls](mol-query.md) · local review |
-| coordinates-001 | Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN. Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4. | [Controls](probe-scoring.md) · local review |
-| io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · local review |
-| flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · local review |
-| flexophore-002 | The last distinct cluster is omitted. Include every distinct membership once. | [Controls](flexophore-clusters.md) · local review |
-| flexophore-004 | Adding a new type to a finalized PPNode can exceed its storage. Reserve space before writing. | [Controls](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) · shared with flexophore-002 |
+| correlation-001 | Two columns of different lengths are reported as having three valid pairs after an earlier calculation on two three-row columns. No rows were used for a mismatched pair. Counts for equal lengths should reflect the valid rows even if there are too few to calculate a coefficient. | [Controls](statistics-audit.md) · [PR 285](https://github.com/Actelion/openchemlib/pull/285) open |
+| doublearray-001 | Constructing a DoubleArray from an int array raises ArrayStoreException. Every int is exactly representable as a double. The same ordered values should be available as with the IntArray constructor. | [Controls](statistics-audit.md) · [PR 286](https://github.com/Actelion/openchemlib/pull/286) open |
+| doublearray-002 | Appending a value immediately after median() raises ArrayIndexOutOfBoundsException. Adding 4 to a column containing 2 should give a median of 3 regardless of whether the previous median was read. | [Controls](statistics-audit.md) · [PR 287](https://github.com/Actelion/openchemlib/pull/287) open |
+| doublearray-003 | DoubleArray.toList() includes unused slots and still returns old values after clear(). The list should have size() entries in insertion order and be empty after clear(). | [Controls](statistics-audit.md) · [PR 288](https://github.com/Actelion/openchemlib/pull/288) open |
+| doublearray-004 | When the source and destination are the same nonempty DoubleArray with spare capacity, the loop keeps extending its own bound. Append the original values once and return the last index. | [Controls](statistics-audit.md) · [PR 289](https://github.com/Actelion/openchemlib/pull/289) open |
+| graph-003 | Copying the first endpoint of a metal-ligand bond in isolation adds a self-loop, a link to an unrelated atom or an invalid endpoint. Only bonds between two copied atoms belong to the fragment. | [Controls](traversal.md) · [PR 290](https://github.com/Actelion/openchemlib/pull/290) open |
+| graph-004 | Repeating getFragmentAtoms for ethane gives size 1. Switching to water leaves both carbons marked. Return the size and membership of the component containing the requested root on every call. | [Controls](traversal.md) · [PR 291](https://github.com/Actelion/openchemlib/pull/291) open |
+| molfile-002 | A pair of stereocentres with known relative configuration is split into two independent racemic centres on writing and reading a V2000 molfile. Retain wedges for the largest AND group, as specified in the writer comment. | [Controls](reaction-stereo.md) · [PR 283](https://github.com/Actelion/openchemlib/pull/283) open |
+| rxn-002 | A V2000 RXN with ten reactants and one product reads back as one reactant and no products when the embedded OCL code is skipped. Write the two counts in adjacent three-character fields so every declared participant is recovered. | [Controls](reaction-stereo.md) · [PR 284](https://github.com/Actelion/openchemlib/pull/284) open |
+| io-004 | M RBC 3 in V2000 and RBCNT=3 in V3000 both yield the chain-only mask. Ethane is matched and norbornane is rejected. Match both norbornane bridgeheads and reject both ethane carbons. | [Controls](mol-query.md) · [PR 281](https://github.com/Actelion/openchemlib/pull/281) open |
+| io-005 | The same two elements in reverse order stop matching. An exclusion of oxygen and carbon can accept a target list containing carbon. Atom list order must be immaterial to set inclusion, exclusion and canonical identity. | [Controls](mol-query.md) · [PR 282](https://github.com/Actelion/openchemlib/pull/282) open |
+| coordinates-001 | Two finite nonzero collinear vectors give a cosine one step outside the valid interval. The angle, probe score and angle restraint energy are NaN. Opposite directions give −1 and an angle of 180 degrees. For the selected carbonyl oxygen, full contact and hydrogen bond terms sum to −4. | [Controls](probe-scoring.md) · [PR 279](https://github.com/Actelion/openchemlib/pull/279) open |
+| io-006 | SUBST=1 on the carbon in a C–O query rejects methanol and accepts ethanol in V3000. V2000 ignores the equal count. Accept methanol and reject ethanol. Methanol has one non-hydrogen neighbour on carbon, ethanol has two on the carbon bonded to oxygen. | [Controls](mol-substitution.md) · [PR 280](https://github.com/Actelion/openchemlib/pull/280) open |
+| flexophore-001 | Copying an empty DistHist throws NullPointerException. Both empty constructors should yield an independent zero-length copy. | [Controls](flexophore-index.md) · [PR 277](https://github.com/Actelion/openchemlib/pull/277) open |
+| flexophore-002 | The last distinct cluster is omitted. Include every distinct membership once. | [Controls](flexophore-clusters.md) · [PR 275](https://github.com/Actelion/openchemlib/pull/275) open |
+| flexophore-004 | Adding a new type to a finalized PPNode can exceed its storage. Reserve space before writing. | [Controls](flexophore-clusters.md#flexophore-004-and-the-combined-proposal) · shared with flexophore-002 · [PR 275](https://github.com/Actelion/openchemlib/pull/275) open |
 
 ## Documentation only
 
 | ID | Observation | Follow-up |
 |---|---|---|
-| radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · local review |
-| flexophore-003 | The highest bin starts at 79/80 of the range. Its relative position is documented as 1. | [Controls](flexophore-clusters.md) · local review |
+| radii-001 | The covalent table matches the maximum of the available bond orders. Its single-bond description is inaccurate for 14 elements. | [Controls](radius-keys.md) · [PR 278](https://github.com/Actelion/openchemlib/pull/278) open |
+| flexophore-003 | The highest bin starts at 79/80 of the range. Its relative position is documented as 1. | [Controls](flexophore-clusters.md) · [PR 276](https://github.com/Actelion/openchemlib/pull/276) open |
 | substructure-002 | Exclusion-only queries have deliberate support despite an older Javadoc statement. | [Controls](substructure-audit.md) · [PR 223](https://github.com/Actelion/openchemlib/pull/223) merged |
 
 ## Additional upstream check
@@ -522,3 +522,12 @@ SHA-256 `738b66bd332f091f367c630884049693d8d1c51c44045c5e7b8c73fb2ab33bc9`
 passed 524 portable checks. All sixteen examples were reproduced on the
 pin, 2026.12.2 and 4a80692d and corrected on their respective branches
 and the combined build.
+
+## December 27 submission check
+
+All 17 approved proposals were submitted as PRs 275–291. Each remote
+head, file set, file contents, title and body matched the approved
+local revision. All 17 upstream workflows passed and all 17 PRs were
+open at this check. The smallest spacing across 83 queued submissions
+through PR 291 was 74 seconds. PR 275 covers two linked regressions.
+The scientific reference and all pin-specific dispositions are unchanged.

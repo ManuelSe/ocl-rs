@@ -3,6 +3,7 @@
 import argparse
 import itertools
 import os
+import hashlib
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
 
@@ -25,15 +26,51 @@ def words(profile):
             yield ends + "".join(rest)
 
 
+def compare_streams(folder, profile):
+    """Keep the first differing synthetic record without retaining large CI files."""
+    report = folder / f"replay-{profile}.json"
+    report.unlink(missing_ok=True)
+    paths = [folder / f"{profile}-{i}.tsv" for i in range(2)]
+    digests = [sha(p) for p in paths]
+    if digests[0] == digests[1]:
+        return digests[0]
+
+    def record(row):
+        if row is None:
+            return None
+        return dict(bytes=len(row), sha256=hashlib.sha256(row).hexdigest(),
+                    prefixHex=row[:256].hex())
+
+    with paths[0].open("rb") as first, paths[1].open("rb") as second:
+        for number, (a, b) in enumerate(itertools.zip_longest(first, second), 1):
+            if a == b:
+                continue
+            fields = ["profile", "word", "IDCode", "hydrogens", "atomRings", "bondRings"]
+            if a is None or b is None:
+                changes = ["length"]
+            elif a.count(b"\t") != 5 or b.count(b"\t") != 5:
+                changes = ["framing"]
+            else:
+                changes = [name for name, x, y in zip(
+                    fields, a.split(b"\t"), b.split(b"\t"), strict=True
+                ) if x != y]
+            write(report, dict(profile=profile, row=number, differences=changes,
+                               input=sha(folder / f"{profile}.tsv"), streams=digests,
+                               first=record(a), second=record(b), pin=lock["sha"],
+                               jar=sha(jar), probe=sha(probe), script=sha(Path(__file__))))
+            raise ValueError(f"Java replay {profile} row {number} {changes} {digests}")
+    raise ValueError(f"Java replay {profile} changed during comparison")
+
+
 def capture(folder, profile):
     raw = folder / (profile + ".tsv")
     with raw.open("w") as stream:
         for w in words(profile):
             stream.write(profile + "\t" + w + "\n")
-    digests = []
     for j in range(2):
         out = folder / f"{profile}-{j}.tsv"
-        with raw.open("rb") as source, out.open("wb") as result:
+        out.unlink(missing_ok=True)
+        with raw.open("rb") as source:
             run(
                 "java",
                 "-ea",
@@ -42,14 +79,13 @@ def capture(folder, profile):
                 "-cp",
                 os.pathsep.join([str(folder), str(jar)]),
                 "BridgeCorpus",
+                out,
                 stdin=source,
-                stdout=result,
                 timeout=600,
             )
-        digests.append(sha(out))
-    require(digests[0] == digests[1], "Java replay " + profile)
+    digest = compare_streams(folder, profile)
     print("Replayed", profile, flush=True)
-    return dict(input=sha(raw), output=digests[0])
+    return dict(input=sha(raw), output=digest)
 
 
 def offsets(shape):
@@ -236,6 +272,8 @@ def main():
     dest = local / f"bridges-{args.limit}"
     dest.mkdir(exist_ok=True)
     (dest / "summary.json").unlink(missing_ok=True)
+    for stale in dest.glob("replay-*.json"):
+        stale.unlink()
     controls()
     run("javac", "-proc:none", "-cp", jar, "-d", dest, probe)
     with ThreadPoolExecutor(max_workers=args.jobs) as pool:

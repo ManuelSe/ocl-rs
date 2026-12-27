@@ -602,3 +602,10 @@ Keep the default and fixed-affinity measurements separate. Record
 variation in each workload and worker count, including slower runs.
 The same correctness checks and thresholds apply to both CPU sets.
 Retain the raw evidence locally and withhold release performance claims.
+
+## 2026-12-27 · Isolate bridge replay output
+
+Keep Java measurements in a new file per replay. JVM messages remain in
+the CI log. A byte mismatch still fails without filtering or automatic
+acceptance on retry. Save bounded evidence from the first unequal row
+on failure. The unarchived profile 123 discrepancy stays unresolved.

@@ -480,6 +480,7 @@ def main():
             review.check()
             run(sys.executable, "scripts/test_release.py")
             run(sys.executable, "scripts/test_candidate.py")
+            run(sys.executable, "scripts/test_bridges.py")
             run(sys.executable, "scripts/test_inventory.py")
             run(sys.executable, "scripts/test_maven.py")
             catalog.generate(True)

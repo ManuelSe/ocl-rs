@@ -1,7 +1,10 @@
 import com.actelion.research.chem.*;
 import java.io.*;
-import java.util.Random;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.Random;
 
 /**
  * Three internally disjoint paths from 0 to 1. Input is three edge counts, a tab and a color per
@@ -47,7 +50,11 @@ class BridgeCorpus {
     if (atom != n || bond != n + 1) throw new IllegalArgumentException(line);
   }
 
-  private enum Order { ORIGINAL, REVERSED, SHUFFLED }
+  private enum Order {
+    ORIGINAL,
+    REVERSED,
+    SHUFFLED
+  }
 
   private static int[] positions(int n, Order order, Random rng) {
     int[] result = new int[n];
@@ -150,13 +157,17 @@ class BridgeCorpus {
   }
 
   public static void main(String[] args) throws IOException {
+    if (args.length != 1) throw new IllegalArgumentException("Expected one new output file");
     var decoder = new IDCodeParser(false);
-    var in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.US_ASCII));
-    var out = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.US_ASCII));
-    for (String line; (line = in.readLine()) != null; ) {
-      out.write(new BridgeCorpus(line).observe(decoder));
-      out.write('\n');
+    // Keep launcher diagnostics out of the TSV and propagate write and close failures.
+    try (var in = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.US_ASCII));
+        var out =
+            Files.newBufferedWriter(
+                Path.of(args[0]), StandardCharsets.US_ASCII, StandardOpenOption.CREATE_NEW)) {
+      for (String line; (line = in.readLine()) != null; ) {
+        out.write(new BridgeCorpus(line).observe(decoder));
+        out.write('\n');
+      }
     }
-    out.flush();
   }
 }
