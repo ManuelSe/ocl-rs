@@ -27,10 +27,16 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Eighteen additional methods exercise consequences of the same findings.
+Twenty-four additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| MixedAxisIdentityTest.mixedAllene | An allene and an axis must be inverted together |
+| MixedAxisIdentityTest.threeSites | A shared atom and two axes preserve their joint configuration |
+| MixedAxisIdentityTest.copyAndDecode | A canonical copy and decoded ID retain the relative group |
+| BondAxisIdentityTest.singleAxis | The two orientations of one racemic axis share an identity |
+| BondAxisIdentityTest.jointAndIndependent | Separate and shared axes have different configuration sets |
+| BondAxisIdentityTest.orGroup | OR groups honor the selected distinction mode |
 | RacemateStateTest.relativeGroups | Repeated racemization preserves existing relative groups |
 | ReactionAlleneTest.eitherOwner | Either marker belongs to the allene center |
 | ReactionAlleneTest.explicitGroupNumber | An implicit group cannot reuse an explicit group number |
@@ -87,12 +93,13 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1234 JUnit methods, the following release check
-requires 275 specific failures among 1233 portable methods. Four are
+For the test revision with 1273 JUnit methods, the following release check
+requires 293 specific failures among 1272 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
 Repeated racemization adds one failure for racemate-001.
+Six further cases exercise canonical-007.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -236,7 +243,13 @@ rejects the comparison.
     --outstanding subgraph-002 --outstanding subgraph-003 \
     --outstanding conformergen-005 --outstanding rigidfragment-004 \
     --outstanding disthist-001 --outstanding disthist-002 \
-    --outstanding disthist-003 --outstanding srsearch-004
+    --outstanding disthist-003 --outstanding canonical-007 \
+    --outstanding selforganizer-001 --outstanding selforganizer-002 \
+    --outstanding selforganizer-003 --outstanding ppnode-001 \
+    --outstanding ppnode-002 --outstanding ppnode-003 \
+    --outstanding ppnode-004 --outstanding ppnode-005 \
+    --outstanding ppnode-006 --outstanding ppnode-007 \
+    --outstanding ppnode-008 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

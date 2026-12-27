@@ -33,7 +33,7 @@ def keys(obj, empty=False):
     return names(list(obj), empty)
 
 
-def check_packet(scope, runs, packet, review, trusted):
+def check_packet(scope, runs, packet, review, trusted, reports):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
     The caller must obtain the trusted digest separately. No value read
@@ -84,6 +84,8 @@ def check_packet(scope, runs, packet, review, trusted):
     roles.update(i + "/scientific" for i in issues)
     fields(scope["artifacts"], roles)
     fields(runs["artifacts"], roles)
+    fields(reports, roles)
+    execution = digest(binding)
     for role, result in runs["artifacts"].items():
         fields(result, ["input", "output", "passed"])
         require(result["input"] == scope["artifacts"][role], "wrong input " + role)
@@ -92,6 +94,15 @@ def check_packet(scope, runs, packet, review, trusted):
             require(
                 re.fullmatch(r"[0-9a-f]{64}", result[key]), "missing digest " + role
             )
+
+        report = reports[role]
+        fields(report, ["role", "binding", "input", "passed", "evidence"])
+        require(report["role"] == role, "different report role")
+        require(report["binding"] == execution, "different report execution inputs")
+        require(report["input"] == result["input"], "different report input")
+        require(report["passed"] is True, "failed report")
+        keys(report["evidence"])
+        require(digest(report) == result["output"], "different report output")
 
     components = keys(scope["components"])
     fields(packet["components"], components)
@@ -147,9 +158,9 @@ def check_packet(scope, runs, packet, review, trusted):
         require(len(pair) == 2 and pair <= tests, "missing reproduction or control")
 
 
-def consistent(scope, runs, packet, review, trusted):
+def consistent(scope, runs, packet, review, trusted, reports):
     try:
-        check_packet(scope, runs, packet, review, trusted)
+        check_packet(scope, runs, packet, review, trusted, reports)
     except (
         KeyError,
         TypeError,

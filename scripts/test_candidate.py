@@ -48,6 +48,15 @@ class CandidateComparison(unittest.TestCase):
     def test_related_fragment_failures(self):
         for finding, cases in (
             ("mcs-004", {"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}),
+            ("canonical-007", {
+                "MixedAxisIdentityTest.sharedGroup",
+                "MixedAxisIdentityTest.mixedAllene",
+                "MixedAxisIdentityTest.threeSites",
+                "MixedAxisIdentityTest.copyAndDecode",
+                "BondAxisIdentityTest.singleAxis",
+                "BondAxisIdentityTest.jointAndIndependent",
+                "BondAxisIdentityTest.orGroup",
+            }),
             ("racemate-001", {"RacemateStateTest.warmRequest", "RacemateStateTest.relativeGroups"}),
             ("molfile-003", {"ReactionAlleneTest.groupRoundTrip", "ReactionAlleneTest.eitherOwner",
                              "ReactionAlleneTest.explicitGroupNumber"}),

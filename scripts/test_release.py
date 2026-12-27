@@ -44,6 +44,16 @@ class ReleaseEvidence(unittest.TestCase):
             },
             discrepancies={"D": ["T.edge", "T.control"]},
         )
+        self.reports = {
+            role: dict(
+                role=role,
+                binding=digest(binding),
+                input=source,
+                passed=True,
+                evidence={"fixture": role},
+            )
+            for role, source in self.scope["artifacts"].items()
+        }
         self.runs = dict(
             binding=dict(binding),
             passed=list(self.scope["tests"]),
@@ -51,7 +61,7 @@ class ReleaseEvidence(unittest.TestCase):
             failed=[],
             calls={test: ["C.h"] for test in self.scope["tests"]},
             artifacts={
-                k: dict(input=v, output=digest([k]), passed=True)
+                k: dict(input=v, output=digest(self.reports[k]), passed=True)
                 for k, v in self.scope["artifacts"].items()
             },
         )
@@ -95,7 +105,9 @@ class ReleaseEvidence(unittest.TestCase):
         self.anchor = digest(self.review)
 
     def evaluate(self):
-        return consistent(self.scope, self.runs, self.packet, self.review, self.anchor)
+        return consistent(
+            self.scope, self.runs, self.packet, self.review, self.anchor, self.reports
+        )
 
     def test_intact_fixture_and_absent_trust(self):
         self.assertTrue(self.evaluate())
@@ -159,6 +171,58 @@ class ReleaseEvidence(unittest.TestCase):
                 self.build()
                 results = self.runs["artifacts"]
                 results[left], results[right] = results[right], results[left]
+                self.bind()
+                self.assertFalse(self.evaluate())
+
+    def test_swapped_outputs_for_shared_inputs(self):
+        for swap_reports in (False, True):
+            with self.subTest(swap_reports=swap_reports):
+                self.build()
+                a, b = "graph/lines", "graph/branches"
+                # Both measurements can legitimately use the same execution data.
+                source = self.scope["artifacts"][a]
+                self.scope["artifacts"][b] = source
+                self.reports[b]["input"] = source
+                results = self.runs["artifacts"]
+                results[b].update(input=source, output=digest(self.reports[b]))
+                self.bind()
+                self.assertTrue(self.evaluate())
+                left, right = results[a], results[b]
+                left["output"], right["output"] = right["output"], left["output"]
+                if swap_reports:
+                    self.reports[a], self.reports[b] = self.reports[b], self.reports[a]
+                self.bind()
+                self.assertFalse(self.evaluate())
+
+    def test_report_inventory_and_content(self):
+        for role in self.reports:
+            with self.subTest(role=role):
+                self.build()
+                report = self.reports.pop(role)
+                self.assertFalse(self.evaluate())
+                self.reports[role] = report
+                report["evidence"]["fixture"] = "modified after execution"
+                self.assertFalse(self.evaluate())
+        self.build()
+        self.reports["unlisted"] = self.reports["ci"]
+        self.assertFalse(self.evaluate())
+
+    def test_rebound_report_still_has_to_match_execution(self):
+        for key, value in [
+            ("role", "replay"),
+            ("binding", digest("other jar")),
+            ("input", digest("other dataset")),
+            ("passed", False),
+            ("passed", 1),
+            ("evidence", {}),
+            ("evidence", None),
+            ("undeclared", True),
+        ]:
+            with self.subTest(key=key, value=value):
+                self.build()
+                report = self.reports["release"]
+                report[key] = value
+                self.runs["artifacts"]["release"]["output"] = digest(report)
                 self.bind()
                 self.assertFalse(self.evaluate())
 

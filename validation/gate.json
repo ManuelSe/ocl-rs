@@ -359,7 +359,19 @@
     "rigidfragment-004",
     "disthist-001",
     "disthist-002",
-    "disthist-003"
+    "disthist-003",
+    "canonical-007",
+    "selforganizer-001",
+    "selforganizer-002",
+    "selforganizer-003",
+    "ppnode-001",
+    "ppnode-002",
+    "ppnode-003",
+    "ppnode-004",
+    "ppnode-005",
+    "ppnode-006",
+    "ppnode-007",
+    "ppnode-008"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

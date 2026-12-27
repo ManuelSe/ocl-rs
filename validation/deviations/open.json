@@ -3578,5 +3578,125 @@
     "evidence": "docs/distance-bins.md",
     "observed": "Both selectors throw ArrayIndexOutOfBoundsException for a single eligible pair in bin zero.",
     "expected": "The only eligible pair should be returned with the original histogram."
+  },
+  {
+    "id": "canonical-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MixedAxisIdentityTest.sharedGroup",
+    "control": "MixedAxisIdentityTest.absolute",
+    "evidence": "docs/bond-axis-identity.md",
+    "observed": "Inverting just the atom leaves the ID unchanged. Inverting both members gives a different ID. Even a single racemic biaryl gives two IDs.",
+    "expected": "A joint reversal preserves the pair. Reversing only one member of the pair gives a different relative configuration."
+  },
+  {
+    "id": "selforganizer-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SelfOrganizationTest.axialHandedness",
+    "control": "SelfOrganizationTest.ruleSelection",
+    "evidence": "docs/self-organization.md",
+    "observed": "Negative torsions are penalized regardless of the requested handedness.",
+    "expected": "A torsion with the requested sign should have no axial penalty."
+  },
+  {
+    "id": "selforganizer-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SelfOrganizationTest.collision",
+    "control": "SelfOrganizationTest.noCollision",
+    "evidence": "docs/self-organization.md",
+    "observed": "After a collision, a repeated calculation can still use the strain from before the terminal atoms were moved.",
+    "expected": "The returned strain should agree with a fresh calculation on the current coordinates using the enabled rules."
+  },
+  {
+    "id": "selforganizer-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SelfOrganizationTest.lineRotation",
+    "control": "SelfOrganizationTest.plane",
+    "evidence": "docs/self-organization.md",
+    "observed": "The same deviations along x and y give total strains of 2.5 and 0.25.",
+    "expected": "The score should be unchanged by a rigid rotation."
+  },
+  {
+    "id": "ppnode-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.copyFlag",
+    "control": "PointNodeTest.copyControl",
+    "evidence": "docs/point-node.md",
+    "observed": "An oxygen-only node reports no heteroatom after copying. Overwriting an oxygen node with carbon leaves the old flag set.",
+    "expected": "The copied flag should agree with the interaction records immediately after copying a realized node."
+  },
+  {
+    "id": "ppnode-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.selfCopy",
+    "control": "PointNodeTest.visualCopy",
+    "evidence": "docs/point-node.md",
+    "observed": "Copying a node onto itself zeros the interaction records and discards the original atom indices.",
+    "expected": "Self-copy should preserve the records and their atom assignments."
+  },
+  {
+    "id": "ppnode-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.serializedInteractions",
+    "control": "PointNodeTest.serializedMetadata",
+    "evidence": "docs/point-node.md",
+    "observed": "Visualization metadata survives an object stream round trip, but the node returns with zero interaction types and the default mode.",
+    "expected": "Interaction records, mode and heteroatom state should survive with the visualization metadata."
+  },
+  {
+    "id": "ppnode-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.equalityContract",
+    "control": "PointNodeTest.interactionIdentity",
+    "evidence": "docs/point-node.md",
+    "observed": "Nodes with identical interaction IDs and different frequencies compare equal but can both be retained by a HashSet. Comparing with null or an unrelated type throws.",
+    "expected": "Equal nodes should have the same hash. Comparisons with null or another type should return false."
+  },
+  {
+    "id": "ppnode-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.frequencyByte",
+    "control": "PointNodeTest.frequencyControl",
+    "evidence": "docs/point-node.md",
+    "observed": "With 255 carbon interactions and one oxygen, the carbon fraction is negative infinity. A 256th occurrence wraps the count to zero.",
+    "expected": "The fraction should be 255/256. Every representable count should survive text and packed round trips."
+  },
+  {
+    "id": "ppnode-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.distinctTypeOverflow",
+    "control": "PointNodeTest.distinctTypeControl",
+    "evidence": "docs/point-node.md",
+    "observed": "After 128 distinct types have been added the count is −128 and realization throws NegativeArraySizeException.",
+    "expected": "An unrepresentable extra type should be rejected while the first 127 remain available."
+  },
+  {
+    "id": "ppnode-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.negativeIdentifier",
+    "control": "PointNodeTest.identifierRange",
+    "evidence": "docs/point-node.md",
+    "observed": "An ID of −1 is silently stored as 16777215. Other negatives can collide with valid IDs.",
+    "expected": "Negative values should be rejected before an unsigned three-byte record is written."
+  },
+  {
+    "id": "ppnode-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointNodeTest.coordinateReset",
+    "control": "PointNodeTest.coordinateControl",
+    "evidence": "docs/point-node.md",
+    "observed": "After setCoordinatesNull, both complete coordinate setters, node copying and string formatting throw NullPointerException.",
+    "expected": "The absence of a position should survive copying and a new position should be assignable."
   }
 ]

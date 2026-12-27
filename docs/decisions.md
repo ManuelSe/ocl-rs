@@ -923,3 +923,17 @@ for some mixtures of plain and mass-one hydrogen. Skip caching when a
 hydrogen isotope is present and preserve the original masses in the
 revised proposal. Keep the ordinary key format. Review the throughput
 cost for labelled compounds before adoption.
+
+### Release reports, axis normalization and conformer penalties
+
+Require independently supplied measurement reports in the synthetic
+release check. Recompute outputs and validate role and execution inputs.
+This closes a substitution gap even for measurements sharing the same
+inputs. Report interpretation and reviewer authentication remain open.
+
+Keep the atom and axis members of a relative group together in the
+proposed normalization. Retain the earlier axis-only behavior when
+constitutional ranks tie. Avoid a speculative change to pharmacophore
+sorting after 62 of 351 descriptor identities changed. In the proposed
+straight-line penalty, retain the existing x weight for all directions.
+The weight and observed trajectory changes require scientific review.

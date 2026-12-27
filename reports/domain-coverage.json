@@ -156,11 +156,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1857,
+        1874,
         2220
       ],
       "LINE": [
-        2123,
+        2131,
         2388
       ],
       "METHOD": [
@@ -296,11 +296,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1521,
+        1522,
         2043
       ],
       "LINE": [
-        1618,
+        1620,
         1911
       ],
       "METHOD": [
@@ -320,11 +320,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        521,
+        522,
         820
       ],
       "LINE": [
-        751,
+        754,
         1231
       ],
       "METHOD": [
@@ -844,11 +844,11 @@
     },
     "com.actelion.research.chem.conf.BondAngleSet": {
       "BRANCH": [
-        133,
+        161,
         211
       ],
       "LINE": [
-        152,
+        199,
         265
       ],
       "METHOD": [
@@ -1222,11 +1222,11 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHist": {
       "BRANCH": [
-        10,
+        12,
         100
       ],
       "LINE": [
-        56,
+        59,
         257
       ],
       "METHOD": [
@@ -1264,29 +1264,29 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.PPNode": {
       "BRANCH": [
-        37,
+        91,
         98
       ],
       "LINE": [
-        129,
+        247,
         254
       ],
       "METHOD": [
-        28,
+        44,
         44
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.PPNodeViz": {
       "BRANCH": [
-        0,
+        11,
         12
       ],
       "LINE": [
-        11,
+        101,
         104
       ],
       "METHOD": [
-        3,
+        37,
         38
       ]
     },
@@ -2086,15 +2086,15 @@
     },
     "com.actelion.research.chem.interactions.statistics.InteractionAtomTypeCalculator": {
       "BRANCH": [
-        64,
+        83,
         196
       ],
       "LINE": [
-        84,
+        100,
         175
       ],
       "METHOD": [
-        11,
+        13,
         20
       ]
     },
@@ -3710,6 +3710,62 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "org.openmolecules.chem.conf.so.AxialStereoRule": {
+      "BRANCH": [
+        52,
+        94
+      ],
+      "LINE": [
+        56,
+        103
+      ],
+      "METHOD": [
+        6,
+        8
+      ]
+    },
+    "org.openmolecules.chem.conf.so.ConformationSelfOrganizer": {
+      "BRANCH": [
+        255,
+        336
+      ],
+      "LINE": [
+        324,
+        549
+      ],
+      "METHOD": [
+        28,
+        31
+      ]
+    },
+    "org.openmolecules.chem.conf.so.SelfOrganizedConformer": {
+      "BRANCH": [
+        19,
+        20
+      ],
+      "LINE": [
+        41,
+        41
+      ],
+      "METHOD": [
+        13,
+        13
+      ]
+    },
+    "org.openmolecules.chem.conf.so.StraightLineRule": {
+      "BRANCH": [
+        81,
+        102
+      ],
+      "LINE": [
+        117,
+        168
+      ],
+      "METHOD": [
+        6,
+        8
       ]
     },
     "org.openmolecules.chem.interaction.rf.InteractionGeometry": {

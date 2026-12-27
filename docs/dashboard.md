@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 356 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 368 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Axis groups](mixed-axis-identity.md) | Eleven tests including [axis-only cases](bond-axis-identity.md) | Tied constitutional ranks |
+| [Conformer rules](self-organization.md) | Eight tests on signs, rotation and collisions | Relative weighting and trajectory changes |
+| [Pharmacophore nodes](point-node.md) | Twenty tests and 351 descriptor comparisons | Count limits and serialization |
 | [Fragment membership](subgraphs.md) | 81,920 graph checks and 256 subset pairs | Linker weights, duplicate indices and hashing |
 | [Fragment geometry](fragment-geometry.md) | 432 isotope cases per build and measured angles | Labeled fragments would bypass caching |
 | [Distance bins](distance-bins.md) | 80 bins, 125 odd samples and both pair selectors | Odd medians, fractional weights and bin zero |
@@ -166,11 +169,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 374 differences across
-356 focused regressions and eighteen related methods. All 340 distinct paired
+time with proposed expectations. The pin produced 392 differences across
+368 focused regressions and twenty-four related methods. All 352 distinct paired
 controls passed.
 
-The 1234 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1273 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -192,7 +195,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 275 groups with at least one measured entry. In 92 groups every public
+The [component analysis](scope.md#dependency-group-review) found 276 groups with at least one measured entry. In 93 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -209,16 +212,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2978 of 13,582 public
-declarations, leaving 10,604 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 3076 of 13,582 public
+declarations, leaving 10,506 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 233
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 240
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,665 were entered](../reports/reach.json)
-(35.7%), 2978 were explicitly called (29.0%) and 2920 were both entered and explicitly called. 58 targets without a measured entry
+Of 10,268 public methods and constructors, [3,735 were entered](../reports/reach.json)
+(36.4%), 3076 were explicitly called (30.0%) and 3018 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -235,7 +238,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2123 / 2388 | 1857 / 2220 |
+| Canonizer | 2131 / 2388 | 1874 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -245,9 +248,9 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1618 / 1911 | 1521 / 2043 |
+| ExtendedMolecule | 1620 / 1911 | 1522 / 2043 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
-| IDCodeParserWithoutCoordinateInvention | 751 / 1231 | 521 / 820 |
+| IDCodeParserWithoutCoordinateInvention | 754 / 1231 | 522 / 820 |
 | IsomericSmilesCreator | 373 / 577 | 342 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
@@ -285,7 +288,7 @@ is made from internal execution.
 | Transformation | 12 / 15 | 12 / 12 |
 | TransformationSequence | 73 / 74 | 23 / 24 |
 | Translation | 29 / 29 | 0 / 0 |
-| BondAngleSet | 152 / 265 | 133 / 211 |
+| BondAngleSet | 199 / 265 | 161 / 211 |
 | BondLengthSet | 127 / 131 | 89 / 94 |
 | BondRotationHelper | 191 / 206 | 99 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
@@ -312,11 +315,11 @@ is made from internal execution.
 | DistHist | 121 / 128 | 45 / 54 |
 | DistHistHelper | 91 / 92 | 40 / 50 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
-| MolDistHist | 56 / 257 | 10 / 100 |
+| MolDistHist | 59 / 257 | 12 / 100 |
 | MolDistHistHelper | 38 / 155 | 16 / 86 |
 | MolDistHistViz | 96 / 643 | 39 / 352 |
-| PPNode | 129 / 254 | 37 / 98 |
-| PPNodeViz | 11 / 104 | 0 / 12 |
+| PPNode | 247 / 254 | 91 / 98 |
+| PPNodeViz | 101 / 104 | 11 / 12 |
 | StructureCalculator | 47 / 695 | 52 / 660 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
@@ -376,7 +379,7 @@ is made from internal execution.
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
-| InteractionAtomTypeCalculator | 84 / 175 | 64 / 196 |
+| InteractionAtomTypeCalculator | 100 / 175 | 83 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
@@ -494,6 +497,10 @@ is made from internal execution.
 | TorsionSetStrategy | 176 / 216 | 103 / 138 |
 | TorsionSetStrategyLikelySystematic | 61 / 72 | 39 / 54 |
 | TorsionSetStrategyRandom | 33 / 35 | 23 / 26 |
+| AxialStereoRule | 56 / 103 | 52 / 94 |
+| ConformationSelfOrganizer | 324 / 549 | 255 / 336 |
+| SelfOrganizedConformer | 41 / 41 | 19 / 20 |
+| StraightLineRule | 117 / 168 | 81 / 102 |
 | InteractionGeometry | 114 / 120 | 60 / 74 |
 | RFInteraction | 27 / 27 | 0 / 0 |
 | RFInteractionList | 52 / 60 | 38 / 54 |

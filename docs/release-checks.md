@@ -49,7 +49,23 @@ and moving a required call to another test while preserving suite coverage.
 Separate controls exchange whole reports for lines and branches, release
 and replay, or scientific discrepancy evidence and a benchmark. Even when
 all digests are recomputed, each recorded input must match the scope for
-its role. Checking output contents remains a production requirement.
+its role.
+
+A second check supplies the actual report objects separately. Each
+report states its role, execution binding digest, role-specific input
+digest, success flag and nonempty evidence map. The checker recomputes
+the report digest and matches it to the recorded output. Lines and
+branches can share measurement inputs without becoming interchangeable.
+
+An earlier rehearsal accepted a swap of just the replay and release
+output digests when the enclosing records were rebound. With the new
+check, all 36 pairs of synthetic roles were rejected both when swapping
+only the output digests and when swapping their reports too. A modified,
+missing, extra or failed report also fails the rehearsal.
+
+The evidence map remains opaque. This checks attribution and consistency.
+Authenticating the supplied reports and validating each domain's actual
+measurements remain production requirements.
 
 ## Before production use
 

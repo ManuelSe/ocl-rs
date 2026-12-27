@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [356 characterizations](../validation/deviations/open.json) remain
+All [368 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -369,6 +369,18 @@ be reviewed when its result changes.
 | disthist-001 | With 49 observations at bin 2, one at 4 and 49 at 10 the median bin is reported as 2 and the range median as 6. Observation 50 is in bin 4. Both results should be 4. | [Controls](distance-bins.md) · local review |
 | disthist-002 | Weights 0.25 and 0.75 give two negative bytes. Scaling integer counts past the int range also changes the proportions. Proportions of one to three should give 25 and 75. | [Controls](distance-bins.md) · local review |
 | disthist-003 | Both selectors throw ArrayIndexOutOfBoundsException for a single eligible pair in bin zero. The only eligible pair should be returned with the original histogram. | [Controls](distance-bins.md) · local review |
+| canonical-007 | Inverting just the atom leaves the ID unchanged. Inverting both members gives a different ID. Even a single racemic biaryl gives two IDs. A joint reversal preserves the pair. Reversing only one member of the pair gives a different relative configuration. | [Controls](bond-axis-identity.md) · local review |
+| selforganizer-001 | Negative torsions are penalized regardless of the requested handedness. A torsion with the requested sign should have no axial penalty. | [Controls](self-organization.md) · local review |
+| selforganizer-002 | After a collision, a repeated calculation can still use the strain from before the terminal atoms were moved. The returned strain should agree with a fresh calculation on the current coordinates using the enabled rules. | [Controls](self-organization.md) · local review |
+| selforganizer-003 | The same deviations along x and y give total strains of 2.5 and 0.25. The score should be unchanged by a rigid rotation. | [Controls](self-organization.md) · local review |
+| ppnode-001 | An oxygen-only node reports no heteroatom after copying. Overwriting an oxygen node with carbon leaves the old flag set. The copied flag should agree with the interaction records immediately after copying a realized node. | [Controls](point-node.md) · local review |
+| ppnode-002 | Copying a node onto itself zeros the interaction records and discards the original atom indices. Self-copy should preserve the records and their atom assignments. | [Controls](point-node.md) · local review |
+| ppnode-003 | Visualization metadata survives an object stream round trip, but the node returns with zero interaction types and the default mode. Interaction records, mode and heteroatom state should survive with the visualization metadata. | [Controls](point-node.md) · local review |
+| ppnode-004 | Nodes with identical interaction IDs and different frequencies compare equal but can both be retained by a HashSet. Comparing with null or an unrelated type throws. Equal nodes should have the same hash. Comparisons with null or another type should return false. | [Controls](point-node.md) · local review |
+| ppnode-005 | With 255 carbon interactions and one oxygen, the carbon fraction is negative infinity. A 256th occurrence wraps the count to zero. The fraction should be 255/256. Every representable count should survive text and packed round trips. | [Controls](point-node.md) · local review |
+| ppnode-006 | After 128 distinct types have been added the count is −128 and realization throws NegativeArraySizeException. An unrepresentable extra type should be rejected while the first 127 remain available. | [Controls](point-node.md) · local review |
+| ppnode-007 | An ID of −1 is silently stored as 16777215. Other negatives can collide with valid IDs. Negative values should be rejected before an unsigned three-byte record is written. | [Controls](point-node.md) · local review |
+| ppnode-008 | After setCoordinatesNull, both complete coordinate setters, node copying and string formatting throw NullPointerException. The absence of a position should survive copying and a new position should be assignable. | [Controls](point-node.md) · local review |
 
 ## Documentation only
 
@@ -1001,3 +1013,12 @@ passed together. JAR SHA-256
 `5691a5e19efea5e34e246adae7549b9eb26fb028bc5abb0a4f098adb3ba52459`.
 See [linker decisions](subgraphs.md), [distance calculations](distance-bins.md)
 and the [isotope and torsion controls](fragment-geometry.md).
+
+### Relative axes, conformer rules and node storage
+
+The cumulative snapshot passed 1,272 portable checks with twelve new
+proposals. JAR SHA-256
+`8bceaeeefd724577c1579fdb87814e6615f62e4538df4bd428e1a0cdecc5482f`.
+The examples ran on pin, release, snapshot, isolated and cumulative
+builds. See [mixed](mixed-axis-identity.md) and [axis-only](bond-axis-identity.md)
+groups, [conformer changes](self-organization.md) and [point storage](point-node.md).

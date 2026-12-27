@@ -2487,3 +2487,46 @@
 
    private static MolDistHist pair(byte[] h) {
      MolDistHist m = new MolDistHist(2);
+--- a/MixedAxisIdentityTest.java
++++ b/MixedAxisIdentityTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MixedAxisIdentityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String ARYL = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
+
+   private static StereoMolecule build(
+--- a/SelfOrganizationTest.java
++++ b/SelfOrganizationTest.java
+@@ -8,7 +8,7 @@
+ import org.openmolecules.chem.conf.so.*;
+
+ class SelfOrganizationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ConformationSelfOrganizer organizer(String smiles) {
+     return new ConformationSelfOrganizer(new SmilesParser().parseMolecule(smiles), true);
+--- a/PointNodeTest.java
++++ b/PointNodeTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PointNodeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static PPNodeViz visual(int... ids) {
+     PPNodeViz v = new PPNodeViz();
+--- a/BondAxisIdentityTest.java
++++ b/BondAxisIdentityTest.java
+@@ -8,6 +8,6 @@
+ import org.junit.jupiter.api.Test;
+
+ class BondAxisIdentityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String AXIS = "c1cc(Br)c(-c2c(I)cccc2F)c(Cl)c1";
+   private static final String PAIR = AXIS + "CC" + AXIS.replace("Br", "N");
