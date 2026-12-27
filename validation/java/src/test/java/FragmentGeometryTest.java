@@ -213,20 +213,95 @@ class FragmentGeometryTest {
 
   @Test
   void cachedEnantiomers() {
-    for (String text : List.of("Cl[C@H](F)CC", "[2H][C@H](F)CC", "[3H][C@H](F)CC")) {
-      var cache = RigidFragmentCache.createInstance(null);
-      var a = generator(text, cache).getNextConformer();
-      int hits = cache.getHitCount();
-      var b = generator(text.replace("@", "@@"), cache).getNextConformer();
-      assertEquals(hits + 2, cache.getHitCount());
-      assertTrue(volume(a) > 5);
+    checkPair("Cl[C@H](F)CC", true);
+  }
+
+  private static void checkPair(String text, boolean mirroredFromCache) {
+    var cache = RigidFragmentCache.createInstance(null);
+    var a = generator(text, cache).getNextConformer();
+    int hits = cache.getHitCount();
+    var b = generator(text.replace("@", "@@"), cache).getNextConformer();
+    assertEquals(hits + (mirroredFromCache ? 2 : 0), cache.getHitCount());
+    assertTrue(volume(a) > 5);
+    if (mirroredFromCache) {
       assertEquals(-volume(a), volume(b), 1e-9);
-      for (int i = 0; i < a.getSize(); i++) {
-        assertEquals(a.getMolecule().getAtomMass(i), b.getMolecule().getAtomMass(i));
-        assertEquals(a.getMolecule().getAtomicNo(i), b.getMolecule().getAtomicNo(i));
+    } else {
+      assertTrue(volume(b) < -5);
+      assertTrue(cache.isEmpty());
+      assertEquals(4, cache.getNonCachableCount());
+      sameCoordinates(generator(text, null).getNextConformer(), a);
+      sameCoordinates(generator(text.replace("@", "@@"), null).getNextConformer(), b);
+    }
+    for (int i = 0; i < a.getSize(); i++) {
+      assertEquals(a.getMolecule().getAtomMass(i), b.getMolecule().getAtomMass(i));
+      assertEquals(a.getMolecule().getAtomicNo(i), b.getMolecule().getAtomicNo(i));
+    }
+    if (text.startsWith("[2H]")) assertEquals(2, a.getMolecule().getAtomMass(0));
+    if (text.startsWith("[3H]")) assertEquals(3, a.getMolecule().getAtomMass(0));
+  }
+
+  private static void sameCoordinates(Conformer a, Conformer b) {
+    assertEquals(a.getSize(), b.getSize());
+    for (int i = 0; i < a.getSize(); i++)
+      assertEquals(0.0, a.getCoordinates(i).distance(b.getCoordinates(i)), 0.0);
+  }
+
+  private static final class MassProbe extends RigidFragmentProvider {
+    List<Integer> masses = new ArrayList<>();
+
+    MassProbe(RigidFragmentCache cache) {
+      super(123, cache, true);
+    }
+
+    @Override
+    public void forceFieldInitialize() {}
+
+    @Override
+    public boolean forceFieldAllowsOpenValences() {
+      return true;
+    }
+
+    @Override
+    public double forceFieldMinimize(StereoMolecule m) {
+      for (int i = 0; i < m.getAllAtoms(); i++)
+        if (m.getAtomicNo(i) == 1) masses.add(m.getAtomMass(i));
+      return 0;
+    }
+
+    List<Integer> ethane(int... labels) {
+      masses.clear();
+      var m = new SmilesParser().parseMolecule("CC");
+      ConformerGenerator.addHydrogenAtoms(m);
+      m.setHydrogenProtection(true);
+      for (int i = 0; i < labels.length; i++) {
+        assertEquals(1, m.getAtomicNo(i + 2));
+        m.setAtomMass(i + 2, labels[i]);
       }
-      if (text.startsWith("[2H]")) assertEquals(2, a.getMolecule().getAtomMass(0));
-      if (text.startsWith("[3H]")) assertEquals(3, a.getMolecule().getAtomMass(0));
+      m.ensureHelperArrays(Molecule.cHelperSymmetrySimple);
+      assertNotNull(createFragment(m, new int[m.getAllAtoms()], 0));
+      return masses;
+    }
+  }
+
+  private static void massAliases() {
+    var placeholder = Collections.nCopies(6, 2);
+    for (boolean enabled : List.of(false, true)) {
+      var cache = enabled ? RigidFragmentCache.createInstance(null) : null;
+      var probe = new MassProbe(cache);
+      assertEquals(placeholder, probe.ethane());
+      boolean hit = enabled && PIN;
+      assertEquals(hit ? List.of() : placeholder, probe.ethane(2, 2, 2, 2, 2, 2));
+      assertEquals(
+          hit ? List.of() : PIN ? placeholder : List.of(1, 0, 0, 0, 0, 0), probe.ethane(1));
+      assertEquals(
+          hit ? List.of() : PIN ? placeholder : Collections.nCopies(6, 1),
+          probe.ethane(1, 1, 1, 1, 1, 1));
+      assertEquals(enabled ? List.of() : placeholder, probe.ethane());
+      if (enabled) {
+        assertEquals(1, cache.size());
+        assertEquals(PIN ? 4 : 1, cache.getHitCount());
+        assertEquals(PIN ? 0 : 3, cache.getNonCachableCount());
+      }
     }
   }
 
@@ -241,6 +316,9 @@ class FragmentGeometryTest {
   // rigidfragment-004
   @Test
   void isotopeStereo() {
+    massAliases();
+    checkPair("[2H][C@H](F)CC", PIN);
+    checkPair("[3H][C@H](F)CC", PIN);
     for (String base : List.of("[2H][C@]([3H])(F)CC", "[3H][C@]([2H])(F)CC")) {
       var cache = RigidFragmentCache.createInstance(null);
       String opposite = base.replace("@", "@@");
@@ -260,7 +338,7 @@ class FragmentGeometryTest {
         assertEquals(PIN ? mirror : expected, canonical3D(c));
         sign = -1;
       }
-      assertEquals(2, cache.getHitCount());
+      assertEquals(PIN ? 2 : 0, cache.getHitCount());
     }
     // Compare the same D/T input on a cache populated with a different isotope pattern.
     var warmed = RigidFragmentCache.createInstance(null);

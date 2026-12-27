@@ -46,15 +46,26 @@ A cache previously populated by an H/D example can mask the defect.
 
 `RigidFragmentProvider.createFragment` gives every hydrogen in the working
 fragment mass 2, including tritium. Cache canonicalization then treats
-two distinguishable substituents as equivalent. The proposed patch keeps
-the supplied isotope masses and makes unlabelled hydrogen explicit as
-protium in fragments containing labelled hydrogen. The existing deuterium
-placeholder is retained for ordinary fragments, preserving their keys.
-Custom caches built from labelled compounds may need regeneration. This
-does not alter previously written files or the original molecule's masses.
+two distinguishable substituents as equivalent. This reassignment happens with a
+disabled cache as well, although the copied parities then survive. Simply
+giving unlabelled H mass 1 on labelled fragments still conflates it with
+explicit protium. That alternative left 12 mismatches on the last two
+traversals with ordinary H and protium below. These tests check OCL's
+distinction between an explicit isotope and an unspecified mass.
 
-The extended check used the four D/T traversals below, an explicit
-protium/deuterium pair and three controls. Each traversal was checked
+The revised proposal protects all hydrogens and bypasses cache lookup
+and insertion whenever the fragment contains a hydrogen isotope label.
+That costs fresh generation for such fragments. Unlabelled fragments
+retain the deuterium placeholder and unchanged keys. Existing cache files
+and the original molecule are untouched. Old entries from labelled
+compounds can still match ordinary queries, so custom caches populated
+with labelled inputs may warrant rebuilding. A minimizer probe checks
+ordinary ethane, all-D, singly labelled protium, all-protium and a repeat
+of ordinary ethane. The parent hits four times. The proposal hits once,
+counts three bypasses and presents the real isotope labels to the custom
+minimizer with or without a cache.
+
+The extended check used the twelve traversals below. Each traversal was checked
 with both stereo markers, seeds 123, 42 and 621, initial ring, CIP and
 simple symmetry helpers, and either a disabled cache or one private cache
 per enantiomer pair. Each row represents 36 runs per build. Signed volume
@@ -70,9 +81,16 @@ and reconstructed 3D ID agreed on every classification.
 | `[2H][C@H](F)CC` | 0 | 0 |
 | `[3H][C@H](F)CC` | 0 | 0 |
 | `Cl[C@H](F)CC` | 0 | 0 |
+| `[1H][C@]([3H])(F)CC` | 18 | 0 |
+| `[1H][C@H](F)CC` | 0 | 0 |
+| `F[C@H]([1H])CC` | 6 | 0 |
+| `CC[C@H](F)[1H]` | 6 | 0 |
 
-This panel gave 78 mismatches in 288 trials on both the pin and comparison
-snapshot, and zero mismatches on each patched build.
+This panel gave 108 mismatches in 432 trials per build on the pin,
+release and comparison snapshot, and zero mismatches on each patched
+build. Both cached and uncached labelled H/D and H/T coordinates agree
+atom by atom after the change for the seeded control. The unlabelled
+chlorine control retains its exact cache hit and reflection checks.
 
 ## Additional geometry controls
 
