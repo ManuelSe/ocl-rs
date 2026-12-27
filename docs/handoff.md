@@ -568,6 +568,10 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   sequences across compounds sharing each seed. The [docking replay](docking-moves.md)
   checked all 28 pair distances per pose and rejected a mirror image by
   signed volume. Both checks use retained development captures.
+- The [field-level rehearsal](release-checks.md#field-level-rehearsal)
+  rejected 2,328 of 2,331 synthetic edits. Three omissions retained
+  consistent claims. Review the negative control's call evidence before
+  using any production packet.
 - The [graph and identity fixture](graph-identity-gaps.md) reached 11 of
   16 remaining entries in a separate JVM. The other five had no METHOD
   counter. No supplemental hits were added to official totals.

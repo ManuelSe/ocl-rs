@@ -136,6 +136,89 @@ damage within each report.
   margins have no scientific standing. A production study needs a
   reviewed sampling model, margin and power calculation.
 
+## Field-level rehearsal
+
+A second pass on the synthetic fixture traverses the scope, run,
+packet and review objects plus each report's evidence. Rebuild all
+binding digests after each change. Skip four regenerated fields that
+would simply be overwritten. Of 777 individual positions, 454 are in
+report payloads and 323 are in the surrounding objects.
+
+All 777 null substitutions and 777 incorrect containers were rejected.
+Of 777 omissions, 774 were rejected. Removing either one of two eligible
+mutation witnesses still leaves the claimed kill. Removing both fails.
+The other accepted omission leaves the call list for T.control empty.
+The test still has its named negative role and recorded outcomes. The
+operation witnesses in this fixture are T.normal and T.edge.
+
+A valid consistency check cannot establish which code ran inside a
+control. For production, compare the call lists with independently
+derived evidence and inspect how each control fails. An indirect test
+can be valuable even when it has no direct call to the signature.
+
+Run from the checkout root with Python 3.12 and assertions enabled.
+
+```sh
+PYTHONPATH=scripts python3 - <<'PYTEST'
+from test_release import ReleaseEvidence
+from collections import Counter
+
+def paths(obj, prefix=()):
+    if isinstance(obj, (dict,list)):
+        for k in (obj.keys() if isinstance(obj,dict) else range(len(obj))):
+            yield prefix+(k,)
+            yield from paths(obj[k], prefix+(k,))
+
+t = ReleaseEvidence()
+t.build()
+assert t.evaluate()
+regenerated = {("packet","scope"), ("packet","observations"),
+               ("review","scope"), ("review","packet")}
+def payload(role):
+    if role in t.reports:
+        return t.reports[role]["evidence"]
+    return getattr(t,role)
+
+accepted = set()
+total = Counter()
+for role in [*t.reports, "scope", "runs", "packet", "review"]:
+    t.build()
+    for path in paths(payload(role)):
+        if (role,path[0]) in regenerated:
+            continue
+        for op in ("omit","null","container"):
+            t.build()
+            obj = payload(role)
+            for k in path[:-1]:
+                obj = obj[k]
+            key = path[-1]
+            if op == "omit":
+                del obj[key]
+            elif op == "null":
+                obj[key] = None
+            else:
+                obj[key] = [] if type(obj[key]) != list else {}
+            total[op] += 1
+            if role in t.reports:
+                ok = t.remeasure(role)
+            else:
+                t.bind()
+                ok = t.evaluate()
+            if ok:
+                accepted.add((role,path,op))
+assert total == {"omit":777, "null":777, "container":777}
+assert accepted == {
+    ("graph/mutation", ("observed","edge",0), "omit"),
+    ("graph/mutation", ("observed","edge",1), "omit"),
+    ("runs", ("calls","T.control",0), "omit"),
+}
+t.build()
+t.reports["graph/mutation"]["evidence"]["observed"]["edge"] = []
+assert not t.remeasure("graph/mutation")
+print(sum(total.values()), len(accepted))
+PYTEST
+```
+
 ## Before production use
 
 1. Reconcile unresolved inventory entries, compiled-only declarations,
