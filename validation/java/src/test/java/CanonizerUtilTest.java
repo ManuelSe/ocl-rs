@@ -277,6 +277,20 @@ class CanonizerUtilTest {
       }
       assertEquals(1, forms("O=C=C(C)C", reuse).size());
       assertEquals(1, forms("C=C=C", reuse).size());
+      // Reversing the carbon transfer exposes an oxygen donor. A fifth
+      // product would require a triple bond to neutral oxygen.
+      for (String chain : List.of("N#CCO", "N=C=CO"))
+        for (String suffix : List.of("", "[2H]", "[3H]")) {
+          var products = forms(chain + suffix, reuse);
+          var ends = new TreeSet<Integer>();
+          for (var m : products) {
+            assertTrue(ends.add(10 * attachedOrder(m, 7) + attachedOrder(m, 8)));
+            assertEquals(suffix.isEmpty() ? 3 : 2, m.getImplicitHydrogens());
+            assertEquals(suffix.equals("[2H]") ? 1 : 0, countMass(m, 2));
+            assertEquals(suffix.equals("[3H]") ? 1 : 0, countMass(m, 3));
+          }
+          assertEquals(PIN ? Set.of(31, 21) : Set.of(31, 21, 11, 12), ends);
+        }
       if (!PIN) {
         var allD = forms("[2H]C([2H])([2H])C#N", reuse);
         assertEquals(3, allD.size());
@@ -285,9 +299,40 @@ class CanonizerUtilTest {
     }
   }
 
+  private static void sulfurInventory(boolean reuse) {
+    // Ordinary H in each input, excluding the single D or T bound to sulfur.
+    var cases = Map.of("SC=C", 3, "SC=N", 2, "SC(N)=O", 2, "SC#C", 1, "SC#N", 0);
+    for (var entry : cases.entrySet())
+      for (int mass : new int[] {2, 3}) {
+        String base = entry.getKey();
+        String input = "[" + mass + "H]" + base;
+        var products = forms(input, reuse);
+        assertEquals(base.equals("SC(N)=O") || PIN && base.contains("#") ? 3 : 2, products.size());
+        for (var m : products) {
+          int order = attachedOrder(m, 16);
+          if (!PIN) assertTrue(order <= 2);
+          assertEquals(1, countMass(m, mass));
+          assertEquals(
+              entry.getValue() + (PIN && order > 1 ? 2 : 0), m.getImplicitHydrogens(), input);
+        }
+
+        // Query fragments can have no implicit H. Explicit isotopes must
+        // still be restored when there is an available valence.
+        if (base.equals("SC=C")) {
+          var q = read(input);
+          q.setFragment(true);
+          var h = new TautomerHelper(q);
+          assertEquals(2, h.getTautomerCount());
+          for (int i = 0; i < 2; i++) assertEquals(1, countMass(h.getNextTautomer(null), mass));
+          assertNull(h.getNextTautomer(null));
+        }
+      }
+  }
+
   @Test
   void singleDonation() {
-    for (boolean reuse : new boolean[] {false, true})
+    for (boolean reuse : new boolean[] {false, true}) {
+      sulfurInventory(reuse);
       for (String base : List.of("OC#C", "OC#N")) {
         for (String prefix : List.of("", "[2H]", "[3H]")) {
           var products = forms(prefix + base, reuse);
@@ -303,6 +348,7 @@ class CanonizerUtilTest {
           assertEquals(excess ? Set.of(1, 2, 3) : Set.of(1, 2), orders);
         }
       }
+    }
   }
 
   private static StereoMolecule tetra(int sign, int helper, boolean aldehyde) {
