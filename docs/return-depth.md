@@ -213,3 +213,25 @@ seed 156198110293624, pure random slot two, the two traversals give
 (+44°, −92°) and (+92°, −92°). Both belong to state 5. No chlorobutane
 pairs differed at that threshold. The development criterion was fixed
 on categorical states before capture and remains unchanged.
+
+## Continuous angles
+
+With the original local capture in `reports/local/return-depth-1.txt`,
+run `python3 scripts/audit_return_angles.py` and compare
+`reports/local/return-angles.json` with the [archived counts](../reports/return-angles.json).
+The [audit](../scripts/audit_return_angles.py) checks the capture hash,
+recomputes signed torsions and checks the archived states and stops.
+
+Across 883,456 returned frames, reversing rotor order changes 589,176
+sector codes. Reversing signs changes 785,152. There are 97,806
+pentane frames away from the nominal angles. In the selected keys
+1,634 of 11,086 frames have offsets. Counts in `offPeakAngles` refer
+to individual angles by rounded absolute value in degrees.
+
+Each row of `differences` gives strategy (2 pure, 3 weighted),
+compound (0 pentane, 1 chlorinated), the larger of the two circular
+angular differences in degrees and pair count. Each difference is
+within 0.0001° of an integer. The 14,568 nonzero pairs differ by 8°,
+40° or 48°. All are pentane. Agreement on sectors cannot establish
+angle equality. The generator's failure count also cannot rule out
+collision handling.

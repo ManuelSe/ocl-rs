@@ -3783,3 +3783,25 @@
    private static final int[] NEIGHBORS = {0, 2, 3};
 
    private static StereoMolecule molecule(int n) throws Exception {
+--- a/SmartsHydrogenTest.java
++++ b/SmartsHydrogenTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SmartsHydrogenTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final long ONE = cAtomQFNot0Hydrogen;
+   private static final long TWO = ONE | cAtomQFNot1Hydrogen;
+   private static final long THREE = TWO | cAtomQFNot2Hydrogen;
+--- a/SmartsListHydrogenTest.java
++++ b/SmartsListHydrogenTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SmartsListHydrogenTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static boolean matches(StereoMolecule query, String target) {
+     SSSearcher s = new SSSearcher();

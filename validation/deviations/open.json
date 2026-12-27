@@ -6958,5 +6958,15 @@
     "evidence": "docs/acceptor-sum-gradients.md",
     "observed": "Stretching a C–O bond in dimethyl ether leaves the oxygen direction unchanged, yet an axial derivative of −1/3 is returned for the first carbon.",
     "expected": "The axial derivative is zero. Turning one of the two bonds turns the bisector by half as much. This gives a transverse derivative of 1/(6√2) in the example."
+  },
+  {
+    "id": "smiles-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmartsHydrogenTest.attachedHydrogen",
+    "control": "SmartsHydrogenTest.forcedMode",
+    "evidence": "docs/smarts-hydrogen.md",
+    "observed": "Dimethyl ether is matched by `[#8][H]` in guess mode even though its oxygen has no attached hydrogen.",
+    "expected": "The match should be rejected, as it is when SMARTS mode is selected explicitly. Methanol and water should still be matched."
   }
 ]

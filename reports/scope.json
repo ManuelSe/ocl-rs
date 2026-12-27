@@ -901,23 +901,23 @@
     },
     "formats": {
       "both": 396,
-      "branch": 4571,
+      "branch": 4576,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 512,
       "explicit": 396,
-      "line": 7219,
+      "line": 7223,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
       "both": 553,
-      "branch": 5901,
+      "branch": 5902,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 567,
       "explicit": 553,
-      "line": 7253,
+      "line": 7256,
       "lineTotal": 8400,
       "public": 575
     },
@@ -989,12 +989,12 @@
     },
     "search": {
       "both": 279,
-      "branch": 2324,
+      "branch": 2326,
       "branchTotal": 3244,
       "declarations": 524,
       "entered": 321,
       "explicit": 279,
-      "line": 4298,
+      "line": 4300,
       "lineTotal": 5840,
       "public": 402
     },
@@ -1024,7 +1024,7 @@
   "inventory": "2cc996ddef08591fff4bce2d93ffda94a1850f0209867ceac48e680e5eeedfac",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "1a862fc5d041bb1743204201e7da76413969bf152bd58f5a78e5b25bd436d01c",
+  "records": "9c34df8ef7b6af86a790f4bd41e56779f2a1c38eef37cc4a97791c5506a1707b",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1052,5 +1052,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "f3f96f101797c6972557a8da6a76a6f092316e95f95e611b7ed4f5f9339b0b44"
+  "tests": "cfea6625aa95d92e57f247b3f13a3eebf1253a183a5f51ffeaa4ed61cea60736"
 }

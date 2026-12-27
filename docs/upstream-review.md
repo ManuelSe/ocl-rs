@@ -1,12 +1,25 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [694 characterizations](../validation/deviations/open.json) remain
+All [695 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### Review app reconciliation at build 210
+
+Before PR 292, 106 pinned findings linked to submissions, 588 to
+drafts and one to upstream PR 186. The app had 103 submissions
+and 592 drafts. Each draft included a Java example. The separate
+[severity scale](review-calibration.md#internal-severity) is for local
+triage. The 010 list change depends on the 011 hydrogen correction.
+
+Through PR 295 the app records 107 submissions and 588 drafts.
+The new submissions were checked against the approved text, patch
+commit and individual file contents. The shortest measured interval
+between automated submissions was 74 seconds.
 
 ### Review app reconciliation at build 208
 
@@ -741,9 +754,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | depiction-006 | In the deprecated AWT depictor, the mass number in `[13CH3]O` can be painted at the full carbon label size. The smaller font selected for the isotope should be used even after several switches between cached sizes. | [Controls](font-rendering.md) · local review |
 | svg-007 | At a bond length of 16, a 10 px label is selected for chlorine. The SVG text is measured and written at 12 px. The same size should be used for measurement, placement and the exported text. | [Controls](font-rendering.md) · local review |
 | rotation-006 | Storing the second bond of hexane in reverse changes its weight from 1.0 to 0.5 in the presence of two separate ions. A pair of conformers 10° apart is then treated as equivalent. The smaller branch contains two of eight sites, giving 2 × 2 / 8 = 0.5 in either orientation. The weighted torsion difference is 5°, below the 7.5° tolerance. | [Controls](torsion-relevance.md) · local review |
-| inventor-001 | The two ring neighbours are placed on the same side of the double bond. Z is assigned when stereo is recalculated. The neighbours should be drawn on opposite sides of the double bond and E should be retained. | [Controls](large-stereo.md) · local review |
+| inventor-001 | The two ring neighbours are placed on the same side of the double bond. Z is assigned when stereo is recalculated. The neighbours should be drawn on opposite sides of the double bond and E should be retained. | [Controls](large-stereo.md) · [PR 294](https://github.com/Actelion/openchemlib/pull/294) open |
 | bondvector-001 | Taking the C–O bond from [C;R]CO leaves a ring condition on its carbon. The resulting fragment fails to match methanol. Reversing the query changes the result. The ring condition belongs to the omitted atom. Both orders should allow the acyclic target. | [Controls](bond-selections.md) · local review |
-| inventor-002 | The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration. Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others. | [Controls](ring-templates.md) · local review |
+| inventor-002 | The 15-membered ring is assigned Z. The closure in an analogous 25-membered ring has no assigned E/Z configuration. Both rings should be assigned E. A simple polygon should make one full turn, with the last edge the same length as the others. | [Controls](ring-templates.md) · [PR 295](https://github.com/Actelion/openchemlib/pull/295) open |
 | smiles-009 | Cyclopropene is found with C~1CC1 but missed with C1CC~1. Ring restrictions ending in @ can also be lost at either end. Both spellings should match cyclopropane and cyclopropene. A chain should be rejected. | [Controls](smarts-closures.md) · local review |
 | mmffparam-003 | Two equivalent nitrogens in [O-][n+]1ncc[n-]1 have identical MMFF types and charges. Exchanging the localized double bond and negative charge swaps the two torsion coefficients and changes the energy at fixed coordinates. Equivalent sites should have the same coefficient. The aromatic rule gives 3.6 kcal/mol for both, matching RDKit and Open Babel. No explicit 76–82 parameter is tabulated. | [Controls](mmff-aromatic-resonance.md) · local review |
 | mcs-005 | After a two-bond success, propane and hydrazine have no common bond, yet the score is 1.0. A fresh instance throws when the score is requested. A failed search should consistently report zero regardless of the previous comparison. | [Controls](fast-mcs.md) · local review |
@@ -753,12 +766,13 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | shredder-002 | The two bonded pairs of ethanol are counted twice when `computeFragments()` is called after construction. The same two pairs should be returned after each call on an unchanged molecule. | [Controls](shredder.md) · local review |
 | shredder-003 | For butane, eight or nine fragments are returned in one-sphere mode depending on the order in which the atoms were numbered. With terminal bonds cut, four single atoms, three pairs and two consecutive triples should be returned in every ordering. | [Controls](shredder.md) · local review |
 | phesamath-004 | An axial displacement of a donor hydrogen gives a derivative of 0.15 even though the direction stays fixed. Doubling the bond length leaves the reported transverse derivative unchanged. Motion along a bond leaves its direction unchanged. At twice the length, a given transverse motion turns the bond by half as much. | [Controls](bond-direction-gradients.md) · local review |
-| stereobond-004 | An allene with a wedge to H passes validation. Its configuration becomes unknown after removing H with 2D stereo repair enabled. The same configuration should be shown on a remaining single bond, as it is for a tetrahedral centre. | [Controls](hydrogen-axis-removal.md) · local review |
+| stereobond-004 | An allene with a wedge to H passes validation. Its configuration becomes unknown after removing H with 2D stereo repair enabled. The same configuration should be shown on a remaining single bond, as it is for a tetrahedral centre. | [Controls](hydrogen-axis-removal.md) · [PR 293](https://github.com/Actelion/openchemlib/pull/293) open |
 | phesamath-005 | The nitrile nitrogen in acetonitrile gives a nonzero derivative for a displacement along the C≡N bond, even though its direction stays fixed. The axial derivative is zero. For a transverse displacement the direction changes inversely with bond length, giving 0.125 at 1.2 Å in the example. | [Controls](terminal-acceptor-gradients.md) · local review |
 | smiles-010 | Trimethylamine is matched by [C,N][NH2] in guess mode. isSmarts() returns false. Methylamine should match and trimethylamine should be rejected. The comma marks a query. | [Controls](smarts-guess.md) · local review |
 | structurecalc-009 | A null result is returned by `extractFragments()` even for a six-carbon chain. One component should be returned at this size, as specified in the method documentation. | [Controls](component-extraction.md) · local review |
-| structurecalc-010 | A C≡N bond is reported with order zero after the two atoms are copied. Wedge bonds are also reduced to plain single bonds. The stored bond type and the direction from the first endpoint to the second should be retained. | [Controls](component-extraction.md) · local review |
+| structurecalc-010 | A C≡N bond is reported with order zero after the two atoms are copied. Wedge bonds are also reduced to plain single bonds. The stored bond type and the direction from the first endpoint to the second should be retained. | [Controls](component-extraction.md) · [PR 292](https://github.com/Actelion/openchemlib/pull/292) open |
 | phesamath-006 | Stretching a C–O bond in dimethyl ether leaves the oxygen direction unchanged, yet an axial derivative of −1/3 is returned for the first carbon. The axial derivative is zero. Turning one of the two bonds turns the bisector by half as much. This gives a transverse derivative of 1/(6√2) in the example. | [Controls](acceptor-sum-gradients.md) · local review |
+| smiles-011 | Dimethyl ether is matched by `[#8][H]` in guess mode even though its oxygen has no attached hydrogen. The match should be rejected, as it is when SMARTS mode is selected explicitly. Methanol and water should still be matched. | [Controls](smarts-hydrogen.md) · local review |
 
 ## Documentation only
 

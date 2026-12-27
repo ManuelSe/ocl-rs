@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-158 additional methods exercise consequences of the same findings.
+159 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -161,6 +161,7 @@ basis. None of these sites authorizes a scientific exception.
 | AcceptorSumGradientTest.spatialScores | Check each coordinate of the normalized sum against the displaced score. |
 | AcceptorSumGradientTest.zeroLengthsAndCancellation | Check the zero convention separately for vanishing bonds or resultants. |
 | AcceptorSumGradientTest.almostOpposite | Retain the large directional response for nearly cancelling contributions. |
+| SmartsListHydrogenTest.automatic | Require positives for the redundant element list before testing the attached hydrogen exclusions. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -227,8 +228,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2368 JUnit methods, the following release check
-requires 757 specific failures among 2367 portable methods. Four are
+For the test revision with 2375 JUnit methods, the following release check
+requires 759 specific failures among 2374 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -300,13 +301,18 @@ For mmffparam-003, 3 additional checks are required.
 For phesamath-004, 3 additional checks are required.
 For stereobond-004, 1 additional check is required.
 For phesamath-005, 3 additional checks are required.
-For smiles-010, 2 additional checks are required.
+For smiles-010, 2 additional checks and the shared check below are required.
 For phesamath-006, 3 additional checks are required.
 The shared AcceptorGradientTest.otherBranches assertion fails first
 at line 81 when phesamath-005 remains. If only phesamath-006 remains
 it fails at line 78 on a later loop iteration. The method is counted
 once. Both, either and neither proposal were checked against the
 same corrected expectations.
+For smiles-011 the additional check is shared with smiles-010.
+SmartsListHydrogenTest.automatic fails in examples at line 24 while
+smiles-010 is missing and line 25 if only smiles-011 is missing.
+Count the failure once when both are missing. The two isolated builds,
+three unchanged builds and combined proposals gave the expected sites.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -619,8 +625,8 @@ rejects the comparison.
     --outstanding phesamath-004 --outstanding stereobond-004 \
     --outstanding phesamath-005 --outstanding smiles-010 \
     --outstanding structurecalc-009 --outstanding structurecalc-010 \
-    --outstanding phesamath-006 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding phesamath-006 --outstanding smiles-011 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

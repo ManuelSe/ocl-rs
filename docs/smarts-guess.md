@@ -79,3 +79,10 @@ With `[O,O][H]` the isolated change restores the methanol match
 and also admits dimethyl ether. Explicit SMARTS correctly rejects
 the ether. This input is outside the census above. The separate
 hydrogen case must be checked before relying on the combined change.
+
+The [hydrogen proposal](smarts-hydrogen.md) must merge first. With
+both fixes the [paired control](../validation/java/src/test/java/SmartsListHydrogenTest.java)
+matches water, methanol and carbonic acid for the oxygen case, and
+methylamine and dimethylamine for nitrogen. Dimethyl ether, formaldehyde
+and oxygen gas fail the oxygen query. Trimethylamine and acetonitrile
+fail the nitrogen query. Both atom orders were checked.

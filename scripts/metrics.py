@@ -1256,8 +1256,9 @@ def check_tests(cases):
             "structurecalc-009",
             "structurecalc-010",
             "phesamath-006",
+            "smiles-011",
         }
-        and len(deviations) == len(gate["unresolved"]) == 694,
+        and len(deviations) == len(gate["unresolved"]) == 695,
         "review discrepancy registry",
     )
     for d in deviations:

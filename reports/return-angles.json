@@ -1,0 +1,94 @@
+{
+  "differences": [
+    [
+      "2",
+      0,
+      0,
+      103272
+    ],
+    [
+      "2",
+      0,
+      8,
+      5201
+    ],
+    [
+      "2",
+      0,
+      40,
+      888
+    ],
+    [
+      "2",
+      0,
+      48,
+      1224
+    ],
+    [
+      "2",
+      1,
+      0,
+      110585
+    ],
+    [
+      "3",
+      0,
+      0,
+      102826
+    ],
+    [
+      "3",
+      0,
+      8,
+      5161
+    ],
+    [
+      "3",
+      0,
+      40,
+      883
+    ],
+    [
+      "3",
+      0,
+      48,
+      1211
+    ],
+    [
+      "3",
+      1,
+      0,
+      110477
+    ]
+  ],
+  "inputs": {
+    "audit_return_angles.py": "4b462713f6a2dc8380fb496668bcc4ddf35a3f2bce6e52e4d9ce8faa66744fb6",
+    "audit_return_depth.py": "3dcf19a6942f58f780d0d469814a7f088f8e85a81e30d43dc3b487c6e8e76927",
+    "return-depth-1.txt": "3700bb1187efeec75f6887c59eea39fd31977d7bf93399d5e6410724378687ec",
+    "return-depth.txt": "889a36907f22496d264e674f38f39e3735e8dd34933b7ecb4698b815ef52081f",
+    "return-stops.txt": "ef078f7bb99806bb44a2424af75276de74afff5c097c7c2ead45ce3499c2017e"
+  },
+  "minimumBoundaryDegrees": 27.999999999999915,
+  "offPeakAngles": [
+    [
+      44,
+      4992
+    ],
+    [
+      84,
+      44602
+    ],
+    [
+      92,
+      146018
+    ]
+  ],
+  "totals": {
+    "mirror": 785152,
+    "pentaneOffset": 97806,
+    "poses": 883456,
+    "selected": 11086,
+    "selectedOffset": 1634,
+    "swapped": 589176
+  }
+}

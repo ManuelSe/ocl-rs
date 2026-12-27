@@ -725,6 +725,8 @@
   "SmartsGuessTest.amine": "org.opentest4j.AssertionFailedError amine:34",
   "SmartsGuessTest.reaction": "org.opentest4j.AssertionFailedError reaction:71",
   "SmartsGuessTest.symbolLists": "org.opentest4j.AssertionFailedError symbolLists:54",
+  "SmartsHydrogenTest.attachedHydrogen": "org.opentest4j.AssertionFailedError minima:35",
+  "SmartsListHydrogenTest.automatic": "org.opentest4j.AssertionFailedError examples:24",
   "SmilesAuditTest.aromaticAndSalt": "org.opentest4j.AssertionFailedError aromaticAndSalt:134",
   "SmilesAuditTest.chargeSigns": "org.opentest4j.AssertionFailedError chargeSigns:269",
   "SmilesAuditTest.combinedBondModes": "org.opentest4j.AssertionFailedError combinedBondModes:223",

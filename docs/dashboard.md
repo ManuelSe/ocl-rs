@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 694 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 695 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -9,6 +9,8 @@
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
+| [SMARTS hydrogen](smarts-hydrogen.md) | Minimum counts 1–3, list recognition, both traversal orders | Four H cannot be represented with the existing mask |
+| [Continuous torsions](return-depth.md#continuous-angles) | 883,456 returned frames checked against archived sectors | 14,568 pairs differ within their sectors |
 | [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |
 | [CCD comparison 208](ccd.md#december-27-replay-through-build-208) | 41,857 development inputs across four captures | Generated positions vary |
 | [SMARTS guessing](smarts-guess.md) | 180 lists with an amino group and 2,880 searches | 72 extra matches, separate H case under review |
@@ -293,11 +295,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 852 differences across
-694 focused regressions and 158 related methods. All 634 distinct paired
+time with proposed expectations. The pin produced 854 differences across
+695 focused regressions and 159 related methods. All 635 distinct paired
 controls passed.
 
-The 2368 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2375 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -389,7 +391,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1508 / 1667 | 1139 / 1417 |
+| Molecule | 1511 / 1667 | 1140 / 1417 |
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
@@ -401,12 +403,12 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 420 / 435 | 362 / 400 |
 | RingHelper | 33 / 37 | 12 / 16 |
-| SSSearcher | 790 / 899 | 617 / 822 |
+| SSSearcher | 792 / 899 | 619 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
 | SmilesAtomParser | 286 / 468 | 241 / 517 |
-| SmilesParser | 629 / 820 | 603 / 814 |
+| SmilesParser | 633 / 820 | 608 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |

@@ -75,3 +75,39 @@ insufficient to establish that a patch is safe to combine or submit.
 
 The draft count is a review workload. The number of distinct,
 maintainer-confirmed defects in this pending set is unknown.
+
+## Internal severity
+
+One later proposal, smiles-011, brought the queue to 592. The initial
+manual triage used proposal titles and recorded examples, with an
+additional pass over high-impact candidates. A score estimates the
+impact of the observed behavior when triggered. It makes no claim
+about prevalence, independent confirmation or safety of the fix.
+
+| Level | Drafts | Typical consequence |
+| --- | ---: | --- |
+| S3 High | 80 | Silent loss or alteration of molecular identity, structure, mapping or stored records. An example is synthon-001 reversing E/Z. |
+| S2 Medium | 340 | Incorrect calculation or search, or a failed supported operation. For example, smiles-011 admits an ether for an oxygen bearing H. |
+| S1 Low | 153 | Limited compatibility, resource, display or boundary failure. An example is treewalk-003 on empty input. |
+| S0 Minor | 19 | Documentation, diagnostics or cosmetic details such as svg-004 stroke rounding. |
+
+The local app shows the level beside each draft. Highest first is
+the default. The sort preference is saved per browser and the original
+queue order breaks ties. The four counts jump to each group's first
+draft. Submitted PRs keep their previous ordering. A new or changed
+patch without a matching rating appears last as unrated. Assign a
+level before adding future drafts. Never include the score in the PR.
+
+### Replay of the initial S3 group
+
+All 80 examples were recompiled with Java 8 as the target. Each
+was run on the pin, release 2026.12.2, snapshot 4a80692d, the
+isolated patch and the combined build 210. Across 400 executions,
+each example had the same exit code, stripped standard output and
+first diagnostic line on the three unchanged builds. The same
+comparison gave a different outcome shared by both patched builds.
+All 80 patched examples exited normally. The malformed RXN example
+still logs the deliberate number format error while reporting the
+invalid connection table. This replay measures consistency of the
+examples. It gives no estimate of how often these inputs occur or
+whether all callers will accept the proposed behavior.

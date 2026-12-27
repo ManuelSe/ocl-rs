@@ -354,6 +354,7 @@ class CandidateComparison(unittest.TestCase):
                 "AcceptorGradientTest.otherBranches",
             }),
             ("smiles-010", {
+                "SmartsListHydrogenTest.automatic",
                 "SmartsGuessTest.amine",
                 "SmartsGuessTest.symbolLists",
                 "SmartsGuessTest.reaction",
@@ -364,6 +365,10 @@ class CandidateComparison(unittest.TestCase):
                 "AcceptorSumGradientTest.spatialScores",
                 "AcceptorSumGradientTest.zeroLengthsAndCancellation",
                 "AcceptorSumGradientTest.almostOpposite",
+            }),
+            ("smiles-011", {
+                "SmartsHydrogenTest.attachedHydrogen",
+                "SmartsListHydrogenTest.automatic",
             }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
@@ -395,6 +400,40 @@ class CandidateComparison(unittest.TestCase):
             for key in cases:
                 with self.assertRaises(ValueError):
                     candidate.compare_tests(expected, {**expected, key: "pass"})
+
+    def test_atom_list_and_hydrogen_failure_order(self):
+        key = "SmartsListHydrogenTest.automatic"
+        undetected = "org.opentest4j.AssertionFailedError examples:24"
+        later = "org.opentest4j.AssertionFailedError examples:25"
+        for remaining, failure in (
+            ([], "pass"),
+            (["smiles-010"], undetected),
+            (["smiles-011"], later),
+            (["smiles-011", "smiles-010"], undetected),
+        ):
+            with self.subTest(remaining=remaining):
+                expected = candidate.expected_outcomes(remaining)
+                self.assertEqual(failure, expected[key])
+                for incorrect in {undetected, later, "pass"} - {failure}:
+                    with self.assertRaises(ValueError):
+                        candidate.compare_tests(expected, {**expected, key: incorrect})
+
+    def test_rotation_and_cartesian_failure_order(self):
+        key = "ShapePoseTest.rotationAndAxisDerivative"
+        axis = "org.opentest4j.AssertionFailedError identity:47"
+        later = "org.opentest4j.AssertionFailedError rotationAndAxisDerivative:155"
+        for remaining, failure in (
+            ([], "pass"),
+            (["phesamath-001"], axis),
+            (["phesamath-003"], later),
+            (["phesamath-003", "phesamath-001"], axis),
+        ):
+            with self.subTest(remaining=remaining):
+                expected = candidate.expected_outcomes(remaining)
+                self.assertEqual(failure, expected[key])
+                for incorrect in {axis, later, "pass"} - {failure}:
+                    with self.assertRaises(ValueError):
+                        candidate.compare_tests(expected, {**expected, key: incorrect})
 
     def test_terminal_and_multi_neighbour_failure_order(self):
         key = "AcceptorGradientTest.otherBranches"

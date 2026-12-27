@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [694 pinned findings](upstream-review.md),
+the domain matrix. Review the [695 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -10,9 +10,9 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,368 passed, zero skipped |
-| Proposed corrections on the pin | 852 expected differences across 694 findings, 634 distinct paired controls passed |
-| Combined local proposals | 2,367 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 2,375 passed, zero skipped |
+| Proposed corrections on the pin | 854 expected differences across 695 findings, 635 distinct paired controls passed |
+| Combined local proposals | 2,374 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 127 detected at their required assertions |
 | Public methods and constructors | 6,206 of 10,268 entered, 5,241 both explicitly called and entered |
 | Dependency groups | 391 of 748 entered, 137 with complete callable overlap, zero signed off |
@@ -64,10 +64,19 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
 ## Results and boundaries
 
 - The [December 27 queue analysis](review-calibration.md) separates
-  draft volume from severity and reviews 12 examples across the day.
+  draft volume from severity. It includes a 12-example sample across
+  the day and a replay of all 80 initial S3 examples.
   The [hosted 2,348-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52158674255)
-  matched the local evidence for 5f81d44.
+  matched the local evidence for 5f81d44. The [2,365-test run](https://github.com/ManuelSe/ocl-rs/actions/runs/52159606741)
+  also matched the archived local results for d62d5b5.
 
+- [Automatic SMARTS](smarts-hydrogen.md) lost minimum hydrogen counts.
+  Keep smiles-010 blocked until smiles-011 has merged. Both fixes
+  together pass the new query controls. Four H remains unresolved.
+  The [internal severity scale](review-calibration.md#internal-severity)
+  orders the original 592 drafts in either direction. Refresh an existing tab.
+- [Continuous torsions](return-depth.md#continuous-angles) differed
+  in 14,568 pentane pairs despite agreement on the sectors.
 - The [draw model](return-depth.md#post-hoc-draw-model) reproduced all
   98,304 streams, including their exhausted positions. Five altered
   models gave different sequences. Independent review found that paired
@@ -715,7 +724,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 2368 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 2375 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -734,7 +743,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 694 discrepancies remain pending disposition on the unchanged pin.
+  All 695 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -822,7 +831,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 5345 explicit public targets, 6,206 measured method or constructor entries,
   337 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 497 inputs and the resource digest. Verify rejects 17 damaged
+  binds 500 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -697,7 +697,8 @@
     "smiles-010",
     "structurecalc-009",
     "structurecalc-010",
-    "phesamath-006"
+    "phesamath-006",
+    "smiles-011"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

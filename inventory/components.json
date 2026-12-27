@@ -375,6 +375,8 @@
       "ShredderTest",
       "SmartsClosureTest",
       "SmartsGuessTest",
+      "SmartsHydrogenTest",
+      "SmartsListHydrogenTest",
       "SmilesAuditTest",
       "SolverTest",
       "SplineBoundaryTest",

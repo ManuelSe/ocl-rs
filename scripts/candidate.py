@@ -461,6 +461,14 @@ def expected_outcomes(outstanding, revision=None):
                 "changed terminal acceptor failure")
         failures.add(shared)
         known[shared] = "org.opentest4j.AssertionFailedError otherBranches:78"
+    # A missed list masks the false positive from a skipped attached hydrogen.
+    if "smiles-010" in outstanding or "smiles-011" in outstanding:
+        shared = "SmartsListHydrogenTest.automatic"
+        require(known[shared] == "org.opentest4j.AssertionFailedError examples:24",
+                "changed list recognition failure")
+        failures.add(shared)
+        if "smiles-010" not in outstanding:
+            known[shared] = "org.opentest4j.AssertionFailedError examples:25"
     require(failures <= names & known.keys(), "missing characterization")
     return {key: known[key] if key in failures else "pass" for key in names}
 

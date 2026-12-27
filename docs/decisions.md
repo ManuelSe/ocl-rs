@@ -1354,3 +1354,19 @@ a separate implementation and challenge the interpolation and boundary
 rules. This is a post-hoc engineering check on the two development
 compounds. Do not infer equivalence of coordinate distributions or
 absence of collision handling from it.
+
+## 2026-12-27 · Review order and interacting parser changes
+
+Order drafts by estimated impact with a reversible sort. Store the
+rating by draft identifier and patch commit in the local review app.
+Leave new or changed patches visibly unrated until triage. Keep the
+rating separate from approval, publication, confidence and the Java
+gate. No internal rating belongs in an upstream PR.
+
+Require a recorded merge of smiles-011 before approving smiles-010.
+Recognizing the list alone exposes an extra match when an attached H
+is discarded. Limit the correction to representable minima. Preserve
+the known four-H observations for a separate representation decision.
+
+Report angular differences as well as discrete conformer sectors.
+The same sector can include torsions separated by 48 degrees.
