@@ -880,8 +880,17 @@ def check_tests(cases):
             "moledit-001",
             "moledit-002",
             "moledit-003",
+            "force-019",
+            "force-020",
+            "arraycalc-007",
+            "arraycalc-008",
+            "arraycalc-009",
+            "arraycalc-010",
+            "arraycalc-011",
+            "arraycalc-012",
+            "moledit-004",
         }
-        and len(deviations) == len(gate["unresolved"]) == 425,
+        and len(deviations) == len(gate["unresolved"]) == 434,
         "review discrepancy registry",
     )
     for d in deviations:

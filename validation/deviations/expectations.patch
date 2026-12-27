@@ -2672,3 +2672,36 @@
 
    private static ExtendedMolecule graph(String s) {
      SmilesParser parser = new SmilesParser();
+--- a/MmffConstraintGeometryTest.java
++++ b/MmffConstraintGeometryTest.java
+@@ -12,7 +12,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class MmffConstraintGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<String> VARIANTS = List.of(MMFF94, MMFF94S, MMFF94SPLUS);
+
+   @BeforeAll
+--- a/ArrayTextTest.java
++++ b/ArrayTextTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ArrayTextTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test void shifts() {
+     for (int size=0; size<=32; size++) {
+--- a/AtomListValenceTest.java
++++ b/AtomListValenceTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AtomListValenceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule parse(String smiles) {
+     SmilesParser p = new SmilesParser();

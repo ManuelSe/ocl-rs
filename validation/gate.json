@@ -428,7 +428,16 @@
     "intvec-017",
     "moledit-001",
     "moledit-002",
-    "moledit-003"
+    "moledit-003",
+    "force-019",
+    "force-020",
+    "arraycalc-007",
+    "arraycalc-008",
+    "arraycalc-009",
+    "arraycalc-010",
+    "arraycalc-011",
+    "arraycalc-012",
+    "moledit-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

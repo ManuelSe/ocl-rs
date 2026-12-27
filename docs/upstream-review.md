@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [425 characterizations](../validation/deviations/open.json) remain
+All [434 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -438,6 +438,15 @@ be reviewed when its result changes.
 | moledit-001 | A saturated ring reports success with just one atom. An aromatic ring can throw an array index exception. The supplied bond length should set the scale without changing the number of vertices. | [Controls](graph-construction.md) · local review |
 | moledit-002 | The shared edge and its two neighbors are all double bonds. The resulting composition is C6H4. The original double bond needs single bonds on either side. Three double bonds give C6H6. | [Controls](graph-construction.md) · local review |
 | moledit-003 | The bond being classified also satisfies the neighboring multiple bond check. An amide-type bond requires another relevant neighbor. An isolated imine, nitrile or nitrogen molecule does not have one. | [Controls](graph-construction.md) · local review |
+| force-019 | At 90°, one H–C–C–H interaction contributes −1.087 kcal/mol and a detail row. The filtered interaction should contribute zero and no row. | [Controls](mmff-constraint-geometry.md) · local review |
+| force-020 | The atoms field for both rows reads all. The constrained atom should be identified by its zero-based index. | [Controls](mmff-constraint-geometry.md) · local review |
+| arraycalc-007 | A negative index is used when a three-element array is shifted by −4. Rotations by −4 and −1 must agree on a three-element array. | [Controls](array-text.md) · local review |
+| arraycalc-008 | The second column is printed at different positions when the minimum integer is in the first column. The second values should end at the same horizontal position. | [Controls](array-text.md) · local review |
+| arraycalc-009 | With an empty first row, no values in later rows are set. Each existing element should be set to the supplied value. | [Controls](array-text.md) · local review |
+| arraycalc-010 | The last value is omitted when a longer row is printed after a shorter one. Both entries in the second row should be retained. | [Controls](array-text.md) · local review |
+| arraycalc-011 | An extra null is added when the second list has fewer elements than the first. Each list should be converted to an array of the same length. | [Controls](array-text.md) · local review |
+| arraycalc-012 | For a nonempty list and a width of zero, newlines are appended until memory is exhausted. Invalid widths should be rejected before formatting starts. | [Controls](array-text.md) · local review |
+| moledit-004 | The same N/O list with a single bond to fluorine gives 3 when drawn over C and 1 when drawn over O. Two valences are left for nitrogen and one for oxygen. The greater value, 2, should be returned. | [Controls](atom-list-valence.md) · local review |
 
 ## Documentation only
 

@@ -968,3 +968,16 @@ endpoint convention. Evaluate the public mathematical endpoint
 equation separately. Leave ambiguous score directions open pending
 a decision on ranking semantics. Reversing the order could change
 which candidate is selected even when every score stays in range.
+
+### Query valence and irregular arrays
+
+Separate the public inclusion-list valence contract from structural
+use of the underlying atom. Applying the public correction to every
+caller changed identifier round trips and lost substitutions involving
+charged or expanded-valence atoms. Keep those structural calculations
+on the existing path. Test exclusions separately.
+
+For irregular Java arrays, use the supplied length of each row as the
+independent expectation. Preserve rectangular behavior and expose
+the risk to callers that expect padding. Test invalid line widths
+with a bounded list that detects lack of progress.

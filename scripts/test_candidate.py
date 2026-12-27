@@ -48,6 +48,11 @@ class CandidateComparison(unittest.TestCase):
     def test_related_fragment_failures(self):
         for finding, cases in (
             ("mcs-004", {"McsGrowthTest.branchOrder", "McsGrowthTest.equalMaxima"}),
+            ("moledit-004", {
+                "AtomListValenceTest.inclusionLists",
+                "AtomListValenceTest.candidateCharge",
+                "AtomListValenceTest.nextValence",
+            }),
             ("canonical-007", {
                 "MixedAxisIdentityTest.sharedGroup",
                 "MixedAxisIdentityTest.mixedAllene",

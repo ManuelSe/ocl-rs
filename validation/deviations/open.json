@@ -4268,5 +4268,95 @@
     "evidence": "docs/graph-construction.md",
     "observed": "The bond being classified also satisfies the neighboring multiple bond check.",
     "expected": "An amide-type bond requires another relevant neighbor. An isolated imine, nitrile or nitrogen molecule does not have one."
+  },
+  {
+    "id": "force-019",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffConstraintGeometryTest.torsionHydrogens",
+    "control": "MmffConstraintGeometryTest.filteredControls",
+    "evidence": "docs/mmff-constraint-geometry.md",
+    "observed": "At 90°, one H–C–C–H interaction contributes −1.087 kcal/mol and a detail row.",
+    "expected": "The filtered interaction should contribute zero and no row."
+  },
+  {
+    "id": "force-020",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffConstraintGeometryTest.externalRows",
+    "control": "MmffConstraintGeometryTest.references",
+    "evidence": "docs/mmff-constraint-geometry.md",
+    "observed": "The atoms field for both rows reads all.",
+    "expected": "The constrained atom should be identified by its zero-based index."
+  },
+  {
+    "id": "arraycalc-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.distantShifts",
+    "control": "ArrayTextTest.shifts",
+    "evidence": "docs/array-text.md",
+    "observed": "A negative index is used when a three-element array is shifted by −4.",
+    "expected": "Rotations by −4 and −1 must agree on a three-element array."
+  },
+  {
+    "id": "arraycalc-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.signedWidth",
+    "control": "ArrayTextTest.aligned",
+    "evidence": "docs/array-text.md",
+    "observed": "The second column is printed at different positions when the minimum integer is in the first column.",
+    "expected": "The second values should end at the same horizontal position."
+  },
+  {
+    "id": "arraycalc-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.rowFill",
+    "control": "ArrayTextTest.fill",
+    "evidence": "docs/array-text.md",
+    "observed": "With an empty first row, no values in later rows are set.",
+    "expected": "Each existing element should be set to the supplied value."
+  },
+  {
+    "id": "arraycalc-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.rowText",
+    "control": "ArrayTextTest.lists",
+    "evidence": "docs/array-text.md",
+    "observed": "The last value is omitted when a longer row is printed after a shorter one.",
+    "expected": "Both entries in the second row should be retained."
+  },
+  {
+    "id": "arraycalc-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.stringRows",
+    "control": "ArrayTextTest.copies",
+    "evidence": "docs/array-text.md",
+    "observed": "An extra null is added when the second list has fewer elements than the first.",
+    "expected": "Each list should be converted to an array of the same length."
+  },
+  {
+    "id": "arraycalc-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ArrayTextTest.nonpositiveWidth",
+    "control": "ArrayTextTest.lists",
+    "evidence": "docs/array-text.md",
+    "observed": "For a nonempty list and a width of zero, newlines are appended until memory is exhausted.",
+    "expected": "Invalid widths should be rejected before formatting starts."
+  },
+  {
+    "id": "moledit-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomListValenceTest.inclusionLists",
+    "control": "AtomListValenceTest.ordinaryAtomsAndOverrides",
+    "evidence": "docs/atom-list-valence.md",
+    "observed": "The same N/O list with a single bond to fluorine gives 3 when drawn over C and 1 when drawn over O.",
+    "expected": "Two valences are left for nitrogen and one for oxygen. The greater value, 2, should be returned."
   }
 ]

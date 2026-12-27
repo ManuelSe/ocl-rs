@@ -27,10 +27,12 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Twenty-four additional methods exercise consequences of the same findings.
+Twenty-six additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
+| AtomListValenceTest.nextValence | Select the next allowed valence for higher coordination |
 | MixedAxisIdentityTest.mixedAllene | An allene and an axis must be inverted together |
 | MixedAxisIdentityTest.threeSites | A shared atom and two axes preserve their joint configuration |
 | MixedAxisIdentityTest.copyAndDecode | A canonical copy and decoded ID retain the relative group |
@@ -93,13 +95,14 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1422 JUnit methods, the following release check
-requires 350 specific failures among 1421 portable methods. Four are
+For the test revision with 1455 JUnit methods, the following release check
+requires 361 specific failures among 1454 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
 Repeated racemization adds one failure for racemate-001.
 Six further cases exercise canonical-007.
+Two further cases exercise moledit-004.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -278,7 +281,11 @@ rejects the comparison.
     --outstanding intvec-015 --outstanding intvec-016 \
     --outstanding intvec-017 --outstanding moledit-001 \
     --outstanding moledit-002 --outstanding moledit-003 \
-    --outstanding srsearch-004
+    --outstanding force-019 --outstanding force-020 \
+    --outstanding arraycalc-007 --outstanding arraycalc-008 \
+    --outstanding arraycalc-009 --outstanding arraycalc-010 \
+    --outstanding arraycalc-011 --outstanding arraycalc-012 \
+    --outstanding moledit-004 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

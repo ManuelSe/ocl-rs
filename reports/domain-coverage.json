@@ -2,15 +2,15 @@
   "classes": {
     "com.actelion.research.calc.ArrayUtilsCalc": {
       "BRANCH": [
-        145,
+        364,
         384
       ],
       "LINE": [
-        309,
+        641,
         646
       ],
       "METHOD": [
-        49,
+        106,
         108
       ]
     },
@@ -170,11 +170,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1874,
+        1878,
         2220
       ],
       "LINE": [
-        2131,
+        2132,
         2388
       ],
       "METHOD": [
@@ -310,11 +310,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1554,
+        1563,
         2043
       ],
       "LINE": [
-        1643,
+        1652,
         1911
       ],
       "METHOD": [
@@ -418,7 +418,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1112,
+        1122,
         1417
       ],
       "LINE": [
@@ -530,11 +530,11 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        352,
+        359,
         400
       ],
       "LINE": [
-        413,
+        419,
         435
       ],
       "METHOD": [
@@ -558,7 +558,7 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        611,
+        612,
         822
       ],
       "LINE": [
@@ -1680,21 +1680,21 @@
         16
       ],
       "LINE": [
-        27,
+        28,
         35
       ],
       "METHOD": [
-        2,
+        3,
         3
       ]
     },
     "com.actelion.research.chem.forcefield.mmff.Electrostatic": {
       "BRANCH": [
-        33,
+        34,
         36
       ],
       "LINE": [
-        46,
+        47,
         47
       ],
       "METHOD": [
@@ -1704,11 +1704,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94": {
       "BRANCH": [
-        53,
+        56,
         62
       ],
       "LINE": [
-        92,
+        93,
         93
       ],
       "METHOD": [
@@ -1718,11 +1718,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.MMFFExternalPositionConstraint": {
       "BRANCH": [
-        9,
+        10,
         10
       ],
       "LINE": [
-        34,
+        35,
         35
       ],
       "METHOD": [
@@ -1732,11 +1732,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.MMFFPositionConstraint": {
       "BRANCH": [
-        18,
+        21,
         22
       ],
       "LINE": [
-        46,
+        47,
         48
       ],
       "METHOD": [
@@ -1778,11 +1778,11 @@
         12
       ],
       "LINE": [
-        30,
+        31,
         38
       ],
       "METHOD": [
-        2,
+        3,
         3
       ]
     },
@@ -1792,11 +1792,11 @@
         38
       ],
       "LINE": [
-        36,
+        37,
         37
       ],
       "METHOD": [
-        4,
+        5,
         5
       ]
     },
@@ -1830,11 +1830,11 @@
     },
     "com.actelion.research.chem.forcefield.mmff.TorsionAngle": {
       "BRANCH": [
-        31,
+        32,
         34
       ],
       "LINE": [
-        79,
+        80,
         81
       ],
       "METHOD": [
@@ -1996,11 +1996,11 @@
         45
       ],
       "LINE": [
-        39,
+        40,
         40
       ],
       "METHOD": [
-        3,
+        4,
         4
       ]
     },
@@ -2010,11 +2010,11 @@
         911
       ],
       "LINE": [
-        639,
+        640,
         668
       ],
       "METHOD": [
-        10,
+        11,
         11
       ]
     },
@@ -2024,11 +2024,11 @@
         121
       ],
       "LINE": [
-        132,
+        133,
         134
       ],
       "METHOD": [
-        3,
+        4,
         4
       ]
     },
@@ -2038,11 +2038,11 @@
         40
       ],
       "LINE": [
-        36,
+        37,
         37
       ],
       "METHOD": [
-        2,
+        3,
         3
       ]
     },
