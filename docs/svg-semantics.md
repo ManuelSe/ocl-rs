@@ -31,6 +31,37 @@ Run `python3 scripts/project.py test-java` after registration.
   The SVG must show the expected label or a marker. Requesting markers
   for all features gives one per queried atom, including labelled cases.
 
+## Atom query masks
+
+For the carbon queries every expected matching index is specified from
+the SMILES traversal and checked by rigorous substructure search.
+Methane, ethene, hydrogen cyanide and allene distinguish zero, one and
+two pi electrons. Methane through neopentane cover zero through four
+non-hydrogen neighbours. Ethane and methane with one through four F
+substituents distinguish electronegative neighbours from total degree.
+Ethane, cyclopropane, bicyclo[1.1.0]butane and spiro[2.2]pentane give
+acyclic carbons and atoms with two, three or four incident ring bonds.
+For example, the bridgeheads at positions 0 and 2 of `C12CC1C2` have
+three ring bonds while atoms 1 and 3 have two. The central carbon of
+`C12(CC1)CC2` has four.
+
+| Constraint | Nontrivial masks | Short label | No label or default marker at pin |
+| --- | ---: | ---: | ---: |
+| Charge | 6 | 3 | 3 |
+| Hydrogen count | 14 | 9 | 5 |
+| Pi electrons | 6 | 4 | 2 |
+| Non-hydrogen neighbours | 30 | 11 | 19 |
+| Electronegative neighbours | 30 | 14 | 16 |
+| Ring bonds | 14 | 6 | 8 |
+| **Total** | **100** | **47** | **53** |
+
+Each family with k categories gives 2^k − 2 nontrivial masks. The
+unrestricted and empty match sets are excluded from that count. Label
+expectations use the compact forms already supported by OCL. The
+independent requirement is a visible indication for an active constraint
+without a short label. A marker conveys the presence of a restriction,
+without specifying the exact allowed counts.
+
 ## Observations and candidate changes
 
 | Draft | Observation at the pin | Correction under review |
@@ -42,7 +73,7 @@ Run `python3 scripts/project.py test-java` after registration.
 | svg-005 | A shifted rectangle translates all atoms but the viewBox starts at zero. The whole molecule can fall outside it. | Carry the origin into the SVG. Check all four sign combinations of the offsets. |
 | svg-006 | Direct transformation works on unlabelled carbons. With N, O or Cl, measuring the label dereferences a missing graphics context. | Measure with a font render context independent of view validation. |
 | depiction-002 | Opaque atom backgrounds cross the frame despite being configured before validation. | Include each visible radius in the bounds, accounting for the wider generic fade. Empty and transparent highlights leave the fit unchanged. |
-| depiction-003 | Three charge and five H masks have neither a short label nor the usual orange query marker. One example is `[O;!H1]`. | Share the short label checks with the marker logic and fall back to one marker if a constraint lacks a label. |
+| depiction-003 | Fifty-three masks across six families lack both a short label and the orange query marker. One example is `[O;!H1]`. | Share the short label checks with the marker logic and fall back to one marker if a constraint lacks a label. |
 
 The highlight test uses a 60 × 40 frame. For two equal radii of r bond
 lengths, two 0.1-unit margins and one horizontal bond, the fitted length
@@ -61,8 +92,9 @@ combined on 8b796f0e, 2026.12.2 (fca222ea) and snapshot 4a80692d.
 All 60 runs had the predicted pass and failure sets. Reverse application
 produced identical sources. All 72 standalone Java example runs matched.
 The focused JaCoCo 0.8.13 run covered 103/123 SVGDepictor lines and 22/24
-branches. The earlier depiction and raster panels plus this suite passed
-25/25 on each combined build and on the merged183 integration. The
+branches, and 780/1551 lines and 508/1086 branches in AbstractDepictor.
+The earlier depiction and raster panels plus this suite passed
+25/25 on each combined build and on the merged187 integration. The
 highlight contrast expectation for depiction-001 was selected by version.
 
 For svg-001 and svg-006 separately, first renders of 15 structures in
@@ -73,8 +105,17 @@ and 8,000 after svg-002. Four local SVG pairs were rendered through
 librsvg 2.58 for visual review of stroke thickness, clipping, highlights
 and the SMARTS marker. These previews are supplemental evidence.
 
+For depiction-003 a separate comparison used the 100 single-family
+masks plus 200 mixed masks generated with seed 206. On each of the
+three builds exactly 53 individual and 158 mixed inputs gained one
+marker. Removing that one SVG circle produced the original bytes in
+every changed case. With forced highlights all 300 outputs were
+byte-identical. The earlier charge and H proposal alone failed the
+additional carbon query checks. The SMARTS preview remained unchanged.
+
 The panel addresses repeated serialization of a single painting,
 positive integral viewport dimensions and explicit transforms. Repeated
 painting into a shared buffer, a null viewport and arbitrary viewBox
-sizes are outside scope. Other query families, including uncommon
-pi-electron, neighbour and ring masks, require separate matching checks.
+sizes are outside scope. The six families were checked on the selected
+targets through four non-hydrogen neighbours. Higher coordinations and
+the search semantics of arbitrary cross-family combinations remain open.

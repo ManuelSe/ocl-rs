@@ -397,6 +397,63 @@ class SvgSemanticsTest {
     }
   }
 
+  // Positions in each string follow the hand-written SMILES. A dash denotes a non-carbon atom.
+  private record Target(String smiles, String buckets) {}
+
+  private static void carbonMasks(int shift, int categories, Map<Integer, String> labels, Target... cases)
+      throws Exception {
+    var molecules = new SmilesParser();
+    int all = (1 << categories) - 1;
+    for (int allowed = 1; allowed < all; allowed++) {
+      long features = (long) (all ^ allowed) << shift;
+      var q = query(6, features);
+      var search = new SSSearcher();
+      search.setFragment(q);
+      for (var target : cases) {
+        var m = molecules.parseMolecule(target.smiles());
+        assertEquals(target.buckets().length(), m.getAllAtoms());
+        search.setMolecule(m);
+        int count = search.findFragmentInMolecule(SSSearcher.cCountModeRigorous, SSSearcher.cDefaultMatchMode);
+        var found = new HashSet<Integer>();
+        for (var match : search.getMatchList()) assertTrue(found.add(match[0]));
+        assertEquals(count, found.size());
+        for (int i = 0; i < m.getAllAtoms(); i++) {
+          char bucket = target.buckets().charAt(i);
+          assertEquals(bucket != '-', m.getAtomicNo(i) == 6);
+          boolean expected = bucket != '-' && (allowed & (1 << (bucket - '0'))) != 0;
+          assertEquals(expected, found.contains(i), target.smiles() + " atom " + i + " mask " + allowed);
+        }
+      }
+      String label = labels.get(allowed);
+      indicator(q, false, !PIN && label == null, label);
+      indicator(q, true, true, label);
+      assertEquals(features, q.getAtomQueryFeatures(0));
+    }
+  }
+
+  private static Map<Integer, String> neighbourLabels(boolean electronegative) {
+    // Keys are sets of allowed counts. For example 0b01110 permits one, two and three.
+    String p = electronegative ? "e" : "n";
+    var map = new HashMap<Integer, String>();
+    map.put(0b00010, p + "1");
+    map.put(0b00100, p + "2");
+    map.put(0b01000, p + "3");
+    map.put(0b00111, p + "<3");
+    map.put(0b01111, p + "<4");
+    map.put(0b11100, p + ">1");
+    map.put(0b11000, p + ">2");
+    map.put(0b10000, p + ">3");
+    map.put(0b00110, p + "1-2");
+    map.put(0b01110, p + "1-3");
+    map.put(0b01100, p + "2-3");
+    if (electronegative) {
+      map.put(0b00001, "e0");
+      map.put(0b00011, "e<2");
+      map.put(0b11110, "e>0");
+    }
+    return map;
+  }
+
   @Test
   void missingQueryMarks() throws Exception {
     String[] charge = {null, null, null, "c+", null, "c0", "c-"};
@@ -414,6 +471,20 @@ class SvgSemanticsTest {
       indicator(q, false, !PIN && hydrogen[mask] == null, hydrogen[mask]);
       indicator(q, true, true, hydrogen[mask]);
     }
+    carbonMasks(cAtomQFPiElectronShift, 3, Map.of(1, "pi0", 2, "pi1", 4, "pi2", 6, "pi>0"),
+        new Target("C", "0"), new Target("C=C", "11"), new Target("C#N", "2-"), new Target("C=C=C", "121"));
+    carbonMasks(cAtomQFNeighbourShift, 5, neighbourLabels(false),
+        new Target("C", "0"), new Target("CC", "11"), new Target("CCC", "121"),
+        new Target("CC(C)C", "1311"), new Target("CC(C)(C)C", "14111"));
+    carbonMasks(cAtomQFENeighbourShift, 5, neighbourLabels(true),
+        new Target("CC", "00"), new Target("CF", "1-"), new Target("FCF", "-2-"),
+        new Target("FC(F)F", "-3--"), new Target("FC(F)(F)F", "-4---"));
+    // Ring-bond categories 0, 1, 2 and 3 mean chain, two, three and four ring bonds.
+    carbonMasks(cAtomQFRingStateShift, 4,
+        Map.of(1, "!r", 2, "rb2", 4, "rb3", 8, "rb4", 3, "rb<3", 14, "r"),
+        new Target("CC", "00"), new Target("C1CC1", "111"),
+        new Target("C12CC1C2", "2121"), new Target("C12(CC1)CC2", "31111"));
+    indicator(query(6, cAtomQFNot0Neighbours | cAtomQFNot0PiElectrons), false, !PIN, "pi>0");
     var smarts = new SmilesParser(SmilesParser.SMARTS_MODE_IS_SMARTS).parseMolecule("[O;!H1]");
     assertEquals(cAtomQFNot1Hydrogen, smarts.getAtomQueryFeatures(0));
     indicator(smarts, false, !PIN, null);
