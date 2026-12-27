@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 549 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 564 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Pharmacophore trees](tree-descriptors.md) | 25 tests, 242 cap integrations and 576 ordered tree pairs | Stored descriptors and zero-score matches |
+| [Signed Gaussian volumes](volume-gaussians.md) | 6 tests and two orientation paths on 512 poses | Previous principal-axis fallback |
 | [Main-group stereo](main-group-stereo.md) | 168 borate identities, 24 ligand orders per set | Root lone-pair conventions |
 | [Explicit hydrogen CIP](explicit-hydrogen-cip.md) | 4,032 cases, 2,352 post-pin assignment problems | Regression after the pin |
 | [3D fragments](exit-geometry.md) | 180 reordered structures, exits and subset traversal | Empty exit sets and factorial growth |
@@ -216,11 +218,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 615 differences across
-549 focused regressions and sixty-six related methods. All 506 distinct paired
+time with proposed expectations. The pin produced 630 differences across
+564 focused regressions and sixty-six related methods. All 517 distinct paired
 controls passed.
 
-The 1839 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1870 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -242,7 +244,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 325 groups with at least one measured entry. In 111 groups every public
+The [component analysis](scope.md#dependency-group-review) found 328 groups with at least one measured entry. In 111 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -259,16 +261,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4507 of 13,582 public
-declarations, leaving 9,075 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4586 of 13,582 public
+declarations, leaving 8,996 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 280
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 282
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,212 were entered](../reports/reach.json)
-(50.8%), 4507 were explicitly called (43.9%) and 4413 were both entered and explicitly called. 94 targets without a measured entry
+Of 10,268 public methods and constructors, [5,286 were entered](../reports/reach.json)
+(51.5%), 4586 were explicitly called (44.7%) and 4492 were both entered and explicitly called. 94 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -287,10 +289,11 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1526 / 1661 | 815 / 900 |
-| MatrixFunctions | 557 / 564 | 281 / 288 |
+| MatrixFunctions | 557 / 564 | 282 / 288 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -401,9 +404,14 @@ is made from internal execution.
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
 | SubGraphIndices | 149 / 149 | 82 / 82 |
+| DescriptorHandlerPTree | 54 / 54 | 23 / 24 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
-| IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
+| IonizableGroupDetector2D | 110 / 112 | 92 / 108 |
+| PharmacophoreNode | 178 / 178 | 54 / 54 |
+| PharmacophoreTree | 188 / 229 | 85 / 114 |
+| PharmacophoreTreeGenerator | 160 / 180 | 74 / 88 |
+| TreeMatcher | 255 / 263 | 91 / 102 |
 | DockingEngine | 280 / 368 | 94 / 138 |
 | DockingEngine$DockingResult | 58 / 61 | 10 / 18 |
 | DockingUtils | 76 / 96 | 22 / 38 |
@@ -502,9 +510,10 @@ is made from internal execution.
 | DescriptorHandlerShape | 92 / 153 | 21 / 36 |
 | DescriptorHandlerShapeOneConf | 6 / 11 | 0 / 0 |
 | EvaluableOverlap | 152 / 196 | 38 / 50 |
-| Gaussian3D | 52 / 63 | 2 / 2 |
+| Gaussian3D | 56 / 63 | 2 / 2 |
 | PheSAAlignment | 121 / 176 | 35 / 47 |
 | ShapeVolume | 303 / 316 | 79 / 84 |
+| VolumeGaussian | 62 / 62 | 0 / 0 |
 | IonizableGroupDetector | 114 / 152 | 93 / 144 |
 | AcceptorPoint | 100 / 204 | 20 / 30 |
 | AliphaticPoint | 59 / 65 | 12 / 12 |

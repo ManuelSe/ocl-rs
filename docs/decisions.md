@@ -1121,3 +1121,14 @@ CIP labels even when parity and canonical identity survive.
 Use point identity to track visibility and custom weights across sorting.
 Record the compatibility cost of changing a mutable getter to a snapshot.
 Exercise equivalent 3D exit assignments independently of graph traversal.
+
+### 2026-12-27 · Tree descriptor compatibility and shape coordinates
+
+Keep spherical cap correction separate from tree traversal and matching.
+The correction changes 26 of 28 sampled PTree encodings. Propose a PTree
+version change and a rebuild of stored descriptors. The 28 PharmGraph
+identities were unchanged. A wider production survey remains open.
+
+Test shifts relative to atom references in both principal-axis paths.
+Preserve custom sphere heights and verify independent copies. Record
+the previously observed orientation fallback separately from offset loss.

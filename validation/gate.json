@@ -552,7 +552,22 @@
     "hidden-002",
     "hidden-003",
     "hidden-004",
-    "hidden-005"
+    "hidden-005",
+    "volumegaussian-001",
+    "volumegaussian-002",
+    "volumegaussian-003",
+    "volumegaussian-004",
+    "ptree-001",
+    "ptree-002",
+    "ptree-003",
+    "ptree-004",
+    "ptree-005",
+    "ptree-006",
+    "ptree-007",
+    "ptree-008",
+    "ptree-009",
+    "ptree-010",
+    "ptree-011"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

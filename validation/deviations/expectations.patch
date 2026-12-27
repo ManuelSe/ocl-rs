@@ -3085,3 +3085,25 @@
 
      private static byte[] hist(int bin, int count) {
          byte[] h = new byte[80];
+--- a/VolumeGaussianTest.java
++++ b/VolumeGaussianTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VolumeGaussianTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] ROLES = {VolumeGaussian.INCLUSION, VolumeGaussian.EXCLUSION};
+   private static final double[][] TURN = {{0, 1, 0}, {-1, 0, 0}, {0, 0, 1}};
+   private static final double ALPHA = 2.41798793102 / Math.pow(1.77f, 2);
+--- a/TreeDescriptorTest.java
++++ b/TreeDescriptorTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class TreeDescriptorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final DescriptorHandlerPTree handler = new DescriptorHandlerPTree();
+
+   private static StereoMolecule mol(String s) throws Exception {

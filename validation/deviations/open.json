@@ -5508,5 +5508,155 @@
     "evidence": "docs/hidden-points.md",
     "observed": "A weight of 2 is reset to 1 when a deep copy of the visible points is requested, even with no hidden points.",
     "expected": "The assigned weights should be retained by the copied points."
+  },
+  {
+    "id": "volumegaussian-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VolumeGaussianTest.coordinateUpdates",
+    "control": "VolumeGaussianTest.signedMomentsAndOverlap",
+    "evidence": "docs/volume-gaussians.md",
+    "observed": "A sphere initially anchored at x = 1 with a shift of 2 is placed at x = 4 when the atom is moved to 4. Its reference stays at 1.",
+    "expected": "The new reference should be 4 and the sphere should be centred at 6."
+  },
+  {
+    "id": "volumegaussian-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VolumeGaussianTest.settersAndCoordinateDecoding",
+    "control": "VolumeGaussianTest.fullEncoding",
+    "evidence": "docs/volume-gaussians.md",
+    "observed": "The previous centre is retained when the reference and shift are replaced. Coordinate-only decoding therefore uses the template centre.",
+    "expected": "The centre should always be the sum of the new reference and shift after either setter."
+  },
+  {
+    "id": "volumegaussian-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VolumeGaussianTest.independentCopies",
+    "control": "VolumeGaussianTest.signedMomentsAndOverlap",
+    "evidence": "docs/volume-gaussians.md",
+    "observed": "Translating a copy moves the original sphere. The copy also loses a height previously set to 4.5.",
+    "expected": "The original sphere should stay at x = 3 and the copy should retain the selected height."
+  },
+  {
+    "id": "volumegaussian-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VolumeGaussianTest.rigidTransform",
+    "control": "VolumeGaussianTest.signedMomentsAndOverlap",
+    "evidence": "docs/volume-gaussians.md",
+    "observed": "After translation the centre is at x = 6. Adding a zero shift sends it back to x = 3.",
+    "expected": "Translations should move the reference while leaving the offset unchanged. Rotations should turn both the reference and the offset."
+  },
+  {
+    "id": "ptree-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.bondedVolumes",
+    "control": "TreeDescriptorTest.isolatedVolume",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "The carbon and oxygen volumes in methanol are 17.30360 and 9.87587 cubic angstroms.",
+    "expected": "Integration up to the common plane gives 20.52440 and 9.76345 with the same radii and bond length."
+  },
+  {
+    "id": "ptree-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.smallTrees",
+    "control": "TreeDescriptorTest.directAndMatched",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "Ethane compared with itself throws IndexOutOfBoundsException.",
+    "expected": "Matching a two-node descriptor against itself should return one."
+  },
+  {
+    "id": "ptree-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.repeatedMatch",
+    "control": "TreeDescriptorTest.directAndMatched",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "Successive matches of ethanol with itself report sizes 3, 5 and 7. An earlier returned match can be modified by a later search.",
+    "expected": "Repeated calculations for unchanged inputs should have the same size and leave earlier results intact."
+  },
+  {
+    "id": "ptree-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.subtreeSize",
+    "control": "TreeDescriptorTest.cutControl",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "A three-node tree can split into pieces reported as size one and size three.",
+    "expected": "The sizes of the two disjoint parts should sum to the size of the tree."
+  },
+  {
+    "id": "ptree-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.paths",
+    "control": "TreeDescriptorTest.blockedPaths",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "Even two connected nodes produce a stack overflow. The bounded test stops on the first repeated path.",
+    "expected": "Each reachable node should contribute its own path from the head, respecting any blocked edges and supplied prefix."
+  },
+  {
+    "id": "ptree-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.featureRefresh",
+    "control": "TreeDescriptorTest.featureControl",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "Recalculating after changing ethanol into propane leaves the former oxygen classified as a donor and acceptor.",
+    "expected": "The updated carbon should agree with a fresh calculation on propane."
+  },
+  {
+    "id": "ptree-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.failureCodec",
+    "control": "TreeDescriptorTest.descriptor",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "A decoded failure marker causes an invalid string index when encoded. Null byte arrays are treated differently from null strings.",
+    "expected": "The existing failure marker should survive both codec directions and null byte arrays should decode like null strings."
+  },
+  {
+    "id": "ptree-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.emptyInput",
+    "control": "TreeDescriptorTest.limit",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "Generating a tree from an empty molecule reads the first element of a zero-length array.",
+    "expected": "An empty tree can be handled by the standard calculationFailed check."
+  },
+  {
+    "id": "ptree-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.flags",
+    "control": "TreeDescriptorTest.legacyCodec",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "An aromatic ring node loses both explicit flags in the node and tree codecs.",
+    "expected": "The two independently supplied flags should survive a round trip."
+  },
+  {
+    "id": "ptree-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.volumeAccess",
+    "control": "TreeDescriptorTest.nodeLifecycle",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "getVolumes returns the list of weights even after setVolumes is called.",
+    "expected": "The stored per-atom volumes and their weights should be separately accessible."
+  },
+  {
+    "id": "ptree-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDescriptorTest.zeroScore",
+    "control": "TreeDescriptorTest.directAndMatched",
+    "evidence": "docs/tree-descriptors.md",
+    "observed": "When every candidate has score zero, the chosen match is empty and the normalized result is NaN.",
+    "expected": "An available finite zero score should be retained with the sizes of the matched trees."
   }
 ]

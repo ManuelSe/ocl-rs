@@ -58,7 +58,7 @@
     },
     "com.actelion.research.calc.MatrixFunctions": {
       "BRANCH": [
-        281,
+        282,
         288
       ],
       "LINE": [
@@ -1594,6 +1594,20 @@
         23
       ]
     },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.DescriptorHandlerPTree": {
+      "BRANCH": [
+        23,
+        24
+      ],
+      "LINE": [
+        54,
+        54
+      ],
+      "METHOD": [
+        13,
+        13
+      ]
+    },
     "com.actelion.research.chem.descriptor.pharmacophoretree.FeatureCalculator": {
       "BRANCH": [
         30,
@@ -1624,7 +1638,7 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.IonizableGroupDetector2D": {
       "BRANCH": [
-        91,
+        92,
         108
       ],
       "LINE": [
@@ -1634,6 +1648,62 @@
       "METHOD": [
         6,
         6
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreNode": {
+      "BRANCH": [
+        54,
+        54
+      ],
+      "LINE": [
+        178,
+        178
+      ],
+      "METHOD": [
+        35,
+        35
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTree": {
+      "BRANCH": [
+        85,
+        114
+      ],
+      "LINE": [
+        188,
+        229
+      ],
+      "METHOD": [
+        22,
+        23
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTreeGenerator": {
+      "BRANCH": [
+        74,
+        88
+      ],
+      "LINE": [
+        160,
+        180
+      ],
+      "METHOD": [
+        14,
+        14
+      ]
+    },
+    "com.actelion.research.chem.descriptor.pharmacophoretree.TreeMatcher": {
+      "BRANCH": [
+        91,
+        102
+      ],
+      "LINE": [
+        255,
+        263
+      ],
+      "METHOD": [
+        17,
+        19
       ]
     },
     "com.actelion.research.chem.docking.DockingEngine": {
@@ -2974,11 +3044,11 @@
         2
       ],
       "LINE": [
-        52,
+        56,
         63
       ],
       "METHOD": [
-        18,
+        20,
         22
       ]
     },
@@ -3008,6 +3078,16 @@
       "METHOD": [
         35,
         37
+      ]
+    },
+    "com.actelion.research.chem.phesa.VolumeGaussian": {
+      "LINE": [
+        62,
+        62
+      ],
+      "METHOD": [
+        18,
+        18
       ]
     },
     "com.actelion.research.chem.phesa.pharmacophore.IonizableGroupDetector": {

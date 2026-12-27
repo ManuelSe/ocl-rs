@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [549 characterizations](../validation/deviations/open.json) remain
+All [564 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -563,6 +563,21 @@ be reviewed when its result changes.
 | hidden-003 | When a hidden point and a visible point are exchanged, the old index remains hidden. This can also happen when the nodes are sorted. The original point should still be hidden after the swap. | [Controls](hidden-points.md) · local review |
 | hidden-004 | A node is returned for visible index 1 even though only one point is visible. Hiding a nonexistent point also reduces the visible count. Indices outside the corresponding range should be rejected. | [Controls](hidden-points.md) · local review |
 | hidden-005 | A weight of 2 is reset to 1 when a deep copy of the visible points is requested, even with no hidden points. The assigned weights should be retained by the copied points. | [Controls](hidden-points.md) · local review |
+| volumegaussian-001 | A sphere initially anchored at x = 1 with a shift of 2 is placed at x = 4 when the atom is moved to 4. Its reference stays at 1. The new reference should be 4 and the sphere should be centred at 6. | [Controls](volume-gaussians.md) · local review |
+| volumegaussian-002 | The previous centre is retained when the reference and shift are replaced. Coordinate-only decoding therefore uses the template centre. The centre should always be the sum of the new reference and shift after either setter. | [Controls](volume-gaussians.md) · local review |
+| volumegaussian-003 | Translating a copy moves the original sphere. The copy also loses a height previously set to 4.5. The original sphere should stay at x = 3 and the copy should retain the selected height. | [Controls](volume-gaussians.md) · local review |
+| volumegaussian-004 | After translation the centre is at x = 6. Adding a zero shift sends it back to x = 3. Translations should move the reference while leaving the offset unchanged. Rotations should turn both the reference and the offset. | [Controls](volume-gaussians.md) · local review |
+| ptree-001 | The carbon and oxygen volumes in methanol are 17.30360 and 9.87587 cubic angstroms. Integration up to the common plane gives 20.52440 and 9.76345 with the same radii and bond length. | [Controls](tree-descriptors.md) · local review |
+| ptree-002 | Ethane compared with itself throws IndexOutOfBoundsException. Matching a two-node descriptor against itself should return one. | [Controls](tree-descriptors.md) · local review |
+| ptree-003 | Successive matches of ethanol with itself report sizes 3, 5 and 7. An earlier returned match can be modified by a later search. Repeated calculations for unchanged inputs should have the same size and leave earlier results intact. | [Controls](tree-descriptors.md) · local review |
+| ptree-004 | A three-node tree can split into pieces reported as size one and size three. The sizes of the two disjoint parts should sum to the size of the tree. | [Controls](tree-descriptors.md) · local review |
+| ptree-005 | Even two connected nodes produce a stack overflow. The bounded test stops on the first repeated path. Each reachable node should contribute its own path from the head, respecting any blocked edges and supplied prefix. | [Controls](tree-descriptors.md) · local review |
+| ptree-006 | Recalculating after changing ethanol into propane leaves the former oxygen classified as a donor and acceptor. The updated carbon should agree with a fresh calculation on propane. | [Controls](tree-descriptors.md) · local review |
+| ptree-007 | A decoded failure marker causes an invalid string index when encoded. Null byte arrays are treated differently from null strings. The existing failure marker should survive both codec directions and null byte arrays should decode like null strings. | [Controls](tree-descriptors.md) · local review |
+| ptree-008 | Generating a tree from an empty molecule reads the first element of a zero-length array. An empty tree can be handled by the standard calculationFailed check. | [Controls](tree-descriptors.md) · local review |
+| ptree-009 | An aromatic ring node loses both explicit flags in the node and tree codecs. The two independently supplied flags should survive a round trip. | [Controls](tree-descriptors.md) · local review |
+| ptree-010 | getVolumes returns the list of weights even after setVolumes is called. The stored per-atom volumes and their weights should be separately accessible. | [Controls](tree-descriptors.md) · local review |
+| ptree-011 | When every candidate has score zero, the chosen match is empty and the normalized result is NaN. An available finite zero score should be retained with the sizes of the matched trees. | [Controls](tree-descriptors.md) · local review |
 
 ## Documentation only
 

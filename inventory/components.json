@@ -338,11 +338,13 @@
       "TransformAuditTest",
       "TransformationTest",
       "TraversalAuditTest",
+      "TreeDescriptorTest",
       "TreeWalkTest",
       "UnbondedLengthTest",
       "VectorGeometryAuditTest",
       "VectorSimilarityAuditTest",
       "VisualCodecTest",
+      "VolumeGaussianTest",
       "WMFExportTest"
     ],
     "expected": [
