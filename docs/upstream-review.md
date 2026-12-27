@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [348 characterizations](../validation/deviations/open.json) remain
+All [356 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -361,6 +361,14 @@ be reviewed when its result changes.
 | reactor-006 | Atoms on a detached fragment keep positive reactant map numbers after the fragment has been removed from the products. Every positive reactant map should have a product counterpart. Atoms with no counterpart should have map number zero. | [Controls](reactor.md) · local review |
 | racemate-001 | After a warm request the absolute ID and chiral flag survive. After forcing two conversions every previously grouped center may invert independently. The two enantiomers are meant to be present together. Applying that operation twice should leave the same pair. | [Controls](racemate-state.md) · local review |
 | reaction-015 | Valid mappings on fresh molecules, copied reactions and generated mapped reactions can be missed. An extra unpaired atom can also go unnoticed after an edit. The same answer should be obtained before and after preparing neighbour arrays. | [Controls](mapping-readiness.md) · local review |
+| subgraph-001 | The middle of three carbon groups is treated as an endpoint. Its weight is mandatory. The centre links two different groups and should have normal weight. | [Controls](subgraphs.md) · local review |
+| subgraph-002 | The array [1,1,3] is accepted for a fragment containing atoms 1,2,3. A missing atom should prevent a match. Permutations should still match. | [Controls](subgraphs.md) · local review |
+| subgraph-003 | A newly constructed equal fragment can be missing from a HashSet lookup. Equal fragments must have equal hashes regardless of insertion order. | [Controls](subgraphs.md) · local review |
+| conformergen-005 | When 90° is requested from trans butane, the stored value is 90° but the geometry measures −89°. The Cartesian geometry and recorded torsion should both give 90°. | [Controls](fragment-geometry.md) · local review |
+| rigidfragment-004 | An atom bearing D and T can be inverted. Both the signed volume and the 3D IDCode disagree with the input in 108 of 432 checks per build. The same requested configuration should be retained with or without a cache. | [Controls](fragment-geometry.md) · local review |
+| disthist-001 | With 49 observations at bin 2, one at 4 and 49 at 10 the median bin is reported as 2 and the range median as 6. Observation 50 is in bin 4. Both results should be 4. | [Controls](distance-bins.md) · local review |
+| disthist-002 | Weights 0.25 and 0.75 give two negative bytes. Scaling integer counts past the int range also changes the proportions. Proportions of one to three should give 25 and 75. | [Controls](distance-bins.md) · local review |
+| disthist-003 | Both selectors throw ArrayIndexOutOfBoundsException for a single eligible pair in bin zero. The only eligible pair should be returned with the original histogram. | [Controls](distance-bins.md) · local review |
 
 ## Documentation only
 
@@ -984,3 +992,12 @@ portable checks passed. JAR SHA-256
 Examples were checked against the pin, release, snapshot, isolated
 patches and this combined build. See [relative groups](racemate-state.md)
 and [participant edits](mapping-readiness.md).
+
+### Descriptor fragments, distances and isotope geometry
+
+Eight additional isolated proposals were checked against the three
+unchanged builds and the cumulative snapshot. All 1,233 portable tests
+passed together. JAR SHA-256
+`5691a5e19efea5e34e246adae7549b9eb26fb028bc5abb0a4f098adb3ba52459`.
+See [linker decisions](subgraphs.md), [distance calculations](distance-bins.md)
+and the [isotope and torsion controls](fragment-geometry.md).

@@ -910,3 +910,16 @@ Check the partition of stereoisomers before and after repeating a
 racemate request. Preserving the number of classes alone can miss
 changed membership. Keep a separate failure for relative groups in
 addition to the stale-helper regression.
+
+### Descriptor graphs, distance weights and isotope handling
+
+Define neighbouring groups by reachability without traversing another
+group. Use transitive closure independently of the upstream queue.
+For distance medians, retain each API's even-sample convention. Exercise
+the unique middle observation separately when the total is odd.
+
+An initial hydrogen placeholder change still gave the wrong handedness
+for some mixtures of plain and mass-one hydrogen. Skip caching when a
+hydrogen isotope is present and preserve the original masses in the
+revised proposal. Keep the ordinary key format. Review the throughput
+cost for labelled compounds before adoption.

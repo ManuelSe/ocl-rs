@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 348 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 356 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Fragment membership](subgraphs.md) | 81,920 graph checks and 256 subset pairs | Linker weights, duplicate indices and hashing |
+| [Fragment geometry](fragment-geometry.md) | 432 isotope cases per build and measured angles | Labeled fragments would bypass caching |
+| [Distance bins](distance-bins.md) | 80 bins, 125 odd samples and both pair selectors | Odd medians, fractional weights and bin zero |
 | [Racemate state](racemate-state.md) | Four-site assignments and repeated requests | Group limits and bond stereo |
 | [Mapping readiness](mapping-readiness.md) | Five tests including fresh copies and edits | reaction-015, helper side effects |
 | [Generic reactions](reactor.md) | 17 tests including independent product graphs | Five behavior changes and a constructor documentation correction |
@@ -163,11 +166,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 366 differences across
-348 focused regressions and eighteen related methods. All 332 distinct paired
+time with proposed expectations. The pin produced 374 differences across
+356 focused regressions and eighteen related methods. All 340 distinct paired
 controls passed.
 
-The 1211 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1234 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -189,7 +192,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 264 groups with at least one measured entry. In 88 groups every public
+The [component analysis](scope.md#dependency-group-review) found 275 groups with at least one measured entry. In 92 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 22 groups.
@@ -206,16 +209,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2915 of 13,582 public
-declarations, leaving 10,667 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2978 of 13,582 public
+declarations, leaving 10,604 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 226
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 233
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [3,581 were entered](../reports/reach.json)
-(34.9%), 2915 were explicitly called (28.4%) and 2857 were both entered and explicitly called. 58 targets without a measured entry
+Of 10,268 public methods and constructors, [3,665 were entered](../reports/reach.json)
+(35.7%), 2978 were explicitly called (29.0%) and 2920 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -223,7 +226,7 @@ is made from internal execution.
 |---|---:|---:|
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 152 / 1661 | 77 / 900 |
+| Matrix | 159 / 1661 | 78 / 900 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -232,9 +235,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 158 / 232 | 126 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2123 / 2388 | 1856 / 2220 |
+| Canonizer | 2123 / 2388 | 1857 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 248 / 338 | 202 / 306 |
+| CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor2D | 54 / 67 | 17 / 26 |
@@ -289,12 +292,12 @@ is made from internal execution.
 | ConformerSet | 62 / 89 | 33 / 48 |
 | HydrogenAssembler | 235 / 255 | 166 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| TorsionDB | 242 / 271 | 190 / 227 |
+| TorsionDB | 260 / 271 | 206 / 227 |
 | TorsionDescriptor | 35 / 38 | 21 / 26 |
 | TorsionDescriptorHelper | 157 / 192 | 103 / 152 |
-| TorsionDetail | 204 / 242 | 165 / 236 |
-| TorsionPrediction | 239 / 239 | 109 / 156 |
-| TorsionRelevanceHelper | 24 / 26 | 18 / 20 |
+| TorsionDetail | 217 / 242 | 178 / 236 |
+| TorsionPrediction | 239 / 239 | 116 / 156 |
+| TorsionRelevanceHelper | 25 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |
 | StatisticalTorsionTerm | 130 / 131 | 36 / 38 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
@@ -303,14 +306,21 @@ is made from internal execution.
 | DescriptorHandlerLongCFP | 46 / 53 | 26 / 34 |
 | DescriptorHandlerLongFFP512 | 17 / 18 | 15 / 20 |
 | DescriptorHandlerSkeletonSpheres | 66 / 75 | 37 / 54 |
+| DescriptorWeightsHelper | 30 / 36 | 18 / 18 |
 | SimilarityCalculatorDoubleArray | 4 / 6 | 2 / 4 |
 | ClusterNode | 39 / 39 | 10 / 10 |
 | DistHist | 121 / 128 | 45 / 54 |
+| DistHistHelper | 91 / 92 | 40 / 50 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
+| MolDistHist | 56 / 257 | 10 / 100 |
+| MolDistHistHelper | 38 / 155 | 16 / 86 |
 | MolDistHistViz | 96 / 643 | 39 / 352 |
-| PPNode | 125 / 254 | 37 / 98 |
+| PPNode | 129 / 254 | 37 / 98 |
 | PPNodeViz | 11 / 104 | 0 / 12 |
 | StructureCalculator | 47 / 695 | 52 / 660 |
+| ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
+| MultCoordFragIndex | 33 / 33 | 8 / 8 |
+| SubGraphIndices | 145 / 149 | 80 / 82 |
 | FeatureCalculator | 45 / 45 | 30 / 30 |
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 91 / 108 |
@@ -366,7 +376,7 @@ is made from internal execution.
 | BitSetTree$Node | 107 / 109 | 56 / 62 |
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
-| InteractionAtomTypeCalculator | 70 / 175 | 58 / 196 |
+| InteractionAtomTypeCalculator | 84 / 175 | 64 / 196 |
 | WaterInteractionHelper | 10 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
 | CompoundFileHelper | 39 / 364 | 48 / 297 |
@@ -471,12 +481,13 @@ is made from internal execution.
 | DoubleArray | 134 / 137 | 50 / 52 |
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 133 / 754 | 41 / 257 |
-| ConformerGenerator | 388 / 441 | 246 / 297 |
+| BaseConformer | 222 / 244 | 132 / 162 |
+| ConformerGenerator | 419 / 441 | 264 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
 | RigidFragment | 33 / 34 | 7 / 8 |
 | RigidFragmentCache | 189 / 213 | 76 / 98 |
-| RigidFragmentProvider | 184 / 194 | 119 / 126 |
-| RotatableBond | 138 / 206 | 80 / 148 |
+| RigidFragmentProvider | 184 / 194 | 120 / 126 |
+| RotatableBond | 138 / 206 | 81 / 148 |
 | TorsionSet | 52 / 52 | 21 / 24 |
 | TorsionSetEliminationRule | 19 / 19 | 12 / 12 |
 | TorsionSetEncoder | 87 / 87 | 40 / 40 |

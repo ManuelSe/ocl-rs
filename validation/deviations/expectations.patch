@@ -2454,3 +2454,36 @@
 
    private static StereoMolecule carbon(int label) {
      var m = new StereoMolecule();
+--- a/SubgraphTest.java
++++ b/SubgraphTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SubgraphTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static SubGraphIndices fragment(int... atoms) {
+     return new SubGraphIndices(atoms);
+--- a/FragmentGeometryTest.java
++++ b/FragmentGeometryTest.java
+@@ -8,7 +8,7 @@
+
+ class FragmentGeometryTest {
+   // conformergen-005
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ConformerGenerator generator(String s, RigidFragmentCache cache) {
+     var m = new SmilesParser().parseMolecule(s);
+--- a/DistanceBinsTest.java
++++ b/DistanceBinsTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DistanceBinsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static MolDistHist pair(byte[] h) {
+     MolDistHist m = new MolDistHist(2);
