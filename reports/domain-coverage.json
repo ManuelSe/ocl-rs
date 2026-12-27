@@ -58,7 +58,7 @@
     },
     "com.actelion.research.calc.MatrixFunctions": {
       "BRANCH": [
-        282,
+        281,
         288
       ],
       "LINE": [
@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1921,
+        1926,
         2220
       ],
       "LINE": [
-        2170,
+        2173,
         2388
       ],
       "METHOD": [
@@ -394,11 +394,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1587,
+        1609,
         2043
       ],
       "LINE": [
-        1673,
+        1682,
         1911
       ],
       "METHOD": [
@@ -446,11 +446,11 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        342,
+        353,
         598
       ],
       "LINE": [
-        373,
+        377,
         577
       ],
       "METHOD": [
@@ -502,11 +502,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1125,
+        1126,
         1417
       ],
       "LINE": [
-        1493,
+        1495,
         1667
       ],
       "METHOD": [
@@ -558,7 +558,7 @@
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        183,
+        185,
         291
       ],
       "LINE": [
@@ -1082,11 +1082,11 @@
     },
     "com.actelion.research.chem.conf.HydrogenAssembler": {
       "BRANCH": [
-        166,
+        167,
         202
       ],
       "LINE": [
-        235,
+        236,
         255
       ],
       "METHOD": [
@@ -1110,7 +1110,7 @@
     },
     "com.actelion.research.chem.conf.TorsionDB": {
       "BRANCH": [
-        206,
+        207,
         227
       ],
       "LINE": [
@@ -1138,11 +1138,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDescriptorHelper": {
       "BRANCH": [
-        115,
+        119,
         152
       ],
       "LINE": [
-        169,
+        171,
         192
       ],
       "METHOD": [
@@ -1446,25 +1446,25 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistHelper": {
       "BRANCH": [
-        16,
+        82,
         86
       ],
       "LINE": [
-        38,
+        154,
         155
       ],
       "METHOD": [
-        2,
+        15,
         16
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHistViz": {
       "BRANCH": [
-        293,
+        294,
         352
       ],
       "LINE": [
-        583,
+        584,
         643
       ],
       "METHOD": [
@@ -1484,6 +1484,20 @@
       "METHOD": [
         4,
         4
+      ]
+    },
+    "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHiddenPPPoints": {
+      "BRANCH": [
+        22,
+        22
+      ],
+      "LINE": [
+        80,
+        80
+      ],
+      "METHOD": [
+        22,
+        22
       ]
     },
     "com.actelion.research.chem.descriptor.flexophore.PPNode": {
@@ -3766,6 +3780,48 @@
       "METHOD": [
         9,
         9
+      ]
+    },
+    "com.actelion.research.chem.shredder.Fragment3D": {
+      "BRANCH": [
+        8,
+        8
+      ],
+      "LINE": [
+        15,
+        15
+      ],
+      "METHOD": [
+        7,
+        7
+      ]
+    },
+    "com.actelion.research.chem.shredder.FragmentGeometry3D": {
+      "BRANCH": [
+        75,
+        77
+      ],
+      "LINE": [
+        149,
+        149
+      ],
+      "METHOD": [
+        22,
+        22
+      ]
+    },
+    "com.actelion.research.chem.shredder.Fragmenter3D": {
+      "BRANCH": [
+        48,
+        48
+      ],
+      "LINE": [
+        93,
+        93
+      ],
+      "METHOD": [
+        4,
+        4
       ]
     },
     "com.actelion.research.gui.FileHelper": {

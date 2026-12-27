@@ -282,3 +282,9 @@ fails the check.
 | EvaluableFlexibleOverlap | Reverse torsion derivative | Unit bond rotation |
 | IntArray | Subtract every entry | Independent list sum |
 | RFKnowledgeBase | Double the floor | Zero-density grid |
+| MappingScorer | Double the bond-order change penalty | Oxidation costs one |
+| ScaffoldHelper | Exclude exocyclic double bonds | Carbonyl oxygen in the scaffold |
+| SubStructSearchExhaustiveTreeWalker | Reduce capacity by one | 64 independent carbon matches |
+| OutOfPlane | Halve the energy | Analytic angular energy |
+| MatrixFunctions | Reverse the centered product sign | Covariance equals one |
+| MatrixFunctions | Replace the first tied maximum with the last | Index from signed rational scores |

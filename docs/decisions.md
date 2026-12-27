@@ -1109,3 +1109,15 @@ Treat paired missing values as equal in column comparisons. Preserve
 the ranked score for nonpositive maxima and the existing sentinel for
 empty input. Distinguish parsing a rectangular table from silently
 discarding or inserting numeric fields.
+
+### 2026-12-27 · Explicit hydrogen and grouped post-pin regressions
+
+Keep each observed failure site bound to the corresponding unchanged
+revision. A single post-pin finding can affect several independent tests.
+Require every recorded failure, reject accidental passes and keep the
+ordinary candidate path strict. The explicit H isotope regression affects
+CIP labels even when parity and canonical identity survive.
+
+Use point identity to track visibility and custom weights across sorting.
+Record the compatibility cost of changing a mutable getter to a snapshot.
+Exercise equivalent 3D exit assignments independently of graph traversal.

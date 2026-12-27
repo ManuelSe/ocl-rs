@@ -546,6 +546,42 @@
       "mutated": "053191f3afc01a258082e7ae32e5c30de9dea554466adaffb225d8aa761b87d8",
       "owner": "org.openmolecules.chem.interaction.rf.RFKnowledgeBase",
       "test": "RfDensityGridTest.unsignedBytesAndFloor"
+    },
+    {
+      "assertion": "assertEquals(-1f,g.getScore());",
+      "mutated": "e8fc40626531d39b1985c1ed4ca2a75383f9a5d299883e836ac50a1ab7c5ba8e",
+      "owner": "reaction/mapping/MappingScorer",
+      "test": "ReactionMappingTest.oxidation"
+    },
+    {
+      "assertion": "assertArrayEquals(new boolean[]{false,true,true,true,true,true},findMurckoScaffold(a));",
+      "mutated": "06c2cba622240a717ee8553b7976a7bf02f33dd81ee8b0e82780e95a352701b6",
+      "owner": "ScaffoldHelper",
+      "test": "ScaffoldSelectionTest.ringAndCarbonyl"
+    },
+    {
+      "assertion": "assertEquals(expected, search(w, path(\"C\").build(true), target));",
+      "mutated": "d87b909b899565a05ffffedd5153435963aad50370622aa4b3a84059a200a02f",
+      "owner": "mcs/SubStructSearchExhaustiveTreeWalker",
+      "test": "TreeWalkTest.capacity"
+    },
+    {
+      "assertion": "assertEquals(.5 * 143.9325 * k * x * x, term.getEnergy(p), 4e-15, label);",
+      "mutated": "85433828bc727e1812c839a14a03078fbc9c74f32f48c3adf664f0f4cf4d9ac3",
+      "owner": "forcefield/mmff/OutOfPlane",
+      "test": "MmffStaticPlaneTest.phenylSubstitutedCarbon"
+    },
+    {
+      "assertion": "assertEquals(1,getCovarianceCentered(m(r(-1,0,1)),m(r(-2,2,0))));",
+      "mutated": "d52ce15ac961e47832740c8e00269359e0a9e38f8075b69039cf4ce28cef215a",
+      "owner": "com.actelion.research.calc.MatrixFunctions",
+      "test": "MatrixFunctionsTest.statistics"
+    },
+    {
+      "assertion": "assertEquals(absent ? -1 : first>=second ? 0 : 1,result.getInt());",
+      "mutated": "7b2b9d70ad5251e306c6e2e0c133e7547bffa6ead91890ade12d2f2ff295e581",
+      "owner": "com.actelion.research.calc.MatrixFunctions",
+      "test": "MatrixFunctionsTest.signedRows"
     }
   ]
 }

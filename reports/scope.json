@@ -405,6 +405,12 @@
         "signatures": 4
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHiddenPPPoints",
+        "dependencies": 95,
+        "dependenciesMissingOverlap": 76,
+        "signatures": 20
+      },
+      {
         "component": "com.actelion.research.util.datamodel.ByteVec",
         "dependencies": 6,
         "dependenciesMissingOverlap": 4,
@@ -615,6 +621,12 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.shredder.Fragment3D",
+        "dependencies": 18,
+        "dependenciesMissingOverlap": 9,
+        "signatures": 7
+      },
+      {
         "component": "com.actelion.research.util.LittleEndianDataOutputStream",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -658,8 +670,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 276,
-    "withEntries": 321,
+    "withCalls": 280,
+    "withEntries": 325,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -677,12 +689,12 @@
   "groups": {
     "coordinates": {
       "both": 495,
-      "branch": 4619,
+      "branch": 4625,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 600,
       "explicit": 502,
-      "line": 8071,
+      "line": 8074,
       "lineTotal": 9525,
       "public": 657
     },
@@ -709,35 +721,35 @@
       "public": 243
     },
     "formats": {
-      "both": 358,
-      "branch": 3934,
+      "both": 359,
+      "branch": 3947,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 444,
-      "explicit": 358,
-      "line": 6125,
+      "explicit": 359,
+      "line": 6129,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
       "both": 553,
-      "branch": 5853,
+      "branch": 5876,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 566,
       "explicit": 553,
-      "line": 7219,
+      "line": 7230,
       "lineTotal": 8400,
       "public": 575
     },
     "identity": {
       "both": 84,
-      "branch": 3007,
+      "branch": 3012,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3662,
+      "line": 3665,
       "lineTotal": 4584,
       "public": 101
     },
@@ -754,7 +766,7 @@
     },
     "math": {
       "both": 478,
-      "branch": 2013,
+      "branch": 2012,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 499,
@@ -775,13 +787,13 @@
       "public": 289
     },
     "models": {
-      "both": 672,
-      "branch": 3946,
+      "both": 705,
+      "branch": 4043,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 832,
-      "explicit": 681,
-      "line": 7780,
+      "entered": 866,
+      "explicit": 714,
+      "line": 7990,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -797,13 +809,13 @@
       "public": 292
     },
     "search": {
-      "both": 175,
-      "branch": 1426,
+      "both": 197,
+      "branch": 1575,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 203,
-      "explicit": 175,
-      "line": 2402,
+      "entered": 228,
+      "explicit": 197,
+      "line": 2684,
       "lineTotal": 5840,
       "public": 402
     },
@@ -830,10 +842,10 @@
       "public": 1222
     }
   },
-  "inventory": "f856c0f4d90f483720ad910aeb164e97d8c8b2a799f4fc87217caf643218c3a4",
+  "inventory": "10b5f941e51d8eb7f0a2255752a922465e9680b02d5bb87df319bc94aaf16291",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "453c78c0d263b5956e80e70308e661defb9d5d43f2e0bf65df9028ed337a05a5",
+  "records": "e070d5d4707b40760adc4764da9760333da61fac6ccbabb70eddfef0b9e33392",
   "status": "pending-independent-review",
-  "tests": "6674097a585e1ba989f6e7e70748553163c70d7946ff18b8568d372f736f247a"
+  "tests": "afd29150a73ad5e7733bf05a9b504464f891721c87717637a51b40cbb8dccdcf"
 }

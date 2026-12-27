@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Sixty additional methods exercise consequences of the same findings.
+Sixty-six additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -63,6 +63,12 @@ Sixty additional methods exercise consequences of the same findings.
 | MmffPanelTest.torsionAndOutOfPlaneVariants | Require the corrected carbon coefficient for both static variants |
 | MatrixFunctionsTest.integerForms | Check the sign of integer determinants before accepting factors |
 | MatrixFunctionsTest.signedRows | Check the maximizing row and score for signed descriptors |
+| MainGroupStereoTest.hydrideDecoding | Check configuration after making hydrogen implicit in an IDCode |
+| MainGroupStereoTest.mappedBoronGeometry | Check parity in mapped 3D borate records |
+| MainGroupStereoTest.chargeAndQueryState | Check charge and query changes |
+| MainGroupStereoTest.isotopeAndAlkylTransfer | Check ligand replacement at boron |
+| MainGroupStereoTest.unspecifiedHydride | Check unknown configuration on an unspecified borate |
+| MainGroupStereoTest.boratePrioritySweep | Check permutations and atomic priorities at boron |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -129,8 +135,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1796 JUnit methods, the following release check
-requires 500 specific failures among 1795 portable methods. Four are
+For the test revision with 1839 JUnit methods, the following release check
+requires 520 specific failures among 1838 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -159,12 +165,14 @@ For mutator-008, 1 additional check is required.
 For mmffparam-001, 2 additional checks are required.
 For mfun-002, 1 additional check is required.
 For mfun-003, 1 additional check is required.
+For boron-001, 6 additional checks are required.
+For cip-003, 3 additional post-pin checks are required.
 Every other named ID below has one failure.
 
-The explicit srsearch-004 entry is valid only for the two unchanged
-commits fca222ea and 4a80692d. The pin passes this [product-mode
-check](subreaction.md). Its expected result is kept separate from
-the pinned failures. Omit that option for any other candidate. An
+The srsearch-004 and cip-003 entries apply only to fca222ea and
+4a80692d. The pin passes the [product-mode check](subreaction.md)
+and all four [explicit H checks](explicit-hydrogen-cip.md). Omit both
+options for any other candidate. An
 unexpected pass, a different failure site or a failed paired control
 rejects the comparison.
 
@@ -394,7 +402,12 @@ rejects the comparison.
     --outstanding mfun-002 --outstanding mfun-003 \
     --outstanding mfun-004 --outstanding mfun-005 \
     --outstanding mfun-006 --outstanding torsion-004 \
-    --outstanding srsearch-004
+    --outstanding frag3d-001 --outstanding frag3d-002 \
+    --outstanding frag3d-003 --outstanding frag3d-004 \
+    --outstanding boron-001 --outstanding hidden-001 \
+    --outstanding hidden-002 --outstanding hidden-003 \
+    --outstanding hidden-004 --outstanding hidden-005 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

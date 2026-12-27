@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 539 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 549 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Main-group stereo](main-group-stereo.md) | 168 borate identities, 24 ligand orders per set | Root lone-pair conventions |
+| [Explicit hydrogen CIP](explicit-hydrogen-cip.md) | 4,032 cases, 2,352 post-pin assignment problems | Regression after the pin |
+| [3D fragments](exit-geometry.md) | 180 reordered structures, exits and subset traversal | Empty exit sets and factorial growth |
+| [Hidden points](hidden-points.md) | 32 visibility masks, weights and deep copies | Legacy mutation through getter |
 | [Odd chains](odd-chains.md) | 287,934 inputs and 143,967 identities, including redundant center tags | Partial assignments and symmetric rings |
 | [Torsion potential](torsion-potential-grid.md) | 7,382 histograms, 531,504 scores and 524,122 spline segments | Angular bin convention |
 | [MMFF static variants](mmff-static-plane.md) | All 12 plane differences, one carbon mismatch | Compatibility of changed energy and gradients |
@@ -212,11 +216,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 599 differences across
-539 focused regressions and sixty related methods. All 498 distinct paired
+time with proposed expectations. The pin produced 615 differences across
+549 focused regressions and sixty-six related methods. All 506 distinct paired
 controls passed.
 
-The 1796 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1839 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -225,10 +229,10 @@ were caught by predeclared predicates for charge, isotope, mapping, atom CIP,
 bond CIP and cycle size. This is a selected set, with no global mutation score.
 
 
-[Ninety-one domain mutants](../reports/domain-mutations.json) cover torsion,
+[97 domain mutants](../reports/domain-mutations.json) cover torsion,
 charge, gradients, scores, fingerprints, reaction semantics, isotope
 retention, depiction, axial eligibility, RMSD, sphere counts and molecular
-properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping, mmCIF names, fragment overlap and scores, integer sums, product search, row indices, density floors, point labels and pose derivatives. Each [targeted check](mutations.md) requires a passing
+properties, conformer geometry, flexible optimization, catalyst channels, lookup widths, tags, hash collisions, reflection thresholds, electrostatic cutoffs, ranking, torsion steps, excluded groups, virtual cuts, coordinate invalidation, fragment distances, ordered keys, recall, aromaticity, stereo multiplicity, uncertainty, vector norms, angle units, byte order, manual maps, canonical widths, signed partial charges, hydrogen counts, hyphens, graph distance cutoffs, restraint energy, reaction counts, layout, binary grouping, mmCIF names, fragment overlap and scores, integer sums, product search, row indices, density floors, point labels, pose derivatives, mapping penalties, carbonyl attachments, match capacity, plane energy, covariance and similarity ties. Each [targeted check](mutations.md) requires a passing
 unmodified witness and the intended assertion failure in a separate JVM.
 The [record benchmarks](record-benchmarks.md) check ordered identities
 through memory, copying and cached file reads across two CPU configurations.
@@ -238,7 +242,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 321 groups with at least one measured entry. In 109 groups every public
+The [component analysis](scope.md#dependency-group-review) found 325 groups with at least one measured entry. In 111 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 25 groups.
@@ -255,16 +259,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 4451 of 13,582 public
-declarations, leaving 9,131 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 4507 of 13,582 public
+declarations, leaving 9,075 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 276
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 280
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [5,153 were entered](../reports/reach.json)
-(50.2%), 4451 were explicitly called (43.3%) and 4357 were both entered and explicitly called. 94 targets without a measured entry
+Of 10,268 public methods and constructors, [5,212 were entered](../reports/reach.json)
+(50.8%), 4507 were explicitly called (43.9%) and 4413 were both entered and explicitly called. 94 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -282,10 +286,11 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1526 / 1661 | 815 / 900 |
-| MatrixFunctions | 557 / 564 | 282 / 288 |
+| MatrixFunctions | 557 / 564 | 281 / 288 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
@@ -299,7 +304,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 199 / 232 | 154 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2170 / 2388 | 1921 / 2220 |
+| Canonizer | 2173 / 2388 | 1926 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -309,19 +314,19 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1673 / 1911 | 1587 / 2043 |
+| ExtendedMolecule | 1682 / 1911 | 1609 / 2043 |
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
-| IsomericSmilesCreator | 373 / 577 | 342 / 598 |
+| IsomericSmilesCreator | 377 / 577 | 353 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1493 / 1667 | 1125 / 1417 |
+| Molecule | 1495 / 1667 | 1126 / 1417 |
 | Molecule3D | 240 / 254 | 118 / 136 |
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
-| MolfileCreator | 248 / 360 | 183 / 291 |
+| MolfileCreator | 248 / 360 | 185 / 291 |
 | MolfileParser | 541 / 793 | 315 / 586 |
 | MolfileV3Creator | 227 / 315 | 161 / 259 |
 | Mutation | 54 / 54 | 18 / 19 |
@@ -359,11 +364,11 @@ is made from internal execution.
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 63 / 89 | 35 / 48 |
 | ConformerSetGenerator | 45 / 47 | 16 / 18 |
-| HydrogenAssembler | 235 / 255 | 166 / 202 |
+| HydrogenAssembler | 236 / 255 | 167 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| TorsionDB | 260 / 271 | 206 / 227 |
+| TorsionDB | 260 / 271 | 207 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |
-| TorsionDescriptorHelper | 169 / 192 | 115 / 152 |
+| TorsionDescriptorHelper | 171 / 192 | 119 / 152 |
 | TorsionDetail | 217 / 242 | 178 / 236 |
 | TorsionPrediction | 239 / 239 | 116 / 156 |
 | TorsionRelevanceHelper | 25 / 26 | 18 / 20 |
@@ -385,9 +390,10 @@ is made from internal execution.
 | FlexophoreAtomContributionColors | 45 / 53 | 17 / 28 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
 | MolDistHist | 248 / 257 | 91 / 100 |
-| MolDistHistHelper | 38 / 155 | 16 / 86 |
-| MolDistHistViz | 583 / 643 | 293 / 352 |
+| MolDistHistHelper | 154 / 155 | 82 / 86 |
+| MolDistHistViz | 584 / 643 | 294 / 352 |
 | MolDistHistVizEncoder | 96 / 99 | 37 / 38 |
+| MolDistHistVizHiddenPPPoints | 80 / 80 | 22 / 22 |
 | PPNode | 248 / 254 | 92 / 98 |
 | PPNodeViz | 101 / 104 | 11 / 12 |
 | StructureCalculator | 583 / 695 | 532 / 660 |
@@ -555,6 +561,9 @@ is made from internal execution.
 | CoreBasedSARAnalyzer | 127 / 249 | 70 / 162 |
 | SARScaffold | 219 / 348 | 138 / 286 |
 | SARScaffoldGroup | 31 / 33 | 17 / 28 |
+| Fragment3D | 15 / 15 | 8 / 8 |
+| FragmentGeometry3D | 149 / 149 | 75 / 77 |
+| Fragmenter3D | 93 / 93 | 48 / 48 |
 | FileHelper | 11 / 81 | 4 / 44 |
 | GenericPolygon | 34 / 34 | 16 / 16 |
 | GenericRectangle | 34 / 34 | 22 / 22 |

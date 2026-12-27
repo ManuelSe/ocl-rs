@@ -542,7 +542,17 @@
     "mfun-004",
     "mfun-005",
     "mfun-006",
-    "torsion-004"
+    "torsion-004",
+    "frag3d-001",
+    "frag3d-002",
+    "frag3d-003",
+    "frag3d-004",
+    "boron-001",
+    "hidden-001",
+    "hidden-002",
+    "hidden-003",
+    "hidden-004",
+    "hidden-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -74,15 +74,20 @@ def compare_graphs(library, reference, scratch):
 
 # The pin passes these regressions. Require the observed failure site only
 # when requested explicitly for a checkout on which it was reproduced.
+comparison_revisions = frozenset({
+    "fca222ead6ce1ecb0e0c419c4e0e546bb68f46c9",
+    "4a80692d978b4b6fa38967e702209d8f57c986aa",
+})
 post_pin = {
-    "srsearch-004": (
-        "SubreactionTest.productMode",
-        "org.opentest4j.AssertionFailedError check:45",
-        {
-            "fca222ead6ce1ecb0e0c419c4e0e546bb68f46c9",
-            "4a80692d978b4b6fa38967e702209d8f57c986aa",
-        },
-    ),
+    "srsearch-004": ({
+        "SubreactionTest.productMode": "org.opentest4j.AssertionFailedError check:45",
+    }, comparison_revisions),
+    "cip-003": ({
+        "ExplicitHydrogenCipTest.explicitDeuterium": "org.opentest4j.AssertionFailedError mirrorPair:35",
+        "ExplicitHydrogenCipTest.tritium": "org.opentest4j.AssertionFailedError mirrorPair:35",
+        "ExplicitHydrogenCipTest.otherCentres": "org.opentest4j.AssertionFailedError mirrorPair:35",
+        "ExplicitHydrogenCipTest.geometricOrder": "org.opentest4j.AssertionFailedError geometricOrder:115",
+    }, comparison_revisions),
 }
 
 
@@ -91,15 +96,15 @@ def expected_outcomes(outstanding, revision=None):
     known = read(challenge.folder / "observations.json")
     names = challenge.methods() - {"PilotTest.origin"}
     require(len(set(outstanding)) == len(outstanding), "duplicate finding")
-    for finding, (test, failure, revisions) in post_pin.items():
-        require(finding not in issues and test in names and test not in known,
-                "post-pin case must pass on pin")
+    require(set(outstanding) <= issues.keys() | post_pin.keys(), "unknown finding")
+    failures = {issues[name] for name in outstanding if name in issues}
+    for finding, (cases, revisions) in post_pin.items():
+        require(finding not in issues and cases and cases.keys() <= names - known.keys(),
+                "post-pin cases must pass on pin")
         if finding in outstanding:
             require(revision in revisions, "unverified post-pin revision")
-            issues[finding] = test
-            known[test] = failure
-    require(set(outstanding) <= issues.keys(), "unknown finding")
-    failures = {issues[name] for name in outstanding}
+            failures.update(cases)
+            known.update(cases)
     if "docking-012" in outstanding:
         failures.update({
             "MetalCoordinationTest.tiltedRamp",
@@ -194,6 +199,15 @@ def expected_outcomes(outstanding, revision=None):
     if "mfun-003" in outstanding:
         failures.update({
             "MatrixFunctionsTest.signedRows",
+        })
+    if "boron-001" in outstanding:
+        failures.update({
+            "MainGroupStereoTest.hydrideDecoding",
+            "MainGroupStereoTest.mappedBoronGeometry",
+            "MainGroupStereoTest.chargeAndQueryState",
+            "MainGroupStereoTest.isotopeAndAlkylTransfer",
+            "MainGroupStereoTest.unspecifiedHydride",
+            "MainGroupStereoTest.boratePrioritySweep",
         })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})

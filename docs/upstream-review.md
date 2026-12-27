@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [539 characterizations](../validation/deviations/open.json) remain
+All [549 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -333,6 +333,7 @@ be reviewed when its result changes.
 
 | ID | Failing revisions | Control and follow-up |
 | --- | --- | --- |
+| cip-003 | fca222ea and 4a80692d | [Explicit H and isotope ranks](explicit-hydrogen-cip.md) pass on the pin. Local review. |
 | srsearch-004 | fca222ea and 4a80692d | [Product isotope and charge mode](subreaction.md) passes on the pin. Local review. |
 | fraggen-001 | Ethane has zero one-atom results. Reading its one-bond result throws even after generation. Both atom indices and the single bond index should be available regardless of whether an extension was possible. | [Controls](fragment-generators.md) · local review |
 | fraggen-002 | Explicit ordinary H on propane produces a third atom pair that cannot be converted to an IDCode and an extra one-bond entry with two selected bits. Ordinary hydrogen is outside the atom and bond domains used for seeds and conversion. Isotope labels must remain in scope. | [Controls](fragment-generators.md) · local review |
@@ -552,6 +553,16 @@ be reviewed when its result changes.
 | mfun-005 | When the first row has two values, a shorter second row is padded with zero. A third value on the second row is discarded. Rows with inconsistent counts should be rejected. | [Controls](matrix-functions.md) · local review |
 | mfun-006 | The input file is left open after readCSV returns or a row length mismatch is reported. The example can be run on Linux with procfs mounted. The file opened by readCSV should be closed on both paths. | [Controls](matrix-functions.md) · local review |
 | torsion-004 | An index of 888 is calculated and an ArrayIndexOutOfBoundsException is thrown. At 2.5° the wrong value is returned without an exception. A discrete score of −1.340155 is expected at 177.5° from the COD counts and the mean frequency across all 7,382 torsion IDs. | [Controls](torsion-potential-grid.md) · local review |
+| frag3d-001 | Two carbon exits give the same assignment twice. Three give three identical assignments. A swapped geometry cannot be aligned. Direct access before getPermutationCount can also throw. Every same-element bijection should be available exactly once, with direct and warmed access agreeing. | [Controls](exit-geometry.md) · local review |
+| frag3d-002 | After changing the selection and explicitly reinitializing, the exit count changes while the footprint, permutation count, coordinates and center can still describe the previous selection. A refreshed selection should agree with a freshly constructed geometry on the same molecule. | [Controls](exit-geometry.md) · local review |
+| frag3d-003 | With an isolated selected hydrogen one unit from a carbon exit, the alignment center is 0.35 units from the carbon. The comment requires a longer virtual bond. Keeping the existing 30% increment gives a virtual root at 1.3 and a center at 0.65. | [Controls](exit-geometry.md) · local review |
+| frag3d-004 | Pentane yields five fragments when the central carbon is entered first and six when an end carbon is entered first. Some branched pieces are missing in either order. Every connected set of base fragments permitted by the supplied limits should be generated once, regardless of atom order. | [Controls](exit-geometry.md) · local review |
+| boron-001 | The two SMILES below are assigned one IDCode. Distinct IDCodes made with an explicit H lose their configuration when decoded. Br, Cl, F and H are distinct. Opposite configurations should have different IDCodes with either representation of H. | [Controls](main-group-stereo.md) · local review |
+| hidden-001 | When a MolDistHist is passed to the constructor, a NullPointerException is thrown while copying the visible points. The visible descriptor should be returned even if no molecule is attached. | [Controls](hidden-points.md) · local review |
+| hidden-002 | After the returned set is cleared, two visible points are reported but both positions refer to the second point. The list of visible points and the reported size should stay consistent. | [Controls](hidden-points.md) · local review |
+| hidden-003 | When a hidden point and a visible point are exchanged, the old index remains hidden. This can also happen when the nodes are sorted. The original point should still be hidden after the swap. | [Controls](hidden-points.md) · local review |
+| hidden-004 | A node is returned for visible index 1 even though only one point is visible. Hiding a nonexistent point also reduces the visible count. Indices outside the corresponding range should be rejected. | [Controls](hidden-points.md) · local review |
+| hidden-005 | A weight of 2 is reset to 1 when a deep copy of the visible points is requested, even with no hidden points. The assigned weights should be retained by the copied points. | [Controls](hidden-points.md) · local review |
 
 ## Documentation only
 

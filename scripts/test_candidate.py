@@ -29,21 +29,26 @@ class CandidateComparison(unittest.TestCase):
                     candidate.compare_tests(expected, {**expected, key: "pass"})
 
     def test_post_pin_regression(self):
-        finding = "srsearch-004"
-        test, failure, revisions = candidate.post_pin[finding]
-        control = "SubreactionTest.modeControls"
-        for rev in (None, "0" * 40, candidate.lock["sha"]):
-            with self.assertRaises(ValueError):
-                candidate.expected_outcomes([finding], rev)
-        for rev in revisions:
-            self.assertEqual("pass", candidate.expected_outcomes([], rev)[test])
-            expected = candidate.expected_outcomes([finding], rev)
-            self.assertEqual({test: failure}, {k: v for k, v in expected.items() if v != "pass"})
-            self.assertEqual("pass", expected[control])
-            candidate.compare_tests(expected, expected.copy())
-            for change in ({test: "pass"}, {test: failure + "0"}, {control: failure}):
+        for finding, control, count in (
+            ("srsearch-004", "SubreactionTest.modeControls", 1),
+            ("cip-003", "ExplicitHydrogenCipTest.isotopeControls", 4),
+        ):
+            cases, revisions = candidate.post_pin[finding]
+            self.assertEqual(count, len(cases))
+            for rev in (None, "0" * 40, candidate.lock["sha"]):
                 with self.assertRaises(ValueError):
-                    candidate.compare_tests(expected, {**expected, **change})
+                    candidate.expected_outcomes([finding], rev)
+            for rev in revisions:
+                clean = candidate.expected_outcomes([], rev)
+                expected = candidate.expected_outcomes([finding], rev)
+                self.assertEqual(cases, {k: v for k, v in expected.items() if v != "pass"})
+                self.assertEqual("pass", expected[control])
+                candidate.compare_tests(expected, expected.copy())
+                for test, failure in cases.items():
+                    self.assertEqual("pass", clean[test])
+                    for change in ({test: "pass"}, {test: failure + "0"}, {control: failure}):
+                        with self.assertRaises(ValueError):
+                            candidate.compare_tests(expected, {**expected, **change})
 
     def test_related_fragment_failures(self):
         for finding, cases in (
@@ -142,6 +147,15 @@ class CandidateComparison(unittest.TestCase):
             ("mfun-003", {
                 "MatrixFunctionsTest.nonpositiveMaximum",
                 "MatrixFunctionsTest.signedRows",
+            }),
+            ("boron-001", {
+                "MainGroupStereoTest.implicitHydride",
+                "MainGroupStereoTest.hydrideDecoding",
+                "MainGroupStereoTest.mappedBoronGeometry",
+                "MainGroupStereoTest.chargeAndQueryState",
+                "MainGroupStereoTest.isotopeAndAlkylTransfer",
+                "MainGroupStereoTest.unspecifiedHydride",
+                "MainGroupStereoTest.boratePrioritySweep",
             }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",

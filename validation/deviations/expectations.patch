@@ -3052,3 +3052,36 @@
        var rows = checkIndex(dir + (plus ? "torsionPlus" : "torsion"),
            plus ? 930 : 926, t.torsion, 2, 3, 1, 4, 0);
        for (int i = 0; i < rows.size(); i++) {
+--- a/ExitGeometryTest.java
++++ b/ExitGeometryTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ExitGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int SELECT = FragmentGeometry3D.MODE_SELECTED_ATOMS,
+       LABEL = FragmentGeometry3D.MODE_FRAGMENT_WITH_EXIT_VECTORS;
+   private static final double EPS = 1e-10;
+--- a/MainGroupStereoTest.java
++++ b/MainGroupStereoTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MainGroupStereoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int R = cAtomCIPParityRorM,
+       S = cAtomCIPParitySorP,
+       NONE = cAtomCIPParityNone;
+--- a/HiddenPointTest.java
++++ b/HiddenPointTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HiddenPointTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     private static byte[] hist(int bin, int count) {
+         byte[] h = new byte[80];
