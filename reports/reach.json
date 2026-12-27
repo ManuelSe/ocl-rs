@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 787,
+      "both": 788,
       "entered": 921,
-      "explicit": 793,
+      "explicit": 794,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 2856,
+    "both": 2857,
     "entered": 3581,
-    "explicit": 2914,
+    "explicit": 2915,
     "public": 10268
   }
 }

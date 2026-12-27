@@ -614,7 +614,7 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        190,
+        193,
         230
       ],
       "LINE": [
@@ -3074,11 +3074,11 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        229,
+        239,
         296
       ],
       "LINE": [
-        328,
+        332,
         357
       ],
       "METHOD": [

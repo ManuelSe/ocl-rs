@@ -899,3 +899,14 @@ changing callers' mapping behavior.
 Measure cached file reads separately from in-memory parsing and object
 copying. Require ordered identity agreement in every run. These trials
 provide no estimate of cold disk speed or evidence of a speedup.
+
+### Cold mapping and repeated racemization
+
+Exercise mapping as a first public call and immediately after adding
+a mapped atom. Do not let fixture setup populate the neighbor tables
+first. Include independently prepared participants as controls.
+
+Check the partition of stereoisomers before and after repeating a
+racemate request. Preserving the number of classes alone can miss
+changed membership. Keep a separate failure for relative groups in
+addition to the stale-helper regression.

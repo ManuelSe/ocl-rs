@@ -2432,3 +2432,25 @@
    private static final int MAP = MODE_FULLY_MAP_REACTIONS, UNIQUE = MODE_REMOVE_DUPLICATE_PRODUCTS;
    private static final String EDIT = "[CH3:1][OH:2]>>[CH2:1]=[O:2]";
    private static final String JOIN = "[CH3:1]Br.[OH2:2]>>[CH3:1][OH:2]";
+--- a/RacemateStateTest.java
++++ b/RacemateStateTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RacemateStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] LEVELS = {
+     cHelperParities, cHelperCIP, cHelperSymmetrySimple, cHelperSymmetryStereoHeterotopicity
+   };
+--- a/MappingReadinessTest.java
++++ b/MappingReadinessTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MappingReadinessTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule carbon(int label) {
+     var m = new StereoMolecule();

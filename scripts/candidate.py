@@ -100,6 +100,8 @@ def expected_outcomes(outstanding, revision=None):
             known[test] = failure
     require(set(outstanding) <= issues.keys(), "unknown finding")
     failures = {issues[name] for name in outstanding}
+    if "racemate-001" in outstanding:
+        failures.add("RacemateStateTest.relativeGroups")
     if "molfile-003" in outstanding:
         failures.update({"ReactionAlleneTest.eitherOwner", "ReactionAlleneTest.explicitGroupNumber"})
     if "bitarray-001" in outstanding:

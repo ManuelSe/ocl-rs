@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 346 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 348 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Racemate state](racemate-state.md) | Four-site assignments and repeated requests | Group limits and bond stereo |
+| [Mapping readiness](mapping-readiness.md) | Five tests including fresh copies and edits | reaction-015, helper side effects |
 | [Generic reactions](reactor.md) | 17 tests including independent product graphs | Five behavior changes and a constructor documentation correction |
 | [SD writing](sd-writer.md) | 192 record and projection checks | sd-004…005, malformed records |
 | [External allene reactions](reaction-allenes.md) | 5,760 RXNs and 480 independent markers | molfile-003, implicit and explicit group assignment |
@@ -161,11 +163,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 363 differences across
-346 focused regressions and seventeen related methods. All 330 distinct paired
+time with proposed expectations. The pin produced 366 differences across
+348 focused regressions and eighteen related methods. All 332 distinct paired
 controls passed.
 
-The 1200 JUnit methods include eight Bootstrap tests. Additional shared data
+The 1211 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -204,8 +206,8 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 2914 of 13,582 public
-declarations, leaving 10,668 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 2915 of 13,582 public
+declarations, leaving 10,667 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 226
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
@@ -213,7 +215,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 expressions and retains eight unlinked assets.
 
 Of 10,268 public methods and constructors, [3,581 were entered](../reports/reach.json)
-(34.9%), 2914 were explicitly called (28.4%) and 2856 were both entered and explicitly called. 58 targets without a measured entry
+(34.9%), 2915 were explicitly called (28.4%) and 2857 were both entered and explicitly called. 58 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -263,7 +265,7 @@ is made from internal execution.
 | SmilesParser | 513 / 820 | 485 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 225 / 238 | 190 / 230 |
+| StereoMolecule | 225 / 238 | 193 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 38 / 117 | 15 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
@@ -443,7 +445,7 @@ is made from internal execution.
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
 | FunctionalGroupClassifier | 119 / 1663 | 117 / 1639 |
-| Reaction | 328 / 357 | 229 / 296 |
+| Reaction | 332 / 357 | 239 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 389 / 410 | 296 / 358 |

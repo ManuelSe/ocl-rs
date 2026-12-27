@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [346 characterizations](../validation/deviations/open.json) remain
+All [348 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -359,6 +359,8 @@ be reviewed when its result changes.
 | reactor-003 | With chloride before the organic fragment, the untouched second center is assigned to a racemic group. The reacting center remains absolute. Only the carbon where bromine was replaced should receive the racemization hint. | [Controls](reactor.md) · local review |
 | reactor-004 | With a zero limit, product and ID code arrays contain null rows. The mapped reaction array may contain one reaction followed by nulls. Return empty arrays for a zero maximum and reject negative maxima explicitly. | [Controls](reactor.md) · local review |
 | reactor-006 | Atoms on a detached fragment keep positive reactant map numbers after the fragment has been removed from the products. Every positive reactant map should have a product counterpart. Atoms with no counterpart should have map number zero. | [Controls](reactor.md) · local review |
+| racemate-001 | After a warm request the absolute ID and chiral flag survive. After forcing two conversions every previously grouped center may invert independently. The two enantiomers are meant to be present together. Applying that operation twice should leave the same pair. | [Controls](racemate-state.md) · local review |
+| reaction-015 | Valid mappings on fresh molecules, copied reactions and generated mapped reactions can be missed. An extra unpaired atom can also go unnoticed after an edit. The same answer should be obtained before and after preparing neighbour arrays. | [Controls](mapping-readiness.md) · local review |
 
 ## Documentation only
 
@@ -973,3 +975,12 @@ The cumulative snapshot with five additional behavior changes passed
 The [reaction trials](reactor.md) include parent, isolated and combined
 examples. The constructor documentation proposal leaves class bytes
 unchanged and is excluded from the count of behavioral discrepancies.
+
+### Pending racemization and reaction mapping
+
+Both proposals were replayed on the cumulative snapshot. All 1,210
+portable checks passed. JAR SHA-256
+`2999ca98603a4093eb04f4d8d1dfd02098f40e15698351eb0e8051e61091e845`.
+Examples were checked against the pin, release, snapshot, isolated
+patches and this combined build. See [relative groups](racemate-state.md)
+and [participant edits](mapping-readiness.md).

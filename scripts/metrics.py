@@ -780,8 +780,10 @@ def check_tests(cases):
             "reactor-003",
             "reactor-004",
             "reactor-006",
+            "racemate-001",
+            "reaction-015",
         }
-        and len(deviations) == len(gate["unresolved"]) == 346,
+        and len(deviations) == len(gate["unresolved"]) == 348,
         "review discrepancy registry",
     )
     for d in deviations:

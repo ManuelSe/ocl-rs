@@ -27,10 +27,11 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Seventeen additional methods exercise consequences of the same findings.
+Eighteen additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| RacemateStateTest.relativeGroups | Repeated racemization preserves existing relative groups |
 | ReactionAlleneTest.eitherOwner | Either marker belongs to the allene center |
 | ReactionAlleneTest.explicitGroupNumber | An implicit group cannot reuse an explicit group number |
 | McsGrowthTest.equalMaxima | Loss of a tied alternative after pruning |
@@ -86,11 +87,12 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1200 JUnit methods, the following release check
-requires 264 specific failures among 1199 portable methods. Four are
+For the test revision with 1211 JUnit methods, the following release check
+requires 267 specific failures among 1210 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
+Repeated racemization adds one failure for racemate-001.
 Every other named ID below has one failure.
 
 The explicit srsearch-004 entry is valid only for the two unchanged
@@ -229,7 +231,8 @@ rejects the comparison.
     --outstanding sd-005 --outstanding molfile-003 \
     --outstanding reactor-001 --outstanding reactor-002 \
     --outstanding reactor-003 --outstanding reactor-004 \
-    --outstanding reactor-006 --outstanding srsearch-004
+    --outstanding reactor-006 --outstanding racemate-001 \
+    --outstanding reaction-015 --outstanding srsearch-004
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

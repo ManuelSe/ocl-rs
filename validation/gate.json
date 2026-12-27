@@ -349,7 +349,9 @@
     "reactor-002",
     "reactor-003",
     "reactor-004",
-    "reactor-006"
+    "reactor-006",
+    "racemate-001",
+    "reaction-015"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

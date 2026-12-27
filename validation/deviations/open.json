@@ -3478,5 +3478,25 @@
     "evidence": "docs/reactor.md",
     "observed": "Atoms on a detached fragment keep positive reactant map numbers after the fragment has been removed from the products.",
     "expected": "Every positive reactant map should have a product counterpart. Atoms with no counterpart should have map number zero."
+  },
+  {
+    "id": "racemate-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RacemateStateTest.warmRequest",
+    "control": "RacemateStateTest.coldConversion",
+    "evidence": "docs/racemate-state.md",
+    "observed": "After a warm request the absolute ID and chiral flag survive. After forcing two conversions every previously grouped center may invert independently.",
+    "expected": "The two enantiomers are meant to be present together. Applying that operation twice should leave the same pair."
+  },
+  {
+    "id": "reaction-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MappingReadinessTest.coldParticipants",
+    "control": "MappingReadinessTest.preparedMaps",
+    "evidence": "docs/mapping-readiness.md",
+    "observed": "Valid mappings on fresh molecules, copied reactions and generated mapped reactions can be missed. An extra unpaired atom can also go unnoticed after an edit.",
+    "expected": "The same answer should be obtained before and after preparing neighbour arrays."
   }
 ]
