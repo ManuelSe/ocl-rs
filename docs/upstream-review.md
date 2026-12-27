@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [573 characterizations](../validation/deviations/open.json) remain
+All [583 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -587,6 +587,16 @@ be reviewed when its result changes.
 | mmp-008 | Compound names are inserted directly into the JSON string. With a quote in the name, invalid JSON is produced. The original compound name should be recovered after JSON decoding. | [Controls](mmp-services.md) · local review |
 | mmp-009 | With German number formatting, a value of 5.5 is written as 5,5. The same separator is used for averages, where invalid JSON is produced. Decimals in the JSON should be independent of the system locale. | [Controls](mmp-services.md) · local review |
 | smiles-004 | Three spellings are cycled through for the example in #180, although the IDCode stays the same. Reordering atoms can change the output too. The same aromatic SMILES should be produced on every pass. | [Controls](aromatic-smiles.md) · local review |
+| synthon-001 | The E/Z configuration of an alkene can be inverted when a connector is replaced. Reversing the order of the synthons can change the result. The two attachment-to-connector vectors should be antiparallel. The second attachment atom must land on the first connector, including for unequal bond lengths. | [Controls](synthon-assembly.md) · local review |
+| synthon-002 | When both deleted attachment bonds carry a wedge, one of the two neighboring centers can become unspecified. Both local configurations should survive substitution, regardless of the input order. | [Controls](synthon-assembly.md) · local review |
+| synthon-003 | A ring-closing join can give the wrong relative configuration although the product has the expected connectivity and two assigned centers. Replacing a connector by the opposite end of the same molecule should preserve the local configuration at each attachment. | [Controls](synthon-assembly.md) · local review |
+| pptriangle-001 | A perfect positional match is reported. The first point lands at (0, 0, 2), over 2.8 Å from its reference point. With directional matching, a valid donor match can disappear. The fit triangle should be carried into the common frame first and then into the reference frame. All three corresponding points should coincide. | [Controls](pharmacophore-triangles.md) · local review |
+| pptriangle-002 | Moving a triangle 30 Å along x leaves 0.0003 Å of the translation in the overlay and lowers the geometric score to 0.999850. The score should remain 1 and the first point should land at x = 2. | [Controls](pharmacophore-triangles.md) · local review |
+| pptriangle-003 | Three collinear points matched to themselves receive a perfect score, but the returned transformation stretches a 3 Å segment to about 5.196 Å. A rigid alignment must preserve distances. Three collinear points cannot define the normal required by this method. | [Controls](pharmacophore-triangles.md) · local review |
+| pptriangle-004 | With MAX_TRIANGLES set to 1,000, 20 points produce 1,020 triangles. With 65 points the first batch alone produces 2,016. If MAX_TRIANGLES is a hard limit, the first 1,000 eligible triangles should be retained in the existing order. | [Controls](pharmacophore-triangles.md) · local review |
+| diastereo-001 | Only one of the two middle carbons is given a stereo bond. Swapping just the hydrogen bonds changes which carbon is chosen. The two sites should be equivalent after racemisation. A stereo bond should be assigned at each middle carbon. | [Controls](diastereotopic-atoms.md) · local review |
+| diastereo-002 | Four hydrogens are counted before expansion and eight afterwards. Methane contains four hydrogen atoms in either representation. | [Controls](diastereotopic-atoms.md) · local review |
+| descriptor-005 | A failed binary skeleton fingerprint compared with ethanol gives NaN in one order and an exception in reverse. Both comparisons should give zero, following the base fingerprint handler. | [Controls](binary-skeleton.md) · local review |
 
 ## Documentation only
 

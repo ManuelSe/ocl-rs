@@ -86,7 +86,7 @@ All 72 output substitutions were also rejected in a separate rerun.
 This is a consistency check of the supplied measurements. Authentic
 raw JaCoCo and mutation logs, bindings to reviewed class identities
 and verification of how each mutant failed remain necessary. The
-other roles still require domain-specific content checks.
+remaining fixture checks are described below.
 
 ## Reproduction, replay and CI
 
@@ -110,6 +110,31 @@ eight payloads while preserving the outer role and recalculating all digests.
 The six checked roles rejected 48 substitutions. The remaining 24 passed
 because benchmark, release corpus and stochastic payloads still accepted
 generic evidence. This test goes beyond swapping sealed reports.
+
+## Checking the remaining report contents
+
+The [regression test](../scripts/test_release.py) now exercises all 72
+ordered substitutions of the nine fixture payloads. All are rejected,
+including the 24 that initially passed. Additional controls exercise
+damage within each report.
+
+- Release records retain order, raw and transformed input digests, status
+  and result digest. Missing expected parse rejections, a different input
+  or reuse of a development ID in the reserved set fail the check. Corpus
+  deduplication by structure and independent provenance remain separate.
+- Each benchmark must report the planned forks, operation count,
+  minimum warmup time, positive elapsed time and checked output digest.
+  Timing alone earns no credit. No speed threshold is inferred.
+- The paired binary fixture checks the ordered seed schedule and both
+  vectors. Under independence across seeds, differences lie in [-1,1].
+  With n seeds and k endpoints, use a two-sided Hoeffding bound with
+  family error 0.01. The conservative count radius is at least
+  `ceil(sqrt(2 n log(200 k)))`. The absolute difference of success
+  counts plus the reviewed radius must be strictly inside the margin.
+  For 128 synthetic pairs and one endpoint, radius 37 and margin 40,
+  a difference of two passes and three fails. These illustrative
+  margins have no scientific standing. A production study needs a
+  reviewed sampling model, margin and power calculation.
 
 ## Before production use
 

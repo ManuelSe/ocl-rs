@@ -1,6 +1,7 @@
 """Check consistency of a release evidence packet. This module cannot authorize a port."""
 
 from datetime import date
+import math
 import re
 from common import require
 from review import digest
@@ -112,6 +113,73 @@ def check_replay(plan, evidence, tests):
         require(capture["projections"] == expected, "different replay")
 
 
+def positive(value):
+    require(type(value) is int and value > 0, "invalid positive count")
+
+
+def check_corpus(plan, evidence):
+    """Account for each selected record in order, including expected parse failures."""
+    fields(plan, ["development", "reserved"])
+    development = names(plan["development"])
+    reserved = plan["reserved"]
+    require(isinstance(reserved, list) and reserved, "missing reserved records")
+    seen = set()
+    for row in reserved:
+        fields(row, ["id", "raw", "transformed", "status", "result"])
+        label(row["id"])
+        require(row["id"] not in development | seen, "repeated or leaked case")
+        seen.add(row["id"])
+        for key in ("raw", "transformed", "result"):
+            fingerprint(row[key])
+        require(row["status"] in ("ok", "rejected"), "unreviewed outcome")
+    fields(evidence, ["records"])
+    require(evidence["records"] == reserved, "unexpected release observations")
+
+
+def check_benchmark(plan, evidence):
+    """Keep timed work separate from warmup and require each fork to verify its output."""
+    fields(evidence, keys(plan))
+    for name, workload in plan.items():
+        fields(workload, ["forks", "operations", "warmupNs", "result"])
+        fingerprint(workload["result"])
+        positive(workload["operations"])
+        positive(workload["warmupNs"])
+        forks = evidence[name]
+        fields(forks, names(workload["forks"]))
+        for sample in forks.values():
+            fields(sample, ["operations", "warmupNs", "elapsedNs", "result"])
+            for key in ("operations", "warmupNs", "elapsedNs"):
+                positive(sample[key])
+            require(sample["warmupNs"] >= workload["warmupNs"], "short warmup")
+            require(sample["operations"] == workload["operations"], "wrong batch")
+            require(sample["result"] == workload["result"], "incorrect timed result")
+
+
+def check_stochastic(plan, evidence):
+    """Recompute paired binary differences with a reviewed simultaneous error bound."""
+    fields(evidence, keys(plan))
+    for name, study in plan.items():
+        fields(study, ["seeds", "radius", "margin", "basis"])
+        label(study["basis"])
+        seeds = study["seeds"]
+        n = len(names(seeds))
+        for key in ("radius", "margin"):
+            positive(study[key])
+        # Two tails, a range of two and a 1% family risk for this rehearsal.
+        minimum = math.ceil(math.sqrt(2 * n * math.log(200 * len(plan))))
+        require(study["radius"] >= minimum, "understated sampling uncertainty")
+        require(study["radius"] < study["margin"] <= n, "invalid count bounds")
+        data = evidence[name]
+        fields(data, ["seeds", "left", "right"])
+        require(data["seeds"] == seeds, "wrong seed schedule")
+        for side in ("left", "right"):
+            values = data[side]
+            require(isinstance(values, list) and len(values) == n, "missing sample")
+            require(all(type(v) is int and v in (0, 1) for v in values), "nonbinary sample")
+        delta = abs(sum(data["left"]) - sum(data["right"]))
+        require(delta + study["radius"] < study["margin"], "inconclusive interval")
+
+
 def check_packet(scope, runs, packet, review, trusted, reports):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
@@ -125,7 +193,7 @@ def check_packet(scope, runs, packet, review, trusted, reports):
     )
     fields(
         scope,
-        "binding authors components signatures domains tests unknowns artifacts measurements discrepancies replay".split(),
+        "binding authors components signatures domains tests unknowns artifacts measurements discrepancies replay release benchmark stochastic".split(),
     )
     fields(runs, "binding passed skipped failed calls artifacts".split())
     require(review["decision"] == "accepted", "pending review")
@@ -187,6 +255,12 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         keys(report["evidence"])
         if role in measurements:
             check_measurement(role, scope["measurements"][role], report["evidence"], tests)
+        elif role == "release":
+            check_corpus(scope[role], report["evidence"])
+        elif role == "benchmark":
+            check_benchmark(scope[role], report["evidence"])
+        elif role == "stochastic":
+            check_stochastic(scope[role], report["evidence"])
         elif role == "replay":
             check_replay(scope["replay"], report["evidence"], tests)
         elif role == "ci":

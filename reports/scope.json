@@ -375,6 +375,12 @@
         "signatures": 3
       },
       {
+        "component": "com.actelion.research.chem.contrib.DiastereotopicAtomID",
+        "dependencies": 16,
+        "dependenciesMissingOverlap": 9,
+        "signatures": 6
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -676,8 +682,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 283,
-    "withEntries": 330,
+    "withCalls": 287,
+    "withEntries": 335,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -694,12 +700,12 @@
   },
   "groups": {
     "coordinates": {
-      "both": 495,
+      "both": 500,
       "branch": 4630,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 601,
-      "explicit": 502,
+      "explicit": 507,
       "line": 8082,
       "lineTotal": 9525,
       "public": 657
@@ -739,23 +745,23 @@
     },
     "graph": {
       "both": 553,
-      "branch": 5877,
+      "branch": 5884,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 566,
       "explicit": 553,
-      "line": 7230,
+      "line": 7233,
       "lineTotal": 8400,
       "public": 575
     },
     "identity": {
       "both": 84,
-      "branch": 3020,
+      "branch": 3023,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3671,
+      "line": 3674,
       "lineTotal": 4584,
       "public": 101
     },
@@ -772,12 +778,12 @@
     },
     "math": {
       "both": 478,
-      "branch": 2012,
+      "branch": 2014,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 499,
+      "entered": 500,
       "explicit": 478,
-      "line": 3964,
+      "line": 3966,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -793,13 +799,13 @@
       "public": 289
     },
     "models": {
-      "both": 776,
-      "branch": 4563,
+      "both": 788,
+      "branch": 4597,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 954,
-      "explicit": 785,
-      "line": 9208,
+      "entered": 965,
+      "explicit": 797,
+      "line": 9273,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -815,43 +821,43 @@
       "public": 292
     },
     "search": {
-      "both": 197,
-      "branch": 1575,
+      "both": 200,
+      "branch": 1629,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 228,
-      "explicit": 197,
-      "line": 2684,
+      "entered": 231,
+      "explicit": 200,
+      "line": 2818,
       "lineTotal": 5840,
       "public": 402
     },
     "shape": {
-      "both": 187,
-      "branch": 746,
+      "both": 195,
+      "branch": 829,
       "branchTotal": 1133,
       "declarations": 488,
-      "entered": 321,
-      "explicit": 202,
-      "line": 2519,
+      "entered": 329,
+      "explicit": 210,
+      "line": 2714,
       "lineTotal": 3389,
       "public": 425
     },
     "support": {
-      "both": 489,
-      "branch": 1336,
+      "both": 498,
+      "branch": 1431,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 569,
-      "explicit": 489,
-      "line": 3493,
+      "entered": 578,
+      "explicit": 498,
+      "line": 3725,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "2130240a10b5d121997f84e08bd6c442ac46505001fb266a0cf6e85207ff13d5",
+  "inventory": "10f9e25f602624ab0f0ce1653f29009da9fc3e81f15c48034a248dac1266c496",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "f5cb9bdcea63ef39af17a775a542f717565c665fb99b5495ee250de24f0fc3c7",
+  "records": "5587642f762f57d4ac0c86886b5db4e79efde599018d68e7c7f554a59bbaedfa",
   "status": "pending-independent-review",
-  "tests": "82c3a6d8543004a7dd76e8e6e8941cb31730e1267dd813992a61750c7b120f54"
+  "tests": "7ba326d406ee4e4c90bd57e97243fca658a2d8cd1e676f879bec8101519d7114"
 }

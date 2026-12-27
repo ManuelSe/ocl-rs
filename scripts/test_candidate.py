@@ -179,6 +179,15 @@ class CandidateComparison(unittest.TestCase):
                 "AromaticSmilesTest.fusedRings",
                 "SmilesAuditTest.aromaticAndSalt",
             }),
+            ("diastereo-001", {
+                "DiastereotopicAtomTest.partialButane",
+                "DiastereotopicAtomTest.sourceBonds",
+                "DiastereotopicAtomTest.freshOrder",
+            }),
+            ("diastereo-002", {
+                "DiastereotopicAtomTest.partialCounts",
+                "DiastereotopicAtomTest.expandedCounts",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

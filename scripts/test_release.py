@@ -1,5 +1,7 @@
 """Synthetic release packet fixtures. No fixture is a production trust anchor."""
 
+from copy import deepcopy
+from itertools import permutations
 import unittest
 from release import consistent, digest
 
@@ -54,6 +56,22 @@ class ReleaseEvidence(unittest.TestCase):
                     minimum=1, rationale="One surviving synthetic mutation allowed",
                 ),
             },
+            release=dict(
+                development=["pilot"],
+                reserved=[
+                    dict(id=name, raw=digest(name), transformed=digest([name]),
+                         status=status, result=digest([name, status]))
+                    for name, status in [("A", "ok"), ("B", "rejected")]
+                ],
+            ),
+            benchmark=dict(
+                memory=dict(forks=["f1", "f2"], operations=512,
+                            warmupNs=1200000000, result=digest("converted"))
+            ),
+            stochastic=dict(
+                outcome=dict(seeds=[str(i) for i in range(128)],
+                             radius=37, margin=40, basis="Synthetic count bounds")
+            ),
             discrepancies={"D": dict(
                 basis="Independent fixture calculation",
                 reproduction=dict(test="T.edge", case=digest("edge input"),
@@ -96,6 +114,20 @@ class ReleaseEvidence(unittest.TestCase):
             run: dict(raw=digest(run), projections={"T.normal": digest("normal output")})
             for run in ("first", "second")
         }
+        self.reports["release"]["evidence"] = dict(
+            records=deepcopy(self.scope["release"]["reserved"])
+        )
+        self.reports["benchmark"]["evidence"] = dict(
+            memory={
+                fork: dict(operations=512, warmupNs=1200000001, elapsedNs=900000000,
+                           result=digest("converted"))
+                for fork in ("f1", "f2")
+            }
+        )
+        self.reports["stochastic"]["evidence"] = dict(
+            outcome=dict(seeds=[str(i) for i in range(128)],
+                         left=[1, 0]*64, right=[0, 1]*64)
+        )
         self.runs = dict(
             binding=dict(binding),
             passed=list(self.scope["tests"]),
@@ -274,6 +306,62 @@ class ReleaseEvidence(unittest.TestCase):
         self.runs["artifacts"][role]["output"] = digest(self.reports[role])
         self.bind()
         return self.evaluate()
+
+    def test_all_rebound_evidence_substitutions(self):
+        for role, other in permutations(self.reports, 2):
+            with self.subTest(role=role, other=other):
+                self.build()
+                self.reports[role]["evidence"] = deepcopy(self.reports[other]["evidence"])
+                self.assertFalse(self.remeasure(role))
+
+    def test_release_accounting(self):
+        for edit in (
+            lambda r: r.pop(),
+            lambda r: r.reverse(),
+            lambda r: r.append(r[0]),
+            lambda r: r[0].update(raw=digest("new")),
+            lambda r: r[1].update(status="ok"),
+            lambda r: r[0].update(transformed=digest("stale")),
+        ):
+            self.build()
+            edit(self.reports["release"]["evidence"]["records"])
+            self.assertFalse(self.remeasure("release"))
+        self.build()
+        self.scope["release"]["development"].append("B")
+        self.assertFalse(self.remeasure("release"))
+
+    def test_benchmark_protocol(self):
+        for field, value in [
+            ("operations", 513), ("operations", 512.0), ("warmupNs", 1199999999),
+            ("elapsedNs", 0), ("elapsedNs", True), ("result", digest("incorrect")),
+        ]:
+            self.build()
+            self.reports["benchmark"]["evidence"]["memory"]["f2"][field] = value
+            self.assertFalse(self.remeasure("benchmark"))
+        self.build()
+        del self.reports["benchmark"]["evidence"]["memory"]["f2"]
+        self.assertFalse(self.remeasure("benchmark"))
+
+    def test_paired_counts(self):
+        for side in ("left", "right"):
+            self.build()
+            data = self.reports["stochastic"]["evidence"]["outcome"]
+            data[side][:4] = [1]*4
+            self.assertTrue(self.remeasure("stochastic"))
+            data[side][:6] = [1]*6
+            self.assertFalse(self.remeasure("stochastic"))
+        for edit in (
+            lambda d: d["seeds"].reverse(),
+            lambda d: d["right"].pop(),
+            lambda d: d["left"].__setitem__(0, True),
+            lambda d: d["left"].__setitem__(1, 2),
+        ):
+            self.build()
+            edit(self.reports["stochastic"]["evidence"]["outcome"])
+            self.assertFalse(self.remeasure("stochastic"))
+        self.build()
+        self.scope["stochastic"]["outcome"]["radius"] = 36
+        self.assertFalse(self.remeasure("stochastic"))
 
     def test_science_observations(self):
         role = "D/scientific"

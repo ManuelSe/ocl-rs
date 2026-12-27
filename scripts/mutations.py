@@ -887,6 +887,46 @@ def domain_specs():
             "signedRows",
             "assertEquals(absent ? -1 : first>=second ? 0 : 1,result.getInt());",
         ),
+        (
+            "descriptor/DescriptorHandlerBinarySkelSpheres",
+            "int index= (i / 2) + j;",
+            "int index= (i / 2) + j + 1;",
+            "BinarySkeletonTest",
+            "circularOverlap",
+            "assertEquals(Integer.MIN_VALUE, words[0]);",
+        ),
+        (
+            "descriptor/DescriptorHandlerBinarySkelSpheres",
+            "double t1 = 0.7;",
+            "double t1 = 0.6;",
+            "BinarySkeletonTest",
+            "ordinary",
+            "assertEquals((float)transformed, handler.getSimilarity(a,b));",
+        ),
+        (
+            "chemicalspaces/synthon/SynthonReactor",
+            "k.cross(v).scale(Math.sin(theta))",
+            "v.cross(k).scale(Math.sin(theta))",
+            "SynthonAssemblyTest",
+            "rotation",
+            "assertArrayEquals(new double[] {x, y, z}, new double[] {c.x, c.y, c.z}, EPS);",
+        ),
+        (
+            "phesa/pharmacophore/PPTriangleCreator",
+            "SIDE_LENGTH_CUTOFF = 2.5;",
+            "SIDE_LENGTH_CUTOFF = 2.4;",
+            "PharmacophoreTriangleTest",
+            "limitsAndLabels",
+            "assertTrue(triangles(points).isEmpty());",
+        ),
+        (
+            "phesa/pharmacophore/PPTriangleMatcher",
+            "transform,refConformerId,conformerId",
+            "transform,conformerId,refConformerId",
+            "PharmacophoreTriangleTest",
+            "limitsAndLabels",
+            "assertEquals(7, result.getRefConformerIndex());",
+        ),
     ]
 
 

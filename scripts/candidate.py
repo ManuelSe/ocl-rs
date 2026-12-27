@@ -231,6 +231,15 @@ def expected_outcomes(outstanding, revision=None):
             "AromaticSmilesTest.fusedRings",
             "SmilesAuditTest.aromaticAndSalt",
         })
+    if "diastereo-001" in outstanding:
+        failures.update({
+            "DiastereotopicAtomTest.sourceBonds",
+            "DiastereotopicAtomTest.freshOrder",
+        })
+    if "diastereo-002" in outstanding:
+        failures.update({
+            "DiastereotopicAtomTest.expandedCounts",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

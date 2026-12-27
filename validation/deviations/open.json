@@ -5748,5 +5748,105 @@
     "evidence": "docs/aromatic-smiles.md",
     "observed": "Three spellings are cycled through for the example in #180, although the IDCode stays the same. Reordering atoms can change the output too.",
     "expected": "The same aromatic SMILES should be produced on every pass."
+  },
+  {
+    "id": "synthon-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SynthonAssemblyTest.alignAndJoin",
+    "control": "SynthonAssemblyTest.perpendicular",
+    "evidence": "docs/synthon-assembly.md",
+    "observed": "The E/Z configuration of an alkene can be inverted when a connector is replaced. Reversing the order of the synthons can change the result.",
+    "expected": "The two attachment-to-connector vectors should be antiparallel. The second attachment atom must land on the first connector, including for unequal bond lengths."
+  },
+  {
+    "id": "synthon-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SynthonAssemblyTest.twoWedges",
+    "control": "SynthonAssemblyTest.twoCentersControl",
+    "evidence": "docs/synthon-assembly.md",
+    "observed": "When both deleted attachment bonds carry a wedge, one of the two neighboring centers can become unspecified.",
+    "expected": "Both local configurations should survive substitution, regardless of the input order."
+  },
+  {
+    "id": "synthon-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SynthonAssemblyTest.closeStereoRing",
+    "control": "SynthonAssemblyTest.ringControl",
+    "evidence": "docs/synthon-assembly.md",
+    "observed": "A ring-closing join can give the wrong relative configuration although the product has the expected connectivity and two assigned centers.",
+    "expected": "Replacing a connector by the opposite end of the same molecule should preserve the local configuration at each attachment."
+  },
+  {
+    "id": "pptriangle-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreTriangleTest.noncommutingRotations",
+    "control": "PharmacophoreTriangleTest.canonicalEdges",
+    "evidence": "docs/pharmacophore-triangles.md",
+    "observed": "A perfect positional match is reported. The first point lands at (0, 0, 2), over 2.8 Å from its reference point. With directional matching, a valid donor match can disappear.",
+    "expected": "The fit triangle should be carried into the common frame first and then into the reference frame. All three corresponding points should coincide."
+  },
+  {
+    "id": "pptriangle-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreTriangleTest.translatedCentroid",
+    "control": "PharmacophoreTriangleTest.limitsAndLabels",
+    "evidence": "docs/pharmacophore-triangles.md",
+    "observed": "Moving a triangle 30 Å along x leaves 0.0003 Å of the translation in the overlay and lowers the geometric score to 0.999850.",
+    "expected": "The score should remain 1 and the first point should land at x = 2."
+  },
+  {
+    "id": "pptriangle-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreTriangleTest.zeroArea",
+    "control": "PharmacophoreTriangleTest.canonicalEdges",
+    "evidence": "docs/pharmacophore-triangles.md",
+    "observed": "Three collinear points matched to themselves receive a perfect score, but the returned transformation stretches a 3 Å segment to about 5.196 Å.",
+    "expected": "A rigid alignment must preserve distances. Three collinear points cannot define the normal required by this method."
+  },
+  {
+    "id": "pptriangle-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmacophoreTriangleTest.enumerationLimit",
+    "control": "PharmacophoreTriangleTest.limitsAndLabels",
+    "evidence": "docs/pharmacophore-triangles.md",
+    "observed": "With MAX_TRIANGLES set to 1,000, 20 points produce 1,020 triangles. With 65 points the first batch alone produces 2,016.",
+    "expected": "If MAX_TRIANGLES is a hard limit, the first 1,000 eligible triangles should be retained in the existing order."
+  },
+  {
+    "id": "diastereo-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DiastereotopicAtomTest.partialButane",
+    "control": "DiastereotopicAtomTest.diastereotopicHydrogens",
+    "evidence": "docs/diastereotopic-atoms.md",
+    "observed": "Only one of the two middle carbons is given a stereo bond. Swapping just the hydrogen bonds changes which carbon is chosen.",
+    "expected": "The two sites should be equivalent after racemisation. A stereo bond should be assigned at each middle carbon."
+  },
+  {
+    "id": "diastereo-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DiastereotopicAtomTest.partialCounts",
+    "control": "DiastereotopicAtomTest.formulaControls",
+    "evidence": "docs/diastereotopic-atoms.md",
+    "observed": "Four hydrogens are counted before expansion and eight afterwards.",
+    "expected": "Methane contains four hydrogen atoms in either representation."
+  },
+  {
+    "id": "descriptor-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BinarySkeletonTest.failureOrder",
+    "control": "BinarySkeletonTest.ordinary",
+    "evidence": "docs/binary-skeleton.md",
+    "observed": "A failed binary skeleton fingerprint compared with ethanol gives NaN in one order and an exception in reverse.",
+    "expected": "Both comparisons should give zero, following the base fingerprint handler."
   }
 ]

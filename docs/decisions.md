@@ -1153,3 +1153,16 @@ In the synthetic review packet, distinguish an exception from a resolution
 by testing the observed result against an independent expected result.
 Use distinct named inputs for the reproduction and control. Replay only
 the prespecified deterministic projections, retaining the raw run hashes.
+
+### 2026-12-27 · Geometry, hydrogen identity and measurement evidence
+
+Test synthon orientation independently of stereo transfer across a new bond
+and closure within the same graph. Record changes to cached identities.
+Keep the strict triangle cap as a review proposal with the measured loss
+of an exact match. Distinguish failed fingerprints from valid zero vectors
+and count explicit H only once across mixed representations.
+
+Use an ordered reserved corpus with explicit rejection outcomes in the
+synthetic rehearsal. Check work, warmup and result identity per benchmark
+fork. Exercise a bounded paired binary statistic with a conservative
+family error bound. These fixtures confer no release approval.

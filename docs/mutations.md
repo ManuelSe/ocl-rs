@@ -288,3 +288,8 @@ fails the check.
 | OutOfPlane | Halve the energy | Analytic angular energy |
 | MatrixFunctions | Reverse the centered product sign | Covariance equals one |
 | MatrixFunctions | Replace the first tied maximum with the last | Index from signed rational scores |
+| DescriptorHandlerBinarySkelSpheres | Shift the bit span forward one position | Last bit before circular wrap |
+| DescriptorHandlerBinarySkelSpheres | Change the first exponent to 0.6 | Calibrated score at one-half raw similarity |
+| SynthonReactor | Reverse the rotation cross product | Signed quarter turn |
+| PPTriangleCreator | Lower the minimum edge length | Triangle just below 2.5 Å excluded |
+| PPTriangleMatcher | Swap the conformer IDs | Reference index seven |

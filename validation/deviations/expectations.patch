@@ -3151,3 +3151,47 @@
 
    private static StereoMolecule read(String text) {
      var p = new SmilesParser();
+--- a/SynthonAssemblyTest.java
++++ b/SynthonAssemblyTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SynthonAssemblyTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-11;
+
+   private static StereoMolecule mol(String text) throws Exception {
+--- a/PharmacophoreTriangleTest.java
++++ b/PharmacophoreTriangleTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PharmacophoreTriangleTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[][] ORDERS = {
+     {0, 1, 2}, {1, 2, 0}, {2, 0, 1}, {0, 2, 1}, {2, 1, 0}, {1, 0, 2}
+   };
+--- a/DiastereotopicAtomTest.java
++++ b/DiastereotopicAtomTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.parallel.Resources;
+
+ class DiastereotopicAtomTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(String text) {
+     var p = new SmilesParser(SmilesParser.MODE_MAKE_HYDROGEN_EXPLICIT);
+--- a/BinarySkeletonTest.java
++++ b/BinarySkeletonTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BinarySkeletonTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+     private final DescriptorHandlerBinarySkelSpheres handler = new DescriptorHandlerBinarySkelSpheres();
+
+     @Test void metadata() {

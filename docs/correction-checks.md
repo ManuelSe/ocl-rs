@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-Seventy-six additional methods exercise consequences of the same findings.
+Seventy-nine additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -79,6 +79,9 @@ Seventy-six additional methods exercise consequences of the same findings.
 | AromaticSmilesTest.sixRing | The 13 six-membered ring classes must give 13 distinct strings. |
 | AromaticSmilesTest.fusedRings | The 76 fused-ring classes must give 76 distinct strings. |
 | SmilesAuditTest.aromaticAndSalt | Naphthalene must retain its spelling after reading a Kekulé traversal. |
+| DiastereotopicAtomTest.sourceBonds | Each marked H must give a wedge on the corresponding source bond. |
+| DiastereotopicAtomTest.freshOrder | Equivalent explicit hydrogens must retain equal IDs under atom and bond swaps. |
+| DiastereotopicAtomTest.expandedCounts | Converting every implicit hydrogen to an explicit atom must preserve the total. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -145,8 +148,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 1903 JUnit methods, the following release check
-requires 554 specific failures among 1902 portable methods. Four are
+For the test revision with 1940 JUnit methods, the following release check
+requires 567 specific failures among 1939 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -181,6 +184,8 @@ For dative-001, 1 additional check is required.
 For dative-002, 1 additional check is required.
 For dative-003, 3 additional checks are required.
 For smiles-004, 5 additional checks are required.
+For diastereo-001, 2 additional checks are required.
+For diastereo-002, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -433,6 +438,11 @@ rejects the comparison.
     --outstanding mmp-005 --outstanding mmp-006 \
     --outstanding mmp-007 --outstanding mmp-008 \
     --outstanding mmp-009 --outstanding smiles-004 \
+    --outstanding synthon-001 --outstanding synthon-002 \
+    --outstanding synthon-003 --outstanding pptriangle-001 \
+    --outstanding pptriangle-002 --outstanding pptriangle-003 \
+    --outstanding pptriangle-004 --outstanding diastereo-001 \
+    --outstanding diastereo-002 --outstanding descriptor-005 \
     --outstanding srsearch-004 --outstanding cip-003
 ```
 

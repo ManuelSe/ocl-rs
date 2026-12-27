@@ -3,7 +3,7 @@
   "packages": {
     "com.actelion.research.calc": {
       "both": 388,
-      "entered": 393,
+      "entered": 394,
       "explicit": 388,
       "public": 520
     },
@@ -128,15 +128,15 @@
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
-      "both": 10,
+      "both": 14,
       "entered": 23,
-      "explicit": 11,
+      "explicit": 15,
       "public": 36
     },
     "com.actelion.research.chem.alignment3d.transformation": {
-      "both": 44,
+      "both": 45,
       "entered": 52,
-      "explicit": 47,
+      "explicit": 48,
       "public": 62
     },
     "com.actelion.research.chem.chemicalspaces": {
@@ -164,9 +164,9 @@
       "public": 17
     },
     "com.actelion.research.chem.chemicalspaces.synthon": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 3,
+      "entered": 3,
+      "explicit": 3,
       "public": 6
     },
     "com.actelion.research.chem.conf": {
@@ -182,9 +182,9 @@
       "public": 6
     },
     "com.actelion.research.chem.contrib": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 9,
+      "entered": 9,
+      "explicit": 9,
       "public": 22
     },
     "com.actelion.research.chem.coords": {
@@ -194,9 +194,9 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 115,
-      "entered": 138,
-      "explicit": 119,
+      "both": 127,
+      "entered": 149,
+      "explicit": 131,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
@@ -393,14 +393,14 @@
     },
     "com.actelion.research.chem.phesa": {
       "both": 87,
-      "entered": 150,
+      "entered": 151,
       "explicit": 87,
       "public": 194
     },
     "com.actelion.research.chem.phesa.pharmacophore": {
-      "both": 4,
-      "entered": 12,
-      "explicit": 4,
+      "both": 12,
+      "entered": 19,
+      "explicit": 12,
       "public": 19
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 4515,
-    "entered": 5342,
-    "explicit": 4609,
+    "both": 4552,
+    "entered": 5374,
+    "explicit": 4646,
     "public": 10268
   }
 }

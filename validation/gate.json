@@ -576,7 +576,17 @@
     "mmp-007",
     "mmp-008",
     "mmp-009",
-    "smiles-004"
+    "smiles-004",
+    "synthon-001",
+    "synthon-002",
+    "synthon-003",
+    "pptriangle-001",
+    "pptriangle-002",
+    "pptriangle-003",
+    "pptriangle-004",
+    "diastereo-001",
+    "diastereo-002",
+    "descriptor-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -582,6 +582,36 @@
       "mutated": "7b2b9d70ad5251e306c6e2e0c133e7547bffa6ead91890ade12d2f2ff295e581",
       "owner": "com.actelion.research.calc.MatrixFunctions",
       "test": "MatrixFunctionsTest.signedRows"
+    },
+    {
+      "assertion": "assertEquals(Integer.MIN_VALUE, words[0]);",
+      "mutated": "2ecbc6da452285f3da4dae0e3b984117397d1f8281acfdce97b8bb22c7edc33b",
+      "owner": "descriptor/DescriptorHandlerBinarySkelSpheres",
+      "test": "BinarySkeletonTest.circularOverlap"
+    },
+    {
+      "assertion": "assertEquals((float)transformed, handler.getSimilarity(a,b));",
+      "mutated": "eedbd74327a745ee08c1ce55ac1e46249d0c7be5f5a824ab1b771339ad80200e",
+      "owner": "descriptor/DescriptorHandlerBinarySkelSpheres",
+      "test": "BinarySkeletonTest.ordinary"
+    },
+    {
+      "assertion": "assertArrayEquals(new double[] {x, y, z}, new double[] {c.x, c.y, c.z}, EPS);",
+      "mutated": "a374dc4f32c55baeac9fa94afe0eb6ff9982896bfe896e4f6d87c7d145e51c08",
+      "owner": "chemicalspaces/synthon/SynthonReactor",
+      "test": "SynthonAssemblyTest.rotation"
+    },
+    {
+      "assertion": "assertTrue(triangles(points).isEmpty());",
+      "mutated": "2747e237c709e91a3446730c0d656b3fcc9e4fb5c0f28701a861457bf4e01974",
+      "owner": "phesa/pharmacophore/PPTriangleCreator",
+      "test": "PharmacophoreTriangleTest.limitsAndLabels"
+    },
+    {
+      "assertion": "assertEquals(7, result.getRefConformerIndex());",
+      "mutated": "d4762ef83f9af8858f8743335a9cbe71976562d087eedf1325e46843358bd036",
+      "owner": "phesa/pharmacophore/PPTriangleMatcher",
+      "test": "PharmacophoreTriangleTest.limitsAndLabels"
     }
   ]
 }
