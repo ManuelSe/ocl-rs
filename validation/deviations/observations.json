@@ -1,4 +1,6 @@
 {
+  "AcceptorGradientTest.cartesianDifferences": "org.opentest4j.AssertionFailedError cartesianDifferences:147",
+  "AcceptorGradientTest.planarControl": "org.opentest4j.AssertionFailedError planarControl:98",
   "AlignmentAuditTest.oddHalfTurnsLost": "org.opentest4j.AssertionFailedError oddHalfTurnsLost:213",
   "AlignmentAuditTest.overwrittenQuaternion": "org.opentest4j.AssertionFailedError overwrittenQuaternion:236",
   "AlignmentAuditTest.unmappedCentroid": "org.opentest4j.AssertionFailedError unmappedCentroid:151",

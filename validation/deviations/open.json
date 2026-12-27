@@ -6018,5 +6018,15 @@
     "evidence": "docs/shape-poses.md",
     "observed": "The scalar quaternion (2, 0, 0, 0) moves x from 4 to 1. A scaled quarter turn also changes the rotation direction.",
     "expected": "The scalar example should leave x at 4. Multiplying a nonzero quaternion by a moderate nonzero scalar should preserve its rotation."
+  },
+  {
+    "id": "phesamath-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AcceptorGradientTest.planarControl",
+    "control": "AcceptorGradientTest.forwardGeometry",
+    "evidence": "docs/acceptor-gradient.md",
+    "observed": "Moving the neighbouring carbon along its bond gives a derivative of −1.411467 even though the lone pair stays in the same direction. Reversing the comparison vector also leaves the gradient unchanged.",
+    "expected": "The derivative along that bond is zero. Reversing the comparison vector reverses the signed dot product and its gradient."
   }
 ]

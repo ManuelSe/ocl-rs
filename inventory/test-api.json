@@ -1,4 +1,57 @@
 {
+  "AcceptorGradientTest.cartesianDifferences": [
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#add(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#addC(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#cross(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#dot(Lcom/actelion/research/chem/Coordinates;)D",
+    "com.actelion.research.chem.Coordinates#scale(D)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#scaleC(D)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#set(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#subC(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Coordinates#unit()Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#<init>(Lcom/actelion/research/chem/StereoMolecule;ILjava/util/List;II)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#getDirectionality()Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#getDirectionalityDerivativeCartesian([D[DLcom/actelion/research/chem/Coordinates;D)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#updateCoordinates([Lcom/actelion/research/chem/Coordinates;)V"
+  ],
+  "AcceptorGradientTest.forwardGeometry": [
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#dot(Lcom/actelion/research/chem/Coordinates;)D",
+    "com.actelion.research.chem.Coordinates#set(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#<init>(Lcom/actelion/research/chem/StereoMolecule;ILjava/util/List;II)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#getDirectionality()Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#updateCoordinates([Lcom/actelion/research/chem/Coordinates;)V"
+  ],
+  "AcceptorGradientTest.otherBranches": [
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#set(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#<init>(Lcom/actelion/research/chem/StereoMolecule;ILjava/util/List;II)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#getDirectionalityDerivativeCartesian([D[DLcom/actelion/research/chem/Coordinates;D)V"
+  ],
+  "AcceptorGradientTest.planarControl": [
+    "com.actelion.research.chem.Coordinates#<init>()V",
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#set(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#<init>(Lcom/actelion/research/chem/StereoMolecule;ILjava/util/List;II)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint#getDirectionalityDerivativeCartesian([D[DLcom/actelion/research/chem/Coordinates;D)V"
+  ],
   "AlignmentAuditTest.asymmetricRigidFit": [
     "com.actelion.research.calc.Matrix#<init>(II)V",
     "com.actelion.research.calc.Matrix#det()D",

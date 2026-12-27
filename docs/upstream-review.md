@@ -1,9 +1,36 @@
 # OpenChemLib review queue · 2026-12-27
 
-All [600 characterizations](../validation/deviations/open.json) remain
+All [601 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
+
+### Review app reconciliation at build 165
+
+There are 601 findings on the pin. Of these, 106 are linked to submitted
+proposals, 494 to local drafts and one to the existing upstream
+[PR 186](https://github.com/Actelion/openchemlib/pull/186) for carbon
+dioxide. These counts describe review routing only.
+
+The 600 review entries include 103 submissions and 497 pending drafts.
+Each pending body contains a fenced Java example. The first nine proposals
+use names from before the numeric IDs and can be matched by PR 188–196.
+The following entries cover several findings or use another identifier.
+
+| Review entry | Pinned findings |
+| --- | --- |
+| interaction-003 | interaction-001, interaction-002 |
+| pdb-005 | pdb-001, pdb-003, pdb-005 |
+| cip-001 | cip-001, cip-002 |
+| chirality-002 | chirality-002, chirality-003 |
+| flexophore-002 | flexophore-002, flexophore-004 |
+| tautomer-001 | tautomer-001, tautomer-002, tautomer-003 |
+
+Eight review entries have no matching ID on the pin. These are cip-003,
+flexophore-003, geometry-002, radii-001, reactor-005, ring-003,
+srsearch-004 and substructure-002. Keep them out of the pinned total.
+
+### Findings
 
 | ID | Observation and expected result | Follow-up |
 |---|---|---|
@@ -614,6 +641,7 @@ be reviewed when its result changes.
 | descrouting-003 | The long names indicate 512 and 1024 bits. The standard handlers produce 1024 and 2048 bits, respectively. The displayed lengths should agree with both the hash widths and the stored arrays. | [Controls](descriptor-routing.md) · local review |
 | phesamath-001 | A 90° turn about z produces NaN in both the matrix and its derivative. At 45° the result is finite but does not preserve lengths. The y,x entry and its derivative with respect to the z component of the axis should both equal 1 at a quarter turn. | [Controls](shape-poses.md) · local review |
 | phesamath-002 | The scalar quaternion (2, 0, 0, 0) moves x from 4 to 1. A scaled quarter turn also changes the rotation direction. The scalar example should leave x at 4. Multiplying a nonzero quaternion by a moderate nonzero scalar should preserve its rotation. | [Controls](shape-poses.md) · local review |
+| phesamath-003 | Moving the neighbouring carbon along its bond gives a derivative of −1.411467 even though the lone pair stays in the same direction. Reversing the comparison vector also leaves the gradient unchanged. The derivative along that bond is zero. Reversing the comparison vector reverses the signed dot product and its gradient. | [Controls](acceptor-gradient.md) · local review |
 
 ## Documentation only
 

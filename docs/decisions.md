@@ -1188,3 +1188,11 @@ and writer behavior. Preserve existing unsupported fractional handling.
 Record full-name aliases for descriptor routing and the dependency on
 upstream #242 for quaternion normalization. Separate rotation derivatives
 from the Cartesian chain rule applied downstream.
+
+### 2026-12-27 · Partial corrections in a shared assertion sequence
+
+Check the first failing assertion for each combination of the rotation
+and [carbonyl derivative](acceptor-gradient.md) proposals. The earlier
+rotation assertion can mask the derivative error. Retain two independent
+Cartesian regressions and keep the original observations on the pin.
+The public derivative is tested directly. No optimizer impact is assumed.

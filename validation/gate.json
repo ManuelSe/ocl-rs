@@ -603,7 +603,8 @@
     "descrouting-002",
     "descrouting-003",
     "phesamath-001",
-    "phesamath-002"
+    "phesamath-002",
+    "phesamath-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

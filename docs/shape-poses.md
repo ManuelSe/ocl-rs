@@ -43,7 +43,7 @@ same incorrect skew term on both sides. The independent Rodrigues test
 detects that common error. Both corrected routines pass all 2,592
 finite differences, including the larger angles.
 
-**Remaining Cartesian derivative issue.** The sole production call to
+**Separate Cartesian derivative issue.** The sole production call to
 both helpers is in `AcceptorPoint.getDirectionalityDerivativeCartesian`
 for an sp² oxygen. The former caller of that method in
 `EvaluableFlexibleOverlap` was removed in 148e9614. A carbonyl probe
@@ -53,9 +53,8 @@ plane normal and both forward directions unchanged. The x projection
 thus has zero derivative. With di = (1,0,0) and sim = 3 the legacy
 Cartesian entry for the first acceptor changes from −asin(π/4) to
 −sin(π/4). Neither is zero. The code combines coordinate directions
-and omits parts of the chain rule. This is recorded as an unresolved
-downstream discrepancy. The proposal covers only the rotation and its
-raw axis partials. No Cartesian gradient or optimizer is certified here.
+and omits parts of the chain rule. The [Cartesian proposal](acceptor-gradient.md)
+is tested separately and awaits review. No optimizer is certified here.
 
 ## phesamath-002 · Quaternion scaling
 

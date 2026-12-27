@@ -1121,8 +1121,9 @@ def check_tests(cases):
             "descrouting-003",
             "phesamath-001",
             "phesamath-002",
+            "phesamath-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 600,
+        and len(deviations) == len(gate["unresolved"]) == 601,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [600 pinned findings](upstream-review.md),
+the domain matrix. Review the [601 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -10,9 +10,9 @@ reference has changed.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 2,004 passed, zero skipped |
-| Proposed corrections on the pin | 683 expected differences across 600 findings, 548 distinct paired controls passed |
-| Combined local proposals | 2,003 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 2,008 passed, zero skipped |
+| Proposed corrections on the pin | 685 expected differences across 601 findings, 549 distinct paired controls passed |
+| Combined local proposals | 2,007 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 111 detected at their required assertions |
 | Public methods and constructors | 5,553 of 10,268 entered, 4,675 both explicitly called and entered |
 | Dependency groups | 345 of 748 entered, 116 with complete callable overlap, zero signed off |
@@ -550,7 +550,15 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   split is unchanged. The three [new mutations](mutations.md) test CDX
   input, output and the rotation direction. Hosted CI passed through
   f7c4726. The same one-branch clustering variation was present there.
-- 2004 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- [Build 165](ccd.md) preserved the ordered atom and bond data across
+  41,857 development records. The [review queue](upstream-review.md)
+  reconciles all 601 findings with submissions and draft proposals.
+- [Carbonyl derivatives](acceptor-gradient.md) added four methods. The
+  unchanged release and snapshot each reproduced 590 failures. The
+  combined proposals passed all 2,007 portable checks. The Cartesian
+  correction is awaiting review. No active optimizer caller was found.
+  Hosted checks passed through ae311bd, including the clustering controls.
+- 2008 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 111 [targeted](mutations.md)
   mutants were caught.
@@ -569,7 +577,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 600 discrepancies remain pending disposition on the unchanged pin.
+  All 601 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -657,7 +665,7 @@ f088eb2d8faf7f28143c64daf645c82d44b239b19ab765da0a7d4e7920d81c7a.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 4775 explicit public targets, 5,553 measured method or constructor entries,
   298 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 423 inputs and the resource digest. Verify rejects 17 damaged
+  binds 424 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -158,6 +158,16 @@ in release, candidate order.
 python scripts/ccd_replay.py reports/local/ccd-release26 reports/local/ccd-merged152
 ```
 
+[Combined build 165](../reports/ccd-combined165.json) through phesamath-003
+on 4a80692d gave the same development counts and no parser exceptions.
+[All four captures](../reports/ccd-replay165.json) agreed on ordered atoms
+and bonds. Generated layouts changed for 105 records between release
+passes and 108 between new passes. The four cross-build counts were 110,
+107, 109 and 108. All 13 corruption controls were rejected. A second comparison
+reproduced the report byte for byte. Use the same
+replay command with `reports/local/ccd-merged165` as the second directory.
+The reserved partition was excluded.
+
 ## Composition overlap with other development data
 
 The [overlap audit](../reports/corpus-overlap.json) uses only the split

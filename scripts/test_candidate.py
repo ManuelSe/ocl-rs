@@ -198,6 +198,11 @@ class CandidateComparison(unittest.TestCase):
                 "HoseCodeTest.oneExpandedEnd",
                 "HoseCodeTest.expandedComparison",
             }),
+            ("phesamath-003", {
+                "ShapePoseTest.rotationAndAxisDerivative",
+                "AcceptorGradientTest.planarControl",
+                "AcceptorGradientTest.cartesianDifferences",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
@@ -228,6 +233,23 @@ class CandidateComparison(unittest.TestCase):
             for key in cases:
                 with self.assertRaises(ValueError):
                     candidate.compare_tests(expected, {**expected, key: "pass"})
+
+    def test_rotation_and_cartesian_failure_order(self):
+        key = "ShapePoseTest.rotationAndAxisDerivative"
+        axis = "org.opentest4j.AssertionFailedError identity:47"
+        later = "org.opentest4j.AssertionFailedError rotationAndAxisDerivative:155"
+        for remaining, failure in (
+            ([], "pass"),
+            (["phesamath-001"], axis),
+            (["phesamath-003"], later),
+            (["phesamath-003", "phesamath-001"], axis),
+        ):
+            with self.subTest(remaining=remaining):
+                expected = candidate.expected_outcomes(remaining)
+                self.assertEqual(failure, expected[key])
+                for incorrect in {axis, later, "pass"} - {failure}:
+                    with self.assertRaises(ValueError):
+                        candidate.compare_tests(expected, {**expected, key: incorrect})
 
     def test_single_failure(self):
         item = read(challenge.folder / "open.json")[0]

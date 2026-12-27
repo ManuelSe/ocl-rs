@@ -1,9 +1,10 @@
 # Java Reference Validation 1.0 · 2026-12-27
 
-**Rust CLOSED.** 600 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 601 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Carbonyl derivatives](acceptor-gradient.md) | 3,456 numerical comparisons and four combinations of fixes | No current optimizer caller identified |
 | [CCD overlap](ccd.md) | 374,165 development rows across three sources | 3,104 reserved records share a composition |
 | [CDX bond orders](cdx-orders.md) | 24 differential runs and 180 round trips per corrected build | Unsupported fractional orders |
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
@@ -236,11 +237,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 683 differences across
-600 focused regressions and eighty-three related methods. All 548 distinct paired
+time with proposed expectations. The pin produced 685 differences across
+601 focused regressions and eighty-four related methods. All 549 distinct paired
 controls passed.
 
-The 2004 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2008 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -295,6 +296,7 @@ is made from internal execution.
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
 | ArrayUtilsCalc | 309 / 646 | 145 / 384 |
+| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
@@ -558,7 +560,7 @@ is made from internal execution.
 | PPTriangle | 146 / 146 | 52 / 64 |
 | PPTriangleCreator | 44 / 45 | 28 / 30 |
 | PPTriangleMatcher | 26 / 26 | 20 / 20 |
-| AcceptorPoint | 166 / 204 | 25 / 30 |
+| AcceptorPoint | 202 / 204 | 30 / 30 |
 | AliphaticPoint | 59 / 65 | 12 / 12 |
 | AromRingPoint | 61 / 65 | 12 / 12 |
 | ChargePoint | 75 / 83 | 20 / 20 |

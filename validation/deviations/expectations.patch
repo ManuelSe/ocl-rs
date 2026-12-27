@@ -3282,3 +3282,22 @@
 
    private static Coordinates v(double x, double y, double z) {
      return new Coordinates(x, y, z);
+@@ -152,7 +152,7 @@
+       double angle = id == 1 ? Math.PI / 4 : -Math.PI / 4;
+       a.getDirectionalityDerivativeCartesian(
+           grad, new double[] {0, 1, 0, 0, 0, 0, 1, 0, 0}, v(1, 0, 0), 3);
+-      assertEquals(-(PIN ? Math.asin(angle) : Math.sin(angle)), grad[1], 1e-14);
++      assertEquals(0, grad[1], 1e-14);
+       // Moving the neighbour along y keeps the rotation axis unchanged.
+       for (double y : new double[] {1 - 1e-5, 1 + 1e-5, 1}) {
+         mol.getAtomCoordinates(0).y = y;
+--- a/AcceptorGradientTest.java
++++ b/AcceptorGradientTest.java
+@@ -6,6 +6,6 @@
+ import org.junit.jupiter.api.Test;
+
+ class AcceptorGradientTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double K = Math.sqrt(.5);
+   private static final double[] BASE = {0, 1.5, 0, 0, 0, 0, 1.25, 0, 0, 4, 3, 2};

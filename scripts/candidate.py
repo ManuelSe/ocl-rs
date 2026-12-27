@@ -250,6 +250,10 @@ def expected_outcomes(outstanding, revision=None):
             "HoseCodeTest.oneExpandedEnd",
             "HoseCodeTest.expandedComparison",
         })
+    if "phesamath-003" in outstanding:
+        failures.update({
+            "AcceptorGradientTest.cartesianDifferences",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
@@ -281,6 +285,14 @@ def expected_outcomes(outstanding, revision=None):
             "MolSubstitutionAuditTest.neighbourKinds",
             "MolSubstitutionAuditTest.plainHydrogenAndSix",
         })
+    # The axis check fails before the Cartesian derivative is reached.
+    # A corrected rotation alone exposes the later error in the same test.
+    if "phesamath-003" in outstanding and "phesamath-001" not in outstanding:
+        shared = "ShapePoseTest.rotationAndAxisDerivative"
+        require(known[shared] == "org.opentest4j.AssertionFailedError identity:47",
+                "changed rotation failure")
+        failures.add(shared)
+        known[shared] = "org.opentest4j.AssertionFailedError rotationAndAxisDerivative:155"
     require(failures <= names & known.keys(), "missing characterization")
     return {key: known[key] if key in failures else "pass" for key in names}
 

@@ -3382,11 +3382,11 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp.AcceptorPoint": {
       "BRANCH": [
-        25,
+        30,
         30
       ],
       "LINE": [
-        166,
+        202,
         204
       ],
       "METHOD": [
