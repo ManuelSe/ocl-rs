@@ -4923,6 +4923,21 @@
     "com.actelion.research.chem.Molecule#setAtomX(ID)V",
     "com.actelion.research.chem.StereoMolecule#<init>()V"
   ],
+  "ChemistryPopupTest.beforeContent": [
+    "com.actelion.research.chem.reaction.Reaction#<init>()V",
+    "com.actelion.research.gui.JChemistryView#<init>(III)V",
+    "com.actelion.research.gui.JChemistryView#getChemistryBounds()Lcom/actelion/research/gui/generic/GenericRectangle;",
+    "com.actelion.research.gui.JChemistryView#isEditable()Z",
+    "com.actelion.research.gui.JChemistryView#setContent(Lcom/actelion/research/chem/reaction/Reaction;)V"
+  ],
+  "ChemistryPopupTest.emptyControls": [
+    "com.actelion.research.chem.reaction.Reaction#<init>()V",
+    "com.actelion.research.gui.JChemistryView#<init>(III)V",
+    "com.actelion.research.gui.JChemistryView#getChemistryBounds()Lcom/actelion/research/gui/generic/GenericRectangle;",
+    "com.actelion.research.gui.JChemistryView#isEditable()Z",
+    "com.actelion.research.gui.JChemistryView#setContent(Lcom/actelion/research/chem/reaction/Reaction;)V",
+    "com.actelion.research.gui.JChemistryView#setContent([Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
   "ChemistryViewStateTest.detached": [
     "com.actelion.research.chem.DrawingObjectList#<init>()V",
     "com.actelion.research.chem.SmilesParser#<init>()V",

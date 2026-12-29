@@ -1753,3 +1753,17 @@ Measure stereo identity by checking the partition within every timed
 panel, including contrasts for geometry and isotope. This leaves
 exact encoding compatibility to the reference observations. Protocol v3
 has its own report binding. Replay older reports at the matching commit.
+
+## 2026-12-29 · Interactions within a single input
+
+Test the intersection of related changes on the same molecule or
+record in addition to separate examples. A clean source merge does
+not exclude a behavior change. Hold a proposal with a known unsafe
+interaction pending correction and direct review. Keep extensions
+to the same missing state under the existing finding. Any changed
+revision must still receive its own approval.
+
+For cyclic ligands reverse the marker at each substituted site when
+traversing that arm in the opposite direction. Keep the expected edge
+count for the default acyclic Java probe. Explicitly opt into a graph
+with two cycles for this series.

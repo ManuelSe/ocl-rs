@@ -759,3 +759,23 @@ four integration orders and pair checks. The resulting tree was
 `4712f5327e3fc1d70edc343272fe0a7112de4433`. Both diff views matched
 for all 403 drafts. All 29 negative cases were rejected. Both widths
 retained 659 member ratings and the molfile-003 hold remained active.
+
+## December 29 pooled interactions and empty views
+
+For tree `4712f5327e3fc1d70edc343272fe0a7112de4433` the 479 proposals
+supplied 756 runnable examples. Separate builds and the combined JAR
+gave 749 identical results. Seven differed only in diagnostics such as
+line numbers, temporary paths, elapsed time and memory. Four intentional
+exception demonstrations were included.
+
+The empty view revision 4c94a570 adds a popup guard under chemistryview-002.
+The isolated change passed seven checks and the pooled and integrated
+changes passed ten each, both with and without Java assertions.
+All 479 proposals and 568 overlapping pairs passed the integration checks
+at 46b34fc3, yielding tree `961e92c0bf91e1f30a7b467daf4e3ba18fb5eb45`.
+Both views of all 403 pending diffs matched. All 29 altered cases
+were rejected, and 659 member labels were visible at both widths.
+
+The local app also blocks molecule3d-group-001 while a match on a
+reordered target is being investigated. The browser and server rejected
+both this group and molfile-003. No approval was recorded.

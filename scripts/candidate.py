@@ -502,6 +502,7 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "ChemistryViewStateTest.detached",
             "ChemistryViewStateTest.range",
+            "ChemistryPopupTest.beforeContent",
         })
     if "structureview-001" in outstanding:
         failures.update({

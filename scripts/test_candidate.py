@@ -457,6 +457,7 @@ class CandidateComparison(unittest.TestCase):
                 "ChemistryViewStateTest.disabledBeforeLoad",
                 "ChemistryViewStateTest.detached",
                 "ChemistryViewStateTest.range",
+                "ChemistryPopupTest.beforeContent",
             }),
             ("structureview-001", {
                 "StructureViewTest.coordinates",

@@ -139,6 +139,7 @@
   "ChemicalTransferTest.v3000Query": "org.opentest4j.AssertionFailedError v3000Query:141",
   "ChemistryClipboardTest.componentOrder": "org.opentest4j.AssertionFailedError componentOrder:180",
   "ChemistryClipboardTest.merge": "org.opentest4j.AssertionFailedError merge:140",
+  "ChemistryPopupTest.beforeContent": "java.lang.NullPointerException release:26",
   "ChemistryViewStateTest.detached": "java.lang.NullPointerException paint:38",
   "ChemistryViewStateTest.disabledBeforeLoad": "java.lang.NullPointerException lambda$disabledBeforeLoad$1:54",
   "ChemistryViewStateTest.range": "java.lang.ArrayIndexOutOfBoundsException lambda$range$5:101",

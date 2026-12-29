@@ -6,6 +6,25 @@ the domain matrix. Review the [840 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 pooled interactions and cyclic stereo
+
+[Allene queries](query-axis.md) pass all 360 checks only with both
+parser changes. Keep the molfile-003 approval hold pending resolution
+of #280 and renewed review. A separate local hold on molecule3d-group-001
+guards a moving-atom selection interaction under investigation.
+
+[Sketch](sketch-interaction.md), [ODE](review-ode.md) and
+[clipboard](chemistry-view-transfer.md) review retained S3-A. A popup
+on a new reaction view reproduced another failure of the same empty
+state. Include the event check under chemistryview-002. No system
+clipboard or native menu was used. The [cyclic arm](cyclic-arms.md)
+panel matched all 256 predicted classes on 2,048 drawings.
+
+Hosted [efc931f](https://github.com/ManuelSe/ocl-rs/actions/runs/52534817601)
+replayed 3,133 cases. Method reach and mutation evidence matched.
+Local and hosted branch coverage differed only at worker polling in
+ExhaustiveFragmentsStatistics and line 576 of RandomForest.
+
 ## December 29 transfer and benchmark checks
 
 [Shape and Flexophore transfer](descriptor-transfer.md) reproduced
@@ -430,11 +449,11 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,151 passed, zero skipped |
-| Proposed corrections on the pin | 1,086 expected differences across 840 findings, 779 distinct paired controls passed |
-| Combined local proposals | 3,150 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,153 passed, zero skipped |
+| Proposed corrections on the pin | 1,087 expected differences across 840 findings, 779 distinct paired controls passed |
+| Combined local proposals | 3,152 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 135 detected at their required assertions |
-| Public methods and constructors | 8,480 of 10,268 entered, 8,033 both explicitly called and entered |
+| Public methods and constructors | 8,481 of 10,268 entered, 8,033 both explicitly called and entered |
 | Dependency groups | 569 of 748 entered, 318 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
@@ -1156,7 +1175,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3151 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3153 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1261,9 +1280,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8370 explicit public targets, 8,480 measured method or constructor entries,
+- 8370 explicit public targets, 8,481 measured method or constructor entries,
   592 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 728 inputs and the resource digest. Verify rejects 17 damaged
+  binds 734 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

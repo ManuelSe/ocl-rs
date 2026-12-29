@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-246 additional methods exercise consequences of the same findings.
+247 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -249,6 +249,7 @@ basis. None of these sites authorizes a scientific exception.
 | WMFCommandsTest.nestedCopies | Alternating nested graphics copies applies the wrong translations and colors to subsequent atom labels. |
 | VerticalPanelTest.alignment | Horizontal and vertical alignment include the outer gaps in the available space, displacing centered and trailing components. |
 | VerticalPanelTest.resize | Hiding the first button and shrinking a panel leaves a stale position on the last visible component. |
+| ChemistryPopupTest.beforeContent | Right-clicking a read-only reaction view before any content has been supplied reads the missing depiction while building the save menu. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -315,8 +316,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3151 JUnit methods, the following release check
-requires 988 specific failures among 3150 portable methods. Four are
+For the test revision with 3153 JUnit methods, the following release check
+requires 989 specific failures among 3152 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -416,7 +417,7 @@ For editorstereo-001, 4 additional checks are required.
 For smiledata-001, 2 additional checks are required.
 For nativemdl-001, 2 additional checks are required.
 For chemistryview-001, 1 additional check is required.
-For chemistryview-002, 2 additional checks are required.
+For chemistryview-002, 3 additional checks are required.
 For structureview-001, 2 additional checks are required.
 For cdx-015, 2 additional checks are required.
 For rigidfragment-005, 1 additional check is required.

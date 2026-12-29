@@ -140,6 +140,7 @@
       "ChemicalSpaceTest",
       "ChemicalTransferTest",
       "ChemistryClipboardTest",
+      "ChemistryPopupTest",
       "ChemistryViewStateTest",
       "ChiralityAuditTest",
       "CipAuditTest",

@@ -5245,3 +5245,14 @@
 
    private static Container panel(
        VerticalFlowLayout layout, int top, int left, int bottom, int right) {
+--- a/ChemistryPopupTest.java
++++ b/ChemistryPopupTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ChemistryPopupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Read-only, no drag or drop, no content to save. These cases must never display a menu.
+   private static JChemistryView empty(int type) {

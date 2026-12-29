@@ -4,6 +4,11 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Cyclic arms](cyclic-arms.md) | 2,048 inputs with 16 meso classes | Fused and relative cases |
+| [Allene queries](query-axis.md) | 360 checks, four targets each with two parser modes | Approval hold against #280 |
+| [Sketch interaction](sketch-interaction.md) | 84 pooled round trips | Native viewers |
+| [ODE rows](review-ode.md) | 40 file and reader combinations | Other dialects |
+| [Clipboard transfer](chemistry-view-transfer.md) | Five formats and popup events | Delayed Java transfer aliasing, native devices |
 | [Descriptor transfer](descriptor-transfer.md) | Eight shapes and 25 histogram cases | Legacy records, dense writer compatibility |
 | [Reaction streams](review-reaction-streams.md) | Five edit and fragmentation checks across stream versions | Missing and overwritten IDs |
 | [Nitro and nested stereo](review-nitro-mirrors.md) | 384 inferred charges with 832 controls, 1,856 stereo drawings | External prevalence |
@@ -418,11 +423,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1086 differences across
-840 focused regressions and 246 related methods. All 779 distinct paired
+time with proposed expectations. The pin produced 1087 differences across
+840 focused regressions and 247 related methods. All 779 distinct paired
 controls passed.
 
-The 3151 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3153 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -477,7 +482,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,480 were entered](../reports/reach.json)
+Of 10,268 public methods and constructors, [8,481 were entered](../reports/reach.json)
 (82.6%), 8370 were explicitly called (81.5%) and 8033 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
