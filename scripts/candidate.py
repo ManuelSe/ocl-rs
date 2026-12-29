@@ -286,6 +286,9 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "SubFlexophoreTest.repeatedType",
             "SubFlexophoreTest.explicitSwap",
+            "FragmentDestinationTest.freshFragment",
+            "FragmentDestinationTest.reusedFragment",
+            "FragmentDestinationTest.unrelatedMapping",
         })
     if "subflex-002" in outstanding:
         failures.update({
@@ -641,6 +644,15 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "Molecule3dReuseTest.plainSource",
             "Molecule3dReuseTest.directAddAndTypedCopy",
+        })
+    if "molfile-006" in outstanding:
+        failures.update({
+            "MolfileListIdentityTest.labelledOxygen",
+            "MolfileListIdentityTest.multipleElements",
+        })
+    if "markush-003" in outstanding:
+        failures.update({
+            "MarkushQuerySelectionTest.terminalHeteroatom",
         })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})

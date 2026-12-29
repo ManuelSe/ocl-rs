@@ -1789,3 +1789,22 @@ Keep the matching correction and per-atom state changes together.
 Check plain as well as typed input on reused destinations. Clearing
 a previously deleted slot must also remove its annotations, flags and
 partial charge before another atom is copied into it.
+
+## 2026-12-29 · Behavior dependencies between independently merging changes
+
+Preserve separate reviews for reaction key migration and for missing
+reactant fingerprints. Gate approval of the worker changes on both
+merges. A cap can turn either existing false positive into the only
+returned row. Keep progress, status, interruption and cap examples
+in separate sections and retain their individual confidence grades.
+
+Pool mutation swaps with post-edit stereo repair. For copied point
+sets, carry weights and parent indices through selection, ordering and
+destination reuse. Leave the compact representation separate because
+its record layout can be corrected independently. A parser problem
+that predates enumeration remains its own proposal. Check a plain
+alternative alongside a restricted one before enabling fragment mode.
+
+Count common seeds once across molecules and traversals. Check sets
+of allowed configurations independently from equality of encodings.
+Do not infer configuration loss from the number of distinct IDCodes.

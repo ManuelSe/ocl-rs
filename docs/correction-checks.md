@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-251 additional methods exercise consequences of the same findings.
+257 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -254,6 +254,12 @@ basis. None of these sites authorizes a scientific exception.
 | BondSelectionHydrogenTest.threonine | An explicit-hydrogen stereocenter needs the larger bond mask, current parities and preservation of the omitted wedge during the copy. |
 | Molecule3dReuseTest.plainSource | After clearing a grown destination, an atom copied from a plain molecule must not inherit flags, a name or a partial charge from an earlier atom. |
 | Molecule3dReuseTest.directAddAndTypedCopy | Direct addition and typed atom transfer after clearing must preserve the intended fields and leave the source independent. |
+| MolfileListIdentityTest.labelledOxygen | Preserve the charge, isotope, element and map on an oxygen inclusion when reading both molfile revisions. |
+| MolfileListIdentityTest.multipleElements | An inclusion list with two possible elements must not introduce an extra Markush attachment point. |
+| MarkushQuerySelectionTest.terminalHeteroatom | A selected terminal nitrogen or oxygen must keep its list and degree restriction in either order of a mixed group. |
+| FragmentDestinationTest.freshFragment | Copying a fragment into a new destination transfers its parent positions independently. |
+| FragmentDestinationTest.reusedFragment | A shorter fragment replaces all old parent positions on reuse. |
+| FragmentDestinationTest.unrelatedMapping | A source without a mapping clears the unrelated indices on a reused fragment. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -320,8 +326,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3164 JUnit methods, the following release check
-requires 996 specific failures among 3163 portable methods. Four are
+For the test revision with 3174 JUnit methods, the following release check
+requires 1003 specific failures among 3173 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -370,7 +376,7 @@ For docking-014, 1 additional check is required.
 For mcsmap-001, 9 additional checks are required.
 For interaction-008, 4 additional checks are required.
 For divergence-001, 2 additional checks are required.
-For subflex-001, 2 additional checks are required.
+For subflex-001, 5 additional checks are required.
 For subflex-002, 1 additional check is required.
 For subflex-003, 1 additional check is required.
 For alignmentshape-010, 2 additional checks are required.
@@ -451,6 +457,8 @@ For wmf-007, 2 additional checks are required.
 For verticalflow-001, 2 additional checks are required.
 For bondvector-002, 2 additional checks are required.
 For molecule3d-001, 2 additional checks are required.
+For molfile-006, 2 additional checks are required.
+For markush-003, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -838,7 +846,8 @@ rejects the comparison.
     --outstanding uniquelist-001 --outstanding slidingwindow-001 \
     --outstanding verticalflow-001 --outstanding bondvector-002 \
     --outstanding frag3d-005 --outstanding structureselection-001 \
-    --outstanding srsearch-004 --outstanding cip-003
+    --outstanding molfile-006 --outstanding srsearch-004 \
+    --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

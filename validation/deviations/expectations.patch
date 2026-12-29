@@ -5300,3 +5300,36 @@
 
    private static Molecule3D used() {
      var m = new Molecule3D(1, 1);
+--- a/MolfileListIdentityTest.java
++++ b/MolfileListIdentityTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MolfileListIdentityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule pair(int second) {
+     var m = new StereoMolecule();
+--- a/MarkushQuerySelectionTest.java
++++ b/MarkushQuerySelectionTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MarkushQuerySelectionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var parser = new SmilesParser();
+--- a/FragmentDestinationTest.java
++++ b/FragmentDestinationTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentDestinationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static MolDistHistViz parent() {
+     var p = new MolDistHistViz(4);

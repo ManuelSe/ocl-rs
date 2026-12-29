@@ -235,6 +235,9 @@ class CandidateComparison(unittest.TestCase):
                 "SubFlexophoreTest.reversedParent",
                 "SubFlexophoreTest.repeatedType",
                 "SubFlexophoreTest.explicitSwap",
+                "FragmentDestinationTest.freshFragment",
+                "FragmentDestinationTest.reusedFragment",
+                "FragmentDestinationTest.unrelatedMapping",
             }),
             ("subflex-002", {
                 "SubFlexophoreTest.hardFragment",
@@ -596,6 +599,15 @@ class CandidateComparison(unittest.TestCase):
                 "Molecule3dClearTest.clearAndExtract",
                 "Molecule3dReuseTest.plainSource",
                 "Molecule3dReuseTest.directAddAndTypedCopy",
+            }),
+            ("molfile-006", {
+                "MolfileListIdentityTest.singletonLists",
+                "MolfileListIdentityTest.labelledOxygen",
+                "MolfileListIdentityTest.multipleElements",
+            }),
+            ("markush-003", {
+                "MarkushEnumerationTest.queryChoice",
+                "MarkushQuerySelectionTest.terminalHeteroatom",
             }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",

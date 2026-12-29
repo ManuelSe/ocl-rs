@@ -846,7 +846,8 @@
     "verticalflow-001",
     "bondvector-002",
     "frag3d-005",
-    "structureselection-001"
+    "structureselection-001",
+    "molfile-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

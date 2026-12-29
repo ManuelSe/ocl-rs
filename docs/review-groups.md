@@ -809,3 +809,38 @@ The 402 pending proposals cover 662 findings. All diffs were checked
 and 29 altered requests were rejected. The superseded revision is
 blocked, as are the original mutation swap and mixed Markush drafts
 while their replacements are tested. Keep molfile-003 on hold for #280.
+
+## December 29 selected products, fragment destinations and worker limits
+
+| Draft | Rating | Evidence and approval condition |
+| --- | --- | --- |
+| markush-group-003 | S3-C | Explicit restrictions survive selection while ordinary siblings retain their hydrogen count. Enumeration semantics need review. |
+| molfile-006 | S3-B | V2000 property loss and V3000 zero element share a list conversion boundary. Singleton input convention is uncertain. |
+| mutator-group-002 | S2-B | A swap alone gave stereo warnings on 48 products. All 732 passed with cleanup. |
+| subflex-group-002 | S2-B | 48 merge orders agreed. All 18 reused mappings were repaired. |
+| search-group-008 | S2-D | Status is S2-B after the listener failure. The progress range remains D. Wait for rxsearch-group-004 and rxsearch-003. |
+
+The worker group was checked with both matching patches in each
+order. The status listener returned both hits in all four runs.
+The app rejected approval and publication before the prerequisites
+were met. Across 25 pairs of simulated records, only two confirmed
+merges satisfied the condition. Substituting a different job revision
+kept approval blocked. The original molfile-003 hold for #280 remains.
+
+The 474 heads, including 76 open proposals, produced
+`c756dac0848f9ecb49c48a2e9898b001ffbd9a16`
+in four integration orders. All 562 overlapping pairs merged in the
+tested directions. The 398 unapproved proposals cover 663 individual
+findings. All 398 diffs loaded and 29 invalid requests were rejected.
+These checks apply to the captured revisions on 46b34fc3. They cannot
+exclude a semantic interaction outside the exercised cases.
+
+The tested Markush and mutation revisions passed the full corrected
+comparison before their holds were removed. Earlier revisions stay
+blocked. The negative comparison initially lacked six entries because
+the candidate unit test was run before recording the new observations.
+After recording those entries, all nine comparison tests passed.
+The Smile variance and correlation proposals are temporarily blocked
+pending checks on translated data. A short patch can target a different
+overload when applied out of order. The Git merges used here gave the
+intended files.

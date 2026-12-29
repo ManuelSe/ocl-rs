@@ -8448,5 +8448,15 @@
     "evidence": "docs/movable-match.md",
     "observed": "A match is reported only when the wrong oxygen is bonded.",
     "expected": "Only the bond to the movable oxygen should be matched."
+  },
+  {
+    "id": "molfile-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolfileListIdentityTest.singletonLists",
+    "control": "MolfileListIdentityTest.explicitElements",
+    "evidence": "docs/review-markush.md",
+    "observed": "V3000 overwrites the list atom with zero. V2000 can drop previously read properties on singleton inclusion lists. A longer V3000 list can also be counted as a Markush attachment point.",
+    "expected": "Oxygen-18 should remain oxygen-18 with the same charge and map. A nitrogen or oxygen list should remain distinct from an attachment point."
   }
 ]

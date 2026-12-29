@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 843 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 844 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Markush queries](review-markush.md) | 36 definitions, 1,512 paired searches | Query policy and single-element lists |
+| [Substituent swaps](swap-sequences.md) | 732 applied products, 168 scoring snapshots | 24 snapshots with different stereo |
+| [Flexophore copies](flexophore-copy-review.md) | 16 subsets, 24 point selections, 18 reuses | Destination overload usage |
+| [Worker scheduling](reaction-search-interactions.md) | 16 subsets, 60 search cases and a listener | Missing fingerprints, key migration |
+| [Relative stereo alternatives](relative-orbit-review.md) | 9,696 stereogenic inputs | 448 directed splits, including unambiguous centres |
+| [Conformer return order](conformer-order.md) | 8,192 seed blocks and 10 negative controls | One rotor, shared proposal order |
 | [Movable atom search](movable-match.md) | 576 matches, typed and plain copy after reuse | Ordering relied on by external callers |
 | [Coordinate groups](coordinate-group-order.md) | 192 mixed and 192 exclusion cases | Tied assignments |
 | [Masked edits](masked-edit-paths.md) | 80 stereo drawings, worker and copy controls | Keep mask and parity corrections together |
@@ -429,11 +435,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1094 differences across
-843 focused regressions and 251 related methods. All 782 distinct paired
+time with proposed expectations. The pin produced 1101 differences across
+844 focused regressions and 257 related methods. All 783 distinct paired
 controls passed.
 
-The 3164 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3174 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
