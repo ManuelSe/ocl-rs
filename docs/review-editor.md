@@ -158,3 +158,109 @@ Revision `fa6df2493a223a89fa4500b956d007e8a939a4c6` supersedes
 classes for INTEGRATED. The [combined tree](review-groups.md)
 passed the portable suite with both additional methods. Both fail at
 the mapped position checks on the pin when correction is required.
+
+## Clearing the editor while a layout is pending
+
+[EditorPendingTest](../validation/java/src/test/java/EditorPendingTest.java)
+loads ethane and ethene as separate sides of a reaction, then calls
+`clearAll()` before the first paint. After painting, the combined molecule
+contains zero atoms. The reaction still reports both participants. Undo
+and repaint produce a single four-atom reactant and no product. Painting
+once before clearing avoids both symptoms. The fragment-only case also
+returns two stale fragments and merges them on undo.
+
+The role expectation follows from the supplied participants. Ethane has a
+single bond and ethene a double bond. Their initial coordinates can overlap
+because each has its own coordinate system. The two structures have no
+assigned positions relative to the arrow until layout. The original
+reaction and bond orders must survive undo regardless of repaint timing.
+
+The pin, release 2026.12.2 and parent 4a80692d agree. The assertion-enabled
+JUnit checks use the existing `EditorUndoTest` parity preparation to isolate
+this behavior. An independent Java 8 example used an ordinary editor and
+the default disabled assertions. Its printed counts were 0 atoms and 2
+participants after clear, then 1 reactant and 0 products after undo.
+With the pending-layout correction alone and with all four changes, the
+counts were 0 and 0, then 1 and 1. Suggested severity and confidence are
+S2-B. The inconsistent public readings are reproducible. The frequency of
+calls during this interval is unknown.
+
+### Why the fixes interact
+
+`GenericEditorArea.update` retains the higher priority request. Clearing
+the molecule requests a redraw, leaving a pending fragment layout in
+place. The next paint skips fragment analysis and uses the old fragments.
+After undo the overlapping coordinates cause them to be grouped together.
+
+The state draft also cancels a pending layout when undoing a paste.
+That cancellation works when the snapshot is an already painted reaction.
+It introduces a regression if load, clear and undo all occur before the
+first paint. With just the stereo and drawing fixes, the product remains
+on its own side in that sequence. Adding the state draft loses the product
+in all 36 variants. `undoBeforeFirstPaint` guards this formerly passing path.
+
+The supplement saves the pending fragments, their atom membership and the
+reactant count when clearing. It resets the live layout and replays the
+saved layout on undo. This costs two copies of the fragments across clear
+and undo in that interval. Later snapshots discard the pending state. The
+stereo and state edits also meet at the fragment initialization in
+`setReaction`. Keeping these edits together with protection of the default
+arrow allows the complete undo path to be reviewed and tested together.
+
+### Cross-checks
+
+[EditorLayoutSequences](../validation/differential/EditorLayoutSequences.java)
+uses a real offscreen drawing context on the Swing event thread, with a
+synthetic clipboard and no native window. Each build runs six sequences
+across 36 inputs. The sequences are load, clear after painting, clear before
+painting, clear and undo before painting, paste with repaint and paste with
+immediate undo. The inputs cross H or D entered first, both wedge directions
+or no wedge, three helper levels on each input and optional CIP calculation
+on the combined structure.
+
+With Br to the right on an up wedge, Cl below, F left and H or D above,
+the priority order Br, Cl, F, hydrogen gives R in screen coordinates.
+The opposite wedge on the product gives S. Both directions are reversed
+together. The plain pair must stay unspecified. Fresh copies with invalidated
+helpers are checked after two paints. Map numbers, isotope, mapping mode,
+connectivity, arrow sides and all substituent vectors are checked on
+the individual structures and the combined graph. The 1e−7 drawing-unit
+tolerance is the one used in the original editor checks. Protected text
+must survive undo. A delete click must leave the same protected arrow
+in the list before repaint could replace it.
+
+All 16 subsets of fa6df249, 4d564e96, 6c1589c6 and the pending-layout
+supplement were tested on 4a80692d. The first three combined matched
+`GenericEditorArea` and `DrawingObjectList` in tree f7e808f6 byte for byte.
+Counts below are failed workflows out of 216. Only the first failure per
+workflow is counted. On the original with assertions enabled, the existing
+parity precondition can mask later failures.
+
+| Build | Assertions on | Assertions off |
+| --- | ---: | ---: |
+| Pin, release or parent | 216 | 216 |
+| Stereo and drawing only | 144 | 144 |
+| All three original drafts or f7e808f6 | 72 | 72 |
+| All four except stereo | 216 | 108 |
+| All four except state | 108 | 108 |
+| All four except drawing | 216 | 216 |
+| All four together or f7e808f6 with supplement | 0 | 0 |
+
+The 72 failures split evenly between stale fragments and the new immediate
+undo regression. The four focused JUnit cases passed with pinned expectations
+on the original builds and with candidate expectations on the supplement
+alone and both complete builds. The latter two and the pin also passed
+the 17 existing state, undo and stereo tests. Native event dispatch timing,
+platform clipboards and multi-level history were outside this review.
+
+Set `JAR` to the build under test. Add `observe` after the class name to
+record expected failures on historical builds. A strict run exits nonzero
+if any sequence fails.
+
+```sh
+classes=$(mktemp -d)
+javac -proc:none -cp "$JAR" -d "$classes" validation/differential/EditorLayoutSequences.java
+for flag in -ea -da; do
+  java "$flag" -Xmx192m -Djava.awt.headless=true -cp "$classes:$JAR" EditorLayoutSequences
+done
+```
