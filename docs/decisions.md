@@ -1927,3 +1927,15 @@ to pass the larger comparison separately and in the combined tree.
 Record observed receivers, exceptional calls and inferred bodies
 separately from direct method counters. No issue was closed by these
 checks.
+
+## December 29 · Separate move selection from rotation composition
+
+Use each seed once for the eight-step frequency screen. Keep a repeat
+capture solely for reproduction. Reported geometry and PLP scores can
+agree with an incorrectly composed rotation. Retain that distinction
+and report the follow-up on alignment-002 separately. Do not treat
+a fix on a newer tree as a passing reference on the pin.
+
+Observe callbacks on other threads only when the selected test has an
+isolated JVM. Preserve the symbolic interface and all unmapped events.
+No indirect body enters the public method numerator.

@@ -4,8 +4,8 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
-| [Test receivers](receivers.md) | 218 test roots and 290 directly observed declarations | Indirect calls and unmapped types |
-| [Successive docking moves](pose-paths.md) | Protocol committed before capture | Development study in progress |
+| [Test receivers](receivers.md) | 295 declarations attempted, 293 returned across both modes | Indirect calls and unmapped types |
+| [Successive docking moves](pose-paths.md) | 131,072 frames twice, 144 bounds passed | Known rotation error after first turn |
 | [Relative mirrors](relative-mirrors.md) | 3,072 drawings with two coordinate options | Known inversion at mask 255 and key 105 |
 | [Alkene RXN](alkene-rxn.md) | 768 external records on 11 paths | Unknown, cyclic and mixed stereo |
 | [MMFF94 benchmark](mmff-benchmark.md) | 144 finite differences and two 30-JVM runs | Fork variability and wider chemistry |

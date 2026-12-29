@@ -1,0 +1,1209 @@
+{
+  "below": 15982,
+  "comparisons": [
+    {
+      "bound": 0.018597116643628016,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018820912216544645,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.019573679143627988,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.019797474716544673,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.022238880966544645,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.020061960393628016,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.023459584091544673,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.021282663518627988,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.022381296331128016,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020163685654044645,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.022686472112377988,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020468861435294673,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020672311956128016,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.019634714299878016,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.021893015081127988,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018414011174877988,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.023642689560294645,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019573679143628016,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018820912216544673,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.020651966904044673,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.017783314560294645,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.019492298935294645,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.019797474716544673,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.017925729924877988,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.022076120549878016,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018576771591544645,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019146433049877988,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019756784612377988,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.023968210393628016,
+      "category": 0,
+      "kind": "slot",
+      "passed": true,
+      "start": 8
+    },
+    {
+      "bound": 0.022055775497794645,
+      "category": 1,
+      "kind": "slot",
+      "passed": true,
+      "start": 8
+    },
+    {
+      "bound": 0.018820912216544673,
+      "category": 2,
+      "kind": "slot",
+      "passed": true,
+      "start": 8
+    },
+    {
+      "bound": 0.020733347112377988,
+      "category": 3,
+      "kind": "slot",
+      "passed": true,
+      "start": 8
+    },
+    {
+      "bound": 0.018461482963072436,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.019200686522100226,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018725968640155778,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018569989907516883,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.021574275931822436,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018895510740850226,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.020312882702655778,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018753095376266883,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018176652233905778,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018020673501266883,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.017708716035989107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.019722876192239107,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018081708657516883,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.017715497720016883,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.019831383136683554,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018061363605433554,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 1
+    },
+    {
+      "bound": 0.018102053709600226,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.020414607963072436,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.021072431313766883,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018848038952655778,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.022923831053350226,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.021452205619322436,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018237687390155778,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018054581921405778,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.017810441296405778,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.022937394421405778,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018319067598489107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018732750324183554,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018753095376266883,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.018936200845016883,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.019234594942239107,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.017939293292933554,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 2
+    },
+    {
+      "bound": 0.020543459959600226,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018712405272100226,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.019668622720016883,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020495988171405778,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.022489803275572436,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.021397952147100226,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020340009438766883,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018970109265155778,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018787003796405778,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.019424482095016883,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.017891821504739107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.021859106660989107,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.021533585827655778,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018753095376266883,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018305504230433554,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.018319067598489107,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 3
+    },
+    {
+      "bound": 0.020902889213072436,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.019566897459600226,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.020862199108905778,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018848038952655778,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018583553275572436,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.020116213865850226,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.017776532876266883,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018176652233905778,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018203778970016883,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018936200845016883,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.019661841035989107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018196997285989107,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.019058271157516883,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018875165688766883,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.017708716035989107,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.019526207355433554,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 4
+    },
+    {
+      "bound": 0.018217342338072436,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.024015682181822436,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018298722546405778,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.017993546765155778,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.017790096244322436,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018468264647100226,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018359757702655778,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018237687390155778,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019302411782516883,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019946671765155778,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.017878258136683554,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018000328449183554,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019824601452655778,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019214249890155778,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018366539386683554,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.019051489473489107,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 5
+    },
+    {
+      "bound": 0.018400447806822436,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.017735842772100226,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.019458390515155778,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018875165688766883,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018163088865850226,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.019377010306822436,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018631025063766883,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018054581921405778,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.019092179577655778,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018359757702655778,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018746313692239107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018793785480433554,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.020923234265155778,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.017810441296405778,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.018929419160989107,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.020028051973489107,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 6
+    },
+    {
+      "bound": 0.020360354490850226,
+      "category": 0,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019261721678350226,
+      "category": 1,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018359757702655778,
+      "category": 2,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018203778970016883,
+      "category": 3,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019261721678350226,
+      "category": 4,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019377010306822436,
+      "category": 5,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.017749406140155778,
+      "category": 6,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018508954751266883,
+      "category": 7,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018542863171405778,
+      "category": 8,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.020340009438766883,
+      "category": 9,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.017830786348489107,
+      "category": 10,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018183433917933554,
+      "category": 11,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018909074108905778,
+      "category": 12,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019302411782516883,
+      "category": 13,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.018244469074183554,
+      "category": 14,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    },
+    {
+      "bound": 0.019905981660989107,
+      "category": 15,
+      "kind": "pair",
+      "passed": true,
+      "start": 7
+    }
+  ],
+  "idle": 0,
+  "inputs": {
+    "FlexibleMoveProbe.java": "5bbf8fbf940d5dc1b0950672e72b8a4aaa5c8f7f3d848432267514365e55fef7",
+    "MoveProbe.java": "984996898ebfb913989bcf35b85e47e7459eff6645de04087296b89885e822db",
+    "PosePathProbe.java": "8110869445a52c2cb02c54454ae90fefcdbb4ff2bd3c18a99829ac51aa7afe1e",
+    "flexible_moves.py": "00c1ab8193e53a8fcb7f8f9146614d576495bac9d6b987d54f2ad23000fc745d",
+    "moves.py": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
+    "openchemlib-2026.12.1.jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "pose_paths.py": "605886a2f051d20a241bd86e30d735501c7d8707dc6ccb8327724d9919698afe"
+  },
+  "margin": 0.036,
+  "max_position": 3.972054645195637e-15,
+  "max_score": 2.1316282072803006e-14,
+  "pairs": [
+    [
+      1808,
+      1845,
+      927,
+      896,
+      1757,
+      1840,
+      953,
+      893,
+      918,
+      905,
+      455,
+      422,
+      904,
+      910,
+      490,
+      461
+    ],
+    [
+      1827,
+      1776,
+      855,
+      929,
+      1906,
+      1759,
+      919,
+      916,
+      912,
+      996,
+      445,
+      472,
+      893,
+      890,
+      430,
+      459
+    ],
+    [
+      1867,
+      1837,
+      878,
+      956,
+      1742,
+      1881,
+      867,
+      931,
+      928,
+      882,
+      452,
+      387,
+      973,
+      893,
+      465,
+      445
+    ],
+    [
+      1768,
+      1851,
+      962,
+      929,
+      1806,
+      1860,
+      909,
+      918,
+      902,
+      890,
+      423,
+      447,
+      888,
+      891,
+      455,
+      485
+    ],
+    [
+      1812,
+      1717,
+      920,
+      915,
+      1819,
+      1833,
+      921,
+      919,
+      884,
+      947,
+      458,
+      460,
+      945,
+      935,
+      466,
+      433
+    ],
+    [
+      1809,
+      1821,
+      939,
+      891,
+      1828,
+      1793,
+      895,
+      916,
+      933,
+      921,
+      438,
+      473,
+      963,
+      912,
+      435,
+      417
+    ],
+    [
+      1864,
+      1846,
+      921,
+      902,
+      1846,
+      1793,
+      911,
+      897,
+      924,
+      867,
+      453,
+      463,
+      930,
+      884,
+      464,
+      419
+    ]
+  ],
+  "passed": true,
+  "power": 0.995050136493089,
+  "radius": 0.01770193435196133,
+  "seeds": 16384,
+  "sha256": "c11cdac64003e533a80fb3d5be834a5f4182fcd536fc8c014e5ebae9deeab649",
+  "slots": [
+    [
+      5476,
+      5443,
+      2700,
+      2765
+    ],
+    [
+      5387,
+      5500,
+      2825,
+      2672
+    ],
+    [
+      5538,
+      5421,
+      2649,
+      2776
+    ],
+    [
+      5510,
+      5493,
+      2662,
+      2719
+    ],
+    [
+      5364,
+      5492,
+      2749,
+      2779
+    ],
+    [
+      5460,
+      5432,
+      2765,
+      2727
+    ],
+    [
+      5533,
+      5447,
+      2707,
+      2697
+    ],
+    [
+      5564,
+      5390,
+      2749,
+      2681
+    ]
+  ]
+}

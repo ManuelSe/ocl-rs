@@ -46,3 +46,47 @@ carbon pair contributions. Retain the existing limits of 1e−9 Å per
 site and 1e−9 PLP units. Reject mixed moves, wrong centroid, changed
 scores, displaced hydrogens, misordered keys, missing frames and
 altered transition counts. Do not replace an unsuccessful block.
+
+## Reproduction
+
+After setup run the following commands from the repository root.
+
+```sh
+python3 scripts/test_pose_paths.py
+python3 scripts/pose_paths.py
+cmp reports/pose-paths.json reports/local/pose-paths.json
+```
+
+The [probe](../validation/ensembles/PosePathProbe.java) reuses the
+existing fixture and restores the static seed on exit. The [driver](../scripts/pose_paths.py)
+runs the first schedule in one JVM and the second in three JVMs, then
+checks every frame. The [summary](../reports/pose-paths.json) identifies
+the input digests. The two large text captures stay in reports/local.
+The probability bounds assume independent blocks. Distinct deterministic
+seeds do not establish this assumption.
+
+## Interpretation
+
+A score or position reconstructed from the reported state can agree
+even if the wrong rotation was selected. A separate follow-up on the
+first 2,048 blocks exposed the effect of [alignment-002](alignment-audit.md).
+All 1,943 initial rotations passed. All 3,457 later rotations failed on
+the pin. Applying just the multiplication change from [#220](https://github.com/Actelion/openchemlib/pull/220)
+to the pin removed these differences. This is additional evidence for
+the known discrepancy. No block was excluded from the original protocol.
+
+## Results on 8b796f0e
+
+Both captures of 131,072 frames were byte identical. All 144 bounds
+passed. The largest single-position upper bound was 0.023969 for
+translation at position eight. Translation then rotation at positions
+five and six gave the largest transition bound, 0.024016. Both are
+rounded upward. The common radius was 0.017702 and the planned power
+lower bound was 0.99505.
+
+No move was unchanged. There were 15,982 individual torsion values
+below −π across the frames, counting values retained across subsequent
+moves. Periodic geometry remained consistent. Maximum errors were
+below 4.0 × 10⁻¹⁵ Å and 2.2 × 10⁻¹⁴ PLP units. The four control tests
+include a rotated structure with a shifted pivot, displacement of a
+hydrogen, a changed score and a redistribution with unchanged total.

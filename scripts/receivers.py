@@ -14,7 +14,7 @@ def roots(targets):
     return {test for target in targets.values() for test in target["roots"]}
 
 
-def analyze(targets, observations):
+def analyze(targets, observations, *, require_returns=True):
     selected = roots(targets)
     require(set(observations) == {"tests", "attempts", "returns"}, "invalid capture")
     require(observations["tests"] == sorted(selected), "different selected tests")
@@ -30,7 +30,7 @@ def analyze(targets, observations):
                 require(target in targets and receiver and "/" not in receiver, "unexpected event")
                 pairs[kind].add((test, target, receiver))
     require(pairs["returns"] <= pairs["attempts"], "return without attempt")
-    require(pairs["returns"], "no successful call observed")
+    require(not require_returns or pairs["returns"], "no successful call observed")
 
     lookup = {}
     for key, target in targets.items():
@@ -71,7 +71,57 @@ def analyze(targets, observations):
     )
 
 
-def capture(targets, source, tmp):
+def alias_map(index, targets):
+    """Only permit inherited interface references with one known declaring method."""
+    aliases = {key: key for key in targets}
+    for owner in index.faces:
+        if not index.flags[owner] & dispatch.INTERFACE:
+            continue
+        ancestors = index.ancestors(owner)
+        for key in targets:
+            name, signature = key.split("#")
+            if owner == name or name not in ancestors:
+                continue
+            choices = {a + "#" + signature for a in ancestors} & index.flags.keys()
+            if choices == {key}:
+                aliases[owner + "#" + signature] = key
+    return aliases
+
+
+def replay(targets, index, missed, tmp, cp, tests):
+    # Run only the test roots for declarations that had no direct observation.
+    # Each child JVM has just one selected test, even on a reused Swing thread.
+    subset = {k: targets[k] for k in missed}
+    if not subset:
+        return []
+    aliases = alias_map(index, subset)
+    events = []
+    for test in sorted(roots(subset)):
+        selected = {k: v for k, v in aliases.items() if test in subset[v]["roots"]}
+        capture = launch(selected, [test], tmp, cp, tests)
+        single = {k: dict(targets[v], roots=[test]) for k, v in selected.items()}
+        # One root can cite a method that only another root exercises.
+        if not capture["attempts"]:
+            require(capture == dict(tests=[test], attempts={}, returns={}), "empty replay")
+            continue
+        for event in analyze(single, capture, require_returns=False)["events"]:
+            event["symbolic"] = event["target"]
+            event["target"] = selected[event["symbolic"]]
+            events.append(event)
+    return events
+
+
+def launch(targets, names, tmp, cp, tests):
+    for file, keys in [("targets", targets), ("roots", names)]:
+        (tmp / file).write_text("".join(k + "\n" for k in sorted(keys)))
+    observed = tmp / "observed.json"
+    observed.unlink(missing_ok=True)
+    run("java", "-ea", *drawing_flags, "-Dfile.encoding=UTF-8", "-cp", cp,
+        "ReceiverProbe", tmp, tests, cwd=pilot, timeout=120)
+    return read(observed)
+
+
+def compile_tests(source, tmp):
     deps = (pilot / "target/cp").read_text().strip().split(os.pathsep)
     require(Path(deps[0]).resolve() == jar.resolve(), "unexpected reference classpath")
     cp = os.pathsep.join([str(tmp), str((pilot / "target/classes").resolve()), *deps])
@@ -80,20 +130,30 @@ def capture(targets, source, tmp):
     run("javac", "-encoding", "UTF-8", "-proc:none", "-cp", cp, "-d", tests,
         *sorted(source.rglob("*.java")), timeout=90)
     run("javac", "-proc:none", "-cp", cp, "-d", tmp, probe, timeout=30)
-    for file, keys in [("targets", targets), ("roots", roots(targets))]:
-        (tmp / file).write_text("".join(k + "\n" for k in sorted(keys)))
-    run("java", "-ea", *drawing_flags, "-Dfile.encoding=UTF-8", "-cp", cp,
-        "ReceiverProbe", tmp, tests, cwd=pilot, timeout=120)
-    return read(tmp / "observed.json")
+    return cp, tests
+
+
+def capture(targets, source, tmp):
+    return launch(targets, roots(targets), tmp, *compile_tests(source, tmp))
+
+
+def collect(targets, index):
+    with TemporaryDirectory() as scratch:
+        tmp = Path(scratch)
+        cp, tests = compile_tests(pilot / "src/test/java", tmp)
+        result = analyze(targets, launch(targets, roots(targets), tmp, cp, tests))
+        events = replay(targets, index, result["unseen"], tmp, cp, tests)
+        result["isolated"] = events
+        result["stillUnseen"] = sorted(set(result["unseen"]) - {e["target"] for e in events})
+        return result
 
 
 def main():
     calls, hits, measured, receipt = dispatch.inputs()
-    rows = dispatch.report(dispatch.Hierarchy(dispatch.scan()), calls, hits, measured)
+    index = dispatch.Hierarchy(dispatch.scan())
+    rows = dispatch.report(index, calls, hits, measured)
     targets = {k: row for k, row in rows.items() if "candidates" in row}
-    with TemporaryDirectory() as tmp:
-        observed = capture(targets, pilot / "src/test/java", Path(tmp))
-    result = analyze(targets, observed)
+    result = collect(targets, index)
     result.update(binding=receipt["binding"], probe=sha(probe),
                   scope=sha(local / "api-scope.jsonl"))
     write(local / "receivers.json", result)

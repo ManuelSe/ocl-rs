@@ -5,7 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from receivers import analyze, capture
+import dispatch
+from receivers import alias_map, analyze, capture
 
 
 FIXTURE = """
@@ -22,6 +23,12 @@ class ReceiverFixture implements Example<String> {
   }
   public void reject() { throw new IllegalArgumentException(); }
   public boolean unused() { return false; }
+  @Test void worker() throws Exception {
+    Example<String> e = this;
+    Thread thread = new Thread(() -> e.unused());
+    thread.start();
+    thread.join();
+  }
   @Test void calls() {
     Example<String> e = this;
     assertEquals(15.25, 1.0 + e.calculate(7L, 0.25, new int[]{4}, "abc"));
@@ -61,6 +68,31 @@ class Receivers(unittest.TestCase):
         self.assertEqual(event["implementation"], BODY)
         self.assertEqual(len(event["bridges"]), 1)
         self.assertIn(UNUSED + "\t<null>", self.data["attempts"][TEST])
+
+    def test_isolation(self):
+        name = "ReceiverFixture.worker"
+        for names in ([name], [name, TEST]):
+            targets = {UNUSED: dict(roots=names)}
+            with TemporaryDirectory() as folder:
+                tmp = Path(folder)
+                (tmp / "ReceiverFixture.java").write_text(FIXTURE)
+                seen = capture(targets, tmp, tmp)
+            if len(names) == 1:
+                self.assertEqual(seen["returns"], {name: [UNUSED + "\tReceiverFixture"]})
+            else:
+                self.assertEqual(seen["returns"], {})
+                self.assertNotIn(name, seen["attempts"])
+
+    def test_inherited(self):
+        index = dispatch.Hierarchy([
+            f"C\t{owner}\t{dispatch.INTERFACE}\tjava.lang.Object\t{parents}"
+            for owner, parents in [
+                ("Example", ""), ("Other", ""), ("Child", "Example"),
+                ("Override", "Example"), ("Ambiguous", "Example,Other"),
+            ]
+        ] + [f"M\t{owner}#unused()Z\t{dispatch.ABSTRACT}"
+             for owner in ["Example", "Other", "Override"]])
+        self.assertEqual(alias_map(index, [UNUSED]), {UNUSED: UNUSED, "Child#unused()Z": UNUSED})
 
     def test_damaged(self):
         for damage in [

@@ -6,6 +6,17 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 isolated calls and pose paths
+
+Two [receiver captures](receivers.md) matched byte for byte. Seven
+isolated tests account for the other five declarations. The two
+intentional matrix exceptions remain visible. Both [pose schedules](pose-paths.md)
+gave identical observations across 131,072 frames. The 144 frequency
+bounds passed. The quaternion issue in #220 affects subsequent
+rotations on the pin even when scoring agrees. All five receiver and
+four pose control tests passed. The [hosted run for 30c552a](https://github.com/ManuelSe/ocl-rs/actions/runs/52613555962)
+replayed all 3,214 tests with equal reach, mutations and scope.
+
 ## December 29 receiver evidence and stereo follow-up
 
 The [observed receiver report](receivers.md) adds per-test evidence for
@@ -1511,7 +1522,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8376 explicit public targets, 8,487 measured method or constructor entries,
   594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 821 inputs and the resource digest. Verify rejects 17 damaged
+  binds 824 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -63,3 +63,25 @@ and a null receiver. It rejects ambiguous bodies and seven damaged
 captures. A receiver absent from the pinned hierarchy is recorded without
 a body. A callback or generated class cannot be credited to a library
 implementation merely because it satisfies the interface.
+
+## Isolated replay
+
+For the five remaining declarations run each of their seven possible
+test roots alone in a new JVM. Allow events on other threads only while
+that one test is active. Keep a reference through a child interface
+only if exactly one matching declaration is found in its known ancestry,
+including the child. Preserve the bytecode owner as well as the inferred
+declaration. This rule cannot resolve external interfaces or attribute
+arbitrary asynchronous calls outside the test lifetime.
+
+| Test | Additional declarations | Normal returns by triple |
+| --- | --- | ---: |
+| BasisWidthTest.radial | Function.f through RadialBasisFunction | 1 |
+| ClusterScoreTest.centroids | Clustering.predict and Distance.d | 2 |
+| Five CustomAtomInputTest methods | GenericDialogCallback.onClose and GenericEventListener.eventHappened | 10 |
+
+Together the two captures show attempts on all 295 declarations and
+normal returns on 293. The two exceptional declarations above remain
+separate. Filtering, proxy grouping and the source inventory still apply.
+The five control tests include a joined worker observed only in a
+single-test JVM, a child interface, an override and competing parents.

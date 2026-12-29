@@ -11,6 +11,9 @@ import org.objectweb.asm.*;
 
 /** Record receiver types in temporary test copies. No transformation of the reference JAR. */
 public class ReceiverProbe implements TestExecutionListener {
+  // Worker events are accepted only in a JVM running one selected test.
+  private static volatile String isolated;
+  private static boolean single;
   private static final ThreadLocal<String> root = new ThreadLocal<>();
   private static final Map<String, Set<String>> attempts = new TreeMap<>();
   private static final Map<String, Set<String>> returns = new TreeMap<>();
@@ -23,12 +26,16 @@ public class ReceiverProbe implements TestExecutionListener {
       String name = method.getClassName() + "." + method.getMethodName();
       if (root.get() != null || !tests.add(name)) throw new AssertionError(name);
       root.set(name);
+      if (single) isolated = name;
     }
   }
 
   @Override
   public void executionFinished(TestIdentifier test, org.junit.platform.engine.TestExecutionResult result) {
-    if (test.isTest()) root.remove();
+    if (test.isTest()) {
+      isolated = null;
+      root.remove();
+    }
   }
 
   private static String type(Object receiver) {
@@ -39,16 +46,17 @@ public class ReceiverProbe implements TestExecutionListener {
     return c.getName();
   }
 
-  public static String before(Object receiver, String target) {
-    String test = root.get();
+  public static synchronized String before(Object receiver, String target) {
+    String test = single ? isolated : root.get();
     if (test == null) return null;
     String key = target + "\t" + type(receiver);
     attempts.computeIfAbsent(test, t -> new TreeSet<>()).add(key);
     return key;
   }
 
-  public static void after(String key) {
-    if (key != null) returns.computeIfAbsent(root.get(), t -> new TreeSet<>()).add(key);
+  public static synchronized void after(String key) {
+    String test = single ? isolated : root.get();
+    if (test != null && key != null) returns.computeIfAbsent(test, t -> new TreeSet<>()).add(key);
   }
 
   static byte[] transform(byte[] bytes, Set<String> targets) {
@@ -112,6 +120,7 @@ public class ReceiverProbe implements TestExecutionListener {
     var request = LauncherDiscoveryRequestBuilder.request()
         .configurationParameter("junit.jupiter.execution.parallel.enabled", "false");
     var names = new TreeSet<>(Files.readAllLines(out.resolve("roots")));
+    single = names.size() == 1;
     for (String name : names)
       request.selectors(org.junit.platform.engine.discovery.DiscoverySelectors.selectMethod(
           name.replace('.', '#')));
