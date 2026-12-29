@@ -61,3 +61,96 @@ contacts with the receptor carbon. These are the ethane tolerances.
 Check sign reversal, moving the wrong end, a displaced hydrogen,
 changed scores and a redistributed angular histogram as negative
 controls. No output may be dropped to pass these checks.
+
+## Geometry and controls
+
+In the pin, `MCHelper.randomPerturbation` samples one of three branches.
+An empty set of rotors would make branch three idle. Here the two
+eligible chain bonds have indices 1 and 2 in insertion order. The
+unrestricted helper uses a new random magnitude, sign and rotor index.
+The pose then starts from its original coordinates, adjusts each torsion
+and applies its rigid state about the original all-site centroid. The
+radius used to scale the rotation proposal instead uses just the carbons.
+With the scaled carbon centroid at (−6/5,0,0) before reflection,
+r² = (1.54²/3) × (22/5 − (6/5)²) Å².
+
+The [probe](../validation/ensembles/FlexibleMoveProbe.java) fills each
+tetrahedron by excluding the occupied lattice directions. The
+[comparator](../scripts/flexible_moves.py) lists all twelve hydrogen
+directions independently. The middle carbon is the origin. For either
+rotor exactly six off-axis sites on the ethyl side move. The remaining
+eleven sites are fixed. A 120° turn on the unreflected chain is a
+signed permutation, (x,y,z) → (y,−z,−x) on the left and
+(x,y,z) → (−y,−z,x) on the right. These two exact controls exercise
+the angular sign and choice of moving side without using OCL.
+
+The original geometry limits what the contact check can establish.
+The moving terminal carbon is 1.54√(8/3) Å from the middle carbon.
+Its x coordinate cannot exceed zero on either circle. Its closest
+possible approach to the receptor is therefore √(25 + 8 × 1.54²/3)
+Å, beyond the 5.5 Å contact cutoff. The central carbon contributes
+−0.2, the others zero, for every pure torsion proposal.
+
+A [supplementary control](../validation/ensembles/FlexibleContactProbe.java)
+was added after noticing this limitation. Turn the entire starting
+geometry by π about z and use `setState` for separate −π/2 and +π/2
+increments at each bond. The carbon contacts now respond to the torsion.
+For each rotor the PLP score started at −1.8 and changed to −1.418771
+and +0.755347 respectively. All six scores agreed with the carbon pair
+sum within 10⁻⁹. This diagnostic adds no block or frequency endpoint.
+
+## Reproduction
+
+After setup and the pinned Java build run the following commands.
+
+```sh
+python3 scripts/flexible_moves.py
+python3 scripts/test_flexible_moves.py
+```
+
+The first command writes both captures and a candidate summary to
+`reports/local`. The second checks the [committed summary](../reports/flexible-moves.json),
+inputs, angular controls, sample accounting and decision bounds without
+requiring a new capture. In each raw row the seed and reflection sign
+precede two complete eight-value states, 51 Cartesian values in site
+order and the PLP contribution. Rigid positions use Å and rotation
+vectors and torsions use radians.
+
+The first capture uses one JVM. The second restarts after blocks
+11,003 and 22,006, preserving the global sign sequence. JVMs are
+run sequentially with two active processors each. The seed is assigned
+only in the probe and restored on exit. Coordinates, torsion database,
+helper defaults and receptor parameters in the library are unchanged.
+
+## Results on the pin
+
+Plan 4edb5cb preceded capture. The Java probe, build and JAR stayed
+the same during capture. The analysis and supplementary contact
+control were completed while the two streams were being collected.
+The two complete captures matched byte for byte. The 32,768 first
+moves on 8b796f0e yielded 11,019 translations,
+10,924 rotations, 10,825 torsions and zero idle moves. Idle moves are
+too rare at this radius to assess their small probability precisely.
+
+| Rotor | [−π, −π/2) | [−π/2, 0) | [0, π/2) | [π/2, π) |
+| --- | ---: | ---: | ---: | ---: |
+| Left | 1,341 | 1,397 | 1,274 | 1,369 |
+| Right | 1,362 | 1,339 | 1,375 | 1,368 |
+
+The largest absolute deviation was 0.002981 for the torsion branch.
+Adding R = 0.011005 gives 0.013986, inside the 0.023 margin. All 14
+comparisons passed. The simultaneous power lower bound at the targets
+is 0.99775. The largest error across 557,056 site positions was
+3.18 × 10⁻¹⁵ Å. The maximum PLP discrepancy was 4.22 × 10⁻¹⁵ score
+units. The 28 synthetic corruptions failed as expected. Moving 918
+counts between two signed quarters preserved the branch and rotor
+totals but failed the two affected comparisons.
+
+Of the 1,782 boundary crossings, 882 exceeded +π and 900 fell below
+−π. The latter 900 retained their unreduced angle. The pose geometry
+still agreed modulo a full turn. No public principal-angle guarantee
+was found on this path. Treat this asymmetry as an observation.
+A comparator demanding componentwise angle equality would reject
+physically equivalent representations. This first-move study does
+not establish behaviour after a long walk, optimal poses, binding
+accuracy or the correctness of gradients.

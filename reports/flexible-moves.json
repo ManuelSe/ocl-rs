@@ -1,0 +1,122 @@
+{
+  "belowMinusPi": 900,
+  "blocks": 32768,
+  "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+  "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+  "comparator": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
+  "comparisons": {
+    "idle": {
+      "count": 0,
+      "difference": -1.4914428116943224e-13,
+      "expected": 1.4914428116943224e-13,
+      "inside": true
+    },
+    "lower": {
+      "count": 900,
+      "difference": -0.00031195746527777624,
+      "expected": 0.027777777777777776,
+      "inside": true
+    },
+    "rotation": {
+      "count": 10924,
+      "difference": 4.0690104315843634e-05,
+      "expected": 0.33333333333318416,
+      "inside": true
+    },
+    "rotor0.quarter0": {
+      "count": 1341,
+      "difference": -0.0007425944010416644,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor0.quarter1": {
+      "count": 1397,
+      "difference": 0.0009663899739583356,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor0.quarter2": {
+      "count": 1274,
+      "difference": -0.0027872721354166644,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor0.quarter3": {
+      "count": 1369,
+      "difference": 0.00011189778645833565,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor1.quarter0": {
+      "count": 1362,
+      "difference": -0.00010172526041666435,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor1.quarter1": {
+      "count": 1339,
+      "difference": -0.0008036295572916644,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor1.quarter2": {
+      "count": 1375,
+      "difference": 0.00029500325520833565,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "rotor1.quarter3": {
+      "count": 1368,
+      "difference": 8.138020833333565e-05,
+      "expected": 0.041666666666666664,
+      "inside": true
+    },
+    "torsion": {
+      "count": 10825,
+      "difference": -0.002980550130208315,
+      "expected": 0.3333333333333333,
+      "inside": true
+    },
+    "translation": {
+      "count": 11019,
+      "difference": 0.002939860026041685,
+      "expected": 0.3333333333333333,
+      "inside": true
+    },
+    "upper": {
+      "count": 882,
+      "difference": -0.0008612738715277762,
+      "expected": 0.027777777777777776,
+      "inside": true
+    }
+  },
+  "contactProbe": "b7787ea3d4b1623873d75e0f6216f326eb923a73e1565d7462b22d5bfce8c190",
+  "contacts": [
+    -1.7999999999999998,
+    -1.4187707023433593,
+    0.7553469450400291,
+    -1.7999999999999998,
+    -1.4187707023433591,
+    0.7553469450400292
+  ],
+  "controls": {
+    "angularBiasRejected": true,
+    "invalidRejected": 28
+  },
+  "first": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+  "flexibleComparator": "00c1ab8193e53a8fcb7f8f9146614d576495bac9d6b987d54f2ad23000fc745d",
+  "flexibleProbe": "5bbf8fbf940d5dc1b0950672e72b8a4aaa5c8f7f3d848432267514365e55fef7",
+  "insideScreen": true,
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "margin": 0.023,
+  "maxDistanceError": 3.1791949213824896e-15,
+  "maxScoreError": 4.218847493575595e-15,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerAtZero": 0.9977499008577396,
+  "probe": "984996898ebfb913989bcf35b85e47e7459eff6645de04087296b89885e822db",
+  "radius": 0.011005213591692837,
+  "raw": "a24af4932b54536c6a79af26dede5964a60b1225a949b9a5db3365f3fb3f9810",
+  "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+  "transitions": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5",
+  "twoRotors": "2f674337999f7106d14e38d0d663a0a07652485b83935d4f707bf4df3b0e7f1c"
+}
