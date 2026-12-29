@@ -84,3 +84,16 @@ typing or charge differences under the predeclared criteria.
   `d90cc302bb7a16a5fd05b5a6bf075a25089e2574cf017bee8829f493ff7ab9d1`.
 - Each Java capture SHA-256
   `d74c65966f42076827f6cd40b563d401cc96d1c254f510de7dec360319683322`.
+
+## Unsaturated ring development sample
+
+Keep the same selection rules and bounds but require a cycle and at
+least one multiple bond anywhere in the molecule. A ring with an
+exocyclic carbonyl can enter this panel, as can an aromatic system.
+Rank eligible component IDs by SHA-256 of ASCII `ccd-mmff-1/` followed
+by the ID. Break ties by ID. Compare the first 512. This deterministic
+sample limits the number of possible aromaticity and charge conventions
+to investigate. Do not substitute another component for any failure.
+Treat the source Kekulé form and the graph as read in each toolkit as
+distinct evidence when interpreting a discrepancy. For this phase do
+not supply aromatic flags to either library.
