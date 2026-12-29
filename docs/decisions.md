@@ -1626,3 +1626,17 @@ the pin and invert its centering assertion only for the correction run.
 Use separate class loaders for resource path tests. Construct the tables
 in a temporary directory and select the path before initialization.
 A failed parse must not be mistaken for a successful cached read.
+
+## 2026-12-29 · Independent identities and changes to fitted models
+
+Count parity permutations, unique chemical identities and validation
+failures separately. Restore any omitted mirrors before checking the
+expected orbit set. For model data track original row IDs separately
+from the numerical response. A correct value attached to another
+record fails the identity check.
+
+Keep changes to training objectives or split order separately reviewable
+from changes to diagnostics. Correcting the split calculation changed
+all 100 larger fits in the seeded comparison. The diagnostics and
+defaults each preserved all 200 explicit prediction arrays. See the
+[forest checks](tree-forests.md).

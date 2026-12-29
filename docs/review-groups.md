@@ -534,3 +534,24 @@ reported one result followed by zero.
 
 This checks the published examples and the drafts as of that snapshot.
 It does not exclude interactions on other inputs or new upstream changes.
+
+## December 29 through 461 proposals
+
+Both directions on the parent and both after integration with 46b34fc3
+were checked for all overlapping pairs. Each consolidation was required
+to preserve the complete source tree. All 76 open heads still matched
+the tested commits at the 11:57 UTC check.
+
+| Review change | Proposals | Overlapping pairs | Joint examples / checks |
+| --- | ---: | ---: | ---: |
+| Enumeration and count guard | 464 → 463 | 599 → 597 | 2 / 4 |
+| Six groups of earlier drafts | 463 → 457 | 597 → 576 | 17 / 34 |
+| Sketch reader after additional findings | 462 → 461 | 579 → 577 | 2 / 4 |
+
+The first two rows retained tree b983d1cc8513f1170fd0154ef4595f4085d288b0.
+The six groups cover substructure exclusions, MMFF reports, flexophore
+atom indices, Molecule3D selections, fingerprint searches and SVG styles.
+The last row retained aad796bfba20e7755bc51a2672bf4a4ab3949f82.
+Keep the Sketch writer separate because the reaction coordinate range
+is independent of the reader. All three stages merged without conflicts.
+The approval hold on molfile-003 remains in force.

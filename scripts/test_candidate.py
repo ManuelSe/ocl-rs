@@ -510,6 +510,25 @@ class CandidateComparison(unittest.TestCase):
                 "RegressionSettingsTest.persistence",
                 "LatentScoreTest.settings",
             }),
+            ("surfacearea-001", {
+                "BoronSurfaceTest.isotopes",
+                "BoronSurfaceTest.polarFraction",
+                "BoronSurfaceTest.unsupportedTypes",
+            }),
+            ("enumeration-004", {
+                "DependentCentersTest.symmetric",
+                "DependentCentersTest.extended",
+            }),
+            ("modelxy-001", {
+                "ModelRowIdentityTest.nestedSelection",
+                "ModelRowIdentityTest.optionalMetadata",
+                "ModelRowIdentityTest.partialTarget",
+                "ModelRowIdentityTest.prediction",
+                "ModelRowIdentityTest.sharedRows",
+                "ModelRowIdentityTest.sorted",
+                "ModelRowIdentityTest.splits",
+                "ModelRowIdentityTest.targets",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

@@ -3892,15 +3892,15 @@
     },
     "com.actelion.research.chem.prediction.GlobularityCalculator": {
       "BRANCH": [
-        25,
+        29,
         30
       ],
       "LINE": [
-        54,
+        60,
         61
       ],
       "METHOD": [
-        2,
+        3,
         4
       ]
     },
@@ -3930,11 +3930,11 @@
     },
     "com.actelion.research.chem.prediction.PolarSurfaceAreaPredictor": {
       "BRANCH": [
-        71,
+        100,
         146
       ],
       "LINE": [
-        89,
+        115,
         137
       ],
       "METHOD": [
@@ -3972,11 +3972,11 @@
     },
     "com.actelion.research.chem.prediction.TotalSurfaceAreaPredictor": {
       "BRANCH": [
-        32,
+        57,
         67
       ],
       "LINE": [
-        59,
+        83,
         86
       ],
       "METHOD": [
@@ -4892,15 +4892,15 @@
     },
     "org.machinelearning.svm.libsvm.svm": {
       "BRANCH": [
-        235,
+        280,
         580
       ],
       "LINE": [
-        426,
+        510,
         899
       ],
       "METHOD": [
-        23,
+        28,
         35
       ]
     },
@@ -5224,11 +5224,11 @@
         1002
       ],
       "LINE": [
-        1239,
+        1242,
         1632
       ],
       "METHOD": [
-        248,
+        250,
         273
       ]
     },
@@ -5248,15 +5248,15 @@
     },
     "smile.regression.RegressionTree": {
       "BRANCH": [
-        25,
+        72,
         82
       ],
       "LINE": [
-        60,
+        154,
         161
       ],
       "METHOD": [
-        7,
+        20,
         20
       ]
     },

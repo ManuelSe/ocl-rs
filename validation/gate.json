@@ -799,7 +799,17 @@
     "tablemodel-001",
     "customatom-001",
     "pruningbar-001",
-    "torsion-005"
+    "torsion-005",
+    "smileforest-001",
+    "smiletrainer-001",
+    "smiletree-001",
+    "surfacearea-001",
+    "enumeration-004",
+    "sketch-001",
+    "sketch-002",
+    "sketch-003",
+    "analyticalsvr-001",
+    "modelxy-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -555,6 +555,25 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "LatentScoreTest.settings",
         })
+    if "surfacearea-001" in outstanding:
+        failures.update({
+            "BoronSurfaceTest.polarFraction",
+            "BoronSurfaceTest.unsupportedTypes",
+        })
+    if "enumeration-004" in outstanding:
+        failures.update({
+            "DependentCentersTest.extended",
+        })
+    if "modelxy-001" in outstanding:
+        failures.update({
+            "ModelRowIdentityTest.optionalMetadata",
+            "ModelRowIdentityTest.partialTarget",
+            "ModelRowIdentityTest.prediction",
+            "ModelRowIdentityTest.sharedRows",
+            "ModelRowIdentityTest.sorted",
+            "ModelRowIdentityTest.splits",
+            "ModelRowIdentityTest.targets",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

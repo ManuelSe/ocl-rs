@@ -98,15 +98,15 @@
       "public": 19
     },
     "com.actelion.research.calc.regression.randomforest": {
-      "both": 11,
-      "entered": 12,
-      "explicit": 11,
+      "both": 16,
+      "entered": 17,
+      "explicit": 16,
       "public": 19
     },
     "com.actelion.research.calc.regression.svm": {
-      "both": 19,
-      "entered": 32,
-      "explicit": 19,
+      "both": 41,
+      "entered": 47,
+      "explicit": 41,
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
@@ -422,9 +422,9 @@
       "public": 11
     },
     "com.actelion.research.chem.prediction": {
-      "both": 64,
-      "entered": 65,
-      "explicit": 64,
+      "both": 65,
+      "entered": 66,
+      "explicit": 65,
       "public": 71
     },
     "com.actelion.research.chem.properties.complexity": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 497,
-      "entered": 531,
-      "explicit": 500,
+      "both": 508,
+      "entered": 545,
+      "explicit": 511,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -584,9 +584,9 @@
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
-      "both": 285,
-      "entered": 301,
-      "explicit": 289,
+      "both": 319,
+      "entered": 332,
+      "explicit": 324,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
@@ -614,9 +614,9 @@
       "public": 53
     },
     "org.machinelearning.svm.libsvm": {
-      "both": 17,
-      "entered": 20,
-      "explicit": 17,
+      "both": 21,
+      "entered": 23,
+      "explicit": 21,
       "public": 25
     },
     "org.openmolecules.chem.conf.gen": {
@@ -663,7 +663,7 @@
     },
     "smile.math": {
       "both": 251,
-      "entered": 256,
+      "entered": 262,
       "explicit": 252,
       "public": 316
     },
@@ -687,7 +687,7 @@
     },
     "smile.math.random": {
       "both": 0,
-      "entered": 0,
+      "entered": 11,
       "explicit": 0,
       "public": 28
     },
@@ -704,9 +704,9 @@
       "public": 5
     },
     "smile.regression": {
-      "both": 6,
-      "entered": 16,
-      "explicit": 6,
+      "both": 55,
+      "entered": 76,
+      "explicit": 57,
       "public": 111
     },
     "smile.sort": {
@@ -723,22 +723,22 @@
     },
     "smile.util": {
       "both": 0,
-      "entered": 2,
+      "entered": 3,
       "explicit": 0,
       "public": 11
     },
     "smile.validation": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 1,
+      "entered": 2,
+      "explicit": 1,
       "public": 4
     }
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7245,
-    "entered": 7783,
-    "explicit": 7495,
+    "both": 7372,
+    "entered": 7932,
+    "explicit": 7625,
     "public": 10268
   }
 }

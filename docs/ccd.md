@@ -219,3 +219,16 @@ gave identical report bytes. Use the command above with
 reserved entries stayed outside Java evaluation.
 
 See also the [independent ring distance checks](ring-shortcuts.md#ccd-development-records) on the same development partition.
+
+## December 29 replay through build 461
+
+The [combined build](../reports/ccd-combined461.json) through modelxy-001
+was run twice on 41,857 development entries. All ordered atoms and bonds
+matched the release in the [four-way replay](../reports/ccd-replay461.json).
+The only changes were generated planar coordinates. Repeat passes differed
+on 105 layouts for the release and 109 for the combined build. The four
+cross-build counts were 108, 102, 110 and 102 in row-major order.
+All 13 corruption checks were rejected. Running the replay twice gave
+identical report bytes. Use the earlier command with
+`reports/local/ccd-merged461` as the second directory. The 10,569
+reserved entries were excluded.

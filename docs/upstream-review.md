@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [796 characterizations](../validation/deviations/open.json) remain
+All [806 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 383 awaiting review. Of the latter, 164 grouped
-drafts and 219 singles cover 615 findings. Every pending severity and
+87 merged, 76 open, 385 awaiting review. Of the latter, 167 grouped
+drafts and 218 singles cover 625 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -902,6 +902,16 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | customatom-001 | Carbon accepts −1 and carries it into the next atom settings. A rejected D substitution still changes the original label and sends a change event. Both inputs should be rejected without changing the molecule, editor defaults or listener state. | [Controls](swing-input.md) · local review |
 | pruningbar-001 | Dragging the lower thumb five pixels from 20–80 yields 25–85. A disabled release after a completed drag can notify again. Only the grabbed endpoint should move. A completed gesture should emit one final listener event. | [Controls](swing-input.md) · local review |
 | torsion-005 | After a rejected row, the first row stays visible. A retry still returns 30° and 150° from the failed read. No partial angles should be published. The repaired table contains 35° and 155°. | [Controls](torsion-resources.md) · local review |
+| smileforest-001 | With one response of 1 omitted and a fitted value of −0.5 the reported error is 2.21736. Trimming a forest to one third of its identical trees retains all of their importance. Only the omitted observation contributes, so RMSE is 1.5. Importance sums over retained trees. | [Controls](tree-forests.md) · local review |
+| smiletrainer-001 | The trainer supplies a minimum leaf size of 1 or a feature count of −1. The one-third rule produces zero for narrow forests. The default entry points fit a valid model. Every prediction on a constant response of 2 should be 2. | [Controls](tree-forests.md) · local review |
+| smiletree-001 | The numeric tree reports total gain 899. The same training feature gives responses 8 and −1 depending on its position. Empty rows can throw. Selecting the best split leaves squared error 1 and accounts for 160.5 of the original 161.5. Feature 2 is active in both high-response rows. | [Controls](tree-forests.md) · local review |
+| surfacearea-001 | Methylborane gives 39.63 Å². One D gives 19.01 and two D give 26.86, including after standardization. The methyl and BH2 increments sum to 39.63 Å² in all three cases. Isotopic H still counts as H in this topological model. | [Controls](shape-surface.md) · local review |
+| enumeration-004 | Two of four indexed products still have unknown middle parity and fail validation. Only three identities are returned. The eight assignments should cover four fully specified identities. | [Controls](dependent-centers.md) · local review |
+| sketch-001 | The drawn parity survives, but the center changes from absolute to an AND group. The IDCode changes for both enantiomers. When a chiral flag is written for a molecule, its absolute stereochemistry should survive reading the same bytes. | [Controls](sketch-records.md) · local review |
+| sketch-002 | The translated example returns oxygen as the reactant instead of carbon. One molecule is still reported on each side. A single atom at the origin acquires NaN coordinates. Translation should preserve the participants on each side. A finite point should remain finite. | [Controls](sketch-records.md) · local review |
+| sketch-003 | The coordinate record for atom index 256 triggers ArrayIndexOutOfBoundsException. The exported chain should be read with all its atoms and bonds, including those added after the initial allocation. | [Controls](sketch-records.md) · local review |
+| analyticalsvr-001 | For two groups of three replicates the selected width stays 0.1, tolerance becomes 1.338566 and predictions are about 1.6 and 10.4. An unbiased within-group variance of one gives the selected width 1.639402. A positive solver tolerance permits zero width on noiseless groups. | [Controls](svr-models.md) · local review |
+| modelxy-001 | An indexed selection returns [2, 0] without labels. An in-place swap copies the same value twice. A matrix-only model throws on clone. Keep source indices and labels paired with each selected X/Y row. Copy from the original data and preserve absent optional metadata. | [Controls](model-rows.md) · local review |
 
 ## Documentation only
 

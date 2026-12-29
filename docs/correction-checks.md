@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-212 additional methods exercise consequences of the same findings.
+222 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -215,6 +215,16 @@ basis. None of these sites authorizes a scientific exception.
 | SparseSupportTest.rename | Renaming a column leaves a stale lookup for the original name. |
 | TorsionResourceTest.binsSurvive | Failed angle loading after a successful bin import leaves a zero angle on retry. |
 | LatentScoreTest.settings | The earlier string round trip also loses an explicitly disabled centering option. |
+| BoronSurfaceTest.polarFraction | Including isotopic hydrogen as a heavy neighbor changes the nonpolar denominator of the polar fraction. |
+| BoronSurfaceTest.unsupportedTypes | Explicit D or T moves unsupported boron sites into fitted classes. |
+| DependentCentersTest.extended | Palindromic chains with other halogens or longer branches also omit the newly distinguishable central configurations. |
+| ModelRowIdentityTest.optionalMetadata | Cloning attempts to copy missing optional metadata. |
+| ModelRowIdentityTest.partialTarget | Partially filled target rows are paired with incorrect metadata. |
+| ModelRowIdentityTest.prediction | A correct prediction is attributed to subset position 3 instead of file record 85. |
+| ModelRowIdentityTest.sharedRows | Repeated or shared selections can lose original row identities. |
+| ModelRowIdentityTest.sorted | The order of source labels and indices is lost on sorting. |
+| ModelRowIdentityTest.splits | Ordered and shuffled partitions discard source indices. |
+| ModelRowIdentityTest.targets | Reuse of the target leaves stale row metadata. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -281,8 +291,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2917 JUnit methods, the following release check
-requires 910 specific failures among 2916 portable methods. Four are
+For the test revision with 2975 JUnit methods, the following release check
+requires 930 specific failures among 2974 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -395,6 +405,9 @@ For pruningbar-001, 1 additional check is required.
 For tablemodel-001, 1 additional check is required.
 For torsion-005, 1 additional check is required.
 For regparams-001, 1 additional check is required.
+For surfacearea-001, 2 additional checks are required.
+For enumeration-004, 1 additional check is required.
+For modelxy-001, 7 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -758,7 +771,12 @@ rejects the comparison.
     --outstanding regparams-001 --outstanding hashsetint-001 \
     --outstanding matrixsparse-001 --outstanding tablemodel-001 \
     --outstanding customatom-001 --outstanding pruningbar-001 \
-    --outstanding torsion-005 --outstanding srsearch-004 \
+    --outstanding torsion-005 --outstanding smileforest-001 \
+    --outstanding smiletrainer-001 --outstanding smiletree-001 \
+    --outstanding surfacearea-001 --outstanding enumeration-004 \
+    --outstanding sketch-001 --outstanding sketch-002 \
+    --outstanding sketch-003 --outstanding analyticalsvr-001 \
+    --outstanding modelxy-001 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

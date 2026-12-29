@@ -4772,3 +4772,91 @@
 +    assertFalse(decoded.isCenterData());
    }
  }
+--- a/ForestCompositionTest.java
++++ b/ForestCompositionTest.java
+@@ -8,7 +8,7 @@
+ import smile.validation.*;
+
+ class ForestCompositionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double[][] X = {{0}, {0}, {1}, {1}};
+
+   private static RandomForest stump(double low, double high) {
+--- a/TreeDefaultsTest.java
++++ b/TreeDefaultsTest.java
+@@ -10,7 +10,7 @@
+ import smile.regression.*;
+
+ class TreeDefaultsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void explicit() {
+--- a/TreeSplitTest.java
++++ b/TreeSplitTest.java
+@@ -7,7 +7,7 @@
+ import smile.regression.*;
+
+ class TreeSplitTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double[][] X = {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}};
+   private static final double[] Y = {0, 0, 4, 4, 10, 10, 11, 11};
+
+--- a/BoronSurfaceTest.java
++++ b/BoronSurfaceTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BoronSurfaceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final TotalSurfaceAreaPredictor model = new TotalSurfaceAreaPredictor();
+
+   private static StereoMolecule standard(String smiles) throws Exception {
+--- a/DependentCentersTest.java
++++ b/DependentCentersTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DependentCentersTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static StereoMolecule chain(String ends, String sites) throws Exception {
+     var s = new StringBuilder(ends.substring(0, 1));
+--- a/SketchRecordsTest.java
++++ b/SketchRecordsTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class SketchRecordsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   // Sketch tags are bytes. Each little-endian length includes its own two bytes.
+--- a/AnalyticalSvrTest.java
++++ b/AnalyticalSvrTest.java
+@@ -10,7 +10,7 @@
+ import org.machinelearning.svm.libsvm.svm_problem;
+
+ class AnalyticalSvrTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double FIT = 2e-7;
+
+   private static ModelXYIndex groups(int spread) {
+--- a/ModelRowIdentityTest.java
++++ b/ModelRowIdentityTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ModelRowIdentityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] N = {3, 1, 4, 2};
+   private static final List<Integer> IDS = List.of(720, 31, 921, 85);
+   private static final List<Integer> LABELS = List.of(7, 7, 8, 8);

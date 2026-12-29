@@ -7978,5 +7978,105 @@
     "evidence": "docs/torsion-resources.md",
     "observed": "After a rejected row, the first row stays visible. A retry still returns 30° and 150° from the failed read.",
     "expected": "No partial angles should be published. The repaired table contains 35° and 155°."
+  },
+  {
+    "id": "smileforest-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ForestCompositionTest.diagnostics",
+    "control": "ForestCompositionTest.prefixScores",
+    "evidence": "docs/tree-forests.md",
+    "observed": "With one response of 1 omitted and a fitted value of −0.5 the reported error is 2.21736. Trimming a forest to one third of its identical trees retains all of their importance.",
+    "expected": "Only the omitted observation contributes, so RMSE is 1.5. Importance sums over retained trees."
+  },
+  {
+    "id": "smiletrainer-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeDefaultsTest.defaults",
+    "control": "TreeDefaultsTest.explicit",
+    "evidence": "docs/tree-forests.md",
+    "observed": "The trainer supplies a minimum leaf size of 1 or a feature count of −1. The one-third rule produces zero for narrow forests.",
+    "expected": "The default entry points fit a valid model. Every prediction on a constant response of 2 should be 2."
+  },
+  {
+    "id": "smiletree-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeSplitTest.reductions",
+    "control": "TreeSplitTest.dense",
+    "evidence": "docs/tree-forests.md",
+    "observed": "The numeric tree reports total gain 899. The same training feature gives responses 8 and −1 depending on its position. Empty rows can throw.",
+    "expected": "Selecting the best split leaves squared error 1 and accounts for 160.5 of the original 161.5. Feature 2 is active in both high-response rows."
+  },
+  {
+    "id": "surfacearea-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BoronSurfaceTest.isotopes",
+    "control": "BoronSurfaceTest.ordinaryHydrogens",
+    "evidence": "docs/shape-surface.md",
+    "observed": "Methylborane gives 39.63 Å². One D gives 19.01 and two D give 26.86, including after standardization.",
+    "expected": "The methyl and BH2 increments sum to 39.63 Å² in all three cases. Isotopic H still counts as H in this topological model."
+  },
+  {
+    "id": "enumeration-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DependentCentersTest.symmetric",
+    "control": "DependentCentersTest.unlikeEnds",
+    "evidence": "docs/dependent-centers.md",
+    "observed": "Two of four indexed products still have unknown middle parity and fail validation. Only three identities are returned.",
+    "expected": "The eight assignments should cover four fully specified identities."
+  },
+  {
+    "id": "sketch-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SketchRecordsTest.localChirality",
+    "control": "SketchRecordsTest.drawingFlags",
+    "evidence": "docs/sketch-records.md",
+    "observed": "The drawn parity survives, but the center changes from absolute to an AND group. The IDCode changes for both enantiomers.",
+    "expected": "When a chiral flag is written for a molecule, its absolute stereochemistry should survive reading the same bytes."
+  },
+  {
+    "id": "sketch-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SketchRecordsTest.coordinateRange",
+    "control": "SketchRecordsTest.coordinateControls",
+    "evidence": "docs/sketch-records.md",
+    "observed": "The translated example returns oxygen as the reactant instead of carbon. One molecule is still reported on each side. A single atom at the origin acquires NaN coordinates.",
+    "expected": "Translation should preserve the participants on each side. A finite point should remain finite."
+  },
+  {
+    "id": "sketch-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SketchRecordsTest.readerGrowth",
+    "control": "SketchRecordsTest.chainControls",
+    "evidence": "docs/sketch-records.md",
+    "observed": "The coordinate record for atom index 256 triggers ArrayIndexOutOfBoundsException.",
+    "expected": "The exported chain should be read with all its atoms and bonds, including those added after the initial allocation."
+  },
+  {
+    "id": "analyticalsvr-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AnalyticalSvrTest.tubeSettings",
+    "control": "AnalyticalSvrTest.manual",
+    "evidence": "docs/svr-models.md",
+    "observed": "For two groups of three replicates the selected width stays 0.1, tolerance becomes 1.338566 and predictions are about 1.6 and 10.4.",
+    "expected": "An unbiased within-group variance of one gives the selected width 1.639402. A positive solver tolerance permits zero width on noiseless groups."
+  },
+  {
+    "id": "modelxy-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ModelRowIdentityTest.nestedSelection",
+    "control": "ModelRowIdentityTest.fullClone",
+    "evidence": "docs/model-rows.md",
+    "observed": "An indexed selection returns [2, 0] without labels. An in-place swap copies the same value twice. A matrix-only model throws on clone.",
+    "expected": "Keep source indices and labels paired with each selected X/Y row. Copy from the original data and preserve absent optional metadata."
   }
 ]

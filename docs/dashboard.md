@@ -1,9 +1,17 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 796 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 806 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Dependent centers](dependent-centers.md) | End exchange and reflection in odd chains | Rings and relative groups |
+| [Library roles](library-roles.md) | 120 synthetic three- and four-role assemblies per build | External reaction sets |
+| [Surface and shape](shape-surface.md) | Rotated scatter matrices, isotope and boron coefficients | Limits of fitted model |
+| [Sketch](sketch-records.md) | Chiral flag, atom count and translated reaction roles | Format interoperability |
+| [Trees and forests](tree-forests.md) | Splits, defaults, omitted rows and prediction changes | Effect on retraining |
+| [Support vectors](svr-models.md) | Both solvers and [analytical predictions](linear-svr.md) | Existing fit settings |
+| [Model rows](model-rows.md) | Original file identity across selections, sorting and prediction | Downstream metadata use |
+| [Conformer transitions](rotor-transitions.md) | 540 comparisons across 1,327,104 successive pairs | Other molecules and rare events |
 | [Regression settings](regression-settings.md) | Legacy records, prediction units and round trips | Signed inverse ambiguity |
 | [Sparse support](sparse-support.md) | Empty fragments, 12,288 set operations, file endings and table names | Applications consuming exports |
 | [Swing input](swing-input.md) | Custom atom edits and range events | Native dialogs |
@@ -375,11 +383,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1008 differences across
-796 focused regressions and 212 related methods. All 735 distinct paired
+time with proposed expectations. The pin produced 1028 differences across
+806 focused regressions and 222 related methods. All 745 distinct paired
 controls passed.
 
-The 2917 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2975 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -401,7 +409,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 515 groups with at least one measured entry. In 271 groups every public
+The [component analysis](scope.md#dependency-group-review) found 527 groups with at least one measured entry. In 275 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 49 groups.
@@ -424,16 +432,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7495 of 13,582 public
-declarations, leaving 6,087 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 7625 of 13,582 public
+declarations, leaving 5,957 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 505
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 519
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [7,783 were entered](../reports/reach.json)
-(75.8%), 7495 were explicitly called (73.0%) and 7245 were both entered and explicitly called. 250 targets without a measured entry
+Of 10,268 public methods and constructors, [7,932 were entered](../reports/reach.json)
+(77.2%), 7625 were explicitly called (74.3%) and 7372 were both entered and explicitly called. 253 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -722,13 +730,13 @@ is made from internal execution.
 | DrugScoreCalculator | 11 / 12 | 7 / 8 |
 | DruglikenessPredictor | 49 / 57 | 18 / 24 |
 | DruglikenessPredictorWithIndex | 31 / 36 | 13 / 18 |
-| GlobularityCalculator | 54 / 61 | 25 / 30 |
+| GlobularityCalculator | 60 / 61 | 29 / 30 |
 | MolecularPropertyHelper | 56 / 79 | 55 / 76 |
 | ParameterizedStringList | 8 / 8 | 0 / 0 |
-| PolarSurfaceAreaPredictor | 89 / 137 | 71 / 146 |
+| PolarSurfaceAreaPredictor | 115 / 137 | 100 / 146 |
 | PropertyCalculator | 23 / 26 | 14 / 14 |
 | SolubilityPredictor | 40 / 40 | 16 / 18 |
-| TotalSurfaceAreaPredictor | 59 / 86 | 32 / 67 |
+| TotalSurfaceAreaPredictor | 83 / 86 | 57 / 67 |
 | BitArray128 | 122 / 123 | 44 / 46 |
 | BitArray128Factory | 12 / 14 | 1 / 2 |
 | FragmentDefinedByBondsIdCode | 49 / 52 | 7 / 12 |
@@ -794,7 +802,7 @@ is made from internal execution.
 | IntVec | 742 / 754 | 253 / 257 |
 | CompleteGraphMatcher | 162 / 192 | 73 / 102 |
 | SolutionCompleteGraph | 75 / 76 | 23 / 24 |
-| svm | 426 / 899 | 235 / 580 |
+| svm | 510 / 899 | 280 / 580 |
 | BaseConformer | 222 / 244 | 132 / 162 |
 | ConformerGenerator | 420 / 441 | 273 / 297 |
 | ConformerSetDiagnostics | 165 / 165 | 59 / 60 |
@@ -818,9 +826,9 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1239 / 1632 | 721 / 1002 |
+| Math | 1242 / 1632 | 721 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
-| RegressionTree | 60 / 161 | 25 / 82 |
+| RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace
