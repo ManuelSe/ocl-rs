@@ -1,0 +1,35 @@
+{
+  "fix": {
+    "affected": 0,
+    "blocks": 2048,
+    "failedLater": 0,
+    "first": 1943,
+    "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "later": 3457,
+    "maxError": 2.4682183047870186e-15,
+    "override": "c5c2fa47d508e7cdb083b6da4210d305b34599584bb0d5f84861d2d23da9c165",
+    "sha256": "fdea9b0549bcb2bc2f010029d2091246e8eb7863bdc5c8dff6b17988ddbab417"
+  },
+  "full": {
+    "affected": 0,
+    "blocks": 2048,
+    "failedLater": 0,
+    "first": 1943,
+    "jar": "917efaaa68e256c949ddaa4467557eb283da13fd912d868e8faf26adea029869",
+    "later": 3457,
+    "maxError": 1.867890437700219e-15,
+    "override": null,
+    "sha256": "d2d06e81600abdf94f7b54a632b69191f880ce48399669d061247de5b74a9ba2"
+  },
+  "pin": {
+    "affected": 1635,
+    "blocks": 2048,
+    "failedLater": 3457,
+    "first": 1943,
+    "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "later": 3457,
+    "maxError": 1.5534064334397146,
+    "override": null,
+    "sha256": "398127f37f9db21aae5f7959d49e08e7ba69b247e7e38bbf80c04a483a5e69b7"
+  }
+}

@@ -6,6 +6,23 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 bridged identities, mixed configurations and search
+
+The [equal bridge study](four-site-bridges.md) passed in both index
+orders. Independent review reconstructed all 184,251 decoded graphs.
+The [mixed reaction comparison](mixed-rxn.md) passed all 16,896 path
+checks per build and rejected all 99 additional controls. The
+[search panel](pose-search.md) passed both modes and caught ten
+deliberate changes. The rotation comparison intentionally fails on the
+pin at 3,457 later rotations and passes with #220 alone. No upstream
+finding was added and no reference value changed.
+
+An initial integration run was stopped when the new probe used an
+existing filename. The original BridgeCorpus was restored byte for
+byte and both of its controls passed. The new FourSiteBridges probe
+reproduced the captures. Both external reports were compared again
+after restoring numeric ordering of the histogram keys.
+
 ## December 29 isolated calls and pose paths
 
 Two [receiver captures](receivers.md) matched byte for byte. Seven
@@ -1522,7 +1539,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8376 explicit public targets, 8,487 measured method or constructor entries,
   594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 824 inputs and the resource digest. Verify rejects 17 damaged
+  binds 834 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

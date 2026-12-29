@@ -4,6 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Equal bridges](four-site-bridges.md) | 2,125,764 assignments in 184,251 constitutional classes | Synthetic, no stereo assignment |
+| [Mixed RXN](mixed-rxn.md) | 1,536 mappings across 11 paths per build | Neutral acyclic components with assigned sites |
+| [Search acceptance](pose-search.md) | 6,252 traces, 10 supplementary mutants | Synthetic wells, known rotation error on pin |
 | [Test receivers](receivers.md) | 295 declarations attempted, 293 returned across both modes | Indirect calls and unmapped types |
 | [Successive docking moves](pose-paths.md) | 131,072 frames twice, 144 bounds passed | Known rotation error after first turn |
 | [Relative mirrors](relative-mirrors.md) | 3,072 drawings with two coordinate options | Known inversion at mask 255 and key 105 |

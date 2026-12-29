@@ -68,7 +68,7 @@ seeds do not establish this assumption.
 ## Interpretation
 
 A score or position reconstructed from the reported state can agree
-even if the wrong rotation was selected. A separate follow-up on the
+even if the wrong rotation was selected. A [separate follow-up](pose-search.md) on the
 first 2,048 blocks exposed the effect of [alignment-002](alignment-audit.md).
 All 1,943 initial rotations passed. All 3,457 later rotations failed on
 the pin. Applying just the multiplication change from [#220](https://github.com/Actelion/openchemlib/pull/220)

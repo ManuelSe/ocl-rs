@@ -1,0 +1,34 @@
+{
+  "quadratic": {
+    "counts": {
+      "acceptedUphill": 1278,
+      "downhill": 3912,
+      "optimized": 6250,
+      "rejected": 10400,
+      "restoredEarlierBest": 1679,
+      "skipped": 12500,
+      "tie": 3160
+    },
+    "fixture": "984996898ebfb913989bcf35b85e47e7459eff6645de04087296b89885e822db",
+    "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "probe": "81b93aff0f76293ee0d91ebb357bd4388e1a072bf9ac3202ade8dd22a6f90517",
+    "sha256": "217b549a12f6e2ebe10ea3f9e8a6296d2448d92288dfdf5936dd6fb5e454b0c2",
+    "traces": 3126
+  },
+  "stationary": {
+    "counts": {
+      "acceptedUphill": 2562,
+      "downhill": 4369,
+      "optimized": 6250,
+      "rejected": 5565,
+      "restoredEarlierBest": 2126,
+      "skipped": 9375,
+      "tie": 3129
+    },
+    "fixture": "984996898ebfb913989bcf35b85e47e7459eff6645de04087296b89885e822db",
+    "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "probe": "81b93aff0f76293ee0d91ebb357bd4388e1a072bf9ac3202ade8dd22a6f90517",
+    "sha256": "79e13134a250f0c7ba2737f7beb2f9bd6f9fb516c2aba9b1aff4edb2e72d842b",
+    "traces": 3126
+  }
+}

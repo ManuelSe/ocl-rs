@@ -1,0 +1,15 @@
+{
+  "capture": "bcfad4387d05d051f3b26a50ee65642d91da696d0b148c452d9b7c99ee655fa9",
+  "classes": 184251,
+  "inputs": "55c49b5f4fbb84cf4430b8fce5d367fe842de5d287f8d16ed416e475bfb56673",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "multiplicities": {
+    "1": 18,
+    "2": 153,
+    "3": 144,
+    "6": 13704,
+    "12": 170232
+  },
+  "probe": "1e0fb6e6d347f9da81d338c9f18e58eda1f390c4c0ba20aced3fda8166893858",
+  "records": 2125764
+}

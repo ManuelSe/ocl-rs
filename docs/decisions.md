@@ -1939,3 +1939,12 @@ a fix on a newer tree as a passing reference on the pin.
 Observe callbacks on other threads only when the selected test has an
 isolated JVM. Preserve the symbolic interface and all unmapped events.
 No indirect body enters the public method numerator.
+
+## December 29 · Distinguish search and graph evidence
+
+Keep the stationary and quadratic acceptance traces separate from
+docking accuracy. Count independent search mutations outside the normal
+137-mutant suite. For exact constitutional classes, bind every assignment
+to an orbit and compare mapped hydrogens. Count reversed captures as
+replays. Synthetic assignments do not substitute for independently
+sourced structures, reserved data or reviewer decisions.
