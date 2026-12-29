@@ -796,3 +796,16 @@ The registry and header error review and the tautomer index migration
 warning are attached to the relevant pending drafts. Keep markush-003
 blocked until unrestricted alternatives have been checked on a revised
 proposal. The browser and server rejected the held revision.
+
+## December 29 movable search
+
+The S3-B structureselection-group-001 replaces molecule3d-group-001
+and incorporates the search correction. All 24 orders of the four
+changes produced the same source. Both the isolated group and combined
+build passed all 11 local tests and 576 mapped searches. The 478 heads
+and 576 overlapping pairs produced tree
+`d1f6d3f9665838964205c7394e8ad6ae24cf0cc5` in four integration orders.
+The 402 pending proposals cover 662 findings. All diffs were checked
+and 29 altered requests were rejected. The superseded revision is
+blocked, as are the original mutation swap and mixed Markush drafts
+while their replacements are tested. Keep molfile-003 on hold for #280.

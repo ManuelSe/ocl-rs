@@ -592,6 +592,11 @@ class CandidateComparison(unittest.TestCase):
                 "BondSelectionHydrogenTest.worker",
                 "BondSelectionHydrogenTest.threonine",
             }),
+            ("molecule3d-001", {
+                "Molecule3dClearTest.clearAndExtract",
+                "Molecule3dReuseTest.plainSource",
+                "Molecule3dReuseTest.directAddAndTypedCopy",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

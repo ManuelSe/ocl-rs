@@ -1780,3 +1780,12 @@ drawings after two broader changes altered stereo.
 Keep independent tests for matching current data and matching
 stored keys across generations. A key correction that passes all
 same-version searches may still require a coordinated rebuild.
+
+## 2026-12-29 · Movable count and target order
+
+Use stable mapped endpoints to test both cold and previously requested
+movable counts. Invalidation alone doubled the number of false hits.
+Keep the matching correction and per-atom state changes together.
+Check plain as well as typed input on reused destinations. Clearing
+a previously deleted slot must also remove its annotations, flags and
+partial charge before another atom is copied into it.

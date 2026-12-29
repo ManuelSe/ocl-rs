@@ -845,7 +845,8 @@
     "slidingwindow-001",
     "verticalflow-001",
     "bondvector-002",
-    "frag3d-005"
+    "frag3d-005",
+    "structureselection-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

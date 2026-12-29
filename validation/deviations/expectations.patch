@@ -5278,3 +5278,25 @@
 
    private static StereoMolecule input(int n, double z, boolean vertical, boolean reverse) {
      var m = new StereoMolecule();
+--- a/StructureMovableMatchTest.java
++++ b/StructureMovableMatchTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructureMovableMatchTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D query(boolean reverse) {
+     var q = new Molecule3D();
+--- a/Molecule3dReuseTest.java
++++ b/Molecule3dReuseTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class Molecule3dReuseTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D used() {
+     var m = new Molecule3D(1, 1);

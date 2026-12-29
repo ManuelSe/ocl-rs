@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 842 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 843 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Movable atom search](movable-match.md) | 576 matches, typed and plain copy after reuse | Ordering relied on by external callers |
+| [Coordinate groups](coordinate-group-order.md) | 192 mixed and 192 exclusion cases | Tied assignments |
 | [Masked edits](masked-edit-paths.md) | 80 stereo drawings, worker and copy controls | Keep mask and parity corrections together |
 | [Planar fragments](planar-fragments.md) | 270 placements and 192 stereo comparisons | Crossed bonds and wedge drawings |
 | [Index migration](tautomer-transfer-scope.md) | 26 queries per pairing | Mixed generation keys, one-way paths |
@@ -427,11 +429,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1091 differences across
-842 focused regressions and 249 related methods. All 781 distinct paired
+time with proposed expectations. The pin produced 1094 differences across
+843 focused regressions and 251 related methods. All 782 distinct paired
 controls passed.
 
-The 3159 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3164 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -624,7 +626,7 @@ is made from internal execution.
 | PPNodeViz | 101 / 104 | 11 / 12 |
 | PPNodeVizTriangle | 25 / 28 | 3 / 6 |
 | com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
-| StructureCalculator | 652 / 695 | 572 / 660 |
+| StructureCalculator | 652 / 695 | 573 / 660 |
 | ObjectiveBlurFlexophoreHardMatchUncovered | 459 / 509 | 208 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |

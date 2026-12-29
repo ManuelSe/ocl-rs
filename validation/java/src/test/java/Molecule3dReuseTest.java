@@ -49,7 +49,7 @@ class Molecule3dReuseTest {
         assertEquals(2, m.getAllAtoms());
         return;
       }
-      m.clear();
+      assertDoesNotThrow(m::clear);
       switch (route) {
         case 0 -> {
           for (int a = 0; a < 3; a++) src.copyAtom(m, a, 0, 0);
@@ -77,11 +77,11 @@ class Molecule3dReuseTest {
       assertArrayEquals(new int[] {11, 12}, src.getPPP(0));
       return;
     }
-    m.clear();
-    m.clear();
+    assertDoesNotThrow(m::clear);
+    assertDoesNotThrow(m::clear);
     m.addAtom(8);
     clean(m, 1);
-    m.clear();
+    assertDoesNotThrow(m::clear);
     assertArrayEquals(new int[] {11, 12}, src.getPPP(0));
 
     src.copyAtom(m, 0, 0, 0);
@@ -94,7 +94,7 @@ class Molecule3dReuseTest {
     }
     m.setAtomName(0, "changed");
     m.getPPP(0)[0] = 99;
-    m.clear();
+    assertDoesNotThrow(m::clear);
     assertEquals("old", src.getAtomName(0));
     assertArrayEquals(new int[] {11, 12}, src.getPPP(0));
     assertEquals(2, src.getAllAtoms());

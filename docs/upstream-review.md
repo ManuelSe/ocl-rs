@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [842 characterizations](../validation/deviations/open.json) remain
+All [843 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -11,7 +11,7 @@ for the distinction between proposals and confirmed defects.
 ### December 29 through PR 351
 
 87 merged, 76 open, 402 awaiting review. Of the latter, 179 grouped
-drafts and 223 singles cover 661 findings. Every pending severity and
+drafts and 223 singles cover 662 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -948,6 +948,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | verticalflow-001 | For four 15-unit controls in a 31 × 92 panel, the final control is placed at (0, 0). At (8, 67), the last control leaves the four-unit gap and six-unit bottom inset. | [Controls](layout-measurement.md) · local review |
 | bondvector-002 | Both selections from explicit-hydrogen ethanol are consumed. Two exceptions are printed and no fragment is returned. Two fragments, one C–C and one C–O. O–H is not selected. | [Controls](masked-edit-paths.md) · local review |
 | frag3d-005 | Decoding the horizontal fragment gives two atoms and a carbon–carbon distance of 1.50 Å. Like the rotated control, the fragment should have four atoms and a carbon–carbon distance of 1.20 Å to two decimal places. | [Controls](planar-fragments.md) · local review |
+| structureselection-001 | A match is reported only when the wrong oxygen is bonded. Only the bond to the movable oxygen should be matched. | [Controls](movable-match.md) · local review |
 
 ## Documentation only
 

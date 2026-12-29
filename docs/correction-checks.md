@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-249 additional methods exercise consequences of the same findings.
+251 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -252,6 +252,8 @@ basis. None of these sites authorizes a scientific exception.
 | ChemistryPopupTest.beforeContent | Right-clicking a read-only reaction view before any content has been supplied reads the missing depiction while building the save menu. |
 | BondSelectionHydrogenTest.worker | The normal conversion worker catches the mask failure and returns no fragments for the two selected heavy bonds. |
 | BondSelectionHydrogenTest.threonine | An explicit-hydrogen stereocenter needs the larger bond mask, current parities and preservation of the omitted wedge during the copy. |
+| Molecule3dReuseTest.plainSource | After clearing a grown destination, an atom copied from a plain molecule must not inherit flags, a name or a partial charge from an earlier atom. |
+| Molecule3dReuseTest.directAddAndTypedCopy | Direct addition and typed atom transfer after clearing must preserve the intended fields and leave the source independent. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -318,8 +320,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3159 JUnit methods, the following release check
-requires 993 specific failures among 3158 portable methods. Four are
+For the test revision with 3164 JUnit methods, the following release check
+requires 996 specific failures among 3163 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -448,6 +450,7 @@ For syncreator-001, 1 additional check is required.
 For wmf-007, 2 additional checks are required.
 For verticalflow-001, 2 additional checks are required.
 For bondvector-002, 2 additional checks are required.
+For molecule3d-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -834,8 +837,8 @@ rejects the comparison.
     --outstanding wmf-007 --outstanding errorreport-001 \
     --outstanding uniquelist-001 --outstanding slidingwindow-001 \
     --outstanding verticalflow-001 --outstanding bondvector-002 \
-    --outstanding frag3d-005 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding frag3d-005 --outstanding structureselection-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

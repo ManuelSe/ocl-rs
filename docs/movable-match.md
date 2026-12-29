@@ -91,3 +91,9 @@ values is outside the change. With the matcher fix but without the
 extended reset, 10 of the 11 corrected checks pass in each group.
 The remaining failure is `Molecule3dReuseTest.plainSource`, which sees
 flags 129 where zero is expected.
+
+The negative run on the pin initially stopped at the unhandled stack
+overflow because the truncated JVM stack had no test frame. The corrected
+path uses `assertDoesNotThrow` on each clear call to identify the exact
+test site. The pin still requires the exact exception type. No stack
+limit, expected product or comparison rule was changed.

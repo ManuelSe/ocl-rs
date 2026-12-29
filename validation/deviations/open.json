@@ -8438,5 +8438,15 @@
     "evidence": "docs/planar-fragments.md",
     "observed": "Decoding the horizontal fragment gives two atoms and a carbon–carbon distance of 1.50 Å.",
     "expected": "Like the rotated control, the fragment should have four atoms and a carbon–carbon distance of 1.20 Å to two decimal places."
+  },
+  {
+    "id": "structureselection-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureMovableMatchTest.swappedOxygens",
+    "control": "StructureMovableMatchTest.orderedControl",
+    "evidence": "docs/movable-match.md",
+    "observed": "A match is reported only when the wrong oxygen is bonded.",
+    "expected": "Only the bond to the movable oxygen should be matched."
   }
 ]

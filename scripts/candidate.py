@@ -637,6 +637,11 @@ def expected_outcomes(outstanding, revision=None):
             "BondSelectionHydrogenTest.worker",
             "BondSelectionHydrogenTest.threonine",
         })
+    if "molecule3d-001" in outstanding:
+        failures.update({
+            "Molecule3dReuseTest.plainSource",
+            "Molecule3dReuseTest.directAddAndTypedCopy",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
