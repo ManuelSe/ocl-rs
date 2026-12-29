@@ -26,3 +26,46 @@ RDKit 2025.09.3, MMFF94. Report every typing failure and residual. A
 cross-tool difference requires investigation. Agreement is supporting
 evidence and cannot establish physical accuracy. The comparison does
 not change the accepted reference or authorize access to reserved rows.
+
+## Acyclic results
+
+All 1,802 records with 58,704 atoms matched on atom type and formal
+charge exactly. All partial charges and both charge totals passed the
+bounds above. All four index and bond presentations agreed. No record
+was untyped. The two Java captures matched byte for byte on the pin,
+2026.12.2, 4a80692d and the combined tree 903d66ac. They also matched
+between builds. RDKit was supplied with the same explicit atoms and
+edges directly, with implicit hydrogens disabled.
+
+- Development input SHA-256 as in [ccd.json](../reports/ccd.json).
+- Selected graph stream SHA-256
+  `66ffd88d67df2c1cc9be9742c187ad9cad22ff3aaf3a43871573852c095ca6f1`.
+- Each Java capture SHA-256
+  `ed4949cc9a55a20d4fd2361d37e6deb01ebd11ed960c92e39c5f9dfdb900b724`.
+
+The eleven controls include wrong record and mode keys, missing and
+nonfinite values, changed types, charge errors with and without a change
+in the total and a disconnected graph with the right number of edges.
+The comparison uses direct graph construction, so this result cannot
+validate import, stereochemical perception or coordinates.
+
+## Reproduction
+
+In a Python environment with the RDKit version above and the Java
+toolchain, use the reference rows from the [CCD workflow](ccd.md).
+Use an unused output directory for each capture. The graph stream,
+both Java captures and per-record report stay local.
+
+```sh
+python3 scripts/ccd_mmff.py reports/local/ccd-merged461/reference.jsonl \
+  .cache/source/target/openchemlib-2026.12.1.jar reports/local/ccd-mmff-pin
+```
+
+## Ring extension plan
+
+Keep the elements, neutrality, explicit valence rules, four graph
+presentations, comparisons and bounds fixed. Select connected graphs
+with at least one cycle, allowing any number of rings, with only single
+bonds throughout. This excludes multiple bonds outside rings too.
+Preserve any unexplained differences. Do not use agreement between the
+libraries to tune structure selection.

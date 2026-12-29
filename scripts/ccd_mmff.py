@@ -1,0 +1,213 @@
+"""Development-only differential MMFF94 typing and charge audit."""
+
+import argparse
+import json
+import math
+import subprocess
+from collections import Counter
+from pathlib import Path
+
+from ccd_sketch import ROOT, digest, require
+from rdkit import Chem, rdBase
+from rdkit.Chem import rdForceFieldHelpers as ff
+
+VALENCE = {1: 1, 6: 4, 7: 3, 8: 2, 9: 1, 17: 1, 35: 1}
+SOURCE = ROOT / "validation/differential/CcdMMFF.java"
+
+
+def eligible(row):
+    atoms, bonds = row["atoms"], row["bonds"]
+    n = len(atoms)
+    if len(bonds) != n - 1 or any(a[0] not in VALENCE or a[1] or a[2] for a in atoms):
+        return False
+    if not {1, 6} <= {a[0] for a in atoms}:
+        return False
+    used = [0] * n
+    edges = [[] for _ in atoms]
+    for i, j, o in bonds:
+        if o not in (1, 2, 3):
+            return False
+        used[i] += o
+        used[j] += o
+        edges[i].append(j)
+        edges[j].append(i)
+    if used != [VALENCE[a[0]] for a in atoms]:
+        return False
+    seen = {0}
+    stack = [0]
+    while stack:
+        for a in edges[stack.pop()]:
+            if a not in seen:
+                seen.add(a)
+                stack.append(a)
+    return len(seen) == n
+
+
+def compare(row):
+    m = Chem.RWMol()
+    for atom in row["atoms"]:
+        a = Chem.Atom(atom[0])
+        a.SetNoImplicit(True)
+        m.AddAtom(a)
+    for a, b, order in row["bonds"]:
+        m.AddBond(
+            a,
+            b,
+            (None, Chem.BondType.SINGLE, Chem.BondType.DOUBLE, Chem.BondType.TRIPLE)[
+                order
+            ],
+        )
+    Chem.SanitizeMol(m)
+    p = ff.MMFFGetMoleculeProperties(m, mmffVariant="MMFF94")
+    if p is None:
+        return None
+    return [
+        (p.GetMMFFAtomType(i), p.GetMMFFFormalCharge(i), p.GetMMFFPartialCharge(i))
+        for i in range(m.GetNumAtoms())
+    ]
+
+
+def evaluate(a, b):
+    require(len(a) == len(b), "atom count")
+    mismatches = set()
+    for x, y in zip(a, b, strict=True):
+        for values in [x, y]:
+            require(
+                len(values) == 3 and all(map(math.isfinite, values)), "invalid result"
+            )
+        if x[0] != y[0]:
+            mismatches.add("type")
+        if x[1] != y[1]:
+            mismatches.add("formal")
+        if abs(x[2] - y[2]) > 1.0e-12:
+            mismatches.add("partial")
+    for name, c in [("formalSum", 1), ("partialSum", 2)]:
+        if any(abs(math.fsum(x[c] for x in data)) > 1.0e-10 for data in (a, b)):
+            mismatches.add(name)
+    return sorted(mismatches)
+
+
+def read(lines, key, mode, n):
+    fields = next(lines).split()
+    require(
+        len(fields) >= 3 and fields[:2] == [key, str(mode)], "record or mode mismatch"
+    )
+    if fields[2].startswith("error="):
+        return fields[2]
+    require(len(fields) == n + 2, "truncated capture")
+    return [tuple(map(float, v.split(","))) for v in fields[2:]]
+
+
+def audit(records, path):
+    counts = Counter()
+    bad = {}
+    with path.open() as stream:
+        for key, row in records.items():
+            n = len(row["atoms"])
+            obs = [read(stream, key, i, n) for i in range(4)]
+            rd = compare(row)
+            counts.update(records=1, atoms=n)
+            flags = set()
+            if rd is None:
+                flags.add("comparisonMissing")
+            for v in obs:
+                if isinstance(v, str):
+                    flags.add(v)
+                    continue
+                if rd is not None:
+                    flags.update(evaluate(v, rd))
+                if isinstance(obs[0], list):
+                    flags.update("order-" + f for f in evaluate(v, obs[0]))
+            if flags:
+                bad[key] = sorted(flags)
+                counts.update(flags)
+        require(not stream.read(), "extra capture")
+    return {"counts": counts, "differences": bad}
+
+
+def controls():
+    # Offsetting errors must be detectable even if their sum is unchanged.
+    q = [(1, 0, -0.15), (6, 0, 0.15)]
+    require(not evaluate(q, q), "unchanged pair")
+    for flag, trial in [
+        ("type", [(2, 0, -0.15), q[1]]),
+        ("formal", [(1, 1, -0.15), (6, -1, 0.15)]),
+        ("partial", [(1, 0, -0.14), (6, 0, 0.14)]),
+        ("formalSum", [(1, 1, -0.15), q[1]]),
+        ("partialSum", [(1, 0, -0.16), q[1]]),
+    ]:
+        require(flag in evaluate(trial, q), flag)
+    for line in ["Y 0 1,0,0", "X 1 1,0,0", "X 0", "X 0 1,0,nan", "X 0 1,0"]:
+        try:
+            v = read(iter([line]), "X", 0, 1)
+            evaluate(v, v)
+        except ValueError:
+            continue
+        raise AssertionError(line)
+    # A triangle plus a disconnected component also has n-1 edges.
+    elements = [6, 6, 6, 6] + [1] * 10
+    row = {
+        "atoms": [[x, 0, 0] for x in elements],
+        "bonds": [[0, 1, 1], [1, 2, 1], [2, 0, 1]]
+        + [[a, i + 4, 1] for i, a in enumerate([0, 0, 1, 1, 2, 2, 3, 3, 3, 3])],
+    }
+    require(not eligible(row), "disconnected graph")
+
+
+def main():
+    controls()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("reference", type=Path)
+    p.add_argument("jar", type=Path)
+    p.add_argument("out", type=Path)
+    args = p.parse_args()
+    require(rdBase.rdkitVersion == "2025.09.3", "comparison version")
+    expected = json.loads((ROOT / "reports/ccd.json").read_text())["inputs"][
+        "reference.jsonl"
+    ]
+    require(digest(args.reference) == expected, "wrong development rows")
+    with args.reference.open() as f:
+        records = {r["id"]: r for r in map(json.loads, f) if eligible(r)}
+    target = args.out
+    target.mkdir(exist_ok=False, parents=True)
+    with (target / "input").open("w") as f:
+        for key, row in records.items():
+            print(
+                key,
+                len(row["atoms"]),
+                *(a[0] for a in row["atoms"]),
+                *(v for b in row["bonds"] for v in b),
+                file=f,
+            )
+    subprocess.run(
+        ["javac", "-proc:none", "-cp", args.jar, "-d", target, SOURCE], check=True
+    )
+    for i in [1, 2]:
+        with (target / "input").open("rb") as src, (target / f"pass{i}").open(
+            "wb"
+        ) as dst:
+            subprocess.run(
+                ["java", "-ea", "-Xmx512m", "-cp", f"{target}:{args.jar}", "CcdMMFF"],
+                stdin=src,
+                stdout=dst,
+                check=True,
+            )
+    first = target / "pass1"
+    require(digest(first) == digest(target / "pass2"), "unstable capture")
+    data = audit(records, first)
+    data.update(
+        source=expected,
+        selected=digest(target / "input"),
+        capture=digest(first),
+        jar=digest(args.jar),
+        rdkit=rdBase.rdkitVersion,
+    )
+    (target / "report.json").write_text(
+        json.dumps(data, sort_keys=True, indent=2) + "\n"
+    )
+    print(data["counts"])
+    require(not data["differences"], "inspect differences in report.json")
+
+
+if __name__ == "__main__":
+    main()
