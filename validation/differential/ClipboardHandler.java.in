@@ -1,0 +1,16 @@
+package com.actelion.research.gui.clipboard;
+import com.actelion.research.chem.StereoMolecule;
+public class ClipboardHandler {
+  private static StereoMolecule handoff;
+  public boolean copyMolecule(StereoMolecule m) {
+    if (handoff != null) throw new AssertionError("duplicate");
+    handoff = m;
+    return true;
+  }
+  public static StereoMolecule capture(Runnable action) {
+    handoff = null;
+    action.run();
+    if (handoff == null) throw new AssertionError("no handoff");
+    return handoff;
+  }
+}
