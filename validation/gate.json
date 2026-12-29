@@ -853,7 +853,10 @@
     "smiles-013",
     "docking-018",
     "ring-005",
-    "reaction-016"
+    "reaction-016",
+    "canonical-008",
+    "canonical-009",
+    "canonical-010"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

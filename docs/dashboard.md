@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 850 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 853 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Relative parity](relative-parity-order.md) | 1,440 branched and 20,864 chain cases | Existing database keys, nested mirrors |
+| [Inverse omission](inverse-results.md) | 98,304 frames repeated, 49,152 forward controls | Post hoc diagnostic, original screen remains failed |
 | [Ring walk cost](ring-walk.md) | 10,240 cycle lists and 41,857 CCD development records | JGH timeout and incomplete capped sets |
 | [Classification retries](reaction-classification.md) | 265 calls, 1,512 checks and 64 change subsets | Error handling and registration under reuse |
 | [PDB assembly](assembly-order-paths.md) | 1,536 contact and solvent cases | Existing protonation heuristic |
@@ -456,11 +458,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1115 differences across
-850 focused regressions and 265 related methods. All 789 distinct paired
+time with proposed expectations. The pin produced 1118 differences across
+853 focused regressions and 265 related methods. All 792 distinct paired
 controls passed.
 
-The 3200 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3206 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -540,9 +542,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2186 / 2388 | 1942 / 2220 |
+| Canonizer | 2194 / 2388 | 1951 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 274 / 338 | 227 / 306 |
+| CanonizerMesoHelper | 274 / 338 | 228 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor | 39 / 55 | 12 / 16 |

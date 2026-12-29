@@ -970,3 +970,26 @@ build and complete tree. The latter passed 1,536 assembly checks,
 diffs passed and 29 negative controls were rejected. Approval of
 the superseded classifier revision remains blocked. No review
 approval was inferred from these results.
+
+## December 29 stereo group ranking
+
+The three changes in canonical-group-010 were checked against 4a80692d,
+the pinned version and 2026.12.2. On the original six-centre example,
+reversing the middle AND pair changed the key. The two keys agreed after
+deferring normalization alone. Their common value changed again after
+the other ranking corrections. The example displays the equality test.
+The separate configurations, observations and orbit checks are described
+in [relative parity order](relative-parity-order.md).
+
+The standalone OR change exposed a numeric split in two-group chains.
+The alternate partial correction left 2,000 OR re-encoding changes.
+The two-edit combination still gave incorrect counts in 14 three-group
+series. The application blocked the standalone and intermediate revisions
+before the final combined revision was enabled. That revision alone passed
+all three panels and matched the complete candidate on them.
+
+All four merge orders gave tree
+`f7e808f695bc98b539a95f9f2453a83442622945` for 447 heads.
+The 483 overlapping pairs passed all four checks. All 371 pending diffs
+were verified and 29 negative controls rejected. The publication guards
+retain their earlier holds including molfile-003 against PR 280.

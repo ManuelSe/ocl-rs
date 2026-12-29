@@ -1412,8 +1412,11 @@ def check_tests(cases):
             "docking-018",
             "ring-005",
             "reaction-016",
+            "canonical-008",
+            "canonical-009",
+            "canonical-010",
         }
-        and len(deviations) == len(gate["unresolved"]) == 850,
+        and len(deviations) == len(gate["unresolved"]) == 853,
         "review discrepancy registry",
     )
     for d in deviations:

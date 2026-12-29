@@ -8518,5 +8518,35 @@
     "evidence": "docs/reaction-classification.md",
     "observed": "After two rejected remaps the reactant count grows from two to four.",
     "expected": "On error 9 no duplicate should be inserted. Successful remapping still adds exactly one reactant."
+  },
+  {
+    "id": "canonical-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "OrGroupRankingTest.rename",
+    "control": "OrGroupRankingTest.distinct",
+    "evidence": "docs/or-group-ranking.md",
+    "observed": "Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle.",
+    "expected": "Group labels carry no chemical information. Both assignments must give one stable IDCode."
+  },
+  {
+    "id": "canonical-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EqualGroupRankTest.labels",
+    "control": "EqualGroupRankTest.patterns",
+    "evidence": "docs/equal-group-ranks.md",
+    "observed": "Swapping two AND group numbers changes eight of sixteen IDCodes on a symmetric four-centre chain.",
+    "expected": "Equivalent group names must preserve the ID. Three relative classes should remain."
+  },
+  {
+    "id": "canonical-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RelativeParityOrderTest.middlePair",
+    "control": "RelativeParityOrderTest.oneCentre",
+    "evidence": "docs/relative-parity-order.md",
+    "observed": "Reversing both members of a middle AND pair produces a different IDCode.",
+    "expected": "Reversing the entire group preserves its relative configuration and must preserve the key."
   }
 ]

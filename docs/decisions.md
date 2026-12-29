@@ -1879,3 +1879,15 @@ Check failed remapping twice on the same reaction. Pool changes to label
 capacity with product registration and deferred insertion. Keep file
 logging and the last-result policy independently reviewable. Require a
 single jar when a child resolves classes from their code source.
+
+## 2026-12-29 · Relative configuration orbits and stored torsion inputs
+
+Require independent group reversal, group renaming and end exchange
+where applicable. Check for both splits and collisions against the
+orbits. Keep OR membership, equal rank handling and parity order together
+because the two partial combinations expose additional failures.
+Retain the original ID transition as a compatibility risk.
+
+For the mirror comparison, vary a single model entry in an isolated
+process. Require every unaffected pose to match the original bytes.
+Keep results from altered model inputs separate from gate evidence.

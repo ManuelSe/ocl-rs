@@ -5410,3 +5410,36 @@
 
    private static Path location(Class<?> type) throws Exception {
      return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI());
+--- a/OrGroupRankingTest.java
++++ b/OrGroupRankingTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class OrGroupRankingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String id(int type, int group, int level) {
+     var m = new SmilesParser().parseMolecule("I[C@H](Br)[C@H](Cl)CC(O)(C[C@H](F)C)C[C@@H](F)C");
+--- a/EqualGroupRankTest.java
++++ b/EqualGroupRankTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class EqualGroupRankTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String id(int bits, int first, int helper) {
+     var sm = new StringBuilder("C");
+--- a/RelativeParityOrderTest.java
++++ b/RelativeParityOrderTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RelativeParityOrderTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String code(int inversion, int level) {
+     StringBuilder s = new StringBuilder("C");

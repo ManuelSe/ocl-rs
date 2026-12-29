@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [850 characterizations](../validation/deviations/open.json) remain
+All [853 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 370 awaiting review. Of the latter, 158 grouped
-drafts and 212 singles cover 668 entries. The reaction-016 retry
+87 merged, 76 open, 371 awaiting review. Of the latter, 159 grouped
+drafts and 212 singles cover 671 entries. The reaction-016 retry
 case is covered within the classifier proposal as an additional check.
 Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
@@ -958,6 +958,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | docking-018 | On fresh H–O–H the oxygen is assigned a hydrogen coordinate and an empty ChemPLP site scores 120.8355. The oxygen must stay at the origin. The strain lies below the cutoff and the site must score zero. | [Controls](ligand-order.md) · local review |
 | ring-005 | A 16-sided carbon prism takes 13,823,795 neighbour reads to collect 1,025 rings. Paths that can never close should be skipped. The same collection takes 70,655 reads. | [Controls](ring-walk.md) · local review |
 | reaction-016 | After two rejected remaps the reactant count grows from two to four. On error 9 no duplicate should be inserted. Successful remapping still adds exactly one reactant. | [Controls](reaction-classification.md) · local review |
+| canonical-008 | Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle. Group labels carry no chemical information. Both assignments must give one stable IDCode. | [Controls](or-group-ranking.md) · local review |
+| canonical-009 | Swapping two AND group numbers changes eight of sixteen IDCodes on a symmetric four-centre chain. Equivalent group names must preserve the ID. Three relative classes should remain. | [Controls](equal-group-ranks.md) · local review |
+| canonical-010 | Reversing both members of a middle AND pair produces a different IDCode. Reversing the entire group preserves its relative configuration and must preserve the key. | [Controls](relative-parity-order.md) · local review |
 
 ## Documentation only
 
