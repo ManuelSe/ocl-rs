@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [701 characterizations](../validation/deviations/open.json) remain
+All [705 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 364 awaiting review. Of the latter, 110 grouped
-drafts and 254 singles cover 519 findings. Every pending severity and
+87 merged, 76 open, 355 awaiting review. Of the latter, 119 grouped
+drafts and 236 singles cover 523 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -802,6 +802,10 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | rxncodec-001 | Product positions differ between the full reaction and a product-only read of the same bytes. Selecting products should preserve the same decoded coordinates. | [Controls](reaction-participants.md) · local review |
 | aromaticity-001 | The same resolver returns true and then false on the two phenyl rings of biphenyl. Both calls should return true, as they do when a fresh resolver is used for each ring. | [Controls](aromatic-resolver.md) · local review |
 | aromaticity-002 | In 384 of 1,152 nitromethane inputs both oxygens receive a negative charge, including the double-bonded oxygen. Only the single-bonded oxygen carries −1. The nitrogen carries +1 and the molecule is neutral. | [Controls](aromatic-resolver.md) · local review |
+| rxsearch-004 | Two distinct reactions with allyl alcohol and propanal on opposite sides both match either strict query, even when the source provides the full reaction codes. With the codes available, only rows with the same participants on each side should match. | [Controls](reaction-search-boundaries.md) · local review |
+| search-008 | Structure and reaction searches report successful completion with no hits while their only eligible row is still being checked. The interrupt flag is cleared. Wait for the worker to finish and preserve the interrupt status. | [Controls](reaction-search-boundaries.md) · local review |
+| inventor-003 | A relative CO template clears the pre-existing N marker in NCO. Reusing the inventor on NCC clears the marker again without a match. Only temporary markers added during this call should be removed. Caller markers should survive. | [Controls](coordinate-templates.md) · local review |
+| docking-015 | The derivative of an isolated Cl–Cl stretch is reduced from 153.502658 to 1.535027 kcal/mol/Å. When a contact is added, even the sign of a combined component can change. Above the cutoff the full derivative of the added strain energy should be included. Below it the contribution should remain zero. | [Controls](dock-cartesian.md) · local review |
 
 ## Documentation only
 

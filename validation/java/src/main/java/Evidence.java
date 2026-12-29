@@ -29,7 +29,8 @@ public class Evidence {
         if (caller != null && e instanceof ExecutableElement) {
           String pkg = Inventory.elements.getPackageOf(e).getQualifiedName().toString();
           if (pkg.isEmpty()
-              || (e.getEnclosingElement() instanceof TypeElement owner
+              || (e.getModifiers().contains(Modifier.PUBLIC)
+                  && e.getEnclosingElement() instanceof TypeElement owner
                   && Inventory.binary.containsKey(Inventory.name(owner)))) {
             calls.get(caller).add(Inventory.id(e));
           }
@@ -89,7 +90,7 @@ public class Evidence {
         (name, id) -> {
           var ids = new TreeSet<String>();
           follow(id, ids);
-          // Drop test helpers. Keep every upstream namespace and let the source
+          // Follow helpers of all visibilities. Keep public upstream calls and let the source
           // inventory reject a mismatch in the resolved descriptor.
           ids.removeIf(i -> !Inventory.binary.containsKey(i.substring(0, i.indexOf('#'))));
           result.put(name, ids);

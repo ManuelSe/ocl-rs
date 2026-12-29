@@ -704,7 +704,11 @@
     "rss-001",
     "rxncodec-001",
     "aromaticity-001",
-    "aromaticity-002"
+    "aromaticity-002",
+    "rxsearch-004",
+    "search-008",
+    "inventor-003",
+    "docking-015"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

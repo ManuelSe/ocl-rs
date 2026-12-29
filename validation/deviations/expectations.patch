@@ -3838,3 +3838,36 @@
 
    // Logical atom numbers and edge indices are independent of their insertion order.
    private static final class Drawing {
+--- a/ReactionSearchBoundaryTest.java
++++ b/ReactionSearchBoundaryTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionSearchBoundaryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String FORM = "C[CH2:7][OH:5]>>[O:5]=[CH:7]C";
+   private static final String LOSS = "[O:5]=[CH:7]C>>C[CH2:7][OH:5]";
+
+--- a/CoordinateTemplateTest.java
++++ b/CoordinateTemplateTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CoordinateTemplateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-10;
+
+   private static StereoMolecule read(String text) throws Exception {
+--- a/DockCartesianTest.java
++++ b/DockCartesianTest.java
+@@ -11,7 +11,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class DockCartesianTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double K = 143.9325 * 3.1994717960125834 / 2;
+
+   // Isolated Cl-Cl. Only MMFF stretch remains.

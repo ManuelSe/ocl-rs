@@ -1432,3 +1432,18 @@ Assess the continuous geometry of the archived development stream
 under both pentane end correspondences. Restrict the substitution
 analysis to already identified differing pairs. The original
 categorical comparisons and stopping criteria are unchanged.
+
+## 2026-12-29 · Public calls and review granularity
+
+Follow private test helpers and local subclasses when resolving calls.
+Only public upstream members can contribute to the public call map.
+The protected constructor and three protected accessors used to set
+up fragment placement stay outside that numerator. Retain the original
+inventory check for orphan and nonpublic declarations.
+
+Combine proposals that repair the same caller contract, even across
+two search engines. Keep exact reaction identity separate from worker
+lifetime. Check the current approval queue before composing a group
+and again at installation. Preserve the highest impact and the weakest
+member confidence. A matching source tree permits reuse of the combined
+Java run, with isolated checks still required per proposal.

@@ -824,7 +824,7 @@
     },
     "com.actelion.research.chem.StructureSearch": {
       "BRANCH": [
-        15,
+        16,
         74
       ],
       "LINE": [
@@ -1390,15 +1390,15 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        702,
+        734,
         810
       ],
       "LINE": [
-        1096,
+        1134,
         1185
       ],
       "METHOD": [
-        46,
+        48,
         48
       ]
     },
@@ -2250,11 +2250,11 @@
     },
     "com.actelion.research.chem.forcefield.AbstractForceField": {
       "BRANCH": [
-        99,
+        102,
         111
       ],
       "LINE": [
-        202,
+        206,
         210
       ],
       "METHOD": [

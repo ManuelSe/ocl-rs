@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 701 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 705 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Reaction search](reaction-search-boundaries.md) | Four search modes, participant swaps and interrupted waits | Key-only data cannot separate equal hash sums |
+| [Coordinate templates](coordinate-templates.md) | Seven tests with stereo, overlap, marked cores and placement | Marker lifetime contract |
+| [Docking derivatives](dock-cartesian.md) | Two scorers, a mixed contact and 11 butane states | Optimized poses may change |
+| [Projected minima and subsets](projections-and-subsets.md) | 16 masks, restraint callback and fragment pooling | Synthetic force field and finite storage |
 | [Direct delocalization](aromatic-resolver.md) | 1,152 nitromethane cases, 288 MOL2 records and 160 repeated resolver calls | Single-use expectations and supported file encodings |
 | [Reaction participants](reaction-participants.md) | 24 product orders, product coordinates and molecule registry edits | Partial mappings and large searches |
 | [Paired distances](return-depth.md#distance-differences-within-sectors) | 441,728 pairs and 29,136 torsion substitutions | Two development molecules |
@@ -303,11 +307,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 860 differences across
-701 focused regressions and 159 related methods. All 641 distinct paired
+time with proposed expectations. The pin produced 864 differences across
+705 focused regressions and 159 related methods. All 645 distinct paired
 controls passed.
 
-The 2392 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2414 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -329,7 +333,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 393 groups with at least one measured entry. In 142 groups every public
+The [component analysis](scope.md#dependency-group-review) found 393 groups with at least one measured entry. In 146 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -347,16 +351,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5379 of 13,582 public
-declarations, leaving 8,203 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5435 of 13,582 public
+declarations, leaving 8,147 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 339
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 342
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,223 were entered](../reports/reach.json)
-(60.6%), 5379 were explicitly called (52.4%) and 5275 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [6,236 were entered](../reports/reach.json)
+(60.7%), 5435 were explicitly called (52.9%) and 5314 were both entered and explicitly called. 121 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -421,7 +425,7 @@ is made from internal execution.
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 193 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
-| StructureSearch | 38 / 117 | 15 / 74 |
+| StructureSearch | 38 / 117 | 16 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
 | TautomerHelper | 306 / 308 | 257 / 290 |
 | TautomerHelper$BondOrders | 19 / 19 | 15 / 16 |
@@ -462,7 +466,7 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1096 / 1185 | 702 / 810 |
+| CoordinateInventor | 1134 / 1185 | 734 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
 | DescriptorHandlerFlexophore | 202 / 221 | 85 / 102 |
@@ -524,7 +528,7 @@ is made from internal execution.
 | PLPTerm | 73 / 73 | 9 / 10 |
 | REPTerm | 28 / 28 | 4 / 4 |
 | ShapeDocking | 23 / 23 | 4 / 4 |
-| AbstractForceField | 202 / 210 | 99 / 111 |
+| AbstractForceField | 206 / 210 | 102 / 111 |
 | AngleBend | 57 / 57 | 21 / 22 |
 | BondStretch | 37 / 37 | 13 / 14 |
 | Csv | 28 / 35 | 14 / 16 |

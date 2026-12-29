@@ -7028,5 +7028,45 @@
     "evidence": "docs/aromatic-resolver.md",
     "observed": "In 384 of 1,152 nitromethane inputs both oxygens receive a negative charge, including the double-bonded oxygen.",
     "expected": "Only the single-bonded oxygen carries −1. The nitrogen carries +1 and the molecule is neutral."
+  },
+  {
+    "id": "rxsearch-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSearchBoundaryTest.strictSides",
+    "control": "ReactionSearchBoundaryTest.keyOnlyAndUnsupported",
+    "evidence": "docs/reaction-search-boundaries.md",
+    "observed": "Two distinct reactions with allyl alcohol and propanal on opposite sides both match either strict query, even when the source provides the full reaction codes.",
+    "expected": "With the codes available, only rows with the same participants on each side should match."
+  },
+  {
+    "id": "search-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSearchBoundaryTest.interruptedWait",
+    "control": "ReactionSearchBoundaryTest.ordinaryWait",
+    "evidence": "docs/reaction-search-boundaries.md",
+    "observed": "Structure and reaction searches report successful completion with no hits while their only eligible row is still being checked. The interrupt flag is cleared.",
+    "expected": "Wait for the worker to finish and preserve the interrupt status."
+  },
+  {
+    "id": "inventor-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CoordinateTemplateTest.callerMarkers",
+    "control": "CoordinateTemplateTest.markedCore",
+    "evidence": "docs/coordinate-templates.md",
+    "observed": "A relative CO template clears the pre-existing N marker in NCO. Reusing the inventor on NCC clears the marker again without a match.",
+    "expected": "Only temporary markers added during this call should be removed. Caller markers should survive."
+  },
+  {
+    "id": "docking-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockCartesianTest.strainDerivative",
+    "control": "DockCartesianTest.belowCutoff",
+    "evidence": "docs/dock-cartesian.md",
+    "observed": "The derivative of an isolated Cl–Cl stretch is reduced from 153.502658 to 1.535027 kcal/mol/Å. When a contact is added, even the sign of a combined component can change.",
+    "expected": "Above the cutoff the full derivative of the added strain energy should be included. Below it the contribution should remain zero."
   }
 ]

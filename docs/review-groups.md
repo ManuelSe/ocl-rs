@@ -251,3 +251,34 @@ require review. Each overlapping pair is tested in both orders against
 current upstream. A simulated conflict, a changed head and an untracked
 overlapping head were all blocked. The 65-second minimum delay remains.
 This cannot exclude later upstream changes or behavioral interactions.
+
+## Search, docking and additional groups
+
+The reaction search group replaces rxsearch-group-001. The old link
+opens the new group. The docking examples distinguish current energy
+from its derivative. The search worker corrections share one proposal
+across the two engines. The final eight groups cover
+19 pending members. PR 324 remained separate. The 24 examples in
+these ten groups matched the isolated fixes and all 48 focused checks
+passed. The unmodified angle constructor printed its first line and
+then timed out after two seconds as expected.
+
+At upstream `46b34fc3`, 76 open heads and 355 drafts included 681
+overlapping pairs. The pair checks and both orders of the full set
+passed, reproducing tree `1cbc8658864ee48ecf1939908be65dc9962b6058`
+from the 442-head run before the last consolidation. All 76 open
+GitHub heads matched. Both browser widths showed the 523 individual
+assessments. The approval hold was checked in the browser and server.
+
+| Group | Members | Change |
+| --- | --- | --- |
+| rxsearch-group-004 | rxsearch-004, rxsearch-001, rxsearch-002 | Check reaction participants in exact and stereo-free searches |
+| docking-group-013 | docking-013, docking-015 | Use current pose coordinates and unscaled derivatives for docking strain |
+| oxidation-group-001 | oxidation-001, oxidation-002, oxidation-003 | Prepare oxidation states consistently and count hydrogen once |
+| angle-group-001 | angle-001, angle-002, angle-003 | Use circular differences and bounded normalization for angles |
+| reactor-group-001 | reactor-001, reactor-004 | Return empty arrays when no reaction products are requested or available |
+| reaction-group-015 | reaction-015, reaction-012 | Read current atom mappings after reaction participants are edited |
+| depictview-group-002 | depictview-002, depictview-003, depictview-004 | Keep scale and placement consistent across ExtendedDepictor view updates |
+| graphedit-group-001 | graphedit-001, graphedit-003 | Preserve endpoints and tetrahedral configuration in masked copies |
+| search-group-005 | search-005, search-008 | Respect match limits and wait for all structure and reaction search workers |
+| stereobond-group-001 | stereobond-001, stereobond-002 | Preserve stereo when existing wedges are removed or redrawn |

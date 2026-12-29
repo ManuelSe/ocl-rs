@@ -1263,8 +1263,12 @@ def check_tests(cases):
             "rxncodec-001",
             "aromaticity-001",
             "aromaticity-002",
+            "rxsearch-004",
+            "search-008",
+            "inventor-003",
+            "docking-015",
         }
-        and len(deviations) == len(gate["unresolved"]) == 701,
+        and len(deviations) == len(gate["unresolved"]) == 705,
         "review discrepancy registry",
     )
     for d in deviations:

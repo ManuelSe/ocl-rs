@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class ProjectedMinimumTest {
+  @TempDir Path tmp;
   // Independent isotropic restraints E = sum_i ||x_i - reference_i||² / 2.
   private static final class Restraints extends AbstractForceField {
     private final double[] reference;
@@ -135,7 +136,7 @@ class ProjectedMinimumTest {
   }
 
   @Test
-  void sdfRestraintReference(@TempDir Path tmp) throws Exception {
+  void sdfRestraintReference() throws Exception {
     var text = new StringBuilder("cloud\n  example\n\n  4  0  0  0  0  0  0  0  0  0999 V2000\n");
     for (int i = 0; i < 4; i++) {
       text.append(String.format(Locale.ROOT, "%10.4f%10.4f%10.4f He  0  0  0  0  0  0  0  0  0  0  0  0%n",

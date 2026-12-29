@@ -333,6 +333,12 @@
         "signatures": 15
       },
       {
+        "component": "com.actelion.research.chem.forcefield.AbstractForceField",
+        "dependencies": 18,
+        "dependenciesMissingOverlap": 11,
+        "signatures": 12
+      },
+      {
         "component": "com.actelion.research.chem.forcefield.mmff.BadAtomTypeException",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -389,13 +395,13 @@
       {
         "component": "com.actelion.research.chem.descriptor.pharmacophoretree.DescriptorHandlerPTree",
         "dependencies": 145,
-        "dependenciesMissingOverlap": 102,
+        "dependenciesMissingOverlap": 101,
         "signatures": 11
       },
       {
         "component": "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthonLibrary",
         "dependencies": 148,
-        "dependenciesMissingOverlap": 103,
+        "dependenciesMissingOverlap": 102,
         "signatures": 7
       },
       {
@@ -485,7 +491,7 @@
       {
         "component": "com.actelion.research.chem.phesa.DescriptorHandlerShapeOneConf",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 111,
+        "dependenciesMissingOverlap": 110,
         "signatures": 4
       },
       {
@@ -509,7 +515,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
         "dependencies": 195,
-        "dependenciesMissingOverlap": 148,
+        "dependenciesMissingOverlap": 147,
         "signatures": 4
       },
       {
@@ -521,7 +527,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHelper",
         "dependencies": 197,
-        "dependenciesMissingOverlap": 149,
+        "dependenciesMissingOverlap": 148,
         "signatures": 6
       },
       {
@@ -585,6 +591,18 @@
         "signatures": 2
       },
       {
+        "component": "com.actelion.research.chem.docking.scoring.plp.REPTerm",
+        "dependencies": 21,
+        "dependenciesMissingOverlap": 11,
+        "signatures": 2
+      },
+      {
+        "component": "com.actelion.research.chem.docking.scoring.ChemPLP",
+        "dependencies": 93,
+        "dependenciesMissingOverlap": 54,
+        "signatures": 8
+      },
+      {
         "component": "com.actelion.research.chem.docking.scoring.idoscore.InteractionTerm",
         "dependencies": 27,
         "dependenciesMissingOverlap": 15,
@@ -593,7 +611,7 @@
       {
         "component": "com.actelion.research.chem.docking.shape.ShapeDocking",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 111,
+        "dependenciesMissingOverlap": 110,
         "signatures": 3
       },
       {
@@ -699,9 +717,15 @@
         "signatures": 3
       },
       {
+        "component": "com.actelion.research.chem.properties.complexity.ContainerFragBondsSolutions",
+        "dependencies": 11,
+        "dependenciesMissingOverlap": 8,
+        "signatures": 17
+      },
+      {
         "component": "com.actelion.research.chem.mcs.ExhaustiveFragmentGeneratorBonds",
         "dependencies": 29,
-        "dependenciesMissingOverlap": 19,
+        "dependenciesMissingOverlap": 18,
         "signatures": 11
       },
       {
@@ -856,7 +880,7 @@
       }
     ],
     "total": 748,
-    "withCalls": 339,
+    "withCalls": 342,
     "withEntries": 393,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
@@ -881,10 +905,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 5271,
+      "both": 5310,
       "callable": 9773,
-      "entered": 6032,
-      "explicit": 5375,
+      "entered": 6045,
+      "explicit": 5431,
       "owners": 977
     },
     "restrictedChain": {
@@ -897,13 +921,13 @@
   },
   "groups": {
     "coordinates": {
-      "both": 531,
-      "branch": 4737,
+      "both": 548,
+      "branch": 4769,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 620,
-      "explicit": 538,
-      "line": 8265,
+      "entered": 626,
+      "explicit": 555,
+      "line": 8307,
       "lineTotal": 9525,
       "public": 657
     },
@@ -919,12 +943,12 @@
       "public": 143
     },
     "docking": {
-      "both": 198,
+      "both": 202,
       "branch": 1234,
       "branchTotal": 1558,
       "declarations": 358,
       "entered": 217,
-      "explicit": 214,
+      "explicit": 220,
       "line": 2922,
       "lineTotal": 3265,
       "public": 243
@@ -985,41 +1009,41 @@
       "public": 2015
     },
     "mechanics": {
-      "both": 261,
-      "branch": 1998,
+      "both": 262,
+      "branch": 2001,
       "branchTotal": 2233,
       "declarations": 439,
       "entered": 265,
-      "explicit": 283,
-      "line": 2849,
+      "explicit": 286,
+      "line": 2853,
       "lineTotal": 2919,
       "public": 289
     },
     "models": {
-      "both": 925,
-      "branch": 4975,
+      "both": 942,
+      "branch": 4979,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 1128,
-      "explicit": 939,
-      "line": 10266,
+      "entered": 1135,
+      "explicit": 959,
+      "line": 10283,
       "lineTotal": 14651,
       "public": 1498
     },
     "reactions": {
       "both": 227,
-      "branch": 3169,
+      "branch": 3171,
       "branchTotal": 6922,
       "declarations": 421,
       "entered": 270,
-      "explicit": 228,
+      "explicit": 238,
       "line": 4795,
       "lineTotal": 8574,
       "public": 292
     },
     "search": {
       "both": 279,
-      "branch": 2326,
+      "branch": 2329,
       "branchTotal": 3244,
       "declarations": 524,
       "entered": 321,
@@ -1051,10 +1075,10 @@
       "public": 1222
     }
   },
-  "inventory": "da305387d658d2fa2dd7e4de00119f78b1fa94eaa03a130b98e6771dd304b537",
+  "inventory": "4eddd5b9c4429e579bd323e9afbb55252db564960ca6585f75b86beee492c225",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "4a8ee61742b0ee609ec07e167b832f6118b96e177fdaaf40d2d95a9c9edcdd58",
+  "records": "494ea01fe085d4c1017d36ecdf480bb392e30f68982fd4028f5cdcb4e4cdcc5b",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1082,5 +1106,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "12ce863bde961d0d906f1dd20a78f7f0ad13302940913d13da0b2bf7fc91b985"
+  "tests": "7cecd2b2af25a8a027502624e3b4ec1ed3e959424e4274a3234dcdd1cba9ca68"
 }
