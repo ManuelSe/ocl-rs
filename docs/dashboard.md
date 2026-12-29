@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 733 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 738 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [PLS validation](pls-validation.md) | Seven split sizes and all 28 held-out pairs | Rank-deficient data and factor choice |
+| [Graph paths and SMARTS](path-and-query.md) | 11 tests with reversed and disconnected controls | Other recursive features |
+| [PDB and mmCIF](pdb-sections.md) | Seven cases including three locale settings | Network retrieval excluded from this panel |
+| [Synthon ranking](synthon-ranking.md) | Eight checks including duplicate records | Parallel exhaustive counting |
 | [Generation limits](generation-limits.md) | Explicit and inferred limits | Long chains may generate more poses |
 | [Coordinates](coordinate-overloads.md) | Transform and alignment overloads | Strict methane misses retained |
 | [Fragment statistics](fragment-statistics.md) | Sampling and conversion workers | Small synthetic graphs |
@@ -336,11 +340,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 900 differences across
-733 focused regressions and 167 related methods. All 673 distinct paired
+time with proposed expectations. The pin produced 905 differences across
+738 focused regressions and 167 related methods. All 678 distinct paired
 controls passed.
 
-The 2564 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2595 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -362,18 +366,19 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 415 groups with at least one measured entry. In 200 groups every public
+The [component analysis](scope.md#dependency-group-review) found 428 groups with at least one measured entry. In 213 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-34 groups.
+39 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
 Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
 DockingFailedException, DoubleVec, IndexCoordinates, IntArrayComparator,
 IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
-MDHIndexTables, ParameterizedStringList, PeriodicTable,
-ReactionSearchSpecification, ResultObjective, SortedList, SortedPair,
+MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, ParameterizedStringList,
+PeriodicTable, ReactionSearchSpecification, ResultObjective,
+SimpleCombinatorialHit, SimpleSynthon, SortedList, SortedPair,
 SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
 svm_parameter and svm_problem.
 Independent review remains open.
@@ -382,16 +387,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5976 of 13,582 public
-declarations, leaving 7,606 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 6114 of 13,582 public
+declarations, leaving 7,468 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 377
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 392
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,450 were entered](../reports/reach.json)
-(62.8%), 5976 were explicitly called (58.2%) and 5813 were both entered and explicitly called. 163 targets without a measured entry
+Of 10,268 public methods and constructors, [6,557 were entered](../reports/reach.json)
+(63.9%), 6114 were explicitly called (59.5%) and 5945 were both entered and explicitly called. 169 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -400,7 +405,7 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 1526 / 1661 | 815 / 900 |
+| Matrix | 1571 / 1661 | 840 / 900 |
 | MatrixFunctions | 557 / 564 | 282 / 288 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
@@ -450,8 +455,8 @@ is made from internal execution.
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
-| SmilesAtomParser | 286 / 468 | 241 / 517 |
-| SmilesParser | 633 / 820 | 608 / 814 |
+| SmilesAtomParser | 298 / 468 | 255 / 517 |
+| SmilesParser | 649 / 820 | 635 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 197 / 230 |
@@ -616,7 +621,7 @@ is made from internal execution.
 | RXNFileV3Creator | 42 / 46 | 13 / 18 |
 | SDFileParser | 168 / 179 | 88 / 106 |
 | SDFileWriter | 54 / 54 | 20 / 20 |
-| AminoAcids | 45 / 64 | 23 / 36 |
+| AminoAcids | 47 / 64 | 26 / 36 |
 | com.actelion.research.chem.io.pdb.calc.GeometryCalculator | 35 / 36 | 8 / 8 |
 | MoleculeGrid | 127 / 132 | 58 / 64 |
 | MMCIFBlock | 19 / 19 | 6 / 6 |
@@ -628,7 +633,7 @@ is made from internal execution.
 | PDBFileEntry | 218 / 221 | 14 / 18 |
 | PDBFileParser | 290 / 301 | 131 / 148 |
 | ProteinSynthesizer | 35 / 35 | 26 / 28 |
-| Residue | 68 / 71 | 24 / 24 |
+| Residue | 69 / 71 | 24 / 24 |
 | StructureAssembler | 307 / 318 | 231 / 266 |
 | BondVector2IdCode | 86 / 87 | 43 / 44 |
 | ContainerListWithIntVec | 28 / 28 | 6 / 6 |

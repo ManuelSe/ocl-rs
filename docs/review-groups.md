@@ -372,3 +372,20 @@ on 46b34fc3. Both produced tree `7fe82dd5accd7c2ab473566257d981e712322b26`.
 The new groups are alignmentshape-group-011, descriptor-group-005 and
 conformergen-group-004. Fourteen grouped checks and their examples passed.
 Browser checks covered 551 assessments and the hold on molfile-003.
+
+## December 29 parser checkpoint
+
+The separate mmcif-007 and mmcif-008 edits collided on the compressed
+stream selection. The pooled mmcif-group-007 applies locale-independent
+suffix matching inside the resource-owning overload and includes
+pdb-018 for the corresponding PDB reader. The other group combines
+smiles-009 and smiles-012 for SMARTS query bonds. All five examples,
+five regressions and five paired controls passed on their groups.
+The old individual mmCIF heads must not be submitted together.
+
+On upstream 46b34fc3 the 375 pending and 76 open proposals have 678
+overlapping pairs. Both direct orders and both upstream-based orders
+matched. Integrating all heads in either order gave the same tree as
+the combined Java build, `76e50aa41aef027d840456a4251696d6c72ad83e`.
+The browser showed 556 assessments on desktop and mobile and the
+molfile-003 hold remained enforced. Nine pending drafts are S3-A.

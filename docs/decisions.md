@@ -1521,3 +1521,15 @@ and gradient so their numerical effect can be reviewed together.
 Group the two automatic conformer limits and the two descriptor
 failure checks separately. Preserve each handler's existing fallback.
 Keep independently testable changes on unrelated paths separate.
+
+## 2026-12-29 · Shuffled validation and file ownership
+
+Use invariants that hold for every shuffle in leave-multiple-out
+validation. Require disjoint complementary subsets and compare the
+prediction and scoring paths on analytically known values. Review
+the PLS changes together because the factor selector calls the older
+validator. Retain lower-level controls on ordinary predictions.
+
+Resolve the overlapping compressed filename edits in the proposed
+mmCIF file overload before checking the queue. Preserve ownership of
+caller-supplied readers. Test the uppercase suffix under Turkish locale.

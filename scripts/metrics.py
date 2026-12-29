@@ -1295,8 +1295,13 @@ def check_tests(cases):
             "descriptor-008",
             "fragmentestimate-001",
             "conformergen-008",
+            "graphwalker-001",
+            "smiles-012",
+            "mmcif-008",
+            "pdb-019",
+            "pls-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 733,
+        and len(deviations) == len(gate["unresolved"]) == 738,
         "review discrepancy registry",
     )
     for d in deviations:

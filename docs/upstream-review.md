@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [733 characterizations](../validation/deviations/open.json) remain
+All [738 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 373 awaiting review. Of the latter, 128 grouped
-drafts and 245 singles cover 551 findings. Every pending severity and
+87 merged, 76 open, 375 awaiting review. Of the latter, 130 grouped
+drafts and 245 singles cover 556 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -834,6 +834,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | descriptor-008 | After EOF, the same stream is read repeatedly and another Molecule prompt is printed on each pass. Return from the query loop when readLine reports EOF. Blank lines should still be ignored. | [Controls](descriptor-words.md) · local review |
 | fragmentestimate-001 | At a two-bond limit, three of five starting bonds are visited in hexane. A complete six-bond ring gets seven starts. A short sample or a bond to an ordinary hydrogen can exceed array bounds. Each indexed bond provides one start. At small populations every available parent is retained. Expansion stays within the original bond range. | [Controls](fragment-statistics.md) · local review |
 | conformergen-008 | At 31 free bonds the inferred maximum wraps to one and only one pose is returned. With limit eight the first three requests succeed. The inferred power of two should saturate before overflow. The first three requests on this fixture should succeed. | [Controls](generation-limits.md) · local review |
+| graphwalker-001 | After a successful search followed by a miss, getBestScore returns NaN but getBestScoringPath still contains the old atoms. With one component ordering a previously assigned double bond becomes single. No path should be returned on a miss. Adding the unrelated component should leave the selected bond order unchanged. | [Controls](path-and-query.md) · local review |
+| smiles-012 | Only the carbonyl bond is retained. A query bond before the recursive group causes an array bounds exception, and isSmarts misses recursive expressions. The nitrogen must be bonded directly to the carbonyl carbon. A bond query should be attached to that same edge. | [Controls](path-and-query.md) · local review |
+| mmcif-008 | A file with .CIF.GZ or .MMCIF.GZ yields a null entry ID where the same compressed data in .cif.gz yields TEST. The entry ID should be TEST regardless of filename case or default locale. | [Controls](pdb-sections.md) · local review |
+| pdb-019 | Both createResidue overloads return null for ILE and HIS. The geometry fallback loses the bond in a stretched Cα–Cβ control. The same template should be selected for uppercase and lowercase residue codes under every tested locale. | [Controls](pdb-sections.md) · local review |
+| pls-001 | Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit. Held-out records should be absent from training and errors should use predictions from the requested model. | [Controls](pls-validation.md) · local review |
 
 ## Documentation only
 

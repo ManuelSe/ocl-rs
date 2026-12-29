@@ -7348,5 +7348,55 @@
     "evidence": "docs/generation-limits.md",
     "observed": "At 31 free bonds the inferred maximum wraps to one and only one pose is returned. With limit eight the first three requests succeed.",
     "expected": "The inferred power of two should saturate before overflow. The first three requests on this fixture should succeed."
+  },
+  {
+    "id": "graphwalker-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GraphWalkerTest.previousPath",
+    "control": "GraphWalkerTest.geometryControls",
+    "evidence": "docs/path-and-query.md",
+    "observed": "After a successful search followed by a miss, getBestScore returns NaN but getBestScoringPath still contains the old atoms. With one component ordering a previously assigned double bond becomes single.",
+    "expected": "No path should be returned on a miss. Adding the unrelated component should leave the selected bond order unchanged."
+  },
+  {
+    "id": "smiles-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RecursiveGroupTest.groupAttachment",
+    "control": "RecursiveGroupTest.reversedAndDisconnected",
+    "evidence": "docs/path-and-query.md",
+    "observed": "Only the carbonyl bond is retained. A query bond before the recursive group causes an array bounds exception, and isSmarts misses recursive expressions.",
+    "expected": "The nitrogen must be bonded directly to the carbonyl carbon. A bond query should be attached to that same edge."
+  },
+  {
+    "id": "mmcif-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmcifSuffixTest.uppercaseSuffix",
+    "control": "MmcifSuffixTest.plainAndLowercase",
+    "evidence": "docs/pdb-sections.md",
+    "observed": "A file with .CIF.GZ or .MMCIF.GZ yields a null entry ID where the same compressed data in .cif.gz yields TEST.",
+    "expected": "The entry ID should be TEST regardless of filename case or default locale."
+  },
+  {
+    "id": "pdb-019",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbResidueLocaleTest.fixedCodes",
+    "control": "PdbResidueLocaleTest.unaffectedCodes",
+    "evidence": "docs/pdb-sections.md",
+    "observed": "Both createResidue overloads return null for ILE and HIS. The geometry fallback loses the bond in a stretched Cα–Cβ control.",
+    "expected": "The same template should be selected for uppercase and lowercase residue codes under every tested locale."
+  },
+  {
+    "id": "pls-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RegressionValidationTest.validation",
+    "control": "RegressionValidationTest.directPrediction",
+    "evidence": "docs/pls-validation.md",
+    "observed": "Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit.",
+    "expected": "Held-out records should be absent from training and errors should use predictions from the requested model."
   }
 ]

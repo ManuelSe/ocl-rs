@@ -736,7 +736,12 @@
     "descriptor-007",
     "descriptor-008",
     "fragmentestimate-001",
-    "conformergen-008"
+    "conformergen-008",
+    "graphwalker-001",
+    "smiles-012",
+    "mmcif-008",
+    "pdb-019",
+    "pls-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",
