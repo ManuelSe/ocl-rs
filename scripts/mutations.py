@@ -1143,6 +1143,22 @@ def domain_specs():
             "ordinaryScore",
             "assertEquals(ll - 2.5 * Math.log(2), m.bic(new double[] {0, 0}), 2e-15);",
         ),
+        (
+            "ugly/NastyFunctionDetector",
+            "if (halogenes > 2)",
+            "if (halogenes >= 2)",
+            "AlertCatalogTest",
+            "haloThreshold",
+            'assertEquals(expected, Arrays.asList(names).contains("polyhalo aromatic ring"), tag);',
+        ),
+        (
+            "ugly/PainsDetector",
+            "painsList.add(PAINS[i][1]);",
+            "painsList.add(PAINS[i][0]);",
+            "AlertCatalogTest",
+            "adjacentHydroxyls",
+            'assertEquals( expected, Arrays.asList(names).contains("catechol_A(92)"),',
+        ),
     ]
 
 
