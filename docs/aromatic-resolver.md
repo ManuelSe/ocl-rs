@@ -83,3 +83,27 @@ when applied to the combined candidate source, including its
 to expected charge or double-bond counts caused all eight methods to
 fail. These checks do not cover coordinated metals, uncertain bond
 lengths or arbitrary fused heterocycles.
+
+## MOL2 import
+
+[NitroRecords](../validation/regression/NitroRecords.java) sends a
+seven-atom nitromethane record through Mol2FileParser. The 24 heavy
+atom orders use consecutive serial numbers. Swap the two oxygen bond
+rows and reverse the endpoint convention independently. Keep three
+explicit hydrogens. These are synthetic representations, including a
+pair of `ar` bonds accepted by this reader. They do not establish how
+often an exporter uses that convention.
+
+```sh
+java -cp "$(cut -d: -f1 validation/java/target/cp)" validation/regression/NitroRecords.java pin
+java -cp "$CANDIDATE_JAR" validation/regression/NitroRecords.java corrected
+```
+
+The input leaves the formal charges to be inferred. Nitrogen with a
+double bond and two single bonds has charge +1. Of its two terminal
+oxygens, only the one with a single bond needs charge −1. Check both
+possible localizations. Of 96 delocalized representations, 32 had
+total charge −1 on the pin, release 2026.12.2, snapshot 4a80692d and
+the prior combined JAR. The isolated change and the new combined JAR
+gave neutral molecules in all 96 cases. All 192 explicitly localized
+controls gave neutral molecules.

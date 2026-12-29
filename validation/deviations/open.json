@@ -6978,5 +6978,55 @@
     "evidence": "docs/molfile-streams.md",
     "observed": "Four molfile descriptors remain open after two valid reads and two rejected headers.",
     "expected": "Files opened by the parser should be closed before return. Borrowed readers should remain usable."
+  },
+  {
+    "id": "dbreaction-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionParticipantTest.registryGrowth",
+    "control": "ReactionParticipantTest.fixedRegistry",
+    "evidence": "docs/reaction-participants.md",
+    "observed": "After a product is added, writing its registry number throws. Inserting a reactant can also move an existing product number onto a different molecule.",
+    "expected": "Registry numbers should stay with their molecules and be dropped when the participants are cleared."
+  },
+  {
+    "id": "rss-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionParticipantTest.completeAssignments",
+    "control": "ReactionParticipantTest.mappedControls",
+    "evidence": "docs/reaction-participants.md",
+    "observed": "A mapped nitrogen-containing query matches a target without nitrogen in one order. Only 12 of 24 product orders match an otherwise identical four-component reaction.",
+    "expected": "Every required mapped participant must be matched, independently of component order."
+  },
+  {
+    "id": "rxncodec-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionParticipantTest.embeddedCoordinates",
+    "control": "ReactionParticipantTest.separateChannels",
+    "evidence": "docs/reaction-participants.md",
+    "observed": "Product positions differ between the full reaction and a product-only read of the same bytes.",
+    "expected": "Selecting products should preserve the same decoded coordinates."
+  },
+  {
+    "id": "aromaticity-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AromaticResolverTest.reusedResolver",
+    "control": "AromaticResolverTest.separateResolvers",
+    "evidence": "docs/aromatic-resolver.md",
+    "observed": "The same resolver returns true and then false on the two phenyl rings of biphenyl.",
+    "expected": "Both calls should return true, as they do when a fresh resolver is used for each ring."
+  },
+  {
+    "id": "aromaticity-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AromaticResolverTest.nitro",
+    "control": "AromaticResolverTest.pyridineOxide",
+    "evidence": "docs/aromatic-resolver.md",
+    "observed": "In 384 of 1,152 nitromethane inputs both oxygens receive a negative charge, including the double-bonded oxygen.",
+    "expected": "Only the single-bonded oxygen carries −1. The nitrogen carries +1 and the molecule is neutral."
   }
 ]

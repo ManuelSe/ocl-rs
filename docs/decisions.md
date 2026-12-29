@@ -1417,3 +1417,18 @@ Distinguish file overloads from borrowed readers. Observe the descriptor
 on Linux before garbage collection and pair this with checks on the
 next line in a supplied reader. Include the molfile and RXN paths in
 one unapproved [review group](review-groups.md#file-ownership).
+
+## 2026-12-29 · Reaction records, delocalization and paired geometry
+
+Retain an independent file-level nitro check alongside graph-level
+charge expectations. The synthetic MOL2 comparison distinguishes
+delocalized from already localized inputs. Treat repeated resolver
+use separately from charge assignment. Keep registry edits, reaction
+side matching and coordinate decoding separate because their callers
+and compatibility risks differ. Retain a single decision for the two
+order errors in reaction matching.
+
+Assess the continuous geometry of the archived development stream
+under both pentane end correspondences. Restrict the substitution
+analysis to already identified differing pairs. The original
+categorical comparisons and stopping criteria are unchanged.

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [696 characterizations](../validation/deviations/open.json) remain
+All [701 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 359 awaiting review. Of the latter, 110 grouped
-drafts and 249 singles cover 514 findings. Every pending severity and
+87 merged, 76 open, 364 awaiting review. Of the latter, 110 grouped
+drafts and 254 singles cover 519 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -797,6 +797,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | phesamath-006 | Stretching a C–O bond in dimethyl ether leaves the oxygen direction unchanged, yet an axial derivative of −1/3 is returned for the first carbon. The axial derivative is zero. Turning one of the two bonds turns the bisector by half as much. This gives a transverse derivative of 1/(6√2) in the example. | [Controls](acceptor-sum-gradients.md) · local review |
 | smiles-011 | Dimethyl ether is matched by `[#8][H]` in guess mode even though its oxygen has no attached hydrogen. The match should be rejected, as it is when SMARTS mode is selected explicitly. Methanol and water should still be matched. | [Controls](smarts-hydrogen.md) · local review |
 | molfile-005 | Four molfile descriptors remain open after two valid reads and two rejected headers. Files opened by the parser should be closed before return. Borrowed readers should remain usable. | [Controls](molfile-streams.md) · local review |
+| dbreaction-001 | After a product is added, writing its registry number throws. Inserting a reactant can also move an existing product number onto a different molecule. Registry numbers should stay with their molecules and be dropped when the participants are cleared. | [Controls](reaction-participants.md) · local review |
+| rss-001 | A mapped nitrogen-containing query matches a target without nitrogen in one order. Only 12 of 24 product orders match an otherwise identical four-component reaction. Every required mapped participant must be matched, independently of component order. | [Controls](reaction-participants.md) · local review |
+| rxncodec-001 | Product positions differ between the full reaction and a product-only read of the same bytes. Selecting products should preserve the same decoded coordinates. | [Controls](reaction-participants.md) · local review |
+| aromaticity-001 | The same resolver returns true and then false on the two phenyl rings of biphenyl. Both calls should return true, as they do when a fresh resolver is used for each ring. | [Controls](aromatic-resolver.md) · local review |
+| aromaticity-002 | In 384 of 1,152 nitromethane inputs both oxygens receive a negative charge, including the double-bonded oxygen. Only the single-bonded oxygen carries −1. The nitrogen carries +1 and the molecule is neutral. | [Controls](aromatic-resolver.md) · local review |
 
 ## Documentation only
 

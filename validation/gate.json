@@ -699,7 +699,12 @@
     "structurecalc-010",
     "phesamath-006",
     "smiles-011",
-    "molfile-005"
+    "molfile-005",
+    "dbreaction-001",
+    "rss-001",
+    "rxncodec-001",
+    "aromaticity-001",
+    "aromaticity-002"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -3816,3 +3816,25 @@
    @TempDir Path dir;
 
    private static StereoMolecule pair() {
+--- a/ReactionParticipantTest.java
++++ b/ReactionParticipantTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionParticipantTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Separate two-atom components. Methanol is oxidised. Methyl halides are unchanged.
+   private static StereoMolecule pair(int other, boolean product, int map) {
+--- a/AromaticResolverTest.java
++++ b/AromaticResolverTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AromaticResolverTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Logical atom numbers and edge indices are independent of their insertion order.
+   private static final class Drawing {

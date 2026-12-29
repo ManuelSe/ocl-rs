@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 696 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 701 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Direct delocalization](aromatic-resolver.md) | 1,152 nitromethane cases, 288 MOL2 records and 160 repeated resolver calls | Single-use expectations and supported file encodings |
+| [Reaction participants](reaction-participants.md) | 24 product orders, product coordinates and molecule registry edits | Partial mappings and large searches |
+| [Paired distances](return-depth.md#distance-differences-within-sectors) | 441,728 pairs and 29,136 torsion substitutions | Two development molecules |
 | [Molfile streams](molfile-streams.md) | 17 more explicit targets, both file formats and three scale factors | Descriptor check requires procfs |
 | [Multiple unknown sites](stereo-chains.md#partially-assigned-chains) | 538,083 inputs, 269,451 classes, 4 controls | Equivalent arms and cycles |
 | [Unassigned middle site](odd-chains.md#omitted-middle-configuration) | 431,901 rows, 215,562 classes and 20 controls | Multiple unknown sites |
@@ -13,7 +16,7 @@
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
 | [Draft confidence](review-calibration.md#confidence-audit-after-pr-299) | 585 findings reviewed, 46 priority examples replayed | One S3-A approval held for PR 280 |
-| [Grouped review](review-groups.md) | 435 revisions after pooling, 734 overlapping pairs checked | Recheck after upstream edits |
+| [Grouped review](review-groups.md) | 440 revisions after pooling, 737 overlapping pairs checked | Recheck after upstream edits |
 | [SMARTS hydrogen](smarts-hydrogen.md) | Minimum counts 1–3, list recognition, both traversal orders | Four H cannot be represented with the existing mask |
 | [Continuous torsions](return-depth.md#continuous-angles) | 883,456 returned frames checked against archived sectors | 14,568 pairs differ within their sectors |
 | [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |
@@ -300,11 +303,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 855 differences across
-696 focused regressions and 159 related methods. All 636 distinct paired
+time with proposed expectations. The pin produced 860 differences across
+701 focused regressions and 159 related methods. All 641 distinct paired
 controls passed.
 
-The 2378 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2392 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -326,7 +329,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 391 groups with at least one measured entry. In 140 groups every public
+The [component analysis](scope.md#dependency-group-review) found 393 groups with at least one measured entry. In 142 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -344,16 +347,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5362 of 13,582 public
-declarations, leaving 8,220 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5379 of 13,582 public
+declarations, leaving 8,203 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 337
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 339
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,213 were entered](../reports/reach.json)
-(60.5%), 5362 were explicitly called (52.2%) and 5258 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [6,223 were entered](../reports/reach.json)
+(60.6%), 5379 were explicitly called (52.4%) and 5275 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -388,7 +391,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1686 / 1911 | 1616 / 2043 |
+| ExtendedMolecule | 1686 / 1911 | 1617 / 2043 |
 | ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
@@ -664,7 +667,7 @@ is made from internal execution.
 | Reaction | 332 / 357 | 242 / 296 |
 | ReactionArrow | 128 / 135 | 49 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
-| ReactionEncoder | 389 / 410 | 296 / 358 |
+| ReactionEncoder | 397 / 410 | 308 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 174 / 178 | 101 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 48 / 64 |

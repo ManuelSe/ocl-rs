@@ -408,7 +408,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1616,
+        1617,
         2043
       ],
       "LINE": [
@@ -4192,11 +4192,11 @@
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        296,
+        308,
         358
       ],
       "LINE": [
-        389,
+        397,
         410
       ],
       "METHOD": [

@@ -235,3 +235,41 @@ within 0.0001° of an integer. The 14,568 nonzero pairs differ by 8°,
 40° or 48°. All are pentane. Agreement on sectors cannot establish
 angle equality. The generator's failure count also cannot rule out
 collision handling.
+
+## Distance differences within sectors
+
+The [distance check](../scripts/return_distances.py) uses the development
+capture described above. Run `python3 scripts/return_distances.py` and
+compare `reports/local/return-distances.json` to the
+[recorded summary](../reports/return-distances.json). This exploratory
+analysis adds no acceptance threshold to the original sector study.
+
+For each pair, compare all ten distances between the five mapped heavy
+atoms. The largest absolute distance difference is invariant to rigid
+motion. For pentane take the smaller maximum under the original and
+reversed correspondences, since the ends can be exchanged. Chlorine
+fixes one end of the other chain. Reflection also preserves distances,
+so the signed angle check remains necessary.
+
+There were 441,728 pairs of returned poses. The remaining 49,792
+paired slots had two exhausted markers. Report strict exceedances
+in ångströms. An angle difference is classified as zero within 0.0001°.
+
+| Comparison | Same angles | Different angles |
+| --- | ---: | ---: |
+| Returned pairs | 427,160 | 14,568 |
+| Largest difference after allowed end exchange above 0.01 | 245,002 | 14,568 |
+| Largest difference after allowed end exchange above 0.1 | 0 | 14,568 |
+| Largest difference after allowed end exchange above 0.5 | 0 | 1,820 |
+| End-to-end difference above 0.1 | 0 | 14,568 |
+
+The largest difference over bonds and two-edge paths was 0.03504 Å.
+The largest end-to-end difference was 0.49533 Å. To isolate the effect
+of the two dihedrals, rotate each distal suffix about its directed inner
+bond to replace both angles by those of the other pose. Check assigned
+angles within 10⁻⁸ degrees and all distances spanning one or two bonds
+within 10⁻¹⁰ Å. Repeat in the opposite direction. In all 29,136 swaps,
+the change in end-to-end distance exceeded 0.1 Å in the observed direction.
+The largest remaining absolute end-to-end difference was 0.06925 Å
+rounded up. This geometric substitution does not identify which step
+of conformer generation produced the angles or show a sampling defect.
