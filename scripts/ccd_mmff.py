@@ -16,10 +16,14 @@ VALENCE = {1: 1, 6: 4, 7: 3, 8: 2, 9: 1, 17: 1, 35: 1}
 SOURCE = ROOT / "validation/differential/CcdMMFF.java"
 
 
-def eligible(row, rings=False, unsaturated=False, ions=False):
+def eligible(row, rings=False, unsaturated=False, ions=False, pairs=False):
     atoms, bonds = row["atoms"], row["bonds"]
     n = len(atoms)
-    if ions:
+    if pairs:
+        sites = sorted((a[0], a[2]) for a in atoms if a[2] != 0)
+        if sites != [(7, 1), (8, -1)]:
+            return False
+    elif ions:
         sites = [(a[0], a[2]) for a in atoms if a[2] != 0]
         if sites not in ([(7, 1)], [(8, -1)]):
             return False
@@ -31,7 +35,10 @@ def eligible(row, rings=False, unsaturated=False, ions=False):
             return False
     elif len(bonds) != n - 1:
         return False
-    if any(a[0] not in VALENCE or a[1] != 0 or (not ions and a[2] != 0) for a in atoms):
+    if any(
+        a[0] not in VALENCE or a[1] != 0 or (not (ions or pairs) and a[2] != 0)
+        for a in atoms
+    ):
         return False
     if not {1, 6} <= {a[0] for a in atoms}:
         return False
@@ -56,7 +63,7 @@ def eligible(row, rings=False, unsaturated=False, ions=False):
     return len(seen) == n
 
 
-def compare(row):
+def compare(row, keep_bonds=False):
     m = Chem.RWMol()
     for atom in row["atoms"]:
         a = Chem.Atom(atom[0])
@@ -71,7 +78,21 @@ def compare(row):
                 order
             ],
         )
-    Chem.SanitizeMol(m)
+    if keep_bonds:
+        flags = Chem.SanitizeFlags
+        ops = int(flags.SANITIZE_ALL) & ~int(
+            flags.SANITIZE_SETAROMATICITY | flags.SANITIZE_KEKULIZE
+        )
+        Chem.SanitizeMol(m, sanitizeOps=ops)
+        for i, j, order in row["bonds"]:
+            require(
+                m.GetBondBetweenAtoms(i, j).GetBondTypeAsDouble() == order,
+                "bond changed",
+            )
+        for i, atom in enumerate(row["atoms"]):
+            require(m.GetAtomWithIdx(i).GetFormalCharge() == atom[2], "charge changed")
+    else:
+        Chem.SanitizeMol(m)
     p = ff.MMFFGetMoleculeProperties(m, mmffVariant="MMFF94")
     if p is None:
         return None
@@ -112,7 +133,7 @@ def read(lines, key, mode, n):
     return [tuple(map(float, v.split(","))) for v in fields[2:]]
 
 
-def audit(records, path):
+def audit(records, path, keep_bonds=False):
     counts = Counter()
     bad = {}
     with path.open() as stream:
@@ -120,7 +141,7 @@ def audit(records, path):
             n = len(row["atoms"])
             net = sum(a[2] for a in row["atoms"])
             obs = [read(stream, key, i, n) for i in range(4)]
-            rd = compare(row)
+            rd = compare(row, keep_bonds)
             counts.update(records=1, atoms=n)
             flags = set()
             if rd is None:
@@ -177,6 +198,18 @@ def controls():
         except ValueError:
             continue
         raise AssertionError(line)
+    # Nitromethane has net zero with two explicitly charged sites.
+    nitro = {
+        "atoms": [[6, 0, 0], [7, 0, 1], [8, 0, -1], [8, 0, 0]] + [[1, 0, 0]] * 3,
+        "bonds": [[0, 1, 1], [1, 2, 1], [1, 3, 2]] + [[0, i, 1] for i in range(4, 7)],
+    }
+    require(eligible(nitro, pairs=True), "charge pair")
+    require(not eligible(nitro) and not eligible(nitro, ions=True), "pair overlap")
+    nitro["atoms"][2][2] = 0
+    require(not eligible(nitro, pairs=True), "missing anion")
+    nitro["atoms"][2][2] = -1
+    nitro["bonds"][1][2] = 2
+    require(not eligible(nitro, pairs=True), "invalid pair valence")
     # A triangle plus a disconnected component also has n-1 edges.
     elements = [6, 6, 6, 6] + [1] * 10
     row = {
@@ -202,10 +235,42 @@ def controls():
     )
 
 
+def fused():
+    """Two alternating perimeters for every neutral C/N substitution of azulene."""
+    sites = (0, 1, 2, 4, 5, 6, 7, 8)
+    for phase in range(2):
+        for mask in range(256):
+            nitrogen = {v for i, v in enumerate(sites) if mask & (1 << i)}
+            atoms = [[7 if i in nitrogen else 6, 0, 0] for i in range(10)]
+            bonds = [[i, (i + 1) % 10, 1 + (i + phase) % 2] for i in range(10)]
+            bonds.append([3, 9, 1])
+            for i in sites:
+                if i not in nitrogen:
+                    bonds.append([i, len(atoms), 1])
+                    atoms.append([1, 0, 0])
+            row = {"atoms": atoms, "bonds": bonds}
+            used = [0] * len(atoms)
+            for i, j, order in bonds:
+                used[i] += order
+                used[j] += order
+            require(used == [VALENCE[a[0]] for a in atoms], "invalid fused graph")
+            yield f"{mask}-{phase}", row
+
+
 def main():
     controls()
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--fused",
+        action="store_true",
+        help="generate the 512 synthetic fused graphs instead of selecting CCD rows",
+    )
+    group.add_argument(
+        "--pairs",
+        action="store_true",
+        help="include all graphs with one positive nitrogen and one negative oxygen",
+    )
     group.add_argument(
         "--ions",
         action="store_true",
@@ -221,21 +286,32 @@ def main():
         action="store_true",
         help="select saturated cyclic records instead of trees",
     )
-    p.add_argument("reference", type=Path)
+    p.add_argument(
+        "--keep-bonds",
+        action="store_true",
+        help="retain localized bond orders on input to the RDKit MMFF model",
+    )
+    p.add_argument("reference", type=Path, nargs="?")
     p.add_argument("jar", type=Path)
     p.add_argument("out", type=Path)
-    args = p.parse_args()
+    args = p.parse_intermixed_args()
     require(rdBase.rdkitVersion == "2025.09.3", "comparison version")
-    expected = json.loads((ROOT / "reports/ccd.json").read_text())["inputs"][
-        "reference.jsonl"
-    ]
-    require(digest(args.reference) == expected, "wrong development rows")
-    with args.reference.open() as f:
-        records = {
-            r["id"]: r
-            for r in map(json.loads, f)
-            if eligible(r, args.rings, args.unsaturated, args.ions)
-        }
+    require((args.reference is None) == args.fused, "supply a reference only for CCD")
+    if args.fused:
+        expected = "synthetic-azulene-1"
+        records = dict(fused())
+        require(len(records) == 512, "missing fused graph")
+    else:
+        expected = json.loads((ROOT / "reports/ccd.json").read_text())["inputs"][
+            "reference.jsonl"
+        ]
+        require(digest(args.reference) == expected, "wrong development rows")
+        with args.reference.open() as f:
+            records = {
+                r["id"]: r
+                for r in map(json.loads, f)
+                if eligible(r, args.rings, args.unsaturated, args.ions, args.pairs)
+            }
     require(records, "empty development selection")
     if args.ions:
         order = sorted(
@@ -284,7 +360,9 @@ def main():
             )
     first = target / "pass1"
     require(digest(first) == digest(target / "pass2"), "unstable capture")
-    data = audit(records, first)
+    data = audit(records, first, args.keep_bonds)
+    if args.keep_bonds:
+        data["comparisonInput"] = "localized"
     data.update(
         source=expected,
         selected=digest(target / "input"),

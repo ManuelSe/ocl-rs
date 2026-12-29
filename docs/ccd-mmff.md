@@ -181,3 +181,40 @@ original results with the charge-aware reader.
 | Selected ions | `79390ccc212655485d1f39460169a4f4447f2ea53d3801e640f5a59588190708` |
 | Pin, release and parent | `896c6633addf1dd068d2b7f7677e491e51188eb242b6e2f18e922a63a7869e79` |
 | Isolated and combined | `97b9b078b6f17f2ded1db829dd426a2b1bef031e425b56b3edfa3783f7da857c` |
+
+## Charge-separated pairs
+
+Run the CCD command with `--pairs` for every connected development
+graph with a single N⁺, a single O⁻ and no other charged atoms.
+Keep the same element, explicit valence and isotope checks as for ions.
+Repeat with `--pairs --keep-bonds` to check input representation as
+described in [the fused-ring tests](mmff-five-ring.md). A nitromethane
+control is accepted only by the pair selector. Missing charge and
+excess bond order are rejected.
+
+All 586 inputs with 24,502 atoms were processed. The pin, release
+and parent agreed on every observation. No ordering differences
+were seen. Two records were flagged with either comparison.
+
+- 4HL has a hydrazone. The N and its H change from types 8 and 23
+  to 10 and 28 with mmffparam-002 alone. Charge is conserved.
+- Neutral 2BZ receives total charge −1. The two adjacent nitrogens
+  at indices 18 and 19 receive type 76 and −0.5 each. The joint
+  ring proposal mmffparam-004 alone restores zero and matches the
+  localized comparison. Across these and the 3,487 earlier graphs,
+  the isolated ring changes affected only 2BZ.
+
+The merged corrections matched every type, formal charge and partial
+charge with localized input. **2BZ still differs after default RDKit
+preparation** in atom types and partial charges. That comparison
+returns failure. The ring change alone also retains the 4HL residual.
+The following digests cover the input and the two identical captures
+per build.
+
+| Stream | SHA-256 |
+| --- | --- |
+| Selected pairs | `a04fdf9e6e2f84cfdcbb43ff8d4fc2d6d18bfaa5b68ccb13d78b95e77e055dda` |
+| Pin, release and parent | `7dcb2786bacc48872d6031c1352fc99a24fc18a8d91012e1dc79cb55c7a74d61` |
+| Hydrazone change alone | `524d4fdb880207481abd77b2a38a16f38324e9489d19aebdea0960d785d5b747` |
+| Ring changes alone | `a6e8001ca69c4bf8a8d324cb6c9da55e0dfa62d002e6b9f4a954c3b765ffd6f1` |
+| Combined tree bd96e6da | `67d6b9507f9ee1f4087088554395fe55ea0959e2b10a3508f8d43ad2f335c1ba` |
