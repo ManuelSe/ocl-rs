@@ -1,0 +1,231 @@
+{
+  "candidate": {
+    "DescriptorHandlerShape": "85c7755a120942f32f1c324bf4b979e0a0484e9553afde6a8defd144ee64ceff",
+    "MolecularVolume": "a4e2f463abd72d5a910f694e46694239464d6d99e3075f4e9119c3b8febef910"
+  },
+  "captures": {
+    "after": "9e50979157c7b6e82727738327aed7b7768b9e8c43d593c23ecb63d946d4c067",
+    "before": "354cb92dbccfda022a675ef5919eb4d5e27da52a8c84e935ad3d705caf306da8"
+  },
+  "inputs": {
+    "developmentChecks": 15509,
+    "eligible": 15509,
+    "projections": {
+      "reference.jsonl": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+      "requests.jsonl": "55cd5e72212414fadb1d099e5a36c5c0dc382d8f4ef211f017bd57bab8f61655"
+    },
+    "sample": "a544db3ab03f018f0dfbda2e08ffa6771edc4116eef21ec7c24bd18ea286a501",
+    "selected": 512
+  },
+  "panels": {
+    "Hswap": {
+      "after": {
+        "atomPos": 2,
+        "geom": 1,
+        "h": 2,
+        "heavy": 2,
+        "ppPos": 511
+      },
+      "before": {
+        "atomPos": 2,
+        "bounds": 512,
+        "donor": 324,
+        "geom": 512,
+        "h": 512,
+        "hand": 159,
+        "heavy": 2,
+        "id": 12,
+        "ppDir": 324,
+        "ppIndex": 324,
+        "ppMembers": 324,
+        "ppPos": 511,
+        "ppRel": 324
+      },
+      "maxima": {
+        "binRatio": 0.9708614,
+        "direction": 0.0005293,
+        "distance": 0.0134141,
+        "feature": 0.0654945,
+        "heavy": 0.0147181,
+        "hydrogen": 0.0158197,
+        "relativeFeature": 0.0009754
+      },
+      "newFailures": 0,
+      "tested": {
+        "donors": 1200,
+        "features": 4288,
+        "hydrogens": 6790,
+        "stereoCenters": 457,
+        "tetrahedra": 2122
+      },
+      "unchangedRecords": 0
+    },
+    "canonical": {
+      "after": {
+        "atomPos": 2,
+        "geom": 1,
+        "h": 2,
+        "heavy": 2,
+        "ppPos": 511
+      },
+      "before": {
+        "atomPos": 2,
+        "geom": 1,
+        "h": 2,
+        "heavy": 2,
+        "ppPos": 511
+      },
+      "maxima": {
+        "binRatio": 0.9708614,
+        "direction": 0.0005293,
+        "distance": 0.0134141,
+        "feature": 0.0654945,
+        "heavy": 0.0147181,
+        "hydrogen": 0.0158197,
+        "relativeFeature": 0.0009754
+      },
+      "newFailures": 0,
+      "tested": {
+        "donors": 1200,
+        "features": 4288,
+        "hydrogens": 6790,
+        "stereoCenters": 457,
+        "tetrahedra": 2122
+      },
+      "unchangedRecords": 512
+    },
+    "conf": {
+      "after": {
+        "ppPos": 509
+      },
+      "before": {
+        "atom": 495,
+        "atomPos": 509,
+        "bounds": 510,
+        "donor": 388,
+        "geom": 510,
+        "h": 504,
+        "hand": 388,
+        "heavy": 509,
+        "id": 156,
+        "ppDir": 504,
+        "ppIndex": 504,
+        "ppMembers": 509,
+        "ppPos": 511,
+        "ppRel": 506
+      },
+      "maxima": {
+        "binRatio": 0.9784369,
+        "direction": 0.0003254,
+        "distance": 0.0032215,
+        "feature": 0.060242,
+        "heavy": 0.0016879,
+        "hydrogen": 0.0037166,
+        "relativeFeature": 0.000918
+      },
+      "newFailures": 0,
+      "tested": {
+        "donors": 1200,
+        "features": 4290,
+        "hydrogens": 6790,
+        "stereoCenters": 457,
+        "tetrahedra": 2122
+      },
+      "unchangedRecords": 2
+    },
+    "direct": {
+      "after": {
+        "atomPos": 2,
+        "geom": 1,
+        "h": 2,
+        "heavy": 2,
+        "ppPos": 511
+      },
+      "before": {
+        "atom": 495,
+        "atomPos": 509,
+        "bounds": 510,
+        "donor": 388,
+        "geom": 510,
+        "h": 504,
+        "hand": 386,
+        "heavy": 509,
+        "id": 155,
+        "ppDir": 504,
+        "ppIndex": 504,
+        "ppMembers": 509,
+        "ppPos": 511,
+        "ppRel": 506
+      },
+      "maxima": {
+        "binRatio": 0.9708614,
+        "direction": 0.0005293,
+        "distance": 0.0134141,
+        "feature": 0.0654945,
+        "heavy": 0.0147181,
+        "hydrogen": 0.0158197,
+        "relativeFeature": 0.0009754
+      },
+      "newFailures": 0,
+      "tested": {
+        "donors": 1200,
+        "features": 4290,
+        "hydrogens": 6790,
+        "stereoCenters": 457,
+        "tetrahedra": 2122
+      },
+      "unchangedRecords": 2
+    },
+    "two": {
+      "after": {
+        "atomPos": 2,
+        "geom": 1,
+        "h": 2,
+        "heavy": 2,
+        "ppPos": 511
+      },
+      "before": {
+        "atom": 495,
+        "atomPos": 509,
+        "bounds": 510,
+        "donor": 388,
+        "geom": 510,
+        "h": 504,
+        "hand": 391,
+        "heavy": 509,
+        "id": 156,
+        "ppDir": 504,
+        "ppIndex": 504,
+        "ppMembers": 509,
+        "ppPos": 511,
+        "ppRel": 506
+      },
+      "maxima": {
+        "binRatio": 0.9976854,
+        "direction": 0.0005293,
+        "distance": 0.0134141,
+        "feature": 0.0654945,
+        "heavy": 0.0181589,
+        "hydrogen": 0.0190525,
+        "relativeFeature": 0.0009754
+      },
+      "newFailures": 0,
+      "tested": {
+        "donors": 2400,
+        "features": 8580,
+        "hydrogens": 13580,
+        "stereoCenters": 457,
+        "tetrahedra": 4244
+      },
+      "unchangedRecords": 2
+    }
+  },
+  "parent": {
+    "DescriptorHandlerShape": "95c825527c96fa6bb7b6d5f6a71c85f94ca92568b98c514fa1fe87f63a940664",
+    "MolecularVolume": "2da5b233ba7bb49b990762a23bed839e459a9980f31276b87c2c2ee1a10aefbc"
+  },
+  "sources": {
+    "scripts/ccd_shape.py": "8be5957f7f06dcba58cd7c2249c11d3743ace1b6d5478e3f1619fb91d14a4d4a",
+    "validation/differential/CcdShape.java": "5f9cf3a7256ff5eadbccf07542cf768b420d111e9665861751fea21a9ee4face"
+  }
+}
