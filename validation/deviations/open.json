@@ -7678,5 +7678,85 @@
     "evidence": "docs/iocl.md",
     "observed": "Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException.",
     "expected": "Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written."
+  },
+  {
+    "id": "editorstate-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EditorStateTest.replace",
+    "control": "EditorStateTest.fresh",
+    "evidence": "docs/editor-headless.md",
+    "observed": "A newly installed nitrogen-15 ammonium ion is overwritten with ethanol and the editor reports zero reactants.",
+    "expected": "The current labelled ion should remain the sole reactant, as in a new editor."
+  },
+  {
+    "id": "editorstereo-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EditorStereoTest.enantiomers",
+    "control": "EditorStereoTest.singleMolecule",
+    "evidence": "docs/editor-headless.md",
+    "observed": "Opposite wedges become the same unspecified centre through getMolecule. With assertions enabled, setStereoBondsFromParity fails even with CIP-prepared inputs.",
+    "expected": "Each enantiomer should retain its original identity after the geometry is laid out."
+  },
+  {
+    "id": "editorundo-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EditorUndoTest.paste",
+    "control": "EditorUndoTest.moleculePaste",
+    "evidence": "docs/editor-headless.md",
+    "observed": "Reaction replacement overwrites the previous graph snapshot. Text is lost, ring shortcuts cannot be undone and X creates a query list even with query editing disabled.",
+    "expected": "Undo should restore the original chemistry and drawings after one user edit. Disabled query editing should prevent X from creating a halogen list."
+  },
+  {
+    "id": "smilechol-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PositiveFactorTest.gramAndZeroPivots",
+    "control": "PositiveFactorTest.positive",
+    "evidence": "docs/dense-factorizations.md",
+    "observed": "A repeated row yields a zero pivot that is accepted. The determinant of diag(1,4) from the SVD helper is reported as 16.",
+    "expected": "The documented exception should be thrown for a non-positive pivot. A triangular factor of diag(1,4) has diagonal entries 1 and 2, giving determinant 4 for the original matrix."
+  },
+  {
+    "id": "smilelu-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PivotFactorTest.rowPermutations",
+    "control": "PivotFactorTest.solves",
+    "evidence": "docs/dense-factorizations.md",
+    "observed": "Pivoted inverses have permuted columns. Supplying a permutation directly can also give a determinant of the wrong sign, and a 2 × 3 LU factorization throws.",
+    "expected": "Solving against identity should give the inverse. Permutation parity must agree with the sign of the determinant, and a wide factorization must stop at the last available pivot row."
+  },
+  {
+    "id": "smilesvd-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SingularFactorTest.wideSystems",
+    "control": "SingularFactorTest.tall",
+    "evidence": "docs/dense-factorizations.md",
+    "observed": "Two singular values are returned for a 2 × 3 matrix. Three are read during the solve, condition and basis operations.",
+    "expected": "For the two independent rows (3,0,4) and (0,2,0), the condition number is 2.5 and nullity is 1. The shortest solution for (5,6) is (0.6,3,0.8)."
+  },
+  {
+    "id": "smiledata-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AttributeDataTest.namedValues",
+    "control": "AttributeDataTest.summaryStats",
+    "evidence": "docs/attribute-data.md",
+    "observed": "Summarizing A=9, B=1, C=5 changes the first pair to A=1. Printing a single summary row from seven input columns throws an index exception.",
+    "expected": "The same value should stay with each sample. Each summary row should have six headings from min through max."
+  },
+  {
+    "id": "nativemdl-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NativeReaderTest.variationOrder",
+    "control": "NativeReaderTest.directory",
+    "evidence": "docs/native-variation.md",
+    "observed": "Three linked entries return fields 11, 33, 22. Moving the first record within the file can cause the second field to disappear. Molecule loading also asserts during bond assignment.",
+    "expected": "Field and catalyst order should follow the three child identifiers regardless of the start offset. The two specified configurations should be readable with assertions enabled."
   }
 ]

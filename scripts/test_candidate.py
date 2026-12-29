@@ -423,6 +423,30 @@ class CandidateComparison(unittest.TestCase):
                 "SubgraphPreparationTest.explicitHydrogen",
                 "SubgraphPreparationTest.rings",
             }),
+            ("editorundo-001", {
+                "EditorUndoTest.paste",
+                "EditorUndoTest.template",
+                "EditorUndoTest.open",
+                "EditorUndoTest.clear",
+                "EditorUndoTest.publicReplacement",
+                "EditorUndoTest.halogens",
+                "EditorUndoTest.rings",
+            }),
+            ("editorstereo-001", {
+                "EditorStereoTest.enantiomers",
+                "EditorStereoTest.reaction",
+                "EditorStereoTest.explicitHydrogen",
+            }),
+            ("smiledata-001", {
+                "AttributeDataTest.namedValues",
+                "AttributeDataTest.predictionOrder",
+                "AttributeDataTest.summaryRows",
+            }),
+            ("nativemdl-001", {
+                "NativeReaderTest.variationOrder",
+                "NativeReaderTest.reactionPartners",
+                "NativeReaderTest.importedParity",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

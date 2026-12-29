@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-179 additional methods exercise consequences of the same findings.
+191 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -182,6 +182,18 @@ basis. None of these sites authorizes a scientific exception.
 | SubgraphPreparationTest.edited | Terminal weights also use stale neighbour state after chain extension. |
 | SubgraphPreparationTest.explicitHydrogen | A leading ordinary hydrogen exposes the preparation step and index changes. |
 | SubgraphPreparationTest.rings | Ring weights also access missing neighbour arrays. |
+| EditorUndoTest.template | Installing a template also overwrites the pre-edit snapshot. |
+| EditorUndoTest.open | Loading an RXN file loses the previous reaction before Undo. |
+| EditorUndoTest.clear | Clearing the editor discards drawings before saving the snapshot. |
+| EditorUndoTest.publicReplacement | Undo after programmatic reaction replacement uses unlaid-out coordinates. |
+| EditorUndoTest.halogens | The X shortcut skips the snapshot and the query-editing guard. |
+| EditorUndoTest.rings | Keyboard ring creation also bypasses the undo snapshot. |
+| EditorStereoTest.reaction | The reaction layout path also reaches bond regeneration without parity helpers. |
+| EditorStereoTest.explicitHydrogen | A labeled center with explicit hydrogen also requires valid helpers during layout. |
+| AttributeDataTest.predictionOrder | Reusing the summarized response reverses the predictions for six training rows. |
+| AttributeDataTest.summaryRows | Summary rows are bound to the old schema and can be printed with incorrect column labels. |
+| NativeReaderTest.reactionPartners | Catalyst selection uses the same link offset. Bond conversion asserts on the first molecule. |
+| NativeReaderTest.importedParity | The SEMA import assertion is also triggered for both marked configurations of CHBrClF. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -248,8 +260,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2757 JUnit methods, the following release check
-requires 847 specific failures among 2756 portable methods. Four are
+For the test revision with 2804 JUnit methods, the following release check
+requires 867 specific failures among 2803 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -344,6 +356,10 @@ For mmp-011, 4 additional checks are required.
 For mmp-012, 1 additional check is required.
 For iocl-001, 2 additional checks are required.
 For subgraph-005, 3 additional checks are required.
+For editorundo-001, 6 additional checks are required.
+For editorstereo-001, 2 additional checks are required.
+For smiledata-001, 2 additional checks are required.
+For nativemdl-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -692,7 +708,11 @@ rejects the comparison.
     --outstanding fragmentgraph-001 --outstanding ptree-012 \
     --outstanding sar-002 --outstanding subgraph-004 \
     --outstanding subgraph-005 --outstanding chirality-005 \
-    --outstanding iocl-001 --outstanding srsearch-004 \
+    --outstanding iocl-001 --outstanding editorstate-001 \
+    --outstanding editorstereo-001 --outstanding editorundo-001 \
+    --outstanding smilechol-001 --outstanding smilelu-001 \
+    --outstanding smilesvd-001 --outstanding smiledata-001 \
+    --outstanding nativemdl-001 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

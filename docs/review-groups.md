@@ -447,3 +447,21 @@ integrations passed. Both full orders matched
 Of these, 76 are open upstream and 365 await review. Browser checks
 covered all 584 pending member ratings at two widths and confirmed
 the existing molfile-003 approval block.
+
+## December 29 editor and matrix checkpoint
+
+Editor state and undo share one review. The separate stereo change needs
+a chemistry decision. Five examples and ten regression or control methods
+were run for the editor state and bundled Smile factorization groups.
+The data summary proposal also covers the effect on fitted predictions.
+On 46b34fc3, 448 heads with 612 overlapping pairs became 445 with 607.
+Both complete orders matched tree `1ecc55a8efd06b3e7db7ec421d12660a07e771ed`.
+
+The standalone MCS proposal and the native archive proposal brought
+the total to 447 heads with 607 overlapping pairs. All four pair checks
+and both complete integrations passed, matching
+`6b1c0a9beddd380a25896ae3d5626c81fc999501`.
+This includes 76 open and 371 pending proposals. Eleven pending
+proposals are S3-A. Both browser widths showed all 593 member ratings
+and the molfile-003 hold still prevented approval. The standalone MCS
+test was checked separately on five builds, including the full tree.

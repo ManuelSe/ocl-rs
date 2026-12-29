@@ -1575,3 +1575,16 @@ the default optimization for the ray loops. Remove previous XML results,
 combine reports from both forks and require the complete inventory of
 methods as before. Both normal and instrumented runs then passed without
 changing the expected frame or any scientific assertion.
+
+## 2026-12-29 · Legacy directories and slow batch checks
+
+Use relocation of linked records as an independent metamorphic property.
+Limit the proposed offset change to fixed one-word parents. A synthetic
+directory demonstrates an internal inconsistency but cannot certify the
+vendor layout. Keep this case at B confidence until checked with a
+representative archive.
+
+Run the long MCS and fragment probes outside the default test scan. The
+original polling delay and per-worker allocation are part of this evidence.
+Keep normal timing and production allocation intact. Report the standalone
+MCS case alongside the dashboard without adding it to fast-suite totals.

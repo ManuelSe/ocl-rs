@@ -468,6 +468,30 @@ def expected_outcomes(outstanding, revision=None):
             "SubgraphPreparationTest.explicitHydrogen",
             "SubgraphPreparationTest.rings",
         })
+    if "editorundo-001" in outstanding:
+        failures.update({
+            "EditorUndoTest.template",
+            "EditorUndoTest.open",
+            "EditorUndoTest.clear",
+            "EditorUndoTest.publicReplacement",
+            "EditorUndoTest.halogens",
+            "EditorUndoTest.rings",
+        })
+    if "editorstereo-001" in outstanding:
+        failures.update({
+            "EditorStereoTest.reaction",
+            "EditorStereoTest.explicitHydrogen",
+        })
+    if "smiledata-001" in outstanding:
+        failures.update({
+            "AttributeDataTest.predictionOrder",
+            "AttributeDataTest.summaryRows",
+        })
+    if "nativemdl-001" in outstanding:
+        failures.update({
+            "NativeReaderTest.reactionPartners",
+            "NativeReaderTest.importedParity",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

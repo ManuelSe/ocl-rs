@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 766 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 774 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Editor behavior](editor-headless.md) | 20 headless tests including wedge direction and undo | Native events and desktop transfer |
+| [Factorizations](dense-factorizations.md) | 873 pivot permutations and 54 wide systems | Iterative and native paths |
+| [Dataset summaries](attribute-data.md) | Six paired predictions and summary schema | Date encoding |
+| [Legacy variation import](native-variation.md) | Reordered lookups and marked SEMA centers | Synthetic native layout |
+| [Parallel fragments](parallel-fragments.md) | Separate bounded reuse and count probes | Worker timing and memory |
 | [Nested mirrors](nested-mirrors.md) | 768 three-level drawings plus 32,768-order replay | Cycles and relative stereo |
 | [Scaffold exits](scaffold-exits.md) | R16 limit, numbering and aliphatic group membership | User-assigned positions |
 | [Flexophore paths](flexophore-wrappers.md) | Atom weights, helper levels and retained hydrogen metadata | Generated conformer variability |
@@ -358,11 +363,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 945 differences across
-766 focused regressions and 179 related methods. All 705 distinct paired
+time with proposed expectations. The pin produced 965 differences across
+774 focused regressions and 191 related methods. All 713 distinct paired
 controls passed.
 
-The 2757 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2804 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -384,7 +389,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 456 groups with at least one measured entry. In 247 groups every public
+The [component analysis](scope.md#dependency-group-review) found 467 groups with at least one measured entry. In 252 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 46 groups.
@@ -407,16 +412,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 6762 of 13,582 public
-declarations, leaving 6,820 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 6995 of 13,582 public
+declarations, leaving 6,587 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 439
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 453
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [7,086 were entered](../reports/reach.json)
-(69.0%), 6762 were explicitly called (65.9%) and 6542 were both entered and explicitly called. 220 targets without a measured entry
+Of 10,268 public methods and constructors, [7,324 were entered](../reports/reach.json)
+(71.3%), 6995 were explicitly called (68.1%) and 6767 were both entered and explicitly called. 228 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -435,8 +440,8 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 1053 / 1551 | 670 / 1086 |
-| AbstractDrawingObject | 77 / 77 | 39 / 46 |
+| AbstractDepictor | 1074 / 1551 | 690 / 1086 |
+| AbstractDrawingObject | 77 / 77 | 40 / 46 |
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
@@ -450,8 +455,8 @@ is made from internal execution.
 | DepictorTransformation | 86 / 86 | 31 / 32 |
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
-| ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1689 / 1911 | 1622 / 2043 |
+| ExtendedDepictor | 257 / 284 | 155 / 190 |
+| ExtendedMolecule | 1689 / 1911 | 1623 / 2043 |
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
@@ -459,7 +464,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1512 / 1667 | 1142 / 1417 |
+| Molecule | 1513 / 1667 | 1145 / 1417 |
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
@@ -803,7 +808,7 @@ is made from internal execution.
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
 | Math | 1239 / 1632 | 721 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
-| RegressionTree | 58 / 161 | 24 / 82 |
+| RegressionTree | 60 / 161 | 25 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |
 
 [JaCoCo 0.8.13](../reports/domain-coverage.json) covers JUnit and StateTrace

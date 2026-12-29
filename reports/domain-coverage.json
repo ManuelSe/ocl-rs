@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        670,
+        690,
         1086
       ],
       "LINE": [
-        1053,
+        1074,
         1551
       ],
       "METHOD": [
@@ -198,7 +198,7 @@
     },
     "com.actelion.research.chem.AbstractDrawingObject": {
       "BRANCH": [
-        39,
+        40,
         46
       ],
       "LINE": [
@@ -394,11 +394,11 @@
     },
     "com.actelion.research.chem.ExtendedDepictor": {
       "BRANCH": [
-        151,
+        155,
         190
       ],
       "LINE": [
-        256,
+        257,
         284
       ],
       "METHOD": [
@@ -408,7 +408,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1622,
+        1623,
         2043
       ],
       "LINE": [
@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1142,
+        1145,
         1417
       ],
       "LINE": [
-        1512,
+        1513,
         1667
       ],
       "METHOD": [
@@ -5248,15 +5248,15 @@
     },
     "smile.regression.RegressionTree": {
       "BRANCH": [
-        24,
+        25,
         82
       ],
       "LINE": [
-        58,
+        60,
         161
       ],
       "METHOD": [
-        6,
+        7,
         20
       ]
     },

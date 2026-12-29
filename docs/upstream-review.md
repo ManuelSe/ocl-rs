@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [766 characterizations](../validation/deviations/open.json) remain
+All [774 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,12 +10,17 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 365 awaiting review. Of the latter, 158 grouped
-drafts and 207 singles cover 584 findings. Every pending severity and
+87 merged, 76 open, 371 awaiting review. Of the latter, 160 grouped
+drafts and 211 singles cover 593 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
 See the [integration results and hold](review-groups.md#december-29-compatibility-check).
+
+The app includes [mcsreuse-001](parallel-fragments.md), a standalone
+sequential MCS check outside the main JUnit registry. It remains pending
+alongside the registered cases. Its separate execution time and evidence
+must be reviewed before any release decision.
 
 ### Confidence review after PR 299
 
@@ -867,6 +872,14 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
 | chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · local review |
 | iocl-001 | Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException. Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written. | [Controls](iocl.md) · local review |
+| editorstate-001 | A newly installed nitrogen-15 ammonium ion is overwritten with ethanol and the editor reports zero reactants. The current labelled ion should remain the sole reactant, as in a new editor. | [Controls](editor-headless.md) · local review |
+| editorstereo-001 | Opposite wedges become the same unspecified centre through getMolecule. With assertions enabled, setStereoBondsFromParity fails even with CIP-prepared inputs. Each enantiomer should retain its original identity after the geometry is laid out. | [Controls](editor-headless.md) · local review |
+| editorundo-001 | Reaction replacement overwrites the previous graph snapshot. Text is lost, ring shortcuts cannot be undone and X creates a query list even with query editing disabled. Undo should restore the original chemistry and drawings after one user edit. Disabled query editing should prevent X from creating a halogen list. | [Controls](editor-headless.md) · local review |
+| smilechol-001 | A repeated row yields a zero pivot that is accepted. The determinant of diag(1,4) from the SVD helper is reported as 16. The documented exception should be thrown for a non-positive pivot. A triangular factor of diag(1,4) has diagonal entries 1 and 2, giving determinant 4 for the original matrix. | [Controls](dense-factorizations.md) · local review |
+| smilelu-001 | Pivoted inverses have permuted columns. Supplying a permutation directly can also give a determinant of the wrong sign, and a 2 × 3 LU factorization throws. Solving against identity should give the inverse. Permutation parity must agree with the sign of the determinant, and a wide factorization must stop at the last available pivot row. | [Controls](dense-factorizations.md) · local review |
+| smilesvd-001 | Two singular values are returned for a 2 × 3 matrix. Three are read during the solve, condition and basis operations. For the two independent rows (3,0,4) and (0,2,0), the condition number is 2.5 and nullity is 1. The shortest solution for (5,6) is (0.6,3,0.8). | [Controls](dense-factorizations.md) · local review |
+| smiledata-001 | Summarizing A=9, B=1, C=5 changes the first pair to A=1. Printing a single summary row from seven input columns throws an index exception. The same value should stay with each sample. Each summary row should have six headings from min through max. | [Controls](attribute-data.md) · local review |
+| nativemdl-001 | Three linked entries return fields 11, 33, 22. Moving the first record within the file can cause the second field to disappear. Molecule loading also asserts during bond assignment. Field and catalyst order should follow the three child identifiers regardless of the start offset. The two specified configurations should be readable with assertions enabled. | [Controls](native-variation.md) · local review |
 
 ## Documentation only
 

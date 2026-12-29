@@ -769,7 +769,15 @@
     "subgraph-004",
     "subgraph-005",
     "chirality-005",
-    "iocl-001"
+    "iocl-001",
+    "editorstate-001",
+    "editorstereo-001",
+    "editorundo-001",
+    "smilechol-001",
+    "smilelu-001",
+    "smilesvd-001",
+    "smiledata-001",
+    "nativemdl-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

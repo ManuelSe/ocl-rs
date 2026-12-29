@@ -1328,8 +1328,16 @@ def check_tests(cases):
             "subgraph-005",
             "chirality-005",
             "iocl-001",
+            "editorstate-001",
+            "editorstereo-001",
+            "editorundo-001",
+            "smilechol-001",
+            "smilelu-001",
+            "smilesvd-001",
+            "smiledata-001",
+            "nativemdl-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 766,
+        and len(deviations) == len(gate["unresolved"]) == 774,
         "review discrepancy registry",
     )
     for d in deviations:
