@@ -1271,6 +1271,14 @@ def domain_specs():
             "exocyclicClosure",
             "assertEquals(signs.charAt(1), signs.charAt(2), output);",
         ),
+        (
+            "com.actelion.research.util.NumericalRecipes",
+            "s /= w[j];",
+            "s *= w[j];",
+            "SingularColumnTest",
+            "independentColumns",
+            "assertArrayEquals(answer, x, EPS);",
+        ),
     ]
 
 

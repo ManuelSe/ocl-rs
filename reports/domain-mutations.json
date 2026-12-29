@@ -870,6 +870,12 @@
       "mutated": "93a37b8b245412dc57068b3cb97e5826cc82a1927990d59e5706587e4299267a",
       "owner": "IsomericSmilesCreator",
       "test": "SmilesByteTest.exocyclicClosure"
+    },
+    {
+      "assertion": "assertArrayEquals(answer, x, EPS);",
+      "mutated": "f8e5c3508fe64e97caaa09a8ba6e83eb0dd3dc6154abadcf0e94909e1002c6aa",
+      "owner": "com.actelion.research.util.NumericalRecipes",
+      "test": "SingularColumnTest.independentColumns"
     }
   ]
 }

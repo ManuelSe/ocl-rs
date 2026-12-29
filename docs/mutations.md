@@ -430,3 +430,10 @@ mutant survived. In a separate comparison using ring digit 1 and an
 initial forward slash, RDKit canonical SMILES agreed on all 36 original
 pairs and on none of the changed pairs. The assertion now checks
 the written directions directly, independently of either parser.
+
+## Back substitution
+
+Change division by a nonzero singular value to multiplication in
+NumericalRecipes.svbksb. The [independent column controls](svd-panel.md)
+must reject the returned solution while the decomposition itself still
+passes reconstruction and orthogonality checks.

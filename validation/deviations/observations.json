@@ -930,6 +930,7 @@
   "ShredderTest.recomputation": "org.opentest4j.AssertionFailedError recomputation:125",
   "ShredderTest.singletonAtoms": "org.opentest4j.AssertionFailedError singletonAtoms:99",
   "SimilarityPairsTest.workerCountAndDiagonal": "org.opentest4j.MultipleFailuresError workerCountAndDiagonal:149",
+  "SingularColumnTest.leadingZero": "org.opentest4j.AssertionFailedError leadingZero:50",
   "SingularFactorTest.wideSystems": "org.opentest4j.MultipleFailuresError wideSystems:159",
   "SketchRecordsTest.coordinateRange": "org.opentest4j.AssertionFailedError coordinateRange:249",
   "SketchRecordsTest.localChirality": "org.opentest4j.AssertionFailedError localChirality:175",

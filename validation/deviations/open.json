@@ -8578,5 +8578,15 @@
     "evidence": "docs/review-editor.md",
     "observed": "Clearing before first paint leaves two reaction participants with zero combined atoms. Undo then reports one reactant and no product.",
     "expected": "A clear must remove all participants, and undo must restore one reactant and one product."
+  },
+  {
+    "id": "numerical-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SingularColumnTest.leadingZero",
+    "control": "SingularColumnTest.independentColumns",
+    "evidence": "docs/svd-panel.md",
+    "observed": "For columns (0, 0) and (3, 4) the reported singular values are 0 and 4. Reconstruction loses the first row.",
+    "expected": "The nonzero singular value is 5 and both rows must be recovered."
   }
 ]

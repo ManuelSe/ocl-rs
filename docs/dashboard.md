@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-30
 
-**Rust CLOSED.** 856 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 857 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [SVD and basis solves](svd-panel.md) | 937,787 matrices compared twice, all 516,289 full-rank results bit-identical | 252,869 raw solves still disagree with the numerical pseudoinverse |
+| [Spiro RXN](spiro-rxn.md) | 2,304 inputs, 11 paths, 25,344 wrong stereo hypotheses rejected | Six development structures, no pseudoasymmetric junctions |
 | [Unmapped signatures](unmapped-audit.md) | Five chemistry routes checked by public operations | Bytecode paths alone do not establish execution |
 | [Child sessions](child-sessions.md) | 108 tests, 16 child entry points, 7 extra signatures | Indirect calls and early throws |
 | [Ring RXN](cyclic-rxn.md) | 3,072 records on 11 paths, 864 substitutions rejected | Two assigned ring sites on 12 source structures |
@@ -480,11 +482,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1122 differences across
-856 focused regressions and 266 related methods. All 795 distinct paired
+time with proposed expectations. The pin produced 1123 differences across
+857 focused regressions and 266 related methods. All 796 distinct paired
 controls passed.
 
-The 3229 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3231 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -506,7 +508,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 572 groups with at least one measured entry. In 321 groups every public
+The [component analysis](scope.md#dependency-group-review) found 573 groups with at least one measured entry. In 321 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 61 groups.
@@ -531,16 +533,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8387 of 13,582 public
-declarations, leaving 5,195 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8389 of 13,582 public
+declarations, leaving 5,193 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 595
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 596
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,506 were entered](../reports/reach.json)
-(82.8%), 8387 were explicitly called (81.7%) and 8050 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,508 were entered](../reports/reach.json)
+(82.9%), 8389 were explicitly called (81.7%) and 8052 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

@@ -40213,6 +40213,14 @@
     "com.actelion.research.util.datamodel.IdentifiedObject#getId()J",
     "com.actelion.research.util.datamodel.ScorePoint#getScore()D"
   ],
+  "SingularColumnTest.independentColumns": [
+    "com.actelion.research.util.NumericalRecipes#svbksb([[D[D[[DII[D[D)V",
+    "com.actelion.research.util.NumericalRecipes#svdcmp([[DII[D[[D)V"
+  ],
+  "SingularColumnTest.leadingZero": [
+    "com.actelion.research.util.NumericalRecipes#svbksb([[D[D[[DII[D[D)V",
+    "com.actelion.research.util.NumericalRecipes#svdcmp([[DII[D[[D)V"
+  ],
   "SingularFactorTest.rankDeficient": [
     "smile.math.matrix.DenseMatrix#svd()Lsmile/math/matrix/SVD;",
     "smile.math.matrix.JMatrix#<init>([[D)V",

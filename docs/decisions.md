@@ -1984,3 +1984,13 @@ tests and require an observable chemical result for each route.
 Read the written directional bonds directly and compare stereo at
 each mapped site. Re-reading an identifier alone can hide an exchanged
 meso pair or inconsistent directions on the two arms of a ring.
+
+## December 30 · Separate reconstruction from numerical rank choice
+
+Check the decomposition using reconstruction, orthogonality and singular
+values. Exercise back substitution before applying any numerical cutoff
+and again after applying one explicitly as a caller. Retain both results.
+Reject a candidate that breaks previously passing raw solves in this
+panel. Include the repeated-column counterexample to the first draft
+and the near-zero independent direction lost by a wider guard. Record
+the unresolved limits of nearly singular solves separately.

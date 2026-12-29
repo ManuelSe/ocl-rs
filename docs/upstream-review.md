@@ -1,12 +1,23 @@
-# OpenChemLib review queue · 2026-12-29
+# OpenChemLib review queue · 2026-12-30
 
-All [856 characterizations](../validation/deviations/open.json) remain
+All [857 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 30 numerical review
+
+[numerical-001](svd-panel.md) adds one local S2-A proposal for
+NumericalRecipes. The cause and the solution check belong together.
+No other proposal changes that file. Against 46b34fc3 all 443 heads
+integrated in both orders with and without squash. All 474 overlapping
+pairs passed the pair checks. The resulting tree was 55c78c9b.
+At this snapshot there were 87 merged, 76 open and 367 awaiting review.
+The pending proposals contain 674 entries. The pre-existing hold on
+molfile-003 remains in effect.
 
 ### December 29 through PR 351
 

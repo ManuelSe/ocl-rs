@@ -530,6 +530,7 @@
       "ShapeTest",
       "ShredderTest",
       "SimilarityPairsTest",
+      "SingularColumnTest",
       "SingularFactorTest",
       "SketchRecordsTest",
       "SlidingFilterTest",

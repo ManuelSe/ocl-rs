@@ -1930,8 +1930,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 595,
-    "withEntries": 572,
+    "withCalls": 596,
+    "withEntries": 573,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1955,10 +1955,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8046,
+      "both": 8048,
       "callable": 9773,
-      "entered": 8231,
-      "explicit": 8383,
+      "entered": 8233,
+      "explicit": 8385,
       "owners": 977
     },
     "restrictedChain": {
@@ -2114,21 +2114,21 @@
       "public": 425
     },
     "support": {
-      "both": 975,
-      "branch": 2788,
+      "both": 977,
+      "branch": 2900,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 1035,
-      "explicit": 983,
-      "line": 7116,
+      "entered": 1037,
+      "explicit": 985,
+      "line": 7303,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "17da43d1b741cb7558a4c43e68d11844e1783ab752aff6fa09d819ac782848f6",
+  "inventory": "54acff102a6d17556361b0905c3933b11311903338df75301d6550fb61cb1d40",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "86c1e0429e62e2579cc12b0fabddb57d4e9aad2b5d4eca6261e02c0e919b9154",
+  "records": "b0036c5dd3eeaca1d35247c675bf7f984ca6ce9f51ad333b75664c28f1f1c762",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2156,5 +2156,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "def0688498f7e053ed2b01a9b32db6d11f362907b155c689a5c2b46ebc9e4fc9"
+  "tests": "c8285e39647039af78f629a1589305f1946bdb9e40eae4a40c80a3ae0795c830"
 }

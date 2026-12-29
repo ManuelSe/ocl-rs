@@ -5476,3 +5476,14 @@
 
    private static Reaction reaction() {
      SmilesParser p = new SmilesParser();
+--- a/SingularColumnTest.java
++++ b/SingularColumnTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SingularColumnTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-11;
+
+   private static void orthogonal(double[][] q) {
