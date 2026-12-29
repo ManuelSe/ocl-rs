@@ -8468,5 +8468,15 @@
     "evidence": "docs/matrix-location.md",
     "observed": "Translating two columns by 2^52 changes their covariance from about −1/6 to +1/2. The correlation changes sign.",
     "expected": "Adding an exactly represented constant without rounding any input differences preserves sample covariance and correlation."
+  },
+  {
+    "id": "hidden-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VisibilityDestinationTest.grow",
+    "control": "VisibilityDestinationTest.constructors",
+    "evidence": "docs/visibility-destination.md",
+    "observed": "A copied five-point view reports five visible points but throws on index four when the original destination held two points.",
+    "expected": "All visible positions must point at the corresponding copied nodes, even when the destination changes size."
   }
 ]

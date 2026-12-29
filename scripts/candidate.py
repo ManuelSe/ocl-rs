@@ -660,6 +660,11 @@ def expected_outcomes(outstanding, revision=None):
             "VectorResidualTest.integerResiduals",
             "VectorResidualTest.translatedPearson",
         })
+    if "hidden-006" in outstanding:
+        failures.update({
+            "VisibilityDestinationTest.replace",
+            "VisibilityDestinationTest.transfer",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

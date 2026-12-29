@@ -5355,3 +5355,14 @@
 
    static double[] triplet(int e, int k) {
      double u = StrictMath.scalb(1., e), a = StrictMath.scalb(1., e + 52);
+--- a/VisibilityDestinationTest.java
++++ b/VisibilityDestinationTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VisibilityDestinationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static MolDistHistViz plain(int n) {
+     var v = new MolDistHistViz(n);

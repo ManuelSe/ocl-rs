@@ -1820,3 +1820,16 @@ comparison when adjacent methods have identical loops.
 Check docking moves against signed geometry and contact scores before
 classifying an angle as wrong. A representation outside the principal
 range can describe exactly the same physical configuration.
+
+## 2026-12-29 · Destination reuse and missing fields
+
+Exercise inherited destination copies on smaller and larger targets
+as well as at fixed size. Check the whole visible range and reset the
+destination afterwards to expose shared masks. Preserve the existing
+typed constructor and base constructor distinction.
+
+Pair the mmCIF first-item correction with missing date handling.
+A parser that starts reading a previously skipped line can expose
+a new failure even on a previously accepted record. Distinguish
+an omitted column from an explicit unknown value. Preserve uncertainty
+when a numeric replacement does not follow from the format.

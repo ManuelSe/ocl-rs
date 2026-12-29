@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 845 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 846 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Hidden destinations](visibility-destination.md) | 15,996 copies, growth and shrinkage | Caller expectations for old masks |
+| [Oxygen assignments](interaction-sites.md) | 1,920 sites, 672 representation pairs and 160 contacts | Carbonate order, isotope convention |
+| [Entry metadata](entry-metadata-review.md) | 32 subsets, two locales | Explicit unknown occupancy and B values |
 | [Translated data](matrix-location.md) | 12,096 matrix cases and [15,625 ordinary pairs](vector-scale-review.md) | Product overflow and very small rounding residuals |
 | [Flexible ligand moves](flexible-moves.md) | 32,768 blocks and 14 simultaneous comparisons | First moves and specific contact geometry |
 | [2D RXN transfer](rdkit-rxn.md) | 224 reactions and 128 negative controls on 11 paths | Absolute stereo and ordinary hydrogen |
@@ -438,11 +441,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1105 differences across
-845 focused regressions and 260 related methods. All 784 distinct paired
+time with proposed expectations. The pin produced 1108 differences across
+846 focused regressions and 262 related methods. All 785 distinct paired
 controls passed.
 
-The 3180 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3184 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

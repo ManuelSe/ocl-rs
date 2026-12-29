@@ -848,7 +848,8 @@
     "frag3d-005",
     "structureselection-001",
     "molfile-006",
-    "smilecov-001"
+    "smilecov-001",
+    "hidden-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

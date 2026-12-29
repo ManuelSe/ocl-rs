@@ -615,6 +615,11 @@ class CandidateComparison(unittest.TestCase):
                 "VectorResidualTest.integerResiduals",
                 "VectorResidualTest.translatedPearson",
             }),
+            ("hidden-006", {
+                "VisibilityDestinationTest.grow",
+                "VisibilityDestinationTest.replace",
+                "VisibilityDestinationTest.transfer",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

@@ -860,3 +860,26 @@ the same integrated source tree
 pending proposals cover 664 findings. The app loaded all 396 diffs
 and rejected 29 negative controls. Keep the older variance and
 correlation revisions blocked.
+
+## December 29 flexophore, interaction and entry records
+
+| Current draft | Grade | Included changes |
+| --- | --- | --- |
+| hidden-group-006 | S2-D | Existing view and hidden-point drafts plus the S2-B destination reuse case |
+| interaction-group-008 | S2-B | Oxygen assignment through implicit and explicit hydrogen paths |
+| mmcif-group-004 | S2-B | Item dispatch, spelling, multiline text and optional metadata |
+| pdb-group-017 | S2-B | Missing fields, reference and caveat records, dates and transformations |
+
+All 19 paired examples passed on the four groups, including the
+expected before and after behavior. The visibility, assignment and
+metadata probes were repeated against those groups and the combined
+source. A change in classification for methyl hydrogen carbonate and
+the handling of explicit question marks or dots in numeric fields
+remain outside these corrections.
+
+The 473 proposals before pooling and 467 after gave 549 and 540
+overlapping pairs respectively. Both sets produced
+`01364b0194b4c26d50fc0de21bab2c3e9cdf5855` in the four merge orders.
+The app checked 391 diffs and rejected 29 negative controls.
+Both older SMARTS drafts are held during review of recursive
+hydrogen restrictions.

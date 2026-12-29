@@ -1,10 +1,24 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [845 pinned findings](upstream-review.md),
+the domain matrix. Review the [846 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 29 destination reuse and metadata
+
+[Visibility on reuse](visibility-destination.md) requires the current
+mask and capacity. All 15,996 combinations passed on the pooled change.
+[Interaction typing](interaction-sites.md) was checked through atom
+assignment and contact scores. Carbonate order remains unresolved.
+The [metadata groups](entry-metadata-review.md) include both first
+item handling and missing dates. Hold the two SMARTS drafts while
+hydrogen restrictions in recursive queries are being tested.
+
+Hosted [a230b7d](https://github.com/ManuelSe/ocl-rs/actions/runs/52545412542)
+replayed 3,164 tests. Reach and mutations matched. Only
+SimilarityMulticore lines 309 and 310 varied.
 
 ## December 29 arithmetic ranges, reaction records and torsional moves
 
@@ -522,9 +536,9 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,180 passed, zero skipped |
-| Proposed corrections on the pin | 1,105 expected differences across 845 findings, 784 distinct paired controls passed |
-| Combined local proposals | 3,179 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,184 passed, zero skipped |
+| Proposed corrections on the pin | 1,108 expected differences across 846 findings, 785 distinct paired controls passed |
+| Combined local proposals | 3,183 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 135 detected at their required assertions |
 | Public methods and constructors | 8,481 of 10,268 entered, 8,033 both explicitly called and entered |
 | Dependency groups | 569 of 748 entered, 318 with complete callable overlap, zero signed off |
@@ -1248,7 +1262,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3180 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3184 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1267,7 +1281,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 845 discrepancies remain pending disposition on the unchanged pin.
+  All 846 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1355,7 +1369,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8370 explicit public targets, 8,481 measured method or constructor entries,
   592 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 766 inputs and the resource digest. Verify rejects 17 damaged
+  binds 770 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

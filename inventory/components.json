@@ -596,6 +596,7 @@
       "VectorResidualTest",
       "VectorSimilarityAuditTest",
       "VerticalPanelTest",
+      "VisibilityDestinationTest",
       "VisualCodecTest",
       "VolumeGaussianTest",
       "WMFCommandsTest",
