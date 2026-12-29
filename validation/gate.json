@@ -847,7 +847,8 @@
     "bondvector-002",
     "frag3d-005",
     "structureselection-001",
-    "molfile-006"
+    "molfile-006",
+    "smilecov-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

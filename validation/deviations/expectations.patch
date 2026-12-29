@@ -5333,3 +5333,25 @@
 
    private static MolDistHistViz parent() {
      var p = new MolDistHistViz(4);
+--- a/MatrixLocationTest.java
++++ b/MatrixLocationTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.Math;
+
+ class MatrixLocationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static double[][] shifted(double a) {
+     return new double[][] {{a, a + 1}, {a + 1, a + 1}, {a + 1, a}};
+--- a/VectorResidualTest.java
++++ b/VectorResidualTest.java
+@@ -4,7 +4,7 @@
+ import smile.math.Math;
+
+ class VectorResidualTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static double[] triplet(int e, int k) {
+     double u = StrictMath.scalb(1., e), a = StrictMath.scalb(1., e + 52);

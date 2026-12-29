@@ -654,6 +654,12 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "MarkushQuerySelectionTest.terminalHeteroatom",
         })
+    if "smilecov-001" in outstanding:
+        failures.update({
+            "VectorResidualTest.translatedCrossProducts",
+            "VectorResidualTest.integerResiduals",
+            "VectorResidualTest.translatedPearson",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

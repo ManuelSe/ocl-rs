@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [844 characterizations](../validation/deviations/open.json) remain
+All [845 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 398 awaiting review. Of the latter, 176 grouped
-drafts and 222 singles cover 663 findings. Every pending severity and
+87 merged, 76 open, 396 awaiting review. Of the latter, 174 grouped
+drafts and 222 singles cover 664 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -950,6 +950,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | frag3d-005 | Decoding the horizontal fragment gives two atoms and a carbon–carbon distance of 1.50 Å. Like the rotated control, the fragment should have four atoms and a carbon–carbon distance of 1.20 Å to two decimal places. | [Controls](planar-fragments.md) · local review |
 | structureselection-001 | A match is reported only when the wrong oxygen is bonded. Only the bond to the movable oxygen should be matched. | [Controls](movable-match.md) · local review |
 | molfile-006 | V3000 overwrites the list atom with zero. V2000 can drop previously read properties on singleton inclusion lists. A longer V3000 list can also be counted as a Markush attachment point. Oxygen-18 should remain oxygen-18 with the same charge and map. A nitrogen or oxygen list should remain distinct from an attachment point. | [Controls](review-markush.md) · local review |
+| smilecov-001 | Translating two columns by 2^52 changes their covariance from about −1/6 to +1/2. The correlation changes sign. Adding an exactly represented constant without rounding any input differences preserves sample covariance and correlation. | [Controls](matrix-location.md) · local review |
 
 ## Documentation only
 

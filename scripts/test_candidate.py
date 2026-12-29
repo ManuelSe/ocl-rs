@@ -609,6 +609,12 @@ class CandidateComparison(unittest.TestCase):
                 "MarkushEnumerationTest.queryChoice",
                 "MarkushQuerySelectionTest.terminalHeteroatom",
             }),
+            ("smilecov-001", {
+                "MatrixLocationTest.translatedColumns",
+                "VectorResidualTest.translatedCrossProducts",
+                "VectorResidualTest.integerResiduals",
+                "VectorResidualTest.translatedPearson",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

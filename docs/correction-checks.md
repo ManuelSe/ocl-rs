@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-257 additional methods exercise consequences of the same findings.
+260 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -260,6 +260,9 @@ basis. None of these sites authorizes a scientific exception.
 | FragmentDestinationTest.freshFragment | Copying a fragment into a new destination transfers its parent positions independently. |
 | FragmentDestinationTest.reusedFragment | A shorter fragment replaces all old parent positions on reuse. |
 | FragmentDestinationTest.unrelatedMapping | A source without a mapping clears the unrelated indices on a reused fragment. |
+| VectorResidualTest.translatedCrossProducts | Check cross products of two translated vectors measured at different binary scales. |
+| VectorResidualTest.integerResiduals | Account for the remaining residuals after the mean of a translated integer sample is represented in double precision. |
+| VectorResidualTest.translatedPearson | A shifted Pearson coefficient needs both the variance and covariance corrections. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -326,8 +329,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3174 JUnit methods, the following release check
-requires 1003 specific failures among 3173 portable methods. Four are
+For the test revision with 3180 JUnit methods, the following release check
+requires 1007 specific failures among 3179 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -459,6 +462,7 @@ For bondvector-002, 2 additional checks are required.
 For molecule3d-001, 2 additional checks are required.
 For molfile-006, 2 additional checks are required.
 For markush-003, 1 additional check is required.
+For smilecov-001, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -846,8 +850,8 @@ rejects the comparison.
     --outstanding uniquelist-001 --outstanding slidingwindow-001 \
     --outstanding verticalflow-001 --outstanding bondvector-002 \
     --outstanding frag3d-005 --outstanding structureselection-001 \
-    --outstanding molfile-006 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding molfile-006 --outstanding smilecov-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

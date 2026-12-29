@@ -1808,3 +1808,15 @@ alternative alongside a restricted one before enabling fragment mode.
 Count common seeds once across molecules and traversals. Check sets
 of allowed configurations independently from equality of encodings.
 Do not infer configuration loss from the number of distinct IDCodes.
+
+## 2026-12-29 · Sample locations and angular representations
+
+Keep estimated and supplied centres distinct. The residual correction
+applies to sample estimates. Pair it with the variance correction and
+verify Pearson coefficients on the original unscaled observations.
+Test actual Git merges and confirm the target overload by source
+comparison when adjacent methods have identical loops.
+
+Check docking moves against signed geometry and contact scores before
+classifying an angle as wrong. A representation outside the principal
+range can describe exactly the same physical configuration.

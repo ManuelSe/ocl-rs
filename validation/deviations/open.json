@@ -8458,5 +8458,15 @@
     "evidence": "docs/review-markush.md",
     "observed": "V3000 overwrites the list atom with zero. V2000 can drop previously read properties on singleton inclusion lists. A longer V3000 list can also be counted as a Markush attachment point.",
     "expected": "Oxygen-18 should remain oxygen-18 with the same charge and map. A nitrogen or oxygen list should remain distinct from an attachment point."
+  },
+  {
+    "id": "smilecov-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MatrixLocationTest.translatedColumns",
+    "control": "MatrixLocationTest.suppliedCenter",
+    "evidence": "docs/matrix-location.md",
+    "observed": "Translating two columns by 2^52 changes their covariance from about −1/6 to +1/2. The correlation changes sign.",
+    "expected": "Adding an exactly represented constant without rounding any input differences preserves sample covariance and correlation."
   }
 ]

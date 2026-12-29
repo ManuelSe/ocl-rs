@@ -22962,6 +22962,15 @@
     "com.actelion.research.calc.MatrixFunctions#equals(DD)Z",
     "com.actelion.research.calc.MatrixFunctions#isEqualCol(Lcom/actelion/research/calc/Matrix;ILcom/actelion/research/calc/Matrix;ID)Z"
   ],
+  "MatrixLocationTest.suppliedCenter": [
+    "smile.math.Math#cor([[D)[[D",
+    "smile.math.Math#cor([[D[D)[[D",
+    "smile.math.Math#cov([[D[D)[[D"
+  ],
+  "MatrixLocationTest.translatedColumns": [
+    "smile.math.Math#cor([[D)[[D",
+    "smile.math.Math#cov([[D)[[D"
+  ],
   "MatrixProductTest.dimensions": [
     "smile.math.matrix.JMatrix#<init>(II)V",
     "smile.math.matrix.JMatrix#<init>(IID)V",
@@ -46142,6 +46151,21 @@
     "com.actelion.research.chem.forcefield.mmff.Vector3#cosAngle(Lcom/actelion/research/chem/forcefield/mmff/Vector3;)D",
     "com.actelion.research.chem.forcefield.mmff.Vector3#negate()Lcom/actelion/research/chem/forcefield/mmff/Vector3;",
     "org.openmolecules.chem.conf.gen.ConformerGenerator#addHydrogenAtoms(Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
+  "VectorResidualTest.centeredPairs": [
+    "smile.math.Math#cor([D[D)D",
+    "smile.math.Math#cov([D[D)D",
+    "smile.math.Math#cov([I[I)D"
+  ],
+  "VectorResidualTest.integerResiduals": [
+    "smile.math.Math#cov([F[F)D",
+    "smile.math.Math#cov([I[I)D"
+  ],
+  "VectorResidualTest.translatedCrossProducts": [
+    "smile.math.Math#cov([D[D)D"
+  ],
+  "VectorResidualTest.translatedPearson": [
+    "smile.math.Math#cor([D[D)D"
   ],
   "VectorSimilarityAuditTest.countControl": [
     "com.actelion.research.calc.VectorSimilarity#getCosine([I[I)D",

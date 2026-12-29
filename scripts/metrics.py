@@ -1406,8 +1406,9 @@ def check_tests(cases):
             "frag3d-005",
             "structureselection-001",
             "molfile-006",
+            "smilecov-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 844,
+        and len(deviations) == len(gate["unresolved"]) == 845,
         "review discrepancy registry",
     )
     for d in deviations:

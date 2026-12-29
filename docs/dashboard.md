@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 844 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 845 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Translated data](matrix-location.md) | 12,096 matrix cases and [15,625 ordinary pairs](vector-scale-review.md) | Product overflow and very small rounding residuals |
+| [Flexible ligand moves](flexible-moves.md) | 32,768 blocks and 14 simultaneous comparisons | First moves and specific contact geometry |
+| [2D RXN transfer](rdkit-rxn.md) | 224 reactions and 128 negative controls on 11 paths | Absolute stereo and ordinary hydrogen |
 | [Markush queries](review-markush.md) | 36 definitions, 1,512 paired searches | Query policy and single-element lists |
 | [Substituent swaps](swap-sequences.md) | 732 applied products, 168 scoring snapshots | 24 snapshots with different stereo |
 | [Flexophore copies](flexophore-copy-review.md) | 16 subsets, 24 point selections, 18 reuses | Destination overload usage |
@@ -435,11 +438,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1101 differences across
-844 focused regressions and 257 related methods. All 783 distinct paired
+time with proposed expectations. The pin produced 1105 differences across
+845 focused regressions and 260 related methods. All 784 distinct paired
 controls passed.
 
-The 3174 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3180 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -880,7 +883,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1532 / 1632 | 877 / 1002 |
+| Math | 1535 / 1632 | 880 / 1002 |
 | SparseArray | 38 / 38 | 18 / 18 |
 | RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |

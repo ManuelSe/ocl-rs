@@ -844,3 +844,19 @@ The Smile variance and correlation proposals are temporarily blocked
 pending checks on translated data. A short patch can target a different
 overload when applied out of order. The Git merges used here gave the
 intended files.
+
+## December 29 arithmetic range and covariance
+
+The S2-A smilecov-group-001 combines ten changes. A variance-only
+correction can leave a self-correlation of three. Correcting the
+arithmetic together preserved the 15,625 ordinary pairs. Rescaling
+is a separate decision. Applying it before the comparison can hide
+a defect. Keep the controls in the original units.
+
+The 475 heads with the additional covariance change gave 573 overlapping
+pairs. Pooling reduced this to 472 heads and 543 overlapping pairs, with
+the same integrated source tree
+`668a0d9753480b9a718566d9572a338e07a487b0` in four orders. The 396
+pending proposals cover 664 findings. The app loaded all 396 diffs
+and rejected 29 negative controls. Keep the older variance and
+correlation revisions blocked.
