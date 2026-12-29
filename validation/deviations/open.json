@@ -6968,5 +6968,15 @@
     "evidence": "docs/smarts-hydrogen.md",
     "observed": "Dimethyl ether is matched by `[#8][H]` in guess mode even though its oxygen has no attached hydrogen.",
     "expected": "The match should be rejected, as it is when SMARTS mode is selected explicitly. Methanol and water should still be matched."
+  },
+  {
+    "id": "molfile-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MolfileStreamTest.fileLifetime",
+    "control": "MolfileStreamTest.borrowedReadersAndCompactFiles",
+    "evidence": "docs/molfile-streams.md",
+    "observed": "Four molfile descriptors remain open after two valid reads and two rejected headers.",
+    "expected": "Files opened by the parser should be closed before return. Borrowed readers should remain usable."
   }
 ]

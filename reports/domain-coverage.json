@@ -586,29 +586,29 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        330,
+        333,
         586
       ],
       "LINE": [
-        560,
+        569,
         793
       ],
       "METHOD": [
-        46,
+        51,
         55
       ]
     },
     "com.actelion.research.chem.MolfileV3Creator": {
       "BRANCH": [
-        166,
+        167,
         259
       ],
       "LINE": [
-        228,
+        232,
         315
       ],
       "METHOD": [
-        10,
+        12,
         14
       ]
     },

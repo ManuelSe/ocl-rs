@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [695 characterizations](../validation/deviations/open.json) remain
+All [696 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 359 awaiting review. Of the latter, 109 grouped
-drafts and 250 singles cover 513 findings. Every pending severity and
+87 merged, 76 open, 359 awaiting review. Of the latter, 110 grouped
+drafts and 249 singles cover 514 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -796,6 +796,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | structurecalc-010 | A C≡N bond is reported with order zero after the two atoms are copied. Wedge bonds are also reduced to plain single bonds. The stored bond type and the direction from the first endpoint to the second should be retained. | [Controls](component-extraction.md) · [PR 292](https://github.com/Actelion/openchemlib/pull/292) open |
 | phesamath-006 | Stretching a C–O bond in dimethyl ether leaves the oxygen direction unchanged, yet an axial derivative of −1/3 is returned for the first carbon. The axial derivative is zero. Turning one of the two bonds turns the bisector by half as much. This gives a transverse derivative of 1/(6√2) in the example. | [Controls](acceptor-sum-gradients.md) · local review |
 | smiles-011 | Dimethyl ether is matched by `[#8][H]` in guess mode even though its oxygen has no attached hydrogen. The match should be rejected, as it is when SMARTS mode is selected explicitly. Methanol and water should still be matched. | [Controls](smarts-hydrogen.md) · local review |
+| molfile-005 | Four molfile descriptors remain open after two valid reads and two rejected headers. Files opened by the parser should be closed before return. Borrowed readers should remain usable. | [Controls](molfile-streams.md) · local review |
 
 ## Documentation only
 

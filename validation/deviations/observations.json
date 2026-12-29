@@ -525,6 +525,7 @@
   "Molecule3dTransferTest.appendAndCompress": "org.opentest4j.AssertionFailedError verifyAtom:30",
   "MoleculeGeometryTest.largeDifference": "org.opentest4j.AssertionFailedError largeDifference:138",
   "MolfileParityTest.tiedLigands": "java.lang.ArrayIndexOutOfBoundsException tiedLigands:81",
+  "MolfileStreamTest.fileLifetime": "org.opentest4j.AssertionFailedError fileLifetime:85",
   "MonteCarloPoseTest.singleSiteRotation": "org.opentest4j.AssertionFailedError singleSiteRotation:65",
   "MutatorStereoTest.alkeneConfiguration": "java.lang.Exception alkeneConfiguration:77",
   "MutatorStereoTest.lostCenters": "java.lang.Exception checkLostCenters:32",

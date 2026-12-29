@@ -290,6 +290,7 @@
       "Molecule3dTransferTest",
       "MoleculeGeometryTest",
       "MolfileParityTest",
+      "MolfileStreamTest",
       "MonteCarloPoseTest",
       "MutatorStereoTest",
       "MutatorTest",

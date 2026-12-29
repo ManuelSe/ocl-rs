@@ -698,7 +698,8 @@
     "structurecalc-009",
     "structurecalc-010",
     "phesamath-006",
-    "smiles-011"
+    "smiles-011",
+    "molfile-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

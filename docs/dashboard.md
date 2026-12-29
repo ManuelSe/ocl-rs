@@ -1,9 +1,10 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 695 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 696 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Molfile streams](molfile-streams.md) | 17 more explicit targets, both file formats and three scale factors | Descriptor check requires procfs |
 | [Multiple unknown sites](stereo-chains.md#partially-assigned-chains) | 538,083 inputs, 269,451 classes, 4 controls | Equivalent arms and cycles |
 | [Unassigned middle site](odd-chains.md#omitted-middle-configuration) | 431,901 rows, 215,562 classes and 20 controls | Multiple unknown sites |
 | [Carbonyl derivatives](acceptor-gradient.md) | 3,456 numerical comparisons and four combinations of fixes | No current optimizer caller identified |
@@ -12,7 +13,7 @@
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
 | [Draft confidence](review-calibration.md#confidence-audit-after-pr-299) | 585 findings reviewed, 46 priority examples replayed | One S3-A approval held for PR 280 |
-| [Grouped review](review-groups.md) | 435 revisions after pooling, 730 overlapping pairs checked | Recheck after upstream edits |
+| [Grouped review](review-groups.md) | 435 revisions after pooling, 734 overlapping pairs checked | Recheck after upstream edits |
 | [SMARTS hydrogen](smarts-hydrogen.md) | Minimum counts 1–3, list recognition, both traversal orders | Four H cannot be represented with the existing mask |
 | [Continuous torsions](return-depth.md#continuous-angles) | 883,456 returned frames checked against archived sectors | 14,568 pairs differ within their sectors |
 | [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |
@@ -299,11 +300,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 854 differences across
-695 focused regressions and 159 related methods. All 635 distinct paired
+time with proposed expectations. The pin produced 855 differences across
+696 focused regressions and 159 related methods. All 636 distinct paired
 controls passed.
 
-The 2375 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2378 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -325,7 +326,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 391 groups with at least one measured entry. In 137 groups every public
+The [component analysis](scope.md#dependency-group-review) found 391 groups with at least one measured entry. In 140 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -343,16 +344,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5345 of 13,582 public
-declarations, leaving 8,237 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5362 of 13,582 public
+declarations, leaving 8,220 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 337
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,206 were entered](../reports/reach.json)
-(60.4%), 5345 were explicitly called (52.1%) and 5241 were both entered and explicitly called. 104 targets without a measured entry
+Of 10,268 public methods and constructors, [6,213 were entered](../reports/reach.json)
+(60.5%), 5362 were explicitly called (52.2%) and 5258 were both entered and explicitly called. 104 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -400,8 +401,8 @@ is made from internal execution.
 | MoleculeNeutralizer | 130 / 208 | 114 / 196 |
 | MoleculeStandardizer | 126 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 185 / 291 |
-| MolfileParser | 560 / 793 | 330 / 586 |
-| MolfileV3Creator | 228 / 315 | 166 / 259 |
+| MolfileParser | 569 / 793 | 333 / 586 |
+| MolfileV3Creator | 232 / 315 | 167 / 259 |
 | Mutation | 54 / 54 | 18 / 19 |
 | Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |

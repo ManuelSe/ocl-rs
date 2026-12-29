@@ -233,3 +233,21 @@ upstream compatibility, every subset or independent scientific review.
 | treewalk-group-001 | treewalk-001, treewalk-002 | Reset tree walker state and honor occupied atoms during repeated searches |
 | vizhelper-group-001 | vizhelper-001, vizhelper-002, vizhelper-003 | Keep flexophore points aligned during centering and merging |
 | volumegaussian-group-001 | volumegaussian-001, volumegaussian-002, volumegaussian-003 | Preserve volume centers and shifts when coordinates change |
+
+## File ownership
+
+The [molfile](molfile-streams.md) and [reaction](reaction-isotope-files.md)
+file overloads share a single proposal, molfile-group-005. This adds
+molfile-005 while superseding the unsubmitted rxn-003. Both original
+reproductions and four focused runs passed on the pooled code. In the
+435-head integration all 734 overlapping pairs were clean and both orders
+gave tree `7c5fd17cd9904ec9a64a05e77c1e398929a2f148`. Its JAR matched
+all 2,377 portable outcomes.
+
+The local publication service checks the upstream parent and overlapping
+pending and open revisions again before pushing an approved branch.
+Changed or untracked heads from this account touching the same files
+require review. Each overlapping pair is tested in both orders against
+current upstream. A simulated conflict, a changed head and an untracked
+overlapping head were all blocked. The 65-second minimum delay remains.
+This cannot exclude later upstream changes or behavioral interactions.
