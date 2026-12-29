@@ -2043,12 +2043,12 @@
     },
     "math": {
       "both": 1714,
-      "branch": 7642,
+      "branch": 7643,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1816,
       "explicit": 1794,
-      "line": 15594,
+      "line": 15595,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2065,12 +2065,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6440,
+      "branch": 6439,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13310,
+      "line": 13308,
       "lineTotal": 14651,
       "public": 1498
     },

@@ -1917,3 +1917,13 @@ on hold when a larger probe identifies newly unstable keys, even if
 the aggregate count improves. Count the external alkene and MMFF94
 benchmark panels separately from fast-suite coverage. Do not use the
 variable timing results as a performance target.
+
+## December 29 · Preserve normal dispatch and test known centres first
+
+Resolve stereocentre ties before allowing non-stereogenic wedges to
+influence ranking. Retain a full second pass because suppressing it
+lost legitimate stereoheterotopic distinctions. Require the new patch
+to pass the larger comparison separately and in the combined tree.
+Record observed receivers, exceptional calls and inferred bodies
+separately from direct method counters. No issue was closed by these
+checks.

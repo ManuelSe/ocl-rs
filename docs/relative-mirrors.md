@@ -65,3 +65,55 @@ RelativeGroupChains, ThreeRelativeGroups and ReviewMirrors. The master
 reference and accepted outputs remain unchanged. Broader fragment, ring,
 axial, mixed absolute and relative cases and migration of stored IDs need
 separate review. This is not independent scientific sign-off.
+
+## Eight-leaf challenge and revised ranking
+
+Independent review extended the tree by one level. The [additional
+probe](../validation/differential/EightLeafGroups.java) has 24 grouping
+choices and 27 terminal configurations. It includes a disconnected
+spectator, mixed AND and OR membership, singletons and one eight-member
+group. Each input is checked separately, so a newly unstable key cannot
+be hidden by an improvement elsewhere. The last 40 checks put a wedge
+on a disconnected fragment with methyl or deuterium arms and request
+stereoheterotopic symmetry ranks. The two arms must remain distinguishable.
+
+Compile with ReviewMirrors in the same invocation. The diagnostic command
+prints the key followed by counts of inversion differences, permutation
+differences, unstable round trips and label differences. Omitting
+`observe` requires zero failures and still rejects every build listed here.
+The inversion loop includes both groups together and each group alone.
+For a full mask this counts the same nonempty inversion twice.
+
+```sh
+classes=$(mktemp -d)
+javac -proc:none -cp "$JAR" -d "$classes" validation/differential/{ReviewMirrors,EightLeafGroups}.java
+java -ea -Xmx384m -cp "$classes:$JAR" EightLeafGroups observe
+```
+
+| Build | Inversions | Permutations | Unstable round trips | Labels |
+| --- | ---: | ---: | ---: | ---: |
+| Parent 4a80692d | 758 | 23 | 50 | 91 |
+| First four-part patch 8338529e | 2 | 0 | 45 | 0 |
+| Revised patch b91ead6a | 2 | 0 | 5 | 0 |
+| Revised patch plus canonical-006 | 2 | 0 | 0 | 0 |
+| Earlier combined tree aa9204f6 | 58 | 0 | 32 | 7 |
+| Intermediate combined tree c7951815 | 2 | 0 | 27 | 0 |
+| Revised combined tree d84ca23b | 2 | 0 | 0 | 0 |
+
+The intermediate combined tree had 14 newly unstable keys despite a
+lower total. For mask 53 and key 0, instability survived all four
+orientations, both coordinate options, parity, CIP and the two symmetry
+helpers. The wedge on an atom that is not a stereocentre can affect the
+ranking even though the wedge need not be retained in the IDCode.
+Discarding this information altogether lost valid symmetry distinctions
+on spectator molecules. The revised change first tries to break ties at
+known stereo centres, then allows the full pass. It repeated the four-leaf
+and earlier chain results. No individual failure count increased against
+the parent or, for the combined build, against aa9204f6.
+
+All five unstable keys in the isolated patch also failed on the parent.
+The tied-rank part of [PR 329](https://github.com/Actelion/openchemlib/pull/329)
+was applied separately to check that interaction. The outstanding inversion
+at mask 255 and key 105 is shared with the original. Its two counts
+represent one comparison. Retain this as an unresolved limitation. No
+reference or approval was changed to make the strict check pass.

@@ -6,12 +6,25 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 receiver evidence and stereo follow-up
+
+The [observed receiver report](receivers.md) adds per-test evidence for
+abstract declarations. Explicit and entered totals are unchanged.
+The [eight-leaf panel](relative-mirrors.md#eight-leaf-challenge-and-revised-ranking)
+found no new failures on the revised isolated and combined builds.
+Only canonical-group-010 revision b91ead6a is available for approval.
+Five isolated round-trip failures also occur on its parent and disappear
+with the tied-rank part of #329. Mask 255, key 105 retains an unresolved
+group inversion difference. The combined comparison timed out under
+concurrent workloads and passed alone within the same 120-second budget.
+The [eight-step docking plan](pose-paths.md) was committed before collection.
+
 ## December 29 relative mirrors, external records and benchmarks
 
 The [relative mirror panel](relative-mirrors.md) checks 3,072 drawings
 against 24 expected configurations. The revised canonical-group-010
-includes chirality-005. Approval stays blocked after a separate reviewer
-found new round-trip failures on larger trees. Of 366 drafts, nine are
+includes chirality-005. The first revision was held when independent review
+found new round-trip failures on larger trees. See the revision above. Of 366 drafts, nine are
 S3-A. The [integration review](review-groups.md#december-29-mirror-partners)
 records the exact tree and scope. No upstream approval was inferred.
 
@@ -1498,7 +1511,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8376 explicit public targets, 8,487 measured method or constructor entries,
   594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 817 inputs and the resource digest. Verify rejects 17 damaged
+  binds 821 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

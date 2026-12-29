@@ -4,7 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
-| [Relative mirrors](relative-mirrors.md) | 3,072 drawings with two coordinate options | Eight-leaf regressions, approval held |
+| [Test receivers](receivers.md) | 218 test roots and 290 directly observed declarations | Indirect calls and unmapped types |
+| [Successive docking moves](pose-paths.md) | Protocol committed before capture | Development study in progress |
+| [Relative mirrors](relative-mirrors.md) | 3,072 drawings with two coordinate options | Known inversion at mask 255 and key 105 |
 | [Alkene RXN](alkene-rxn.md) | 768 external records on 11 paths | Unknown, cyclic and mixed stereo |
 | [MMFF94 benchmark](mmff-benchmark.md) | 144 finite differences and two 30-JVM runs | Fork variability and wider chemistry |
 | [Release rehearsal](release-checks.md#field-level-rehearsal) | 39 tests, all 5,433 field changes rejected | Synthetic data only, external authentication pending |

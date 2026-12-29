@@ -1024,3 +1024,13 @@ the held draft. The [four-leaf panel](relative-mirrors.md) passed but
 a separate 648-case eight-leaf review identified 14 new round-trip
 failures against the previous combined tree. Total round-trip failures
 fell from 32 to 27. Keep this revision held.
+
+## December 29 revised stereo tie handling
+
+Revision b91ead6a supersedes 8338529e. The 442 heads and 474 overlapping
+pairs passed the four aggregate and four pair checks on 46b34fc3.
+The combined tree d84ca23b reproduced the portable outcomes. All 366
+diffs passed validation, 29 negative controls were rejected and the
+older proposal remains blocked. No approval was issued. See the
+[remaining differences](relative-mirrors.md#eight-leaf-challenge-and-revised-ranking)
+for the isolated and combined results.
