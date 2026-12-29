@@ -64,3 +64,7 @@ included 21 raw distance matrices on each build, covering both triangles and
 the diagonal, and four retained-hydrogen variants. All 52 tests in the joint
 graph, codec and matching panel passed on each build with the applicable
 expectations.
+
+The [matcher reuse matrix](flex-match-paths.md) checks every subset of
+six candidate revisions, including assignment equality, against the same
+controls. It also covers the 64-point boundary with raw histograms.
