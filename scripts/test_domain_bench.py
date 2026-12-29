@@ -16,6 +16,7 @@ class DomainChecks(unittest.TestCase):
             "rigidFit": bench.digest([[float(x) for x in row]
                                       for row in plan["rigidReferenceAngstrom"]]),
             "ffp512": keys,
+            "mmffWater": bench.digest(plan["waterExpected"]),
             "stereo": bench.digest([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]),
         }
         rows = [
@@ -26,7 +27,7 @@ class DomainChecks(unittest.TestCase):
                  oracleSha256=oracles[name], gc=[dict(name="collector", collections=0, ms=0)])
             for fork, name, n in bench.order(plan)
         ]
-        self.result = dict(plan=plan, runs=rows, wallNs=80 * 10**9,
+        self.result = dict(plan=plan, runs=rows, wallNs=100 * 10**9,
                            summary=bench.summarize(plan, rows), provenance=bench.provenance(),
                            environment=bench.environment())
 
@@ -39,8 +40,35 @@ class DomainChecks(unittest.TestCase):
         self.result["runs"][0]["gc"][0].update(ms=-1, collections=-1)
         self.assertEqual(self.result, self.evaluate(self.result))
 
+    def test_water_cartesian_derivatives(self):
+        for p in self.result["plan"]["waterAngstrom"]:
+            _, gradient = bench.water_energy_gradient(p)
+            for i, component in enumerate(gradient):
+                for h in (1e-5, 1e-6):
+                    hi, lo = p.copy(), p.copy()
+                    hi[i] += h
+                    lo[i] -= h
+                    difference = (bench.water_energy_gradient(hi)[0]
+                                  - bench.water_energy_gradient(lo)[0]) / (2 * h)
+                    self.assertAlmostEqual(component, difference, delta=1e-6)
+
+    def test_water_rigid_changes(self):
+        rows = self.result["plan"]["waterExpected"]
+        # Rotate (x,y,z) to (z,x,y) and translate. The derivatives rotate too.
+        self.assertEqual(rows[2], [rows[0][i] for i in (0, 3, 1, 2, 6, 4, 5, 9, 7, 8)])
+        self.assertEqual(rows[4], rows[3][:4] + rows[3][7:] + rows[3][4:7])
+        self.assertEqual(rows[7], [rows[6][0]] + [-x for x in rows[6][1:]])
+
+    def test_water_stale_expectation(self):
+        for index in (0, 1, 9):
+            changed = deepcopy(self.result["plan"])
+            changed["waterExpected"][0][index] += 1
+            with patch.object(bench, "read", return_value=changed):
+                with self.assertRaisesRegex(ValueError, "water oracle mismatch"):
+                    bench.workload()
+
     def test_forged_payloads(self):
-        for domain in ("ffp512", "carbonyl", "rigidFit", "stereo"):
+        for domain in ("ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater"):
             changed = deepcopy(self.result)
             for row in changed["runs"]:
                 if row["domain"] == domain:

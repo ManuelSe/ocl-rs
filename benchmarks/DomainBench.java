@@ -1,6 +1,7 @@
 import com.actelion.research.chem.*;
 import com.actelion.research.chem.alignment3d.KabschAlignment;
 import com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512;
+import com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94;
 import com.google.gson.Gson;
 import java.lang.management.ManagementFactory;
 import java.nio.charset.StandardCharsets;
@@ -13,6 +14,7 @@ import java.util.concurrent.*;
 public class DomainBench {
   record Example(String smiles, int carbonyl) {}
   record Plan(int warmupMs, int measureMs, int minBatches, Map<String,Integer> operationsPerWorkerBatch,
+              double[][] waterAngstrom, long[][] waterExpected,
               String[][] stereoPairs, Example[] molecules, double[][] rigidReferenceAngstrom) {}
   record Job(Runnable operation, String checksum) {}
 
@@ -118,7 +120,31 @@ public class DomainBench {
     }, digest(classes));
   }
 
+  static Job water(double[][] points, long[][] expected, int count) throws Exception {
+    check(points.length == 8 && expected.length == 8 && count % 8 == 0, "partial water panel");
+    var mol = new StereoMolecule();
+    int oxygen = mol.addAtom(8);
+    mol.addBond(oxygen, mol.addAtom(1), Molecule.cBondTypeSingle);
+    mol.addBond(oxygen, mol.addAtom(1), Molecule.cBondTypeSingle);
+    mol.ensureHelperArrays(Molecule.cHelperRings);
+    var field = new ForceFieldMMFF94(mol, ForceFieldMMFF94.MMFF94);
+    var gradient = new double[9];
+    return new Job(() -> {
+      for (int n = 0; n < count; n++) {
+        int j = n % points.length;
+        field.setState(points[j]);
+        check(Math.abs(field.getTotalEnergy() - expected[j][0] / 1e11) < 1e-10, "water energy");
+        Arrays.fill(gradient, 0);
+        field.addGradient(gradient);
+        // On these small slopes the optimizer stores 0.1 times the energy gradient.
+        for (int i = 0; i < gradient.length; i++)
+          check(Math.abs(gradient[i] * 10 - expected[j][i + 1] / 1e8) < 1e-6, "water gradient");
+      }
+    }, digest(expected));
+  }
+
   static Job job(Plan plan, String domain, int count) throws Exception {
+    if (domain.equals("mmffWater")) return water(plan.waterAngstrom, plan.waterExpected, count);
     if (domain.equals("stereo")) return stereo(plan.stereoPairs, count);
     if (domain.equals("rigidFit")) return alignment(plan.rigidReferenceAngstrom, count);
     var targets = Arrays.stream(plan.molecules).map(e -> parse(e.smiles)).toArray(StereoMolecule[]::new);
@@ -153,6 +179,7 @@ public class DomainBench {
       System.out.println(job(plan, "ffp512", 0).checksum);
       return;
     }
+    if (domain.equals("mmffWater")) ForceFieldMMFF94.initialize(ForceFieldMMFF94.MMFF94);
     int workers = Integer.parseInt(args[2]);
     int count = plan.operationsPerWorkerBatch.get(domain);
     var jobs = new ArrayList<Callable<Void>>();

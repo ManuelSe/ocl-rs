@@ -27,12 +27,52 @@ def digest(obj):
     return hashlib.sha256(dump(obj).encode()).hexdigest()
 
 
+def water_energy_gradient(p):
+    """Independent MMFF94 water model in kcal/mol. See docs/mmff-inputs.md."""
+    a, b = ([p[k + i] - p[i] for i in range(3)] for k in (3, 6))
+    r, s = math.hypot(*a), math.hypot(*b)
+    angle = math.acos(sum(x * y for x, y in zip(a, b)) / (r * s))
+    u = angle - math.radians(103.978)
+    stretch = sum(7.880 * (x * x / 2 - x**3 + 7*x**4 / 6) for x in (r - .969, s - .969))
+    bend = .658 * u * u / 2 * (1 - .006981317 * math.degrees(u))
+    energy = 143.9325 * (stretch + bend + .210 * u * (r + s - 1.938))
+    angular = (.658 * u * (1 - 1.5 * .006981317 * math.degrees(u))
+               + .210 * (r + s - 1.938))
+
+    def partial(length, v, w):
+        x = length - .969
+        radial = 7.880 * (x - 3*x * x + 14 * x**3 / 3) + .210 * u
+        return [143.9325 * (radial * i + angular * (math.cos(angle) * i - j)
+                            / (length * math.sin(angle))) for i, j in zip(v, w)]
+
+    e1, e2 = [x / r for x in a], [x / s for x in b]
+    h1, h2 = partial(r, e1, e2), partial(s, e2, e1)
+    return energy, [-i - j for i, j in zip(h1, h2)] + h1 + h2
+
+
+def water_oracle(points):
+    """Energy and nine unscaled Cartesian derivatives from the chain rule."""
+    require(isinstance(points, list) and len(points) == 8, "water panel")
+    results = []
+    for p in points:
+        require(isinstance(p, list) and len(p) == 9 and all(
+            type(x) in (float, int) and math.isfinite(x) for x in p), "water input")
+        energy, gradient = water_energy_gradient(p)
+        # The optimizer scales by 0.1 throughout this panel.
+        require(max(map(abs, gradient)) < 95, "outside small-gradient branch")
+        results.append([round(energy * 1e11), *(round(g * 1e8) for g in gradient)])
+    require(len({tuple(p) for p in points}) == 8, "duplicate water geometry")
+    return results
+
+
 def workload():
     plan = read(PLAN)
-    require(plan["protocol"] == "domain-bench-v3" and plan["pin"] == lock["sha"], "plan pin")
+    require(plan["protocol"] == "domain-bench-v4" and plan["pin"] == lock["sha"], "plan pin")
     require(plan["workers"] == [1, 2] and plan["forks"] >= 3, "fork/worker plan")
     ops = plan["operationsPerWorkerBatch"]
-    require(set(ops) == {"ffp512", "carbonyl", "rigidFit", "stereo"}, "missing domain")
+    require(set(ops) == {"ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater"}, "missing domain")
+    require(dump(plan["waterExpected"]) == dump(water_oracle(plan["waterAngstrom"])),
+            "water oracle mismatch")
     pairs = plan["stereoPairs"]
     require(len(pairs) == 8 and all(isinstance(p, list) and len(p) == 2 for p in pairs)
             and len({s for p in pairs for s in p}) == 16, "stereo pairs")
@@ -135,6 +175,7 @@ def check_oracles(plan, rows, keys):
         "carbonyl": digest([m["carbonyl"] for m in plan["molecules"]]),
         "rigidFit": digest([[float(x) for x in v] for v in plan["rigidReferenceAngstrom"]]),
         "ffp512": keys,
+        "mmffWater": digest(plan["waterExpected"]),
         "stereo": digest([i // 2 for i in range(16)]),
     }
     for row in rows:
@@ -148,7 +189,7 @@ def summarize(plan, rows):
     for (fork, domain, w), row in zip(order(plan), rows, strict=True):
         fields = set("fork domain workers operationsPerBatch warmupNs measuredNs peakRssKiB "
                      "preflightNs processNs oracleSha256".split())
-        domain_plan = plan["protocol"] == "domain-bench-v3"
+        domain_plan = plan["protocol"] == "domain-bench-v4"
         fields.add("gc" if domain_plan else "uptimeMs")
         require(isinstance(row, dict) and set(row) == fields, "run fields")
         for field in ("fork", "workers", "operationsPerBatch", "peakRssKiB", "preflightNs", "processNs"):
