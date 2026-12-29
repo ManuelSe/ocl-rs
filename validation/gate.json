@@ -849,7 +849,8 @@
     "structureselection-001",
     "molfile-006",
     "smilecov-001",
-    "hidden-006"
+    "hidden-006",
+    "smiles-013"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -620,6 +620,10 @@ class CandidateComparison(unittest.TestCase):
                 "VisibilityDestinationTest.replace",
                 "VisibilityDestinationTest.transfer",
             }),
+            ("smiles-013", {
+                "RecursiveHydrogenTest.ringAmine",
+                "RecursiveHydrogenTest.nestedCounts",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

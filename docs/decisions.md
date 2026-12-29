@@ -1833,3 +1833,19 @@ A parser that starts reading a previously skipped line can expose
 a new failure even on a previously accepted record. Distinguish
 an omitted column from an explicit unknown value. Preserve uncertainty
 when a numeric replacement does not follow from the format.
+
+## 2026-12-29 · Count rows and structures separately
+
+Count distinct matching IDs against a row limit. Preserve each entry in
+structure-level collection. The selection contract is a review choice
+for directly constructed trees, so this supplement lowers the group
+to confidence C. No extra defect was counted for the interaction.
+
+Hold SMARTS automatic detection even when all representable neutral
+examples pass. Keep the MOL2 sign and width fixes together and include
+the multi-record selection changes so the round trip can be checked.
+
+Keep the mirrored torsion frequency screen separate from compatibility
+tests. The official model has distinct rows for the two configurations.
+Removal of an explicit inverse is a diagnostic on a temporary copy only.
+No empirical data, tolerance or acceptance status was changed.

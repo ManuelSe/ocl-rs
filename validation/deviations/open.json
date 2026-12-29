@@ -8478,5 +8478,15 @@
     "evidence": "docs/visibility-destination.md",
     "observed": "A copied five-point view reports five visible points but throws on index four when the original destination held two points.",
     "expected": "All visible positions must point at the corresponding copied nodes, even when the destination changes size."
+  },
+  {
+    "id": "smiles-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RecursiveHydrogenTest.ringAmine",
+    "control": "RecursiveHydrogenTest.ordinaryAndLimits",
+    "evidence": "docs/smarts-recursive-modes.md",
+    "observed": "Automatic parsing of [$([NH]1CC1)] allows N-methylaziridine as well as aziridine.",
+    "expected": "The query requires an N–H bond. The methylated nitrogen must not match."
   }
 ]

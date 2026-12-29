@@ -5366,3 +5366,14 @@
 
    private static MolDistHistViz plain(int n) {
      var v = new MolDistHistViz(n);
+--- a/RecursiveHydrogenTest.java
++++ b/RecursiveHydrogenTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RecursiveHydrogenTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(int mode, String text) throws Exception {
+     var p = new SmilesParser(mode);

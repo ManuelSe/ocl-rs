@@ -883,3 +883,25 @@ overlapping pairs respectively. Both sets produced
 The app checked 391 diffs and rejected 29 negative controls.
 Both older SMARTS drafts are held during review of recursive
 hydrogen restrictions.
+
+## December 29 search and coordinate fields
+
+| Draft | Grade | Review boundary |
+| --- | --- | --- |
+| smiles-group-013 | S2-B | Five changes, held for exact hydrogen counts in disconnected queries |
+| mol2-group-002 | S2-B | Six changes across reading, writing and selecting records |
+| bitsettree-group-003 | S2-C | Five changes with the distinct row supplement. Serialization remains independent |
+
+The first two pools retained tree
+`e13b0b8cb21a77c45b700d1c983e0c806df836f9` across 468 then
+464 heads, with 546 then 532 overlapping pairs. The search supplement
+changed the combined source. Its 463 heads and 530 overlapping pairs
+agreed across all four orders on
+`84514cffedd3d7fd18186a04fd2ff7d9a40c9d22`. The 76 open PR heads
+were unchanged. All 16 original examples passed their paired checks.
+The distinct-row and wide-coordinate examples were run separately.
+
+The app checked 387 diffs and rejected 29 negative controls. Only
+the tested row and coordinate groups can bypass their earlier holds.
+The SMARTS, reaction search and molfile-003 holds remain in force.
+Clean merges give no guarantee for untested inputs.

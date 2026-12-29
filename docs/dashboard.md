@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 846 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 847 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Repeated fingerprint rows](fingerprint-tree.md) | 73,728 comparisons and serialized replay | Direct callers with repeated IDs |
+| [MOL2 ranges](mol2-coordinate-sweep.md) | 1,458 coordinate cases, 12 selections | Format extensions |
+| [Nested SMARTS](smarts-recursive-modes.md) | 37 query pairs × 31 targets | Three versus four hydrogens |
+| [Mirror sampling](handed-results.md) | 98,304 poses, 18 of 48 comparisons failed | Different empirical support |
 | [Hidden destinations](visibility-destination.md) | 15,996 copies, growth and shrinkage | Caller expectations for old masks |
 | [Oxygen assignments](interaction-sites.md) | 1,920 sites, 672 representation pairs and 160 contacts | Carbonate order, isotope convention |
 | [Entry metadata](entry-metadata-review.md) | 32 subsets, two locales | Explicit unknown occupancy and B values |
@@ -441,11 +445,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1108 differences across
-846 focused regressions and 262 related methods. All 785 distinct paired
+time with proposed expectations. The pin produced 1110 differences across
+847 focused regressions and 263 related methods. All 786 distinct paired
 controls passed.
 
-The 3184 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3187 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -561,7 +565,7 @@ is made from internal execution.
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
 | SmilesAtomParser | 298 / 468 | 255 / 517 |
-| SmilesParser | 649 / 820 | 635 / 814 |
+| SmilesParser | 650 / 820 | 638 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 197 / 230 |

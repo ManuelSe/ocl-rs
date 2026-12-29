@@ -474,6 +474,7 @@
       "ReactorTest",
       "ReceptorGridTest",
       "RecursiveGroupTest",
+      "RecursiveHydrogenTest",
       "RegressionSettingsTest",
       "RegressionValidationTest",
       "RfContactTieTest",

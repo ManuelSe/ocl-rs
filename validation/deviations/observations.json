@@ -853,6 +853,8 @@
   "ReactorTest.shiftedRacemate": "org.opentest4j.AssertionFailedError shiftedRacemate:169",
   "ReceptorGridTest.remoteAtom": "org.opentest4j.AssertionFailedError remoteAtom:88",
   "RecursiveGroupTest.groupAttachment": "org.opentest4j.MultipleFailuresError groupAttachment:109",
+  "RecursiveHydrogenTest.nestedCounts": "org.opentest4j.AssertionFailedError hit:22",
+  "RecursiveHydrogenTest.ringAmine": "org.opentest4j.AssertionFailedError hit:22",
   "RegressionSettingsTest.persistence": "org.opentest4j.MultipleFailuresError persistence:311",
   "RegressionValidationTest.validation": "org.opentest4j.MultipleFailuresError validation:40",
   "RfContactTieTest.sameDistance": "org.opentest4j.AssertionFailedError sameDistance:36",

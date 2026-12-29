@@ -1,10 +1,28 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [846 pinned findings](upstream-review.md),
+the domain matrix. Review the [847 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 29 row limits, coordinate fields and mirror sampling
+
+[Fingerprint rows](fingerprint-tree.md) and [MOL2 round trips](mol2-coordinate-sweep.md)
+were checked on the isolated groups and the combined tree. Only the
+tested revisions were released for review. The [recursive SMARTS
+change](smarts-recursive-modes.md) remains blocked. An ammonium salt
+still satisfies an exact three-hydrogen query in the disconnected case.
+
+The [mirror screen](handed-results.md) failed 18 of 48 comparisons.
+Retain the failure for scientific review. All stereocentres were correct.
+The two configurations have separate empirical records.
+
+Hosted [2506242](https://github.com/ManuelSe/ocl-rs/actions/runs/52547189270)
+and [154e328](https://github.com/ManuelSe/ocl-rs/actions/runs/52550077125)
+replayed 3,174 and 3,180 cases with matching reach and mutation summaries.
+Coverage varied on RandomForest line 576 in both runs and on
+SimilarityMulticore lines 309 and 310 in the second run.
 
 ## December 29 destination reuse and metadata
 
@@ -536,9 +554,9 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,184 passed, zero skipped |
-| Proposed corrections on the pin | 1,108 expected differences across 846 findings, 785 distinct paired controls passed |
-| Combined local proposals | 3,183 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,187 passed, zero skipped |
+| Proposed corrections on the pin | 1,110 expected differences across 847 findings, 786 distinct paired controls passed |
+| Combined local proposals | 3,186 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 135 detected at their required assertions |
 | Public methods and constructors | 8,481 of 10,268 entered, 8,033 both explicitly called and entered |
 | Dependency groups | 569 of 748 entered, 318 with complete callable overlap, zero signed off |
@@ -1262,7 +1280,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3184 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3187 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1281,7 +1299,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 846 discrepancies remain pending disposition on the unchanged pin.
+  All 847 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1369,7 +1387,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8370 explicit public targets, 8,481 measured method or constructor entries,
   592 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 770 inputs and the resource digest. Verify rejects 17 damaged
+  binds 779 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
