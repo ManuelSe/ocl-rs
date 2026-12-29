@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [853 characterizations](../validation/deviations/open.json) remain
+All [856 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,9 +10,10 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 371 awaiting review. Of the latter, 159 grouped
-drafts and 212 singles cover 671 entries. The reaction-016 retry
-case is covered within the classifier proposal as an additional check.
+87 merged, 76 open, 367 awaiting review. Of the latter, 157 grouped
+drafts and 210 singles cover 673 entries. The reaction-016 retry
+and editorstate-002 immediate undo cases are additional checks within
+the classifier and editor proposals respectively.
 Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
@@ -961,6 +962,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | canonical-008 | Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle. Group labels carry no chemical information. Both assignments must give one stable IDCode. | [Controls](or-group-ranking.md) · local review |
 | canonical-009 | Swapping two AND group numbers changes eight of sixteen IDCodes on a symmetric four-centre chain. Equivalent group names must preserve the ID. Three relative classes should remain. | [Controls](equal-group-ranks.md) · local review |
 | canonical-010 | Reversing both members of a middle AND pair produces a different IDCode. Reversing the entire group preserves its relative configuration and must preserve the key. | [Controls](relative-parity-order.md) · local review |
+| hidden-007 | An oxygen acceptor in hard mode loses its acceptor flag after the nitrogen is hidden and the visible descriptor is copied. The retained point must still represent the oxygen acceptor under the original mode. | [Controls](visible-mode.md) · local review |
+| vizhelper-004 | After an oxygen and nitrogen swap, the mandatory flag follows the old slot and marks nitrogen. The mandatory label belongs to oxygen, regardless of the current slot. | [Controls](visible-mode.md) · local review |
+| editorstate-002 | Clearing before first paint leaves two reaction participants with zero combined atoms. Undo then reports one reactant and no product. A clear must remove all participants, and undo must restore one reactant and one product. | [Controls](review-editor.md) · local review |
 
 ## Documentation only
 

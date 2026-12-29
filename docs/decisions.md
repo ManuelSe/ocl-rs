@@ -1891,3 +1891,12 @@ Retain the original ID transition as a compatibility risk.
 For the mirror comparison, vary a single model entry in an isolated
 process. Require every unaffected pose to match the original bytes.
 Keep results from altered model inputs separate from gate evidence.
+
+## December 29 · Review delayed layout and point identity across operations
+
+Check editor state before and after the first paint. Include the immediate
+undo correction in the layout draft because the earlier combination loses
+reaction sides. Pair MMFF water preparation with report numbering to test
+the rows exposed by corrected preparation. Keep docking derivatives separate.
+Track asymmetric COD key availability as a model question. No reference
+inputs, tolerances or scientific defaults have been changed.

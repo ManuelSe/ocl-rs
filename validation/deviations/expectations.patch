@@ -5443,3 +5443,36 @@
 
    private static String code(int inversion, int level) {
      StringBuilder s = new StringBuilder("C");
+--- a/VisibleModeTest.java
++++ b/VisibleModeTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VisibleModeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // O=C-N. The hard labels are supplied explicitly, not predicted from coordinates.
+   private static MolDistHistVizHiddenPPPoints formamide(boolean hard) {
+--- a/VisibleWeightTest.java
++++ b/VisibleWeightTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VisibleWeightTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static List<MolDistHistViz> graphs() {
+     var m = new Molecule3D();
+--- a/EditorPendingTest.java
++++ b/EditorPendingTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class EditorPendingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Reaction reaction() {
+     SmilesParser p = new SmilesParser();

@@ -2032,18 +2032,18 @@
     },
     "interface": {
       "both": 629,
-      "branch": 2063,
+      "branch": 2074,
       "branchTotal": 7307,
       "declarations": 2392,
       "entered": 705,
       "explicit": 710,
-      "line": 5407,
+      "line": 5411,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
       "both": 1714,
-      "branch": 7643,
+      "branch": 7644,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1816,
@@ -2065,12 +2065,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6439,
+      "branch": 6440,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13308,
+      "line": 13310,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -2122,7 +2122,7 @@
   "inventory": "31e4ce644fbec3bf0d53a7a58df3811092d04d5cd6883c96cf5879773c077a5d",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "891c59475277bfce47d8d565de898b0c0c5d7939f26d909a7c0cfdb03841aa99",
+  "records": "0b918600c4e7ec5e0496f31fee3c04a7e6bc62d077336964e5c349605cc11493",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2150,5 +2150,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "9750f198b65e449a04b8799a4013a264239b92f95a29d8f5e2f4614df5a4b98e"
+  "tests": "6113137377c74b1399e6cd887763c0f31e14b99d96ffcbabb1e42de2958f98f6"
 }

@@ -1415,8 +1415,11 @@ def check_tests(cases):
             "canonical-008",
             "canonical-009",
             "canonical-010",
+            "hidden-007",
+            "vizhelper-004",
+            "editorstate-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 853,
+        and len(deviations) == len(gate["unresolved"]) == 856,
         "review discrepancy registry",
     )
     for d in deviations:

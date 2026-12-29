@@ -993,3 +993,20 @@ All four merge orders gave tree
 The 483 overlapping pairs passed all four checks. All 371 pending diffs
 were verified and 29 negative controls rejected. The publication guards
 retain their earlier holds including molfile-003 against PR 280.
+
+## December 29 layout and order
+
+| Draft | Grade | Interaction evidence |
+| --- | --- | --- |
+| editorstereo-group-001 | S3-B | [216 sequences](review-editor.md) including immediate clear and undo, 72 failures per assertion mode on the earlier combination and zero after correction |
+| force-group-007 | S2-D | [Water preparation and numbering](mmff-order-paths.md) agree across 1,728 cases. The separate docking change takes chlorine slopes from 7/18 to 18/18 and reports from 4/12 to 12/12 |
+| hidden-group-007 | S2-D | [Visible copies](visible-mode.md) retain the carbonyl acceptor even with the nitrogen omitted |
+| vizhelper-group-004 | S2-B | Mandatory labels follow the selected point through reordering |
+
+The four drafts replace related singles and earlier combinations. The
+lowest confidence of each group is retained. Across 367 drafts and 76
+open heads the four integration orders gave tree
+`aa9204f6254d5de9a7f396c6b9b818e3a6004ccd`. All 474 overlapping
+pairs also merged in the tested orders. All draft diffs passed validation,
+including rejection of 29 invalid controls. These checks apply to these
+revisions only. Existing approval restrictions still apply.

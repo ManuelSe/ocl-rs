@@ -1,10 +1,22 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [853 pinned findings](upstream-review.md),
+the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 29 edits before repaint and atom order
+
+[Editor undo](review-editor.md) before the first layout exposed a failure
+in the earlier combined change. Both assertion modes now pass all 216
+sequences. Review the [four revised drafts](review-groups.md#december-29-layout-and-order)
+together with the separate docking and descriptor controls. Of 367 pending
+drafts, ten are S3-A, including molfile-003 which remains held against #280.
+
+The [directional torsion census](torsion-pairs.md) found 227 inverse-only
+keys. Keep the original COD inputs and defaults pending scientific review.
+Different histogram sources alone do not establish an implementation fault.
 
 ## December 29 group ranking and mirror sampling
 
@@ -626,9 +638,9 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,206 passed, zero skipped |
-| Proposed corrections on the pin | 1,118 expected differences across 853 findings, 792 distinct paired controls passed |
-| Combined local proposals | 3,205 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,214 passed, zero skipped |
+| Proposed corrections on the pin | 1,122 expected differences across 856 findings, 795 distinct paired controls passed |
+| Combined local proposals | 3,213 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 137 detected at their required assertions |
 | Public methods and constructors | 8,487 of 10,268 entered, 8,039 both explicitly called and entered |
 | Dependency groups | 571 of 748 entered, 320 with complete callable overlap, zero signed off |
@@ -1352,7 +1364,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3206 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3214 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1371,7 +1383,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 853 discrepancies remain pending disposition on the unchanged pin.
+  All 856 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1459,7 +1471,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8376 explicit public targets, 8,487 measured method or constructor entries,
   594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 805 inputs and the resource digest. Verify rejects 17 damaged
+  binds 814 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

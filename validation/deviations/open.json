@@ -8548,5 +8548,35 @@
     "evidence": "docs/relative-parity-order.md",
     "observed": "Reversing both members of a middle AND pair produces a different IDCode.",
     "expected": "Reversing the entire group preserves its relative configuration and must preserve the key."
+  },
+  {
+    "id": "hidden-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VisibleModeTest.hardProjection",
+    "control": "VisibleModeTest.softProjection",
+    "evidence": "docs/visible-mode.md",
+    "observed": "An oxygen acceptor in hard mode loses its acceptor flag after the nitrogen is hidden and the visible descriptor is copied.",
+    "expected": "The retained point must still represent the oxygen acceptor under the original mode."
+  },
+  {
+    "id": "vizhelper-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VisibleWeightTest.swapped",
+    "control": "VisibleWeightTest.ordered",
+    "evidence": "docs/visible-mode.md",
+    "observed": "After an oxygen and nitrogen swap, the mandatory flag follows the old slot and marks nitrogen.",
+    "expected": "The mandatory label belongs to oxygen, regardless of the current slot."
+  },
+  {
+    "id": "editorstate-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EditorPendingTest.pendingClear",
+    "control": "EditorPendingTest.paintedClear",
+    "evidence": "docs/review-editor.md",
+    "observed": "Clearing before first paint leaves two reaction participants with zero combined atoms. Undo then reports one reactant and no product.",
+    "expected": "A clear must remove all participants, and undo must restore one reactant and one product."
   }
 ]

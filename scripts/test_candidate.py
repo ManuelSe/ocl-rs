@@ -629,6 +629,10 @@ class CandidateComparison(unittest.TestCase):
                 "ClassifierRemapTest.oldCapacity",
                 "ClassifierRemapTest.exhaustedCapacity",
             }),
+            ("editorstate-002", {
+                "EditorPendingTest.pendingClear",
+                "EditorPendingTest.pendingFragments",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

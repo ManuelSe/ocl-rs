@@ -674,6 +674,10 @@ def expected_outcomes(outstanding, revision=None):
             "ClassifierRemapTest.oldCapacity",
             "ClassifierRemapTest.exhaustedCapacity",
         })
+    if "editorstate-002" in outstanding:
+        failures.update({
+            "EditorPendingTest.pendingFragments",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
