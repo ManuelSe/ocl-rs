@@ -54,3 +54,9 @@ products. The reported final correlations are one on this exact fit.
 The parameter copy retains centering. String properties store the
 factor count only. A fresh reader keeps its own centering default.
 Configuration persistence policy remains a separate question.
+
+The [parameter persistence check](regression-settings.md) also covers
+this earlier string round trip. The original setting is false, while
+the reference reader returns true. The correction expectation for
+LatentScoreTest.settings requires false. The fresh-reader default
+without the added property stays true.

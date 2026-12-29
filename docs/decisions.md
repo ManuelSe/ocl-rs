@@ -1613,3 +1613,16 @@ assurance about a numerical result.
 Model a producer closing an empty queue directly after the first poll.
 Trap an unexpected repeat instead of making the routine test depend
 on a scheduler timeout. Keep the actual waiting thread trials separate.
+
+## 2026-12-29 · Parameter persistence and external inputs
+
+Keep a legacy record without a power setting distinct from one that
+specifies zero. A model trained on transformed data must make predictions
+in the same units through all public overloads. Pair the signed Box–Cox
+change with its PLS caller. Record the nonunique inverse for signed
+magnitudes at and below one. Retain the existing PLS settings test on
+the pin and invert its centering assertion only for the correction run.
+
+Use separate class loaders for resource path tests. Construct the tables
+in a temporary directory and select the path before initialization.
+A failed parse must not be mistaken for a successful cached read.

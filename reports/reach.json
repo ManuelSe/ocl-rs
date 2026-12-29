@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 430,
-      "entered": 456,
-      "explicit": 430,
+      "both": 437,
+      "entered": 463,
+      "explicit": 437,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -50,15 +50,15 @@
       "public": 58
     },
     "com.actelion.research.calc.regression": {
-      "both": 4,
-      "entered": 16,
-      "explicit": 4,
+      "both": 28,
+      "entered": 40,
+      "explicit": 32,
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 4,
+      "entered": 5,
+      "explicit": 4,
       "public": 14
     },
     "com.actelion.research.calc.regression.knn": {
@@ -68,15 +68,15 @@
       "public": 14
     },
     "com.actelion.research.calc.regression.linear.pls": {
-      "both": 47,
-      "entered": 50,
-      "explicit": 53,
+      "both": 48,
+      "entered": 52,
+      "explicit": 54,
       "public": 60
     },
     "com.actelion.research.calc.regression.linear.pls.boxcox": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 14,
+      "entered": 17,
+      "explicit": 14,
       "public": 18
     },
     "com.actelion.research.calc.regression.linear.simple": {
@@ -86,27 +86,27 @@
       "public": 19
     },
     "com.actelion.research.calc.regression.median": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 6,
+      "entered": 7,
+      "explicit": 6,
       "public": 8
     },
     "com.actelion.research.calc.regression.neuralnetwork": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 6,
+      "entered": 10,
+      "explicit": 6,
       "public": 19
     },
     "com.actelion.research.calc.regression.randomforest": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 11,
+      "entered": 12,
+      "explicit": 11,
       "public": 19
     },
     "com.actelion.research.calc.regression.svm": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 19,
+      "entered": 32,
+      "explicit": 19,
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
@@ -171,7 +171,7 @@
     },
     "com.actelion.research.chem.conf": {
       "both": 152,
-      "entered": 159,
+      "entered": 160,
       "explicit": 152,
       "public": 160
     },
@@ -470,9 +470,9 @@
       "public": 6
     },
     "com.actelion.research.gui": {
-      "both": 76,
-      "entered": 79,
-      "explicit": 76,
+      "both": 116,
+      "entered": 119,
+      "explicit": 116,
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
@@ -500,9 +500,9 @@
       "public": 132
     },
     "com.actelion.research.gui.editor": {
-      "both": 46,
-      "entered": 47,
-      "explicit": 46,
+      "both": 51,
+      "entered": 52,
+      "explicit": 51,
       "public": 157
     },
     "com.actelion.research.gui.fx": {
@@ -512,9 +512,9 @@
       "public": 100
     },
     "com.actelion.research.gui.generic": {
-      "both": 34,
-      "entered": 44,
-      "explicit": 34,
+      "both": 48,
+      "entered": 54,
+      "explicit": 50,
       "public": 148
     },
     "com.actelion.research.gui.hidpi": {
@@ -524,9 +524,9 @@
       "public": 66
     },
     "com.actelion.research.gui.swing": {
-      "both": 2,
-      "entered": 23,
-      "explicit": 2,
+      "both": 32,
+      "entered": 55,
+      "explicit": 32,
       "public": 108
     },
     "com.actelion.research.gui.table": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 484,
-      "entered": 518,
-      "explicit": 487,
+      "both": 497,
+      "entered": 531,
+      "explicit": 500,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -585,14 +585,14 @@
     },
     "com.actelion.research.util.datamodel": {
       "both": 285,
-      "entered": 299,
+      "entered": 301,
       "explicit": 289,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 17,
+      "entered": 17,
+      "explicit": 17,
       "public": 17
     },
     "com.actelion.research.util.graph.complete": {
@@ -602,9 +602,9 @@
       "public": 56
     },
     "com.actelion.research.util.hash": {
-      "both": 0,
-      "entered": 9,
-      "explicit": 0,
+      "both": 13,
+      "entered": 13,
+      "explicit": 13,
       "public": 13
     },
     "info.clearthought.layout": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7021,
-    "entered": 7543,
-    "explicit": 7265,
+    "both": 7245,
+    "entered": 7783,
+    "explicit": 7495,
     "public": 10268
   }
 }

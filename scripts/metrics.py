@@ -1349,8 +1349,17 @@ def check_tests(cases):
             "colorhelper-001",
             "highlightmix-001",
             "pipeline-001",
+            "boxcox-001",
+            "pls-002",
+            "regparams-001",
+            "hashsetint-001",
+            "matrixsparse-001",
+            "tablemodel-001",
+            "customatom-001",
+            "pruningbar-001",
+            "torsion-005",
         }
-        and len(deviations) == len(gate["unresolved"]) == 787,
+        and len(deviations) == len(gate["unresolved"]) == 796,
         "review discrepancy registry",
     )
     for d in deviations:

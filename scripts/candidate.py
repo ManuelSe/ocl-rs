@@ -535,6 +535,26 @@ def expected_outcomes(outstanding, revision=None):
             "PipeDeliveryTest.interrupted",
             "PipeDeliveryTest.lastItem",
         })
+    if "customatom-001" in outstanding:
+        failures.update({
+            "CustomAtomInputTest.invalidHydrogen",
+        })
+    if "pruningbar-001" in outstanding:
+        failures.update({
+            "PruningRangeTest.disabledAfterDrag",
+        })
+    if "tablemodel-001" in outstanding:
+        failures.update({
+            "SparseSupportTest.rename",
+        })
+    if "torsion-005" in outstanding:
+        failures.update({
+            "TorsionResourceTest.binsSurvive",
+        })
+    if "regparams-001" in outstanding:
+        failures.update({
+            "LatentScoreTest.settings",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

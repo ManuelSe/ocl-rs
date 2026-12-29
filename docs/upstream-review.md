@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [787 characterizations](../validation/deviations/open.json) remain
+All [796 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 375 awaiting review. Of the latter, 163 grouped
-drafts and 212 singles cover 606 findings. Every pending severity and
+87 merged, 76 open, 383 awaiting review. Of the latter, 164 grouped
+drafts and 219 singles cover 615 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -893,6 +893,15 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | colorhelper-001 | Brightness 0.5 leaves black unchanged. At factor 255/256, packed 0x40000000 becomes 0x41010100 and AWT throws. A neutral gray should reach the requested brightness and both brighter overloads should preserve alpha. | [Controls](color-helper.md) · local review |
 | highlightmix-001 | The white midpoint is #aaaaaa. The N label and its uniform disk are both #3050f8. A zero-sized highlight can erase another. White remains white. Identical effective disk colors should result in identical label contrast decisions. A zero radius should contribute nothing. | [Controls](color-helper.md) · local review |
 | pipeline-001 | When the producer closes an empty queue during get(), polling continues. A competing consumer or interrupted blocking poll can cause a null batch entry. A completed empty pipeline should return null and the batch methods should include only successful deliveries. | [Controls](pipe-delivery.md) · local review |
+| boxcox-001 | At λ=0 the inverse of ln(4) returns 1. At λ=−1 the forward transform of 4 returns ln(4). exp(ln(4)) is 4. The reciprocal transform 1−1/x at x=4 is 0.75. | [Controls](regression-settings.md) · local review |
+| pls-002 | At x=5 the integer and byte overloads return 10, while the double overload returns 36. The supplied exponent 0.5 is also overwritten by 0.6 during construction. For a one-factor fit of (x+1)² at λ=0.5 the transformed response is 2x. All prediction overloads should return 36 at x=5. | [Controls](regression-settings.md) · local review |
+| regparams-001 | Degree 1 is read back as −1, the automatic tuning flag. Tube width 0.5 becomes 0.1. File-based PLS settings lose centering and lambda, while the properties still report the original factor count. Retain the saved configuration in the typed fields and the properties used for the next export. | [Controls](regression-settings.md) · local review |
+| hashsetint-001 | The first add, remove or contains operation on a zero-capacity set throws an index exception. An empty set should accept the first value and return false for absent membership. | [Controls](sparse-support.md) · local review |
+| matrixsparse-001 | The last row and column are omitted if the final complete triple is followed directly by end of file. An input with one triple can give a 0 × 0 matrix. The same complete triples should give the same shape and values with or without a trailing line separator. | [Controls](sparse-support.md) · local review |
+| tablemodel-001 | The first data row has a trailing tab. On the second row, 1 and 23 are written as 123. A renamed column can still be found under its former name. Each row should have the same field boundaries as the header. Lookup by name should follow the current row and column labels. | [Controls](sparse-support.md) · local review |
+| customatom-001 | Carbon accepts −1 and carries it into the next atom settings. A rejected D substitution still changes the original label and sends a change event. Both inputs should be rejected without changing the molecule, editor defaults or listener state. | [Controls](swing-input.md) · local review |
+| pruningbar-001 | Dragging the lower thumb five pixels from 20–80 yields 25–85. A disabled release after a completed drag can notify again. Only the grabbed endpoint should move. A completed gesture should emit one final listener event. | [Controls](swing-input.md) · local review |
+| torsion-005 | After a rejected row, the first row stays visible. A retry still returns 30° and 150° from the failed read. No partial angles should be published. The repaired table contains 35° and 155°. | [Controls](torsion-resources.md) · local review |
 
 ## Documentation only
 

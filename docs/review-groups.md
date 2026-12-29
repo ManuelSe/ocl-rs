@@ -501,3 +501,36 @@ integrations were clean. The final aggregate matched the original
 tree `3959d16856391c581d7fb4793e3c5e9622da245f`.
 Desktop and mobile reviews covered 606 pending member ratings.
 The approval guard for molfile-003 continued to block both paths.
+
+## December 29 example replay
+
+With the new regression, sparse, input and torsion proposals on 46b34fc3,
+the first pass checked 460 heads and 595 overlapping pairs. Grouping
+boxcox-001 with pls-002 retained 595 pairs on 459 heads. Both group
+examples and four selected methods passed. Explicit zero and omitted
+lambda also passed through the full combination using both strings and
+files. All four pair orders and both complete merges agreed with the
+unpooled tree `7a31331116de05b84797265c6efbc95f36648a9b`.
+The app showed 615 individual ratings and retained the molfile-003 guard.
+
+For this snapshot, the 76 open and 383 pending bodies supplied 712
+example programs. Each was compiled as Java 8 against parent 4a80692d
+and run in fresh temporary directories, first with the proposal’s files
+compiled over the parent, then with the full combined JAR. A second
+program in the highlight example and both programs in flexophore-002
+were included. The slow MCS example reached the initial 40-second
+timeout on both sides. With a 110-second limit both runs finished and
+reported one result followed by zero.
+
+* 704 matched exactly on exit code, standard output and standard error.
+* Four differed in source line numbers in stack traces. The exception
+  types, messages and methods matched. These were fraggen-004,
+  arrayrows-001, enumeration-002 and rxn-006.
+* Three fragment examples differed in the reported megabytes of memory.
+  The rigidfragment-002 log differed in the temporary folder and duration.
+* The four nonzero exits on both sides were the intended invalid-state,
+  inconsistent-row, overflow and EOF exceptions. No timeout was counted
+  as agreement.
+
+This checks the published examples and the drafts as of that snapshot.
+It does not exclude interactions on other inputs or new upstream changes.

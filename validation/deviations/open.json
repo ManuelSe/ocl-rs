@@ -7888,5 +7888,95 @@
     "evidence": "docs/pipe-delivery.md",
     "observed": "When the producer closes an empty queue during get(), polling continues. A competing consumer or interrupted blocking poll can cause a null batch entry.",
     "expected": "A completed empty pipeline should return null and the batch methods should include only successful deliveries."
+  },
+  {
+    "id": "boxcox-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BoxCoxLawTest.logarithmAndReciprocal",
+    "control": "BoxCoxLawTest.powers",
+    "evidence": "docs/regression-settings.md",
+    "observed": "At λ=0 the inverse of ln(4) returns 1. At λ=−1 the forward transform of 4 returns ln(4).",
+    "expected": "exp(ln(4)) is 4. The reciprocal transform 1−1/x at x=4 is 0.75."
+  },
+  {
+    "id": "pls-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PowerRegressionTest.modelPaths",
+    "control": "PowerRegressionTest.restoredUnits",
+    "evidence": "docs/regression-settings.md",
+    "observed": "At x=5 the integer and byte overloads return 10, while the double overload returns 36. The supplied exponent 0.5 is also overwritten by 0.6 during construction.",
+    "expected": "For a one-factor fit of (x+1)² at λ=0.5 the transformed response is 2x. All prediction overloads should return 36 at x=5."
+  },
+  {
+    "id": "regparams-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RegressionSettingsTest.persistence",
+    "control": "RegressionSettingsTest.linearTube",
+    "evidence": "docs/regression-settings.md",
+    "observed": "Degree 1 is read back as −1, the automatic tuning flag. Tube width 0.5 becomes 0.1. File-based PLS settings lose centering and lambda, while the properties still report the original factor count.",
+    "expected": "Retain the saved configuration in the typed fields and the properties used for the next export."
+  },
+  {
+    "id": "hashsetint-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SparseSupportTest.emptySet",
+    "control": "SparseSupportTest.setOperations",
+    "evidence": "docs/sparse-support.md",
+    "observed": "The first add, remove or contains operation on a zero-capacity set throws an index exception.",
+    "expected": "An empty set should accept the first value and return false for absent membership."
+  },
+  {
+    "id": "matrixsparse-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SparseSupportTest.lastCoordinate",
+    "control": "SparseSupportTest.coordinateRecords",
+    "evidence": "docs/sparse-support.md",
+    "observed": "The last row and column are omitted if the final complete triple is followed directly by end of file. An input with one triple can give a 0 × 0 matrix.",
+    "expected": "The same complete triples should give the same shape and values with or without a trailing line separator."
+  },
+  {
+    "id": "tablemodel-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SparseSupportTest.tableOutput",
+    "control": "SparseSupportTest.namedTable",
+    "evidence": "docs/sparse-support.md",
+    "observed": "The first data row has a trailing tab. On the second row, 1 and 23 are written as 123. A renamed column can still be found under its former name.",
+    "expected": "Each row should have the same field boundaries as the header. Lookup by name should follow the current row and column labels."
+  },
+  {
+    "id": "customatom-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CustomAtomInputTest.negativeMass",
+    "control": "CustomAtomInputTest.isotopeAndLabel",
+    "evidence": "docs/swing-input.md",
+    "observed": "Carbon accepts −1 and carries it into the next atom settings. A rejected D substitution still changes the original label and sends a change event.",
+    "expected": "Both inputs should be rejected without changing the molecule, editor defaults or listener state."
+  },
+  {
+    "id": "pruningbar-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PruningRangeTest.thumbEdge",
+    "control": "PruningRangeTest.center",
+    "evidence": "docs/swing-input.md",
+    "observed": "Dragging the lower thumb five pixels from 20–80 yields 25–85. A disabled release after a completed drag can notify again.",
+    "expected": "Only the grabbed endpoint should move. A completed gesture should emit one final listener event."
+  },
+  {
+    "id": "torsion-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionResourceTest.brokenRow",
+    "control": "TorsionResourceTest.external",
+    "evidence": "docs/torsion-resources.md",
+    "observed": "After a rejected row, the first row stays visible. A retry still returns 30° and 150° from the failed read.",
+    "expected": "No partial angles should be published. The repaired table contains 35° and 155°."
   }
 ]

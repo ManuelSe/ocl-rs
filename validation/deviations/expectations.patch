@@ -4683,3 +4683,92 @@
 
    static class End extends Pipeline<Integer> {
      int polls;
+--- a/BoxCoxLawTest.java
++++ b/BoxCoxLawTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BoxCoxLawTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void powers() {
+--- a/PowerRegressionTest.java
++++ b/PowerRegressionTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PowerRegressionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static ModelXYIndex data(double power) {
+     var train = new ModelXYIndex();
+--- a/RegressionSettingsTest.java
++++ b/RegressionSettingsTest.java
+@@ -19,7 +19,7 @@
+ import smile.regression.NeuralNetwork.ActivationFunction;
+
+ class RegressionSettingsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private String previous;
+
+   @BeforeEach
+--- a/SparseSupportTest.java
++++ b/SparseSupportTest.java
+@@ -16,7 +16,7 @@
+
+ @Isolated
+ class SparseSupportTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path temp;
+
+   private static void compare(HashSetInt set, Set<Integer> model) {
+--- a/CustomAtomInputTest.java
++++ b/CustomAtomInputTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CustomAtomInputTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Stand in only for the window, canvas and event queue. The builder, controls,
+   // graph edit and editor event routing all use production code on the EDT.
+--- a/PruningRangeTest.java
++++ b/PruningRangeTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PruningRangeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void range(JPruningBar bar, double lo, double hi) {
+     assertEquals(lo, bar.getLowValue(), 0);
+--- a/TorsionResourceTest.java
++++ b/TorsionResourceTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class TorsionResourceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int A = TorsionDB.MODE_ANGLES, B = TorsionDB.MODE_BINS;
+   private static final String ID = "gGQHH@aJnZBACiAs_XIw^`>";
+   @TempDir Path dir;
+--- a/LatentScoreTest.java
++++ b/LatentScoreTest.java
+@@ -86,7 +86,7 @@
+     var decoded = new ParameterPLS();
+     decoded.read(p.write2String());
+     assertEquals(2,decoded.getFactors());
+-    // Only the factor count is written as a PLS property.
+-    assertTrue(decoded.isCenterData());
++    // The correction also persists the explicitly disabled centering option.
++    assertFalse(decoded.isCenterData());
+   }
+ }

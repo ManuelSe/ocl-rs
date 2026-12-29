@@ -490,6 +490,26 @@ class CandidateComparison(unittest.TestCase):
                 "PipeDeliveryTest.interrupted",
                 "PipeDeliveryTest.lastItem",
             }),
+            ("customatom-001", {
+                "CustomAtomInputTest.negativeMass",
+                "CustomAtomInputTest.invalidHydrogen",
+            }),
+            ("pruningbar-001", {
+                "PruningRangeTest.thumbEdge",
+                "PruningRangeTest.disabledAfterDrag",
+            }),
+            ("tablemodel-001", {
+                "SparseSupportTest.tableOutput",
+                "SparseSupportTest.rename",
+            }),
+            ("torsion-005", {
+                "TorsionResourceTest.brokenRow",
+                "TorsionResourceTest.binsSurvive",
+            }),
+            ("regparams-001", {
+                "RegressionSettingsTest.persistence",
+                "LatentScoreTest.settings",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

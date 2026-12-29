@@ -159,6 +159,12 @@
         "signatures": 1
       },
       {
+        "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
+        "dependencies": 135,
+        "dependenciesMissingOverlap": 118,
+        "signatures": 16
+      },
+      {
         "component": "com.actelion.research.util.datamodel.ModelXYCrossValidation",
         "dependencies": 31,
         "dependenciesMissingOverlap": 23,
@@ -183,6 +189,12 @@
         "signatures": 11
       },
       {
+        "component": "com.actelion.research.gui.generic.GenericActionEvent",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 1,
+        "signatures": 4
+      },
+      {
         "component": "com.actelion.research.chem.AtomComparator",
         "dependencies": 16,
         "dependenciesMissingOverlap": 7,
@@ -203,25 +215,25 @@
       {
         "component": "com.actelion.research.chem.DrawingObjectList",
         "dependencies": 43,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.reaction.Reaction",
         "dependencies": 44,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 40
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorConstants",
         "dependencies": 47,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 10
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerLongFFP512",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 8
       },
       {
@@ -251,7 +263,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerLongCFP",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 7
       },
       {
@@ -263,25 +275,25 @@
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerLongPFP512",
         "dependencies": 49,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerSkeletonSpheres",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 12
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerStandard2DFactory",
         "dependencies": 61,
-        "dependenciesMissingOverlap": 39,
+        "dependenciesMissingOverlap": 38,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.reaction.ReactionEncoder",
         "dependencies": 46,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 12
       },
       {
@@ -293,7 +305,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerFFP512",
         "dependencies": 49,
-        "dependenciesMissingOverlap": 36,
+        "dependenciesMissingOverlap": 35,
         "signatures": 8
       },
       {
@@ -305,13 +317,13 @@
       {
         "component": "com.actelion.research.chem.io.RXNFileCreator",
         "dependencies": 50,
-        "dependenciesMissingOverlap": 34,
+        "dependenciesMissingOverlap": 33,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.AtomTypeList",
         "dependencies": 81,
-        "dependenciesMissingOverlap": 50,
+        "dependenciesMissingOverlap": 49,
         "signatures": 11
       },
       {
@@ -323,20 +335,26 @@
       {
         "component": "com.actelion.research.chem.Depictor",
         "dependencies": 43,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.Depictor2D",
         "dependencies": 43,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 3
       },
       {
         "component": "com.actelion.research.chem.ExtendedDepictor",
         "dependencies": 46,
-        "dependenciesMissingOverlap": 34,
+        "dependenciesMissingOverlap": 33,
         "signatures": 23
+      },
+      {
+        "component": "com.actelion.research.util.hash.HashSetInt",
+        "dependencies": 18,
+        "dependenciesMissingOverlap": 14,
+        "signatures": 13
       },
       {
         "component": "com.actelion.research.chem.IsotopeHelper",
@@ -389,7 +407,7 @@
       {
         "component": "com.actelion.research.chem.SVGDepictor",
         "dependencies": 43,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 8
       },
       {
@@ -407,7 +425,7 @@
       {
         "component": "com.actelion.research.chem.StructureSearchSpecification",
         "dependencies": 49,
-        "dependenciesMissingOverlap": 36,
+        "dependenciesMissingOverlap": 35,
         "signatures": 21
       },
       {
@@ -497,13 +515,13 @@
       {
         "component": "com.actelion.research.chem.io.DWARFileCreator",
         "dependencies": 79,
-        "dependenciesMissingOverlap": 49,
+        "dependenciesMissingOverlap": 48,
         "signatures": 18
       },
       {
         "component": "com.actelion.research.chem.reaction.Reactor",
         "dependencies": 45,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 8
       },
       {
@@ -647,37 +665,37 @@
       {
         "component": "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTreeGenerator",
         "dependencies": 144,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 5
       },
       {
         "component": "com.actelion.research.chem.descriptor.pharmacophoretree.DescriptorHandlerPTree",
         "dependencies": 145,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 11
       },
       {
         "component": "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthon",
         "dependencies": 146,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 10
       },
       {
         "component": "com.actelion.research.chem.chemicalspaces.ptree.synthon.PharmTreeSynthonLibrary",
         "dependencies": 148,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.chemicalspaces.ptree.search.FragmentPTreeSearch",
         "dependencies": 149,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 23
       },
       {
         "component": "com.actelion.research.chem.chemicalspaces.ptree.search.SynthonPharmTreeGenerator",
         "dependencies": 149,
-        "dependenciesMissingOverlap": 80,
+        "dependenciesMissingOverlap": 79,
         "signatures": 3
       },
       {
@@ -707,7 +725,7 @@
       {
         "component": "com.actelion.research.chem.conf.ConformerSetGenerator",
         "dependencies": 123,
-        "dependenciesMissingOverlap": 67,
+        "dependenciesMissingOverlap": 66,
         "signatures": 7
       },
       {
@@ -755,7 +773,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerBinarySkelSpheres",
         "dependencies": 55,
-        "dependenciesMissingOverlap": 39,
+        "dependenciesMissingOverlap": 38,
         "signatures": 10
       },
       {
@@ -807,39 +825,45 @@
         "signatures": 7
       },
       {
+        "component": "com.actelion.research.util.datamodel.table.TableModelString",
+        "dependencies": 14,
+        "dependenciesMissingOverlap": 11,
+        "signatures": 17
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher.PPNodeSimilarity",
         "dependencies": 58,
-        "dependenciesMissingOverlap": 36,
+        "dependenciesMissingOverlap": 35,
         "signatures": 13
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.ConformerGeneratorStageTries",
         "dependencies": 123,
-        "dependenciesMissingOverlap": 68,
+        "dependenciesMissingOverlap": 67,
         "signatures": 11
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.MultCoordFragIndex",
         "dependencies": 59,
-        "dependenciesMissingOverlap": 38,
+        "dependenciesMissingOverlap": 37,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerHashedCFp",
         "dependencies": 53,
-        "dependenciesMissingOverlap": 38,
+        "dependenciesMissingOverlap": 37,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerIntVector",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 11
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerPFP512",
         "dependencies": 50,
-        "dependenciesMissingOverlap": 36,
+        "dependenciesMissingOverlap": 35,
         "signatures": 7
       },
       {
@@ -863,31 +887,31 @@
       {
         "component": "com.actelion.research.chem.phesa.DescriptorHandlerShape",
         "dependencies": 157,
-        "dependenciesMissingOverlap": 85,
+        "dependenciesMissingOverlap": 84,
         "signatures": 30
       },
       {
         "component": "com.actelion.research.chem.phesa.DescriptorHandlerShapeOneConf",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 85,
+        "dependenciesMissingOverlap": 84,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorHandlerStandardFactory",
         "dependencies": 214,
-        "dependenciesMissingOverlap": 124,
+        "dependenciesMissingOverlap": 121,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.descriptor.DescriptorWeightsHelper",
         "dependencies": 195,
-        "dependenciesMissingOverlap": 118,
+        "dependenciesMissingOverlap": 115,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.FlexophoreAtomContributionColors",
         "dependencies": 195,
-        "dependenciesMissingOverlap": 118,
+        "dependenciesMissingOverlap": 115,
         "signatures": 8
       },
       {
@@ -899,49 +923,49 @@
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MDHFeature",
         "dependencies": 95,
-        "dependenciesMissingOverlap": 65,
+        "dependenciesMissingOverlap": 64,
         "signatures": 13
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizFrag",
         "dependencies": 95,
-        "dependenciesMissingOverlap": 65,
+        "dependenciesMissingOverlap": 64,
         "signatures": 8
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreGenerator",
         "dependencies": 98,
-        "dependenciesMissingOverlap": 67,
+        "dependenciesMissingOverlap": 66,
         "signatures": 17
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
         "dependencies": 195,
-        "dependenciesMissingOverlap": 118,
+        "dependenciesMissingOverlap": 115,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.PPNodeVizMultCoord",
         "dependencies": 61,
-        "dependenciesMissingOverlap": 38,
+        "dependenciesMissingOverlap": 37,
         "signatures": 1
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHelper",
         "dependencies": 197,
-        "dependenciesMissingOverlap": 118,
+        "dependenciesMissingOverlap": 115,
         "signatures": 6
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHiddenPPPoints",
         "dependencies": 95,
-        "dependenciesMissingOverlap": 65,
+        "dependenciesMissingOverlap": 64,
         "signatures": 20
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.PPNodeVizHelper",
         "dependencies": 62,
-        "dependenciesMissingOverlap": 38,
+        "dependenciesMissingOverlap": 37,
         "signatures": 5
       },
       {
@@ -1061,7 +1085,7 @@
       {
         "component": "com.actelion.research.chem.docking.shape.ShapeDocking",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 85,
+        "dependenciesMissingOverlap": 84,
         "signatures": 3
       },
       {
@@ -1109,25 +1133,25 @@
       {
         "component": "com.actelion.research.chem.io.NativeMDLReactionReader",
         "dependencies": 45,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 13
       },
       {
         "component": "com.actelion.research.chem.io.RXNFileParser",
         "dependencies": 51,
-        "dependenciesMissingOverlap": 34,
+        "dependenciesMissingOverlap": 33,
         "signatures": 11
       },
       {
         "component": "com.actelion.research.chem.io.RDFileParser",
         "dependencies": 53,
-        "dependenciesMissingOverlap": 35,
+        "dependenciesMissingOverlap": 34,
         "signatures": 14
       },
       {
         "component": "com.actelion.research.chem.io.RXNFileV3Creator",
         "dependencies": 52,
-        "dependenciesMissingOverlap": 34,
+        "dependenciesMissingOverlap": 33,
         "signatures": 4
       },
       {
@@ -1241,7 +1265,7 @@
       {
         "component": "com.actelion.research.chem.mcs.MCSFunctions",
         "dependencies": 45,
-        "dependenciesMissingOverlap": 30,
+        "dependenciesMissingOverlap": 29,
         "signatures": 4
       },
       {
@@ -1289,7 +1313,7 @@
       {
         "component": "com.actelion.research.chem.mmp.MMP",
         "dependencies": 84,
-        "dependenciesMissingOverlap": 49,
+        "dependenciesMissingOverlap": 48,
         "signatures": 6
       },
       {
@@ -1319,7 +1343,7 @@
       {
         "component": "com.actelion.research.chem.mmp.MMPServices",
         "dependencies": 105,
-        "dependenciesMissingOverlap": 56,
+        "dependenciesMissingOverlap": 55,
         "signatures": 18
       },
       {
@@ -1373,7 +1397,7 @@
       {
         "component": "com.actelion.research.chem.prediction.DruglikenessPredictorWithIndex",
         "dependencies": 51,
-        "dependenciesMissingOverlap": 37,
+        "dependenciesMissingOverlap": 36,
         "signatures": 2
       },
       {
@@ -1439,13 +1463,13 @@
       {
         "component": "com.actelion.research.chem.properties.fractaldimension.ResultFracDimCalc",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 31,
+        "dependenciesMissingOverlap": 30,
         "signatures": 10
       },
       {
         "component": "com.actelion.research.chem.properties.fractaldimension.FractalDimensionMolecule",
         "dependencies": 75,
-        "dependenciesMissingOverlap": 43,
+        "dependenciesMissingOverlap": 42,
         "signatures": 5
       },
       {
@@ -1457,13 +1481,13 @@
       {
         "component": "com.actelion.research.chem.reaction.DatabaseReaction",
         "dependencies": 45,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 7
       },
       {
         "component": "com.actelion.research.chem.reaction.MCSReactionMapper",
         "dependencies": 76,
-        "dependenciesMissingOverlap": 58,
+        "dependenciesMissingOverlap": 56,
         "signatures": 6
       },
       {
@@ -1475,7 +1499,7 @@
       {
         "component": "com.actelion.research.chem.reaction.ReactionClassifier",
         "dependencies": 48,
-        "dependenciesMissingOverlap": 33,
+        "dependenciesMissingOverlap": 32,
         "signatures": 4
       },
       {
@@ -1527,6 +1551,42 @@
         "signatures": 19
       },
       {
+        "component": "com.actelion.research.gui.swing.SwingMouseHandler",
+        "dependencies": 4,
+        "dependenciesMissingOverlap": 4,
+        "signatures": 8
+      },
+      {
+        "component": "com.actelion.research.gui.swing.SwingComponent",
+        "dependencies": 5,
+        "dependenciesMissingOverlap": 4,
+        "signatures": 6
+      },
+      {
+        "component": "com.actelion.research.gui.swing.SwingLabel",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 5,
+        "signatures": 2
+      },
+      {
+        "component": "com.actelion.research.gui.swing.SwingTextField",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 5,
+        "signatures": 3
+      },
+      {
+        "component": "com.actelion.research.gui.PruningBarEvent",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 7
+      },
+      {
+        "component": "com.actelion.research.gui.JPruningBar",
+        "dependencies": 8,
+        "dependenciesMissingOverlap": 7,
+        "signatures": 33
+      },
+      {
         "component": "com.actelion.research.util.BinaryEncoder",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -1537,6 +1597,12 @@
         "dependencies": 1,
         "dependenciesMissingOverlap": 1,
         "signatures": 19
+      },
+      {
+        "component": "com.actelion.research.util.MatrixSparse",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 6,
+        "signatures": 13
       },
       {
         "component": "org.openmolecules.chem.interaction.rf.InteractionGeometry",
@@ -1564,8 +1630,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 477,
-    "withEntries": 484,
+    "withCalls": 505,
+    "withEntries": 515,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1589,16 +1655,16 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 7017,
+      "both": 7241,
       "callable": 9773,
-      "entered": 7312,
-      "explicit": 7261,
+      "entered": 7551,
+      "explicit": 7491,
       "owners": 977
     },
     "restrictedChain": {
       "both": 0,
       "callable": 489,
-      "entered": 225,
+      "entered": 226,
       "explicit": 0,
       "owners": 191
     }
@@ -1606,12 +1672,12 @@
   "groups": {
     "coordinates": {
       "both": 628,
-      "branch": 4880,
+      "branch": 4882,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 641,
+      "entered": 642,
       "explicit": 639,
-      "line": 8534,
+      "line": 8537,
       "lineTotal": 9525,
       "public": 657
     },
@@ -1650,12 +1716,12 @@
     },
     "graph": {
       "both": 564,
-      "branch": 6075,
+      "branch": 6079,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 572,
       "explicit": 567,
-      "line": 7416,
+      "line": 7417,
       "lineTotal": 8400,
       "public": 575
     },
@@ -1671,24 +1737,24 @@
       "public": 101
     },
     "interface": {
-      "both": 284,
-      "branch": 924,
+      "both": 373,
+      "branch": 1119,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 411,
-      "explicit": 306,
-      "line": 2780,
+      "entered": 498,
+      "explicit": 397,
+      "line": 3282,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
-      "both": 1192,
-      "branch": 5181,
+      "both": 1284,
+      "branch": 5509,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1307,
-      "explicit": 1247,
-      "line": 10210,
+      "entered": 1423,
+      "explicit": 1343,
+      "line": 11185,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -1705,12 +1771,12 @@
     },
     "models": {
       "both": 1364,
-      "branch": 6345,
+      "branch": 6344,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1408,
       "explicit": 1408,
-      "line": 13190,
+      "line": 13188,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -1727,12 +1793,12 @@
     },
     "search": {
       "both": 319,
-      "branch": 2526,
+      "branch": 2525,
       "branchTotal": 3244,
       "declarations": 524,
       "entered": 347,
       "explicit": 330,
-      "line": 4626,
+      "line": 4625,
       "lineTotal": 5840,
       "public": 402
     },
@@ -1748,21 +1814,21 @@
       "public": 425
     },
     "support": {
-      "both": 828,
-      "branch": 2309,
+      "both": 871,
+      "branch": 2473,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 898,
-      "explicit": 835,
-      "line": 5586,
+      "entered": 934,
+      "explicit": 878,
+      "line": 5940,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "29c32531c4a408d468b3669ca8e38f5e9070bfa10b9f461b004425b7cf1b490a",
+  "inventory": "671cee40ab49030386d89471658a23a10eb4e747dad5cea30e51dee0896745ad",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "1fc292747baf0a9eea5f001e8b77a070c16e862588740b9d551f80247e864784",
+  "records": "37a4bbb5417352b7e29f5937651cafc61987f8c66351d7aff1cdeff830621442",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1790,5 +1856,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "cbc7632b163ba8f8a449cd6fe55b98e275e4772ac6959af958d76d68c64e654d"
+  "tests": "65ca1fb729822f872889cc95ee420b78f10052f68a47e21bf67b0007480e82eb"
 }

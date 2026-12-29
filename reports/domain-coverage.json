@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1146,
+        1150,
         1417
       ],
       "LINE": [
-        1514,
+        1515,
         1667
       ],
       "METHOD": [
@@ -1222,15 +1222,15 @@
     },
     "com.actelion.research.chem.conf.TorsionDB": {
       "BRANCH": [
-        207,
+        209,
         227
       ],
       "LINE": [
-        260,
+        263,
         271
       ],
       "METHOD": [
-        25,
+        26,
         26
       ]
     },

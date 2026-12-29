@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-207 additional methods exercise consequences of the same findings.
+212 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -210,6 +210,11 @@ basis. None of these sites authorizes a scientific exception.
 | HighlightMixTest.zeroRadius | A zero-radius second highlight can erase a valid first one. |
 | PipeDeliveryTest.interrupted | Interrupted batch retrieval adds a null element and clears the interrupt flag. |
 | PipeDeliveryTest.lastItem | A final item taken by another consumer leaves a null in the drained list. |
+| CustomAtomInputTest.invalidHydrogen | An invalid replacement by hydrogen changes the label and subsequent editor defaults despite the refused substitution. |
+| PruningRangeTest.disabledAfterDrag | A release after disabling the control repeats a previous drag notification. |
+| SparseSupportTest.rename | Renaming a column leaves a stale lookup for the original name. |
+| TorsionResourceTest.binsSurvive | Failed angle loading after a successful bin import leaves a zero angle on retry. |
+| LatentScoreTest.settings | The earlier string round trip also loses an explicitly disabled centering option. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -276,8 +281,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2881 JUnit methods, the following release check
-requires 896 specific failures among 2880 portable methods. Four are
+For the test revision with 2917 JUnit methods, the following release check
+requires 910 specific failures among 2916 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -385,6 +390,11 @@ For colorhelper-001, 2 additional checks are required.
 For formatter-001, 1 additional check is required.
 For highlightmix-001, 3 additional checks are required.
 For pipeline-001, 2 additional checks are required.
+For customatom-001, 1 additional check is required.
+For pruningbar-001, 1 additional check is required.
+For tablemodel-001, 1 additional check is required.
+For torsion-005, 1 additional check is required.
+For regparams-001, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -744,7 +754,12 @@ rejects the comparison.
     --outstanding formatter-001 --outstanding smilegauss-001 \
     --outstanding smilemixture-001 --outstanding colorhelper-001 \
     --outstanding highlightmix-001 --outstanding pipeline-001 \
-    --outstanding srsearch-004 --outstanding cip-003
+    --outstanding boxcox-001 --outstanding pls-002 \
+    --outstanding regparams-001 --outstanding hashsetint-001 \
+    --outstanding matrixsparse-001 --outstanding tablemodel-001 \
+    --outstanding customatom-001 --outstanding pruningbar-001 \
+    --outstanding torsion-005 --outstanding srsearch-004 \
+    --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 787 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 796 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Regression settings](regression-settings.md) | Legacy records, prediction units and round trips | Signed inverse ambiguity |
+| [Sparse support](sparse-support.md) | Empty fragments, 12,288 set operations, file endings and table names | Applications consuming exports |
+| [Swing input](swing-input.md) | Custom atom edits and range events | Native dialogs |
+| [Torsion resources](torsion-resources.md) | External modes and recovery after malformed input | Concurrent readers |
 | [Distributions](gaussian-mixture.md) | Normal fitting, mixtures, quadrature and tail likelihoods | Sampling and nonfinite parameters |
 | [Highlight color](color-helper.md) | Black, opacity, partial masks and overlapping atoms | Gradient behind a label |
 | [Command and date parsing](command-format.md) | Embedded equals signs, leap day and locale | System clock and time zones |
@@ -371,11 +375,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 994 differences across
-787 focused regressions and 207 related methods. All 726 distinct paired
+time with proposed expectations. The pin produced 1008 differences across
+796 focused regressions and 212 related methods. All 735 distinct paired
 controls passed.
 
-The 2881 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2917 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -397,10 +401,10 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 484 groups with at least one measured entry. In 260 groups every public
+The [component analysis](scope.md#dependency-group-review) found 515 groups with at least one measured entry. In 271 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-48 groups.
+49 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
@@ -409,7 +413,7 @@ DescriptorInfo, DockingFailedException, DoubleVec, ExitVector,
 IndexCoordinates, IntArrayComparator, IntQueue, IntQueue, IsotopeHelper,
 LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
 MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
-ParameterizedStringList, PeriodicTable, PointDouble,
+ParameterizedStringList, PeriodicTable, PointDouble, PruningBarEvent,
 ReactionSearchSpecification, ResultFracDimCalcHeaderTags, ResultObjective,
 SimilarityCalculatorInfo, SimpleCombinatorialHit, SimpleSynthon, SortedList,
 SortedPair, SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper,
@@ -420,16 +424,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7265 of 13,582 public
-declarations, leaving 6,317 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 7495 of 13,582 public
+declarations, leaving 6,087 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 477
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 505
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [7,543 were entered](../reports/reach.json)
-(73.5%), 7265 were explicitly called (70.8%) and 7021 were both entered and explicitly called. 244 targets without a measured entry
+Of 10,268 public methods and constructors, [7,783 were entered](../reports/reach.json)
+(75.8%), 7495 were explicitly called (73.0%) and 7245 were both entered and explicitly called. 250 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -472,7 +476,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1514 / 1667 | 1146 / 1417 |
+| Molecule | 1515 / 1667 | 1150 / 1417 |
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
@@ -523,7 +527,7 @@ is made from internal execution.
 | ConformerSetGenerator | 47 / 47 | 16 / 18 |
 | HydrogenAssembler | 236 / 255 | 168 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
-| TorsionDB | 260 / 271 | 207 / 227 |
+| TorsionDB | 263 / 271 | 209 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |
 | TorsionDescriptorHelper | 171 / 192 | 119 / 152 |
 | TorsionDetail | 217 / 242 | 178 / 236 |
