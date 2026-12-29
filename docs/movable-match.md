@@ -77,3 +77,17 @@ the original source were controls. With the extended reset and matcher
 change, 11 focused tests and all 576 search cases passed on both the
 isolated group and combined build. The reset check concerns explicit
 clearing only. These are local proposal checks pending review.
+
+[Molecule3dReuseTest](../validation/java/src/test/java/Molecule3dReuseTest.java)
+pins the exact `StackOverflowError` for a grown destination and a copy.
+Both checks passed on the pin twice, the release and parent. The
+corrected typed path also requires the atom-transfer fix for the PPP
+array. After a typed transfer, editing the destination's atom name and
+PPP values and clearing again must leave the source unchanged. This
+checks array independence after `copyAtom`. Clearing a copy made by the
+constructor must drop its references without changing the original
+array contents. The constructor's existing shallow copy of nested
+values is outside the change. With the matcher fix but without the
+extended reset, 10 of the 11 corrected checks pass in each group.
+The remaining failure is `Molecule3dReuseTest.plainSource`, which sees
+flags 129 where zero is expected.
