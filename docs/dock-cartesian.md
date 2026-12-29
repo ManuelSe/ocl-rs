@@ -48,6 +48,8 @@ strain without manually stretching bonds. The Cartesian derivative
 is projected onto the central difference of the coordinates to isolate
 it from the independent axis normalization issue in docking-007.
 The projection is one tenth of the score difference quotient.
+On 4a80692d at 0.11 rad the projection was −0.636953 and the numerical
+derivative −6.369533 kcal/mol/rad. With docking-015 both give −6.369533.
 On a combined build including docking-007, LigandPose itself at 0.11 rad
 gives −0.626763 against −6.267634 kcal/mol/rad. With docking-015 both
 give −6.267634. These states remain below IdoScore's cutoff.
