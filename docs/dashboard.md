@@ -4,6 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Relative mirrors](relative-mirrors.md) | 3,072 drawings with two coordinate options | Eight-leaf regressions, approval held |
+| [Alkene RXN](alkene-rxn.md) | 768 external records on 11 paths | Unknown, cyclic and mixed stereo |
+| [MMFF94 benchmark](mmff-benchmark.md) | 144 finite differences and two 30-JVM runs | Fork variability and wider chemistry |
 | [Release rehearsal](release-checks.md#field-level-rehearsal) | 39 tests, all 5,433 field changes rejected | Synthetic data only, external authentication pending |
 | [Editor undo](review-editor.md) | 216 sequences each with assertions on and off | Native event timing and clipboard |
 | [MMFF input order](mmff-order-paths.md) | 1,728 water cases and chlorine controls | Separate docking correction required |

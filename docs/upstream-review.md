@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 367 awaiting review. Of the latter, 157 grouped
-drafts and 210 singles cover 673 entries. The reaction-016 retry
+87 merged, 76 open, 366 awaiting review. Of the latter, 157 grouped
+drafts and 209 singles cover 673 entries. The reaction-016 retry
 and editorstate-002 immediate undo cases are additional checks within
 the classifier and editor proposals respectively.
 Every pending severity and

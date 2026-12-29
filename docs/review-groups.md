@@ -1010,3 +1010,17 @@ open heads the four integration orders gave tree
 pairs also merged in the tested orders. All draft diffs passed validation,
 including rejection of 29 invalid controls. These checks apply to these
 revisions only. Existing approval restrictions still apply.
+
+## December 29 mirror partners
+
+The local proposal 8338529e combines canonical-008 to canonical-010
+and chirality-005 (S3-A). The four aggregate merge orders for 366
+drafts and 76 open heads yielded tree
+`c7951815ca1f184119ea5c00679cc23c7040ce65` on 46b34fc3. The 474
+overlapping pairs merged in the four tested orders. The combined
+tree passed all 3,213 portable checks. The app verified every pending
+diff and rejected 29 damaged controls. Both server and browser blocked
+the held draft. The [four-leaf panel](relative-mirrors.md) passed but
+a separate 648-case eight-leaf review identified 14 new round-trip
+failures against the previous combined tree. Total round-trip failures
+fell from 32 to 27. Keep this revision held.

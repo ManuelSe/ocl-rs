@@ -6,6 +6,24 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 relative mirrors, external records and benchmarks
+
+The [relative mirror panel](relative-mirrors.md) checks 3,072 drawings
+against 24 expected configurations. The revised canonical-group-010
+includes chirality-005. Approval stays blocked after a separate reviewer
+found new round-trip failures on larger trees. Of 366 drafts, nine are
+S3-A. The [integration review](review-groups.md#december-29-mirror-partners)
+records the exact tree and scope. No upstream approval was inferred.
+
+The [external reaction panel](alkene-rxn.md) passed on 768 records
+including 576 changes of configuration. The [MMFF94 benchmark](mmff-benchmark.md)
+reproduced the checksums on both 30-JVM runs. Timing remained variable.
+These checks are separate from the fast suite. The [hosted evidence for
+2139492](https://github.com/ManuelSe/ocl-rs/actions/runs/52588190179)
+replayed all 3,214 tests. Public reach and mutation reports matched.
+Worker scheduling affected branch counts in ExhaustiveFragmentsStatistics
+and RunBondVector2IdCode.
+
 ## December 29 detached release checks
 
 The [release rehearsal](release-checks.md#field-level-rehearsal) now requires
@@ -1480,7 +1498,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8376 explicit public targets, 8,487 measured method or constructor entries,
   594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 814 inputs and the resource digest. Verify rejects 17 damaged
+  binds 817 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -1908,3 +1908,12 @@ witnesses per mutant in the synthetic consistency check. Totals alone
 can hide loss of a witness. Ignore order within each list while requiring
 unique entries and explicit empty lists for indirect tests and survivors.
 Authentication and the production release path remain outstanding.
+
+## December 29 · Review nested stereo groups with mirror selection
+
+Pool canonical-group-010 and chirality-005 because changing the choice
+of mirror partners affects group normalization. Keep the new revision
+on hold when a larger probe identifies newly unstable keys, even if
+the aggregate count improves. Count the external alkene and MMFF94
+benchmark panels separately from fast-suite coverage. Do not use the
+variable timing results as a performance target.

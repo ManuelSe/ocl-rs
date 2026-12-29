@@ -1,14 +1,15 @@
 {
   "files": {
     "benchmarks": {
-      "benchmarks/DomainBench.java": "89e93daecb2d231cf6090faf59682e133a8e8c842394bb4406f391682ddd9eeb",
+      "benchmarks/DomainBench.java": "db583212b4950ae978b416989d6bb09b18f8b7d929df3b5776c0aae6f3322590",
       "benchmarks/RecordBench.java": "038bff59d2705e1cb726f1a7069e2e1394bf3f6bde9bb5c63c4ae9bbf7e29240",
-      "benchmarks/domains.json": "98ad0af87da972d4869aeaa118ecd17794be5f0ed9e936efc18443710dcae9c1",
+      "benchmarks/domains.json": "6ed3617e381148e360f451823497b38506a667f4e76497eb43bd6227dec8081e",
       "benchmarks/records.json": "4015d159ecd687aee523eb9c214cf7c4c8b49c79a4f3f0da6eac0ea322111568",
       "benchmarks/workload.json": "ac1813a37fb8035422798ff03d6fc1370f7c4004f827f69ebccbcc7862829e69"
     },
     "comparators": {
       "scripts/alkanes.py": "9756e42e530dad760879719006bb8316fd687cea7bc26d474f24209972178eff",
+      "scripts/alkene_rxn.py": "d682e37d3d6c41d160b6783dae6354aa77906ac7988f3cafb599181974da4f08",
       "scripts/audit_return_angles.py": "4b462713f6a2dc8380fb496668bcc4ddf35a3f2bce6e52e4d9ce8faa66744fb6",
       "scripts/audit_return_depth.py": "3dcf19a6942f58f780d0d469814a7f088f8e85a81e30d43dc3b487c6e8e76927",
       "scripts/audit_three_rotors.py": "3bf49cb6f5a73efd0107819779ba629b4a6f71b9efcd6668c337060bb895c631",
@@ -36,7 +37,7 @@
       "scripts/cyclic_arms.py": "20c8b6b291fff0b0aacddbe8cefa0d065203f22b67ba93d61a026413e65f23b5",
       "scripts/depth_archive.py": "fee491284bbec7697404059f023ab772ecd849c9a299ce7b285dcb10c118174d",
       "scripts/dispatch.py": "0354293e73b8686fc0f5a6488fd16d1e0c8aed1e40098a5972479f5b881fadbf",
-      "scripts/domain_bench.py": "1bd9720ecf92f374dce8db2ea204417aed1a0452b36c679e2bd00cc61fc93f8c",
+      "scripts/domain_bench.py": "e9efa8a0332fcc29c8db718002baa77d82c0859db7ccd496f55c4792699d2e95",
       "scripts/ensembles.py": "daf5b9fc2061973d35964c59fb273f16032b81511f8ff6020ee691fcdc4b8e7a",
       "scripts/flexible_moves.py": "00c1ab8193e53a8fcb7f8f9146614d576495bac9d6b987d54f2ad23000fc745d",
       "scripts/handed_angles.py": "98e3edad46d9b63117e1beb7ec4d00c46d4ac659f673a708b6c779f0ece186a5",
@@ -87,7 +88,7 @@
       "scripts/test_candidate.py": "36be795ddeb32d92706ea293e143d4d928152ace29dc26ac782e43fca138c03e",
       "scripts/test_ccd_nitro.py": "2c5c6ba745d3c962e676366b5c58e3966707342a466d01af8c0aaa939ef22e1a",
       "scripts/test_depth_archive.py": "c4346eb14a30c8b7c69e858dc6c91e02546c74bb4a557c8bec09cdd1340f8480",
-      "scripts/test_domain_bench.py": "f5bf6a82de1e83142ec57961b68f477f887260e73cc66ae7bf179f6988bc7c9e",
+      "scripts/test_domain_bench.py": "c53cb8f5555a25261709362a8455083b18daca1eef800fbf58cccb5d03863e35",
       "scripts/test_flexible_moves.py": "3c1fa12fa626a8c3ff0f402bb3087ffc056c61328813649d963403d3e5c1dcb3",
       "scripts/test_handed_conformers.py": "365c5965af9d359c4917955ade7b5ce72255c568465466b87395bf02d27fd854",
       "scripts/test_inventory.py": "0b5497d2adb337b5dd4785318e1a8d087cc3f1d803e484e4122b5f624c53c088",
@@ -155,6 +156,7 @@
       "validation/deviations/expectations.patch": "ff21942b6b793edd73e1ec0f471622cf6ab04f995ee1c01042cd04a32ae8270c",
       "validation/deviations/observations.json": "2aebb4d1e430c8b5e42b6c1f49951c326fec5861f724976341f3e04672271ecf",
       "validation/deviations/open.json": "460d2f48b1f917dc995ffe6b718541655990a38373b4aa9c693d6179113a82cb",
+      "validation/differential/AlkeneRxn.java": "19619ff369c31bc63f0658a6d3ae3a1ca886f5bb4cf6e5af9ee084d73f205494",
       "validation/differential/AssemblyOrderPaths.java": "2ddb5f907ab1b6369bb7957b4422b11fd433fdd110041a1af77d8f0ff633e747",
       "validation/differential/AtomListCensus.java": "67b44dd2cc589724ec9f596367a5ccdb2e0d919247fdca69a9c89502078dc2a4",
       "validation/differential/BondSelectionSweep.java": "34d20200322333ad677d466e1022b49e90d15202cb21211ea9be27f55f90cc03",
@@ -190,6 +192,7 @@
       "validation/differential/README.md": "6297f9b7c72b56b1c6c999a252e6804386be72228f82f86befbcb2603a54a87b",
       "validation/differential/RdkitRxn.java": "77de3609cb3538a1792c9077bb5df350fba6e5044f54fe6ccc628c32a10c1b94",
       "validation/differential/RelativeGroupChains.java": "5ceb24b2cd405f09b9ffa05ee159d55ee17caf392bcaf822cca2d361a68af380",
+      "validation/differential/RelativeMirrors.java": "9f695887274ae985c690dd5de13cd2251e3c4c950252388b72b87477c8942432",
       "validation/differential/ReviewCandidateRows.java": "0aa5ffe5352e1b49cf28ffaac66d1a31fcea6e4d945c6f16a2c6384420d16d0f",
       "validation/differential/ReviewEditor.java": "16c02d4779133d7ac369de7ded41a34f1f652d6652f4d292da4fe0afaaf2d64a",
       "validation/differential/ReviewFlexible.java": "206ff33947d4b6e78f29e0cebfd29dc81c8e2ce4ca1b5f11039b9b53b323445c",
@@ -829,6 +832,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "4d494f803399bb630043425c5a548cdee75993b03a7455e8a03ce2964a0f03c0",
+  "scope": "23e6a6e0f28ea45002710a6df32842b30fba445a69869568287849451cb32523",
   "status": "pending-independent-review"
 }
