@@ -36,7 +36,7 @@ of them not fully specified. Preparation through parities, CIP or
 simple symmetry does not recover the missing assignments.
 
 The proposal uses a copy and temporary labels to detect a potential
-center. It requires an acyclic saturated carbon and exactly one matching
+center. The initial version required an acyclic saturated carbon and exactly one matching
 pair of neighbors. In the first trial a redundant wedge survived when
 the two branches remained equivalent. The revision recalculates the
 parities, removes that wedge and updates the helpers. Check each
@@ -55,3 +55,27 @@ the [earlier enumeration tests](stereo-enumeration.md). The result
 does not generalize to ring centers, relative stereo groups, partially
 marked drawings with preexisting stereo errors, or newly distinguishable
 double bonds. No conformational stability claim is made.
+
+## Two independently variable pairs
+
+[BranchedCentersTest](../validation/java/src/test/java/BranchedCentersTest.java)
+checks the same failure for a carbon attached to two CH(F)CH₃ branches
+and two CH(Cl)CH₃ branches. Each pair has three unordered assignments,
+RR, SS or RS. Only RS on both pairs distinguishes all four neighbors.
+That combination has two central orientations. This gives 3 × 3 + 1 = 10
+identities. The test separately constructs all orbits by exchanging
+either pair and reversing the central bit. It restores complements when
+mirrors are skipped. Reverse the order of F and Cl and substitute Br
+to check independence of species and atom indexing.
+
+The pin and the first draft each give 16 permutations, nine IDs and
+four unresolved products. The revised draft gives 32 permutations,
+ten IDs and no unresolved products. All validate. A methyl pair that
+cannot be distinguished keeps the central atom nonstereogenic.
+Three helper requests and both mirror modes were checked. The two
+new tests and the four earlier ones passed both on the revised
+standalone patch and on the pooled patch. Both count boundary checks
+passed there too. All 14 passed with the other proposals. This does
+not extend detection to three or four equivalent branches containing
+multiple remote sites. See also the separate [chirality
+classification](pseudo-stereo.md#two-different-pairs-of-arms).

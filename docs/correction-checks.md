@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-222 additional methods exercise consequences of the same findings.
+227 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -225,6 +225,11 @@ basis. None of these sites authorizes a scientific exception.
 | ModelRowIdentityTest.sorted | The order of source labels and indices is lost on sorting. |
 | ModelRowIdentityTest.splits | Ordered and shuffled partitions discard source indices. |
 | ModelRowIdentityTest.targets | Reuse of the target leaves stale row metadata. |
+| BranchedCentersTest.pairedArms | The central orientation is missing when two distinct pairs of branches both become distinguishable. |
+| ClipboardBlockTest.classicAdapter | The classic writer sends an unrepresentable block to the native adapter. |
+| ClipboardBlockTest.largeReaction | A long embedded reaction code overflows the one-byte length field. |
+| ClipboardBlockTest.lengthLimit | A 256-byte name is written with a length of zero. |
+| ReactionTextTest.plainSmiles | Plain reaction SMILES are interpreted as a serialized Java object. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -291,8 +296,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2975 JUnit methods, the following release check
-requires 930 specific failures among 2974 portable methods. Four are
+For the test revision with 3005 JUnit methods, the following release check
+requires 940 specific failures among 3004 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -408,6 +413,9 @@ For regparams-001, 1 additional check is required.
 For surfacearea-001, 2 additional checks are required.
 For enumeration-004, 1 additional check is required.
 For modelxy-001, 7 additional checks are required.
+For enumeration-004, 1 additional check is required.
+For clipboard-002, 3 additional checks are required.
+For clipboard-001, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -776,8 +784,10 @@ rejects the comparison.
     --outstanding surfacearea-001 --outstanding enumeration-004 \
     --outstanding sketch-001 --outstanding sketch-002 \
     --outstanding sketch-003 --outstanding analyticalsvr-001 \
-    --outstanding modelxy-001 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding modelxy-001 --outstanding clipboard-001 \
+    --outstanding clipboard-002 --outstanding smilenn-001 \
+    --outstanding histogram-008 --outstanding median-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

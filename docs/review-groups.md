@@ -555,3 +555,30 @@ The last row retained aad796bfba20e7755bc51a2672bf4a4ab3949f82.
 Keep the Sketch writer separate because the reaction coordinate range
 is independent of the reader. All three stages merged without conflicts.
 The approval hold on molfile-003 remains in force.
+
+## December 29 transfer and enumeration review
+
+The two-pair extension was included in the existing stereo proposal.
+Its score stayed S2-B. The two examples now give 8/4/0 and 32/10/0
+for permutations, identities and unresolved products. The overflow
+example still throws the intended ArithmeticException. With this
+revision the 461 proposals passed 577 overlapping pair checks in all
+four directions. The combined tree was 0b3aeacb8bec604ec58fdae1d0987d136dd656e2.
+
+After the clipboard and neural changes the 464 proposals had 578
+overlapping pairs. Combining the clipboard corrections reduced these
+counts to 463 and 577. Five further groups cover mutation cleanup,
+reaction participant state, integer formatting, stereo helpers and
+RF scoring. This left 458 proposals and 556 pairs. The two historical
+formatting patches conflicted before their earlier consolidation.
+The reconciled formatting group was used for this extension. Both
+rounds retained tree 77fdca2bd59e651b9781fd776bbdae197aa287cb and
+passed 15 examples and 30 regression and control checks in total.
+
+The median and histogram changes have separate conventions and
+callers. With these two drafts the 460 proposals and all 556 pairs
+passed again in both orders before and after integration with 46b34fc3.
+The source tree was 903d66acf5995d349b510ee0f3063773c159f8c5.
+The review app showed 384 pending drafts and 630 member ratings,
+including 14 S3-A drafts. The hold on molfile-003 was tested through
+the server and the browser.

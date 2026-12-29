@@ -518,6 +518,7 @@ class CandidateComparison(unittest.TestCase):
             ("enumeration-004", {
                 "DependentCentersTest.symmetric",
                 "DependentCentersTest.extended",
+                "BranchedCentersTest.pairedArms",
             }),
             ("modelxy-001", {
                 "ModelRowIdentityTest.nestedSelection",
@@ -528,6 +529,16 @@ class CandidateComparison(unittest.TestCase):
                 "ModelRowIdentityTest.sorted",
                 "ModelRowIdentityTest.splits",
                 "ModelRowIdentityTest.targets",
+            }),
+            ("clipboard-002", {
+                "ClipboardBlockTest.encodedLengths",
+                "ClipboardBlockTest.classicAdapter",
+                "ClipboardBlockTest.largeReaction",
+                "ClipboardBlockTest.lengthLimit",
+            }),
+            ("clipboard-001", {
+                "ReactionTextTest.embeddedCode",
+                "ReactionTextTest.plainSmiles",
             }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",

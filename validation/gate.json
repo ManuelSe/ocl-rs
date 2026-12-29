@@ -809,7 +809,12 @@
     "sketch-002",
     "sketch-003",
     "analyticalsvr-001",
-    "modelxy-001"
+    "modelxy-001",
+    "clipboard-001",
+    "clipboard-002",
+    "smilenn-001",
+    "histogram-008",
+    "median-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

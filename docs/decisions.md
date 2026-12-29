@@ -1640,3 +1640,16 @@ from changes to diagnostics. Correcting the split calculation changed
 all 100 larger fits in the seeded comparison. The diagnostics and
 defaults each preserved all 200 explicit prediction arrays. See the
 [forest checks](tree-forests.md).
+
+## 2026-12-29 · Multiple witnesses and transfer formats
+
+Keep additional failures of the same missing stereo choice under
+enumeration-004. Count the proposal once, retain every regression and
+preserve the earlier results by revision. Do not infer a missing
+configuration solely from duplicate canonical identities.
+
+A byte field with a one-byte length cannot represent a record longer
+than 255 bytes. Decline that representation rather than silently discard
+enhanced stereo or catalyst metadata. Exercise the alternate encodings
+and the classic writer failure path on an in-memory adapter. Native
+application behavior still needs separate evidence.

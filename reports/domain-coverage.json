@@ -4192,11 +4192,11 @@
     },
     "com.actelion.research.chem.reaction.ReactionEncoder": {
       "BRANCH": [
-        308,
+        309,
         358
       ],
       "LINE": [
-        397,
+        398,
         410
       ],
       "METHOD": [
@@ -5224,11 +5224,11 @@
         1002
       ],
       "LINE": [
-        1242,
+        1244,
         1632
       ],
       "METHOD": [
-        250,
+        252,
         273
       ]
     },

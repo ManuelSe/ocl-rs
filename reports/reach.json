@@ -44,9 +44,9 @@
       "public": 2
     },
     "com.actelion.research.calc.histogram": {
-      "both": 31,
-      "entered": 33,
-      "explicit": 31,
+      "both": 51,
+      "entered": 52,
+      "explicit": 51,
       "public": 58
     },
     "com.actelion.research.calc.regression": {
@@ -92,9 +92,9 @@
       "public": 8
     },
     "com.actelion.research.calc.regression.neuralnetwork": {
-      "both": 6,
-      "entered": 10,
-      "explicit": 6,
+      "both": 11,
+      "entered": 16,
+      "explicit": 11,
       "public": 19
     },
     "com.actelion.research.calc.regression.randomforest": {
@@ -110,15 +110,15 @@
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
-      "both": 39,
+      "both": 40,
       "entered": 43,
-      "explicit": 39,
+      "explicit": 40,
       "public": 46
     },
     "com.actelion.research.calc.statistics.median": {
-      "both": 4,
-      "entered": 11,
-      "explicit": 4,
+      "both": 25,
+      "entered": 28,
+      "explicit": 25,
       "public": 30
     },
     "com.actelion.research.chem": {
@@ -476,9 +476,9 @@
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 24,
+      "entered": 25,
+      "explicit": 24,
       "public": 72
     },
     "com.actelion.research.gui.clipboard.external": {
@@ -567,7 +567,7 @@
     },
     "com.actelion.research.util": {
       "both": 508,
-      "entered": 545,
+      "entered": 547,
       "explicit": 511,
       "public": 715
     },
@@ -663,7 +663,7 @@
     },
     "smile.math": {
       "both": 251,
-      "entered": 262,
+      "entered": 267,
       "explicit": 252,
       "public": 316
     },
@@ -687,7 +687,7 @@
     },
     "smile.math.random": {
       "both": 0,
-      "entered": 11,
+      "entered": 12,
       "explicit": 0,
       "public": 28
     },
@@ -704,9 +704,9 @@
       "public": 5
     },
     "smile.regression": {
-      "both": 55,
-      "entered": 76,
-      "explicit": 57,
+      "both": 77,
+      "entered": 98,
+      "explicit": 80,
       "public": 111
     },
     "smile.sort": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7372,
-    "entered": 7932,
-    "explicit": 7625,
+    "both": 7465,
+    "entered": 8029,
+    "explicit": 7719,
     "public": 10268
   }
 }

@@ -4860,3 +4860,69 @@
    private static final int[] N = {3, 1, 4, 2};
    private static final List<Integer> IDS = List.of(720, 31, 921, 85);
    private static final List<Integer> LABELS = List.of(7, 7, 8, 8);
+--- a/ReactionTextTest.java
++++ b/ReactionTextTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionTextTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String S = "[13CH3:1][OH:2]>O>[13CH2:1]=[O:2]";
+
+   private static void check(Reaction r, int catalysts) {
+--- a/ClipboardBlockTest.java
++++ b/ClipboardBlockTest.java
+@@ -14,7 +14,7 @@
+
+ @Isolated
+ public class ClipboardBlockTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<ClipboardFormat> FORMATS = List.of(NC_CTAB, COM_MDLI_MOLFILE);
+
+   private static StereoMolecule molecule(String name) {
+--- a/NeuralCopyTest.java
++++ b/NeuralCopyTest.java
+@@ -6,7 +6,7 @@
+ import smile.regression.*;
+
+ class NeuralCopyTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static NeuralNetwork line() {
+     var net = new NeuralNetwork(NeuralNetwork.ActivationFunction.TANH, .5, .0625, 2, 1);
+--- a/DiscreteHistogramTest.java
++++ b/DiscreteHistogramTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DiscreteHistogramTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void bounds() {
+--- a/RankSummaryTest.java
++++ b/RankSummaryTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RankSummaryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void ranks() {
+--- a/BranchedCentersTest.java
++++ b/BranchedCentersTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BranchedCentersTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   // Exchange equivalent branches, reversing the central orientation.
+   static int swap(int word, int bit) {

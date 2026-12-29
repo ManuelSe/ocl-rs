@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [806 characterizations](../validation/deviations/open.json) remain
+All [811 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 385 awaiting review. Of the latter, 167 grouped
-drafts and 218 singles cover 625 findings. Every pending severity and
+87 merged, 76 open, 384 awaiting review. Of the latter, 170 grouped
+drafts and 214 singles cover 630 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -912,6 +912,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sketch-003 | The coordinate record for atom index 256 triggers ArrayIndexOutOfBoundsException. The exported chain should be read with all its atoms and bonds, including those added after the initial allocation. | [Controls](sketch-records.md) · local review |
 | analyticalsvr-001 | For two groups of three replicates the selected width stays 0.1, tolerance becomes 1.338566 and predictions are about 1.6 and 10.4. An unbiased within-group variance of one gives the selected width 1.639402. A positive solver tolerance permits zero width on noiseless groups. | [Controls](svr-models.md) · local review |
 | modelxy-001 | An indexed selection returns [2, 0] without labels. An in-place swap copies the same value twice. A matrix-only model throws on clone. Keep source indices and labels paired with each selected X/Y row. Copy from the original data and preserve absent optional metadata. | [Controls](model-rows.md) · local review |
+| clipboard-001 | Plain CCO>>CC=O returns null after a stream error. RXN text written by OpenChemLib throws while decoding the whole file as a reaction code. One reactant and one product should be recovered from either text representation. | [Controls](clipboard-formats.md) · local review |
+| clipboard-002 | With UTF-8 the name café is marked as four bytes instead of five. A 321-byte embedded reaction line is marked as 65 bytes. Each prefix should match its encoded payload. A block with any line above 255 bytes cannot be represented. | [Controls](clipboard-formats.md) · local review |
+| smilenn-001 | The bytes for an untouched copy change after prediction on its source. Saving the last of four successive copies traverses five networks. A clone should contain its own layers and learning state. Saving it should require only one network. | [Controls](neural-regression.md) · local review |
+| histogram-008 | With one observation in each of 100 bins, the 28th bin is selected at 29 percent. Generating four integer bins over ±2 billion throws. Negative column labels can be joined. The cumulative count reaches 29 in the 29th bin. Four representable intervals cover the requested span. | [Controls](rank-summaries.md) · local review |
+| median-001 | In CC.O both carbons are disconnected from oxygen and both matrix entries are −1. The integer summary returns 0. The median of a slice containing 10 and 20 can be returned as 55. A constant sample should keep its value. Only the two adjacent entries in the specified slice contribute to its midpoint. | [Controls](rank-summaries.md) · local review |
 
 ## Documentation only
 

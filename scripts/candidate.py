@@ -563,6 +563,7 @@ def expected_outcomes(outstanding, revision=None):
     if "enumeration-004" in outstanding:
         failures.update({
             "DependentCentersTest.extended",
+            "BranchedCentersTest.pairedArms",
         })
     if "modelxy-001" in outstanding:
         failures.update({
@@ -573,6 +574,16 @@ def expected_outcomes(outstanding, revision=None):
             "ModelRowIdentityTest.sorted",
             "ModelRowIdentityTest.splits",
             "ModelRowIdentityTest.targets",
+        })
+    if "clipboard-002" in outstanding:
+        failures.update({
+            "ClipboardBlockTest.classicAdapter",
+            "ClipboardBlockTest.largeReaction",
+            "ClipboardBlockTest.lengthLimit",
+        })
+    if "clipboard-001" in outstanding:
+        failures.update({
+            "ReactionTextTest.plainSmiles",
         })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})

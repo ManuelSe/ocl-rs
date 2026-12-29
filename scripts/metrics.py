@@ -1368,8 +1368,13 @@ def check_tests(cases):
             "sketch-003",
             "analyticalsvr-001",
             "modelxy-001",
+            "clipboard-001",
+            "clipboard-002",
+            "smilenn-001",
+            "histogram-008",
+            "median-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 806,
+        and len(deviations) == len(gate["unresolved"]) == 811,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -8078,5 +8078,55 @@
     "evidence": "docs/model-rows.md",
     "observed": "An indexed selection returns [2, 0] without labels. An in-place swap copies the same value twice. A matrix-only model throws on clone.",
     "expected": "Keep source indices and labels paired with each selected X/Y row. Copy from the original data and preserve absent optional metadata."
+  },
+  {
+    "id": "clipboard-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionTextTest.embeddedCode",
+    "control": "ReactionTextTest.fileAndCode",
+    "evidence": "docs/clipboard-formats.md",
+    "observed": "Plain CCO>>CC=O returns null after a stream error. RXN text written by OpenChemLib throws while decoding the whole file as a reaction code.",
+    "expected": "One reactant and one product should be recovered from either text representation."
+  },
+  {
+    "id": "clipboard-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClipboardBlockTest.encodedLengths",
+    "control": "ClipboardBlockTest.exactBoundary",
+    "evidence": "docs/clipboard-formats.md",
+    "observed": "With UTF-8 the name café is marked as four bytes instead of five. A 321-byte embedded reaction line is marked as 65 bytes.",
+    "expected": "Each prefix should match its encoded payload. A block with any line above 255 bytes cannot be represented."
+  },
+  {
+    "id": "smilenn-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NeuralCopyTest.ownership",
+    "control": "NeuralCopyTest.continuation",
+    "evidence": "docs/neural-regression.md",
+    "observed": "The bytes for an untouched copy change after prediction on its source. Saving the last of four successive copies traverses five networks.",
+    "expected": "A clone should contain its own layers and learning state. Saving it should require only one network."
+  },
+  {
+    "id": "histogram-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DiscreteHistogramTest.integerArithmetic",
+    "control": "DiscreteHistogramTest.bounds",
+    "evidence": "docs/rank-summaries.md",
+    "observed": "With one observation in each of 100 bins, the 28th bin is selected at 29 percent. Generating four integer bins over ±2 billion throws. Negative column labels can be joined.",
+    "expected": "The cumulative count reaches 29 in the 29th bin. Four representable intervals cover the requested span."
+  },
+  {
+    "id": "median-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RankSummaryTest.midpointAndSign",
+    "control": "RankSummaryTest.ranks",
+    "evidence": "docs/rank-summaries.md",
+    "observed": "In CC.O both carbons are disconnected from oxygen and both matrix entries are −1. The integer summary returns 0. The median of a slice containing 10 and 20 can be returned as 55.",
+    "expected": "A constant sample should keep its value. Only the two adjacent entries in the specified slice contribute to its midpoint."
   }
 ]
