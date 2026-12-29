@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-247 additional methods exercise consequences of the same findings.
+249 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -250,6 +250,8 @@ basis. None of these sites authorizes a scientific exception.
 | VerticalPanelTest.alignment | Horizontal and vertical alignment include the outer gaps in the available space, displacing centered and trailing components. |
 | VerticalPanelTest.resize | Hiding the first button and shrinking a panel leaves a stale position on the last visible component. |
 | ChemistryPopupTest.beforeContent | Right-clicking a read-only reaction view before any content has been supplied reads the missing depiction while building the save menu. |
+| BondSelectionHydrogenTest.worker | The normal conversion worker catches the mask failure and returns no fragments for the two selected heavy bonds. |
+| BondSelectionHydrogenTest.threonine | An explicit-hydrogen stereocenter needs the larger bond mask, current parities and preservation of the omitted wedge during the copy. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -316,8 +318,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3153 JUnit methods, the following release check
-requires 989 specific failures among 3152 portable methods. Four are
+For the test revision with 3159 JUnit methods, the following release check
+requires 993 specific failures among 3158 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -445,6 +447,7 @@ For queryeditor-002, 2 additional checks are required.
 For syncreator-001, 1 additional check is required.
 For wmf-007, 2 additional checks are required.
 For verticalflow-001, 2 additional checks are required.
+For bondvector-002, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -830,7 +833,8 @@ rejects the comparison.
     --outstanding modelerror-001 --outstanding smilelanczos-001 \
     --outstanding wmf-007 --outstanding errorreport-001 \
     --outstanding uniquelist-001 --outstanding slidingwindow-001 \
-    --outstanding verticalflow-001 --outstanding srsearch-004 \
+    --outstanding verticalflow-001 --outstanding bondvector-002 \
+    --outstanding frag3d-005 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

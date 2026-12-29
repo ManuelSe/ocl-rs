@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 840 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 842 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Masked edits](masked-edit-paths.md) | 80 stereo drawings, worker and copy controls | Keep mask and parity corrections together |
+| [Planar fragments](planar-fragments.md) | 270 placements and 192 stereo comparisons | Crossed bonds and wedge drawings |
+| [Index migration](tautomer-transfer-scope.md) | 26 queries per pairing | Mixed generation keys, one-way paths |
+| [Record imports](review-import-paths.md) | 43 local checks | Mixed record policy and path conventions |
 | [Cyclic arms](cyclic-arms.md) | 2,048 inputs with 16 meso classes | Fused and relative cases |
 | [Allene queries](query-axis.md) | 360 checks, four targets each with two parser modes | Approval hold against #280 |
 | [Sketch interaction](sketch-interaction.md) | 84 pooled round trips | Native viewers |
@@ -423,11 +427,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1087 differences across
-840 focused regressions and 247 related methods. All 779 distinct paired
+time with proposed expectations. The pin produced 1091 differences across
+842 focused regressions and 249 related methods. All 781 distinct paired
 controls passed.
 
-The 3153 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3159 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

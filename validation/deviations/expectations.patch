@@ -5256,3 +5256,25 @@
 
    // Read-only, no drag or drop, no content to save. These cases must never display a menu.
    private static JChemistryView empty(int type) {
+--- a/BondSelectionHydrogenTest.java
++++ b/BondSelectionHydrogenTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BondSelectionHydrogenTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule ethanol(int isotope, int helper) {
+     var m = new StereoMolecule();
+--- a/FlatFragmentTest.java
++++ b/FlatFragmentTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlatFragmentTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule input(int n, double z, boolean vertical, boolean reverse) {
+     var m = new StereoMolecule();

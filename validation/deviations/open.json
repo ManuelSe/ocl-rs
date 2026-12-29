@@ -8418,5 +8418,25 @@
     "evidence": "docs/layout-measurement.md",
     "observed": "For four 15-unit controls in a 31 × 92 panel, the final control is placed at (0, 0).",
     "expected": "At (8, 67), the last control leaves the four-unit gap and six-unit bottom inset."
+  },
+  {
+    "id": "bondvector-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BondSelectionHydrogenTest.plainHydrogen",
+    "control": "BondSelectionHydrogenTest.ordinaryAndIsotopic",
+    "evidence": "docs/masked-edit-paths.md",
+    "observed": "Both selections from explicit-hydrogen ethanol are consumed. Two exceptions are printed and no fragment is returned.",
+    "expected": "Two fragments, one C–C and one C–O. O–H is not selected."
+  },
+  {
+    "id": "frag3d-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlatFragmentTest.centeredPlane",
+    "control": "FlatFragmentTest.rotatedPlane",
+    "evidence": "docs/planar-fragments.md",
+    "observed": "Decoding the horizontal fragment gives two atoms and a carbon–carbon distance of 1.50 Å.",
+    "expected": "Like the rotated control, the fragment should have four atoms and a carbon–carbon distance of 1.20 Å to two decimal places."
   }
 ]

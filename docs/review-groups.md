@@ -779,3 +779,20 @@ were rejected, and 659 member labels were visible at both widths.
 The local app also blocks molecule3d-group-001 while a match on a
 reordered target is being investigated. The browser and server rejected
 both this group and molfile-003. No approval was recorded.
+
+## December 29 selection and fragment output
+
+The bond selection draft includes both graph-copy changes and the
+existing query transfer correction. A mask extension alone exposed
+24 configuration errors among 80 inputs. The second group covers
+enumeration and coordinate preservation in Fragmenter3D. Six examples
+and their paired tests were repeated on the grouped changes.
+
+Before pooling, 481 proposals with 570 overlapping pairs passed.
+After pooling 478 proposals with 568 overlapping pairs produced the
+same tree `6a5b4fee860e78e1637e5eafa3d94dce1117f527` in both ordinary
+and both squash orders. The 402 pending proposals retain 661 ratings.
+The registry and header error review and the tautomer index migration
+warning are attached to the relevant pending drafts. Keep markush-003
+blocked until unrestricted alternatives have been checked on a revised
+proposal. The browser and server rejected the held revision.

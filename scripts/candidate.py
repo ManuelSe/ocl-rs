@@ -632,6 +632,11 @@ def expected_outcomes(outstanding, revision=None):
             "VerticalPanelTest.alignment",
             "VerticalPanelTest.resize",
         })
+    if "bondvector-002" in outstanding:
+        failures.update({
+            "BondSelectionHydrogenTest.worker",
+            "BondSelectionHydrogenTest.threonine",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

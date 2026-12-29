@@ -843,7 +843,9 @@
     "errorreport-001",
     "uniquelist-001",
     "slidingwindow-001",
-    "verticalflow-001"
+    "verticalflow-001",
+    "bondvector-002",
+    "frag3d-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

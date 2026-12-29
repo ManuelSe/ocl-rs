@@ -1767,3 +1767,16 @@ For cyclic ligands reverse the marker at each substituted site when
 traversing that arm in the opposite direction. Keep the expected edge
 count for the default acyclic Java probe. Explicitly opt into a graph
 with two cycles for this series.
+
+## 2026-12-29 · Masked copies and migration
+
+When a bounds fix turns a failed extraction into a returned molecule,
+check the configuration and the selected endpoints on that molecule.
+Ship the mask and omitted-wedge changes together. In 3D fragment
+storage, compare both stored identity and identity recomputed after
+decoding. Retain the existing path for flat wedge and crossed-bond
+drawings after two broader changes altered stereo.
+
+Keep independent tests for matching current data and matching
+stored keys across generations. A key correction that passes all
+same-version searches may still require a coordinated rebuild.

@@ -587,6 +587,11 @@ class CandidateComparison(unittest.TestCase):
                 "VerticalPanelTest.alignment",
                 "VerticalPanelTest.resize",
             }),
+            ("bondvector-002", {
+                "BondSelectionHydrogenTest.plainHydrogen",
+                "BondSelectionHydrogenTest.worker",
+                "BondSelectionHydrogenTest.threonine",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
