@@ -1481,3 +1481,20 @@ limitation visible. Add the real 0GX example to ring-004 without
 opening a second proposal. Record automap-001 at S2-A. Retain S2-B
 for search-009 and ppnode-009 because the fallback contract and the
 frequency of very large nodes are uncertain.
+
+## 2026-12-29 · Shape records and reaction space
+
+Rate the wrong reconstructed stereoisomer and missing reaction
+participants S3-A. Keep conformer generation settings separate
+from descriptor encoding because their compatibility risks differ.
+Keep the library sampling policy under S3-B review. A finite preview
+can be shorter than requested. Group the role, initialization and
+sampling changes behind a single chemical space example with three
+modes. Use a separate temporary working directory for each run.
+Maintain legacy format checks for shape records. No correction to a
+writer can restore an atom permutation already lost in saved data.
+
+Predefine a family of 1,568 paired comparisons for three rotors.
+Count exhaustion as an outcome at every slot to avoid selecting for
+longer surviving trajectories. Keep these results outside the release
+decision until collection, replay and review are complete.

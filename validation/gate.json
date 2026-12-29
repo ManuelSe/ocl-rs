@@ -718,7 +718,13 @@
     "extfunc-013",
     "automap-001",
     "search-009",
-    "ppnode-009"
+    "ppnode-009",
+    "conformergen-006",
+    "flexogen-001",
+    "shape-008",
+    "shape-009",
+    "chemspace-001",
+    "syncreator-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

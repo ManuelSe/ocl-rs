@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 715 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 721 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Chemical space](chemical-space.md) | Six tests including two-role enumeration | Large preview policy and concurrency |
+| [Shape records](shape-handler.md) | Seven tests with stereoisomers and isotope coordinates | Earlier misordered records require regeneration |
+| [Flexophore](flexophore-creation.md) | Nine creation tests, 42 new calls | Cancellation during generation |
+| [Torsion choices](torsion-choices.md) | Five tests, 729 ordered pairs | Different encoders can use the same keys |
+| [Nitro groups](aromatic-resolver.md#re-encoded-ccd-nitro-groups) | 500 records, four orderings and two representations | Modified inputs only |
+| [Three rotors](three-rotors.md) | Protocol and three comparator tests | Collection in progress |
 | [Reaction seeds](reaction-seeds.md) | Seven tests and repeated mappings | Larger reaction families |
 | [Node scores](node-similarity.md) | Five direct and factory modes | Prevalence of large nodes |
 | [Structure lookup](structure-lookups.md) | Eight tests covering 17 signatures | Missing column policy |
@@ -320,11 +326,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 877 differences across
-715 focused regressions and 162 related methods. All 655 distinct paired
+time with proposed expectations. The pin produced 883 differences across
+721 focused regressions and 162 related methods. All 661 distinct paired
 controls passed.
 
-The 2473 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2500 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -346,7 +352,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 396 groups with at least one measured entry. In 165 groups every public
+The [component analysis](scope.md#dependency-group-review) found 399 groups with at least one measured entry. In 168 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 31 groups.
@@ -365,16 +371,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5635 of 13,582 public
-declarations, leaving 7,947 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5727 of 13,582 public
+declarations, leaving 7,855 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 353
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 356
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,268 were entered](../reports/reach.json)
-(61.0%), 5635 were explicitly called (54.9%) and 5482 were both entered and explicitly called. 153 targets without a measured entry
+Of 10,268 public methods and constructors, [6,288 were entered](../reports/reach.json)
+(61.2%), 5727 were explicitly called (55.8%) and 5567 were both entered and explicitly called. 160 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -590,7 +596,7 @@ is made from internal execution.
 | CompoundFileHelper | 363 / 364 | 281 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
 | DWARFileCreator | 144 / 147 | 65 / 66 |
-| DWARFileParser | 349 / 374 | 242 / 286 |
+| DWARFileParser | 349 / 374 | 244 / 286 |
 | Mol2FileParser | 173 / 186 | 98 / 128 |
 | ODEFileParser | 141 / 144 | 102 / 118 |
 | RDFileParser | 130 / 135 | 77 / 84 |
@@ -629,12 +635,12 @@ is made from internal execution.
 | MCHelper | 82 / 83 | 26 / 28 |
 | OptimizerLBFGS | 95 / 97 | 37 / 38 |
 | AtomicGaussian | 32 / 32 | 0 / 0 |
-| DescriptorHandlerShape | 135 / 153 | 28 / 36 |
+| DescriptorHandlerShape | 144 / 153 | 31 / 36 |
 | DescriptorHandlerShapeOneConf | 11 / 11 | 0 / 0 |
 | EncodeFunctions | 26 / 27 | 4 / 4 |
 | EvaluableOverlap | 195 / 196 | 45 / 50 |
 | Gaussian3D | 63 / 63 | 2 / 2 |
-| PheSAAlignment | 174 / 176 | 45 / 47 |
+| PheSAAlignment | 175 / 176 | 46 / 47 |
 | PheSAAlignment$PheSAResult | 59 / 59 | 0 / 0 |
 | ShapeVolume | 306 / 316 | 79 / 84 |
 | VolumeGaussian | 62 / 62 | 0 / 0 |
@@ -737,18 +743,18 @@ is made from internal execution.
 | SolutionCompleteGraph | 75 / 76 | 23 / 24 |
 | svm | 426 / 899 | 235 / 580 |
 | BaseConformer | 222 / 244 | 132 / 162 |
-| ConformerGenerator | 420 / 441 | 269 / 297 |
+| ConformerGenerator | 420 / 441 | 272 / 297 |
 | ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
 | RigidFragment | 33 / 34 | 7 / 8 |
 | RigidFragmentCache | 189 / 213 | 76 / 98 |
 | RigidFragmentProvider | 184 / 194 | 120 / 126 |
 | RotatableBond | 138 / 206 | 81 / 148 |
-| TorsionSet | 52 / 52 | 21 / 24 |
+| TorsionSet | 52 / 52 | 22 / 24 |
 | TorsionSetEliminationRule | 19 / 19 | 12 / 12 |
 | TorsionSetEncoder | 87 / 87 | 40 / 40 |
 | TorsionSetStrategy | 179 / 216 | 108 / 138 |
 | TorsionSetStrategyLikelySystematic | 61 / 72 | 39 / 54 |
-| TorsionSetStrategyRandom | 34 / 35 | 24 / 26 |
+| TorsionSetStrategyRandom | 34 / 35 | 25 / 26 |
 | AxialStereoRule | 59 / 103 | 54 / 94 |
 | ConformationSelfOrganizer | 325 / 549 | 258 / 336 |
 | DistanceRule | 366 / 389 | 221 / 256 |

@@ -519,6 +519,12 @@
         "signatures": 6
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHist",
+        "dependencies": 53,
+        "dependenciesMissingOverlap": 39,
+        "signatures": 33
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.MDHIndexTables",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -537,9 +543,15 @@
         "signatures": 7
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.generator.ConformerGeneratorStageTries",
+        "dependencies": 123,
+        "dependenciesMissingOverlap": 79,
+        "signatures": 11
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.MultCoordFragIndex",
         "dependencies": 59,
-        "dependenciesMissingOverlap": 45,
+        "dependenciesMissingOverlap": 44,
         "signatures": 7
       },
       {
@@ -561,9 +573,15 @@
         "signatures": 7
       },
       {
+        "component": "com.actelion.research.chem.phesa.DescriptorHandlerShape",
+        "dependencies": 157,
+        "dependenciesMissingOverlap": 101,
+        "signatures": 30
+      },
+      {
         "component": "com.actelion.research.chem.phesa.DescriptorHandlerShapeOneConf",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 102,
+        "dependenciesMissingOverlap": 101,
         "signatures": 4
       },
       {
@@ -575,43 +593,43 @@
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MDHFeature",
         "dependencies": 95,
-        "dependenciesMissingOverlap": 74,
+        "dependenciesMissingOverlap": 73,
         "signatures": 13
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreGenerator",
         "dependencies": 98,
-        "dependenciesMissingOverlap": 77,
+        "dependenciesMissingOverlap": 76,
         "signatures": 17
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
         "dependencies": 195,
-        "dependenciesMissingOverlap": 141,
+        "dependenciesMissingOverlap": 139,
         "signatures": 4
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.PPNodeVizMultCoord",
         "dependencies": 61,
-        "dependenciesMissingOverlap": 46,
+        "dependenciesMissingOverlap": 45,
         "signatures": 1
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHelper",
         "dependencies": 197,
-        "dependenciesMissingOverlap": 142,
+        "dependenciesMissingOverlap": 140,
         "signatures": 6
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizHiddenPPPoints",
         "dependencies": 95,
-        "dependenciesMissingOverlap": 74,
+        "dependenciesMissingOverlap": 73,
         "signatures": 20
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.PPNodeVizHelper",
         "dependencies": 62,
-        "dependenciesMissingOverlap": 46,
+        "dependenciesMissingOverlap": 45,
         "signatures": 5
       },
       {
@@ -629,7 +647,7 @@
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreExtractorHelper",
         "dependencies": 54,
-        "dependenciesMissingOverlap": 40,
+        "dependenciesMissingOverlap": 39,
         "signatures": 2
       },
       {
@@ -695,7 +713,7 @@
       {
         "component": "com.actelion.research.chem.docking.shape.ShapeDocking",
         "dependencies": 158,
-        "dependenciesMissingOverlap": 102,
+        "dependenciesMissingOverlap": 101,
         "signatures": 3
       },
       {
@@ -994,8 +1012,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 353,
-    "withEntries": 396,
+    "withCalls": 356,
+    "withEntries": 399,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1019,10 +1037,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 5478,
+      "both": 5563,
       "callable": 9773,
-      "entered": 6076,
-      "explicit": 5631,
+      "entered": 6096,
+      "explicit": 5723,
       "owners": 977
     },
     "restrictedChain": {
@@ -1035,12 +1053,12 @@
   },
   "groups": {
     "coordinates": {
-      "both": 572,
-      "branch": 4790,
+      "both": 587,
+      "branch": 4795,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 630,
-      "explicit": 582,
+      "explicit": 597,
       "line": 8330,
       "lineTotal": 9525,
       "public": 657
@@ -1069,7 +1087,7 @@
     },
     "formats": {
       "both": 425,
-      "branch": 4640,
+      "branch": 4642,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 523,
@@ -1134,13 +1152,13 @@
       "public": 289
     },
     "models": {
-      "both": 955,
-      "branch": 5109,
+      "both": 992,
+      "branch": 5162,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 1140,
-      "explicit": 972,
-      "line": 10474,
+      "entered": 1155,
+      "explicit": 1014,
+      "line": 10570,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -1156,43 +1174,43 @@
       "public": 292
     },
     "search": {
-      "both": 286,
-      "branch": 2465,
+      "both": 288,
+      "branch": 2514,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 326,
-      "explicit": 297,
-      "line": 4446,
+      "entered": 328,
+      "explicit": 299,
+      "line": 4543,
       "lineTotal": 5840,
       "public": 402
     },
     "shape": {
-      "both": 331,
-      "branch": 915,
+      "both": 362,
+      "branch": 925,
       "branchTotal": 1133,
       "declarations": 488,
-      "entered": 397,
-      "explicit": 351,
-      "line": 3196,
+      "entered": 400,
+      "explicit": 384,
+      "line": 3224,
       "lineTotal": 3389,
       "public": 425
     },
     "support": {
       "both": 504,
-      "branch": 1468,
+      "branch": 1469,
       "branchTotal": 4396,
       "declarations": 1564,
       "entered": 587,
       "explicit": 504,
-      "line": 3788,
+      "line": 3789,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "626f4982749a901a2053ebf2371aa805230a745a7b725010a8544fcc91af1a43",
+  "inventory": "408c9605b60d0ac2c3df8640e89ddb9dd9ba63bb2cba3bb023f0f421e21d8ea6",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "fea5a304a90df5be575578f99173a19fb4aff30bf3507f8f0bea243efa1aba4f",
+  "records": "fa496e39c1dd370df37f9a75203e64f86ef259974b6cf8f4d351e41b85d3abe6",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1220,5 +1238,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "0d9595d8bfcd8e955d4da596924df6949d5d3ac537dc2f25c08a5e6eb4202fd3"
+  "tests": "017b42c52ce0c288aa25d6f5e847e33ebe47eca6983429c332f0ff773474e310"
 }

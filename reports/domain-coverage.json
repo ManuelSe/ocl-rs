@@ -2898,7 +2898,7 @@
     },
     "com.actelion.research.chem.io.DWARFileParser": {
       "BRANCH": [
-        242,
+        244,
         286
       ],
       "LINE": [
@@ -3436,15 +3436,15 @@
     },
     "com.actelion.research.chem.phesa.DescriptorHandlerShape": {
       "BRANCH": [
-        28,
+        31,
         36
       ],
       "LINE": [
-        135,
+        144,
         153
       ],
       "METHOD": [
-        29,
+        32,
         32
       ]
     },
@@ -3502,11 +3502,11 @@
     },
     "com.actelion.research.chem.phesa.PheSAAlignment": {
       "BRANCH": [
-        45,
+        46,
         47
       ],
       "LINE": [
-        174,
+        175,
         176
       ],
       "METHOD": [
@@ -4920,7 +4920,7 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        269,
+        272,
         297
       ],
       "LINE": [
@@ -5004,7 +5004,7 @@
     },
     "org.openmolecules.chem.conf.gen.TorsionSet": {
       "BRANCH": [
-        21,
+        22,
         24
       ],
       "LINE": [
@@ -5074,7 +5074,7 @@
     },
     "org.openmolecules.chem.conf.gen.TorsionSetStrategyRandom": {
       "BRANCH": [
-        24,
+        25,
         26
       ],
       "LINE": [

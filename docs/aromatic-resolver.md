@@ -107,3 +107,42 @@ total charge −1 on the pin, release 2026.12.2, snapshot 4a80692d and
 the prior combined JAR. The isolated change and the new combined JAR
 gave neutral molecules in all 96 cases. All 192 explicitly localized
 controls gave neutral molecules.
+
+## Re-encoded CCD nitro groups
+
+Use the [development partition](ccd.md) in two fresh work directories.
+
+```sh
+ref=reports/local/ccd-merged208/reference.jsonl
+python3 scripts/ccd_nitro.py "$ref" reports/local/nitro-pin
+python3 scripts/ccd_nitro.py "$ref" reports/local/nitro-fixed --jar "$isolated"
+```
+
+The [selector](../scripts/ccd_nitro.py) uses only source atom types,
+formal charges and adjacency. Restrict elements to H, C, N, O, F,
+Cl, Br and I with no isotope labels and no unknown charges. Require
+one N⁺ bound to carbon by a single bond and to two terminal oxygens
+by a double and single bond respectively. Only the latter oxygen
+is charged (−1) and all remaining atoms are neutral. This selects
+500 structures. Preserve explicit H and track their reordering.
+
+The [probe](../validation/differential/CcdNitro.java) reverses atom
+and bond insertion separately and together. With original orders
+and formal charges, changing charges is disabled. A second series
+removes the two charges, replaces the two N–O bonds with delocalized
+bonds and permits the resolver to infer charges. Either oxygen may
+carry the single bond. Both series check every charge against the
+electron-counting rules above and require successful resolution.
+
+| Build | Original failures / 2,000 | Re-encoded failures / 2,000 |
+|---|---:|---:|
+| [8b796f0e](../reports/ccd-nitro-pin.json), 2026.12.2, 4a80692d | 0 | 118 |
+| [aromaticity-002](../reports/ccd-nitro-aromaticity-002.json), 435-head combined tree b6fe3159 | 0 | 0 |
+
+Each build was run twice. Captures were byte-identical within each
+row. Extra negative charge appeared on the double-bonded oxygen for
+47 distinct records, including 16 with errors in all four orders.
+In the report mask, bit k identifies a failing re-encoding with atom
+order reversed if k & 1 and bond order reversed if k & 2. This
+experiment changes the representation deliberately. The 118 failures
+do not indicate errors in the source dictionary.

@@ -1,0 +1,13 @@
+{
+  "affected": 0,
+  "capture": "ee7da9a680ea24df3ba309d0c679c3f677c9190d9ec79168787351034121fa9f",
+  "delocalized": 2000,
+  "explicit": 2000,
+  "extraCharges": 0,
+  "library": "543aa883ae039b4c8b117d8cae23ba97565d32e392e39ab652228679778f3372",
+  "masks": {},
+  "probe": "f0020a1169a8be82980983b9e101281560702f7dce83536ad16bbbcdc3140861",
+  "projection": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "records": 500,
+  "script": "5b4e7c1875d4b8499492508f7156269cb5f44985f7210d15bda0cea5833735bc"
+}

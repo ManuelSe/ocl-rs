@@ -1277,8 +1277,14 @@ def check_tests(cases):
             "automap-001",
             "search-009",
             "ppnode-009",
+            "conformergen-006",
+            "flexogen-001",
+            "shape-008",
+            "shape-009",
+            "chemspace-001",
+            "syncreator-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 715,
+        and len(deviations) == len(gate["unresolved"]) == 721,
         "review discrepancy registry",
     )
     for d in deviations:

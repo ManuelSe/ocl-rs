@@ -513,6 +513,7 @@ def main():
             run(sys.executable, "scripts/test_status.py")
             run(sys.executable, "scripts/test_two_rotors.py")
             run(sys.executable, "scripts/test_return_depth.py")
+            run(sys.executable, "scripts/test_three_rotors.py")
             run(sys.executable, "scripts/test_audit_return_depth.py")
             run(sys.executable, "scripts/test_depth_archive.py")
             run(sys.executable, "scripts/depth_archive.py")

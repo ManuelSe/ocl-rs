@@ -3993,3 +3993,58 @@
 +  private static final boolean PIN = false;
    private static final int C = 390, N = 391, O = 392, F = 9, SP2_O = 264;
    private static final double EPS = 1e-11;
+--- a/TorsionChoiceTest.java
++++ b/TorsionChoiceTest.java
+@@ -7,7 +7,7 @@
+ import org.openmolecules.chem.conf.gen.*;
+
+ class TorsionChoiceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static ConformerGenerator chain(int n) {
+     var m = new SmilesParser().parseMolecule("C".repeat(n));
+--- a/FlexophoreCreationTest.java
++++ b/FlexophoreCreationTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreCreationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-10;
+
+   private static Molecule3D mol(String s) {
+--- a/ShapeHandlerTest.java
++++ b/ShapeHandlerTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ShapeHandlerTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule hexane() {
+     return new SmilesParser().parseMolecule("CCCCCC");
+--- a/ShapeRecordTest.java
++++ b/ShapeRecordTest.java
+@@ -10,7 +10,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class ShapeRecordTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = .003; // 13-bit volume coordinates, small molecules only
+
+   private static StereoMolecule formyl(int isotope,boolean canonical) {
+--- a/ChemicalSpaceTest.java
++++ b/ChemicalSpaceTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class ChemicalSpaceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static StereoMolecule mol(String s) {

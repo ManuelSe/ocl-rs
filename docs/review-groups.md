@@ -314,3 +314,42 @@ orders. The independent integration gave the same tree
 The search proposal combines both descriptor paths. The PPNode
 proposal covers serial scoring and workspace size. Seed numbering
 is independent. The existing molfile hold remains in force.
+
+## Drawing, structure and reader consolidation
+
+Six more pairs were combined. Existing individual examples were run
+on the original parent, isolated patch and combined pair. All 24
+regression and control checks passed on the grouped revisions.
+
+| Group | Original suffixes | Shared review question |
+|---|---|---|
+| drawing-group-001 | 001, 005 | Can the drawing be restored after saving? |
+| drawing-group-002 | 002, 003 | Are dimensions measured at display scale? |
+| structurecalc-group-002 | 002, 004 | Are path entries complete and distinct? |
+| structurecalc-group-006 | 006, 007 | Are the selected atoms retained on extraction? |
+| pdb-group-015 | 015, 016 | Are header dates and transformation records recovered? |
+| indexed-group-002 | 002, 003 | Can static fingerprint helpers be used independently? |
+
+Moving from 441 to 435 heads retained tree
+`b6fe31591ccc336e04a75afbb1a02d1ed51e0bc3`. The 666 remaining
+overlaps merged both ways. After adding five further heads,
+all 668 overlaps and both 440-head integrations passed with tree
+`3850ea81e335a63dbb4ab687688417e34bb545cd`. The GitHub check
+at 09:26 UTC matched all 76 open heads and reported all as mergeable
+on 46b34fc3. Neither check guarantees future merges or scientific
+agreement. The molfile hold remains active.
+
+## December 29 pair verification
+
+The original batch script tested one direction per overlapping pair
+and compared the complete aggregate in both orders. The publication
+check also considered both orders against upstream. For the updated
+batch script, compare the two direct merge trees and separately
+compare each ordering starting at the upstream base. Refuse a clean
+merge if the resulting trees differ. A synthetic union merge driver
+exercises this condition. The changes and temporary commits stay
+in a disposable object directory.
+
+The stricter batch check reproduced the 691-pair reaction checkpoint,
+the 666-pair consolidation and the 668-pair chemical space checkpoint
+above. Both orders were tested on and off the current upstream base.

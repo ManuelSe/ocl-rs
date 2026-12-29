@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [715 characterizations](../validation/deviations/open.json) remain
+All [721 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 364 awaiting review. Of the latter, 120 grouped
-drafts and 244 singles cover 533 findings. Every pending severity and
+87 merged, 76 open, 364 awaiting review. Of the latter, 126 grouped
+drafts and 238 singles cover 539 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -816,6 +816,12 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | automap-001 | Assigning the two carbons label 42 throws ArrayIndexOutOfBoundsException before the oxygens are paired. The two carbon labels should remain 42 and both oxygens should be assigned the free label 1. | [Controls](reaction-seeds.md) · local review |
 | search-009 | At a FragFp threshold of 1, CCO.NN matches ethanol with the supplied largest-fragment fingerprint and misses it with the fingerprint calculated by StructureSearch. The same query and row should match whether the requested fingerprint is supplied or calculated. | [Controls](structure-lookups.md) · local review |
 | ppnode-009 | After simple mode has been selected, a request for carbon mode still gives 0.844856 for carbon versus oxygen. Comparing a realized node with 21 valid types to itself throws. The requested carbon rule excludes the cross-element pair. The wide self-comparison has a perfect match for every type. | [Controls](node-similarity.md) · local review |
+| conformergen-006 | Null and unrelated objects cause exceptions in TorsionSet.equals. A one-word key compares equal to its longer prefix extension while the reverse comparison throws. Equality should be symmetric and reject null or other types. Equal keys need matching hashes. | [Controls](torsion-choices.md) · local review |
+| flexogen-001 | With an always-cancelled thread master, a conformer and four heavy-atom coordinates are returned for NCCO. Without cancellation a null output list throws NullPointerException. Cancellation should stop retries. Generation should work without an output list and still update the molecule. | [Controls](flexophore-creation.md) · local review |
+| shape-008 | Hexane still yields four volumes after setMaxConfs(1). A supplied thread master is never polled. The new limit should apply to the next generated ensemble. The generator should consult the supplied thread master. | [Controls](shape-handler.md) · local review |
+| shape-009 | In formaldehyde the carbon and oxygen references are reversed. Reconstructed stereochemical identities differ for both tested fluoroethanol enantiomers. A deuterium update receives the ordinary hydrogen’s coordinates. Each Gaussian should still refer to its original atom. Isotope positions and molecular identity should survive the round trip. | [Controls](shape-handler.md) · local review |
+| chemspace-001 | Adding the exchange rule through setReactions gives no products. With role A empty the nitrogen block is written under A. Four ordered pairs with only three distinct products keep the sampler running. The same two products should be generated as with constructor setup. Nitrogen belongs under B. Small symmetric libraries should finish after all pairs have been visited. | [Controls](chemical-space.md) · local review |
+| syncreator-001 | The acetyl fragment is lost. Reassembly leaves CO[U] with a connector still attached. An unprepared hand-built pair of reactants can also fail during map lookup. Both pieces from the first reactant must survive in its synthon. Reassembly should recover methyl acetate without any connectors. | [Controls](chemical-space.md) · local review |
 
 ## Documentation only
 

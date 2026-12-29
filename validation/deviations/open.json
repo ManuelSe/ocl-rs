@@ -7168,5 +7168,65 @@
     "evidence": "docs/node-similarity.md",
     "observed": "After simple mode has been selected, a request for carbon mode still gives 0.844856 for carbon versus oxygen. Comparing a realized node with 21 valid types to itself throws.",
     "expected": "The requested carbon rule excludes the cross-element pair. The wide self-comparison has a perfect match for every type."
+  },
+  {
+    "id": "conformergen-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionChoiceTest.equality",
+    "control": "TorsionChoiceTest.totalOrder",
+    "evidence": "docs/torsion-choices.md",
+    "observed": "Null and unrelated objects cause exceptions in TorsionSet.equals. A one-word key compares equal to its longer prefix extension while the reverse comparison throws.",
+    "expected": "Equality should be symmetric and reject null or other types. Equal keys need matching hashes."
+  },
+  {
+    "id": "flexogen-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexophoreCreationTest.optionalOutputAndCancellation",
+    "control": "FlexophoreCreationTest.generationControl",
+    "evidence": "docs/flexophore-creation.md",
+    "observed": "With an always-cancelled thread master, a conformer and four heavy-atom coordinates are returned for NCCO. Without cancellation a null output list throws NullPointerException.",
+    "expected": "Cancellation should stop retries. Generation should work without an output list and still update the molecule."
+  },
+  {
+    "id": "shape-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeHandlerTest.generatorSettings",
+    "control": "ShapeHandlerTest.constructorLimits",
+    "evidence": "docs/shape-handler.md",
+    "observed": "Hexane still yields four volumes after setMaxConfs(1). A supplied thread master is never polled.",
+    "expected": "The new limit should apply to the next generated ensemble. The generator should consult the supplied thread master."
+  },
+  {
+    "id": "shape-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ShapeRecordTest.orderAndIsotopes",
+    "control": "ShapeRecordTest.canonicalInput",
+    "evidence": "docs/shape-handler.md",
+    "observed": "In formaldehyde the carbon and oxygen references are reversed. Reconstructed stereochemical identities differ for both tested fluoroethanol enantiomers. A deuterium update receives the ordinary hydrogen’s coordinates.",
+    "expected": "Each Gaussian should still refer to its original atom. Isotope positions and molecular identity should survive the round trip."
+  },
+  {
+    "id": "chemspace-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChemicalSpaceTest.reactionSelection",
+    "control": "ChemicalSpaceTest.initialFunctionalization",
+    "evidence": "docs/chemical-space.md",
+    "observed": "Adding the exchange rule through setReactions gives no products. With role A empty the nitrogen block is written under A. Four ordered pairs with only three distinct products keep the sampler running.",
+    "expected": "The same two products should be generated as with constructor setup. Nitrogen belongs under B. Small symmetric libraries should finish after all pairs have been visited."
+  },
+  {
+    "id": "syncreator-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChemicalSpaceTest.roleContributions",
+    "control": "ChemicalSpaceTest.substitution",
+    "evidence": "docs/chemical-space.md",
+    "observed": "The acetyl fragment is lost. Reassembly leaves CO[U] with a connector still attached. An unprepared hand-built pair of reactants can also fail during map lookup.",
+    "expected": "Both pieces from the first reactant must survive in its synthon. Reassembly should recover methyl acetate without any connectors."
   }
 ]
