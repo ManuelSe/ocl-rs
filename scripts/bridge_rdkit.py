@@ -6,7 +6,7 @@ import rdkit
 from rdkit import Chem
 
 import bridge_corpus as b
-from common import local, require, sha, write
+from common import local, read, require, sha, write
 
 
 def check():
@@ -14,6 +14,7 @@ def check():
     sizes = Counter()
     digest = hashlib.sha256()
     raw = local / "bridges/false.tsv"
+    require(sha(raw) == read("reports/bridge-corpus.json")["capture"], "unverified bridge stream")
     with raw.open() as source:
         for key in b.keys():
             row = source.readline().rstrip("\n").split("\t")

@@ -74,3 +74,32 @@ decoded every class, explicitly walked both orientations and all six
 path permutations and consumed every input once. Building RDKit graphs
 from the decoded adjacency reproduced the external digest. This review
 does not settle release approval.
+
+## Replaying the independent graph audit
+
+The [decoder](../validation/regression/BridgeDecoder.java) reads each
+distinct ID once, without using any original numbering. It checks
+charge, isotope, radicals, bond type and fragment status after preparing
+ring helpers. The [audit](../scripts/bridge_decode.py) identifies the two
+junctions from adjacency alone. It walks each arm, rejects repeated sites
+and enumerates all twelve permutations explicitly. Remove every input
+from the set for its own decoded ID and require all sets to end empty.
+
+For an independent hydrogen histogram, count fixed labelings of each
+of the twelve permutations. A permutation cycle of length k can only
+receive one label. It contributes a factor 1 + xᵏ on the junctions
+or 1 + xᵏ + x²ᵏ on the arms. Average the products over all permutations.
+The coefficient of xⁿ must equal the number of classes with n hydrogens.
+
+```sh
+python3 scripts/test_bridge_decode.py
+.cache/comparison/bin/python scripts/bridge_decode.py
+cmp reports/bridge-decode.json reports/local/bridge-decode.json
+```
+
+Both drivers now verify the complete Java capture digest before
+comparison. The [decoder report](../reports/bridge-decode.json)
+reproduces the reviewed adjacency digest and independently reconstructs
+the same canonical SMILES digest from decoded bonds. The three control
+tests include unequal path lengths despite correct degrees, a substituted
+junction, duplicate edges and complete histogram symmetry.

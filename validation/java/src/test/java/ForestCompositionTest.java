@@ -115,4 +115,13 @@ class ForestCompositionTest {
   void diagnostics() {
     assertAll(ForestCompositionTest::omitted, ForestCompositionTest::retained);
   }
+
+  @Test
+  void completeSampleWithoutSplit() {
+    // No split is possible. Sampling round(4 * .99) distinct rows leaves none out.
+    double[][] same = {{0}, {0}, {0}, {0}};
+    var full = new RandomForest(null, same, new double[] {1, 3, 5, 7}, 1, 2, 2, 1, .99);
+    assertEquals(4, full.predict(same[0]));
+    assertEquals(0, full.error());
+  }
 }

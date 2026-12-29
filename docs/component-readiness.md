@@ -2,6 +2,13 @@
 
 See the [extended queue](#extended-review-queue-at-4c8a7d9) for the first eleven groups and [MDHIndexTables](#flexophore-index-tables) for the twelfth.
 
+The [matched method panel](method-windows.md) now covers 48
+dependency-free groups. The [MMFF and prediction checks](leaf-behavior.md)
+address the original review requests below for PeriodicTable, SortedPair
+and ParameterizedStringList, including the helium comment and narrowing.
+See [AtomicFloat](atomic-float.md) for the latest addition. Historical
+tables describe their named snapshots.
+
 ## Initial seven groups
 
 Snapshot at `fd0ef4f` on OpenChemLib `8b796f0e9e24d0e216baf42419806ed62f863ccf`.

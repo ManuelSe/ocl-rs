@@ -7,6 +7,8 @@ probe](../validation/differential/ReceiverProbe.java) observes the receiver
 at matching bytecode instructions in freshly compiled copies of the tests.
 It never rewrites an upstream class.
 
+See [paired test hits](method-windows.md) for concrete methods and constructors.
+
 ## Reproduction
 
 Run after a matching `coverage-java` capture in the current checkout.

@@ -1,0 +1,209 @@
+{
+  "calls": {
+    "BoundaryAuditTest.parameterRows": [
+      "com.actelion.research.chem.forcefield.mmff.PeriodicTable#row(I)I",
+      "com.actelion.research.chem.forcefield.mmff.PeriodicTable#rowtm(I)I"
+    ],
+    "ElectrostaticTest.pairKeys": [
+      "com.actelion.research.chem.forcefield.mmff.SortedPair#<init>(II)V",
+      "com.actelion.research.chem.forcefield.mmff.SortedPair#compareTo(Lcom/actelion/research/chem/forcefield/mmff/SortedPair;)I",
+      "com.actelion.research.chem.forcefield.mmff.SortedPair#equals(Ljava/lang/Object;)Z",
+      "com.actelion.research.chem.forcefield.mmff.SortedPair#hashCode()I",
+      "com.actelion.research.chem.forcefield.mmff.SortedPair#toString()Ljava/lang/String;"
+    ],
+    "LookupPanelTest.orderedPredictionDetails": [
+      "com.actelion.research.chem.prediction.ParameterizedStringList#<init>()V",
+      "com.actelion.research.chem.prediction.ParameterizedStringList#add(Ljava/lang/String;I)V",
+      "com.actelion.research.chem.prediction.ParameterizedStringList#getSize()I",
+      "com.actelion.research.chem.prediction.ParameterizedStringList#getStringAt(I)Ljava/lang/String;",
+      "com.actelion.research.chem.prediction.ParameterizedStringList#getStringTypeAt(I)I"
+    ]
+  },
+  "capture": "a7c0dbebd419b38369daed26dd4c04cee74f9f39e35ebd0df23b61e7cabcf246",
+  "driver": "6c1d41b8ead019b9dda91592de9a44f019057f08e0a8a3910cdcbafe002267f7",
+  "external": {
+    "inputs": 122,
+    "library": "21d2e4f0caddaabe008cc9375471ef4601b769f240660776b9c0bcb32b850cd0",
+    "rdkit": "2025.09.3"
+  },
+  "inputs": "3c954faddc36ad42c3c89f4cd18b54809323d00bc997df50482d6e0d891bddf2",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "junit": {
+    "sources": {
+      "BoundaryAuditTest.java": "48fd9bbff386870d1e202e3f6c4468d25f7fea6f82ade41c6e4ee32d575d89af",
+      "Challenge.java": "222d9276a9c6299d572771f3351094cf5bd51e095749b3711911ca98a3f75027",
+      "ElectrostaticTest.java": "422f21bcb7c1e26255f95a584a773d1026267566a2ac9fd379f8dfdae8d82d2b",
+      "LookupPanelTest.java": "d2d9a01dfc78e119696f286a4deb5238e52d510c6071678f36c71d6646e84907",
+      "MechanicsTest.java": "ef979315a073df8e74206d825dbc8d4f9da34210b066c0be713d947a7b9d90dc",
+      "MmffDefaultsAuditTest.java": "38396c6c71563869a0d2719aef03d4531074c55ce07768945ab1278f0fee79e4",
+      "Runner.java": "4591133a3314f359edee9acb5e9b7f2d5c022d312cebd442bf3e13728c86d0ec",
+      "StateTrace.java": "8df3c5f9634aff3bbf6030d971cb3d3e448cbcb32a02757ff2dba3be11b15e61"
+    },
+    "tests": [
+      "BoundaryAuditTest.pairIdentityAndOrdering",
+      "BoundaryAuditTest.parameterRows",
+      "ElectrostaticTest.graphSeparation",
+      "ElectrostaticTest.pairKeys",
+      "LookupPanelTest.orderedPredictionDetails",
+      "MmffDefaultsAuditTest.allStretchBendDefaults",
+      "MmffDefaultsAuditTest.empiricalBonds",
+      "MmffDefaultsAuditTest.periodOrderAndMissingKeys"
+    ]
+  },
+  "mutants": {
+    "cadmium-lost": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:49",
+        "MmffDefaultsAuditTest.periodOrderAndMissingKeys": "org.opentest4j.AssertionFailedError periodOrderAndMissingKeys:246"
+      },
+      "operation": "row",
+      "record": 47
+    },
+    "compare-overflow": {
+      "differences": 461,
+      "junitFailures": {
+        "BoundaryAuditTest.pairIdentityAndOrdering": "org.opentest4j.AssertionFailedError pairIdentityAndOrdering:32"
+      },
+      "operation": "compare",
+      "record": 128
+    },
+    "compare-second": {
+      "differences": 79,
+      "junitFailures": {
+        "BoundaryAuditTest.pairIdentityAndOrdering": "org.opentest4j.AssertionFailedError pairIdentityAndOrdering:32",
+        "ElectrostaticTest.pairKeys": "org.opentest4j.AssertionFailedError pairKeys:178"
+      },
+      "operation": "compare",
+      "record": 944
+    },
+    "delimiter": {
+      "differences": 81,
+      "junitFailures": {
+        "ElectrostaticTest.pairKeys": "org.opentest4j.AssertionFailedError pairKeys:170"
+      },
+      "operation": "pair",
+      "record": 122
+    },
+    "equality": {
+      "differences": 816,
+      "junitFailures": {
+        "BoundaryAuditTest.pairIdentityAndOrdering": "org.opentest4j.AssertionFailedError pairIdentityAndOrdering:31"
+      },
+      "operation": "compare",
+      "record": 215
+    },
+    "gallium-included": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:49"
+      },
+      "operation": "row",
+      "record": 30
+    },
+    "helium-comment": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:49"
+      },
+      "operation": "row",
+      "record": 1
+    },
+    "indium-included": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:49"
+      },
+      "operation": "row",
+      "record": 48
+    },
+    "null-text": {
+      "differences": 28,
+      "junitFailures": {
+        "LookupPanelTest.orderedPredictionDetails": "org.opentest4j.AssertionFailedError orderedPredictionDetails:106"
+      },
+      "operation": "text",
+      "record": 7175
+    },
+    "period-end": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:48"
+      },
+      "operation": "row",
+      "record": 53
+    },
+    "repair-surrogates": {
+      "differences": 16,
+      "junitFailures": {},
+      "operation": "text",
+      "record": 7187
+    },
+    "shared-storage": {
+      "differences": 809,
+      "junitFailures": {
+        "LookupPanelTest.orderedPredictionDetails": "org.opentest4j.AssertionFailedError orderedPredictionDetails:117"
+      },
+      "operation": "size",
+      "record": 7174
+    },
+    "signed-tag": {
+      "differences": 108,
+      "junitFailures": {},
+      "operation": "type",
+      "record": 7176
+    },
+    "tag-index": {
+      "differences": 4,
+      "junitFailures": {
+        "LookupPanelTest.orderedPredictionDetails": "org.opentest4j.AssertionFailedError orderedPredictionDetails:115"
+      },
+      "operation": "type",
+      "record": 7738
+    },
+    "text-constant": {
+      "differences": 1,
+      "junitFailures": {},
+      "operation": "tag",
+      "record": 7153
+    },
+    "text-index": {
+      "differences": 4,
+      "junitFailures": {},
+      "operation": "text",
+      "record": 7737
+    },
+    "xor": {
+      "differences": 48,
+      "junitFailures": {},
+      "operation": "pair",
+      "record": 122
+    },
+    "zinc-lost": {
+      "differences": 1,
+      "junitFailures": {
+        "BoundaryAuditTest.parameterRows": "org.opentest4j.AssertionFailedError parameterRows:49",
+        "MmffDefaultsAuditTest.periodOrderAndMissingKeys": "org.opentest4j.AssertionFailedError periodOrderAndMissingKeys:246"
+      },
+      "operation": "row",
+      "record": 29
+    }
+  },
+  "operations": {
+    "add": 141,
+    "compare": 6561,
+    "erasedNull": 1,
+    "get": 129,
+    "null": 1,
+    "pair": 81,
+    "put": 256,
+    "row": 122,
+    "size": 145,
+    "tag": 3,
+    "text": 298,
+    "type": 298,
+    "wrong": 1
+  },
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "86a01a448d5f203e7ef41cc82f7ae1fb4375f250db1f7b07a4186253c8935fa7"
+}

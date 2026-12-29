@@ -80,3 +80,21 @@ The default and diagnostic patches each preserved all 200 explicit prediction
 arrays. Correcting the gain preserved all 100 two-leaf arrays and changed
 all 100 six-leaf arrays. Later random choices can depend on the changed
 growth path. This material retraining effect needs separate review.
+
+## Ensuring an empty out-of-bag set
+
+On the pin, a split can modify the sample counts even when every
+training row was selected. The existing split stumps therefore do
+not reliably cover an empty out-of-bag set. The two constructors using
+bootstrap sampling can draw all four rows by chance. At line 576 of
+RandomForest the hosted run for 78abaea reached both branches and the
+local run reached one.
+
+The new constructor control uses four identical feature vectors and
+responses 1, 3, 5 and 7. Drawing without replacement at 0.99 selects
+all four. No split is possible. The predicted leaf mean must be four
+and the error accessor returns its empty-set sentinel zero. In a
+single-worker diagnostic with seeds 0 through 29, the existing forest
+class tests reached one branch in every trial. Adding the unsplittable
+fixture reached both each time. This change does not alter the
+expected failure for the leaking split.

@@ -4,6 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
+| [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
+| [Matched calls](method-windows.md) | 489 signatures with a paired test across 48 components | 26 of 1,922 pairs need separate interpretation |
 | [Equal bridges](four-site-bridges.md) | 2,125,764 assignments in 184,251 constitutional classes | Synthetic, no stereo assignment |
 | [Mixed RXN](mixed-rxn.md) | 1,536 mappings across 11 paths per build | Neutral acyclic components with assigned sites |
 | [Search acceptance](pose-search.md) | 6,252 traces, 10 supplementary mutants | Synthetic wells, known rotation error on pin |
@@ -475,7 +478,7 @@ time with proposed expectations. The pin produced 1122 differences across
 856 focused regressions and 266 related methods. All 795 distinct paired
 controls passed.
 
-The 3214 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3218 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -497,12 +500,12 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 571 groups with at least one measured entry. In 320 groups every public
+The [component analysis](scope.md#dependency-group-review) found 572 groups with at least one measured entry. In 321 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-60 groups.
+61 groups.
 
-Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
+Angle, ArrayUtils, AtomIndexLinkerId, AtomicFloat, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
 Classification, ClassificationData, Coordinates, Csv, Datum,
 DescriptorEncoder, DescriptorInfo, DockingFailedException, DoubleVec,
@@ -522,16 +525,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8376 of 13,582 public
-declarations, leaving 5,206 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8387 of 13,582 public
+declarations, leaving 5,195 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 594
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 595
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,487 were entered](../reports/reach.json)
-(82.7%), 8376 were explicitly called (81.6%) and 8039 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,498 were entered](../reports/reach.json)
+(82.8%), 8387 were explicitly called (81.7%) and 8050 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

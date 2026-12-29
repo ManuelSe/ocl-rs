@@ -1917,6 +1917,30 @@
     "com.actelion.research.chem.SmilesParser#<init>(I)V",
     "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;"
   ],
+  "AtomicFloatTest.exchange": [
+    "com.actelion.research.util.concurrent.AtomicFloat#<init>()V",
+    "com.actelion.research.util.concurrent.AtomicFloat#<init>(F)V",
+    "com.actelion.research.util.concurrent.AtomicFloat#compareAndSet(FF)Z",
+    "com.actelion.research.util.concurrent.AtomicFloat#floatValue()F",
+    "com.actelion.research.util.concurrent.AtomicFloat#get()F",
+    "com.actelion.research.util.concurrent.AtomicFloat#getAndSet(F)F",
+    "com.actelion.research.util.concurrent.AtomicFloat#set(F)V",
+    "com.actelion.research.util.concurrent.AtomicFloat#weakCompareAndSet(FF)Z"
+  ],
+  "AtomicFloatTest.numericViews": [
+    "com.actelion.research.util.concurrent.AtomicFloat#<init>()V",
+    "com.actelion.research.util.concurrent.AtomicFloat#doubleValue()D",
+    "com.actelion.research.util.concurrent.AtomicFloat#intValue()I",
+    "com.actelion.research.util.concurrent.AtomicFloat#longValue()J",
+    "com.actelion.research.util.concurrent.AtomicFloat#set(F)V"
+  ],
+  "AtomicFloatTest.simultaneousUpdates": [
+    "com.actelion.research.util.concurrent.AtomicFloat#<init>(F)V",
+    "com.actelion.research.util.concurrent.AtomicFloat#compareAndSet(FF)Z",
+    "com.actelion.research.util.concurrent.AtomicFloat#get()F",
+    "com.actelion.research.util.concurrent.AtomicFloat#getAndSet(F)F",
+    "com.actelion.research.util.concurrent.AtomicFloat#intValue()I"
+  ],
   "AtomicTableTest.atomicState": [
     "com.actelion.research.chem.Coordinates#<init>()V",
     "com.actelion.research.chem.Coordinates#<init>(DDD)V",
@@ -14215,6 +14239,11 @@
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
     "com.actelion.research.chem.forcefield.AbstractForceField#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
     "com.actelion.research.chem.forcefield.AbstractForceField#coordVariance(I)D"
+  ],
+  "ForestCompositionTest.completeSampleWithoutSplit": [
+    "smile.regression.RandomForest#<init>([Lsmile/data/Attribute;[[D[DIIIID)V",
+    "smile.regression.RandomForest#error()D",
+    "smile.regression.RandomForest#predict([D)D"
   ],
   "ForestCompositionTest.constructorControls": [
     "smile.data.AttributeDataset#<init>(Ljava/lang/String;[[D[D)V",

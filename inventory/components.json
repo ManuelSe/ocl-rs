@@ -102,6 +102,7 @@
       "AtomListValenceTest",
       "AtomPropertyTest",
       "AtomTypeAuditTest",
+      "AtomicFloatTest",
       "AtomicTableTest",
       "AttributeDataTest",
       "AxialTest",

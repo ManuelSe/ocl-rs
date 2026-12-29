@@ -1948,3 +1948,12 @@ docking accuracy. Count independent search mutations outside the normal
 to an orbit and compare mapped hydrogens. Count reversed captures as
 replays. Synthetic assignments do not substitute for independently
 sourced structures, reserved data or reviewer decisions.
+
+## December 29 · Pair attributed calls with individual test execution
+
+Preserve the static map and original suite-wide counters. Report paired
+test hits in both orders separately. A direct entry marker in a smaller
+diagnostic process does not earn additional gate credit. Bind bridge
+comparison to the complete input capture, then check decoded graphs
+against all assignments. Use an unsplittable feature matrix for the
+empty out-of-bag branch so no seed search determines its coverage.

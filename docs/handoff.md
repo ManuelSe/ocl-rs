@@ -6,6 +6,27 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 paired test evidence and graph decoding
+
+All 489 public callables across 48 dependency-free components had a
+[matching test](method-windows.md) in both orders. Keep the 26 unmatched
+pairs separate. The [graph decoder](four-site-bridges.md#replaying-the-independent-graph-audit)
+reproduced the independent adjacency and SMILES digests. The
+[MMFF and prediction checks](leaf-behavior.md) caught all 18 changes.
+The eight selected existing tests caught 13 of those. The
+[atomic storage](atomic-float.md) and [forest](tree-forests.md)
+controls add four integrated tests.
+
+Verification first rejected stale API attribution. The first revision
+also moved an existing forest exception site. Preserve line 116 and
+its accepted failure by keeping the new control in its own test. The
+inventory generator rejected the missing AtomicFloatTest registration.
+After registration and regeneration, the suite passed all 3,218 tests.
+The [hosted run for 38281e8](https://github.com/ManuelSe/ocl-rs/actions/runs/52619197890)
+replayed 3,214 tests. Its reach and mutation evidence matched. Only
+worker polling in ExhaustiveFragmentsStatistics and RunBondVector2IdCode
+differed in the line and branch comparison. No gate exception was approved.
+
 ## December 29 bridged identities, mixed configurations and search
 
 The [equal bridge study](four-site-bridges.md) passed in both index
@@ -706,12 +727,12 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,214 passed, zero skipped |
+| JUnit on the unchanged pin | 3,218 passed, zero skipped |
 | Proposed corrections on the pin | 1,122 expected differences across 856 findings, 795 distinct paired controls passed |
-| Combined local proposals | 3,213 portable checks passed, pin-specific origin check excluded |
+| Combined local proposals | 3,217 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 137 detected at their required assertions |
-| Public methods and constructors | 8,487 of 10,268 entered, 8,039 both explicitly called and entered |
-| Dependency groups | 571 of 748 entered, 320 with complete callable overlap, zero signed off |
+| Public methods and constructors | 8,498 of 10,268 entered, 8,050 both explicitly called and entered |
+| Dependency groups | 572 of 748 entered, 321 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -1432,7 +1453,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3214 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3218 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1537,9 +1558,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8376 explicit public targets, 8,487 measured method or constructor entries,
-  594 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 834 inputs and the resource digest. Verify rejects 17 damaged
+- 8387 explicit public targets, 8,498 measured method or constructor entries,
+  595 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 844 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
