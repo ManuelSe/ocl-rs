@@ -9,7 +9,49 @@ from itertools import combinations
 from pathlib import Path
 
 
-def check(repo, base, heads, held):
+def overlapping_heads(start, paths):
+    """Return the file-connected component, including multi-file bridges."""
+    if start not in paths:
+        raise ValueError("missing starting proposal")
+    by_path = {}
+    for name, files in paths.items():
+        if not isinstance(files, (set, list, tuple, frozenset)) or not files:
+            raise ValueError(f"missing changed paths for {name}")
+        for path in files:
+            if not isinstance(path, str) or not path:
+                raise ValueError(f"invalid changed path for {name}")
+            by_path.setdefault(path, set()).add(name)
+    pending = [start]
+    selected = {start}
+    while pending:
+        for path in paths[pending.pop()]:
+            others = by_path.pop(path, set()) - selected
+            selected.update(others)
+            pending.extend(others)
+    return sorted(selected)
+
+
+def preflight(repo, base, start, proposals, unknown):
+    """Simulate the affected drafts and open heads before publication.
+
+    proposals maps a name to its reviewed commit and paths. unknown maps
+    unreviewed open PR numbers to all changed paths, including rename sources.
+    A path match with an unknown revision needs review, never an inferred merge.
+    """
+    paths = {key: files for key, (_, files) in proposals.items()}
+    related = overlapping_heads(start, paths)
+    touched = {path for key in related for path in paths[key]}
+    for number, files in unknown.items():
+        if not isinstance(files, (list, set, tuple)) or not files:
+            raise ValueError(f"unknown changed paths for PR #{number}")
+        if touched.intersection(files):
+            raise ValueError(f"PR #{number} overlaps this group and its revision is missing or changed")
+    heads = {key: proposals[key][0] for key in related}
+    result = check(repo, base, heads, {}, {key: paths[key] for key in related})
+    return {**result, "related": related}
+
+
+def check(repo, base, heads, held, reviewed_paths=None):
     if not heads or not held.keys() <= heads.keys():
         raise ValueError("missing review heads")
     env = os.environ.copy()
@@ -59,6 +101,10 @@ def check(repo, base, heads, held):
             if not paths:
                 raise ValueError(f"empty change for {name}")
             files[name] = set(paths.rstrip("\0").split("\0"))
+
+    if reviewed_paths is not None:
+        if files != {name: set(paths) for name, paths in reviewed_paths.items()}:
+            raise ValueError("reviewed paths differ from committed changes")
 
     with tempfile.TemporaryDirectory() as scratch:
         objects = git("rev-parse", "--path-format=absolute", "--git-path", "objects")

@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from review_merges import check
+from review_merges import check, overlapping_heads, preflight
 
 
 class ReviewMerges(unittest.TestCase):
@@ -31,6 +31,46 @@ class ReviewMerges(unittest.TestCase):
         for name, path in [("left", "common"), ("right", "common"), ("other", "new")]:
             self.git("checkout", "-q", "--detach", self.base)
             self.heads[name] = self.change(path, name)
+
+    def test_transitive_overlap(self):
+        groups = {"c": ["y"], "b": ["x", "y"], "a": ["x"], "d": ["other"]}
+        for key in "abc":
+            self.assertEqual(overlapping_heads(key, groups), ["a", "b", "c"])
+        self.assertEqual(overlapping_heads("d", groups), ["d"])
+        for bad in (None, "", "new", [], [""]):
+            with self.assertRaises(ValueError):
+                overlapping_heads("a", {**groups, "b": bad})
+        with self.assertRaises(ValueError):
+            overlapping_heads("missing", groups)
+
+    def test_unknown_or_changed_head(self):
+        revisions = {"a": (self.heads["left"], ["common"]),
+                     "b": (self.heads["other"], ["common", "new"])}
+        with self.assertRaisesRegex(ValueError, "PR #13 overlaps"):
+            preflight(self.repo, self.base, "a", revisions, {13: ["new", "renamed"]})
+        with self.assertRaisesRegex(ValueError, "unknown changed paths"):
+            preflight(self.repo, self.base, "a", revisions, {13: []})
+        with self.assertRaisesRegex(ValueError, "reviewed paths"):
+            preflight(self.repo, self.base, "a", revisions, {})
+        revisions["b"] = (self.heads["other"], ["new"])
+        result = preflight(self.repo, self.base, "a", revisions, {12: ["new"]})
+        self.assertEqual(result["related"], ["a"])
+        self.assertEqual(result["tree"], self.git("rev-parse", self.heads["left"]+"^{tree}"))
+
+    def test_indirect_conflict(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        base = self.change("new", "one\n2\n3\n4\n5\n6\nseven")
+        first = self.change("new", "ONE\n2\n3\n4\n5\n6\nseven")
+        self.git("checkout", "-q", "--detach", base)
+        self.change("new", "one\n2\n3\n4\n5\n6\nSEVEN")
+        bridge = self.change("common", "collision")
+        revisions = {"first": (first, ["new"]),
+                     "bridge": (bridge, ["new", "common"]),
+                     "third": (self.heads["left"], ["common"])}
+        direct = {k: revisions[k] for k in ("first", "bridge")}
+        self.assertEqual(preflight(self.repo, base, "first", direct, {})["integrated"], 2)
+        with self.assertRaisesRegex(ValueError, "unexpected conflict.*bridge.*third"):
+            preflight(self.repo, base, "first", revisions, {})
 
     def test_conflict_and_hold(self):
         before = self.git("count-objects", "-v")
