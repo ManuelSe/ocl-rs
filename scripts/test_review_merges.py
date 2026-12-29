@@ -57,6 +57,7 @@ class ReviewMerges(unittest.TestCase):
         result = check(self.repo, upstream, heads, {})
         self.assertEqual(1, result["overlapping_pairs"])
         self.assertEqual(4, len(result["pair_checks"]))
+        self.assertEqual(4, len(result["aggregate_checks"]))
         self.change("common", "ONE\n2\n3\nFOUR\n5\n6\nSEVEN")
         self.assertEqual(result["tree"], self.git("rev-parse", "HEAD^{tree}"))
 
@@ -73,6 +74,21 @@ class ReviewMerges(unittest.TestCase):
         del self.heads["right"]
         with self.assertRaisesRegex(ValueError, "unexpected conflict"):
             check(self.repo, self.base, self.heads, {"left": "other"})
+
+    def test_effect_already_squashed(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        self.change("different", "more")
+        upstream = self.change("common", "left")
+        with self.assertRaisesRegex(ValueError, "already present upstream"):
+            check(self.repo, upstream, {"left": self.heads["left"]}, {})
+
+    def test_redundant_change_across_different_commits(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        self.change("different", "more")
+        duplicate = self.change("common", "left")
+        # A clean union can hide a draft that contributes no additional change.
+        with self.assertRaisesRegex(ValueError, "redundant aggregate change"):
+            check(self.repo, self.base, {"A": self.heads["left"], "B": duplicate}, {})
 
     def test_changed_upstream(self):
         with self.assertRaisesRegex(ValueError, "upstream conflict"):

@@ -30,14 +30,22 @@ def check(repo, base, heads, held):
     def commit(tree, left, right):
         return git("commit-tree", tree, "-p", left, "-p", right, "-m", "Review simulation")
 
-    def integrate(names):
+    def integrate(names, squash=False):
         rev = base
+        previous = git("rev-parse", base + "^{tree}")
         for name in names:
             tree = merge(rev, heads[name])
             if not tree:
                 raise ValueError(f"aggregate conflict at {name}")
-            rev = commit(tree, rev, heads[name])
-        return git("rev-parse", rev + "^{tree}")
+            if tree == previous:
+                raise ValueError(f"redundant aggregate change at {name}")
+            previous = tree
+            if squash:
+                # A squash commit records the patch but omits its branch parent.
+                rev = git("commit-tree", tree, "-p", rev, "-m", "Review squash simulation")
+            else:
+                rev = commit(tree, rev, heads[name])
+        return previous
 
     files = {}
     for name, rev in [("upstream", base), *heads.items()]:
@@ -58,10 +66,13 @@ def check(repo, base, heads, held):
         pairs = 0
         conflicts = set()
         first = {}
+        upstream_tree = git("rev-parse", base + "^{tree}")
         for name, rev in heads.items():
             tree = merge(base, rev)
             if not tree:
                 raise ValueError(f"upstream conflict at {name}")
+            if tree == upstream_tree:
+                raise ValueError(f"already present upstream at {name}")
             first[name] = commit(tree, base, rev)
         for left, right in combinations(sorted(heads), 2):
             if files[left].isdisjoint(files[right]):
@@ -83,7 +94,11 @@ def check(repo, base, heads, held):
         tree = integrate(ready)
         if integrate(reversed(ready)) != tree:
             raise ValueError("order-dependent aggregate")
+        for order in (ready, reversed(ready)):
+            if integrate(order, squash=True) != tree:
+                raise ValueError("aggregate differs after squash")
         return dict(base=base, heads=len(heads), overlapping_pairs=pairs,
+                    aggregate_checks=["forward", "reverse", "squash-forward", "squash-reverse"],
                     pair_checks=["direct", "reverse", "upstream-left", "upstream-right"],
                     conflicts=sorted(conflicts), integrated=len(ready), tree=tree)
 

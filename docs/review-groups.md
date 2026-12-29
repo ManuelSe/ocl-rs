@@ -708,3 +708,23 @@ fragment generation. No other differences or timeouts were observed.
 This checks the examples supplied with those revisions. It cannot rule
 out every semantic interaction or establish compatibility with future
 upstream commits.
+
+## Squash and duplicate controls
+
+An ordinary merge records both parents. When the first proposal is
+squashed into the upstream branch, the branch tip is absent from the
+new ancestry. A later merge can therefore use a different common base.
+
+[The local checker](../scripts/review_merges.py) now also simulates
+both aggregate orders with a single-parent commit for each applied
+proposal. Require all four results to match. Reject an individual
+proposal already present upstream and a redundant proposal that adds
+nothing after the preceding changes in either order. Such revisions
+can merge cleanly while still creating unnecessary review work.
+
+[Seven tests](../scripts/test_review_merges.py) exercise the histories,
+including a squash already on the target and two different commits
+carrying the same edit. All 476 heads on 46b34fc3 produced the same
+5cfda861 tree in all four runs, with no redundant proposals found.
+The checker only writes temporary Git objects and cannot make claims
+about arbitrary future revisions or every possible order.
