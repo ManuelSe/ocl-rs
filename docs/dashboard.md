@@ -4,6 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Multiple unknown sites](stereo-chains.md#partially-assigned-chains) | 538,083 inputs, 269,451 classes, 4 controls | Equivalent arms and cycles |
 | [Unassigned middle site](odd-chains.md#omitted-middle-configuration) | 431,901 rows, 215,562 classes and 20 controls | Multiple unknown sites |
 | [Carbonyl derivatives](acceptor-gradient.md) | 3,456 numerical comparisons and four combinations of fixes | No current optimizer caller identified |
 | [CCD overlap](ccd.md) | 374,165 development rows across three sources | 3,104 reserved records share a composition |
@@ -11,7 +12,7 @@
 | [Descriptor routing](descriptor-routing.md) | Single-pose defaults, registry and encoded widths | Existing ensembles and old names |
 | [PheSA rotations](shape-poses.md) | Seven tests and 115 broad checks | Separate Cartesian derivative issue |
 | [Draft confidence](review-calibration.md#confidence-audit-after-pr-299) | 585 findings reviewed, 46 priority examples replayed | One S3-A approval held for PR 280 |
-| [Grouped review](review-groups.md) | 451 revisions integrated, 761 overlapping pairs checked | Recheck after upstream edits |
+| [Grouped review](review-groups.md) | 435 revisions after pooling, 730 overlapping pairs checked | Recheck after upstream edits |
 | [SMARTS hydrogen](smarts-hydrogen.md) | Minimum counts 1–3, list recognition, both traversal orders | Four H cannot be represented with the existing mask |
 | [Continuous torsions](return-depth.md#continuous-angles) | 883,456 returned frames checked against archived sectors | 14,568 pairs differ within their sectors |
 | [Torsion draw model](return-depth.md#post-hoc-draw-model) | 98,304 streams and five model changes | Continuous angles can differ by 48° |

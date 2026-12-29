@@ -37,6 +37,7 @@
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
       "scripts/odd_chains.py": "b562bb9cf07e39ee4c1de72969dcb3a851c517710cf77bf09bed24ffce108fd0",
+      "scripts/partial_chains.py": "597a6e35132fb795294c3c01c6aa5e116449d87dc19118edf477da18dfa086c4",
       "scripts/populations.py": "21aa8f5b59ffd0a0e4bf8e323fcb475a28f66a99a9d7f68804d338092511f03c",
       "scripts/powered.py": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
       "scripts/project.py": "709448ffb0465d7c1e10759177ee5b3c5f2769216f25da1d1e24065bde09a0f9",
@@ -518,6 +519,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "e95f6b9efbe952f1da219de4e780579218d3a23e57e7ce05c0679757bb8bb28e",
+  "scope": "c76ad19e95c6e448dd13773b816f1e9edcffc4cf06653b65278af23302dc1aa2",
   "status": "pending-independent-review"
 }

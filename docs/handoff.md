@@ -8,6 +8,12 @@ reference has changed.
 
 ## December 29 checkpoint
 
+[Partial configurations](stereo-chains.md#partially-assigned-chains)
+through six sites matched 269,451 predicted classes. The same probe
+and mapped API were used. The [second grouping](review-groups.md#second-grouping-on-december-29)
+preserves the integrated tree and leaves 359 drafts plus 76 open PRs.
+
+
 The [unassigned-center comparison](odd-chains.md#omitted-middle-configuration)
 agreed through seven sites on two JVM runs and RDKit. No new discrepancy
 or Java API mapping was needed. [All 451 proposals](review-groups.md#december-29-compatibility-check)
@@ -55,6 +61,7 @@ python3 scripts/bridges.py 7
 python3 scripts/stereo_chains.py
 python3 scripts/odd_chains.py
 python3 scripts/unknown_centers.py
+python3 scripts/partial_chains.py
 python3 scripts/corpus_order.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java

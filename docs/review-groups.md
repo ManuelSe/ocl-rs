@@ -52,6 +52,45 @@ new upstream edits, draft changes and possible semantic interactions.
 The [approval hold](https://github.com/Actelion/openchemlib/pull/280)
 remains active. Both the browser warning and server rejection were tested.
 
+## Second grouping on December 29
+
+The 31 individual drafts below were combined into 15 additional groups.
+That leaves 359 pending proposals including 109 groups. All 513 findings
+remain accessible by their individual identifiers. No approved patch was
+regrouped. The 435 open and pending heads included 730 pairs changing
+common files. All merged cleanly against the same base and the aggregate
+tree above was reproduced in both orders.
+
+All 62 focused regression and control runs passed. The 31 snippets were
+run on parent, isolated and combined code. In interaction-007, correcting
+the endpoints changes the fitted curve, so the combined sum of squares
+is 1.5 × (3.6 / 9.4)², or 0.220009. The separate residual correction
+alone prints 0.138814. The draft distinguishes both results. The other
+30 corrected examples matched their individual results.
+
+All 15 grouped approvals were tested in a temporary queue with rejection
+of superseded revisions. The offline and live views were tested at 390
+and 1,430 pixels, including both sorting directions and every pending
+confidence explanation. The PR 280 hold was retested.
+
+| Group | Members | Change |
+| --- | --- | --- |
+| smilemath-group-001 | smilemath-001, smilemath-002 | Avoid intermediate overflow in Smile integer reductions |
+| treewalk-group-003 | treewalk-003, treewalk-004 | Distinguish empty and disconnected tree walker fragments |
+| scaffold-group-001 | scaffold-001, scaffold-002 | Preserve ring scaffolds with larger rings and explicit hydrogens |
+| force-group-019 | force-019, force-020 | Keep MMFF energy reports consistent with their terms |
+| interaction-group-006 | interaction-006, interaction-007 | Use the intended knot and observation ranges in spline fitting |
+| bytevec-group-003 | bytevec-003, bytevec-004 | Keep ByteVec equality and hashing consistent |
+| intarray-group-001 | intarray-001, intarray-003 | Preserve IntArray contents at capacity boundaries |
+| mmcif-group-002 | mmcif-002, mmcif-004, mmcif-005 | Preserve mmCIF items and multiline values across formatting changes |
+| pdb-group-011 | pdb-011, pdb-012 | Apply the water placement checks to the intended candidates |
+| subflex-group-001 | subflex-001, subflex-002 | Keep point annotations when selecting flexophore fragments |
+| doublevec-group-001 | doublevec-001, doublevec-002 | Use all current vector entries in DoubleVec distance calculations |
+| wmf-group-001 | wmf-001, wmf-006 | Preserve WMF text across byte values and drawing overloads |
+| wmf-group-003 | wmf-003, wmf-004 | Respect path coordinates and dashed strokes in WMF drawings |
+| molfile-group-004 | molfile-004, rxn-004 | Accept case variations in V3000 molecule and reaction records |
+| mol2-group-003 | mol2-003, mol2-004 | Preserve field boundaries and atom types in MOL2 output |
+
 ## December 27 verification
 
 The local review repository contains one commit per group on parent

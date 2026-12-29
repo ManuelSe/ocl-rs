@@ -77,3 +77,36 @@ terminators and the same Java probe as above. The SHA-256 digests were
 for input and
 `e479720226e93a294651d8df2810ba91bf2df285b76fc13a1ff90386003d0445`
 for output. This was a separate local check.
+
+## Partially assigned chains
+
+Use `python3 scripts/partial_chains.py` for the two- and four-site
+comparison. The larger development run also checks a second toolkit.
+
+```sh
+.cache/comparison/bin/python scripts/partial_chains.py --max-sites 6 --rdkit
+```
+
+Leave any subset of sites unmarked. Every site still has four different
+ligands because the chain lengths differ. Reversal moves an unknown marker
+with its carbon. Each assigned marker changes orientation. For n sites
+and m omissions, there are C(n,m) × 3ᵐ × 6ⁿ⁻ᵐ inputs. A reversal can fix
+a word only for even m. Then the first half fixes the second and there
+are C(n/2,m/2) × 3ᵐᐟ² × 6⁽ⁿ⁻ᵐ⁾ᐟ² fixed words. Add fixed and total
+counts and halve the sum.
+
+| Sites | 0 missing | 1 | 2 | 3 | 4 | 5 | 6 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 21 | 18 | 6 | | | | |
+| 4 | 666 | 1,296 | 990 | 324 | 45 | | |
+| 6 | 23,436 | 69,984 | 87,642 | 58,320 | 21,951 | 4,374 | 378 |
+
+The 538,083 inputs gave 269,451 classes in the exact partition, OCL
+IDCodes and RDKit 2025.09.3 isomeric SMILES. Two JVM runs agreed byte
+for byte with SHA-256 `f85bda7e02e4b07e78afe0af4cf3d574b432fa6f8e193e1a200264602529a8bd`.
+Graph, hydrogens, unknown and assigned parity, center flags and OCL
+chirality categories were checked in original and decoded order. Four
+controls were rejected on the fluorine/chlorine chain with one unknown.
+The unknown was filled each way, moved to the other site or accompanied
+by a second unknown. These are partial specification tests. The
+distribution of products in a physical mixture is outside their scope.

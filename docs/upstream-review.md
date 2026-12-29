@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 375 awaiting review. Of the latter, 94 grouped
-drafts and 281 singles cover 513 findings. Every pending severity and
+87 merged, 76 open, 359 awaiting review. Of the latter, 109 grouped
+drafts and 250 singles cover 513 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
