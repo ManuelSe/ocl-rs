@@ -167,4 +167,29 @@ class FragmentListTest {
       assertEquals("read after EOF",error.getMessage());
     } else assertThrows(EOFException.class, () -> ListWithIntVecIdCode.read(bounded));
   }
+
+  @Test
+  void equalSelections() {
+    // Bit positions on both sides of the 32-bit word boundaries.
+    int[] edge = {0, 31, 32, 63, 64, 95};
+    var up = new ListWithIntVec[64];
+    var down = new ListWithIntVec[64];
+    for (int mask = 0; mask < 64; mask++) {
+      up[mask] = sample();
+      down[mask] = sample();
+      for (int i = 0; i < edge.length; i++) {
+        int j = edge.length - 1 - i;
+        if ((mask & (1 << i)) != 0) up[mask].addBit(edge[i]);
+        if ((mask & (1 << j)) != 0) down[mask].addBit(edge[j]);
+      }
+      up[mask].calculateHash();
+      down[mask].calculateHash();
+    }
+    for (int i = 0; i < 64; i++)
+      for (int j = 0; j < 64; j++) {
+        assertEquals(i == j, up[i].equals(down[j]));
+        assertEquals(i == j, down[j].equals(up[i]));
+        if (i == j) assertEquals(up[i].hashCode(), down[j].hashCode());
+      }
+  }
 }

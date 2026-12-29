@@ -1207,6 +1207,38 @@ def domain_specs():
             "intrinsicSimilarity",
             "assertEquals(expected, probes[i].getSimilarity(probes[j]), EPS);",
         ),
+        (
+            "mcs/ListWithIntVec",
+            "return iv.equals(iv2);",
+            "return iv.getBitsSet() == iv2.getBitsSet();",
+            "FragmentListTest",
+            "equalSelections",
+            "assertEquals(i == j, up[i].equals(down[j]));",
+        ),
+        (
+            "com.actelion.research.util.datamodel.IntVec",
+            "return equal((IntVec)o);",
+            "return size() == ((IntVec)o).size();",
+            "IntWordsTest",
+            "equalSequences",
+            "assertEquals(i == j, copy.equals(all.get(j)));",
+        ),
+        (
+            "phesa/pharmacophore/pp/ChargePoint",
+            "center = new Coordinates(cP.center);",
+            "center = cP.center;",
+            "PharmacophoreVectorTest",
+            "chargeCopyMapping",
+            "assertNotSame(copy.getCenter(), source.getCenter());",
+        ),
+        (
+            "smile.regression.RandomForest",
+            "this(attributes, x, y, ntrees, maxNodes, 5);",
+            "this(attributes, x, y, maxNodes, ntrees, 5);",
+            "ForestCompositionTest",
+            "explicitNodeLimit",
+            "assertEquals(3, forest.size());",
+        ),
     ]
 
 

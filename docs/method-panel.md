@@ -93,3 +93,30 @@ five-argument RandomForest constructor taking an attribute array.
 Each was seen by the separate marker in a failure-path test. Equality
 through JUnit assertions can execute code that is absent from explicit
 source calls. No marker changes the JUnit or mutation verdict.
+
+## Positive cases for the four unmatched signatures
+
+Each case calls the named method directly. A mutation check changes
+one behavior at a time.
+
+- Compare all 64 selections of bits 0, 31, 32, 63, 64 and 95 with
+  every selection constructed in reverse order. Check equality in
+  both directions. Equal selections have the same hash.
+- Enumerate the 85 sequences of up to three words over zero, minus one
+  and both signed integer extrema. Compare a copy of each with all 85
+  originals in both directions, including the empty sequence.
+- Copy a negative charge point on a three-atom carboxylate group.
+  Remap its center and ordered neighbour indices in three different
+  ways. The mean coordinate is (−1, 1, 3). Changing the copy must
+  leave the source center and encoded indices intact.
+- Exercise the explicit two-node limit on three trees, using features
+  of widths three, six and nine. All responses equal −2.5. Every
+  bootstrap sample therefore yields the same mean and all feature
+  importances are zero.
+
+Two complete 3,224-test runs reproduced the same report byte for byte.
+All 8,050 panel signatures now have a matching window in both orders.
+At least one window matched in 3,213 tests. Of 40,621 pairs, 39,699
+matched in both orders. The other 922 still need interpretation.
+These matches attribute execution. They do not establish the correctness
+of each result or cover the declarations outside the panel.

@@ -1964,3 +1964,13 @@ Include child data only in the window that produced it. Keep command-line
 programs separate from JUnit and require identical targeted hits on replay.
 Report order-dependent launches, unmatched references and supplementary
 entry markers explicitly. A match alone never establishes a checked result.
+
+## December 29 · Treat capped and uncapped cycle searches separately
+
+Compare the full ordered Java lists for every previously completed
+development input. Use the temporary backtracking guard to examine
+the remaining structures, and retain every earlier timeout. Check
+distance-preserving cycles independently by two graph algorithms.
+Report a missing cycle at the documented collection threshold as a
+limit of the measurement. Positive controls for method entry must also
+check the result, ownership or relevant numeric boundary.

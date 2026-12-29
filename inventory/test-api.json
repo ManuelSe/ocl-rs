@@ -14274,6 +14274,14 @@
     "smile.regression.RandomForest#size()I",
     "smile.regression.RandomForest#trim(I)V"
   ],
+  "ForestCompositionTest.explicitNodeLimit": [
+    "smile.data.AttributeDataset#<init>(Ljava/lang/String;[[D[D)V",
+    "smile.data.AttributeDataset#attributes()[Lsmile/data/Attribute;",
+    "smile.regression.RandomForest#<init>([Lsmile/data/Attribute;[[D[DII)V",
+    "smile.regression.RandomForest#importance()[D",
+    "smile.regression.RandomForest#predict([D)D",
+    "smile.regression.RandomForest#size()I"
+  ],
   "ForestCompositionTest.prefixScores": [
     "smile.regression.RandomForest#<init>([Lsmile/data/Attribute;[[D[DIIIID)V",
     "smile.regression.RandomForest#getTrees()[Lsmile/regression/RegressionTree;",
@@ -15271,6 +15279,13 @@
     "com.actelion.research.chem.mcs.ListWithIntVec#getBitsSet()I",
     "com.actelion.research.chem.mcs.ListWithIntVec#isBitSet(I)Z",
     "com.actelion.research.chem.mcs.ListWithIntVec#toStringArray()Ljava/lang/String;"
+  ],
+  "FragmentListTest.equalSelections": [
+    "com.actelion.research.chem.mcs.ListWithIntVec#<init>(II)V",
+    "com.actelion.research.chem.mcs.ListWithIntVec#addBit(I)Z",
+    "com.actelion.research.chem.mcs.ListWithIntVec#calculateHash()V",
+    "com.actelion.research.chem.mcs.ListWithIntVec#equals(Ljava/lang/Object;)Z",
+    "com.actelion.research.chem.mcs.ListWithIntVec#hashCode()I"
   ],
   "FragmentListTest.membership": [
     "com.actelion.research.chem.mcs.ListWithIntVec#<init>(II)V",
@@ -20191,6 +20206,11 @@
     "com.actelion.research.util.datamodel.IntVec#toStringBinaryDense()Ljava/lang/String;",
     "com.actelion.research.util.datamodel.IntVec#toStringHex()Ljava/lang/String;",
     "com.actelion.research.util.datamodel.IntVec#writeBitStringDense(Ljava/io/File;Ljava/util/List;)V"
+  ],
+  "IntWordsTest.equalSequences": [
+    "com.actelion.research.util.datamodel.IntVec#<init>(Lcom/actelion/research/util/datamodel/IntVec;)V",
+    "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
+    "com.actelion.research.util.datamodel.IntVec#equals(Ljava/lang/Object;)Z"
   ],
   "IntWordsTest.equalsOther": [
     "com.actelion.research.util.datamodel.IntVec#<init>([I)V",
@@ -31015,6 +31035,20 @@
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#<init>(Lcom/actelion/research/chem/phesa/pharmacophore/pp/PPGaussian;)V",
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#getPharmacophorePoint()Lcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;",
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#setCenter(Lcom/actelion/research/chem/Coordinates;)V"
+  ],
+  "PharmacophoreVectorTest.chargeCopyMapping": [
+    "com.actelion.research.chem.Coordinates#set(DDD)V",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#setAtomCharge(II)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#<init>(Lcom/actelion/research/chem/StereoMolecule;ILjava/util/List;I)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#copyPharmacophorePoint()Lcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#encode()Ljava/lang/String;",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#getCenter()Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#getCharge()I",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.ChargePoint#updateAtomIndices([I)V"
   ],
   "PharmacophoreVectorTest.charges": [
     "com.actelion.research.chem.Molecule#addAtom(I)I",

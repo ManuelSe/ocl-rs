@@ -399,3 +399,15 @@ describes the independent distance and similarity calculations.
 | Regression forest | Return NaN without out-of-bag samples | Full sampling on a constant feature gives zero error |
 | Squared distance | Drop the final coordinate | A differing high bit contributes its square |
 | PPGaussian | Use the receiving donor's direction twice | The angular contribution changes with the partner |
+
+## Four positive method paths
+
+The [individual windows](method-panel.md) also motivated four changes
+that leave an object available to the caller but alter its semantics.
+
+| Target | Deliberate error | Required observation |
+|---|---|---|
+| ListWithIntVec | Compare only set cardinality | Different selections of equal size differ |
+| IntVec | Compare only word count | Each distinct sequence is unequal to every other one |
+| ChargePoint | Share center coordinates with the copy | The two coordinate objects must be distinct |
+| Regression forest | Exchange tree count and node limit | Three trees are present even with a two-node limit |

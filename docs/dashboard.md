@@ -4,7 +4,8 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
-| [Individual test windows](method-panel.md) | 8,046 of 8,050 signatures have a match in both orders | 922 of 40,595 pairs lack a stable match |
+| [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
+| [Individual test windows](method-panel.md) | 8,050 of 8,050 signatures have a match in both orders | 922 of 40,621 pairs lack a stable match |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
 | [Matched calls](method-windows.md) | 489 signatures with a paired test across 48 components | 26 of 1,922 pairs need separate interpretation |
@@ -479,7 +480,7 @@ time with proposed expectations. The pin produced 1122 differences across
 856 focused regressions and 266 related methods. All 795 distinct paired
 controls passed.
 
-The 3220 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3224 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

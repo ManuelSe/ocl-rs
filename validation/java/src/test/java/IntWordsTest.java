@@ -380,4 +380,25 @@ class IntWordsTest {
       Locale.setDefault(Locale.Category.FORMAT, old);
     }
   }
+
+  @Test
+  void equalSequences() {
+    int[] alphabet = {0, -1, Integer.MIN_VALUE, Integer.MAX_VALUE};
+    var all = new ArrayList<IntVec>();
+    // Each ordinal is a distinct word sequence, including leading zeroes.
+    for (int length = 0; length <= 3; length++)
+      for (int ordinal = 0; ordinal < (1 << (2 * length)); ordinal++) {
+        int[] sequence = new int[length];
+        for (int i = 0; i < length; i++) sequence[i] = alphabet[(ordinal >>> (2*i)) & 3];
+        all.add(words(sequence));
+      }
+    for (int i = 0; i < all.size(); i++) {
+      var copy = new IntVec(all.get(i));
+      assertNotSame(all.get(i), copy);
+      for (int j = 0; j < all.size(); j++) {
+        assertEquals(i == j, copy.equals(all.get(j)));
+        assertEquals(i == j, all.get(j).equals(copy));
+      }
+    }
+  }
 }

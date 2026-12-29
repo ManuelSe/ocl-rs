@@ -822,6 +822,30 @@
       "mutated": "59783b7ee271cefef1b3fd06b4a81d5dcb6c8b69ca6e49408802f0eb7180c754",
       "owner": "phesa/pharmacophore/pp/PPGaussian",
       "test": "PharmacophoreVectorTest.intrinsicSimilarity"
+    },
+    {
+      "assertion": "assertEquals(i == j, up[i].equals(down[j]));",
+      "mutated": "cf6f0b6ce7147b7b5fd435d53b0f5094df21968818f511e0c606329c7e3d6a4f",
+      "owner": "mcs/ListWithIntVec",
+      "test": "FragmentListTest.equalSelections"
+    },
+    {
+      "assertion": "assertEquals(i == j, copy.equals(all.get(j)));",
+      "mutated": "aae64e6a6a5f86453766cd4bb3f06d99a9035f3cdc84171e14957e144a53d250",
+      "owner": "com.actelion.research.util.datamodel.IntVec",
+      "test": "IntWordsTest.equalSequences"
+    },
+    {
+      "assertion": "assertNotSame(copy.getCenter(), source.getCenter());",
+      "mutated": "78cd854236a922840b8d17c9abc35b0cd28137f0061fe6c8a9ff4953aae7e0a3",
+      "owner": "phesa/pharmacophore/pp/ChargePoint",
+      "test": "PharmacophoreVectorTest.chargeCopyMapping"
+    },
+    {
+      "assertion": "assertEquals(3, forest.size());",
+      "mutated": "aa2e08d82440c82e2c43eec0c4179015a1ee673d5e1bbda199bb69291c629f01",
+      "owner": "smile.regression.RandomForest",
+      "test": "ForestCompositionTest.explicitNodeLimit"
     }
   ]
 }

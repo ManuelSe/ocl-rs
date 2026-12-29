@@ -124,4 +124,19 @@ class ForestCompositionTest {
     assertEquals(4, full.predict(same[0]));
     assertEquals(0, full.error());
   }
+
+  @Test
+  void explicitNodeLimit() {
+    // With constant responses every bootstrap sample has the same mean.
+    for (int width : new int[] {3, 6, 9}) {
+      double[][] rows = new double[12][width];
+      double[] labels = new double[rows.length];
+      Arrays.fill(labels, -2.5);
+      var data = new AttributeDataset("constant", rows, labels);
+      var forest = new RandomForest(data.attributes(), rows, labels, 3, 2);
+      assertEquals(3, forest.size());
+      assertEquals(-2.5, forest.predict(rows[0]));
+      assertArrayEquals(new double[width], forest.importance());
+    }
+  }
 }

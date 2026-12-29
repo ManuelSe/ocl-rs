@@ -2049,12 +2049,12 @@
     },
     "math": {
       "both": 1714,
-      "branch": 7645,
+      "branch": 7644,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1816,
       "explicit": 1794,
-      "line": 15596,
+      "line": 15595,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2128,7 +2128,7 @@
   "inventory": "17da43d1b741cb7558a4c43e68d11844e1783ab752aff6fa09d819ac782848f6",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "966bf47649fda03aaaf9cf019d67afc5d187be044af5e69a43b78e2c23460cf9",
+  "records": "829b2ea3a562efc16edcb13eeec06e614b39d834f951b9980861631012873f1d",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2156,5 +2156,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "dc3651937a1e63780ed0c2f75a27dca57d1f4e86fd64038f472ee637f15b3afa"
+  "tests": "b5ce4af87c9e625c43caa3237af9a14855cce0646b2a76ef19e6ea23551d341f"
 }

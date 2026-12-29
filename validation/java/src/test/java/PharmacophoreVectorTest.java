@@ -541,4 +541,28 @@ class PharmacophoreVectorTest {
       }
     }
   }
+
+  @Test
+  void chargeCopyMapping() {
+    var m = new StereoMolecule();
+    for (int z : new int[] {6, 8, 8}) m.addAtom(z);
+    m.addBond(0, 1, Molecule.cBondTypeDouble);
+    m.addBond(0, 2, Molecule.cBondTypeSingle);
+    m.setAtomCharge(2, -1);
+    m.getAtomCoordinates(0).set(0, 3, 0);
+    m.getAtomCoordinates(1).set(3, 0, 6);
+    m.getAtomCoordinates(2).set(-6, 0, 3);
+    var source = new ChargePoint(m, 2, new ArrayList<>(List.of(0, 1)), -1);
+    for (int[] map : new int[][] {{1,2,0}, {2,0,1}, {0,2,1}}) {
+      var copy = (ChargePoint) source.copyPharmacophorePoint();
+      assertNotSame(copy.getCenter(), source.getCenter());
+      xyz(copy.getCenter(), -1, 1, 3);
+      copy.updateAtomIndices(map);
+      assertEquals("i " + map[2] + " -1 " + map[0] + " " + map[1], copy.encode());
+      assertEquals(-1, copy.getCharge());
+      copy.getCenter().set(8, 7, 6);
+      assertEquals("i 2 -1 0 1", source.encode());
+      xyz(source.getCenter(), -1, 1, 3);
+    }
+  }
 }
