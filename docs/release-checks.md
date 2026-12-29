@@ -98,6 +98,23 @@ For a bounded exception only the reproduction may differ from its scientific
 expectation and it must do so. For resolution both must agree on the reviewed
 pin. A fix on another branch does not resolve a difference on this pin.
 
+Two discrepancies may cite the same control or observation. Within
+one execution, reports with the same measurement input, scientific
+basis, test and case must agree on both normalized outcomes. This also
+applies when a reproduction in one report is a control in another.
+Previously the fixture could report the same pinned result as 3 in a
+bounded exception and 4 in a resolution. Each report matched its own
+plan, yet the plans contradicted each other.
+
+The synthetic checks repeat the observation under another issue name,
+recompute all affected report and packet bindings and require consistent
+reuse to pass. They then change the characterization, correction or
+control, or mark the same input resolved with a conflicting outcome.
+All five contradictions are rejected. Distinct tests or distinct cases
+may still yield different outcomes. This check cannot tell whether two
+different measurement inputs or scientific bases refer to the same
+quantity.
+
 CI must report every required test exactly once with no skips or failures.
 At least two named captures must reproduce the reviewed deterministic
 projection for each selected replay test. Raw hashes may agree or differ.

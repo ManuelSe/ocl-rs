@@ -69,10 +69,11 @@ def fingerprint(value):
     require(isinstance(value, str) and re.fullmatch(r"[0-9a-f]{64}", value), "bad digest")
 
 
-def check_science(plan, evidence, decision, tests):
+def check_science(plan, report, decision, tests, outcomes):
     """Use reviewed, comparator-normalized outcomes for the two named cases."""
     fields(plan, ["reproduction", "control", "basis"])
     label(plan["basis"])
+    evidence = report["evidence"]
     fields(evidence, ["reproduction", "control"])
     witnesses = set()
     inputs = set()
@@ -90,6 +91,11 @@ def check_science(plan, evidence, decision, tests):
         require(observed["case"] == expected["case"], "wrong scientific case")
         require(observed["characterization"] == expected["pinned"], "unexpected pin")
         require(observed["correction"] == expected["scientific"], "incorrect result")
+        # Different issues can cite the same observation, even in different roles.
+        source = (report["input"], plan["basis"], expected["test"], expected["case"])
+        outcome = (observed["characterization"], observed["correction"])
+        require(outcomes.setdefault(source, outcome) == outcome,
+                "conflicting scientific observations")
         mismatch = key == "reproduction" and decision["status"] == "bounded-exception"
         require((expected["pinned"] != expected["scientific"]) == mismatch,
                 "disposition contradicts observation")
@@ -335,13 +341,14 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         label(domain["limitations"])
 
     fields(packet["dispositions"], issues)
+    outcomes = {}
     for issue, decision in packet["dispositions"].items():
         fields(decision, ["status", "bounds", "reason"])
         require(decision["status"] in {"resolved", "bounded-exception"}, "open finding")
         label(decision["bounds"])
         label(decision["reason"])
         check_science(scope["discrepancies"][issue],
-                      reports[issue + "/scientific"]["evidence"], decision, tests)
+                      reports[issue + "/scientific"], decision, tests, outcomes)
 
 
 def consistent(scope, runs, packet, review, trusted, reports):

@@ -504,6 +504,59 @@ class ReleaseEvidence(unittest.TestCase):
         self.reports[role]["evidence"]["control"]["characterization"] = digest(2)
         self.assertFalse(self.remeasure(role))
 
+    def shared_discrepancy(self):
+        role = "E/scientific"
+        self.scope["artifacts"][role] = self.scope["artifacts"]["D/scientific"]
+        self.runs["artifacts"][role] = deepcopy(self.runs["artifacts"]["D/scientific"])
+        self.reports[role] = deepcopy(self.reports["D/scientific"])
+        self.reports[role]["role"] = role
+        plans = self.scope["discrepancies"]
+        plans["E"] = deepcopy(plans["D"])
+        decisions = self.packet["dispositions"]
+        decisions["E"] = deepcopy(decisions["D"])
+        return role, plans["E"], self.reports[role]["evidence"]
+
+    def test_conflicting_shared_observations(self):
+        for case, field, outcome, value in [
+            ("reproduction", "pinned", "characterization", 5),
+            ("reproduction", "scientific", "correction", 5),
+            ("control", "pinned", "characterization", 2),
+        ]:
+            with self.subTest(case=case, field=field):
+                self.build()
+                role, plan, data = self.shared_discrepancy()
+                self.assertTrue(self.remeasure(role))
+                plan[case][field] = data[case][outcome] = digest(value)
+                if case == "control":
+                    plan[case]["scientific"] = data[case]["correction"] = digest(value)
+                self.assertFalse(self.remeasure(role))
+
+    def test_shared_case_cannot_disagree_across_roles(self):
+        for swap in (False, True):
+            with self.subTest(swap=swap):
+                self.build()
+                role, plan, data = self.shared_discrepancy()
+                # This issue claims agreement on the very input that reproduces D.
+                self.packet["dispositions"]["E"]["status"] = "resolved"
+                plan["reproduction"]["pinned"] = digest(4)
+                data["reproduction"]["characterization"] = digest(4)
+                if swap:
+                    for record in (plan, data):
+                        record["reproduction"], record["control"] = (
+                            record["control"], record["reproduction"]
+                        )
+                self.assertFalse(self.remeasure(role))
+
+    def test_distinct_scientific_observations(self):
+        for field, value in [("case", digest("another edge")), ("test", "T.normal")]:
+            with self.subTest(field=field):
+                self.build()
+                role, plan, data = self.shared_discrepancy()
+                plan["reproduction"][field] = data["reproduction"][field] = value
+                plan["reproduction"]["pinned"] = digest(5)
+                data["reproduction"]["characterization"] = digest(5)
+                self.assertTrue(self.remeasure(role))
+
     def test_resolution_requires_agreement(self):
         role = "D/scientific"
         decision = self.packet["dispositions"]["D"]
