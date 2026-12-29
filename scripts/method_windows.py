@@ -35,11 +35,14 @@ def observe(targets, orders):
     wanted = pairs(targets)
     require(wanted and len(orders) == 2, "missing observations")
     tests = {test for test, _ in wanted}
+    by_test = {name:set() for name in tests}
+    for test, key in wanted:
+        by_test[test].add(key.split("#")[0])
     for capture in orders:
         require(set(capture) == tests, "wrong tests")
         for name, methods in capture.items():
             require(isinstance(methods, list) and methods == sorted(set(methods)), "bad method list")
-            owners = {key.split("#")[0] for test, key in wanted if test == name}
+            owners = by_test[name]
             require(all("#" in k and k.split("#")[0] in owners for k in methods), "wrong owner")
     stable = {(name, key) for name, key in wanted if all(key in c[name] for c in orders)}
     different = {(n, k) for n, k in wanted if (k in orders[0][n]) != (k in orders[1][n])}
@@ -52,7 +55,7 @@ def observe(targets, orders):
                          for k in targets})
 
 
-def launch(tmp, cp, targets, library, order, *, direct=False):
+def launch(tmp, cp, targets, library, order, *, direct=False, children=False, traced=False):
     plan = tmp / "plan"
     rows = {(name, key.split("#")[0]) for name, key in targets}
     plan.write_text("".join(f"{test}\t{owner}\n" for test, owner in sorted(rows)))
@@ -67,10 +70,16 @@ def launch(tmp, cp, targets, library, order, *, direct=False):
     else:
         agent = jacoco("agent", "runtime", "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b")
         owners = ":".join(sorted({owner for _, owner in rows}))
-        flags = [f"-javaagent:{agent}=output=none,includes={owners}"]
+        if children:
+            dest = tmp / (order + ".exec")
+            flags = [f"-Docl.test.coverage.file={dest}", f"-javaagent:{agent}=destfile={dest},includes={owners}"]
+        else:
+            flags = [f"-javaagent:{agent}=output=none,includes={owners}"]
+    if traced:
+        flags.append("-XX:-OmitStackTraceInFastThrow")
     run("java", "-ea", "-Xmx1g", "-XX:ActiveProcessorCount=2", *drawing_flags,
         "-Dfile.encoding=UTF-8", *flags, "-cp", cp, "MethodWindows", plan,
-        library.absolute(), destination, order, *option, cwd=pilot, timeout=300)
+        library.absolute(), destination, order, *option, cwd=pilot, timeout=450)
     return read(destination)
 
 

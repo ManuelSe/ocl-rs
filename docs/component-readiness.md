@@ -3,7 +3,8 @@
 See the [extended queue](#extended-review-queue-at-4c8a7d9) for the first eleven groups and [MDHIndexTables](#flexophore-index-tables) for the twelfth.
 
 The [matched method panel](method-windows.md) now covers 48
-dependency-free groups. The [MMFF and prediction checks](leaf-behavior.md)
+dependency-free groups. The [full panel](method-panel.md) also checks
+child processes and the two command-line programs. The [MMFF and prediction checks](leaf-behavior.md)
 address the original review requests below for PeriodicTable, SortedPair
 and ParameterizedStringList, including the helium comment and narrowing.
 See [AtomicFloat](atomic-float.md) for the latest addition. Historical

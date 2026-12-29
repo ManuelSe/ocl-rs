@@ -532,6 +532,9 @@
     "smile.math.Math#squaredDistance([F[F)D",
     "smile.math.Math#squaredDistance([I[I)D"
   ],
+  "ArithmeticTest.denseSquares": [
+    "smile.math.Math#squaredDistance([D[D)D"
+  ],
   "ArithmeticTest.dotControls": [
     "smile.math.Math#dot([D[D)D",
     "smile.math.Math#dot([F[F)D",
@@ -31154,6 +31157,17 @@
     "com.actelion.research.chem.phesa.pharmacophore.pp.IPharmacophorePoint#updateAtomIndices([I)V",
     "com.actelion.research.chem.phesa.pharmacophore.pp.IPharmacophorePoint#updateCoordinates([Lcom/actelion/research/chem/Coordinates;)V",
     "com.actelion.research.chem.phesa.pharmacophore.pp.PharmacophorePointFactory#fromString(Ljava/lang/String;Lcom/actelion/research/chem/StereoMolecule;)Lcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;"
+  ],
+  "PharmacophoreVectorTest.intrinsicSimilarity": [
+    "com.actelion.research.chem.Coordinates#set(DDD)V",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#setAtomX(ID)V",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.DonorPoint#<init>(Lcom/actelion/research/chem/StereoMolecule;III)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#<init>(ILcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;)V",
+    "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#getSimilarity(Lcom/actelion/research/chem/phesa/pharmacophore/pp/PPGaussian;)D"
   ],
   "PharmacophoreVectorTest.lazyCopy": [
     "com.actelion.research.chem.Coordinates#<init>(DDD)V",

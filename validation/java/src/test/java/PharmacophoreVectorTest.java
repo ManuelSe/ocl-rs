@@ -515,4 +515,30 @@ class PharmacophoreVectorTest {
     xyz(fit.getPPGaussians().getFirst().getCenter(), 1, 0, 0);
     xyz(fit.getPPGaussians().getFirst().getPharmacophorePoint().getDirectionality(), 1, 0, 0);
   }
+
+  @Test
+  void intrinsicSimilarity() {
+    // The one-argument overload must use the partner's own direction.
+    // Choose vectors of length five to give rational direction cosines.
+    int[][] axes = {{5,0,0}, {-5,0,0}, {0,5,0}, {0,0,5}, {3,4,0}, {-3,0,4}, {0,-4,3}};
+    var probes = new PPGaussian[axes.length];
+    for (int i = 0; i < axes.length; i++) {
+      var m = axis(8, 1);
+      int[] v = axes[i];
+      m.getAtomCoordinates(1).set(v[0]/5., v[1]/5., v[2]/5.);
+      probes[i] = new PPGaussian(8, new DonorPoint(m, 0, 1, 7));
+    }
+    for (int i = 0; i < axes.length; i++) {
+      for (int j = 0; j < axes.length; j++) {
+        int chord2 = 0;
+        for (int k = 0; k < 3; k++) {
+          int d = axes[i][k] - axes[j][k];
+          chord2 += d*d;
+        }
+        // Squared chord = 50(1 - cos theta). Negative cosines give no bonus.
+        double expected = (100 + Math.max(0, 50 - chord2)) / 150.;
+        assertEquals(expected, probes[i].getSimilarity(probes[j]), EPS);
+      }
+    }
+  }
 }

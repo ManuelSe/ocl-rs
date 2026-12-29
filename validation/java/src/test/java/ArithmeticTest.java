@@ -125,4 +125,23 @@ class ArithmeticTest {
         assertThrows(IllegalArgumentException.class, () -> Math.var(new float[0]));
         assertThrows(IllegalArgumentException.class, () -> Math.var(new double[1]));
     }
+
+    @Test void denseSquares() {
+        assertEquals(0., Math.squaredDistance(new double[0], new double[0]));
+        assertThrows(IllegalArgumentException.class,
+                () -> Math.squaredDistance(new double[1], new double[0]));
+        // A mismatch at a site of weight 2^j adds 4^j regardless of sign.
+        for (int a = 0; a < 64; a++) for (int b = 0; b < 64; b++) {
+            double[] x = new double[6], y = new double[6];
+            int expected = 0;
+            for (int j = 0; j < 6; j++) {
+                int mask = 1 << j;
+                x[j] = (a & mask) - 31;
+                y[j] = (b & mask) - 31;
+                if (((a ^ b) & mask) != 0) expected |= 1 << (2*j);
+            }
+            assertEquals((double)expected, Math.squaredDistance(x, y));
+            assertEquals((double)expected, Math.squaredDistance(y, x));
+        }
+    }
 }

@@ -786,6 +786,42 @@
       "mutated": "a41ac1404ce36294b3e3c206cf2ca32f1a922d91045b2533528dc36616b2afd4",
       "owner": "ugly/PainsDetector",
       "test": "AlertCatalogTest.adjacentHydroxyls"
+    },
+    {
+      "assertion": "assertEquals(equal, cell.compareAndSet(a, 2f));",
+      "mutated": "55fdc7cbcf2375c8dedac0cf2c2620a20a9005c6e56bb76db546a73fcc8121f9",
+      "owner": "com.actelion.research.util.concurrent.AtomicFloat",
+      "test": "AtomicFloatTest.exchange"
+    },
+    {
+      "assertion": "assertEquals(longs[i], cell.longValue());",
+      "mutated": "a8d60670039c178b4cd555290deeae7c588c408c23dd9675a7bada6e1b5a0892",
+      "owner": "com.actelion.research.util.concurrent.AtomicFloat",
+      "test": "AtomicFloatTest.numericViews"
+    },
+    {
+      "assertion": "assertEquals(block[2], PeriodicTable.rowtm(z));",
+      "mutated": "3f51b6aead3c960d6ae0f6b441b2ea08b4545ee66bf2935a489b9effad738198",
+      "owner": "forcefield/mmff/PeriodicTable",
+      "test": "BoundaryAuditTest.parameterRows"
+    },
+    {
+      "assertion": "assertEquals(0, full.error());",
+      "mutated": "cff35ae0c0189949805c5886d94a4ce0b752032bd08cbcd7e3250bdea4e969ed",
+      "owner": "smile.regression.RandomForest",
+      "test": "ForestCompositionTest.completeSampleWithoutSplit"
+    },
+    {
+      "assertion": "assertEquals((double)expected, Math.squaredDistance(x, y));",
+      "mutated": "be2872b549cc1c7c83c8fb38fd9d742a6b94dd66f94bf4fe317c27355ecd2ddc",
+      "owner": "smile.math.Math",
+      "test": "ArithmeticTest.denseSquares"
+    },
+    {
+      "assertion": "assertEquals(expected, probes[i].getSimilarity(probes[j]), EPS);",
+      "mutated": "59783b7ee271cefef1b3fd06b4a81d5dcb6c8b69ca6e49408802f0eb7180c754",
+      "owner": "phesa/pharmacophore/pp/PPGaussian",
+      "test": "PharmacophoreVectorTest.intrinsicSimilarity"
     }
   ]
 }

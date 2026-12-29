@@ -19,7 +19,7 @@ final class ChildJvm {
         "-javaagent:"
             + root.resolve(".cache/org.jacoco.agent-0.8.13-runtime.jar")
             + "=destfile="
-            + root.resolve("reports/local/jacoco.exec")
+            + root.resolve(System.getProperty("ocl.test.coverage.file", "reports/local/jacoco.exec"))
             + ",includes=";
     // The project agent uses an absolute file and JaCoCo's append default.
     // Leave test-specific flags, class paths, user homes and encodings alone.

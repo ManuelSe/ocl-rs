@@ -385,3 +385,17 @@ in `GaussianLawTest.weightedFit`. A mixture of two univariate Gaussians
 has four location and scale parameters plus one free mixture weight.
 Omitting that weight from the penalty in `MixtureLawTest.ordinaryScore`
 changes the penalized log likelihood for two observations by ½ log 2.
+
+## Attributed methods and boundary values
+
+Six additional changes exercise direct assertions. The [method panel](method-panel.md)
+describes the independent distance and similarity calculations.
+
+| Target | Deliberate error | Required observation |
+|---|---|---|
+| AtomicFloat | Treat expected negative zero as positive zero | Compare-and-set distinguishes their encodings |
+| AtomicFloat | Convert to int before widening to long | Large values retain the wider range |
+| MMFF PeriodicTable | Exclude zinc at the endpoint | Atomic number 30 remains in the transition block |
+| Regression forest | Return NaN without out-of-bag samples | Full sampling on a constant feature gives zero error |
+| Squared distance | Drop the final coordinate | A differing high bit contributes its square |
+| PPGaussian | Use the receiving donor's direction twice | The angular contribution changes with the partner |

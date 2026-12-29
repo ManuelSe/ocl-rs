@@ -335,8 +335,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3218 JUnit methods, the following release check
-requires 1024 specific failures among 3217 portable methods. Four are
+For the test revision with 3220 JUnit methods, the following release check
+requires 1024 specific failures among 3219 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -881,3 +881,8 @@ version and commit. The expected envelope label is changed only in memory.
 All 36 response payloads, independent facts and 52 state traces are checked.
 The reference files and approval state are never written. Avoid concurrent
 Maven cleans while the candidate comparison is using compiled test classes.
+This includes `project.py mutation-java` and `coverage-java`. Even with
+a cached reference JAR their build step removes the pilot target directory
+and compiles the test classes again. Finish those commands before starting
+a comparison in the same checkout. Missing nested test classes can
+otherwise look like changed chemistry.

@@ -1957,3 +1957,10 @@ diagnostic process does not earn additional gate credit. Bind bridge
 comparison to the complete input capture, then check decoded graphs
 against all assignments. Use an unsplittable feature matrix for the
 empty out-of-bag branch so no seed search determines its coverage.
+
+## December 29 · Capture child processes and command-line protocols separately
+
+Include child data only in the window that produced it. Keep command-line
+programs separate from JUnit and require identical targeted hits on replay.
+Report order-dependent launches, unmatched references and supplementary
+entry markers explicitly. A match alone never establishes a checked result.

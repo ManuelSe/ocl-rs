@@ -50,6 +50,8 @@ public class MethodWindows implements TestExecutionListener {
   final Map<String, Set<String>> hits = new LinkedHashMap<>();
   Exception error;
   String active;
+  private static final String childFile = System.getProperty("ocl.test.coverage.file");
+  private final Set<String> forks = new TreeSet<>();
 
   MethodWindows(Path plan, Path jar) throws Exception {
     try (var archive = new JarFile(jar.toFile())) {
@@ -74,6 +76,8 @@ public class MethodWindows implements TestExecutionListener {
   public void executionStarted(TestIdentifier test) {
     if (!test.isTest()) return;
     if (active != null) error = new IllegalStateException("overlapping tests");
+    if (childFile != null && Path.of(childFile).toFile().length() > 0)
+      error = new IllegalStateException("orphan child coverage before " + name(test));
     active = name(test);
     if (direct) {
       synchronized (MethodWindows.class) { reached.clear(); }
@@ -92,6 +96,14 @@ public class MethodWindows implements TestExecutionListener {
       }
       var loader = new ExecFileLoader();
       loader.load(new ByteArrayInputStream(RT.getAgent().getExecutionData(true)));
+      if (childFile != null) {
+        Path raw = Path.of(childFile);
+        if (Files.exists(raw) && Files.size(raw) > 0) {
+          loader.load(raw.toFile());
+          Files.delete(raw);
+          forks.add(active);
+        }
+      }
       var builder = new CoverageBuilder();
       var analyzer = new Analyzer(loader.getExecutionDataStore(), builder);
       for (String owner : owners.get(active))
@@ -127,8 +139,16 @@ public class MethodWindows implements TestExecutionListener {
     if (!observer.hits.keySet().equals(observer.owners.keySet())
         || result.getTestsSucceededCount() != names.size() || result.getTotalFailureCount() != 0
         || result.getTestsSkippedCount() != 0 || result.getTestsAbortedCount() != 0) {
-      result.printFailuresTo(new java.io.PrintWriter(System.err, true));
+      var pw = new java.io.PrintWriter(System.err, true);
+      result.printFailuresTo(pw);
+      pw.flush();
+      names.removeAll(observer.hits.keySet());
+      System.err.println("Missing selected roots " + names);
       throw new IllegalStateException("incomplete run");
+    }
+    if (childFile != null) {
+      if (Path.of(childFile).toFile().length() > 0) throw new IllegalStateException("late child coverage");
+      Files.writeString(Path.of(args[2] + ".children"), new Gson().toJson(observer.forks));
     }
     Files.writeString(Path.of(args[2]), new Gson().toJson(observer.hits));
   }
