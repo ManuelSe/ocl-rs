@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 705 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 708 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [ODE records](ode-records.md) | Six methods, multiple structures and both row APIs | Typed column indices and subclasses |
+| [Atomic overlap](atomic-overlap.md) | 4,096 original and 3,072 extended site pairs | Intended element range |
+| [Point geometry](point-contracts.md) | Five tests including six receptor codes | Two already tracked behaviors |
+| [Headless drawing](abstract-drawing.md) | 26 previously unmapped signatures, seven controls | Platform rendering and font differences |
 | [Reaction search](reaction-search-boundaries.md) | Four search modes, participant swaps and interrupted waits | Key-only data cannot separate equal hash sums |
 | [Coordinate templates](coordinate-templates.md) | Seven tests with stereo, overlap, marked cores and placement | Marker lifetime contract |
 | [Docking derivatives](dock-cartesian.md) | Two scorers, a mixed contact and 11 butane states | Optimized poses may change |
@@ -307,11 +311,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 864 differences across
-705 focused regressions and 159 related methods. All 645 distinct paired
+time with proposed expectations. The pin produced 869 differences across
+708 focused regressions and 161 related methods. All 648 distinct paired
 controls passed.
 
-The 2414 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2435 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -333,7 +337,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 393 groups with at least one measured entry. In 146 groups every public
+The [component analysis](scope.md#dependency-group-review) found 394 groups with at least one measured entry. In 152 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 29 groups.
@@ -351,16 +355,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5435 of 13,582 public
-declarations, leaving 8,147 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5546 of 13,582 public
+declarations, leaving 8,036 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 342
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,236 were entered](../reports/reach.json)
-(60.7%), 5435 were explicitly called (52.9%) and 5314 were both entered and explicitly called. 121 targets without a measured entry
+Of 10,268 public methods and constructors, [6,246 were entered](../reports/reach.json)
+(60.8%), 5546 were explicitly called (54.0%) and 5416 were both entered and explicitly called. 130 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -379,7 +383,7 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 1046 / 1551 | 660 / 1086 |
+| AbstractDepictor | 1053 / 1551 | 670 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 342 / 354 | 375 / 408 |
 | AtomTypeCalculator | 199 / 232 | 154 / 229 |
@@ -389,7 +393,7 @@ is made from internal execution.
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
-| Depictor | 37 / 55 | 12 / 16 |
+| Depictor | 39 / 55 | 12 / 16 |
 | Depictor2D | 59 / 67 | 17 / 26 |
 | DepictorTransformation | 86 / 86 | 31 / 32 |
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
@@ -429,7 +433,7 @@ is made from internal execution.
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
 | TautomerHelper | 306 / 308 | 257 / 290 |
 | TautomerHelper$BondOrders | 19 / 19 | 15 / 16 |
-| TextDrawingObject | 143 / 152 | 57 / 69 |
+| TextDrawingObject | 143 / 152 | 58 / 69 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
 | PheSAAlignmentOptimizer | 150 / 164 | 52 / 60 |
 | ExponentialMap | 43 / 49 | 10 / 12 |
@@ -578,7 +582,7 @@ is made from internal execution.
 | DWARFileCreator | 144 / 147 | 65 / 66 |
 | DWARFileParser | 349 / 374 | 242 / 286 |
 | Mol2FileParser | 173 / 186 | 98 / 128 |
-| ODEFileParser | 79 / 144 | 42 / 118 |
+| ODEFileParser | 141 / 144 | 102 / 118 |
 | RDFileParser | 130 / 135 | 77 / 84 |
 | RXNFileCreator | 32 / 36 | 9 / 12 |
 | RXNFileParser | 117 / 117 | 63 / 70 |
@@ -624,7 +628,7 @@ is made from internal execution.
 | PheSAAlignment$PheSAResult | 59 / 59 | 0 / 0 |
 | ShapeVolume | 306 / 316 | 79 / 84 |
 | VolumeGaussian | 62 / 62 | 0 / 0 |
-| IonizableGroupDetector | 115 / 152 | 95 / 144 |
+| IonizableGroupDetector | 115 / 152 | 96 / 144 |
 | PPTriangle | 146 / 146 | 52 / 64 |
 | PPTriangleCreator | 44 / 45 | 28 / 30 |
 | PPTriangleMatcher | 26 / 26 | 20 / 20 |
@@ -669,7 +673,7 @@ is made from internal execution.
 | FunctionalGroupClassifier | 210 / 1663 | 189 / 1639 |
 | MCSReactionMapper | 83 / 145 | 33 / 84 |
 | Reaction | 332 / 357 | 242 / 296 |
-| ReactionArrow | 128 / 135 | 49 / 61 |
+| ReactionArrow | 128 / 135 | 53 / 61 |
 | ReactionClassifier | 657 / 2108 | 439 / 1621 |
 | ReactionEncoder | 397 / 410 | 308 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |

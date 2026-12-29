@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [705 characterizations](../validation/deviations/open.json) remain
+All [708 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 355 awaiting review. Of the latter, 119 grouped
-drafts and 236 singles cover 523 findings. Every pending severity and
+87 merged, 76 open, 357 awaiting review. Of the latter, 120 grouped
+drafts and 237 singles cover 526 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -806,6 +806,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | search-008 | Structure and reaction searches report successful completion with no hits while their only eligible row is still being checked. The interrupt flag is cleared. Wait for the worker to finish and preserve the interrupt status. | [Controls](reaction-search-boundaries.md) · local review |
 | inventor-003 | A relative CO template clears the pre-existing N marker in NCO. Reusing the inventor on NCC clears the marker again without a match. Only temporary markers added during this call should be removed. Caller markers should survive. | [Controls](coordinate-templates.md) · local review |
 | docking-015 | The derivative of an isolated Cl–Cl stretch is reduced from 153.502658 to 1.535027 kcal/mol/Å. When a contact is added, even the sign of a combined component can change. Above the cutoff the full derivative of the added strain energy should be included. Below it the contribution should remain zero. | [Controls](dock-cartesian.md) · local review |
+| ode-001 | The ammonium row returns the previous two-atom carbonyl. On a short third row the ammonium IDCode is retained. The second row should return the one-atom ion. The third row should be empty after the label. | [Controls](ode-records.md) · local review |
+| ode-002 | A native table written with Analyte first and Additive second returns the additive. Analyte appears among the text fields. Return the analyte and its associated coordinates and fingerprint. Only Label is a text field. | [Controls](ode-records.md) · local review |
+| phesa-table-001 | Two array bounds exceptions arise when calculating xenon self-overlap and carbon overlap at 6 Å within a requested 7 Å cutoff. Both Gaussian products have finite integrals. Whether the public contract includes elements beyond iodine needs confirmation. | [Controls](atomic-overlap.md) · local review |
 
 ## Documentation only
 

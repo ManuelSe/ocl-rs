@@ -1447,3 +1447,13 @@ lifetime. Check the current approval queue before composing a group
 and again at installation. Preserve the highest impact and the weakest
 member confidence. A matching source tree permits reuse of the combined
 Java run, with isolated checks still required per proposal.
+
+## 2026-12-29 · ODE records and Gaussian overlaps
+
+Group row advancement and structure column selection because both
+determine the record returned by the ODE parser. Retain the associated
+column index compatibility warning. Use one overlap table proposal and
+distinguish the undocumented support range from the demonstrated
+exceptions. Keep the receptor point decoder and aliphatic rotation
+as additional consequences of shape-002 and ppoint-003. Only the
+former correction was present in the comparison release.

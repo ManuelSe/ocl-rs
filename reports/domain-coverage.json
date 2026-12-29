@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        660,
+        670,
         1086
       ],
       "LINE": [
-        1046,
+        1053,
         1551
       ],
       "METHOD": [
@@ -328,11 +328,11 @@
         16
       ],
       "LINE": [
-        37,
+        39,
         55
       ],
       "METHOD": [
-        10,
+        11,
         15
       ]
     },
@@ -880,7 +880,7 @@
     },
     "com.actelion.research.chem.TextDrawingObject": {
       "BRANCH": [
-        57,
+        58,
         69
       ],
       "LINE": [
@@ -2926,15 +2926,15 @@
     },
     "com.actelion.research.chem.io.ODEFileParser": {
       "BRANCH": [
-        42,
+        102,
         118
       ],
       "LINE": [
-        79,
+        141,
         144
       ],
       "METHOD": [
-        10,
+        14,
         14
       ]
     },
@@ -3550,7 +3550,7 @@
     },
     "com.actelion.research.chem.phesa.pharmacophore.IonizableGroupDetector": {
       "BRANCH": [
-        95,
+        96,
         144
       ],
       "LINE": [
@@ -4164,7 +4164,7 @@
     },
     "com.actelion.research.chem.reaction.ReactionArrow": {
       "BRANCH": [
-        49,
+        53,
         61
       ],
       "LINE": [

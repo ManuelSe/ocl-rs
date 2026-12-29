@@ -282,3 +282,14 @@ assessments. The approval hold was checked in the browser and server.
 | graphedit-group-001 | graphedit-001, graphedit-003 | Preserve endpoints and tetrahedral configuration in masked copies |
 | search-group-005 | search-005, search-008 | Respect match limits and wait for all structure and reaction search workers |
 | stereobond-group-001 | stereobond-001, stereobond-002 | Preserve stereo when existing wedges are removed or redrawn |
+
+## ODE rows and structure selection
+
+The proposal ode-group-001 covers ode-001 and ode-002. Both examples
+and four focused regression and control runs passed on the pooled code.
+This changes one legacy parser. The DWAR implementation is untouched.
+The other proposal, phesa-table-001, covers two lookup failures in
+the same overlap calculation. The 357 drafts and 76 open heads at this
+checkpoint gave 681 overlapping pairs and no conflicts in either
+order. The combined tree `85a888c2221ac4e3ad2009115961a090062684df`
+also matched the 434-head run with the two ODE patches applied separately.

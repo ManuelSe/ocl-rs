@@ -708,7 +708,10 @@
     "rxsearch-004",
     "search-008",
     "inventor-003",
-    "docking-015"
+    "docking-015",
+    "ode-001",
+    "ode-002",
+    "phesa-table-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

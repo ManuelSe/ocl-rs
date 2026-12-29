@@ -415,6 +415,14 @@ def expected_outcomes(outstanding, revision=None):
             "AcceptorSumGradientTest.zeroLengthsAndCancellation",
             "AcceptorSumGradientTest.almostOpposite",
         })
+    if "shape-002" in outstanding:
+        failures.update({
+            "PointContractTest.receptorRecords",
+        })
+    if "ppoint-003" in outstanding:
+        failures.update({
+            "PointContractTest.noOrientation",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

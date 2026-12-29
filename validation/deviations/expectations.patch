@@ -3871,3 +3871,38 @@
    private static final double K = 143.9325 * 3.1994717960125834 / 2;
 
    // Isolated Cl-Cl. Only MMFF stretch remains.
+--- a/ODERecordTest.java
++++ b/ODERecordTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class ODERecordTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path directory;
+
+   private static StereoMolecule molecule(String smiles) throws Exception {
+--- a/AtomicTableTest.java
++++ b/AtomicTableTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AtomicTableTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] ELEMENTS = {1,6,7,8,9,16,17,53,54,55,78,80};
+   private static final float[] RADII = {
+       1.20f,1.77f,1.66f,1.50f,1.46f,1.89f,1.82f,2.04f,2.06f,3.48f,2.29f,2.45f
+--- a/PointContractTest.java
++++ b/PointContractTest.java
+@@ -10,8 +10,8 @@
+ import org.junit.jupiter.api.Test;
+
+ class PointContractTest {
+-  private static final boolean OLD_DECODER = true; // shape-002
+-  private static final boolean NULL_LIPO = true; // ppoint-003
++  private static final boolean OLD_DECODER = false; // shape-002
++  private static final boolean NULL_LIPO = false; // ppoint-003
+   private static final double[][] TURN = {{0,1,0},{-1,0,0},{0,0,1}};
+
+   private static void xyz(Coordinates c, double x, double y, double z) {

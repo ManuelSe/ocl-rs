@@ -7068,5 +7068,35 @@
     "evidence": "docs/dock-cartesian.md",
     "observed": "The derivative of an isolated Cl–Cl stretch is reduced from 153.502658 to 1.535027 kcal/mol/Å. When a contact is added, even the sign of a combined component can change.",
     "expected": "Above the cutoff the full derivative of the added strain energy should be included. Below it the contribution should remain zero."
+  },
+  {
+    "id": "ode-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ODERecordTest.rowTransitions",
+    "control": "ODERecordTest.ordinaryRows",
+    "evidence": "docs/ode-records.md",
+    "observed": "The ammonium row returns the previous two-atom carbonyl. On a short third row the ammonium IDCode is retained.",
+    "expected": "The second row should return the one-atom ion. The third row should be empty after the label."
+  },
+  {
+    "id": "ode-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ODERecordTest.primaryColumn",
+    "control": "ODERecordTest.singleStructure",
+    "evidence": "docs/ode-records.md",
+    "observed": "A native table written with Analyte first and Additive second returns the additive. Analyte appears among the text fields.",
+    "expected": "Return the analyte and its associated coordinates and fingerprint. Only Label is a text field."
+  },
+  {
+    "id": "phesa-table-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AtomicTableTest.lookupBoundaries",
+    "control": "AtomicTableTest.tabulatedRange",
+    "evidence": "docs/atomic-overlap.md",
+    "observed": "Two array bounds exceptions arise when calculating xenon self-overlap and carbon overlap at 6 Å within a requested 7 Å cutoff.",
+    "expected": "Both Gaussian products have finite integrals. Whether the public contract includes elements beyond iodine needs confirmation."
   }
 ]

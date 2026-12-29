@@ -370,6 +370,14 @@ class CandidateComparison(unittest.TestCase):
                 "SmartsHydrogenTest.attachedHydrogen",
                 "SmartsListHydrogenTest.automatic",
             }),
+            ("shape-002", {
+                "ShapeTest.simplePointDecodeDiscrepancy",
+                "PointContractTest.receptorRecords",
+            }),
+            ("ppoint-003", {
+                "PharmacophoreVectorTest.aliphaticRotation",
+                "PointContractTest.noOrientation",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
