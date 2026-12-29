@@ -245,7 +245,7 @@ class ChemicalSpaceTest {
           Path.of(cls.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     var log = cwd.resolve("run.log");
     var process =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-ea",
                 "-Xmx192m",

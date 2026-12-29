@@ -314,7 +314,7 @@ class SomTrainingTest {
       paths.add(Path.of(cl.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     var log = tmp.resolve("growth" + cpus);
     var child =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-XX:ActiveProcessorCount=" + cpus,
                 "-Xmx128m",

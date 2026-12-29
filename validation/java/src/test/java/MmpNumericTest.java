@@ -89,7 +89,7 @@ class MmpNumericTest {
     for (Class<?> c : List.of(MmpNumericTest.class, MMP.class, SDFileParser.class))
       cp.add(Path.of(c.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     Process p =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Xmx192m",
                 "-Djava.io.tmpdir=" + temp,

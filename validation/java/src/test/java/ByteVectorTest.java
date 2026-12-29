@@ -373,7 +373,7 @@ class ByteVectorTest {
     for (Class<?> t : List.of(ByteVectorTest.class, ByteVec.class, StereoMolecule.class))
       paths.add(Path.of(t.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     Process p =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Duser.home=" + dir,
                 "-Dfile.encoding=" + encoding,

@@ -470,7 +470,7 @@ class Mol2EntryTest {
         List.of(Mol2EntryTest.class, Mol2FileParser.class, AbstractParser.class, Molecule3D.class))
       paths.add(Path.of(t.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     var process =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Dfile.encoding=US-ASCII",
                 "-cp",

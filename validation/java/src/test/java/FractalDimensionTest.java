@@ -218,7 +218,7 @@ class FractalDimensionTest {
             FractalDimensionMoleculeMain.class))
       paths.add(Path.of(c.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     var child =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Xmx128m",
                 "-cp",

@@ -273,7 +273,7 @@ class CompoundFilesTest {
             StereoMolecule.class))
       paths.add(Path.of(t.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     Process process =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Djava.awt.headless=true",
                 "-Duser.home=" + dir,

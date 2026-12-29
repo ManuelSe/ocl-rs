@@ -64,7 +64,7 @@ class DescriptorClusterTest {
     for (Class<?> cl : List.of(Run.class,Clusterer.class,DescriptorHandlerLongFFP512.class))
       paths.add(Path.of(cl.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     Path log = tmp.resolve(mode+cpus);
-    var process = new ProcessBuilder(Path.of(System.getProperty("java.home"),"bin","java").toString(),
+    var process = ChildJvm.launch(Path.of(System.getProperty("java.home"),"bin","java").toString(),
         "-XX:ActiveProcessorCount="+cpus,"-cp",String.join(File.pathSeparator,paths),
         Run.class.getName(),mode).redirectErrorStream(true).redirectOutput(log.toFile()).start();
     try {

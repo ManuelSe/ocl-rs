@@ -36,12 +36,8 @@ class ReactionClassifierTest {
     Path result = folder.resolve("out");
     var command = new ArrayList<String>();
     command.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
-    // Append this process's measurements to the same JaCoCo execution file.
-    for (String arg : java.lang.management.ManagementFactory.getRuntimeMXBean().getInputArguments())
-      if (arg.startsWith("-javaagent:") && arg.contains("org.jacoco.agent-") && arg.contains("=destfile="))
-        command.add(arg);
     Collections.addAll(command, "-ea", "-cp", cp, ReactionClassifierTest.class.getName(), folder.toString());
-    var child = new ProcessBuilder(command)
+    var child = ChildJvm.launch(command)
         .directory(folder.toFile()).redirectOutput(result.toFile()).redirectErrorStream(true).start();
     try {
       assertTrue(child.waitFor(30, TimeUnit.SECONDS));

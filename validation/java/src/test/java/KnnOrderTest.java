@@ -88,7 +88,7 @@ class KnnOrderTest {
         List.of(KnnOrderTest.class, KNNRegression.class, SimilarityMulticore.class, Matrix.class))
       cp.add(Path.of(t.getProtectionDomain().getCodeSource().getLocation().toURI()).toString());
     Process p =
-        new ProcessBuilder(
+        ChildJvm.launch(
                 Path.of(System.getProperty("java.home"), "bin", "java").toString(),
                 "-Xmx128m",
                 "-XX:ActiveProcessorCount=2",
