@@ -226,15 +226,15 @@
     },
     "com.actelion.research.chem.AtomTypeCalculator": {
       "BRANCH": [
-        154,
+        171,
         229
       ],
       "LINE": [
-        199,
+        213,
         232
       ],
       "METHOD": [
-        8,
+        11,
         12
       ]
     },
@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1140,
+        1142,
         1417
       ],
       "LINE": [
-        1511,
+        1512,
         1667
       ],
       "METHOD": [
@@ -1974,15 +1974,15 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.PharmacophoreTree": {
       "BRANCH": [
-        94,
+        104,
         114
       ],
       "LINE": [
-        201,
+        224,
         229
       ],
       "METHOD": [
-        22,
+        23,
         23
       ]
     },
@@ -3342,15 +3342,15 @@
     },
     "com.actelion.research.chem.mmp.MMPReader": {
       "BRANCH": [
-        337,
+        369,
         522
       ],
       "LINE": [
-        736,
+        803,
         925
       ],
       "METHOD": [
-        32,
+        34,
         36
       ]
     },
@@ -3370,15 +3370,15 @@
     },
     "com.actelion.research.chem.mmp.MMPUniqueFragments": {
       "BRANCH": [
-        14,
+        25,
         28
       ],
       "LINE": [
-        34,
+        69,
         71
       ],
       "METHOD": [
-        7,
+        9,
         9
       ]
     },
@@ -3836,11 +3836,11 @@
     },
     "com.actelion.research.chem.prediction.CLogPPredictor": {
       "BRANCH": [
-        16,
+        20,
         26
       ],
       "LINE": [
-        46,
+        55,
         57
       ],
       "METHOD": [
@@ -3864,15 +3864,15 @@
     },
     "com.actelion.research.chem.prediction.DruglikenessPredictor": {
       "BRANCH": [
-        13,
+        18,
         24
       ],
       "LINE": [
-        38,
+        49,
         57
       ],
       "METHOD": [
-        4,
+        5,
         5
       ]
     },
@@ -3906,15 +3906,15 @@
     },
     "com.actelion.research.chem.prediction.MolecularPropertyHelper": {
       "BRANCH": [
-        53,
+        54,
         76
       ],
       "LINE": [
-        52,
+        56,
         79
       ],
       "METHOD": [
-        14,
+        18,
         22
       ]
     },
@@ -3930,15 +3930,15 @@
     },
     "com.actelion.research.chem.prediction.PolarSurfaceAreaPredictor": {
       "BRANCH": [
-        67,
+        71,
         146
       ],
       "LINE": [
-        77,
+        89,
         137
       ],
       "METHOD": [
-        7,
+        9,
         9
       ]
     },
@@ -3948,39 +3948,39 @@
         14
       ],
       "LINE": [
-        19,
+        23,
         26
       ],
       "METHOD": [
-        7,
+        11,
         11
       ]
     },
     "com.actelion.research.chem.prediction.SolubilityPredictor": {
       "BRANCH": [
-        6,
+        16,
         18
       ],
       "LINE": [
-        16,
+        40,
         40
       ],
       "METHOD": [
-        3,
+        4,
         4
       ]
     },
     "com.actelion.research.chem.prediction.TotalSurfaceAreaPredictor": {
       "BRANCH": [
-        24,
+        32,
         67
       ],
       "LINE": [
-        43,
+        59,
         86
       ],
       "METHOD": [
-        9,
+        12,
         12
       ]
     },

@@ -1545,3 +1545,11 @@ Require each example to retain its isolated result in a proposed group.
 An exception can be the expected corrected result for a truncated stream.
 Require the named EOFException on that branch. Reword claims about
 unchanged energy where a second correction changes the potential.
+
+## 2026-12-29 · First-choice selection and identity
+
+Separate the exact bit position oracle from the comparison using OCL
+fingerprints. Count only unique first choices outside the declared
+margin. Keep exclusions in the denominator report. For inherited
+identity hashes, check method ownership on the reference. A collision
+between identity hashes must not decide whether a test passes.

@@ -401,6 +401,17 @@ class CandidateComparison(unittest.TestCase):
                 "StringDelimiterTest.shortBracketSequences",
                 "StringDelimiterTest.tagBounds",
             }),
+            ("mmp-011", {
+                "MmpComplexityTest.chains",
+                "MmpComplexityTest.bondOrders",
+                "MmpComplexityTest.freshAlcohol",
+                "MmpComplexityTest.smallGraphs",
+                "MmpComplexityTest.symmetricGraphs",
+            }),
+            ("mmp-012", {
+                "MmpPropertyStateTest.edited",
+                "MmpPropertyStateTest.fresh",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

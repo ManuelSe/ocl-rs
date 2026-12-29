@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [749 characterizations](../validation/deviations/open.json) remain
+All [761 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 366 awaiting review. Of the latter, 145 grouped
-drafts and 221 singles cover 567 findings. Every pending severity and
+87 merged, 76 open, 374 awaiting review. Of the latter, 147 grouped
+drafts and 227 singles cover 579 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -850,6 +850,18 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | fractal-001 | The adjacent columns containing four atoms and three bonds for CCNO are both headed AtomCountNonH_Structure. The numeric bond count should be headed BondCountNonH_Structure, preserving the configured suffix. | [Controls](fractal-dimension.md) · local review |
 | fractal-002 | For CCNO the result states that the maximum occurs at one bond. Three missing-count markers are returned alongside the valid zero dimension. The peak is at one bond. Three unique one-bond fragments have been counted, so the maximum and the sum through that peak are both three. | [Controls](fractal-dimension.md) · local review |
 | fragmentids-001 | Two three-bond IDCodes are still present after a two-bond calculation for ethanol, which has only two bonds in total. When collection is enabled, the returned lists should contain only the current molecule’s fragments, as they do with a new calculator. | [Controls](fractal-dimension.md) · local review |
+| overlap-001 | When the first fragment is added to its own mask the stored hash is invalidated. Creating an XML element then fails. Extending the copy also increases coverage in the unchanged parent. The initial mask should stay usable and only the extended solution should gain the extra bonds. | [Controls](fragment-solutions.md) · local review |
+| overlap-002 | An original solution and its copy compare equal but a set containing the original does not find the copy. An equal copy should have the same hash and be found without inserting a duplicate. | [Controls](fragment-solutions.md) · local review |
+| mmp-010 | The property scan fails on a one-letter category and on the 95th percentile for 20 values. At 40 values the cutoffs are a rank too high. Categorical fields should be omitted and all numeric samples should be exportable. Under the existing averaging rule at exact ranks, values 1 through 20 yield 1.5 and 19.5. | [Controls](mmp-roundtrip.md) · local review |
+| mmp-014 | A new key is entered in the fragment table but null is returned to the caller. A query matching two local shells scores zero on the first call and two on the second. Both identical queries should report two matching shells. The first lookup should return the registered record with its fingerprint. | [Controls](mmp-roundtrip.md) · local review |
+| mmp-011 | Pentane gives 0.54931. A prepared four-carbon chain throws an array exception. A fresh manual 1-butanol graph scores zero through the fast API. The three identical C–C–C paths give zero. Butane follows the small-graph zero convention. The two distinct alcohol paths give ln(2)/2. | [Controls](property-model-boundaries.md) · local review |
+| mmp-012 | Fresh methanol gives zero heavy atoms followed by a null-array failure. Adding OH after capacity growth causes an array bounds exception in three APIs. Methanol has two heavy atoms and a single donor across helper states. | [Controls](property-model-boundaries.md) · local review |
+| clusterkey-001 | Membership equality ignores the choice of center, but identity hashing remains. Comparisons to null and unrelated types throw. Equal memberships must have equal hashes. Null and other types should compare unequal. | [Controls](flexophore-utilities.md) · local review |
+| diversity-001 | Positions 40 and 41 are treated alike. The starting compound differs from the cosine maximum on 396 of 718 unambiguous triples. Adding a row after selection also overwrites the first candidate. Moving the same features must preserve the unique winner. An orthogonal candidate should be preferred to a duplicate of an existing compound, and supplied rows should be preserved. | [Controls](diversity-ranking.md) · local review |
+| intqueue-001 | Peeking at [7,11] leaves one element and the next pop returns 11. The documented read position should be preserved, so the next pop should return 7. | [Controls](flexophore-utilities.md) · local review |
+| window-001 | An isolated peak remains at 100 and a value of 50 appears in the next histogram. An end peak can throw. Only the selected histogram should be blurred, using the existing general filter convention. | [Controls](flexophore-utilities.md) · local review |
+| fragmentgraph-001 | The same double bond produces different fragment bits before and after ring information is refreshed. A freshly built molecule can also cause a null or index exception. The fragment for an acyclic C=C bond should be recorded as a double bond regardless of earlier helper state. | [Controls](tree-cuts.md) · local review |
+| ptree-012 | After an edge is removed, the fast pass includes both endpoints in the extension. Only the head belongs to the subtree being scored. The extension and remaining source nodes should partition the selected side of the cut. The other endpoint must be excluded. | [Controls](tree-cuts.md) · local review |
 
 ## Documentation only
 

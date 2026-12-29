@@ -83,6 +83,7 @@ class MmpNumericTest {
 
   @Test
   void columnBounds() throws Exception {
+    assertEquals(expected("1.0", "2.0"), bounds(export(2, "control")));
     // A failed MMP constructor leaves its temporary files open. Isolate both expected pin failures.
     var cp = new LinkedHashSet<String>();
     for (Class<?> c : List.of(MmpNumericTest.class, MMP.class, SDFileParser.class))

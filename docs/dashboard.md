@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 749 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 761 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Fragment solutions](fragment-solutions.md) | Non-overlap, pooling, copying and equality | Mutable pooled keys |
+| [Matched pair files](mmp-roundtrip.md) | Export bounds, environment lookup and records | Sparse observations |
+| [Typed properties](property-model-boundaries.md) | Element names, fragment complexity and donor counts | Helper preparation can reorder H |
+| [Tree cuts](tree-cuts.md) | Subtree partitions, traversal and fast cuts | Score order can change |
+| [Diversity selection](diversity-ranking.md) | 16,256 bit pairs and 718 unique fingerprint winners | Later partial sorts |
+| [Flexophore utilities](flexophore-utilities.md) | Histogram windows, membership, queue state and overlap | Rigid-only usage unclear |
 | [Combinations and neighbours](combination-grids.md) | 55 subset sizes and 600 scalar predictions | Ties and long identifiers |
 | [Map training](som-training.md) | Serial and parallel growth, windows and restart | New training output can change |
 | [Descriptor clustering](descriptor-clustering.md) | Two limits, cancellation, average linkage | Choice among ties |
@@ -346,11 +352,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 918 differences across
-749 focused regressions and 169 related methods. All 689 distinct paired
+time with proposed expectations. The pin produced 935 differences across
+761 focused regressions and 174 related methods. All 700 distinct paired
 controls passed.
 
-The 2651 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2701 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -372,37 +378,38 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 445 groups with at least one measured entry. In 221 groups every public
+The [component analysis](scope.md#dependency-group-review) found 452 groups with at least one measured entry. In 241 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-41 groups.
+45 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
 Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
 DockingFailedException, DoubleVec, IndexCoordinates, IntArrayComparator,
-IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
-MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, ParameterizedStringList,
-PeriodicTable, PointDouble, ReactionSearchSpecification,
-ResultFracDimCalcHeaderTags, ResultObjective, SimpleCombinatorialHit,
-SimpleSynthon, SortedList, SortedPair, SortedStringList, StructureInfo,
-VDWRadii, WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
+IntQueue, IntQueue, IsotopeHelper, LittleEndianDataInputStream,
+LittleEndianDataOutputStream, MDHIndexTables, MMCIFBlock, MMCIFElement,
+MMCIFTable, MMPEnumerator, MMPairs, ParameterizedStringList, PeriodicTable,
+PointDouble, ReactionSearchSpecification, ResultFracDimCalcHeaderTags,
+ResultObjective, SimpleCombinatorialHit, SimpleSynthon, SortedList,
+SortedPair, SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper,
+svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 6370 of 13,582 public
-declarations, leaving 7,212 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 6535 of 13,582 public
+declarations, leaving 7,047 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 413
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 430
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,822 were entered](../reports/reach.json)
-(66.4%), 6370 were explicitly called (62.0%) and 6195 were both entered and explicitly called. 175 targets without a measured entry
+Of 10,268 public methods and constructors, [6,907 were entered](../reports/reach.json)
+(67.3%), 6535 were explicitly called (63.6%) and 6351 were both entered and explicitly called. 184 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -424,7 +431,7 @@ is made from internal execution.
 | AbstractDepictor | 1053 / 1551 | 670 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 39 / 46 |
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
-| AtomTypeCalculator | 199 / 232 | 154 / 229 |
+| AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
 | Canonizer | 2184 / 2388 | 1939 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
@@ -445,7 +452,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1511 / 1667 | 1140 / 1417 |
+| Molecule | 1512 / 1667 | 1142 / 1417 |
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
@@ -550,7 +557,7 @@ is made from internal execution.
 | HungarianAlgorithm | 181 / 211 | 129 / 148 |
 | IonizableGroupDetector2D | 110 / 112 | 93 / 108 |
 | PharmacophoreNode | 178 / 178 | 54 / 54 |
-| PharmacophoreTree | 201 / 229 | 94 / 114 |
+| PharmacophoreTree | 224 / 229 | 104 / 114 |
 | PharmacophoreTreeGenerator | 160 / 180 | 75 / 88 |
 | TreeMatcher | 255 / 263 | 91 / 102 |
 | DockingEngine | 326 / 368 | 106 / 138 |
@@ -650,9 +657,9 @@ is made from internal execution.
 | MCSFast | 195 / 208 | 84 / 100 |
 | SubStructSearchExhaustiveTreeWalker | 220 / 220 | 99 / 102 |
 | MMPFragmenter | 181 / 188 | 102 / 134 |
-| MMPReader | 736 / 925 | 337 / 522 |
+| MMPReader | 803 / 925 | 369 / 522 |
 | MMPServices | 63 / 64 | 35 / 36 |
-| MMPUniqueFragments | 34 / 71 | 14 / 28 |
+| MMPUniqueFragments | 69 / 71 | 25 / 28 |
 | Lnsrch | 68 / 80 | 43 / 48 |
 | MCHelper | 82 / 83 | 26 / 28 |
 | OptimizerLBFGS | 95 / 97 | 37 / 38 |
@@ -687,17 +694,17 @@ is made from internal execution.
 | EmpiricalLigandStrain | 58 / 60 | 34 / 36 |
 | PositionConstraint | 25 / 25 | 2 / 2 |
 | TorsionConstraint | 34 / 35 | 19 / 20 |
-| CLogPPredictor | 46 / 57 | 16 / 26 |
+| CLogPPredictor | 55 / 57 | 20 / 26 |
 | DrugScoreCalculator | 11 / 12 | 7 / 8 |
-| DruglikenessPredictor | 38 / 57 | 13 / 24 |
+| DruglikenessPredictor | 49 / 57 | 18 / 24 |
 | DruglikenessPredictorWithIndex | 31 / 36 | 13 / 18 |
 | GlobularityCalculator | 54 / 61 | 25 / 30 |
-| MolecularPropertyHelper | 52 / 79 | 53 / 76 |
+| MolecularPropertyHelper | 56 / 79 | 54 / 76 |
 | ParameterizedStringList | 8 / 8 | 0 / 0 |
-| PolarSurfaceAreaPredictor | 77 / 137 | 67 / 146 |
-| PropertyCalculator | 19 / 26 | 14 / 14 |
-| SolubilityPredictor | 16 / 40 | 6 / 18 |
-| TotalSurfaceAreaPredictor | 43 / 86 | 24 / 67 |
+| PolarSurfaceAreaPredictor | 89 / 137 | 71 / 146 |
+| PropertyCalculator | 23 / 26 | 14 / 14 |
+| SolubilityPredictor | 40 / 40 | 16 / 18 |
+| TotalSurfaceAreaPredictor | 59 / 86 | 32 / 67 |
 | BitArray128 | 122 / 123 | 44 / 46 |
 | BitArray128Factory | 12 / 14 | 1 / 2 |
 | FragmentDefinedByBondsIdCode | 49 / 52 | 7 / 12 |

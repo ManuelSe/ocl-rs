@@ -7508,5 +7508,125 @@
     "evidence": "docs/fractal-dimension.md",
     "observed": "Two three-bond IDCodes are still present after a two-bond calculation for ethanol, which has only two bonds in total.",
     "expected": "When collection is enabled, the returned lists should contain only the current molecule’s fragments, as they do with a new calculator."
+  },
+  {
+    "id": "overlap-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentSolutionTest.independentCoverage",
+    "control": "FragmentSolutionTest.choices",
+    "evidence": "docs/fragment-solutions.md",
+    "observed": "When the first fragment is added to its own mask the stored hash is invalidated. Creating an XML element then fails. Extending the copy also increases coverage in the unchanged parent.",
+    "expected": "The initial mask should stay usable and only the extended solution should gain the extra bonds."
+  },
+  {
+    "id": "overlap-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentSolutionTest.lookup",
+    "control": "FragmentSolutionTest.choices",
+    "evidence": "docs/fragment-solutions.md",
+    "observed": "An original solution and its copy compare equal but a set containing the original does not find the copy.",
+    "expected": "An equal copy should have the same hash and be found without inserting a duplicate."
+  },
+  {
+    "id": "mmp-010",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpNumericTest.columnBounds",
+    "control": "MmpNumericTest.numericControls",
+    "evidence": "docs/mmp-roundtrip.md",
+    "observed": "The property scan fails on a one-letter category and on the 95th percentile for 20 values. At 40 values the cutoffs are a rank too high.",
+    "expected": "Categorical fields should be omitted and all numeric samples should be exportable. Under the existing averaging rule at exact ranks, values 1 through 20 yield 1.5 and 19.5."
+  },
+  {
+    "id": "mmp-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpLookupTest.newEnvironment",
+    "control": "MmpLookupTest.measuredPair",
+    "evidence": "docs/mmp-roundtrip.md",
+    "observed": "A new key is entered in the fragment table but null is returned to the caller. A query matching two local shells scores zero on the first call and two on the second.",
+    "expected": "Both identical queries should report two matching shells. The first lookup should return the registered record with its fingerprint."
+  },
+  {
+    "id": "mmp-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpComplexityTest.chains",
+    "control": "MmpComplexityTest.distinctPairs",
+    "evidence": "docs/property-model-boundaries.md",
+    "observed": "Pentane gives 0.54931. A prepared four-carbon chain throws an array exception. A fresh manual 1-butanol graph scores zero through the fast API.",
+    "expected": "The three identical C–C–C paths give zero. Butane follows the small-graph zero convention. The two distinct alcohol paths give ln(2)/2."
+  },
+  {
+    "id": "mmp-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpPropertyStateTest.edited",
+    "control": "MmpPropertyStateTest.prepared",
+    "evidence": "docs/property-model-boundaries.md",
+    "observed": "Fresh methanol gives zero heavy atoms followed by a null-array failure. Adding OH after capacity growth causes an array bounds exception in three APIs.",
+    "expected": "Methanol has two heavy atoms and a single donor across helper states."
+  },
+  {
+    "id": "clusterkey-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClusterMembershipTest.membershipKey",
+    "control": "ClusterMembershipTest.squaredDistance",
+    "evidence": "docs/flexophore-utilities.md",
+    "observed": "Membership equality ignores the choice of center, but identity hashing remains. Comparisons to null and unrelated types throw.",
+    "expected": "Equal memberships must have equal hashes. Null and other types should compare unequal."
+  },
+  {
+    "id": "diversity-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DiversityRankingTest.featureSelection",
+    "control": "DiversityRankingTest.lowFeatures",
+    "evidence": "docs/diversity-ranking.md",
+    "observed": "Positions 40 and 41 are treated alike. The starting compound differs from the cosine maximum on 396 of 718 unambiguous triples. Adding a row after selection also overwrites the first candidate.",
+    "expected": "Moving the same features must preserve the unique winner. An orthogonal candidate should be preferred to a duplicate of an existing compound, and supplied rows should be preserved."
+  },
+  {
+    "id": "intqueue-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexophoreQueueTest.peekPosition",
+    "control": "FlexophoreQueueTest.growth",
+    "evidence": "docs/flexophore-utilities.md",
+    "observed": "Peeking at [7,11] leaves one element and the next pop returns 11.",
+    "expected": "The documented read position should be preserved, so the next pop should return 7."
+  },
+  {
+    "id": "window-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WindowHistogramTest.rigidWindow",
+    "control": "WindowHistogramTest.fullWidth",
+    "evidence": "docs/flexophore-utilities.md",
+    "observed": "An isolated peak remains at 100 and a value of 50 appears in the next histogram. An end peak can throw.",
+    "expected": "Only the selected histogram should be blurred, using the existing general filter convention."
+  },
+  {
+    "id": "fragmentgraph-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeCutTest.graphHelpers",
+    "control": "TreeCutTest.canonicalGraph",
+    "evidence": "docs/tree-cuts.md",
+    "observed": "The same double bond produces different fragment bits before and after ring information is refreshed. A freshly built molecule can also cause a null or index exception.",
+    "expected": "The fragment for an acyclic C=C bond should be recorded as a double bond regardless of earlier helper state."
+  },
+  {
+    "id": "ptree-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TreeCutTest.fastPartition",
+    "control": "TreeCutTest.branchWalk",
+    "evidence": "docs/tree-cuts.md",
+    "observed": "After an edge is removed, the fast pass includes both endpoints in the extension. Only the head belongs to the subtree being scored.",
+    "expected": "The extension and remaining source nodes should partition the selected side of the cut. The other endpoint must be excluded."
   }
 ]

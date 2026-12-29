@@ -752,7 +752,19 @@
     "linear-002",
     "fractal-001",
     "fractal-002",
-    "fragmentids-001"
+    "fragmentids-001",
+    "overlap-001",
+    "overlap-002",
+    "mmp-010",
+    "mmp-014",
+    "mmp-011",
+    "mmp-012",
+    "clusterkey-001",
+    "diversity-001",
+    "intqueue-001",
+    "window-001",
+    "fragmentgraph-001",
+    "ptree-012"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -446,6 +446,17 @@ def expected_outcomes(outstanding, revision=None):
             "StringDelimiterTest.shortBracketSequences",
             "StringDelimiterTest.tagBounds",
         })
+    if "mmp-011" in outstanding:
+        failures.update({
+            "MmpComplexityTest.bondOrders",
+            "MmpComplexityTest.freshAlcohol",
+            "MmpComplexityTest.smallGraphs",
+            "MmpComplexityTest.symmetricGraphs",
+        })
+    if "mmp-012" in outstanding:
+        failures.update({
+            "MmpPropertyStateTest.fresh",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

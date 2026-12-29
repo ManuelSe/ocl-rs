@@ -4300,3 +4300,113 @@
 +  private static final boolean PIN = false;
    private final boolean oldStats = ExhaustiveFragmentsStatistics.isELUSIVE();
    private final boolean oldGenerator = ExhaustiveFragmentGeneratorBonds.isELUSIVE();
+--- a/FragmentSolutionTest.java
++++ b/FragmentSolutionTest.java
+@@ -9,7 +9,7 @@
+ import org.w3c.dom.*;
+
+ class FragmentSolutionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Set<Integer> selected(IBitArray v) {
+     Set<Integer> found = new TreeSet<>();
+--- a/MmpNumericTest.java
++++ b/MmpNumericTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class MmpNumericTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path temp;
+
+   private static String export(int n, String category) throws Exception {
+--- a/MmpLookupTest.java
++++ b/MmpLookupTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MmpLookupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String smiles) {
+     return new SmilesParser().parseMolecule(smiles);
+--- a/MmpComplexityTest.java
++++ b/MmpComplexityTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MmpComplexityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule chain(int bonds, boolean alcohol, int offset) {
+     StereoMolecule m = new StereoMolecule();
+--- a/MmpPropertyStateTest.java
++++ b/MmpPropertyStateTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MmpPropertyStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule alcohol(boolean explicit) {
+     StereoMolecule m = new StereoMolecule();
+--- a/ClusterMembershipTest.java
++++ b/ClusterMembershipTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ClusterMembershipTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static ClusterNode make(int center, int... members) {
+     var c = new ClusterNode(center);
+--- a/DiversityRankingTest.java
++++ b/DiversityRankingTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DiversityRankingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static DiversitySelector fresh() {
+     var s = new DiversitySelector();
+--- a/FlexophoreQueueTest.java
++++ b/FlexophoreQueueTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreQueueTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void peekPosition() {
+--- a/WindowHistogramTest.java
++++ b/WindowHistogramTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class WindowHistogramTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double[][] FILTERS = {
+     {1}, {.25, .5, .25}, {.125, .25, .25, .25, .125}, {.125, .125, .125, .25, .125, .125, .125}
+   };
+--- a/TreeCutTest.java
++++ b/TreeCutTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class TreeCutTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var m = new SmilesParser().parseMolecule(s);

@@ -408,3 +408,20 @@ The 76 open heads are included. The 366 pending drafts include 145
 groups and 221 singles. The 567 member ratings were checked in both
 browser layouts. The molfile-003 hold and server guard remain active.
 A successful merge makes no guarantee about a later upstream revision.
+
+## December 29 fragment and property groups
+
+Two new groups cover non-overlap masks and MMP property calculations.
+Cluster membership extends the flexophore equality group. Fast scoring
+extends the tree traversal group. The ten examples and all twenty
+regression and control checks passed on their pooled corrections.
+Export percentiles and replacement lookup are separate contracts.
+Submitted MMP proposals retain their existing review history.
+
+On 46b34fc3, 454 heads and 647 shared-file pairs became 450 heads and
+644 pairs. Both direct orders and both orders after integration with
+upstream passed for every pair. Both complete orders produced tree
+`f46f28f429ed85804f55db28ece98971b9f77e35`. This includes 76 open
+proposals. The other 374 consist of 147 groups and 227 singles. Both
+browser widths exposed all 579 ratings. The molfile-003 hold was tested
+in the browser and on the server. Recheck after any revision changes.

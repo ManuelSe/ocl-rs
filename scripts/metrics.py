@@ -1311,8 +1311,20 @@ def check_tests(cases):
             "fractal-001",
             "fractal-002",
             "fragmentids-001",
+            "overlap-001",
+            "overlap-002",
+            "mmp-010",
+            "mmp-014",
+            "mmp-011",
+            "mmp-012",
+            "clusterkey-001",
+            "diversity-001",
+            "intqueue-001",
+            "window-001",
+            "fragmentgraph-001",
+            "ptree-012",
         }
-        and len(deviations) == len(gate["unresolved"]) == 749,
+        and len(deviations) == len(gate["unresolved"]) == 761,
         "review discrepancy registry",
     )
     for d in deviations:

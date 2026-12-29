@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-169 additional methods exercise consequences of the same findings.
+174 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -172,6 +172,11 @@ basis. None of these sites authorizes a scientific exception.
 | FlexibleFeatureTest.weightedCenters | Unequal Gaussian widths need the same product integral in self and cross terms. |
 | StringDelimiterTest.shortBracketSequences | Short bracket sequences also expose the missing opener check in nextClosing. |
 | StringDelimiterTest.tagBounds | A missing opening tag can be treated as an offset into the input. |
+| MmpComplexityTest.bondOrders | Rotated insertion orders still give nonzero complexity for a uniform chain. |
+| MmpComplexityTest.freshAlcohol | An unprepared alcohol also exposes the missing helper step in complexity calculations. |
+| MmpComplexityTest.smallGraphs | Chains of zero through three bonds hit invalid array sizes or indices. |
+| MmpComplexityTest.symmetricGraphs | Symmetric benzene and neopentane give multiple fragment identities. |
+| MmpPropertyStateTest.fresh | Fresh alcohols also undercount heavy atoms and fail during donor lookup. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -238,8 +243,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2651 JUnit methods, the following release check
-requires 820 specific failures among 2650 portable methods. Four are
+For the test revision with 2701 JUnit methods, the following release check
+requires 837 specific failures among 2700 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -330,6 +335,8 @@ For shape-001, 1 additional check is required.
 For selforganizer-004, 1 additional check is required.
 For alignmentshape-011, 3 additional checks are required.
 For stringfunctions-001, 2 additional checks are required.
+For mmp-011, 4 additional checks are required.
+For mmp-012, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -670,6 +677,12 @@ rejects the comparison.
     --outstanding similaritymc-001 --outstanding clusterer-001 \
     --outstanding linear-002 --outstanding fractal-001 \
     --outstanding fractal-002 --outstanding fragmentids-001 \
+    --outstanding overlap-001 --outstanding overlap-002 \
+    --outstanding mmp-010 --outstanding mmp-014 \
+    --outstanding mmp-011 --outstanding mmp-012 \
+    --outstanding clusterkey-001 --outstanding diversity-001 \
+    --outstanding intqueue-001 --outstanding window-001 \
+    --outstanding fragmentgraph-001 --outstanding ptree-012 \
     --outstanding srsearch-004 --outstanding cip-003
 ```
 
