@@ -145,4 +145,81 @@ class SmilesByteTest {
       assertThrows(Exception.class, () -> parser.parseReaction(bytes(invalid)));
     }
   }
+
+  private static String exocyclicIdentity(String text, int expected) throws Exception {
+    var m = new StereoMolecule();
+    new SmilesParser().parse(m, text);
+    m.ensureHelperArrays(Molecule.cHelperCIP);
+    int count = 0;
+    for (int bond = 0; bond < m.getBonds(); bond++)
+      if (m.getBondOrder(bond) == 2) {
+        count++;
+        assertFalse(m.isRingBond(bond));
+        assertEquals(expected, m.getBondCIPParity(bond), text);
+      }
+    assertEquals(1, count);
+    return m.getIDCode();
+  }
+
+  @Test
+  void exocyclicClosure() throws Exception {
+    // F outranks H. The ring carbon followed by N/O/S outranks the path to carbon.
+    for (String element : List.of("N", "O", "S"))
+      for (int n = 2; n <= 4; n++) {
+        var identity = new HashMap<Integer, String>();
+        for (String digit : List.of("1", "7", "%11"))
+          for (boolean high : new boolean[] {true, false})
+            for (String left : List.of("/", "\\"))
+              for (String right : List.of("/", "\\")) {
+                String longArm = "C".repeat(n);
+                String path = high ? "C" + element + longArm : longArm + element + "C";
+                String text = "F" + left + "C=C" + digit + right + path + digit;
+                boolean opposite = left.equals(right);
+                int expected =
+                    opposite == high ? Molecule.cBondCIPParityEorP : Molecule.cBondCIPParityZorM;
+                String key = exocyclicIdentity(text, expected);
+                identity.putIfAbsent(expected, key);
+                assertEquals(identity.get(expected), key);
+                String output =
+                    IsomericSmilesCreator.createSmiles(new SmilesParser().parseMolecule(text));
+                // This writer emits the ring from F, with both arms directed.
+                // The closing bond points inward, so its slash must agree
+                // with the outward slash on the other arm.
+                String skeleton = output.replace("/", "").replace("\\", "");
+                boolean highFirst = skeleton.equals("FC=C1C" + element + longArm + "1");
+                assertTrue(highFirst || skeleton.equals("FC=C1" + longArm + element + "C1"));
+                String signs = output.replaceAll("[^/\\\\]", "");
+                assertEquals(3, signs.length());
+                assertEquals(signs.charAt(1), signs.charAt(2), output);
+                assertEquals(
+                    expected == Molecule.cBondCIPParityEorP,
+                    (signs.charAt(0) == signs.charAt(1)) == highFirst,
+                    output);
+                assertEquals(key, exocyclicIdentity(output, expected), text);
+              }
+        assertEquals(2, new HashSet<>(identity.values()).size());
+      }
+  }
+
+  @Test
+  void rangeWarnings() throws Exception {
+    int mode = SmilesParser.SMARTS_MODE_IS_SMARTS | SmilesParser.MODE_CREATE_SMARTS_WARNING;
+    for (String type : List.of("r", "v"))
+      for (int low : new int[] {3, 4})
+        for (int high = low; high <= 6; high++) {
+          String range = type + "{" + low + "-" + high + "}";
+          var parser = new SmilesParser(mode);
+          var m = new StereoMolecule();
+          parser.parse(m, "[C;" + range + "]");
+          String expectedWarning = high == low ? "" : "Unresolved SMARTS features: " + range;
+          assertEquals(expectedWarning, parser.getSmartsWarning());
+          var single = new StereoMolecule();
+          var control = new SmilesParser(mode);
+          control.parse(single, "[C;" + type + low + "]");
+          assertEquals("", control.getSmartsWarning());
+          // Characterization of the lossy fallback. A warning does not imply range support.
+          assertEquals(single.getAtomQueryFeatures(0), m.getAtomQueryFeatures(0));
+          assertEquals(single.getAtomAbnormalValence(0), m.getAtomAbnormalValence(0));
+        }
+  }
 }

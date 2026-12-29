@@ -1,10 +1,30 @@
-# Java Reference Validation 1.0 · 2026-12-29
+# Java Reference Validation 1.0 · 2026-12-30
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
 the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 30 mapped rings and process attribution
+
+The [cyclic RXN comparison](cyclic-rxn.md) checked 3,072 records on
+11 paths. Of 864 substituted products, 72 had the expected unmapped
+identity even though the assigned sites were exchanged. All substitutions
+were rejected. The [relative stereo cycles](fragment-cycles.md) extend
+an existing canonical split. All decoded alternatives were preserved.
+
+The [child process study](child-sessions.md) identified seven signatures
+outside the static test map. The [unmapped audit](unmapped-audit.md)
+located five chemistry routes. New tests entered all five and three
+further callback methods. One audit was started while the mutation
+build was replacing its generated classpath file. Both repeats after
+the rebuild agreed exactly.
+
+Verification passed 3,229 tests and detected 151 mutations.
+The combined review build matched 3,228 portable outcomes.
+The [closure mutation](mutations.md#chemistry-routes) survived a
+round trip and was caught after checking both written directions.
 
 ## December 29 ring identities and attribution controls
 
@@ -770,11 +790,11 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,224 passed, zero skipped |
+| JUnit on the unchanged pin | 3,229 passed, zero skipped |
 | Proposed corrections on the pin | 1,122 expected differences across 856 findings, 795 distinct paired controls passed |
-| Combined local proposals | 3,223 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 147 detected at their required assertions |
-| Public methods and constructors | 8,498 of 10,268 entered, 8,050 both explicitly called and entered |
+| Combined local proposals | 3,228 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 151 detected at their required assertions |
+| Public methods and constructors | 8,506 of 10,268 entered, 8,050 both explicitly called and entered |
 | Dependency groups | 572 of 748 entered, 321 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
@@ -1496,7 +1516,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3224 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3229 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1601,9 +1621,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8387 explicit public targets, 8,498 measured method or constructor entries,
+- 8387 explicit public targets, 8,506 measured method or constructor entries,
   595 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 855 inputs and the resource digest. Verify rejects 17 damaged
+  binds 864 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

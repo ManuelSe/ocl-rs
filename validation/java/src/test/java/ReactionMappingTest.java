@@ -256,4 +256,76 @@ class ReactionMappingTest {
       if (applied) assertEquals("s_S",g.getAppliedRule().getName());
     }
   }
+
+  // Two- and three-carbon paths. Each changed C-C edge costs 2.
+  private static int sharedEdges(int[] a, int[] b) {
+    int shared = 0;
+    for (int i = 1; i < a.length; i++)
+      for (int j = 1; j < b.length; j++)
+        if (a[i] > 0
+            && a[i - 1] > 0
+            && ((a[i] == b[j] && a[i - 1] == b[j - 1]) || (a[i] == b[j - 1] && a[i - 1] == b[j])))
+          shared++;
+    return shared;
+  }
+
+  private static boolean allowed(int mask, int[] a, int[] b) {
+    for (int i = 0; i < a.length; i++)
+      for (int j = 0; j < b.length; j++)
+        if (a[i] != 0 && a[i] == b[j] && (mask & (1 << (i * b.length + j))) != 0) return false;
+    return true;
+  }
+
+  // Enumerate every injective assignment by permuting labels on the larger side.
+  private static int bestOverlap(int mask, int n, int m) {
+    int best = -1;
+    for (int i = 0; i < 3; i++)
+      for (int j = 0; j < 3; j++) {
+        if (i == j || Math.max(n, m) == 2 && (i == 2 || j == 2)) continue;
+        int[] x = new int[Math.min(n, m)];
+        int[] y = new int[Math.max(n, m)];
+        x[0] = y[i] = 1;
+        x[1] = y[j] = 2;
+        if (x.length == 3) x[2] = y[3 - i - j] = 3;
+        if (n <= m ? allowed(mask, x, y) : allowed(mask, y, x))
+          best = Math.max(best, sharedEdges(x, y));
+      }
+    return best;
+  }
+
+  @Test
+  void forbiddenCenterPairs() {
+    for (int n : new int[] {2, 3})
+      for (int p : new int[] {2, 3}) {
+        // Unequal sizes characterize the fallback outside the stoichiometric premise.
+        var a = m("C".repeat(n));
+        var b = m("C".repeat(p));
+        for (int mask = 0; mask < (1 << (n * p)); mask++) {
+          boolean[][] veto = new boolean[n][];
+          for (int i = 0; i < n; i++)
+            for (int j = 0; j < p; j++)
+              if ((mask & (1 << (i * p + j))) != 0) {
+                if (veto[i] == null) veto[i] = new boolean[p];
+                veto[i][j] = true;
+              }
+          int[] x = new int[n], y = new int[p];
+          int best = bestOverlap(mask, n, p);
+          float score = new ReactionCenterMapper(a, b, x, y, 0, veto).completeAndScoreMapping();
+          assertTrue(allowed(mask, x, y));
+          if (best == -1) {
+            assertEquals(-1e10f, score);
+            assertArrayEquals(new int[n], x);
+            assertArrayEquals(new int[p], y);
+          } else {
+            assertEquals(-2f * (n + p - 2 - 2 * best), score, 0f);
+            assertEquals(best, sharedEdges(x, y));
+            for (int[] ids : List.of(x, y)) {
+              Arrays.sort(ids);
+              for (int k = 0; k < ids.length; k++)
+                assertEquals(Math.max(0, k + 1 - ids.length + Math.min(n, p)), ids[k]);
+            }
+          }
+        }
+      }
+  }
 }

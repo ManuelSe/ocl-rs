@@ -15,11 +15,29 @@ final class ChildJvm {
   static ProcessBuilder launch(List<String> args) {
     var command = new ArrayList<>(args);
     var root = Path.of("../..").toAbsolutePath().normalize();
+    // In the standalone child audit, record each JVM separately.
+    String session = System.getProperty("ocl.test.child.session");
+    if (session != null) {
+      int cp = args.indexOf("-cp");
+      if (cp < 0) throw new IllegalArgumentException("missing child class path");
+      String owner = args.get(cp + 2);
+      if (!owner.matches("[a-zA-Z0-9_$]+")) throw new IllegalArgumentException(owner);
+      Path file = Path.of(session + "!" + owner + "!" + java.util.UUID.randomUUID() + ".exec");
+      command.add(
+          1,
+          "-javaagent:"
+              + root.resolve(".cache/org.jacoco.agent-0.8.13-runtime.jar")
+              + "=destfile="
+              + file
+              + ",includes=com.actelion.*:org.*:smile.*");
+      return new ProcessBuilder(command);
+    }
     var prefix =
         "-javaagent:"
             + root.resolve(".cache/org.jacoco.agent-0.8.13-runtime.jar")
             + "=destfile="
-            + root.resolve(System.getProperty("ocl.test.coverage.file", "reports/local/jacoco.exec"))
+            + root.resolve(
+                System.getProperty("ocl.test.coverage.file", "reports/local/jacoco.exec"))
             + ",includes=";
     // The project agent uses an absolute file and JaCoCo's append default.
     // Leave test-specific flags, class paths, user homes and encodings alone.

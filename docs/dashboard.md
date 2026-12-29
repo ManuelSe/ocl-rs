@@ -1,9 +1,13 @@
-# Java Reference Validation 1.0 · 2026-12-29
+# Java Reference Validation 1.0 · 2026-12-30
 
 **Rust CLOSED.** 856 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Unmapped signatures](unmapped-audit.md) | Five chemistry routes checked by public operations | Bytecode paths alone do not establish execution |
+| [Child sessions](child-sessions.md) | 108 tests, 16 child entry points, 7 extra signatures | Indirect calls and early throws |
+| [Ring RXN](cyclic-rxn.md) | 3,072 records on 11 paths, 864 substitutions rejected | Two assigned ring sites on 12 source structures |
+| [Relative fragment cycles](fragment-cycles.md) | 12,928 cases per build, 112 damaged controls | Known canonical splits on the pin |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
 | [Individual test windows](method-panel.md) | 8,050 of 8,050 signatures have a match in both orders | 922 of 40,621 pairs lack a stable match |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
@@ -480,7 +484,7 @@ time with proposed expectations. The pin produced 1122 differences across
 856 focused regressions and 266 related methods. All 795 distinct paired
 controls passed.
 
-The 3224 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3229 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -535,7 +539,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,498 were entered](../reports/reach.json)
+Of 10,268 public methods and constructors, [8,506 were entered](../reports/reach.json)
 (82.8%), 8387 were explicitly called (81.7%) and 8050 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
@@ -571,11 +575,11 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 258 / 284 | 157 / 190 |
-| ExtendedMolecule | 1723 / 1911 | 1655 / 2043 |
+| ExtendedMolecule | 1724 / 1911 | 1657 / 2043 |
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
-| IsomericSmilesCreator | 436 / 577 | 405 / 598 |
+| IsomericSmilesCreator | 437 / 577 | 406 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -595,8 +599,8 @@ is made from internal execution.
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
-| SmilesAtomParser | 298 / 468 | 255 / 517 |
-| SmilesParser | 650 / 820 | 638 / 814 |
+| SmilesAtomParser | 313 / 468 | 269 / 517 |
+| SmilesParser | 658 / 820 | 644 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 197 / 230 |
@@ -860,7 +864,7 @@ is made from internal execution.
 | ChemicalRule | 125 / 157 | 96 / 142 |
 | ChemicalRuleEnhancedReactionMapper | 99 / 116 | 40 / 64 |
 | MappingScorer | 96 / 113 | 105 / 136 |
-| ReactionCenterMapper | 84 / 90 | 41 / 50 |
+| ReactionCenterMapper | 88 / 90 | 48 / 50 |
 | RootAtomPairSource | 316 / 371 | 213 / 282 |
 | SimilarityGraphBasedReactionMapper | 328 / 418 | 243 / 400 |
 | CoreBasedSARAnalyzer | 194 / 249 | 100 / 162 |

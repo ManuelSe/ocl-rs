@@ -846,6 +846,30 @@
       "mutated": "aa2e08d82440c82e2c43eec0c4179015a1ee673d5e1bbda199bb69291c629f01",
       "owner": "smile.regression.RandomForest",
       "test": "ForestCompositionTest.explicitNodeLimit"
+    },
+    {
+      "assertion": "assertEquals(i == preferred ? 2 : 1, m.getBondOrder(m.getBond(center, nitrogen[i])));",
+      "mutated": "6ff9895cb92211bfdd7148a11556681b3c4f44e0ed77c99423b1d85d2073bfc7",
+      "owner": "io/pdb/calc/BondOrderCalculator",
+      "test": "PdbBondGeometryTest.guanidinePreference"
+    },
+    {
+      "assertion": "assertTrue(allowed(mask, x, y));",
+      "mutated": "f819eddf134e6f2731a46c33e35711f93ec3753fe34de006214bd8aa95ea7b61",
+      "owner": "reaction/mapping/ReactionCenterMapper",
+      "test": "ReactionMappingTest.forbiddenCenterPairs"
+    },
+    {
+      "assertion": "assertEquals(expectedWarning, parser.getSmartsWarning());",
+      "mutated": "cb51a6bbda67e2a6892aaac77d8574f22b0077b33a80912f6512bdd69ced5aac",
+      "owner": "SmilesAtomParser",
+      "test": "SmilesByteTest.rangeWarnings"
+    },
+    {
+      "assertion": "assertEquals(signs.charAt(1), signs.charAt(2), output);",
+      "mutated": "93a37b8b245412dc57068b3cb97e5826cc82a1927990d59e5706587e4299267a",
+      "owner": "IsomericSmilesCreator",
+      "test": "SmilesByteTest.exocyclicClosure"
     }
   ]
 }

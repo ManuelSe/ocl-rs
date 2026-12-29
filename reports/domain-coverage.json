@@ -408,11 +408,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1655,
+        1657,
         2043
       ],
       "LINE": [
-        1723,
+        1724,
         1911
       ],
       "METHOD": [
@@ -460,11 +460,11 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        405,
+        406,
         598
       ],
       "LINE": [
-        436,
+        437,
         577
       ],
       "METHOD": [
@@ -740,11 +740,11 @@
     },
     "com.actelion.research.chem.SmilesAtomParser": {
       "BRANCH": [
-        255,
+        269,
         517
       ],
       "LINE": [
-        298,
+        313,
         468
       ],
       "METHOD": [
@@ -754,15 +754,15 @@
     },
     "com.actelion.research.chem.SmilesParser": {
       "BRANCH": [
-        638,
+        644,
         814
       ],
       "LINE": [
-        650,
+        658,
         820
       ],
       "METHOD": [
-        30,
+        31,
         34
       ]
     },
@@ -4374,11 +4374,11 @@
     },
     "com.actelion.research.chem.reaction.mapping.ReactionCenterMapper": {
       "BRANCH": [
-        41,
+        48,
         50
       ],
       "LINE": [
-        84,
+        88,
         90
       ],
       "METHOD": [

@@ -411,3 +411,22 @@ that leave an object available to the caller but alter its semantics.
 | IntVec | Compare only word count | Each distinct sequence is unequal to every other one |
 | ChargePoint | Share center coordinates with the copy | The two coordinate objects must be distinct |
 | Regression forest | Exchange tree count and node limit | Three trees are present even with a two-node limit |
+
+## Chemistry routes
+
+The [five new tests](unmapped-audit.md#executable-checks-for-the-five-routes)
+include four deliberate changes. The target assertion has to detect
+each one.
+
+| Change | Required observation |
+|---|---|
+| Penalize an aromatic neighbour in guanidine | The preferred C–N bond is doubled |
+| Ignore all reaction centre vetoes | No nonzero map may join a forbidden pair |
+| Treat a single SMARTS value as an unresolved interval | The parser returns an empty warning |
+| Reverse the ring closure direction in the SMILES writer | The two directed ring edges have equal slash signs |
+
+The first closure check relied on parsing the output again and the
+mutant survived. In a separate comparison using ring digit 1 and an
+initial forward slash, RDKit canonical SMILES agreed on all 36 original
+pairs and on none of the changed pairs. The assertion now checks
+the written directions directly, independently of either parser.

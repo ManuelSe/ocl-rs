@@ -1974,3 +1974,13 @@ distance-preserving cycles independently by two graph algorithms.
 Report a missing cycle at the documented collection threshold as a
 limit of the measurement. Positive controls for method entry must also
 check the result, ownership or relevant numeric boundary.
+
+## December 29 · Attribute process launches and check written stereo
+
+Retain the caller, command entry point and child-specific execution
+data when tracing forked tests. Keep these supplemental matches out of
+the static coverage count. Use symbolic paths to select additional
+tests and require an observable chemical result for each route.
+Read the written directional bonds directly and compare stereo at
+each mapped site. Re-reading an identifier alone can hide an exchanged
+meso pair or inconsistent directions on the two arms of a ring.

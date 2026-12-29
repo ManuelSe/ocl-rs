@@ -1239,6 +1239,38 @@ def domain_specs():
             "explicitNodeLimit",
             "assertEquals(3, forest.size());",
         ),
+        (
+            "io/pdb/calc/BondOrderCalculator",
+            "deviation -= GUANIDINE_AROM_NEIGHBOUR_BONUS;",
+            "deviation += GUANIDINE_AROM_NEIGHBOUR_BONUS;",
+            "PdbBondGeometryTest",
+            "guanidinePreference",
+            "assertEquals(i == preferred ? 2 : 1, m.getBondOrder(m.getBond(center, nitrogen[i])));",
+        ),
+        (
+            "reaction/mapping/ReactionCenterMapper",
+            "if (mVetoMatrix != null) {",
+            "if (false) {",
+            "ReactionMappingTest",
+            "forbiddenCenterPairs",
+            "assertTrue(allowed(mask, x, y));",
+        ),
+        (
+            "SmilesAtomParser",
+            "return max > min;",
+            "return max >= min;",
+            "SmilesByteTest",
+            "rangeWarnings",
+            "assertEquals(expectedWarning, parser.getSmartsWarning());",
+        ),
+        (
+            "IsomericSmilesCreator",
+            "return sa2.isOpeningClosureTo(atom1);",
+            "return !sa2.isOpeningClosureTo(atom1);",
+            "SmilesByteTest",
+            "exocyclicClosure",
+            "assertEquals(signs.charAt(1), signs.charAt(2), output);",
+        ),
     ]
 
 
