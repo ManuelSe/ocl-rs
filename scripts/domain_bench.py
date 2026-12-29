@@ -29,10 +29,14 @@ def digest(obj):
 
 def workload():
     plan = read(PLAN)
-    require(plan["protocol"] == "domain-bench-v2" and plan["pin"] == lock["sha"], "plan pin")
+    require(plan["protocol"] == "domain-bench-v3" and plan["pin"] == lock["sha"], "plan pin")
     require(plan["workers"] == [1, 2] and plan["forks"] >= 3, "fork/worker plan")
     ops = plan["operationsPerWorkerBatch"]
-    require(set(ops) == {"ffp512", "carbonyl", "rigidFit"}, "missing domain")
+    require(set(ops) == {"ffp512", "carbonyl", "rigidFit", "stereo"}, "missing domain")
+    pairs = plan["stereoPairs"]
+    require(len(pairs) == 8 and all(isinstance(p, list) and len(p) == 2 for p in pairs)
+            and len({s for p in pairs for s in p}) == 16, "stereo pairs")
+    require(ops["stereo"] % 16 == 0, "partial stereo panel")
     require(len(plan["molecules"]) == 8 and len(plan["rigidReferenceAngstrom"]) == 6, "corpus")
     for count in ops.values():
         require(type(count) is int and count > 0 and count % 8 == 0, "partial batch")
@@ -131,6 +135,7 @@ def check_oracles(plan, rows, keys):
         "carbonyl": digest([m["carbonyl"] for m in plan["molecules"]]),
         "rigidFit": digest([[float(x) for x in v] for v in plan["rigidReferenceAngstrom"]]),
         "ffp512": keys,
+        "stereo": digest([i // 2 for i in range(16)]),
     }
     for row in rows:
         require(row["oracleSha256"] == expected[row["domain"]], "unexpected oracle")
@@ -143,7 +148,7 @@ def summarize(plan, rows):
     for (fork, domain, w), row in zip(order(plan), rows, strict=True):
         fields = set("fork domain workers operationsPerBatch warmupNs measuredNs peakRssKiB "
                      "preflightNs processNs oracleSha256".split())
-        domain_plan = plan["protocol"] == "domain-bench-v2"
+        domain_plan = plan["protocol"] == "domain-bench-v3"
         fields.add("gc" if domain_plan else "uptimeMs")
         require(isinstance(row, dict) and set(row) == fields, "run fields")
         for field in ("fork", "workers", "operationsPerBatch", "peakRssKiB", "preflightNs", "processNs"):

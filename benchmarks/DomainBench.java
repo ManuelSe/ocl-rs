@@ -13,7 +13,7 @@ import java.util.concurrent.*;
 public class DomainBench {
   record Example(String smiles, int carbonyl) {}
   record Plan(int warmupMs, int measureMs, int minBatches, Map<String,Integer> operationsPerWorkerBatch,
-              Example[] molecules, double[][] rigidReferenceAngstrom) {}
+              String[][] stereoPairs, Example[] molecules, double[][] rigidReferenceAngstrom) {}
   record Job(Runnable operation, String checksum) {}
 
   static void check(boolean ok, String name) {
@@ -98,7 +98,28 @@ public class DomainBench {
     }, digest(xyz));
   }
 
+  // Each row is one identity. Class numbers are fixed by first appearance.
+  static Job stereo(String[][] pairs, int count) throws Exception {
+    var inputs = Arrays.stream(pairs).flatMap(Arrays::stream)
+        .map(DomainBench::parse).toArray(StereoMolecule[]::new);
+    check(inputs.length == 16 && count % inputs.length == 0, "partial stereo panel");
+    int[] classes = new int[inputs.length];
+    for (int i = 0; i < inputs.length; i++) classes[i] = i / 2;
+    return new Job(() -> {
+      for (int start = 0; start < count; start += inputs.length) {
+        var seen = new HashMap<String,Integer>();
+        for (int i = 0; i < inputs.length; i++) {
+          String id = new Canonizer(inputs[i]).getIDCode();
+          check(id != null && !id.isEmpty(), "empty IDCode");
+          int label = seen.computeIfAbsent(id, ignored -> seen.size());
+          check(label == classes[i], "stereo partition");
+        }
+      }
+    }, digest(classes));
+  }
+
   static Job job(Plan plan, String domain, int count) throws Exception {
+    if (domain.equals("stereo")) return stereo(plan.stereoPairs, count);
     if (domain.equals("rigidFit")) return alignment(plan.rigidReferenceAngstrom, count);
     var targets = Arrays.stream(plan.molecules).map(e -> parse(e.smiles)).toArray(StereoMolecule[]::new);
     return switch (domain) {

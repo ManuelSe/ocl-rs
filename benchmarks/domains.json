@@ -1,12 +1,22 @@
 {
-  "protocol": "domain-bench-v2",
+  "protocol": "domain-bench-v3",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "forks": 3,
   "workers": [1, 2],
   "warmupMs": 1200,
   "measureMs": 800,
   "minBatches": 12,
-  "operationsPerWorkerBatch": {"ffp512": 64, "carbonyl": 4096, "rigidFit": 2048},
+  "operationsPerWorkerBatch": {"ffp512": 64, "carbonyl": 4096, "rigidFit": 2048, "stereo": 256},
+  "stereoPairs": [
+    ["F[C@](Cl)(Br)I", "F[C@@](Br)(Cl)I"],
+    ["F[C@@](Cl)(Br)I", "F[C@](Br)(Cl)I"],
+    ["F[13C@](Cl)(Br)I", "F[13C@@](Br)(Cl)I"],
+    ["F[13C@@](Cl)(Br)I", "F[13C@](Br)(Cl)I"],
+    ["F/C=C/Cl", "Cl/C=C/F"],
+    ["F/C=C\\Cl", "Cl/C=C\\F"],
+    ["N[C@H](C)C(=O)O", "N[C@@H](C(=O)O)C"],
+    ["N[C@@H](C)C(=O)O", "N[C@H](C(=O)O)C"]
+  ],
   "molecules": [
     {"smiles":"CCO","carbonyl":0},
     {"smiles":"c1ccccc1","carbonyl":0},

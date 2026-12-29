@@ -34,15 +34,31 @@ SHA-256 of its ordered expected outputs across all forks.
 | ffp512 | Calculate one LongFFP512 1.2.1 descriptor from a prepared molecule | All eight 64-bit words match direct searches for the indexed keys packed most significant bit first. This checks consistency with the same toolkit. |
 | carbonyl | Set the fragment and target on a reused searcher and count rigorous C=O embeddings in default mode | Exact manually enumerated carbonyl edge count. The element labels permit one orientation per double bond. |
 | rigidFit | Reset two six-point arrays, fit a permuted-axis and translated pose, check all moving coordinates | Known inverse rigid transform of the [alanine geometry](alignment-audit.md). Absolute per-component error ≤ 1e−10 Å. The full mapping avoids alignment-001. |
+| stereo | Build a fresh Canonizer on each prepared input, obtain its IDCode and update the partition | Each pair has the same identity and all eight pairs differ. |
 
-The descriptor and search benchmarks exclude parsing. The rigid fit includes
+For protocol v3 each worker processes 16 prepared molecules sixteen times
+per batch. The first two pairs differ by inversion of a tetrahedral carbon.
+Swapping chlorine and bromine in the notation is compensated by the
+opposite chirality marker within each pair. Carbon-13 gives two more
+classes. Reversing the two ends of the alkene preserves its geometry.
+Changing one slash switches geometry. The two alanine pairs exchange
+the methyl and carboxyl branches with a compensating marker change.
+
+Class numbers are assigned in order of first occurrence in each pass.
+The expected sequence is 0, 0, 1, 1 through 7, 7. No reference IDCode
+strings are needed. A new Canonizer avoids the per-instance IDCode cache.
+Prepared molecules retain helper arrays. Hashing and map lookups are
+included. The comparison cannot detect an encoding change that preserves
+all these equivalence classes.
+
+The descriptor, stereo and search benchmarks exclude parsing. The rigid fit includes
 coordinate reset to avoid timing repeated fits of already aligned inputs.
 Neither solver speed nor chemical validity can be inferred for other data,
 especially partial correspondences, large targets and new query classes.
 
 ## Timing protocol
 
-Three fresh JVMs per kernel and worker count give 18 processes. The
+Three fresh JVMs per kernel and worker count give 24 processes. The
 kernel order rotates and the worker order alternates. Each JVM uses G1,
 128 MiB initial heap, 512 MiB maximum heap and two active processors.
 Protocol v2 uses HotSpot's `-Xbatch` to wait for requested compilation.

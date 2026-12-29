@@ -16,6 +16,7 @@ class DomainChecks(unittest.TestCase):
             "rigidFit": bench.digest([[float(x) for x in row]
                                       for row in plan["rigidReferenceAngstrom"]]),
             "ffp512": keys,
+            "stereo": bench.digest([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]),
         }
         rows = [
             dict(fork=fork, domain=name, workers=n,
@@ -25,7 +26,7 @@ class DomainChecks(unittest.TestCase):
                  oracleSha256=oracles[name], gc=[dict(name="collector", collections=0, ms=0)])
             for fork, name, n in bench.order(plan)
         ]
-        self.result = dict(plan=plan, runs=rows, wallNs=60 * 10**9,
+        self.result = dict(plan=plan, runs=rows, wallNs=80 * 10**9,
                            summary=bench.summarize(plan, rows), provenance=bench.provenance(),
                            environment=bench.environment())
 
@@ -39,7 +40,7 @@ class DomainChecks(unittest.TestCase):
         self.assertEqual(self.result, self.evaluate(self.result))
 
     def test_forged_payloads(self):
-        for domain in ("ffp512", "carbonyl", "rigidFit"):
+        for domain in ("ffp512", "carbonyl", "rigidFit", "stereo"):
             changed = deepcopy(self.result)
             for row in changed["runs"]:
                 if row["domain"] == domain:
