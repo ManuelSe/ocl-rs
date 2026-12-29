@@ -1,0 +1,5958 @@
+{
+  "angles": "10dcff16f61ea04cee2c324d6608132253ac197b723244e73cb81b43a5913639",
+  "audit": "6a9b6a5aba597d0db18078ed30db142d73ee7421e7a03d9f5105d09c5d3342ae",
+  "blocks": 12288,
+  "comparisons": [
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 1,
+      "counts": [
+        1230,
+        1230
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 2,
+      "counts": [
+        832,
+        934
+      ],
+      "effect": -0.00830078125,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 3,
+      "counts": [
+        1750,
+        1757
+      ],
+      "effect": -0.0005696614583333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 4,
+      "counts": [
+        935,
+        831
+      ],
+      "effect": 0.008463541666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 5,
+      "counts": [
+        1757,
+        1752
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 6,
+      "counts": [
+        1954,
+        1954
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 7,
+      "counts": [
+        3830,
+        3830
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 2
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 1,
+      "counts": [
+        1220,
+        1220
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 2,
+      "counts": [
+        883,
+        906
+      ],
+      "effect": -0.0018717447916666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 3,
+      "counts": [
+        1692,
+        1769
+      ],
+      "effect": -0.006266276041666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 4,
+      "counts": [
+        906,
+        884
+      ],
+      "effect": 0.0017903645833333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 5,
+      "counts": [
+        1768,
+        1691
+      ],
+      "effect": 0.006266276041666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 6,
+      "counts": [
+        1938,
+        1937
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 7,
+      "counts": [
+        3881,
+        3881
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 3
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 1,
+      "counts": [
+        1251,
+        1251
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 2,
+      "counts": [
+        884,
+        854
+      ],
+      "effect": 0.00244140625,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 3,
+      "counts": [
+        1736,
+        1794
+      ],
+      "effect": -0.004720052083333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 4,
+      "counts": [
+        854,
+        883
+      ],
+      "effect": -0.0023600260416666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 5,
+      "counts": [
+        1795,
+        1736
+      ],
+      "effect": 0.004801432291666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 6,
+      "counts": [
+        1962,
+        1963
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 7,
+      "counts": [
+        3806,
+        3807
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 4
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 1,
+      "counts": [
+        1260,
+        1260
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 2,
+      "counts": [
+        850,
+        868
+      ],
+      "effect": -0.00146484375,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 3,
+      "counts": [
+        1741,
+        1743
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 4,
+      "counts": [
+        868,
+        851
+      ],
+      "effect": 0.0013834635416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 5,
+      "counts": [
+        1744,
+        1741
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 6,
+      "counts": [
+        1990,
+        1989
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 7,
+      "counts": [
+        3835,
+        3836
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 5
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 1,
+      "counts": [
+        1251,
+        1251
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 2,
+      "counts": [
+        900,
+        857
+      ],
+      "effect": 0.0034993489583333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 3,
+      "counts": [
+        1761,
+        1796
+      ],
+      "effect": -0.0028483072916666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 4,
+      "counts": [
+        857,
+        899
+      ],
+      "effect": -0.00341796875,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 5,
+      "counts": [
+        1797,
+        1762
+      ],
+      "effect": 0.0028483072916666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 6,
+      "counts": [
+        1953,
+        1954
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 7,
+      "counts": [
+        3769,
+        3769
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 6
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 1,
+      "counts": [
+        1231,
+        1231
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 2,
+      "counts": [
+        855,
+        894
+      ],
+      "effect": -0.003173828125,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 3,
+      "counts": [
+        1772,
+        1741
+      ],
+      "effect": 0.0025227864583333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 4,
+      "counts": [
+        894,
+        856
+      ],
+      "effect": 0.0030924479166666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 5,
+      "counts": [
+        1739,
+        1771
+      ],
+      "effect": -0.0026041666666666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 6,
+      "counts": [
+        1987,
+        1988
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 7,
+      "counts": [
+        3810,
+        3807
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 7
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 1,
+      "counts": [
+        1239,
+        1238
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 2,
+      "counts": [
+        835,
+        814
+      ],
+      "effect": 0.001708984375,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 3,
+      "counts": [
+        1764,
+        1765
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 4,
+      "counts": [
+        814,
+        835
+      ],
+      "effect": -0.001708984375,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 5,
+      "counts": [
+        1765,
+        1766
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 6,
+      "counts": [
+        1943,
+        1942
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 7,
+      "counts": [
+        3928,
+        3928
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 8
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 1,
+      "counts": [
+        1197,
+        1198
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 2,
+      "counts": [
+        836,
+        873
+      ],
+      "effect": -0.0030110677083333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 3,
+      "counts": [
+        1689,
+        1828
+      ],
+      "effect": -0.011311848958333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 4,
+      "counts": [
+        873,
+        835
+      ],
+      "effect": 0.0030924479166666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 5,
+      "counts": [
+        1829,
+        1687
+      ],
+      "effect": 0.011555989583333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 6,
+      "counts": [
+        1982,
+        1983
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 7,
+      "counts": [
+        3882,
+        3884
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 9
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 1,
+      "counts": [
+        1248,
+        1248
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 2,
+      "counts": [
+        873,
+        901
+      ],
+      "effect": -0.0022786458333333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 3,
+      "counts": [
+        1760,
+        1774
+      ],
+      "effect": -0.0011393229166666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 4,
+      "counts": [
+        902,
+        874
+      ],
+      "effect": 0.0022786458333333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 5,
+      "counts": [
+        1772,
+        1761
+      ],
+      "effect": 0.0008951822916666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 6,
+      "counts": [
+        1903,
+        1902
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 7,
+      "counts": [
+        3830,
+        3828
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 10
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 1,
+      "counts": [
+        1202,
+        1201
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 2,
+      "counts": [
+        903,
+        882
+      ],
+      "effect": 0.001708984375,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 3,
+      "counts": [
+        1796,
+        1706
+      ],
+      "effect": 0.00732421875,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 4,
+      "counts": [
+        881,
+        903
+      ],
+      "effect": -0.0017903645833333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 5,
+      "counts": [
+        1708,
+        1796
+      ],
+      "effect": -0.007161458333333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 6,
+      "counts": [
+        1915,
+        1916
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 7,
+      "counts": [
+        3883,
+        3884
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 11
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 1,
+      "counts": [
+        1268,
+        1269
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 2,
+      "counts": [
+        901,
+        877
+      ],
+      "effect": 0.001953125,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 3,
+      "counts": [
+        1677,
+        1789
+      ],
+      "effect": -0.009114583333333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 4,
+      "counts": [
+        877,
+        901
+      ],
+      "effect": -0.001953125,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 5,
+      "counts": [
+        1787,
+        1676
+      ],
+      "effect": 0.009033203125,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 6,
+      "counts": [
+        1880,
+        1878
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 7,
+      "counts": [
+        3898,
+        3898
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 12
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 1,
+      "counts": [
+        1257,
+        1256
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 2,
+      "counts": [
+        880,
+        875
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 3,
+      "counts": [
+        1760,
+        1760
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 4,
+      "counts": [
+        875,
+        880
+      ],
+      "effect": -0.0004069010416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 5,
+      "counts": [
+        1761,
+        1761
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 6,
+      "counts": [
+        1930,
+        1931
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 7,
+      "counts": [
+        3825,
+        3825
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 13
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 1,
+      "counts": [
+        1195,
+        1196
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 2,
+      "counts": [
+        868,
+        896
+      ],
+      "effect": -0.0022786458333333335,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 3,
+      "counts": [
+        1702,
+        1788
+      ],
+      "effect": -0.006998697916666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 4,
+      "counts": [
+        897,
+        868
+      ],
+      "effect": 0.0023600260416666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 5,
+      "counts": [
+        1787,
+        1702
+      ],
+      "effect": 0.006917317708333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 6,
+      "counts": [
+        1987,
+        1986
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 7,
+      "counts": [
+        3852,
+        3852
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 14
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 1,
+      "counts": [
+        1270,
+        1270
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 2,
+      "counts": [
+        875,
+        879
+      ],
+      "effect": -0.0003255208333333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 3,
+      "counts": [
+        1723,
+        1743
+      ],
+      "effect": -0.0016276041666666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 4,
+      "counts": [
+        878,
+        875
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 5,
+      "counts": [
+        1743,
+        1722
+      ],
+      "effect": 0.001708984375,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 6,
+      "counts": [
+        1972,
+        1972
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 7,
+      "counts": [
+        3827,
+        3827
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 15
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 1,
+      "counts": [
+        1224,
+        1224
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 2,
+      "counts": [
+        927,
+        913
+      ],
+      "effect": 0.0011393229166666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 3,
+      "counts": [
+        1766,
+        1730
+      ],
+      "effect": 0.0029296875,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 4,
+      "counts": [
+        913,
+        927
+      ],
+      "effect": -0.0011393229166666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 5,
+      "counts": [
+        1732,
+        1767
+      ],
+      "effect": -0.0028483072916666665,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 6,
+      "counts": [
+        1895,
+        1897
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 7,
+      "counts": [
+        3831,
+        3830
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 16
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 1,
+      "counts": [
+        1253,
+        1253
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 2,
+      "counts": [
+        917,
+        915
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 3,
+      "counts": [
+        1729,
+        1777
+      ],
+      "effect": -0.00390625,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 4,
+      "counts": [
+        915,
+        917
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 5,
+      "counts": [
+        1776,
+        1728
+      ],
+      "effect": 0.00390625,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 6,
+      "counts": [
+        1846,
+        1844
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 7,
+      "counts": [
+        3852,
+        3854
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 17
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 1,
+      "counts": [
+        1234,
+        1234
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 2,
+      "counts": [
+        898,
+        846
+      ],
+      "effect": 0.004231770833333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 3,
+      "counts": [
+        1766,
+        1773
+      ],
+      "effect": -0.0005696614583333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 4,
+      "counts": [
+        848,
+        898
+      ],
+      "effect": -0.004069010416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 5,
+      "counts": [
+        1773,
+        1767
+      ],
+      "effect": 0.00048828125,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 6,
+      "counts": [
+        1895,
+        1895
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 7,
+      "counts": [
+        3873,
+        3874
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 8,
+      "counts": [
+        1,
+        1
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 18
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 1,
+      "counts": [
+        1265,
+        1265
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 2,
+      "counts": [
+        794,
+        914
+      ],
+      "effect": -0.009765625,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 3,
+      "counts": [
+        1785,
+        1780
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 4,
+      "counts": [
+        912,
+        794
+      ],
+      "effect": 0.009602864583333334,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 5,
+      "counts": [
+        1779,
+        1785
+      ],
+      "effect": -0.00048828125,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 6,
+      "counts": [
+        1935,
+        1934
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 7,
+      "counts": [
+        3814,
+        3812
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 8,
+      "counts": [
+        3,
+        3
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 9,
+      "counts": [
+        1,
+        1
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 19
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 1,
+      "counts": [
+        1226,
+        1226
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 2,
+      "counts": [
+        847,
+        924
+      ],
+      "effect": -0.006266276041666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 3,
+      "counts": [
+        1845,
+        1639
+      ],
+      "effect": 0.016764322916666668,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 4,
+      "counts": [
+        924,
+        847
+      ],
+      "effect": 0.006266276041666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 5,
+      "counts": [
+        1640,
+        1843
+      ],
+      "effect": -0.016520182291666668,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 6,
+      "counts": [
+        1915,
+        1917
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 7,
+      "counts": [
+        3816,
+        3817
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 8,
+      "counts": [
+        71,
+        71
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 9,
+      "counts": [
+        4,
+        4
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 20
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 1,
+      "counts": [
+        1144,
+        1145
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 2,
+      "counts": [
+        805,
+        781
+      ],
+      "effect": 0.001953125,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 3,
+      "counts": [
+        1571,
+        1632
+      ],
+      "effect": -0.004964192708333333,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 4,
+      "counts": [
+        781,
+        804
+      ],
+      "effect": -0.0018717447916666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 5,
+      "counts": [
+        1632,
+        1573
+      ],
+      "effect": 0.004801432291666667,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 6,
+      "counts": [
+        1773,
+        1773
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 7,
+      "counts": [
+        3624,
+        3622
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 8,
+      "counts": [
+        883,
+        883
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 9,
+      "counts": [
+        75,
+        75
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 21
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 1,
+      "counts": [
+        1,
+        0
+      ],
+      "effect": 8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        1
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        2
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 8,
+      "counts": [
+        11329,
+        11327
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 9,
+      "counts": [
+        958,
+        958
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 22
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 8,
+      "counts": [
+        1,
+        3
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 9,
+      "counts": [
+        12287,
+        12285
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 2,
+      "slot": 23
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 24
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 25
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 26
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 27
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 2,
+      "slot": 28
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 1,
+      "counts": [
+        7053,
+        7053
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 2,
+      "counts": [
+        937,
+        940
+      ],
+      "effect": -0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 3,
+      "counts": [
+        1495,
+        1449
+      ],
+      "effect": 0.0037434895833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 4,
+      "counts": [
+        940,
+        937
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 5,
+      "counts": [
+        1464,
+        1506
+      ],
+      "effect": -0.00341796875,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 6,
+      "counts": [
+        136,
+        138
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 7,
+      "counts": [
+        263,
+        265
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 2
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 1,
+      "counts": [
+        3121,
+        3125
+      ],
+      "effect": -0.0003255208333333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 2,
+      "counts": [
+        1171,
+        1173
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 3,
+      "counts": [
+        2629,
+        2505
+      ],
+      "effect": 0.010091145833333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 4,
+      "counts": [
+        1160,
+        1150
+      ],
+      "effect": 0.0008138020833333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 5,
+      "counts": [
+        2520,
+        2657
+      ],
+      "effect": -0.011149088541666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 6,
+      "counts": [
+        576,
+        578
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 7,
+      "counts": [
+        1111,
+        1100
+      ],
+      "effect": 0.0008951822916666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 3
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 1,
+      "counts": [
+        1865,
+        1866
+      ],
+      "effect": -8.138020833333333e-05,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 2,
+      "counts": [
+        1251,
+        1239
+      ],
+      "effect": 0.0009765625,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 3,
+      "counts": [
+        2793,
+        2754
+      ],
+      "effect": 0.003173828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 4,
+      "counts": [
+        1237,
+        1231
+      ],
+      "effect": 0.00048828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 5,
+      "counts": [
+        2753,
+        2798
+      ],
+      "effect": -0.003662109375,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 6,
+      "counts": [
+        788,
+        801
+      ],
+      "effect": -0.0010579427083333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 7,
+      "counts": [
+        1601,
+        1599
+      ],
+      "effect": 0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 4
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 1,
+      "counts": [
+        1412,
+        1415
+      ],
+      "effect": -0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 2,
+      "counts": [
+        1171,
+        1214
+      ],
+      "effect": -0.0034993489583333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 3,
+      "counts": [
+        2412,
+        2619
+      ],
+      "effect": -0.016845703125,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 4,
+      "counts": [
+        1166,
+        1133
+      ],
+      "effect": 0.002685546875,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 5,
+      "counts": [
+        2615,
+        2387
+      ],
+      "effect": 0.0185546875,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 6,
+      "counts": [
+        1177,
+        1177
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 7,
+      "counts": [
+        2335,
+        2343
+      ],
+      "effect": -0.0006510416666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 5
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 1,
+      "counts": [
+        1478,
+        1481
+      ],
+      "effect": -0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 2,
+      "counts": [
+        1067,
+        1094
+      ],
+      "effect": -0.002197265625,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 3,
+      "counts": [
+        2106,
+        2092
+      ],
+      "effect": 0.0011393229166666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 4,
+      "counts": [
+        1003,
+        1023
+      ],
+      "effect": -0.0016276041666666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 5,
+      "counts": [
+        2082,
+        2102
+      ],
+      "effect": -0.0016276041666666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 6,
+      "counts": [
+        1556,
+        1537
+      ],
+      "effect": 0.0015462239583333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 7,
+      "counts": [
+        2996,
+        2959
+      ],
+      "effect": 0.0030110677083333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 6
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 1,
+      "counts": [
+        1575,
+        1581
+      ],
+      "effect": -0.00048828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 2,
+      "counts": [
+        966,
+        932
+      ],
+      "effect": 0.0027669270833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 3,
+      "counts": [
+        1812,
+        1799
+      ],
+      "effect": 0.0010579427083333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 4,
+      "counts": [
+        868,
+        897
+      ],
+      "effect": -0.0023600260416666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 5,
+      "counts": [
+        1831,
+        1816
+      ],
+      "effect": 0.001220703125,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 6,
+      "counts": [
+        1752,
+        1775
+      ],
+      "effect": -0.0018717447916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 7,
+      "counts": [
+        3484,
+        3488
+      ],
+      "effect": -0.0003255208333333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 7
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 1,
+      "counts": [
+        1714,
+        1688
+      ],
+      "effect": 0.0021158854166666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 2,
+      "counts": [
+        887,
+        871
+      ],
+      "effect": 0.0013020833333333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 3,
+      "counts": [
+        1609,
+        1604
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 4,
+      "counts": [
+        781,
+        795
+      ],
+      "effect": -0.0011393229166666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 5,
+      "counts": [
+        1634,
+        1644
+      ],
+      "effect": -0.0008138020833333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 6,
+      "counts": [
+        1875,
+        1866
+      ],
+      "effect": 0.000732421875,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 7,
+      "counts": [
+        3788,
+        3820
+      ],
+      "effect": -0.0026041666666666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 8
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 1,
+      "counts": [
+        1770,
+        1749
+      ],
+      "effect": 0.001708984375,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 2,
+      "counts": [
+        858,
+        834
+      ],
+      "effect": 0.001953125,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 3,
+      "counts": [
+        1459,
+        1477
+      ],
+      "effect": -0.00146484375,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 4,
+      "counts": [
+        752,
+        760
+      ],
+      "effect": -0.0006510416666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 5,
+      "counts": [
+        1498,
+        1495
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 6,
+      "counts": [
+        1997,
+        2048
+      ],
+      "effect": -0.004150390625,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 7,
+      "counts": [
+        3954,
+        3925
+      ],
+      "effect": 0.0023600260416666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 9
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 1,
+      "counts": [
+        1852,
+        1812
+      ],
+      "effect": 0.0032552083333333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 2,
+      "counts": [
+        817,
+        845
+      ],
+      "effect": -0.0022786458333333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 3,
+      "counts": [
+        1383,
+        1344
+      ],
+      "effect": 0.003173828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 4,
+      "counts": [
+        715,
+        751
+      ],
+      "effect": -0.0029296875,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 5,
+      "counts": [
+        1364,
+        1407
+      ],
+      "effect": -0.0034993489583333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 6,
+      "counts": [
+        2120,
+        2089
+      ],
+      "effect": 0.0025227864583333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 7,
+      "counts": [
+        4037,
+        4040
+      ],
+      "effect": -0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 10
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 1,
+      "counts": [
+        1859,
+        1813
+      ],
+      "effect": 0.0037434895833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 2,
+      "counts": [
+        858,
+        837
+      ],
+      "effect": 0.001708984375,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 3,
+      "counts": [
+        1346,
+        1348
+      ],
+      "effect": -0.00016276041666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 4,
+      "counts": [
+        694,
+        717
+      ],
+      "effect": -0.0018717447916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 5,
+      "counts": [
+        1356,
+        1322
+      ],
+      "effect": 0.0027669270833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 6,
+      "counts": [
+        2098,
+        2128
+      ],
+      "effect": -0.00244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 7,
+      "counts": [
+        4077,
+        4123
+      ],
+      "effect": -0.0037434895833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 11
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 1,
+      "counts": [
+        1846,
+        1835
+      ],
+      "effect": 0.0008951822916666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 2,
+      "counts": [
+        843,
+        811
+      ],
+      "effect": 0.0026041666666666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 3,
+      "counts": [
+        1289,
+        1299
+      ],
+      "effect": -0.0008138020833333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 4,
+      "counts": [
+        650,
+        743
+      ],
+      "effect": -0.007568359375,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 5,
+      "counts": [
+        1349,
+        1310
+      ],
+      "effect": 0.003173828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 6,
+      "counts": [
+        2158,
+        2078
+      ],
+      "effect": 0.006510416666666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 7,
+      "counts": [
+        4153,
+        4212
+      ],
+      "effect": -0.004801432291666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 12
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 1,
+      "counts": [
+        1878,
+        1866
+      ],
+      "effect": 0.0009765625,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 2,
+      "counts": [
+        873,
+        839
+      ],
+      "effect": 0.0027669270833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 3,
+      "counts": [
+        1294,
+        1323
+      ],
+      "effect": -0.0023600260416666665,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 4,
+      "counts": [
+        664,
+        803
+      ],
+      "effect": -0.011311848958333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 5,
+      "counts": [
+        1335,
+        1346
+      ],
+      "effect": -0.0008951822916666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 6,
+      "counts": [
+        2053,
+        1996
+      ],
+      "effect": 0.004638671875,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 7,
+      "counts": [
+        4191,
+        4115
+      ],
+      "effect": 0.006184895833333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 13
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 1,
+      "counts": [
+        1890,
+        1844
+      ],
+      "effect": 0.0037434895833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 2,
+      "counts": [
+        822,
+        873
+      ],
+      "effect": -0.004150390625,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 3,
+      "counts": [
+        1374,
+        1275
+      ],
+      "effect": 0.008056640625,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 4,
+      "counts": [
+        712,
+        804
+      ],
+      "effect": -0.007486979166666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 5,
+      "counts": [
+        1312,
+        1327
+      ],
+      "effect": -0.001220703125,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 6,
+      "counts": [
+        2080,
+        2053
+      ],
+      "effect": 0.002197265625,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 7,
+      "counts": [
+        4098,
+        4112
+      ],
+      "effect": -0.0011393229166666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 14
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 1,
+      "counts": [
+        1849,
+        1912
+      ],
+      "effect": -0.005126953125,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 2,
+      "counts": [
+        836,
+        904
+      ],
+      "effect": -0.005533854166666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 3,
+      "counts": [
+        1308,
+        1372
+      ],
+      "effect": -0.005208333333333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 4,
+      "counts": [
+        720,
+        811
+      ],
+      "effect": -0.007405598958333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 5,
+      "counts": [
+        1418,
+        1288
+      ],
+      "effect": 0.010579427083333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 6,
+      "counts": [
+        2104,
+        2092
+      ],
+      "effect": 0.0009765625,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 7,
+      "counts": [
+        4053,
+        3909
+      ],
+      "effect": 0.01171875,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 15
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 1,
+      "counts": [
+        1951,
+        1959
+      ],
+      "effect": -0.0006510416666666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 2,
+      "counts": [
+        860,
+        851
+      ],
+      "effect": 0.000732421875,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 3,
+      "counts": [
+        1389,
+        1267
+      ],
+      "effect": 0.009928385416666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 4,
+      "counts": [
+        705,
+        880
+      ],
+      "effect": -0.014241536458333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 5,
+      "counts": [
+        1277,
+        1317
+      ],
+      "effect": -0.0032552083333333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 6,
+      "counts": [
+        2171,
+        2191
+      ],
+      "effect": -0.0016276041666666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 7,
+      "counts": [
+        3935,
+        3823
+      ],
+      "effect": 0.009114583333333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 16
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 1,
+      "counts": [
+        2155,
+        2191
+      ],
+      "effect": -0.0029296875,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 2,
+      "counts": [
+        861,
+        797
+      ],
+      "effect": 0.005208333333333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 3,
+      "counts": [
+        1363,
+        1252
+      ],
+      "effect": 0.009033203125,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 4,
+      "counts": [
+        620,
+        903
+      ],
+      "effect": -0.023030598958333332,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 5,
+      "counts": [
+        1193,
+        1254
+      ],
+      "effect": -0.004964192708333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 6,
+      "counts": [
+        2206,
+        2136
+      ],
+      "effect": 0.005696614583333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 7,
+      "counts": [
+        3890,
+        3755
+      ],
+      "effect": 0.010986328125,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 17
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 1,
+      "counts": [
+        2518,
+        2594
+      ],
+      "effect": -0.006184895833333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 2,
+      "counts": [
+        773,
+        790
+      ],
+      "effect": -0.0013834635416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 3,
+      "counts": [
+        1168,
+        1099
+      ],
+      "effect": 0.005615234375,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 4,
+      "counts": [
+        618,
+        863
+      ],
+      "effect": -0.019938151041666668,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 5,
+      "counts": [
+        1063,
+        1057
+      ],
+      "effect": 0.00048828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 6,
+      "counts": [
+        2252,
+        2121
+      ],
+      "effect": 0.010660807291666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 7,
+      "counts": [
+        3895,
+        3763
+      ],
+      "effect": 0.0107421875,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 8,
+      "counts": [
+        1,
+        1
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 9,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 18
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 1,
+      "counts": [
+        3075,
+        3057
+      ],
+      "effect": 0.00146484375,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 2,
+      "counts": [
+        651,
+        657
+      ],
+      "effect": -0.00048828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 3,
+      "counts": [
+        1011,
+        1017
+      ],
+      "effect": -0.00048828125,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 4,
+      "counts": [
+        506,
+        743
+      ],
+      "effect": -0.019287109375,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 5,
+      "counts": [
+        966,
+        873
+      ],
+      "effect": 0.007568359375,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 6,
+      "counts": [
+        2269,
+        2195
+      ],
+      "effect": 0.006022135416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 7,
+      "counts": [
+        3798,
+        3739
+      ],
+      "effect": 0.004801432291666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 8,
+      "counts": [
+        11,
+        6
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 9,
+      "counts": [
+        1,
+        1
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 19
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 1,
+      "counts": [
+        3635,
+        3451
+      ],
+      "effect": 0.014973958333333334,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 2,
+      "counts": [
+        580,
+        575
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 3,
+      "counts": [
+        789,
+        812
+      ],
+      "effect": -0.0018717447916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 4,
+      "counts": [
+        439,
+        598
+      ],
+      "effect": -0.012939453125,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 5,
+      "counts": [
+        690,
+        776
+      ],
+      "effect": -0.006998697916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 6,
+      "counts": [
+        2290,
+        2308
+      ],
+      "effect": -0.00146484375,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 7,
+      "counts": [
+        3745,
+        3676
+      ],
+      "effect": 0.005615234375,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 8,
+      "counts": [
+        108,
+        85
+      ],
+      "effect": 0.0018717447916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 9,
+      "counts": [
+        12,
+        7
+      ],
+      "effect": 0.0004069010416666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 20
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 1,
+      "counts": [
+        3568,
+        3415
+      ],
+      "effect": 0.012451171875,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 2,
+      "counts": [
+        436,
+        433
+      ],
+      "effect": 0.000244140625,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 3,
+      "counts": [
+        554,
+        615
+      ],
+      "effect": -0.004964192708333333,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 4,
+      "counts": [
+        317,
+        433
+      ],
+      "effect": -0.009440104166666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 5,
+      "counts": [
+        500,
+        546
+      ],
+      "effect": -0.0037434895833333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 6,
+      "counts": [
+        1942,
+        1954
+      ],
+      "effect": -0.0009765625,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 7,
+      "counts": [
+        3661,
+        3723
+      ],
+      "effect": -0.005045572916666667,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 8,
+      "counts": [
+        1190,
+        1077
+      ],
+      "effect": 0.009195963541666666,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 9,
+      "counts": [
+        120,
+        92
+      ],
+      "effect": 0.0022786458333333335,
+      "inside": true,
+      "mode": 4,
+      "slot": 21
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 8,
+      "counts": [
+        10978,
+        11119
+      ],
+      "effect": -0.011474609375,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 9,
+      "counts": [
+        1310,
+        1169
+      ],
+      "effect": 0.011474609375,
+      "inside": true,
+      "mode": 4,
+      "slot": 22
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 23
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 24
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 25
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 26
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 27
+    },
+    {
+      "category": 0,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 1,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 2,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 3,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 4,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 5,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 6,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 7,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 8,
+      "counts": [
+        0,
+        0
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    },
+    {
+      "category": 9,
+      "counts": [
+        12288,
+        12288
+      ],
+      "effect": 0.0,
+      "inside": true,
+      "mode": 4,
+      "slot": 28
+    }
+  ],
+  "equivalent": true,
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "margin": 0.09,
+  "pairs": 1327104,
+  "paths": 49152,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "powerAtZero": 0.9982335664669083,
+  "radius": 0.0434324159684129,
+  "raw": "59ae989713db6f904a748852fcb3890086e565350df99d1538684a8c44754b55",
+  "script": "07aa5fafc56360ce3a0e7d3c934dfb519d3d7a7cd112cebdccde95438ca9a02b",
+  "source": "2f7331e9dda195f62cbe456f4e4f97ba2458bc6f9cb2e264fad3bced19b2af50"
+}
