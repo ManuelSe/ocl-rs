@@ -81,7 +81,7 @@
     },
     "com.actelion.research.calc.regression.linear.simple": {
       "both": 0,
-      "entered": 4,
+      "entered": 8,
       "explicit": 0,
       "public": 19
     },
@@ -122,21 +122,21 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 1050,
-      "entered": 1107,
-      "explicit": 1075,
+      "both": 1055,
+      "entered": 1112,
+      "explicit": 1080,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
-      "both": 31,
+      "both": 34,
       "entered": 34,
-      "explicit": 32,
+      "explicit": 36,
       "public": 36
     },
     "com.actelion.research.chem.alignment3d.transformation": {
-      "both": 50,
-      "entered": 57,
-      "explicit": 53,
+      "both": 58,
+      "entered": 58,
+      "explicit": 61,
       "public": 62
     },
     "com.actelion.research.chem.chemicalspaces": {
@@ -170,9 +170,9 @@
       "public": 6
     },
     "com.actelion.research.chem.conf": {
-      "both": 147,
-      "entered": 158,
-      "explicit": 147,
+      "both": 152,
+      "entered": 159,
+      "explicit": 152,
       "public": 160
     },
     "com.actelion.research.chem.conf.torsionstrain": {
@@ -194,9 +194,9 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 142,
-      "entered": 185,
-      "explicit": 152,
+      "both": 196,
+      "entered": 208,
+      "explicit": 208,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
@@ -368,9 +368,9 @@
       "public": 174
     },
     "com.actelion.research.chem.mcs": {
-      "both": 82,
-      "entered": 103,
-      "explicit": 82,
+      "both": 96,
+      "entered": 118,
+      "explicit": 96,
       "public": 146
     },
     "com.actelion.research.chem.mmp": {
@@ -392,27 +392,27 @@
       "public": 16
     },
     "com.actelion.research.chem.phesa": {
-      "both": 178,
+      "both": 188,
       "entered": 188,
-      "explicit": 183,
+      "explicit": 193,
       "public": 194
     },
     "com.actelion.research.chem.phesa.pharmacophore": {
-      "both": 12,
+      "both": 19,
       "entered": 19,
-      "explicit": 12,
+      "explicit": 19,
       "public": 19
     },
     "com.actelion.research.chem.phesa.pharmacophore.pp": {
-      "both": 150,
-      "entered": 162,
-      "explicit": 166,
+      "both": 163,
+      "entered": 163,
+      "explicit": 179,
       "public": 180
     },
     "com.actelion.research.chem.phesaflex": {
-      "both": 22,
+      "both": 31,
       "entered": 31,
-      "explicit": 23,
+      "explicit": 32,
       "public": 32
     },
     "com.actelion.research.chem.potentialenergy": {
@@ -428,9 +428,9 @@
       "public": 71
     },
     "com.actelion.research.chem.properties.complexity": {
-      "both": 107,
-      "entered": 124,
-      "explicit": 113,
+      "both": 137,
+      "entered": 159,
+      "explicit": 143,
       "public": 192
     },
     "com.actelion.research.chem.properties.fractaldimension": {
@@ -440,9 +440,9 @@
       "public": 35
     },
     "com.actelion.research.chem.reaction": {
-      "both": 192,
+      "both": 193,
       "entered": 209,
-      "explicit": 206,
+      "explicit": 207,
       "public": 225
     },
     "com.actelion.research.chem.reaction.mapping": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 203,
-      "entered": 253,
-      "explicit": 203,
+      "both": 208,
+      "entered": 264,
+      "explicit": 208,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -620,15 +620,15 @@
       "public": 25
     },
     "org.openmolecules.chem.conf.gen": {
-      "both": 159,
+      "both": 164,
       "entered": 172,
-      "explicit": 160,
+      "explicit": 165,
       "public": 173
     },
     "org.openmolecules.chem.conf.so": {
-      "both": 70,
+      "both": 72,
       "entered": 72,
-      "explicit": 74,
+      "explicit": 76,
       "public": 79
     },
     "org.openmolecules.chem.interaction": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5642,
-    "entered": 6354,
-    "explicit": 5802,
+    "both": 5813,
+    "entered": 6450,
+    "explicit": 5976,
     "public": 10268
   }
 }

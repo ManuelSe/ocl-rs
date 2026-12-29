@@ -4103,3 +4103,69 @@
    @TempDir Path dir;
 
    static ConformerGenerator sample(int n) {
+--- a/CoordinateOverloadTest.java
++++ b/CoordinateOverloadTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CoordinateOverloadTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   static final double[][] QUARTER = {{0,1,0},{-1,0,0},{0,0,1}};
+
+   @Test
+--- a/FlexibleFeatureTest.java
++++ b/FlexibleFeatureTest.java
+@@ -11,7 +11,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class FlexibleFeatureTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String CO = "O=C(Cl)Cl";
+   private static final double C = 2.41798793102 / (1.77f * (double) 1.77f);
+   private static final double CL = 2.41798793102 / (1.82f * (double) 1.82f);
+--- a/ChargedDonorTest.java
++++ b/ChargedDonorTest.java
+@@ -8,7 +8,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class ChargedDonorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String smiles, boolean explicit) {
+     var m = new SmilesParser().parseMolecule(smiles);
+--- a/DescriptorWordTest.java
++++ b/DescriptorWordTest.java
+@@ -11,7 +11,7 @@
+
+ @Isolated // The command-line probes temporarily own System.in and System.out.
+ class DescriptorWordTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var p = new SmilesParser();
+--- a/FragmentStatisticsTest.java
++++ b/FragmentStatisticsTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentStatisticsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String smiles) {
+     StereoMolecule m = new SmilesParser().parseMolecule(smiles);
+--- a/GenerationLimitTest.java
++++ b/GenerationLimitTest.java
+@@ -8,7 +8,7 @@
+ import org.openmolecules.chem.conf.so.*;
+
+ class GenerationLimitTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static ConformationSelfOrganizer chain(int atoms) {
+     var mol = new SmilesParser().parseMolecule("C".repeat(atoms));

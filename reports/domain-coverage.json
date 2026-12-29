@@ -216,11 +216,11 @@
         408
       ],
       "LINE": [
-        342,
+        343,
         354
       ],
       "METHOD": [
-        20,
+        21,
         21
       ]
     },
@@ -544,15 +544,15 @@
     },
     "com.actelion.research.chem.MoleculeNeutralizer": {
       "BRANCH": [
-        114,
+        116,
         196
       ],
       "LINE": [
-        130,
+        134,
         208
       ],
       "METHOD": [
-        5,
+        6,
         7
       ]
     },
@@ -562,11 +562,11 @@
         142
       ],
       "LINE": [
-        126,
+        127,
         138
       ],
       "METHOD": [
-        10,
+        11,
         11
       ]
     },
@@ -646,11 +646,11 @@
         28
       ],
       "LINE": [
-        34,
+        35,
         36
       ],
       "METHOD": [
-        7,
+        8,
         8
       ]
     },
@@ -936,15 +936,15 @@
     },
     "com.actelion.research.chem.alignment3d.transformation.Quaternion": {
       "BRANCH": [
-        4,
+        12,
         12
       ],
       "LINE": [
-        69,
+        94,
         94
       ],
       "METHOD": [
-        15,
+        16,
         16
       ]
     },
@@ -1460,15 +1460,15 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerIntVector": {
       "BRANCH": [
-        19,
+        20,
         20
       ],
       "LINE": [
-        23,
+        25,
         25
       ],
       "METHOD": [
-        11,
+        13,
         13
       ]
     },
@@ -1502,11 +1502,11 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerSkeletonSpheres": {
       "BRANCH": [
-        40,
+        48,
         54
       ],
       "LINE": [
-        73,
+        75,
         75
       ],
       "METHOD": [
@@ -2100,7 +2100,7 @@
     },
     "com.actelion.research.chem.docking.scoring.ChemPLP": {
       "BRANCH": [
-        142,
+        143,
         186
       ],
       "LINE": [
@@ -3610,11 +3610,11 @@
         30
       ],
       "LINE": [
-        202,
+        204,
         204
       ],
       "METHOD": [
-        21,
+        22,
         22
       ]
     },
@@ -4150,11 +4150,11 @@
     },
     "com.actelion.research.chem.reaction.Reaction": {
       "BRANCH": [
-        242,
+        243,
         296
       ],
       "LINE": [
-        332,
+        333,
         357
       ],
       "METHOD": [
@@ -4920,7 +4920,7 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerGenerator": {
       "BRANCH": [
-        272,
+        273,
         297
       ],
       "LINE": [
@@ -5102,11 +5102,11 @@
     },
     "org.openmolecules.chem.conf.so.ConformationSelfOrganizer": {
       "BRANCH": [
-        258,
+        262,
         336
       ],
       "LINE": [
-        325,
+        326,
         549
       ],
       "METHOD": [

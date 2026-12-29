@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [726 characterizations](../validation/deviations/open.json) remain
+All [733 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 369 awaiting review. Of the latter, 126 grouped
-drafts and 243 singles cover 544 findings. Every pending severity and
+87 merged, 76 open, 373 awaiting review. Of the latter, 128 grouped
+drafts and 245 singles cover 551 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -827,6 +827,13 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | structurecalc-011 | The surviving ligand hydrogen becomes rigid after deletion. In the second example neither the seven-carbon ligand nor the two-carbon receptor is classified. The ligand hydrogen should retain its flags. The two chains should be classified as they are after neighbour preparation. | [Controls](structure-partition.md) · local review |
 | molecule3d-007 | Removing isolated atoms leaves two unbonded hydrogens from explicit water. Repeating the operation removes them too. Only isolated vertices should disappear. Explicit water should retain three atoms and both bonds on every pass. | [Controls](molecule3d-utilities.md) · local review |
 | conformergen-007 | Conformer indices and torsion frequencies are emitted as character codes. Rigid fragment rows have a trailing empty field. Decimal values and data widths should agree with the headers in the three exported diagnostic tables. | [Controls](diagnostic-tables.md) · local review |
+| alignmentshape-011 | Translated butane returns [0.5, 1, 0, NaN]. With only pharmacophore scoring, a 0.4 Å displacement of carbonyl dichloride has a reported slope of zero. Empty lists should give a defined score using the rigid alignment convention. The translation derivative should be about 0.516 per Å. | [Controls](shape-feature-overlap.md) · local review |
+| docking-017 | Guanidinium yields two charged hydrogens at weight 1. Moving the charge changes the selected donors. Equivalent donor sites should have equal weights. Under ChemPLP’s current group rule, all six hydrogens get 1/3. | [Controls](shape-feature-overlap.md) · local review |
+| descriptor-006 | With explicit hydrogens, both PathFp handlers and the 32-bit SphereFp handler read atom index 2 from a two-element array. The implicit and explicit forms should yield equal words within each handler. The metal contact and labelled hydrogen sites should remain available. | [Controls](descriptor-words.md) · local review |
+| descriptor-007 | The result is NaN with a failed descriptor first. Reversing the same pair throws an array bounds exception. Return NaN for a failed count descriptor on either side, as for a null count descriptor. | [Controls](descriptor-words.md) · local review |
+| descriptor-008 | After EOF, the same stream is read repeatedly and another Molecule prompt is printed on each pass. Return from the query loop when readLine reports EOF. Blank lines should still be ignored. | [Controls](descriptor-words.md) · local review |
+| fragmentestimate-001 | At a two-bond limit, three of five starting bonds are visited in hexane. A complete six-bond ring gets seven starts. A short sample or a bond to an ordinary hydrogen can exceed array bounds. Each indexed bond provides one start. At small populations every available parent is retained. Expansion stays within the original bond range. | [Controls](fragment-statistics.md) · local review |
+| conformergen-008 | At 31 free bonds the inferred maximum wraps to one and only one pose is returned. With limit eight the first three requests succeed. The inferred power of two should saturate before overflow. The first three requests on this fixture should succeed. | [Controls](generation-limits.md) · local review |
 
 ## Documentation only
 

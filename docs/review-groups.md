@@ -362,3 +362,13 @@ The aggregate tree was `7aee233806eb48a17cdf44ac51a3626b2d513348`.
 Review sorting and labels covered 544 individual assessments at both
 browser widths. The local server refused the test attempts to approve
 and publish the held molfile revision.
+
+## December 29 sampling and alignment checkpoint
+
+The 452 individual and previously pooled heads had 680 overlapping pairs.
+Consolidation left 449 heads with 678 overlapping pairs including 76
+open PRs. Both sets passed all four pair checks and both aggregate orders
+on 46b34fc3. Both produced tree `7fe82dd5accd7c2ab473566257d981e712322b26`.
+The new groups are alignmentshape-group-011, descriptor-group-005 and
+conformergen-group-004. Fourteen grouped checks and their examples passed.
+Browser checks covered 551 assessments and the hold on molfile-003.

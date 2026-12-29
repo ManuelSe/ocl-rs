@@ -1512,3 +1512,12 @@ For the batch merge check compare both direct pair trees and both
 upstream-based trees in addition to reversed full integrations.
 Test the case where Git succeeds with different contents. Preserve
 the separate publication check and the hold on molfile-003.
+
+## 2026-12-29 · Pool related corrections before review
+
+Test the off-origin derivative with the torsion axis and rotation
+center corrections in place. Group those changes with the score
+and gradient so their numerical effect can be reviewed together.
+Group the two automatic conformer limits and the two descriptor
+failure checks separately. Preserve each handler's existing fallback.
+Keep independently testable changes on unrelated paths separate.

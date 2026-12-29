@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-162 additional methods exercise consequences of the same findings.
+167 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -165,6 +165,11 @@ basis. None of these sites authorizes a scientific exception.
 | PointContractTest.receptorRecords | Simple receptor records lose type and center in the static decoder. |
 | PointContractTest.noOrientation | An identity rotation returns null for an aliphatic point. |
 | DockPreparationTest.idoRefresh | Refreshing IdoScore retains the earlier ligand state. |
+| CoordinateOverloadTest.defaultAlignment | The rigid shape overloads agree on zero for identical butane without features. Applying PR 192 by itself restores a score of one. |
+| GenerationLimitTest.distanceProfile | The symmetric repulsion term changes the seeded 34-carbon returns from two and three to one and two under the same respective caps. |
+| FlexibleFeatureTest.emptyFeatures | Zero features on both molecules give a nonfinite flexible score even when the pharmacophore weight is zero. |
+| FlexibleFeatureTest.featureRotation | Centered rotations isolate the missing pharmacophore term in the flexible gradient. |
+| FlexibleFeatureTest.weightedCenters | Unequal Gaussian widths need the same product integral in self and cross terms. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -231,8 +236,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2519 JUnit methods, the following release check
-requires 791 specific failures among 2518 portable methods. Four are
+For the test revision with 2564 JUnit methods, the following release check
+requires 802 specific failures among 2563 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -319,6 +324,9 @@ three unchanged builds and combined proposals gave the expected sites.
 For shape-002, 1 additional check is required.
 For ppoint-003, 1 additional check is required.
 For docking-001, 1 additional check is required.
+For shape-001, 1 additional check is required.
+For selforganizer-004, 1 additional check is required.
+For alignmentshape-011, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -647,8 +655,11 @@ rejects the comparison.
     --outstanding chemspace-001 --outstanding syncreator-001 \
     --outstanding disthist-004 --outstanding flexentity-001 \
     --outstanding structurecalc-011 --outstanding molecule3d-007 \
-    --outstanding conformergen-007 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding conformergen-007 --outstanding alignmentshape-011 \
+    --outstanding docking-017 --outstanding descriptor-006 \
+    --outstanding descriptor-007 --outstanding descriptor-008 \
+    --outstanding fragmentestimate-001 --outstanding conformergen-008 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

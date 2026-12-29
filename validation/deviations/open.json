@@ -7278,5 +7278,75 @@
     "evidence": "docs/diagnostic-tables.md",
     "observed": "Conformer indices and torsion frequencies are emitted as character codes. Rigid fragment rows have a trailing empty field.",
     "expected": "Decimal values and data widths should agree with the headers in the three exported diagnostic tables."
+  },
+  {
+    "id": "alignmentshape-011",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FlexibleFeatureTest.featureDerivative",
+    "control": "FlexibleFeatureTest.featureControls",
+    "evidence": "docs/shape-feature-overlap.md",
+    "observed": "Translated butane returns [0.5, 1, 0, NaN]. With only pharmacophore scoring, a 0.4 Å displacement of carbonyl dichloride has a reported slope of zero.",
+    "expected": "Empty lists should give a defined score using the rigid alignment convention. The translation derivative should be about 0.516 per Å."
+  },
+  {
+    "id": "docking-017",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChargedDonorTest.resonance",
+    "control": "ChargedDonorTest.localCharge",
+    "evidence": "docs/shape-feature-overlap.md",
+    "observed": "Guanidinium yields two charged hydrogens at weight 1. Moving the charge changes the selected donors.",
+    "expected": "Equivalent donor sites should have equal weights. Under ChemPLP’s current group rule, all six hydrogens get 1/3."
+  },
+  {
+    "id": "descriptor-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorWordTest.explicitWater",
+    "control": "DescriptorWordTest.coordinationControls",
+    "evidence": "docs/descriptor-words.md",
+    "observed": "With explicit hydrogens, both PathFp handlers and the 32-bit SphereFp handler read atom index 2 from a two-element array.",
+    "expected": "The implicit and explicit forms should yield equal words within each handler. The metal contact and labelled hydrogen sites should remain available."
+  },
+  {
+    "id": "descriptor-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorWordTest.failedCounts",
+    "control": "DescriptorWordTest.countControls",
+    "evidence": "docs/descriptor-words.md",
+    "observed": "The result is NaN with a failed descriptor first. Reversing the same pair throws an array bounds exception.",
+    "expected": "Return NaN for a failed count descriptor on either side, as for a null count descriptor."
+  },
+  {
+    "id": "descriptor-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorWordTest.queryEOF",
+    "control": "DescriptorWordTest.batchInput",
+    "evidence": "docs/descriptor-words.md",
+    "observed": "After EOF, the same stream is read repeatedly and another Molecule prompt is printed on each pass.",
+    "expected": "Return from the query loop when readLine reports EOF. Blank lines should still be ignored."
+  },
+  {
+    "id": "fragmentestimate-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentStatisticsTest.seedAndSampleBounds",
+    "control": "FragmentStatisticsTest.connectedSetsAndReuse",
+    "evidence": "docs/fragment-statistics.md",
+    "observed": "At a two-bond limit, three of five starting bonds are visited in hexane. A complete six-bond ring gets seven starts. A short sample or a bond to an ordinary hydrogen can exceed array bounds.",
+    "expected": "Each indexed bond provides one start. At small populations every available parent is retained. Expansion stays within the original bond range."
+  },
+  {
+    "id": "conformergen-008",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GenerationLimitTest.inferredMaximum",
+    "control": "GenerationLimitTest.explicitLimits",
+    "evidence": "docs/generation-limits.md",
+    "observed": "At 31 free bonds the inferred maximum wraps to one and only one pose is returned. With limit eight the first three requests succeed.",
+    "expected": "The inferred power of two should saturate before overflow. The first three requests on this fixture should succeed."
   }
 ]

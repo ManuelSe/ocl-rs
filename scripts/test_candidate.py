@@ -382,6 +382,20 @@ class CandidateComparison(unittest.TestCase):
                 "DockRankingAuditTest.idoStateDiscrepancy",
                 "DockPreparationTest.idoRefresh",
             }),
+            ("shape-001", {
+                "ShapeTest.emptyPointIdentityDiscrepancy",
+                "CoordinateOverloadTest.defaultAlignment",
+            }),
+            ("selforganizer-004", {
+                "DistanceRulesTest.contactSymmetry",
+                "GenerationLimitTest.distanceProfile",
+            }),
+            ("alignmentshape-011", {
+                "FlexibleFeatureTest.featureDerivative",
+                "FlexibleFeatureTest.emptyFeatures",
+                "FlexibleFeatureTest.featureRotation",
+                "FlexibleFeatureTest.weightedCenters",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

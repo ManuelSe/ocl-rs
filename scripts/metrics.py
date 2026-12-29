@@ -1288,8 +1288,15 @@ def check_tests(cases):
             "structurecalc-011",
             "molecule3d-007",
             "conformergen-007",
+            "alignmentshape-011",
+            "docking-017",
+            "descriptor-006",
+            "descriptor-007",
+            "descriptor-008",
+            "fragmentestimate-001",
+            "conformergen-008",
         }
-        and len(deviations) == len(gate["unresolved"]) == 726,
+        and len(deviations) == len(gate["unresolved"]) == 733,
         "review discrepancy registry",
     )
     for d in deviations:

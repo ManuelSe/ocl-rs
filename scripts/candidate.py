@@ -427,6 +427,20 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "DockPreparationTest.idoRefresh",
         })
+    if "shape-001" in outstanding:
+        failures.update({
+            "CoordinateOverloadTest.defaultAlignment",
+        })
+    if "selforganizer-004" in outstanding:
+        failures.update({
+            "GenerationLimitTest.distanceProfile",
+        })
+    if "alignmentshape-011" in outstanding:
+        failures.update({
+            "FlexibleFeatureTest.emptyFeatures",
+            "FlexibleFeatureTest.featureRotation",
+            "FlexibleFeatureTest.weightedCenters",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

@@ -729,7 +729,14 @@
     "flexentity-001",
     "structurecalc-011",
     "molecule3d-007",
-    "conformergen-007"
+    "conformergen-007",
+    "alignmentshape-011",
+    "docking-017",
+    "descriptor-006",
+    "descriptor-007",
+    "descriptor-008",
+    "fragmentestimate-001",
+    "conformergen-008"
   ],
   "missing": [
     "complete computational API and behavioural coverage",
