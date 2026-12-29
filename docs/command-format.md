@@ -77,3 +77,8 @@ On pin and the corrected combined build, German (Switzerland) with
 Europe/Zurich and Turkish with Asia/Tokyo each passed 10/10. Adding
 IOCLTest, FractalDimensionTest and FlexMatchTest.settings gave 36/36
 on both builds with no skips.
+
+For central integration the precision panel runs twice, with a minimum
+two-millisecond interval between passes. This reduces the possibility
+that an entire set of calls happens to coincide with a second boundary
+on the reference. No millisecond value is predicted from execution time.

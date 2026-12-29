@@ -211,11 +211,20 @@ class CommandFormatTest {
             {"29.02.2024 13:05", "2024-02-29T13:05:00Z"},
             {"29.02.2024 13:05:07", "2024-02-29T13:05:07Z"}
           };
-          for (var pair : pairs) {
-            long expected = Instant.parse(pair[1]).toEpochMilli();
-            long actual = Formatter.parseDateTime(pair[0]).getTime();
-            if (PIN) assertTrue(actual >= expected && actual < expected + 1000);
-            else assertEquals(expected, actual);
+          // A parse exactly on a UTC second can mask the stale millisecond.
+          // Repeat across a clock tick even if all first-pass values were exact.
+          for (int pass = 0; pass < 2; pass++) {
+            if (pass == 1) {
+              long start = System.nanoTime();
+              while (System.nanoTime() - start < 2_000_000L)
+                java.util.concurrent.locks.LockSupport.parkNanos(500_000L);
+            }
+            for (var pair : pairs) {
+              long expected = Instant.parse(pair[1]).toEpochMilli();
+              long actual = Formatter.parseDateTime(pair[0]).getTime();
+              if (PIN) assertTrue(actual >= expected && actual < expected + 1000);
+              else assertEquals(expected, actual);
+            }
           }
         });
   }

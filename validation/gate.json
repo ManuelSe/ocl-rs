@@ -783,7 +783,14 @@
     "chemistryview-002",
     "structureview-001",
     "pharmgraph-001",
-    "rigidfragment-005"
+    "rigidfragment-005",
+    "commandline-001",
+    "formatter-001",
+    "smilegauss-001",
+    "smilemixture-001",
+    "colorhelper-001",
+    "highlightmix-001",
+    "pipeline-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-199 additional methods exercise consequences of the same findings.
+207 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -202,6 +202,14 @@ basis. None of these sites authorizes a scientific exception.
 | DrawingSyntaxTest.attributeFidelity | XML attribute processing changes the original warning text. |
 | DrawingSyntaxTest.textBoundary | A CDATA terminator inside a label breaks the XML document. |
 | FragmentCancellationTest.throughGenerator | Generator initialization dereferences a missing conformer on cancellation. |
+| BrightnessTest.brighterBounds | Near-one brightening factors overflow the channel range for black. |
+| BrightnessTest.lasso | A black lasso can retain the background colour. |
+| CommandFormatTest.datePrecision | The parser retains the clock millisecond field for inputs with no subsecond digits. |
+| HighlightMixTest.ignoredMask | An incomplete mask affects label contrast without drawing a disk. |
+| HighlightMixTest.translucentLabel | The label and its blended background can have the same colour. |
+| HighlightMixTest.zeroRadius | A zero-radius second highlight can erase a valid first one. |
+| PipeDeliveryTest.interrupted | Interrupted batch retrieval adds a null element and clears the interrupt flag. |
+| PipeDeliveryTest.lastItem | A final item taken by another consumer leaves a null in the drained list. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -268,8 +276,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2842 JUnit methods, the following release check
-requires 881 specific failures among 2841 portable methods. Four are
+For the test revision with 2881 JUnit methods, the following release check
+requires 896 specific failures among 2880 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -373,6 +381,10 @@ For chemistryview-002, 2 additional checks are required.
 For structureview-001, 2 additional checks are required.
 For cdx-015, 2 additional checks are required.
 For rigidfragment-005, 1 additional check is required.
+For colorhelper-001, 2 additional checks are required.
+For formatter-001, 1 additional check is required.
+For highlightmix-001, 3 additional checks are required.
+For pipeline-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -728,8 +740,11 @@ rejects the comparison.
     --outstanding nativemdl-001 --outstanding cdx-015 \
     --outstanding chemistryview-001 --outstanding chemistryview-002 \
     --outstanding structureview-001 --outstanding pharmgraph-001 \
-    --outstanding rigidfragment-005 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding rigidfragment-005 --outstanding commandline-001 \
+    --outstanding formatter-001 --outstanding smilegauss-001 \
+    --outstanding smilemixture-001 --outstanding colorhelper-001 \
+    --outstanding highlightmix-001 --outstanding pipeline-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

@@ -475,3 +475,29 @@ on the group. The four pair checks and both aggregate merge orders on
 `ba79e00cf4345101cf6e6a9aa4824f6e9c4d48fc`.
 This covers 76 open and 376 pending proposals. Both display widths
 showed all 599 pending member ratings and blocked molfile-003.
+
+## December 29 distribution and utility checkpoint
+
+At 46b34fc3 there were 459 heads and 612 overlapping pairs before pooling.
+Grouping Gaussian and mixture behavior and grouping brightness and label
+contrast left 457 heads. Four member examples and eight checks passed.
+The extra label example changed the nitrogen foreground from 3050f8 to
+070c24 while the background stayed 3050f8.
+
+| New review | Earlier review | Added finding |
+| --- | --- | --- |
+| matrix-group-009 | matrix-group-003 | matrix-009 |
+| intarray-group-002 | intvec-group-001 | intarray-002 |
+| arrayutils-group-003 | arraycalc-group-009 | arrayutils-003 |
+| arrayutils-group-001 | arraycalc-group-004 | arrayutils-001 |
+| histogram-group-006 | histogram-group-001 | histogram-006 |
+| smilearray-group-002 | smilemath-group-001 | smilearray-002 |
+
+All 20 examples and 40 regression and control executions passed on
+these six combinations. Older links resolve through group aliases.
+Across 76 open and 375 pending proposals, 595 pairs shared paths.
+Both direct orders, both orders against upstream and both full
+integrations were clean. The final aggregate matched the original
+tree `3959d16856391c581d7fb4793e3c5e9622da245f`.
+Desktop and mobile reviews covered 606 pending member ratings.
+The approval guard for molfile-003 continued to block both paths.

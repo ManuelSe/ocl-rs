@@ -470,6 +470,26 @@ class CandidateComparison(unittest.TestCase):
                 "FragmentCancellationTest.emptyPool",
                 "FragmentCancellationTest.throughGenerator",
             }),
+            ("colorhelper-001", {
+                "BrightnessTest.blackTargets",
+                "BrightnessTest.brighterBounds",
+                "BrightnessTest.lasso",
+            }),
+            ("formatter-001", {
+                "CommandFormatTest.localeSelection",
+                "CommandFormatTest.datePrecision",
+            }),
+            ("highlightmix-001", {
+                "HighlightMixTest.overlap",
+                "HighlightMixTest.ignoredMask",
+                "HighlightMixTest.translucentLabel",
+                "HighlightMixTest.zeroRadius",
+            }),
+            ("pipeline-001", {
+                "PipeDeliveryTest.completion",
+                "PipeDeliveryTest.interrupted",
+                "PipeDeliveryTest.lastItem",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

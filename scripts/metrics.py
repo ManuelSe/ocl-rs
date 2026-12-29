@@ -1342,8 +1342,15 @@ def check_tests(cases):
             "structureview-001",
             "pharmgraph-001",
             "rigidfragment-005",
+            "commandline-001",
+            "formatter-001",
+            "smilegauss-001",
+            "smilemixture-001",
+            "colorhelper-001",
+            "highlightmix-001",
+            "pipeline-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 780,
+        and len(deviations) == len(gate["unresolved"]) == 787,
         "review discrepancy registry",
     )
     for d in deviations:

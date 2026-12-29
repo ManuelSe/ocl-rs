@@ -470,9 +470,9 @@
       "public": 6
     },
     "com.actelion.research.gui": {
-      "both": 59,
-      "entered": 60,
-      "explicit": 59,
+      "both": 76,
+      "entered": 79,
+      "explicit": 76,
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
@@ -512,9 +512,9 @@
       "public": 100
     },
     "com.actelion.research.gui.generic": {
-      "both": 33,
+      "both": 34,
       "entered": 44,
-      "explicit": 33,
+      "explicit": 34,
       "public": 148
     },
     "com.actelion.research.gui.hidpi": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 373,
-      "entered": 432,
-      "explicit": 373,
+      "both": 484,
+      "entered": 518,
+      "explicit": 487,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -699,7 +699,7 @@
     },
     "smile.math.special": {
       "both": 0,
-      "entered": 0,
+      "entered": 2,
       "explicit": 0,
       "public": 5
     },
@@ -716,9 +716,9 @@
       "public": 59
     },
     "smile.stat.distribution": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 32,
+      "entered": 33,
+      "explicit": 44,
       "public": 49
     },
     "smile.util": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 6860,
-    "entered": 7403,
-    "explicit": 7089,
+    "both": 7021,
+    "entered": 7543,
+    "explicit": 7265,
     "public": 10268
   }
 }

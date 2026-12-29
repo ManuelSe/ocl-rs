@@ -1601,3 +1601,15 @@ reviewable because it changes when listeners receive an event.
 Exercise cancellation with an already stopped controller and an expired
 deadline. Check a fresh cache, retry, and public generator outcome. Keep
 the archive inventory separate from scientific geometry expectations.
+
+## 2026-12-29 · Pooling and queue completion
+
+Recheck all individual examples after combining changes, including
+previously pooled work. Preserve the earlier group links and every
+member rating. Use the highest member severity and the least certain
+confidence for the combined review. A clean merge alone gives no
+assurance about a numerical result.
+
+Model a producer closing an empty queue directly after the first poll.
+Trap an unexpected repeat instead of making the routine test depend
+on a scheduler timeout. Keep the actual waiting thread trials separate.

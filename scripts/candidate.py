@@ -515,6 +515,26 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "FragmentCancellationTest.throughGenerator",
         })
+    if "colorhelper-001" in outstanding:
+        failures.update({
+            "BrightnessTest.brighterBounds",
+            "BrightnessTest.lasso",
+        })
+    if "formatter-001" in outstanding:
+        failures.update({
+            "CommandFormatTest.datePrecision",
+        })
+    if "highlightmix-001" in outstanding:
+        failures.update({
+            "HighlightMixTest.ignoredMask",
+            "HighlightMixTest.translucentLabel",
+            "HighlightMixTest.zeroRadius",
+        })
+    if "pipeline-001" in outstanding:
+        failures.update({
+            "PipeDeliveryTest.interrupted",
+            "PipeDeliveryTest.lastItem",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

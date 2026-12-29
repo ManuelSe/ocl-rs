@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [780 characterizations](../validation/deviations/open.json) remain
+All [787 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 376 awaiting review. Of the latter, 161 grouped
-drafts and 215 singles cover 599 findings. Every pending severity and
+87 merged, 76 open, 375 awaiting review. Of the latter, 163 grouped
+drafts and 212 singles cover 606 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -886,6 +886,13 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | structureview-001 | Vertical coordinates are ignored and no notification is sent. A constructor-supplied molecule survives a clear request. A selection can dereference a removed display structure. Refresh the drawing for new coordinates, clear existing contents and ignore only genuine duplicate requests. | [Controls](swing-chemistry-views.md) · local review |
 | pharmgraph-001 | C[U] throws. In O[Np] the connector merges into the oxygen group. A nine-membered cyclic ether loses one bond and changes its descriptor with atom order. The four connector roles used by the tree generator should remain identifiable. A ring above the eight-atom compression limit should remain connected around the entire cycle. | [Controls](pharmacophore-graph.md) · local review |
 | rigidfragment-005 | Cancelling before the first conformer causes a NullPointerException in RigidFragmentProvider. ConformerGenerator initialization also fails with the exception. An empty result should return null from the provider and false from the generator without caching a missing conformer. | [Controls](fragment-cancellation.md) · local review |
+| commandline-001 | The value of query="C=O" is returned as C. When that value is used as SMILES, a one-carbon graph is read instead of a carbonyl. Only the first equals sign should separate the key from its value. | [Controls](command-format.md) · local review |
+| formatter-001 | After the European format is selected, dates use slash separators but the getter still reports SWISS. Parsing a date with no fractional seconds can yield a nonzero millisecond component. The selected mode should be returned by existing and new instances. A fixed whole-second timestamp should parse to the specified instant. | [Controls](command-format.md) · local review |
+| smilegauss-001 | For [1,3] the data constructor returns √2 while the equal-weight fit returns 1. The median at zero spread lies outside the support. At extremely large or small scales a finite log density is lost. The documented maximum-likelihood fit uses the number of observations as divisor. Its scale is 1 in this example. A point mass has its median at its sole value. Changing units leaves the standardized distance unchanged. | [Controls](gaussian-mixture.md) · local review |
+| smilemixture-001 | Equal unit Gaussians at −2 and 2 return variance 0.5. An observation at 50 contributes zero to the BIC score. The median of a unit Gaussian mixture centred at 10¹⁰ repeats the same bisection step. The variance is 1 + 4 = 5. The single-observation score equals its finite log density. The search should finish when no interior double remains. | [Controls](gaussian-mixture.md) · local review |
+| colorhelper-001 | Brightness 0.5 leaves black unchanged. At factor 255/256, packed 0x40000000 becomes 0x41010100 and AWT throws. A neutral gray should reach the requested brightness and both brighter overloads should preserve alpha. | [Controls](color-helper.md) · local review |
+| highlightmix-001 | The white midpoint is #aaaaaa. The N label and its uniform disk are both #3050f8. A zero-sized highlight can erase another. White remains white. Identical effective disk colors should result in identical label contrast decisions. A zero radius should contribute nothing. | [Controls](color-helper.md) · local review |
+| pipeline-001 | When the producer closes an empty queue during get(), polling continues. A competing consumer or interrupted blocking poll can cause a null batch entry. A completed empty pipeline should return null and the batch methods should include only successful deliveries. | [Controls](pipe-delivery.md) · local review |
 
 ## Documentation only
 

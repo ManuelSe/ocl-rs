@@ -4617,3 +4617,69 @@
 
    static StereoMolecule prepared(String s) {
      var m = new SmilesParser().parseMolecule(s);
+--- a/CommandFormatTest.java
++++ b/CommandFormatTest.java
+@@ -19,7 +19,7 @@
+
+ @Isolated
+ class CommandFormatTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path temp;
+
+   @Test
+--- a/GaussianLawTest.java
++++ b/GaussianLawTest.java
+@@ -5,7 +5,7 @@
+ import smile.stat.distribution.*;
+
+ class GaussianLawTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double PEAK = 1 / Math.sqrt(2 * Math.PI);
+
+   // Composite Simpson integration of the standard normal from zero.
+--- a/MixtureLawTest.java
++++ b/MixtureLawTest.java
+@@ -5,7 +5,7 @@
+ import smile.stat.distribution.*;
+
+ class MixtureLawTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Mixture.Component normal(double weight, double center, double scale) {
+     return new Mixture.Component(weight, new GaussianDistribution(center, scale));
+--- a/BrightnessTest.java
++++ b/BrightnessTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BrightnessTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double HALF_STEP = .5 / 255 + 1e-6;
+
+   private static double level(Color c) {
+--- a/HighlightMixTest.java
++++ b/HighlightMixTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HighlightMixTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int RED = 0xffff0000, BLUE = 0xff0000ff;
+
+   // Intercept only one coordinate from the callback. No drawing surface is allocated.
+--- a/PipeDeliveryTest.java
++++ b/PipeDeliveryTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PipeDeliveryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static class End extends Pipeline<Integer> {
+     int polls;

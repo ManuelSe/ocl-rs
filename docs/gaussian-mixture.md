@@ -61,3 +61,9 @@ all failed. Both Java examples reproduced the changes. A separate 975-case
 comparison preserved ordinary densities, CDFs, quantiles, log densities and
 BIC scores on the pin and union25. The comparison excludes changed moments,
 data fits and extreme scales. These checks leave scientific review pending.
+
+An additional compatibility probe used two equally weighted custom
+distributions returning positive infinity for log density. The unchanged
+parent, individual fix and combined tree returned positive infinity.
+The special case avoids subtracting two infinities in the fallback.
+This does not assert that the bundled Gaussian has such a singularity.

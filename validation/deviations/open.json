@@ -7818,5 +7818,75 @@
     "evidence": "docs/fragment-cancellation.md",
     "observed": "Cancelling before the first conformer causes a NullPointerException in RigidFragmentProvider. ConformerGenerator initialization also fails with the exception.",
     "expected": "An empty result should return null from the provider and false from the generator without caching a missing conformer."
+  },
+  {
+    "id": "commandline-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CommandFormatTest.equalsInValue",
+    "control": "CommandFormatTest.parameterLine",
+    "evidence": "docs/command-format.md",
+    "observed": "The value of query=\"C=O\" is returned as C. When that value is used as SMILES, a one-carbon graph is read instead of a carbonyl.",
+    "expected": "Only the first equals sign should separate the key from its value."
+  },
+  {
+    "id": "formatter-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CommandFormatTest.localeSelection",
+    "control": "CommandFormatTest.cleanDates",
+    "evidence": "docs/command-format.md",
+    "observed": "After the European format is selected, dates use slash separators but the getter still reports SWISS. Parsing a date with no fractional seconds can yield a nonzero millisecond component.",
+    "expected": "The selected mode should be returned by existing and new instances. A fixed whole-second timestamp should parse to the specified instant."
+  },
+  {
+    "id": "smilegauss-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "GaussianLawTest.fittedAndLimitingLaws",
+    "control": "GaussianLawTest.weightedFit",
+    "evidence": "docs/gaussian-mixture.md",
+    "observed": "For [1,3] the data constructor returns √2 while the equal-weight fit returns 1. The median at zero spread lies outside the support. At extremely large or small scales a finite log density is lost.",
+    "expected": "The documented maximum-likelihood fit uses the number of observations as divisor. Its scale is 1 in this example. A point mass has its median at its sole value. Changing units leaves the standardized distance unchanged."
+  },
+  {
+    "id": "smilemixture-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MixtureLawTest.distributionIdentities",
+    "control": "MixtureLawTest.normalization",
+    "evidence": "docs/gaussian-mixture.md",
+    "observed": "Equal unit Gaussians at −2 and 2 return variance 0.5. An observation at 50 contributes zero to the BIC score. The median of a unit Gaussian mixture centred at 10¹⁰ repeats the same bisection step.",
+    "expected": "The variance is 1 + 4 = 5. The single-observation score equals its finite log density. The search should finish when no interior double remains."
+  },
+  {
+    "id": "colorhelper-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "BrightnessTest.blackTargets",
+    "control": "BrightnessTest.nonblackTargets",
+    "evidence": "docs/color-helper.md",
+    "observed": "Brightness 0.5 leaves black unchanged. At factor 255/256, packed 0x40000000 becomes 0x41010100 and AWT throws.",
+    "expected": "A neutral gray should reach the requested brightness and both brighter overloads should preserve alpha."
+  },
+  {
+    "id": "highlightmix-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HighlightMixTest.overlap",
+    "control": "HighlightMixTest.unsaturated",
+    "evidence": "docs/color-helper.md",
+    "observed": "The white midpoint is #aaaaaa. The N label and its uniform disk are both #3050f8. A zero-sized highlight can erase another.",
+    "expected": "White remains white. Identical effective disk colors should result in identical label contrast decisions. A zero radius should contribute nothing."
+  },
+  {
+    "id": "pipeline-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PipeDeliveryTest.completion",
+    "control": "PipeDeliveryTest.nonBlocking",
+    "evidence": "docs/pipe-delivery.md",
+    "observed": "When the producer closes an empty queue during get(), polling continues. A competing consumer or interrupted blocking poll can cause a null batch entry.",
+    "expected": "A completed empty pipeline should return null and the batch methods should include only successful deliveries."
   }
 ]
