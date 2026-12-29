@@ -71,8 +71,8 @@ class ReleaseEvidence(unittest.TestCase):
                             warmupNs=1200000000, result=digest("converted"))
             ),
             stochastic=dict(
-                outcome=dict(seeds=[str(i) for i in range(128)],
-                             radius=37, margin=40, basis="Synthetic count bounds")
+                outcome=dict(seeds=[str(i) for i in range(384)],
+                             radius=64, margin=120, powerBps=9500, basis="Synthetic count bounds")
             ),
             discrepancies={"D": dict(
                 basis="Independent fixture calculation",
@@ -127,8 +127,8 @@ class ReleaseEvidence(unittest.TestCase):
             }
         )
         self.reports["stochastic"]["evidence"] = dict(
-            outcome=dict(seeds=[str(i) for i in range(128)],
-                         left=[1, 0]*64, right=[0, 1]*64)
+            outcome=dict(seeds=[str(i) for i in range(384)],
+                         left=[1, 0]*192, right=[0, 1]*192)
         )
         self.runs = dict(
             binding=dict(binding),
@@ -430,9 +430,9 @@ class ReleaseEvidence(unittest.TestCase):
         for side in ("left", "right"):
             self.build()
             data = self.reports["stochastic"]["evidence"]["outcome"]
-            data[side][:4] = [1]*4
+            data[side][:110] = [1]*110
             self.assertTrue(self.remeasure("stochastic"))
-            data[side][:6] = [1]*6
+            data[side][:112] = [1]*112
             self.assertFalse(self.remeasure("stochastic"))
         for edit in (
             lambda d: d["seeds"].reverse(),
@@ -444,7 +444,42 @@ class ReleaseEvidence(unittest.TestCase):
             edit(self.reports["stochastic"]["evidence"]["outcome"])
             self.assertFalse(self.remeasure("stochastic"))
         self.build()
-        self.scope["stochastic"]["outcome"]["radius"] = 36
+        self.scope["stochastic"]["outcome"]["radius"] = 63
+        self.assertFalse(self.remeasure("stochastic"))
+
+    def test_zero_effect_power(self):
+        # 2 exp(-53^2 / 768) > .05, but 2 exp(-54^2 / 768) < .05.
+        study = self.scope["stochastic"]["outcome"]
+        study["margin"] = 118
+        self.assertTrue(self.remeasure("stochastic"))
+        study["margin"] = 117
+        self.assertFalse(self.remeasure("stochastic"))
+        for power in (0, True, 9500.0, "9500", 9999, 10000, 10001):
+            self.build()
+            self.scope["stochastic"]["outcome"]["powerBps"] = power
+            self.assertFalse(self.remeasure("stochastic"), power)
+
+    def test_previous_schedule_is_inconclusive(self):
+        # The old schedule fits the interval at observed delta zero, but cannot
+        # establish the requested power, even when all observed pairs agree.
+        seeds = [str(i) for i in range(128)]
+        self.scope["stochastic"]["outcome"].update(seeds=seeds, radius=37, margin=40)
+        self.reports["stochastic"]["evidence"]["outcome"].update(
+            seeds=seeds, left=[1]*128, right=[1]*128)
+        self.assertFalse(self.remeasure("stochastic"))
+
+    def test_family_power(self):
+        # With two endpoints the required slack rises to 59 counts.
+        studies = self.scope["stochastic"]
+        observations = self.reports["stochastic"]["evidence"]
+        studies["second"] = deepcopy(studies["outcome"])
+        observations["second"] = deepcopy(observations["outcome"])
+        for study in studies.values():
+            study.update(radius=68, margin=127)
+        self.assertTrue(self.remeasure("stochastic"))
+        studies["second"]["margin"] = 126
+        self.assertFalse(self.remeasure("stochastic"))
+        studies["second"].update(radius=67, margin=127)
         self.assertFalse(self.remeasure("stochastic"))
 
     def test_science_observations(self):

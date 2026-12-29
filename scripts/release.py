@@ -171,16 +171,23 @@ def check_stochastic(plan, evidence):
     """Recompute paired binary differences with a reviewed simultaneous error bound."""
     fields(evidence, keys(plan))
     for name, study in plan.items():
-        fields(study, ["seeds", "radius", "margin", "basis"])
+        fields(study, ["seeds", "radius", "margin", "powerBps", "basis"])
         label(study["basis"])
         seeds = study["seeds"]
         n = len(names(seeds))
-        for key in ("radius", "margin"):
+        for key in ("radius", "margin", "powerBps"):
             positive(study[key])
         # Two tails, a range of two and a 1% family risk for this rehearsal.
         minimum = math.ceil(math.sqrt(2 * n * math.log(200 * len(plan))))
         require(study["radius"] >= minimum, "understated sampling uncertainty")
         require(study["radius"] < study["margin"] <= n, "invalid count bounds")
+        # At zero expected difference, rejection requires |sum| >= margin - radius.
+        # Bound both tails across endpoints, independently of the observed data.
+        power = study["powerBps"]
+        require(power < 10000, "impossible requested power")
+        slack = study["margin"] - study["radius"]
+        required = math.ceil(math.sqrt(2 * n * math.log(20000 * len(plan) / (10000 - power))))
+        require(slack >= required, "insufficient power at zero difference")
         data = evidence[name]
         fields(data, ["seeds", "left", "right"])
         require(data["seeds"] == seeds, "wrong seed schedule")

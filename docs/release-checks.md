@@ -63,9 +63,9 @@ check, all 36 pairs of synthetic roles were rejected both when swapping
 only the output digests and when swapping their reports too. A modified,
 missing, extra or failed report also fails the rehearsal.
 
-The evidence map remains opaque. This checks attribution and consistency.
-Authenticating the supplied reports and validating each domain's actual
-measurements remain production requirements.
+The attribution check alone leaves the evidence map opaque. The
+checks below examine its contents. Authenticating the supplied
+reports remains a production requirement.
 
 ## Recomputing coverage and mutation outcomes
 
@@ -131,21 +131,43 @@ damage within each report.
   family error 0.01. The conservative count radius is at least
   `ceil(sqrt(2 n log(200 k)))`. The absolute difference of success
   counts plus the reviewed radius must be strictly inside the margin.
-  For 128 synthetic pairs and one endpoint, radius 37 and margin 40,
-  a difference of two passes and three fails. These illustrative
-  margins have no scientific standing. A production study needs a
-  reviewed sampling model, margin and power calculation.
+  This interval condition is checked separately from design power.
+
+## Design power at zero difference
+
+The synthetic protocol now asks for a reviewed `powerBps` between 1
+and 9,999, in basis points. A test of equivalence can be inconclusive
+even when the two methods have identical expectations. Let M be the
+margin in counts and R the reviewed radius. At zero mean difference,
+failure requires an absolute sum of at least M − R. For independent
+pairs with each difference in [−1, 1], Hoeffding bounds that probability
+by 2 exp(−(M − R)² / (2n)). For k endpoints and requested power p,
+require M − R ≥ ceil(√(2n log(2k/(1−p)))). This allocates an equal
+share of the failure budget to each endpoint. With different requested
+powers the family lower bound is at least the smallest requested power.
+Dependence between endpoints is allowed. This calculation does not
+verify independence across seeds or assess power at a nonzero effect.
+
+The previous 128-pair rehearsal used R = 37 and M = 40. At zero observed
+difference the interval fits but the slack of three is insufficient
+for a 95% power guarantee by this bound. Keep that case as a negative
+control. With 384 pairs, R = 64 and the same proportional margin
+M = 120, the slack of 56 exceeds the required 54. A count difference
+of 55 passes and 56 fails. At two endpoints the required radius rises
+to 68 and the required slack to 59. Tests check both boundaries and
+invalid power fields. These are synthetic examples. No project-wide
+power threshold or scientific margin is implied.
 
 ## Field-level rehearsal
 
 A second pass on the synthetic fixture traverses the scope, run,
 packet and review objects plus each report's evidence. Rebuild all
 binding digests after each change. Skip four regenerated fields that
-would simply be overwritten. Of 777 individual positions, 454 are in
-report payloads and 323 are in the surrounding objects.
+would simply be overwritten. Of 1,811 individual positions, 1,224 are in
+report payloads and 587 are in the surrounding objects.
 
-All 777 null substitutions and 777 incorrect containers were rejected.
-Of 777 omissions, 774 were rejected. Removing either one of two eligible
+All 1,811 null substitutions and 1,811 incorrect containers were rejected.
+Of 1,811 omissions, 1,808 were rejected. Removing either one of two eligible
 mutation witnesses still leaves the claimed kill. Removing both fails.
 The other accepted omission leaves the call list for T.control empty.
 The test still has its named negative role and recorded outcomes. The
