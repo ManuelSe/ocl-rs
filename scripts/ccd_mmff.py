@@ -27,7 +27,7 @@ def eligible(row, rings=False, unsaturated=False):
             return False
     elif len(bonds) != n - 1:
         return False
-    if any(a[0] not in VALENCE or a[1] or a[2] for a in atoms):
+    if any(a[0] not in VALENCE or a[1] != 0 or a[2] != 0 for a in atoms):
         return False
     if not {1, 6} <= {a[0] for a in atoms}:
         return False
@@ -166,6 +166,9 @@ def controls():
         "bonds": row["bonds"][:3] + [[i // 2, i + 3, 1] for i in range(6)],
     }
     require(eligible(ring, True) and not eligible(ring), "cyclopropane")
+    ring["atoms"][0][2] = None
+    require(not eligible(ring, True), "missing charge")
+    ring["atoms"][0][2] = 0
     ring["bonds"][0][2] = 2
     ring["bonds"][3:] = [[0, 3, 1], [1, 4, 1], [2, 5, 1], [2, 6, 1]]
     ring["atoms"] = ring["atoms"][:-2]
