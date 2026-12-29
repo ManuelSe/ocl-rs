@@ -196,3 +196,10 @@ outcomes. The other three gains had constructor paths. The 34
 remaining unentered symbolic targets were in the interface domain.
 The totals were 456 indirect hits, 1,277 unentered and 148 without a
 counter. Two audits on this coverage capture matched byte for byte.
+
+Two audits of the 3,235-test capture agreed byte for byte. Nine
+previously unentered signatures ran, with no losses. Three were
+path predicates and scoring in BondOrderCalculator$2. Six set or
+wrote CDX atom charge, radical and enhanced stereo group properties.
+Of 1,879 signatures without explicit references, 465 ran indirectly,
+1,266 had no entry and 148 lacked counters.

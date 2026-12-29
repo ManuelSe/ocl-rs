@@ -8588,5 +8588,15 @@
     "evidence": "docs/svd-panel.md",
     "observed": "For columns (0, 0) and (3, 4) the reported singular values are 0 and 4. Reconstruction loses the first row.",
     "expected": "The nonzero singular value is 5 and both rows must be recovered."
+  },
+  {
+    "id": "cdx-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CdxEnhancedStereoTest.orGroups",
+    "control": "CdxEnhancedStereoTest.absoluteAnd",
+    "evidence": "docs/cdx-enhanced-stereo.md",
+    "observed": "The group number is correct, but the OR stereo type is written as 5. Indigo 1.49.0 rejects the molecule.",
+    "expected": "The CDX type for OR is 3. The atom should remain in the same OR group."
   }
 ]

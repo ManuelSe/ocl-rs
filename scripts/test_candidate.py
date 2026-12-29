@@ -629,6 +629,10 @@ class CandidateComparison(unittest.TestCase):
                 "ClassifierRemapTest.oldCapacity",
                 "ClassifierRemapTest.exhaustedCapacity",
             }),
+            ("cdx-002", {
+                "CdxExportTest.atomFields",
+                "CdxExportTest.stereoNodeFields",
+            }),
             ("editorstate-002", {
                 "EditorPendingTest.pendingClear",
                 "EditorPendingTest.pendingFragments",

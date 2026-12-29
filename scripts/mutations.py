@@ -1279,6 +1279,14 @@ def domain_specs():
             "independentColumns",
             "assertArrayEquals(answer, x, EPS);",
         ),
+        (
+            "io/pdb/calc/BondOrderCalculator",
+            "CHINONE_CONVERSION_MINIMUM_SCORE = 0.02;",
+            "CHINONE_CONVERSION_MINIMUM_SCORE = Double.MAX_VALUE;",
+            "PdbBondGeometryTest",
+            "quinonePaths",
+            "assertEquals(oxidized ? 2 : 1, m.getBondOrder(bond));",
+        ),
     ]
 
 

@@ -1,12 +1,29 @@
 # OpenChemLib review queue · 2026-12-30
 
-All [857 characterizations](../validation/deviations/open.json) remain
+All [858 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 30 CDX interoperability
+
+The [CDX OR type](cdx-enhanced-stereo.md) is pending as cdx-016.
+The code point and independent read failure support S2-A. The S1-B
+coordinate scaling change in cdx-001 can be evaluated separately.
+PRs 302 and 341 already cover different atom fields and bond orders.
+No revision to either approved submission was needed.
+
+The combined check against 46b34fc3 covered 444 heads and 477
+overlapping pairs with no conflict. Both orders of ordinary and
+squashed integration gave tree b64b5697. The local snapshot contained
+87 merged, 76 open and 368 pending proposals covering 675 pending
+entries. The 157 existing groups are preserved. The count includes
+additional checks outside the main discrepancy registry. The register
+itself links 185 entries to submitted changes, 672 to drafts and one
+to the existing carbon dioxide PR.
 
 ### December 30 numerical review
 

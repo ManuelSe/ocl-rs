@@ -351,7 +351,7 @@
     },
     "com.actelion.research.chem.io.pdb.calc": {
       "both": 38,
-      "entered": 52,
+      "entered": 55,
       "explicit": 38,
       "public": 59
     },
@@ -483,7 +483,7 @@
     },
     "com.actelion.research.gui.clipboard.external": {
       "both": 12,
-      "entered": 47,
+      "entered": 53,
       "explicit": 12,
       "public": 81
     },
@@ -737,7 +737,7 @@
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
     "both": 8052,
-    "entered": 8508,
+    "entered": 8517,
     "explicit": 8389,
     "public": 10268
   }

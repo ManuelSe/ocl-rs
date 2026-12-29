@@ -4556,11 +4556,11 @@
     },
     "com.actelion.research.gui.clipboard.external.ChemDrawCDX": {
       "BRANCH": [
-        31,
+        35,
         48
       ],
       "LINE": [
-        143,
+        146,
         188
       ],
       "METHOD": [

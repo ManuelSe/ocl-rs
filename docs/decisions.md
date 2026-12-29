@@ -1994,3 +1994,18 @@ Reject a candidate that breaks previously passing raw solves in this
 panel. Include the repeated-column counterexample to the first draft
 and the near-zero independent direction lost by a wider guard. Record
 the unresolved limits of nearly singular solves separately.
+
+## December 30 · Separate CDX type codes from rendering and geometry
+
+Check the serialized OR code against the CDX enumeration, the full
+node properties and an independent reader. Keep that focused proposal
+separate from the pending coordinate scaling review. Type compatibility
+can be decided without deciding which low coordinate bits should change.
+The radical observation belongs to the already submitted atom field
+proposal. Preserve its approved text and revision.
+
+For bond recovery, compare supplied and inferred connectivity separately.
+Keep the regular ortho ring counterexample alongside the development
+records. A change favoring the higher oxidation score also changed a
+distorted diol control. Retain the unresolved order dependence for
+scientific review without changing the scoring rule.

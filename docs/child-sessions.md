@@ -59,3 +59,69 @@ the one-processor similarity pool all exercise existing failure paths.
 A throw before the first probe and a call skipped after a throw can both
 yield no match. A match can also originate in a nested library call.
 These are limits of entry attribution.
+
+## Cold classifier launches
+
+In a shared JVM the first call to ReactionClassifierTest.observed
+populates a static map by launching a child. Seven methods use this
+map. A second test querying a different key can have no execution hits
+for calls that were made to prepare its data. The process is necessary
+because the classifier writes a diagnostic file to its working directory.
+
+Select each of the eight tests in this class in a fresh parent. With
+one and two processors, each of the seven consumers launched a child
+that entered all 15 statically referenced signatures. The eighth test,
+freshFailure, checks its classifier directly and produced no child in
+either run. This accounts for 105 test and signature pairs deferred in
+the shared [panel](method-panel.md). The ordinary run still credits only
+the actual launching test. This experiment does not show that each
+assertion covers all the paths taken to build the map.
+
+To reproduce after the full coverage run, use Python with assertions
+enabled and the generated classpath. Keep the project build directory
+stable during this check. Each process has a separate temporary folder.
+
+```python
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+pilot = Path("validation/java")
+index = json.loads(Path("inventory/test-api.json").read_text())
+names = sorted(n for n in index if n.startswith("ReactionClassifierTest."))
+assert len(names) == 8
+deps = (pilot / "target/cp").read_text().strip().split(os.pathsep)
+cli = Path(".cache/org.jacoco.cli-0.8.13-nodeps.jar").resolve()
+source = pilot / "src/test/java"
+with tempfile.TemporaryDirectory() as tmp:
+    cp = os.pathsep.join([tmp, *deps, str(cli)])
+    subprocess.run(["javac", "-proc:none", "-cp", cp, "-d", tmp,
+                    source / "ChildJvm.java", source / "ReactionClassifierTest.java",
+                    "validation/differential/ForkWindows.java"], check=True)
+    plan, targets, results = [Path(tmp) / s for s in ("plan", "targets", "results")]
+    targets.write_text("\n".join(sorted({k.split("#")[0] for n in names for k in index[n]})))
+    cold = {}
+    for cpus in [1, 2]:
+        for i, name in enumerate(names):
+            plan.write_text(name + "\n")
+            folder = Path(tmp) / f"sessions-{cpus}-{i}"
+            subprocess.run(["java", "-ea", f"-XX:ActiveProcessorCount={cpus}", "-cp", cp,
+                            "ForkWindows", plan, folder, deps[0], targets, results],
+                           check=True, cwd=pilot)
+            rows = json.loads(results.read_text())
+            if name == "ReactionClassifierTest.freshFailure":
+                assert rows == []
+                continue
+            row, = rows
+            assert row["test"] == name and row["owner"] == "ReactionClassifierTest"
+            hits = sorted(set(row["hits"]).intersection(index[name]))
+            if cpus == 1:
+                cold[name] = hits
+            else:
+                assert cold[name] == hits
+    assert len(cold) == 7
+    assert all(set(hits) == set(index[n]) and len(hits) == 15 for n, hits in cold.items())
+    print(sum(map(len, cold.values())), "paired child calls per processor setting")
+```

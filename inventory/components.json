@@ -134,6 +134,7 @@
       "CatalystStereoTest",
       "CatalystTest",
       "CdxBondOrderTest",
+      "CdxEnhancedStereoTest",
       "CdxExportTest",
       "CdxImportTest",
       "CentroidTreeTest",

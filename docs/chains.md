@@ -88,3 +88,6 @@ seeds were selected adaptively and cannot estimate a failure rate.
 Swapping errors while preserving totals, changing one identity and dropping
 a row must each fail the comparison. Only the local directory contains raw
 captures and detailed atom-level diagnostics.
+
+The [third-reader replay](nci-readers.md) adds an Indigo comparison
+with the raw RDKit graph and the available Java atom and bond summaries.

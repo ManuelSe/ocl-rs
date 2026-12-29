@@ -674,6 +674,8 @@ def expected_outcomes(outstanding, revision=None):
             "ClassifierRemapTest.oldCapacity",
             "ClassifierRemapTest.exhaustedCapacity",
         })
+    if "cdx-002" in outstanding:
+        failures.add("CdxExportTest.stereoNodeFields")
     if "editorstate-002" in outstanding:
         failures.update({
             "EditorPendingTest.pendingFragments",

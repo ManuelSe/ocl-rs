@@ -55,7 +55,7 @@ conformer seeds, shape and rigid-pose scores, and headless rendering.
 See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
-Current [measured coverage](../reports/reach.json) spans 8,508 of 10,268
+Current [measured coverage](../reports/reach.json) spans 8,517 of 10,268
 public methods and constructors. Of 8389 explicit targets, 8052 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The

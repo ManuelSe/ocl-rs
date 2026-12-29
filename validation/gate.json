@@ -860,7 +860,8 @@
     "hidden-007",
     "vizhelper-004",
     "editorstate-002",
-    "numerical-001"
+    "numerical-001",
+    "cdx-016"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

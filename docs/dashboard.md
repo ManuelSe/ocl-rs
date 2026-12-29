@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-30
 
-**Rust CLOSED.** 857 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 858 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [NCI readers](nci-readers.md) | 4,999 records in both orders, three toolkits | Eight sanitization differences remain open |
+| [CDX stereo](cdx-enhanced-stereo.md) | 250 molecules and 250 reactions on each build, 130 OR molecules recovered | Binary properties only for reactions, no proprietary reader |
+| [Quinone orders](quinone-orders.md) | 6,080 supplied and 3,040 inferred connectivity runs, 576 synthetic cases | 4QS extra bond, order sensitivity at short ortho positions |
 | [SVD and basis solves](svd-panel.md) | 937,787 matrices compared twice, all 516,289 full-rank results bit-identical | 252,869 raw solves still disagree with the numerical pseudoinverse |
 | [Spiro RXN](spiro-rxn.md) | 2,304 inputs, 11 paths, 25,344 wrong stereo hypotheses rejected | Six development structures, no pseudoasymmetric junctions |
 | [Unmapped signatures](unmapped-audit.md) | Five chemistry routes checked by public operations | Bytecode paths alone do not establish execution |
@@ -482,11 +485,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1123 differences across
-857 focused regressions and 266 related methods. All 796 distinct paired
+time with proposed expectations. The pin produced 1125 differences across
+858 focused regressions and 267 related methods. All 797 distinct paired
 controls passed.
 
-The 3231 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3235 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -541,7 +544,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,508 were entered](../reports/reach.json)
+Of 10,268 public methods and constructors, [8,517 were entered](../reports/reach.json)
 (82.9%), 8389 were explicitly called (81.7%) and 8052 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
@@ -879,7 +882,7 @@ is made from internal execution.
 | Fragmenter3D | 93 / 93 | 48 / 48 |
 | MoleculeShredder | 186 / 186 | 160 / 160 |
 | FileHelper | 11 / 81 | 4 / 44 |
-| ChemDrawCDX | 143 / 188 | 31 / 48 |
+| ChemDrawCDX | 146 / 188 | 35 / 48 |
 | GenericPolygon | 34 / 34 | 16 / 16 |
 | GenericRectangle | 34 / 34 | 22 / 22 |
 | WMF | 320 / 350 | 53 / 64 |

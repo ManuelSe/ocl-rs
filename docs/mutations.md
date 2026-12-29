@@ -437,3 +437,9 @@ Change division by a nonzero singular value to multiplication in
 NumericalRecipes.svbksb. The [independent column controls](svd-panel.md)
 must reject the returned solution while the decomposition itself still
 passes reconstruction and orthogonality checks.
+
+## Quinone assignment
+
+Prevent every quinone conversion by making the minimum score unreachable.
+The [ring test](quinone-orders.md) must detect the lost carbonyl at the
+terminal bond assertion. It tests both matching and incompatible positions.

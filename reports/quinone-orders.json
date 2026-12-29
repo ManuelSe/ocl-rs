@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "inferredConnectivityMismatch": 32,
+    "inferredMatch": 3008,
+    "suppliedMatch": 6080
+  },
+  "input": "1898bd9c8e6a28123a1918274215a017acffbfce3b325fe1e9261c3a7d8208f1",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "output": "6f97b64a58a59fa73bbb1633d4a0e470f94ed2ab8f1448e3841554be8561dcda",
+  "probe": "2e4c6d2d64fd503d97cecfec39ea198e21e140ced797e43bd33c463c20055502"
+}

@@ -195,4 +195,24 @@ class CdxExportTest {
         assertArrayEquals(new int[]{f.get(0).id,f.get(1).id},step.ints(0x0c01));
         assertArrayEquals(new int[]{f.get(2).id},step.ints(0x0c02));
     }
+
+    @Test void stereoNodeFields() throws Exception {
+        var parser = new SmilesParser();
+        var salt = parser.parseMolecule("C[N@+](CC)(CCC)CCCC.F[B@-](Cl)(Br)I");
+        salt.ensureHelperArrays(Molecule.cHelperCIP);
+        salt.validate();
+        assertTrue(salt.isAtomStereoCenter(1));
+        assertTrue(salt.isAtomStereoCenter(12));
+        var ions = atoms(salt);
+        assertEquals(1,ions.get(1).scalar(0x0421,1));
+        assertEquals(-1,ions.get(12).scalar(0x0421,1));
+
+        // A neutral phosphoranyl radical with four different substituents.
+        var radical = parser.parseMolecule("F[P@](Cl)(Br)I");
+        radical.setAtomRadical(1,Molecule.cAtomRadicalStateD);
+        radical.ensureHelperArrays(Molecule.cHelperCIP);
+        radical.validate();
+        assertTrue(radical.isAtomStereoCenter(1));
+        assertEquals(PIN ? 32 : 2,atoms(radical).get(1).scalar(0x0422,1));
+    }
 }

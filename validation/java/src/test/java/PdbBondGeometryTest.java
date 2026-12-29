@@ -163,4 +163,62 @@ class PdbBondGeometryTest {
                 assertEquals(3, m.getImplicitHydrogens(atom[0]) + m.getImplicitHydrogens(atom[2]));
               }
   }
+
+  // The remaining ring carbons must have a perfect matching once both
+  // carbonyls have been assigned. Meta substitution cannot satisfy this.
+  @Test
+  void quinonePaths() throws Exception {
+    checkRing(1.42);
+    checkRing(1.39);
+  }
+
+  private static void checkRing(double radiusCC) throws Exception {
+    for (int site : new int[] {1, 2, 3})
+      for (boolean shortBond : new boolean[] {true, false})
+        for (int start = 0; start < 6; start++)
+          for (int step : new int[] {1, -1})
+            for (boolean infer : new boolean[] {true, false})
+              for (boolean tilt : new boolean[] {true, false}) {
+                var m = new Molecule3D();
+                int[] atoms = new int[8];
+                for (int i = 0; i < 8; i++) {
+                  int role = i < 6 ? Math.floorMod(start + i * step, 6) : i;
+                  int atom = atoms[role] = m.addAtom(role < 6 ? 6 : 8);
+                  double t = (role < 6 ? role : (role - 6) * site) * Math.PI / 3;
+                  double radius = radiusCC + (role < 6 ? 0 : shortBond ? 1.20 : 1.37);
+                  double x = radius * Math.cos(t), y = radius * Math.sin(t);
+                  if (tilt) m.getAtomCoordinates(atom).set(5 + y, 2, -3 + x);
+                  else m.getAtomCoordinates(atom).set(x, y, 0);
+                }
+                if (!infer) {
+                  for (int i = 0; i < 6; i++) m.addBond(atoms[i], atoms[(i + 1) % 6], 1);
+                  m.addBond(atoms[0], atoms[6], 1);
+                  m.addBond(atoms[site], atoms[7], 1);
+                }
+                new BondOrderCalculator(m).calculateBondOrders();
+                m.ensureHelperArrays(Molecule.cHelperRings);
+                assertEquals(8, m.getBonds());
+                boolean oxidized = shortBond && site != 2;
+                // Characterize the unresolved order effect separately. On the
+                // shorter regular ortho ring the initial matching determines
+                // whether the two short C-O bonds become carbonyls.
+                if (shortBond && site == 1 && radiusCC == 1.39)
+                  oxidized = (start % 2 == 0) == (step == 1);
+                for (int i = 0; i < 2; i++) {
+                  int bond = m.getBond(atoms[i * site], atoms[6 + i]);
+                  assertEquals(oxidized ? 2 : 1, m.getBondOrder(bond));
+                  assertEquals(oxidized ? 0 : 1, m.getImplicitHydrogens(atoms[6 + i]));
+                }
+                for (int i = 0; i < 6; i++) {
+                  int bond = m.getBond(atoms[i], atoms[(i + 1) % 6]);
+                  assertEquals(!oxidized, m.isAromaticBond(bond));
+                  if (oxidized) {
+                    boolean paired = i == 4 || i == (site == 1 ? 2 : 1);
+                    assertEquals(paired ? 2 : 1, m.getBondOrder(bond));
+                  }
+                  assertEquals(i == 0 || i == site ? 0 : 1, m.getImplicitHydrogens(atoms[i]));
+                }
+                for (int atom : atoms) assertEquals(0, m.getAtomCharge(atom));
+              }
+  }
 }

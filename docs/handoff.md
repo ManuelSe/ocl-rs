@@ -1,10 +1,37 @@
 # Java Reference Validation 1.0 · 2026-12-30
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [857 pinned findings](upstream-review.md),
+the domain matrix. Review the [858 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 30 enhanced stereo and quinone recovery
+
+On the [CDX panel](cdx-enhanced-stereo.md) Indigo rejected all 130
+OR molecules on the parent and read all 250 molecules on the isolated
+correction. The 250 reaction checks covered property values. The
+combined comparison agreed. No proprietary ChemDraw run was performed.
+The previously submitted radical correction also covers the new chiral
+radical case. The OR correction is pending review.
+
+The [quinone comparison](quinone-orders.md) recovered both carbonyls
+in all 6,080 trials with supplied bonds. With inferred bonds 4QS gained
+an oxygen pair in all 32 orders. The synthetic ortho example changes
+formula with atom order. The proposed scoring alternative also favored
+oxidation for a distorted diol, so no change is recommended pending
+review of the chemical rule. The [NCI reader comparison](nci-readers.md)
+agreed on the checked graph features of all 4,999 records in each order.
+Keep the eight sanitization differences open.
+
+All 3,235 tests passed and 3,234 portable outcomes matched the combined
+proposals. The initial quinone mutant selector also matched commented
+source. Targeting the unique minimum score declaration resolved the
+ambiguity. The full rerun detected all 153 mutations. Repeated
+[unmapped audits](unmapped-audit.md) agreed on nine new indirect entries.
+
+The [hosted replay of d594c26](https://github.com/ManuelSe/ocl-rs/actions/runs/52633655403)
+matched local reach, mutation and scope reports for all 3,229 tests.
 
 ## December 30 singular values and spiro rings
 
@@ -816,11 +843,11 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,231 passed, zero skipped |
-| Proposed corrections on the pin | 1,123 expected differences across 857 findings, 796 distinct paired controls passed |
-| Combined local proposals | 3,230 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 152 detected at their required assertions |
-| Public methods and constructors | 8,508 of 10,268 entered, 8,052 both explicitly called and entered |
+| JUnit on the unchanged pin | 3,235 passed, zero skipped |
+| Proposed corrections on the pin | 1,125 expected differences across 858 findings, 797 distinct paired controls passed |
+| Combined local proposals | 3,234 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 153 detected at their required assertions |
+| Public methods and constructors | 8,517 of 10,268 entered, 8,052 both explicitly called and entered |
 | Dependency groups | 573 of 748 entered, 321 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
@@ -1542,7 +1569,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3231 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3235 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1561,7 +1588,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 857 discrepancies remain pending disposition on the unchanged pin.
+  All 858 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1647,9 +1674,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8389 explicit public targets, 8,508 measured method or constructor entries,
+- 8389 explicit public targets, 8,517 measured method or constructor entries,
   596 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 869 inputs and the resource digest. Verify rejects 17 damaged
+  binds 874 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
