@@ -500,9 +500,9 @@
       "public": 132
     },
     "com.actelion.research.gui.editor": {
-      "both": 51,
-      "entered": 52,
-      "explicit": 51,
+      "both": 57,
+      "entered": 58,
+      "explicit": 57,
       "public": 157
     },
     "com.actelion.research.gui.fx": {
@@ -644,9 +644,9 @@
       "public": 61
     },
     "smile.clustering": {
-      "both": 21,
-      "entered": 27,
-      "explicit": 23,
+      "both": 30,
+      "entered": 37,
+      "explicit": 32,
       "public": 44
     },
     "smile.clustering.linkage": {
@@ -662,9 +662,9 @@
       "public": 123
     },
     "smile.math": {
-      "both": 252,
-      "entered": 270,
-      "explicit": 253,
+      "both": 271,
+      "entered": 286,
+      "explicit": 273,
       "public": 316
     },
     "smile.math.distance": {
@@ -692,15 +692,15 @@
       "public": 28
     },
     "smile.math.rbf": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 4,
+      "entered": 4,
+      "explicit": 4,
       "public": 4
     },
     "smile.math.special": {
-      "both": 0,
-      "entered": 2,
-      "explicit": 0,
+      "both": 5,
+      "entered": 5,
+      "explicit": 5,
       "public": 5
     },
     "smile.regression": {
@@ -722,9 +722,9 @@
       "public": 49
     },
     "smile.util": {
-      "both": 0,
-      "entered": 4,
-      "explicit": 0,
+      "both": 7,
+      "entered": 10,
+      "explicit": 7,
       "public": 11
     },
     "smile.validation": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7610,
-    "entered": 8176,
-    "explicit": 7883,
+    "both": 7660,
+    "entered": 8221,
+    "explicit": 7934,
     "public": 10268
   }
 }

@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-234 additional methods exercise consequences of the same findings.
+238 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -237,6 +237,10 @@ basis. None of these sites authorizes a scientific exception.
 | CompoundBatchTest.updateRanges | An append to a nonempty collection reports an end index before the start. |
 | EditorStereoTest.hydrogenOrder | Hydrogen reordering can exchange mapped positions between the center and a separate component. |
 | EditorStereoTest.queryHydrogenPolicy | Independent query hydrogen settings can leave the merged graph with positions that disagree with the retained fragment. |
+| BondRingRangeTest.indexedBoundary | The indexed matcher also includes a twelve-membered ring in the eight through eleven range. |
+| QueryEditorTest.disabledRingSize | A disabled size choice still excludes acyclic matches. |
+| QueryEditorTest.halogens | Writing X before nitrogen drops the nitrogen from an allowed or excluded atom list. |
+| QueryEditorTest.highestOxidation | Opening the highest supported oxidation state throws in the atom query editor. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -303,8 +307,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3041 JUnit methods, the following release check
-requires 956 specific failures among 3040 portable methods. Four are
+For the test revision with 3060 JUnit methods, the following release check
+requires 964 specific failures among 3059 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -425,6 +429,8 @@ For clipboard-002, 3 additional checks are required.
 For clipboard-001, 1 additional check is required.
 For dnd-001, 3 additional checks are required.
 For compoundcollection-001, 2 additional checks are required.
+For substructure-004, 1 additional check is required.
+For queryeditor-001, 3 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -800,7 +806,9 @@ rejects the comparison.
     --outstanding smilekernel-001 --outstanding smilekmeans-001 \
     --outstanding parserutils-001 --outstanding parserutils-002 \
     --outstanding compoundcollection-001 --outstanding quicksort-001 \
-    --outstanding smileheap-001 --outstanding srsearch-004 \
+    --outstanding smileheap-001 --outstanding smilebasis-001 \
+    --outstanding smilecomplex-001 --outstanding queryeditor-001 \
+    --outstanding substructure-004 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

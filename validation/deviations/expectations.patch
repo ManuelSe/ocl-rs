@@ -5025,3 +5025,47 @@
 
    @Test
    void sift() {
+--- a/BasisWidthTest.java
++++ b/BasisWidthTest.java
+@@ -10,7 +10,7 @@
+ import smile.util.SmileUtils;
+
+ class BasisWidthTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final Metric<Integer> DISCRETE = (x, y) -> x.equals(y) ? 0. : 2.;
+   private static final double AT_WIDTH = Math.exp(-.5);
+   private static final double TOL = 2e-15;
+--- a/ComplexPlaneTest.java
++++ b/ComplexPlaneTest.java
+@@ -7,7 +7,7 @@
+ import smile.math.matrix.JMatrix;
+
+ class ComplexPlaneTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double TOL = 5e-14;
+
+   private static void value(double a, double b, Complex z) {
+--- a/QueryEditorTest.java
++++ b/QueryEditorTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class QueryEditorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final class Host implements InvocationHandler {
+     final List<SwingComboBox> boxes = new ArrayList<>();
+--- a/BondRingRangeTest.java
++++ b/BondRingRangeTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class BondRingRangeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule pair(int code) {
+     StereoMolecule q = new StereoMolecule();

@@ -446,11 +446,11 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        530,
+        536,
         820
       ],
       "LINE": [
-        765,
+        777,
         1231
       ],
       "METHOD": [
@@ -516,7 +516,7 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1150,
+        1151,
         1417
       ],
       "LINE": [
@@ -684,11 +684,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        621,
+        640,
         822
       ],
       "LINE": [
-        794,
+        809,
         899
       ],
       "METHOD": [

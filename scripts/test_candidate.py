@@ -553,6 +553,16 @@ class CandidateComparison(unittest.TestCase):
                 "CompoundBatchTest.pasteOrder",
                 "CompoundBatchTest.updateRanges",
             }),
+            ("substructure-004", {
+                "BondRingRangeTest.middleRange",
+                "BondRingRangeTest.indexedBoundary",
+            }),
+            ("queryeditor-001", {
+                "QueryEditorTest.electronegativeRanges",
+                "QueryEditorTest.disabledRingSize",
+                "QueryEditorTest.halogens",
+                "QueryEditorTest.highestOxidation",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

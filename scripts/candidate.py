@@ -598,6 +598,16 @@ def expected_outcomes(outstanding, revision=None):
             "CompoundBatchTest.pasteOrder",
             "CompoundBatchTest.updateRanges",
         })
+    if "substructure-004" in outstanding:
+        failures.update({
+            "BondRingRangeTest.indexedBoundary",
+        })
+    if "queryeditor-001" in outstanding:
+        failures.update({
+            "QueryEditorTest.disabledRingSize",
+            "QueryEditorTest.halogens",
+            "QueryEditorTest.highestOxidation",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

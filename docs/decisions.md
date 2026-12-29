@@ -1689,3 +1689,15 @@ Keep reviewed diffs byte-exact. Git may use longer abbreviated object
 names as the repository grows. Reproduce both context lengths from
 the same commit with the recorded abbreviation length and preserve
 line endings. Reject any other discrepancy.
+
+## 2026-12-29 · Reconstructing poses and dense histograms
+
+Test restoration to the original frame separately from signed volume
+and atom identity. A correct encoded graph can still be rotated on
+decoding. Distinguish a proposal's direct effect from a second correction
+required for restoration. Keep the wire-format decision separate from
+the rotation correction.
+
+Test each reader against each writer, including old dense byte streams.
+Report silent changes separately from rejected records. Never infer
+compatibility from a shared version label.

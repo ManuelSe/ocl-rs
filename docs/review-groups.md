@@ -643,3 +643,18 @@ The review app reproduced both displayed diffs on all 391 pending
 drafts. Of these, 382 used eight-character object names. All 29
 altered samples were rejected. No stored review text was rewritten
 for the object name change.
+
+## December 29 query and numerical review
+
+The editor hold was lifted after the replacement passed both isolated
+and combined checks. The molfile-003 hold remains. The query editor
+draft groups atom lists, neighbour counts, oxidation selection and
+disabled ring settings. The ring-size matcher can also be used without
+the editor. It has separate direct and indexed controls.
+
+All 76 upstream PR heads and base 46b34fc3 were rechecked. The 471
+heads integrated with 558 overlapping pairs checked in four directions
+and no conflicts. Tree `e409acd1dc63ae90edc98165fdaadccdb1e4a77a`
+passed all 3,059 portable checks. The app displayed all 643 pending
+ratings at both widths. The two shape drafts cross-reference the pose
+dependency. Dense records have a separate compatibility warning.

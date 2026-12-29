@@ -823,7 +823,11 @@
     "parserutils-002",
     "compoundcollection-001",
     "quicksort-001",
-    "smileheap-001"
+    "smileheap-001",
+    "smilebasis-001",
+    "smilecomplex-001",
+    "queryeditor-001",
+    "substructure-004"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

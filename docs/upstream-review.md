@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [820 characterizations](../validation/deviations/open.json) remain
+All [824 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 391 awaiting review. Of the latter, 172 grouped
-drafts and 219 singles cover 639 findings. Every pending severity and
+87 merged, 76 open, 395 awaiting review. Of the latter, 172 grouped
+drafts and 223 singles cover 643 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -926,6 +926,10 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | compoundcollection-001 | A two-row append reports 2..1. Pasting methanol then ethanol puts ethanol first. Both IDCode and coordinates occupy the Structure column, and a bare IDCode throws. Report 2..3, retain paste order and keep coordinates in the declared child column when present. | [Controls](compound-collection.md) · local review |
 | quicksort-001 | For bounds 750000001 to 1499999999 the compiled pivot calculation in all eleven sorting loops returns −1022483648. The midpoint 1125000000 lies within those bounds. | [Controls](paired-order.md) · local review |
 | smileheap-001 | For a heap of size three, the stream 1, 2, 3, 0 leaves 0, 1, 3. The third-smallest value reported before adding zero is 2. The first rank after adding only 1 is an unused zero. Keep 0, 1, 2. The third entry of the initial triple is 3. A single value has rank zero. A seven-cluster cut must leave seven distinct groups. | [Controls](paired-order.md) · local review |
+| smilebasis-001 | Four observations and two centers give Invalid maxNeighbor: 0. With two object references repeated and both already chosen, the random replacement loop never finds a candidate. Identical observations in a cluster of five give NaN at zero radius. Valid sample counts should permit fitting. Zero loss is optimal. A Gaussian basis with positive width should have unit response at its center. | [Controls](complex-and-gaussian.md) · local review |
+| smilecomplex-001 | A lookup by the conjugate of 2 + 0i returns null. A value containing NaN compares unequal to itself. Equal keys must have the same hash and each object must equal itself. | [Controls](complex-and-gaussian.md) · local review |
+| queryeditor-001 | X,N drops N. The range 1–2 on FCF still matches FC(F)F. Oxidation +8 throws. A disabled six-membered size blocks an acyclic match. Preserve list entries and inclusive limits, open all supported oxidation states and apply only active ring-size choices. | [Controls](query-editor.md) · local review |
+| substructure-004 | An 8–11 ring query finds all twelve bonds in a 12-membered carbon ring. Exclude all twelve bonds from the 8–11 range while keeping them in the 12 or more range. | [Controls](query-editor.md) · local review |
 
 ## Documentation only
 
