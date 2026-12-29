@@ -836,7 +836,12 @@
     "substructure-005",
     "goodturing-001",
     "smileminimum-001",
-    "smileweights-001"
+    "smileweights-001",
+    "modelerror-001",
+    "smilelanczos-001",
+    "wmf-007",
+    "errorreport-001",
+    "uniquelist-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

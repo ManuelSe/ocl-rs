@@ -576,6 +576,11 @@ class CandidateComparison(unittest.TestCase):
                 "ChemicalSpaceTest.roleContributions",
                 "SplitLibraryTest.oxygenInsertion",
             }),
+            ("wmf-007", {
+                "WMFCommandsTest.copiedLabels",
+                "WMFCommandsTest.copiedClip",
+                "WMFCommandsTest.nestedCopies",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 833 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 838 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Relative stereo](canonizer-api.md) | 21,328 directed comparisons | 448 failures remain after the isolated change |
+| [Matrix checks](prediction-scales.md) | Prediction errors, scale and seeded partial spectra | Higher ranks and general convergence |
+| [List edits](unique-views.md) | Sorted and original order, resets and reporting | Removal semantics |
+| [WMF copies](wmf-copies.md) | Label placement, clip bounds and color state | Native playback |
 | [Nested exchanges](branched-stereo.md) | 2,048 SMILES, 256 identities, 16 meso | Relative stereo and cyclic arms |
 | [Reaction review](review-reactions.md) | Classification, reuse and [library output](split-library.md) | External registry policy |
 | [Drawing](swing-drawing.md) | Headless operations, transforms and stroke state | Zero-width dotted strokes and native devices |
@@ -409,11 +413,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1075 differences across
-833 focused regressions and 242 related methods. All 772 distinct paired
+time with proposed expectations. The pin produced 1082 differences across
+838 focused regressions and 244 related methods. All 777 distinct paired
 controls passed.
 
-The 3104 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3133 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -435,15 +439,15 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 559 groups with at least one measured entry. In 305 groups every public
+The [component analysis](scope.md#dependency-group-review) found 561 groups with at least one measured entry. In 312 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-54 groups.
+57 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
 Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
-DescriptorInfo, DockingFailedException, DoubleVec, ExitVector,
+DescriptorInfo, DockingFailedException, DoubleVec, ExitVector, IDCodeCoord,
 IndexCoordinates, IntArrayComparator, IntHeapSelect, IntQueue, IntQueue,
 IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
 MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
@@ -451,24 +455,24 @@ ParameterizedStringList, ParserUtils, PeriodicTable, PointDouble,
 PruningBarEvent, QuickSelect, QuickSort, ReactionSearchSpecification,
 ResultFracDimCalcHeaderTags, ResultObjective, SimilarityCalculatorInfo,
 SimpleCombinatorialHit, SimpleSynthon, SortUtils, SortedList, SortedPair,
-SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
-svm_parameter and svm_problem.
+SortedStringList, StructureInfo, UniqueList, UniqueStringList, VDWRadii,
+WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8110 of 13,582 public
-declarations, leaving 5,472 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8260 of 13,582 public
+declarations, leaving 5,322 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 578
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 583
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,302 were entered](../reports/reach.json)
-(80.9%), 8110 were explicitly called (79.0%) and 7791 were both entered and explicitly called. 319 targets without a measured entry
+Of 10,268 public methods and constructors, [8,378 were entered](../reports/reach.json)
+(81.6%), 8260 were explicitly called (80.4%) and 7927 were both entered and explicitly called. 333 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -477,7 +481,7 @@ is made from internal execution.
 | ArrayUtilsCalc | 641 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
-| Matrix | 1571 / 1661 | 840 / 900 |
+| Matrix | 1610 / 1661 | 857 / 900 |
 | MatrixFunctions | 557 / 564 | 282 / 288 |
 | SingularValueDecomposition | 266 / 279 | 189 / 235 |
 | VectorSimilarity | 44 / 45 | 8 / 8 |
@@ -808,9 +812,9 @@ is made from internal execution.
 | ChemDrawCDX | 143 / 188 | 31 / 48 |
 | GenericPolygon | 34 / 34 | 16 / 16 |
 | GenericRectangle | 34 / 34 | 22 / 22 |
-| WMF | 318 / 350 | 51 / 64 |
-| WMFGraphics | 363 / 415 | 83 / 102 |
-| WMFGraphics2D | 344 / 396 | 85 / 136 |
+| WMF | 320 / 350 | 53 / 64 |
+| WMFGraphics | 405 / 415 | 98 / 102 |
+| WMFGraphics2D | 352 / 396 | 85 / 136 |
 | com.actelion.research.util.Angle | 52 / 52 | 26 / 28 |
 | ArrayUtils | 215 / 217 | 136 / 142 |
 | BinaryDecoder | 40 / 44 | 14 / 14 |

@@ -728,3 +728,20 @@ carrying the same edit. All 476 heads on 46b34fc3 produced the same
 5cfda861 tree in all four runs, with no redundant proposals found.
 The checker only writes temporary Git objects and cannot make claims
 about arbitrary future revisions or every possible order.
+
+## December 29 Sketch, arrays and regression training
+
+The Sketch round trips, integer membership checks, Smile array shapes,
+and regression training and reporting changes are now four drafts.
+These cover eleven original examples across eight previous proposals.
+The examples were run against the parent and the individual and
+grouped changes. Both fixes for the mismatched row example produced
+the same exception type and row lengths. All 22 grouped test and
+control selections passed.
+
+The 481 proposals with 587 overlapping pairs became 477 with 568
+pairs, including the same 76 open revisions. All four integration
+orders at 46b34fc3 gave `6a9ca18d9c5e38977687b0fab64ff74a231f85ed`.
+The two app widths retained 657 severity and confidence records.
+Both diff views passed for all 401 drafts. All 29 altered inputs were
+rejected. The browser and server blocked molfile-003 against #280.

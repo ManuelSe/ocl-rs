@@ -1727,3 +1727,16 @@ For nested ligand permutations, predict classes by reducing the ordered
 branches from the leaves inward. Check global mirror identity separately
 from mapped parity. Canonical encodings from two toolkits need only
 induce the same partition.
+
+## 2026-12-29 · Relative stereochemistry and review scope
+
+Count each direction of a relative group inversion in the measurement,
+and keep all such measurements attached to one open question. Check
+the stereocenter flags at both ends and compare fresh and warmed
+canonicalization before interpreting a mismatch.
+
+Pool related changes when the examples, controls and source tree
+survive regrouping. Keep regression tree split selection separate from
+trainer defaults and forest reporting. Correcting the split criterion
+can alter a trained model, so prediction stability checks for the
+other changes have a narrower scope.

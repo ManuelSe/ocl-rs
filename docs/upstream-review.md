@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [833 characterizations](../validation/deviations/open.json) remain
+All [838 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 400 awaiting review. Of the latter, 176 grouped
-drafts and 224 singles cover 652 findings. Every pending severity and
+87 merged, 76 open, 401 awaiting review. Of the latter, 178 grouped
+drafts and 223 singles cover 657 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -939,6 +939,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | goodturing-001 | 600 million singletons in 2.4 billion observations give an unseen probability near −0.31663. A terminal frequency of Integer.MAX_VALUE can give NaN class estimates. Singletons account for one quarter of this sample. Observed and unobserved probability mass must sum to one. | [Controls](sampling-and-mass.md) · local review |
 | smileminimum-001 | Both minimizers throw a line-search exception when started at x = 1 for 2 + (x − 1)². A zero tolerance also loses an exact solution reached in one step. The minimum value is 2 and x should remain at 1. No descent step is required at an exact solution. | [Controls](sampling-and-mass.md) · local review |
 | smileweights-001 | With seed 23 and weights [0, 0.125], index zero is returned in 13 of 32 draws. Multiplying both weights of [0.25, 0.75] by four changes the sampled indices. Only the positive entry may be selected. A common scale factor must preserve the distribution. | [Controls](sampling-and-mass.md) · local review |
+| modelerror-001 | Four errors of 4,294,967,296 yield a minimum of 2,147,483,647. Equal absolute errors have the same minimum, mean, median and maximum. | [Controls](prediction-scales.md) · local review |
+| smilelanczos-001 | The scalar matrix [4] triggers a starting-vector exception with seed 1. With seed 2 the eigenvalue is 4. A nonzero normalized starting vector in one dimension is already an eigenvector. The eigenvalue must be 4 for both seeds. | [Controls](prediction-scales.md) · local review |
+| wmf-007 | A black CO at (11, 21) is red at (21, 41) while the child is live or at (41, 61) once disposed. The original CO remains black at (11, 21) in either order. Only the child oxygen is red at (41, 61). | [Controls](wmf-copies.md) · local review |
+| errorreport-001 | The full report contains the message. The short report throws ArrayIndexOutOfBoundsException. The message should remain available even when the first frame is absent. | [Controls](unique-views.md) · local review |
+| uniquelist-001 | Only the sorted array includes a value added with addIfNew. A duplicate positional insert increases the original array length. Removals and resets can leave stale values. Both views should contain each key once. Clearing either list should remove all of its entries. | [Controls](unique-views.md) · local review |
 
 ## Documentation only
 

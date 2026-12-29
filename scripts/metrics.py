@@ -1395,8 +1395,13 @@ def check_tests(cases):
             "goodturing-001",
             "smileminimum-001",
             "smileweights-001",
+            "modelerror-001",
+            "smilelanczos-001",
+            "wmf-007",
+            "errorreport-001",
+            "uniquelist-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 833,
+        and len(deviations) == len(gate["unresolved"]) == 838,
         "review discrepancy registry",
     )
     for d in deviations:

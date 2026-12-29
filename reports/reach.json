@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 437,
-      "entered": 463,
-      "explicit": 437,
+      "both": 451,
+      "entered": 473,
+      "explicit": 451,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -50,9 +50,9 @@
       "public": 58
     },
     "com.actelion.research.calc.regression": {
-      "both": 28,
-      "entered": 40,
-      "explicit": 32,
+      "both": 38,
+      "entered": 47,
+      "explicit": 42,
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
@@ -68,9 +68,9 @@
       "public": 14
     },
     "com.actelion.research.calc.regression.linear.pls": {
-      "both": 48,
+      "both": 50,
       "entered": 52,
-      "explicit": 54,
+      "explicit": 56,
       "public": 60
     },
     "com.actelion.research.calc.regression.linear.pls.boxcox": {
@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 1095,
-      "entered": 1138,
-      "explicit": 1120,
+      "both": 1103,
+      "entered": 1143,
+      "explicit": 1128,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -536,9 +536,9 @@
       "public": 55
     },
     "com.actelion.research.gui.wmf": {
-      "both": 114,
-      "entered": 166,
-      "explicit": 136,
+      "both": 176,
+      "entered": 177,
+      "explicit": 212,
       "public": 213
     },
     "com.actelion.research.io": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 508,
-      "entered": 547,
-      "explicit": 511,
+      "both": 528,
+      "entered": 569,
+      "explicit": 531,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -584,9 +584,9 @@
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
-      "both": 319,
-      "entered": 332,
-      "explicit": 324,
+      "both": 333,
+      "entered": 342,
+      "explicit": 338,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
@@ -680,9 +680,9 @@
       "public": 4
     },
     "smile.math.matrix": {
-      "both": 160,
-      "entered": 164,
-      "explicit": 194,
+      "both": 166,
+      "entered": 175,
+      "explicit": 200,
       "public": 220
     },
     "smile.math.random": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7791,
-    "entered": 8302,
-    "explicit": 8110,
+    "both": 7927,
+    "entered": 8378,
+    "explicit": 8260,
     "public": 10268
   }
 }

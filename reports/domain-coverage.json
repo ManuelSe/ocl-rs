@@ -44,11 +44,11 @@
     },
     "com.actelion.research.calc.Matrix": {
       "BRANCH": [
-        840,
+        857,
         900
       ],
       "LINE": [
-        1571,
+        1610,
         1661
       ],
       "METHOD": [
@@ -4598,11 +4598,11 @@
     },
     "com.actelion.research.gui.wmf.WMF": {
       "BRANCH": [
-        51,
+        53,
         64
       ],
       "LINE": [
-        318,
+        320,
         350
       ],
       "METHOD": [
@@ -4612,15 +4612,15 @@
     },
     "com.actelion.research.gui.wmf.WMFGraphics": {
       "BRANCH": [
-        83,
+        98,
         102
       ],
       "LINE": [
-        363,
+        405,
         415
       ],
       "METHOD": [
-        57,
+        64,
         64
       ]
     },
@@ -4630,11 +4630,11 @@
         136
       ],
       "LINE": [
-        344,
+        352,
         396
       ],
       "METHOD": [
-        80,
+        84,
         84
       ]
     },

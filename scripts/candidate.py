@@ -621,6 +621,11 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "SplitLibraryTest.oxygenInsertion",
         })
+    if "wmf-007" in outstanding:
+        failures.update({
+            "WMFCommandsTest.copiedClip",
+            "WMFCommandsTest.nestedCopies",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

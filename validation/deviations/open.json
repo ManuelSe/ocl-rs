@@ -8348,5 +8348,55 @@
     "evidence": "docs/sampling-and-mass.md",
     "observed": "With seed 23 and weights [0, 0.125], index zero is returned in 13 of 32 draws. Multiplying both weights of [0.25, 0.75] by four changes the sampled indices.",
     "expected": "Only the positive entry may be selected. A common scale factor must preserve the distribution."
+  },
+  {
+    "id": "modelerror-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PredictionErrorTest.largeResiduals",
+    "control": "PredictionErrorTest.residuals",
+    "evidence": "docs/prediction-scales.md",
+    "observed": "Four errors of 4,294,967,296 yield a minimum of 2,147,483,647.",
+    "expected": "Equal absolute errors have the same minimum, mean, median and maximum."
+  },
+  {
+    "id": "smilelanczos-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PartialSpectrumTest.exactResidual",
+    "control": "PartialSpectrumTest.symmetric",
+    "evidence": "docs/prediction-scales.md",
+    "observed": "The scalar matrix [4] triggers a starting-vector exception with seed 1. With seed 2 the eigenvalue is 4.",
+    "expected": "A nonzero normalized starting vector in one dimension is already an eigenvector. The eigenvalue must be 4 for both seeds."
+  },
+  {
+    "id": "wmf-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "WMFCommandsTest.copiedLabels",
+    "control": "WMFCommandsTest.patternedWedge",
+    "evidence": "docs/wmf-copies.md",
+    "observed": "A black CO at (11, 21) is red at (21, 41) while the child is live or at (41, 61) once disposed.",
+    "expected": "The original CO remains black at (11, 21) in either order. Only the child oxygen is red at (41, 61)."
+  },
+  {
+    "id": "errorreport-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "UniqueViewsTest.noFrames",
+    "control": "UniqueViewsTest.reports",
+    "evidence": "docs/unique-views.md",
+    "observed": "The full report contains the message. The short report throws ArrayIndexOutOfBoundsException.",
+    "expected": "The message should remain available even when the first frame is absent."
+  },
+  {
+    "id": "uniquelist-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "UniqueViewsTest.editViews",
+    "control": "UniqueViewsTest.chemicalKeys",
+    "evidence": "docs/unique-views.md",
+    "observed": "Only the sorted array includes a value added with addIfNew. A duplicate positional insert increases the original array length. Removals and resets can leave stale values.",
+    "expected": "Both views should contain each key once. Clearing either list should remove all of its entries."
   }
 ]

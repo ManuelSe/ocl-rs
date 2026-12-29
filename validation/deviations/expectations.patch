@@ -5179,3 +5179,47 @@
    @TempDir Path dir;
 
    static StereoMolecule mol(String s) {
+--- a/PredictionErrorTest.java
++++ b/PredictionErrorTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PredictionErrorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 2e-14;
+
+   private static Matrix observed() {
+--- a/PartialSpectrumTest.java
++++ b/PartialSpectrumTest.java
+@@ -5,7 +5,7 @@
+ import smile.math.matrix.*;
+
+ class PartialSpectrumTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-10;
+
+   // Seed the thread-local generator without changing the runner's random stream.
+--- a/WMFCommandsTest.java
++++ b/WMFCommandsTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class WMFCommandsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private record Op(int code, int[] p) {
+     void check(int... expected) {
+--- a/UniqueViewsTest.java
++++ b/UniqueViewsTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class UniqueViewsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void fieldDiscovery() {
