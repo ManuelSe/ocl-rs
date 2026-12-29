@@ -1740,3 +1740,16 @@ survive regrouping. Keep regression tree split selection separate from
 trainer defaults and forest reporting. Correcting the split criterion
 can alter a trained model, so prediction stability checks for the
 other changes have a narrower scope.
+
+## 2026-12-29 · Interoperability and measured identity
+
+Exercise old writers against corrected readers and the reverse when
+reviewing persistence fixes. Separate readability, retained information
+and safe subsequent edits. Document any need to regenerate records or
+coordinate versions in the review app. Scores from deliberately dense
+synthetic histograms do not measure production prevalence.
+
+Measure stereo identity by checking the partition within every timed
+panel, including contrasts for geometry and isotope. This leaves
+exact encoding compatibility to the reference observations. Protocol v3
+has its own report binding. Replay older reports at the matching commit.

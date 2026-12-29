@@ -581,6 +581,11 @@ class CandidateComparison(unittest.TestCase):
                 "WMFCommandsTest.copiedClip",
                 "WMFCommandsTest.nestedCopies",
             }),
+            ("verticalflow-001", {
+                "VerticalPanelTest.browseStrip",
+                "VerticalPanelTest.alignment",
+                "VerticalPanelTest.resize",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

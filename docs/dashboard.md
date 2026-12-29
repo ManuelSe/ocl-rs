@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 838 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 840 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Descriptor transfer](descriptor-transfer.md) | Eight shapes and 25 histogram cases | Legacy records, dense writer compatibility |
+| [Reaction streams](review-reaction-streams.md) | Five edit and fragmentation checks across stream versions | Missing and overwritten IDs |
+| [Nitro and nested stereo](review-nitro-mirrors.md) | 384 inferred charges with 832 controls, 1,856 stereo drawings | External prevalence |
+| [Storage and filters](numerical-storage.md) | Weighted sums, edges and integral controls | Signed integer rounding policy |
+| [Headless layout](layout-measurement.md) | Query panels, progress and 288 layout combinations | Native rendering |
 | [Relative stereo](canonizer-api.md) | 21,328 directed comparisons | 448 failures remain after the isolated change |
 | [Matrix checks](prediction-scales.md) | Prediction errors, scale and seeded partial spectra | Higher ranks and general convergence |
 | [List edits](unique-views.md) | Sorted and original order, resets and reporting | Removal semantics |
@@ -413,11 +418,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1082 differences across
-838 focused regressions and 244 related methods. All 777 distinct paired
+time with proposed expectations. The pin produced 1086 differences across
+840 focused regressions and 246 related methods. All 779 distinct paired
 controls passed.
 
-The 3133 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3151 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -439,23 +444,24 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 561 groups with at least one measured entry. In 312 groups every public
+The [component analysis](scope.md#dependency-group-review) found 569 groups with at least one measured entry. In 318 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-57 groups.
+60 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
-Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
-DescriptorInfo, DockingFailedException, DoubleVec, ExitVector, IDCodeCoord,
-IndexCoordinates, IntArrayComparator, IntHeapSelect, IntQueue, IntQueue,
-IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
-MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
-ParameterizedStringList, ParserUtils, PeriodicTable, PointDouble,
-PruningBarEvent, QuickSelect, QuickSort, ReactionSearchSpecification,
-ResultFracDimCalcHeaderTags, ResultObjective, SimilarityCalculatorInfo,
-SimpleCombinatorialHit, SimpleSynthon, SortUtils, SortedList, SortedPair,
-SortedStringList, StructureInfo, UniqueList, UniqueStringList, VDWRadii,
+Classification, ClassificationData, Coordinates, Csv, Datum,
+DescriptorEncoder, DescriptorInfo, DockingFailedException, DoubleVec,
+ExitVector, IDCodeCoord, IndexCoordinates, IntArrayComparator, IntHeapSelect,
+IntQueue, IntQueue, IsotopeHelper, LittleEndianDataInputStream,
+LittleEndianDataOutputStream, MDHIndexTables, MMCIFBlock, MMCIFElement,
+MMCIFTable, MMPEnumerator, MMPairs, ParameterizedStringList, ParserUtils,
+PeriodicTable, PointDouble, PruningBarEvent, QuickSelect, QuickSort,
+ReactionSearchSpecification, ResultFracDimCalcHeaderTags, ResultObjective,
+SimilarityCalculatorInfo, SimpleCombinatorialHit, SimpleSynthon,
+SingleFiledLayout, SortUtils, SortedList, SortedPair, SortedStringList,
+StructureInfo, UniqueList, UniqueStringList, VDWRadii, VerticalFlowLayout,
 WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
@@ -463,22 +469,22 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8260 of 13,582 public
-declarations, leaving 5,322 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8370 of 13,582 public
+declarations, leaving 5,212 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 583
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 592
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,378 were entered](../reports/reach.json)
-(81.6%), 8260 were explicitly called (80.4%) and 7927 were both entered and explicitly called. 333 targets without a measured entry
+Of 10,268 public methods and constructors, [8,480 were entered](../reports/reach.json)
+(82.6%), 8370 were explicitly called (81.5%) and 8033 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
 | Selected class | Executed lines | Executed branches |
 |---|---:|---:|
-| ArrayUtilsCalc | 641 / 646 | 364 / 384 |
+| ArrayUtilsCalc | 642 / 646 | 364 / 384 |
 | CorrelationCalculator | 87 / 87 | 48 / 48 |
 | LUDecomposition | 86 / 86 | 70 / 70 |
 | Matrix | 1610 / 1661 | 857 / 900 |
@@ -487,7 +493,7 @@ is made from internal execution.
 | VectorSimilarity | 44 / 45 | 8 / 8 |
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
 | Histogram | 126 / 145 | 46 / 54 |
-| MatrixBasedHistogram | 128 / 147 | 64 / 76 |
+| MatrixBasedHistogram | 145 / 147 | 70 / 76 |
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
@@ -857,8 +863,8 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1531 / 1632 | 873 / 1002 |
-| SparseArray | 16 / 38 | 6 / 18 |
+| Math | 1532 / 1632 | 877 / 1002 |
+| SparseArray | 38 / 38 | 18 / 18 |
 | RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |
 

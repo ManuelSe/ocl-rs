@@ -1400,8 +1400,10 @@ def check_tests(cases):
             "wmf-007",
             "errorreport-001",
             "uniquelist-001",
+            "slidingwindow-001",
+            "verticalflow-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 838,
+        and len(deviations) == len(gate["unresolved"]) == 840,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -841,7 +841,9 @@
     "smilelanczos-001",
     "wmf-007",
     "errorreport-001",
-    "uniquelist-001"
+    "uniquelist-001",
+    "slidingwindow-001",
+    "verticalflow-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

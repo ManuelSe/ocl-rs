@@ -6,11 +6,11 @@
         384
       ],
       "LINE": [
-        641,
+        642,
         646
       ],
       "METHOD": [
-        106,
+        107,
         108
       ]
     },
@@ -128,15 +128,15 @@
     },
     "com.actelion.research.calc.histogram.MatrixBasedHistogram": {
       "BRANCH": [
-        64,
+        70,
         76
       ],
       "LINE": [
-        128,
+        145,
         147
       ],
       "METHOD": [
-        14,
+        15,
         16
       ]
     },
@@ -5220,11 +5220,11 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        873,
+        877,
         1002
       ],
       "LINE": [
-        1531,
+        1532,
         1632
       ],
       "METHOD": [
@@ -5234,15 +5234,15 @@
     },
     "smile.math.SparseArray": {
       "BRANCH": [
-        6,
+        18,
         18
       ],
       "LINE": [
-        16,
+        38,
         38
       ],
       "METHOD": [
-        7,
+        9,
         9
       ]
     },

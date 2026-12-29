@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [838 characterizations](../validation/deviations/open.json) remain
+All [840 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 401 awaiting review. Of the latter, 178 grouped
-drafts and 223 singles cover 657 findings. Every pending severity and
+87 merged, 76 open, 403 awaiting review. Of the latter, 178 grouped
+drafts and 225 singles cover 659 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -944,6 +944,8 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | wmf-007 | A black CO at (11, 21) is red at (21, 41) while the child is live or at (41, 61) once disposed. The original CO remains black at (11, 21) in either order. Only the child oxygen is red at (41, 61). | [Controls](wmf-copies.md) · local review |
 | errorreport-001 | The full report contains the message. The short report throws ArrayIndexOutOfBoundsException. The message should remain available even when the first frame is absent. | [Controls](unique-views.md) · local review |
 | uniquelist-001 | Only the sorted array includes a value added with addIfNew. A duplicate positional insert increases the original array length. Removals and resets can leave stale values. Both views should contain each key once. Clearing either list should remove all of its entries. | [Controls](unique-views.md) · local review |
+| slidingwindow-001 | Filtering [0,0,0] with [0.25,0.5,0.25] produces [1.5,1.5,1.5]. The weighted sum of zero inputs stays zero, including at padded boundaries. | [Controls](numerical-storage.md) · local review |
+| verticalflow-001 | For four 15-unit controls in a 31 × 92 panel, the final control is placed at (0, 0). At (8, 67), the last control leaves the four-unit gap and six-unit bottom inset. | [Controls](layout-measurement.md) · local review |
 
 ## Documentation only
 

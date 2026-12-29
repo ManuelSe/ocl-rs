@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 451,
-      "entered": 473,
-      "explicit": 451,
+      "both": 454,
+      "entered": 474,
+      "explicit": 456,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -26,9 +26,9 @@
       "public": 3
     },
     "com.actelion.research.calc.filter": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 4,
+      "entered": 4,
+      "explicit": 4,
       "public": 5
     },
     "com.actelion.research.calc.geometry": {
@@ -44,9 +44,9 @@
       "public": 2
     },
     "com.actelion.research.calc.histogram": {
-      "both": 51,
-      "entered": 52,
-      "explicit": 51,
+      "both": 53,
+      "entered": 53,
+      "explicit": 53,
       "public": 58
     },
     "com.actelion.research.calc.regression": {
@@ -470,9 +470,9 @@
       "public": 6
     },
     "com.actelion.research.gui": {
-      "both": 148,
-      "entered": 160,
-      "explicit": 163,
+      "both": 176,
+      "entered": 188,
+      "explicit": 191,
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
@@ -518,14 +518,14 @@
       "public": 148
     },
     "com.actelion.research.gui.hidpi": {
-      "both": 0,
-      "entered": 2,
-      "explicit": 0,
+      "both": 1,
+      "entered": 13,
+      "explicit": 1,
       "public": 66
     },
     "com.actelion.research.gui.swing": {
       "both": 61,
-      "entered": 65,
+      "entered": 67,
       "explicit": 61,
       "public": 108
     },
@@ -608,9 +608,9 @@
       "public": 13
     },
     "info.clearthought.layout": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 53,
+      "entered": 53,
+      "explicit": 53,
       "public": 53
     },
     "org.machinelearning.svm.libsvm": {
@@ -656,15 +656,15 @@
       "public": 25
     },
     "smile.data": {
-      "both": 106,
+      "both": 118,
       "entered": 119,
-      "explicit": 108,
+      "explicit": 122,
       "public": 123
     },
     "smile.math": {
-      "both": 306,
-      "entered": 309,
-      "explicit": 308,
+      "both": 309,
+      "entered": 311,
+      "explicit": 311,
       "public": 316
     },
     "smile.math.distance": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7927,
-    "entered": 8378,
-    "explicit": 8260,
+    "both": 8033,
+    "entered": 8480,
+    "explicit": 8370,
     "public": 10268
   }
 }

@@ -745,3 +745,17 @@ orders at 46b34fc3 gave `6a9ca18d9c5e38977687b0fab64ff74a231f85ed`.
 The two app widths retained 657 severity and confidence records.
 Both diff views passed for all 401 drafts. All 29 altered inputs were
 rejected. The browser and server blocked molfile-003 against #280.
+
+## December 29 filter and layout checks
+
+The floating-point sliding filter and vertical layout have separate
+callers, contracts and changes. Each was added at S1-A. Layout
+alignment and resizing failures stay attached to the same proposal.
+Legacy assignment and dense histogram limitations are recorded in
+the registry and Flexophore drafts.
+
+At 46b34fc3 all 479 proposals and 568 overlapping pairs passed the
+four integration orders and pair checks. The resulting tree was
+`4712f5327e3fc1d70edc343272fe0a7112de4433`. Both diff views matched
+for all 403 drafts. All 29 negative cases were rejected. Both widths
+retained 659 member ratings and the molfile-003 hold remained active.

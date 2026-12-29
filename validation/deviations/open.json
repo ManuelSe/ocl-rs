@@ -8398,5 +8398,25 @@
     "evidence": "docs/unique-views.md",
     "observed": "Only the sorted array includes a value added with addIfNew. A duplicate positional insert increases the original array length. Removals and resets can leave stale values.",
     "expected": "Both views should contain each key once. Clearing either list should remove all of its entries."
+  },
+  {
+    "id": "slidingwindow-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SlidingFilterTest.floatingSignal",
+    "control": "SlidingFilterTest.zeroPadding",
+    "evidence": "docs/numerical-storage.md",
+    "observed": "Filtering [0,0,0] with [0.25,0.5,0.25] produces [1.5,1.5,1.5].",
+    "expected": "The weighted sum of zero inputs stays zero, including at padded boundaries."
+  },
+  {
+    "id": "verticalflow-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "VerticalPanelTest.browseStrip",
+    "control": "VerticalPanelTest.plainAndHidden",
+    "evidence": "docs/layout-measurement.md",
+    "observed": "For four 15-unit controls in a 31 × 92 panel, the final control is placed at (0, 0).",
+    "expected": "At (8, 67), the last control leaves the four-unit gap and six-unit bottom inset."
   }
 ]

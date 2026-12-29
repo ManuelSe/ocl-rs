@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-244 additional methods exercise consequences of the same findings.
+246 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -247,6 +247,8 @@ basis. None of these sites authorizes a scientific exception.
 | SplitLibraryTest.oxygenInsertion | The public chemical space generator also loses the labelled acetyl group in both reactant orders. |
 | WMFCommandsTest.copiedClip | Translating a child leaves its clip bounds in the old coordinate system, and its clip is used for the next parent label. |
 | WMFCommandsTest.nestedCopies | Alternating nested graphics copies applies the wrong translations and colors to subsequent atom labels. |
+| VerticalPanelTest.alignment | Horizontal and vertical alignment include the outer gaps in the available space, displacing centered and trailing components. |
+| VerticalPanelTest.resize | Hiding the first button and shrinking a panel leaves a stale position on the last visible component. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -313,8 +315,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3133 JUnit methods, the following release check
-requires 984 specific failures among 3132 portable methods. Four are
+For the test revision with 3151 JUnit methods, the following release check
+requires 988 specific failures among 3150 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -441,6 +443,7 @@ For substructure-005, 1 additional check is required.
 For queryeditor-002, 2 additional checks are required.
 For syncreator-001, 1 additional check is required.
 For wmf-007, 2 additional checks are required.
+For verticalflow-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -825,7 +828,8 @@ rejects the comparison.
     --outstanding smileminimum-001 --outstanding smileweights-001 \
     --outstanding modelerror-001 --outstanding smilelanczos-001 \
     --outstanding wmf-007 --outstanding errorreport-001 \
-    --outstanding uniquelist-001 --outstanding srsearch-004 \
+    --outstanding uniquelist-001 --outstanding slidingwindow-001 \
+    --outstanding verticalflow-001 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

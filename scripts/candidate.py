@@ -626,6 +626,11 @@ def expected_outcomes(outstanding, revision=None):
             "WMFCommandsTest.copiedClip",
             "WMFCommandsTest.nestedCopies",
         })
+    if "verticalflow-001" in outstanding:
+        failures.update({
+            "VerticalPanelTest.alignment",
+            "VerticalPanelTest.resize",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

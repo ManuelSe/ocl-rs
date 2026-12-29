@@ -5223,3 +5223,25 @@
 
    @Test
    void fieldDiscovery() {
+--- a/SlidingFilterTest.java
++++ b/SlidingFilterTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SlidingFilterTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void zeroPadding() {
+--- a/VerticalPanelTest.java
++++ b/VerticalPanelTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class VerticalPanelTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Container panel(
+       VerticalFlowLayout layout, int top, int left, int bottom, int right) {
