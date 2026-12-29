@@ -164,14 +164,27 @@ def build():
 
 
 def tests(agent=None):
-    mvn(
-        pilot,
-        "test",
-        "-DfailIfNoTests=true",
-        "-Dsurefire.timeout=120",
-        "-DargLine=" + " ".join((*drawing_flags, agent or "")).strip(),
+    # HotSpot may omit frames for frequently thrown exceptions. Keep exact
+    # failure-site checks in a separate JVM from the exception-heavy ray loops.
+    traced = sorted(
+        path.stem for path in (pilot / "src/test/java").glob("*Test.java")
+        if "getStackTrace(" in path.read_text()
     )
-    files = list((pilot / "target/surefire-reports").glob("TEST-*.xml"))
+    reports = pilot / "target/surefire-reports"
+    for report in reports.glob("TEST-*.xml"):
+        report.unlink()
+    for trace in (False, True):
+        selectors = [("" if trace else "!") + name for name in traced]
+        flags = ("-XX:-OmitStackTraceInFastThrow",) if trace else ()
+        mvn(
+            pilot,
+            "test",
+            "-DfailIfNoTests=true",
+            "-Dsurefire.timeout=120",
+            "-Dtest=" + ",".join(selectors),
+            "-DargLine=" + " ".join((*drawing_flags, *flags, agent or "")).strip(),
+        )
+    files = list(reports.glob("TEST-*.xml"))
     cases = [c for f in files for c in ET.parse(f).iter("testcase")]
     require(
         cases

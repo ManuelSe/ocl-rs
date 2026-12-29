@@ -1553,3 +1553,25 @@ fingerprints. Count only unique first choices outside the declared
 margin. Keep exclusions in the denominator report. For inherited
 identity hashes, check method ownership on the reference. A collision
 between identity hashes must not decide whether a test passes.
+
+## 2026-12-29 · Mirror identity and stereo persistence
+
+Use an ordered pair of rooted branches to predict the number of unique
+tetrahedral assignments and the fixed points under reflection. Test both
+the identity partition and the stereo information after decoding. The
+first candidate had the correct partition but introduced relative groups.
+Check a separate chiral component to distinguish fragment-local from
+whole-input assumptions. Keep the complete sweep outside the fast tests
+and record its hashes separately.
+
+## 2026-12-29 · Preserve exception location checks
+
+During instrumentation of 2,757 cases, the expected exception in
+StructurePathsTest.exampleMatrix had no frames. Reading its first frame
+failed. HotSpot can omit traces for frequently thrown exceptions. Run the
+tests that inspect stack frames in a separate JVM with
+`-XX:-OmitStackTraceInFastThrow`, as in the correction checks. Keep
+the default optimization for the ray loops. Remove previous XML results,
+combine reports from both forks and require the complete inventory of
+methods as before. Both normal and instrumented runs then passed without
+changing the expected frame or any scientific assertion.

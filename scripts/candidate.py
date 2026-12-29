@@ -457,6 +457,17 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "MmpPropertyStateTest.fresh",
         })
+    if "iocl-001" in outstanding:
+        failures.update({
+            "IOCLTest.streamBoundary",
+            "IOCLTest.channelEncoding",
+        })
+    if "subgraph-005" in outstanding:
+        failures.update({
+            "SubgraphPreparationTest.edited",
+            "SubgraphPreparationTest.explicitHydrogen",
+            "SubgraphPreparationTest.rings",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

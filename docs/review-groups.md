@@ -425,3 +425,25 @@ upstream passed for every pair. Both complete orders produced tree
 proposals. The other 374 consist of 147 groups and 227 singles. Both
 browser widths exposed all 579 ratings. The molfile-003 hold was tested
 in the browser and on the server. Recheck after any revision changes.
+
+## December 29 mirror and attachment checkpoint
+
+Scaffold numbering and exocyclic indices share one proposal. Aliphatic
+ring extraction, terminal groups and linker weights share another. The
+nested stereo issue is separate. Five examples and ten regression and
+control checks passed after pooling. On 46b34fc3 the 454 proposals with
+646 shared-file pairs became 451 with 644 pairs. Both orders matched
+tree `7e341b3f8cde479f73b23e52eb52419e8b796eba`.
+
+The stream ownership and text conversion cases share one IOCL draft.
+A second review combined 20 existing drafts into nine groups covering
+fragment membership, substructure removal, mutation weights, functional
+group tables, bond lengths, shape volume, empty trees, matrix validation
+and matrix row indexing. All 20 examples and 40 targeted checks passed
+on their groups. The 452 heads with 644 pairs became 441 with 604
+pairs. Both direct orders, both orders on upstream and both full
+integrations passed. Both full orders matched
+`c4436833028b862fb3035d57f835392479c33791`.
+Of these, 76 are open upstream and 365 await review. Browser checks
+covered all 584 pending member ratings at two widths and confirmed
+the existing molfile-003 approval block.

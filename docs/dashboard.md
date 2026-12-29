@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 761 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 766 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Nested mirrors](nested-mirrors.md) | 768 three-level drawings plus 32,768-order replay | Cycles and relative stereo |
+| [Scaffold exits](scaffold-exits.md) | R16 limit, numbering and aliphatic group membership | User-assigned positions |
+| [Flexophore paths](flexophore-wrappers.md) | Atom weights, helper levels and retained hydrogen metadata | Generated conformer variability |
+| [Shape and symmetry](shape-symmetry.md) | 1,515 labelled graphs | Path length convention |
+| [Dense matrices](dense-matrix-arithmetic.md) | 64 rectangular shape triples and projected vectors | Native backends |
+| [File utilities](iocl.md) | Borrowed streams, blocks and multibyte text | Platform encoding |
 | [Fragment solutions](fragment-solutions.md) | Non-overlap, pooling, copying and equality | Mutable pooled keys |
 | [Matched pair files](mmp-roundtrip.md) | Export bounds, environment lookup and records | Sparse observations |
 | [Typed properties](property-model-boundaries.md) | Element names, fragment complexity and donor counts | Helper preparation can reorder H |
@@ -352,11 +358,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 935 differences across
-761 focused regressions and 174 related methods. All 700 distinct paired
+time with proposed expectations. The pin produced 945 differences across
+766 focused regressions and 179 related methods. All 705 distinct paired
 controls passed.
 
-The 2701 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2757 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -378,38 +384,39 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 452 groups with at least one measured entry. In 241 groups every public
+The [component analysis](scope.md#dependency-group-review) found 456 groups with at least one measured entry. In 247 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-45 groups.
+46 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
 Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
-DockingFailedException, DoubleVec, IndexCoordinates, IntArrayComparator,
-IntQueue, IntQueue, IsotopeHelper, LittleEndianDataInputStream,
-LittleEndianDataOutputStream, MDHIndexTables, MMCIFBlock, MMCIFElement,
-MMCIFTable, MMPEnumerator, MMPairs, ParameterizedStringList, PeriodicTable,
-PointDouble, ReactionSearchSpecification, ResultFracDimCalcHeaderTags,
-ResultObjective, SimpleCombinatorialHit, SimpleSynthon, SortedList,
-SortedPair, SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper,
-svm_node, svm_parameter and svm_problem.
+DockingFailedException, DoubleVec, ExitVector, IndexCoordinates,
+IntArrayComparator, IntQueue, IntQueue, IsotopeHelper,
+LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
+MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
+ParameterizedStringList, PeriodicTable, PointDouble,
+ReactionSearchSpecification, ResultFracDimCalcHeaderTags, ResultObjective,
+SimpleCombinatorialHit, SimpleSynthon, SortedList, SortedPair,
+SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
+svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 6535 of 13,582 public
-declarations, leaving 7,047 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 6762 of 13,582 public
+declarations, leaving 6,820 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 430
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 439
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,907 were entered](../reports/reach.json)
-(67.3%), 6535 were explicitly called (63.6%) and 6351 were both entered and explicitly called. 184 targets without a measured entry
+Of 10,268 public methods and constructors, [7,086 were entered](../reports/reach.json)
+(69.0%), 6762 were explicitly called (65.9%) and 6542 were both entered and explicitly called. 220 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -433,7 +440,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2184 / 2388 | 1939 / 2220 |
+| Canonizer | 2186 / 2388 | 1941 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 256 / 338 | 207 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -445,7 +452,7 @@ is made from internal execution.
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
 | ExtendedMolecule | 1689 / 1911 | 1622 / 2043 |
-| ExtendedMoleculeFunctions | 989 / 1004 | 580 / 617 |
+| ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
 | IsomericSmilesCreator | 436 / 577 | 405 / 598 |
@@ -515,10 +522,10 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1138 / 1185 | 738 / 810 |
+| CoordinateInventor | 1139 / 1185 | 741 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
-| DescriptorHandlerFlexophore | 204 / 221 | 85 / 102 |
+| DescriptorHandlerFlexophore | 204 / 221 | 86 / 102 |
 | DescriptorHandlerFunctionalGroups | 57 / 58 | 44 / 52 |
 | DescriptorHandlerIntVector | 25 / 25 | 20 / 20 |
 | DescriptorHandlerLongCFP | 52 / 53 | 28 / 34 |
@@ -527,12 +534,12 @@ is made from internal execution.
 | DescriptorHandlerStandard2DFactory | 37 / 37 | 31 / 32 |
 | DescriptorHandlerStandardFactory | 27 / 27 | 19 / 20 |
 | DescriptorHelper | 31 / 32 | 22 / 22 |
-| DescriptorWeightsHelper | 30 / 36 | 18 / 18 |
+| DescriptorWeightsHelper | 36 / 36 | 18 / 18 |
 | SimilarityCalculatorDoubleArray | 5 / 6 | 2 / 4 |
 | ClusterNode | 39 / 39 | 10 / 10 |
-| DistHist | 121 / 128 | 45 / 54 |
+| DistHist | 128 / 128 | 50 / 54 |
 | DistHistHelper | 91 / 92 | 40 / 50 |
-| FlexophoreAtomContributionColors | 45 / 53 | 17 / 28 |
+| FlexophoreAtomContributionColors | 53 / 53 | 22 / 28 |
 | MDHFeature | 47 / 49 | 12 / 16 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
 | MolDistHist | 249 / 257 | 92 / 100 |
@@ -547,7 +554,7 @@ is made from internal execution.
 | PPNodeVizTriangle | 25 / 28 | 3 / 6 |
 | com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
 | StructureCalculator | 652 / 695 | 572 / 660 |
-| ObjectiveBlurFlexophoreHardMatchUncovered | 458 / 509 | 207 / 230 |
+| ObjectiveBlurFlexophoreHardMatchUncovered | 459 / 509 | 208 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
 | SubFlexophoreGenerator | 145 / 145 | 82 / 82 |
@@ -699,7 +706,7 @@ is made from internal execution.
 | DruglikenessPredictor | 49 / 57 | 18 / 24 |
 | DruglikenessPredictorWithIndex | 31 / 36 | 13 / 18 |
 | GlobularityCalculator | 54 / 61 | 25 / 30 |
-| MolecularPropertyHelper | 56 / 79 | 54 / 76 |
+| MolecularPropertyHelper | 56 / 79 | 55 / 76 |
 | ParameterizedStringList | 8 / 8 | 0 / 0 |
 | PolarSurfaceAreaPredictor | 89 / 137 | 71 / 146 |
 | PropertyCalculator | 23 / 26 | 14 / 14 |
@@ -736,9 +743,9 @@ is made from internal execution.
 | ReactionCenterMapper | 84 / 90 | 41 / 50 |
 | RootAtomPairSource | 316 / 371 | 213 / 282 |
 | SimilarityGraphBasedReactionMapper | 328 / 418 | 243 / 400 |
-| CoreBasedSARAnalyzer | 127 / 249 | 70 / 162 |
-| SARScaffold | 219 / 348 | 138 / 286 |
-| SARScaffoldGroup | 31 / 33 | 17 / 28 |
+| CoreBasedSARAnalyzer | 194 / 249 | 100 / 162 |
+| SARScaffold | 241 / 348 | 165 / 286 |
+| SARScaffoldGroup | 31 / 33 | 19 / 28 |
 | Fragment | 27 / 27 | 4 / 4 |
 | Fragment3D | 15 / 15 | 8 / 8 |
 | FragmentGenerator | 71 / 141 | 27 / 48 |

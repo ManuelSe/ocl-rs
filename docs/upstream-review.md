@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [761 characterizations](../validation/deviations/open.json) remain
+All [766 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 374 awaiting review. Of the latter, 147 grouped
-drafts and 227 singles cover 579 findings. Every pending severity and
+87 merged, 76 open, 365 awaiting review. Of the latter, 158 grouped
+drafts and 207 singles cover 584 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -862,6 +862,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | window-001 | An isolated peak remains at 100 and a value of 50 appears in the next histogram. An end peak can throw. Only the selected histogram should be blurred, using the existing general filter convention. | [Controls](flexophore-utilities.md) · local review |
 | fragmentgraph-001 | The same double bond produces different fragment bits before and after ring information is refreshed. A freshly built molecule can also cause a null or index exception. The fragment for an acyclic C=C bond should be recorded as a double bond regardless of earlier helper state. | [Controls](tree-cuts.md) · local review |
 | ptree-012 | After an edge is removed, the fast pass includes both endpoints in the extension. Only the head belongs to the subtree being scored. The extension and remaining source nodes should partition the selected side of the cut. The other endpoint must be excluded. | [Controls](tree-cuts.md) · local review |
+| sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
+| subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
+| subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · local review |
+| iocl-001 | Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException. Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written. | [Controls](iocl.md) · local review |
 
 ## Documentation only
 

@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1939,
+        1941,
         2220
       ],
       "LINE": [
-        2184,
+        2186,
         2388
       ],
       "METHOD": [
@@ -422,11 +422,11 @@
     },
     "com.actelion.research.chem.ExtendedMoleculeFunctions": {
       "BRANCH": [
-        580,
+        581,
         617
       ],
       "LINE": [
-        989,
+        990,
         1004
       ],
       "METHOD": [
@@ -1390,11 +1390,11 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        738,
+        741,
         810
       ],
       "LINE": [
-        1138,
+        1139,
         1185
       ],
       "METHOD": [
@@ -1432,7 +1432,7 @@
     },
     "com.actelion.research.chem.descriptor.DescriptorHandlerFlexophore": {
       "BRANCH": [
-        85,
+        86,
         102
       ],
       "LINE": [
@@ -1562,11 +1562,11 @@
         18
       ],
       "LINE": [
-        30,
+        36,
         36
       ],
       "METHOD": [
-        5,
+        7,
         7
       ]
     },
@@ -1600,15 +1600,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.DistHist": {
       "BRANCH": [
-        45,
+        50,
         54
       ],
       "LINE": [
-        121,
+        128,
         128
       ],
       "METHOD": [
-        23,
+        24,
         24
       ]
     },
@@ -1628,11 +1628,11 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.FlexophoreAtomContributionColors": {
       "BRANCH": [
-        17,
+        22,
         28
       ],
       "LINE": [
-        45,
+        53,
         53
       ],
       "METHOD": [
@@ -1838,11 +1838,11 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.completegraphmatcher.ObjectiveBlurFlexophoreHardMatchUncovered": {
       "BRANCH": [
-        207,
+        208,
         230
       ],
       "LINE": [
-        458,
+        459,
         509
       ],
       "METHOD": [
@@ -3906,7 +3906,7 @@
     },
     "com.actelion.research.chem.prediction.MolecularPropertyHelper": {
       "BRANCH": [
-        54,
+        55,
         76
       ],
       "LINE": [
@@ -4416,11 +4416,11 @@
     },
     "com.actelion.research.chem.sar.CoreBasedSARAnalyzer": {
       "BRANCH": [
-        70,
+        100,
         162
       ],
       "LINE": [
-        127,
+        194,
         249
       ],
       "METHOD": [
@@ -4430,11 +4430,11 @@
     },
     "com.actelion.research.chem.sar.SARScaffold": {
       "BRANCH": [
-        138,
+        165,
         286
       ],
       "LINE": [
-        219,
+        241,
         348
       ],
       "METHOD": [
@@ -4444,7 +4444,7 @@
     },
     "com.actelion.research.chem.sar.SARScaffoldGroup": {
       "BRANCH": [
-        17,
+        19,
         28
       ],
       "LINE": [

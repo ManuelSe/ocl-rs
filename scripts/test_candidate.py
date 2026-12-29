@@ -412,6 +412,17 @@ class CandidateComparison(unittest.TestCase):
                 "MmpPropertyStateTest.edited",
                 "MmpPropertyStateTest.fresh",
             }),
+            ("iocl-001", {
+                "IOCLTest.borrowedInputs",
+                "IOCLTest.streamBoundary",
+                "IOCLTest.channelEncoding",
+            }),
+            ("subgraph-005", {
+                "SubgraphPreparationTest.pentane",
+                "SubgraphPreparationTest.edited",
+                "SubgraphPreparationTest.explicitHydrogen",
+                "SubgraphPreparationTest.rings",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

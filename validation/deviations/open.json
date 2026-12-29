@@ -7628,5 +7628,55 @@
     "evidence": "docs/tree-cuts.md",
     "observed": "After an edge is removed, the fast pass includes both endpoints in the extension. Only the head belongs to the subtree being scored.",
     "expected": "The extension and remaining source nodes should partition the selected side of the cut. The other endpoint must be excluded."
+  },
+  {
+    "id": "sar-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ScaffoldLimitTest.offsetOverflow",
+    "control": "ScaffoldLimitTest.boundaryNumbers",
+    "evidence": "docs/scaffold-exits.md",
+    "observed": "Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced.",
+    "expected": "The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed."
+  },
+  {
+    "id": "subgraph-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmallRingGroupTest.aromaticFraction",
+    "control": "SmallRingGroupTest.aliphaticControls",
+    "evidence": "docs/scaffold-exits.md",
+    "observed": "The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic.",
+    "expected": "Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it."
+  },
+  {
+    "id": "subgraph-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubgraphPreparationTest.pentane",
+    "control": "SubgraphPreparationTest.prepared",
+    "evidence": "docs/flexophore-wrappers.md",
+    "observed": "Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException.",
+    "expected": "Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction."
+  },
+  {
+    "id": "chirality-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NestedStereoTest.nestedMirrors",
+    "control": "NestedStereoTest.twoLevels",
+    "evidence": "docs/nested-mirrors.md",
+    "observed": "The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back.",
+    "expected": "Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form."
+  },
+  {
+    "id": "iocl-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IOCLTest.borrowedInputs",
+    "control": "IOCLTest.binaryFiles",
+    "evidence": "docs/iocl.md",
+    "observed": "Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException.",
+    "expected": "Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written."
   }
 ]

@@ -4410,3 +4410,57 @@
 
    private static StereoMolecule mol(String s) {
      var m = new SmilesParser().parseMolecule(s);
+--- a/ScaffoldLimitTest.java
++++ b/ScaffoldLimitTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ScaffoldLimitTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule parse(String s) {
+     var p = new SmilesParser();
+--- a/SmallRingGroupTest.java
++++ b/SmallRingGroupTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SmallRingGroupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule parsed(String smiles, boolean reverse) {
+     SmilesParser p = new SmilesParser();
+--- a/SubgraphPreparationTest.java
++++ b/SubgraphPreparationTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SubgraphPreparationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D fresh(String s) {
+     return new Molecule3D(new SmilesParser().parseMolecule(s));
+--- a/NestedStereoTest.java
++++ b/NestedStereoTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class NestedStereoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static int count(int levels) {
+     return 1 << (1 << levels);
+--- a/IOCLTest.java
++++ b/IOCLTest.java
+@@ -15,6 +15,6 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class IOCLTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path temp;
+   private static final Charset UTF8 = StandardCharsets.UTF_8;
