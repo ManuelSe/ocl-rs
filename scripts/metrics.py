@@ -1409,8 +1409,9 @@ def check_tests(cases):
             "smilecov-001",
             "hidden-006",
             "smiles-013",
+            "docking-018",
         }
-        and len(deviations) == len(gate["unresolved"]) == 847,
+        and len(deviations) == len(gate["unresolved"]) == 848,
         "review discrepancy registry",
     )
     for d in deviations:

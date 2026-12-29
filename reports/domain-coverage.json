@@ -254,7 +254,7 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1941,
+        1942,
         2220
       ],
       "LINE": [
@@ -282,15 +282,15 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        207,
+        227,
         306
       ],
       "LINE": [
-        256,
+        274,
         338
       ],
       "METHOD": [
-        16,
+        17,
         19
       ]
     },
@@ -408,15 +408,15 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1623,
+        1655,
         2043
       ],
       "LINE": [
-        1689,
+        1723,
         1911
       ],
       "METHOD": [
-        140,
+        141,
         142
       ]
     },
@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1151,
+        1153,
         1417
       ],
       "LINE": [
-        1515,
+        1517,
         1667
       ],
       "METHOD": [
@@ -656,7 +656,7 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        362,
+        367,
         400
       ],
       "LINE": [

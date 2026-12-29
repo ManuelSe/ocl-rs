@@ -850,7 +850,8 @@
     "molfile-006",
     "smilecov-001",
     "hidden-006",
-    "smiles-013"
+    "smiles-013",
+    "docking-018"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

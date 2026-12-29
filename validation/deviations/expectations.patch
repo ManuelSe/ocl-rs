@@ -5377,3 +5377,14 @@
 
    private static StereoMolecule read(int mode, String text) throws Exception {
      var p = new SmilesParser(mode);
+--- a/LigandOrderTest.java
++++ b/LigandOrderTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class LigandOrderTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void check(int oxygen, int helpers, boolean ido) {
+     var m = new StereoMolecule();

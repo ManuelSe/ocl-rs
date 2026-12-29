@@ -905,3 +905,42 @@ The app checked 387 diffs and rejected 29 negative controls. Only
 the tested row and coordinate groups can bypass their earlier holds.
 The SMARTS, reaction search and molfile-003 holds remain in force.
 Clean merges give no guarantee for untested inputs.
+
+## December 29 ordering and selection
+
+| Draft | Grade | Scope |
+| --- | --- | --- |
+| structurecalc-group-011 | S3-B | Nine selection and extraction changes, requires #292 |
+| intvec-group-007 | S2-B | Eight input, copy, hash and arithmetic changes |
+| intvec-group-015 | S2-B | Eight packed write and comparison changes |
+| force-group-009 | S2-B | MMFF coordinates and stationary starts |
+| docking-018 | S2-B | Coordinate ownership on direct pose construction |
+| treewalk-group-002 | S2-D | Reuse and disjoint results with two boundary policies |
+| extfunc-group-004 | S2-B | Seven group and ring predicates |
+| matrix-group-006 | S2-C | Five shape and comparison checks |
+| matrix-group-008 | S2-C | Seven selection and conversion changes |
+
+The first four pools retained tree
+`84514cffedd3d7fd18186a04fd2ff7d9a40c9d22` at 456 heads with
+494 overlapping pairs. The pose correction gave 457 heads with
+495 pairs. Consolidating the walker and then the functional group
+and matrix changes gave 456 and 451 heads, with 494 and 479 pairs.
+All three latter runs agreed on
+`78811c5e26088025697484b810a7bac2e4526fff` in all four orders.
+The 76 open heads and upstream 46b34fc3 were rechecked. All 50
+constituent examples were repeated on their respective pools.
+The new pose example was checked on the unchanged and corrected JARs.
+
+The app checked all 375 diffs and rejected 29 negative controls.
+The selection hold requires the tested group revision, a submission
+record for structurecalc-010 pointing to PR 292 at a82ac634 and
+a merged receipt with its URL and merge SHA. Pending or malformed
+records, changed requirements and premature publication were challenged
+in temporary state. No live approval was used for the tests.
+
+Without the prerequisite, all 2,640 triple-bond cases still lost
+the correct order in plural extraction. With it and the nine changes
+all 5,280 extraction sequences passed. Formatting remains independently
+reviewable. The matrix comparison and selection changes alone left
+30 separator and 36 tagged-output failures. The formatting draft
+corrected them on both the merged subset and the complete tree.

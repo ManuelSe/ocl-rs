@@ -464,9 +464,9 @@
       "public": 50
     },
     "com.actelion.research.chem.ugly": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 6,
+      "entered": 6,
+      "explicit": 6,
       "public": 6
     },
     "com.actelion.research.gui": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8033,
-    "entered": 8481,
-    "explicit": 8370,
+    "both": 8039,
+    "entered": 8487,
+    "explicit": 8376,
     "public": 10268
   }
 }

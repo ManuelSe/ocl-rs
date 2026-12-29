@@ -8488,5 +8488,15 @@
     "evidence": "docs/smarts-recursive-modes.md",
     "observed": "Automatic parsing of [$([NH]1CC1)] allows N-methylaziridine as well as aziridine.",
     "expected": "The query requires an N–H bond. The methylated nitrogen must not match."
+  },
+  {
+    "id": "docking-018",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LigandOrderTest.fresh",
+    "control": "LigandOrderTest.stable",
+    "evidence": "docs/ligand-order.md",
+    "observed": "On fresh H–O–H the oxygen is assigned a hydrogen coordinate and an empty ChemPLP site scores 120.8355.",
+    "expected": "The oxygen must stay at the origin. The strain lies below the cutoff and the site must score zero."
   }
 ]

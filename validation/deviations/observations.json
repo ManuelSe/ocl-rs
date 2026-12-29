@@ -506,6 +506,7 @@
   "KnnOrderTest.trainingOrder": "java.lang.AssertionError exact:22",
   "LatentScoreTest.settings": "org.opentest4j.AssertionFailedError settings:90",
   "LbfgsBoundaryTest.exactStop": "org.opentest4j.AssertionFailedError exactStop:44",
+  "LigandOrderTest.fresh": "org.opentest4j.AssertionFailedError check:36",
   "LigandStrainSumTest.internalContributions": "org.opentest4j.AssertionFailedError singlePair:51",
   "LinearAlgebraAuditTest.wideFactors": "java.lang.ArrayIndexOutOfBoundsException factors:61",
   "LinkageDistancesTest.reversed": "org.opentest4j.AssertionFailedError reversed:102",

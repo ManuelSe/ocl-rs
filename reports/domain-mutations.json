@@ -774,6 +774,18 @@
       "mutated": "e50b53ebe3b8b724181873d3abaefa87e1618201876cd63179fd1faccf1566c3",
       "owner": "smile.stat.distribution.Mixture",
       "test": "MixtureLawTest.ordinaryScore"
+    },
+    {
+      "assertion": "assertEquals(expected, Arrays.asList(names).contains(\"polyhalo aromatic ring\"), tag);",
+      "mutated": "58400fa01e5e8000a72581acd25c649a4ec666f5eccd98541748d627fd02c15e",
+      "owner": "ugly/NastyFunctionDetector",
+      "test": "AlertCatalogTest.haloThreshold"
+    },
+    {
+      "assertion": "assertEquals( expected, Arrays.asList(names).contains(\"catechol_A(92)\"),",
+      "mutated": "a41ac1404ce36294b3e3c206cf2ca32f1a922d91045b2533528dc36616b2afd4",
+      "owner": "ugly/PainsDetector",
+      "test": "AlertCatalogTest.adjacentHydroxyls"
     }
   ]
 }

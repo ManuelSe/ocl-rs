@@ -1,9 +1,16 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 847 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 848 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Ligand atom order](ligand-order.md) | 28,800 permutations, 576 minimizations, 48 poses | Edits after a detached copy |
+| [Ligand selection](selection-contacts.md) | 5,280 prepared call sequences | Triple bonds require #292 |
+| [Catalog labels](alert-catalog.md) | 768 substituted rings, 45 hydroxyl patterns and two mutants | Individual catalog definitions |
+| [Functional groups](feature-weight-paths.md) | 4,900 checks per build and 32 subsets | Other substituents |
+| [Matrix comparison](matrix-comparison-paths.md) | 64 combinations, 578 row retrievals | Different paired-NaN policies |
+| [Integer vectors](intvec-interactions.md) | 10,240 write and score paths and 32 subsets | Synthetic count consumers |
+| [Tree walker](walker-sequences.md) | 2,916 three-call histories | Empty and disconnected query policy |
 | [Repeated fingerprint rows](fingerprint-tree.md) | 73,728 comparisons and serialized replay | Direct callers with repeated IDs |
 | [MOL2 ranges](mol2-coordinate-sweep.md) | 1,458 coordinate cases, 12 selections | Format extensions |
 | [Nested SMARTS](smarts-recursive-modes.md) | 37 query pairs × 31 targets | Three versus four hydrogens |
@@ -445,11 +452,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1110 differences across
-847 focused regressions and 263 related methods. All 786 distinct paired
+time with proposed expectations. The pin produced 1111 differences across
+848 focused regressions and 263 related methods. All 787 distinct paired
 controls passed.
 
-The 3187 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3194 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -471,7 +478,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 569 groups with at least one measured entry. In 318 groups every public
+The [component analysis](scope.md#dependency-group-review) found 571 groups with at least one measured entry. In 320 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 60 groups.
@@ -496,16 +503,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8370 of 13,582 public
-declarations, leaving 5,212 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8376 of 13,582 public
+declarations, leaving 5,206 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 592
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 594
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,481 were entered](../reports/reach.json)
-(82.6%), 8370 were explicitly called (81.5%) and 8033 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,487 were entered](../reports/reach.json)
+(82.7%), 8376 were explicitly called (81.6%) and 8039 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -529,9 +536,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2186 / 2388 | 1941 / 2220 |
+| Canonizer | 2186 / 2388 | 1942 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 256 / 338 | 207 / 306 |
+| CanonizerMesoHelper | 274 / 338 | 227 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor | 39 / 55 | 12 / 16 |
@@ -540,7 +547,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 258 / 284 | 157 / 190 |
-| ExtendedMolecule | 1689 / 1911 | 1623 / 2043 |
+| ExtendedMolecule | 1723 / 1911 | 1655 / 2043 |
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
@@ -548,7 +555,7 @@ is made from internal execution.
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
-| Molecule | 1515 / 1667 | 1151 / 1417 |
+| Molecule | 1517 / 1667 | 1153 / 1417 |
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
@@ -558,7 +565,7 @@ is made from internal execution.
 | Mutation | 54 / 54 | 18 / 19 |
 | Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 35 / 36 | 27 / 28 |
-| RingCollection | 420 / 435 | 362 / 400 |
+| RingCollection | 420 / 435 | 367 / 400 |
 | RingHelper | 36 / 37 | 14 / 16 |
 | SSSearcher | 809 / 899 | 641 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |

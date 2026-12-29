@@ -1849,3 +1849,22 @@ Keep the mirrored torsion frequency screen separate from compatibility
 tests. The official model has distinct rows for the two configurations.
 Removal of an explicit inverse is a diagnostic on a temporary copy only.
 No empirical data, tolerance or acceptance status was changed.
+
+## 2026-12-29 · Pose ownership and extraction prerequisites
+
+Check the coordinate identity of the conformer and its siblings when
+neighbours are first prepared. Preserve the live pose where order is
+stable. Limit detachment to order changes and document the constraint
+index boundary. Leave query fragments and graphs edited after capture
+outside this candidate.
+
+Require PR 292 before ligand extraction changes. A newly reachable
+copy path can silently lose triples. Preserve the related atom-order
+corrections as one proposal and pin the prerequisite to its tracked
+revision. Keep row selection, reshaping and signed conversion together.
+Check a merged source tree whenever multiple drafts change one class.
+Separate classpath overlays would test only the first class.
+
+Use the pattern detectors as label and indexing tests. Separate their
+literal catalog and ring-count conventions from predictive claims.
+Retain deliberate paired missing value differences for review.
