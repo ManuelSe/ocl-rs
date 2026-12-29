@@ -56,9 +56,9 @@ class packed into a copy of the parent JAR agreed.
 Generation runs in a private child directory because the preview and
 RXN files are written relative to the current directory. The child
 is limited to 192 MiB, two visible processors and a 15-second wait.
-The child does not inherit the parent coverage agent. As in
-[LibraryRoleTest](library-roles.md), calls there can remain absent from
-the parent JaCoCo report. No new issue or conflict appeared. Keep
+The original focused check ran without coverage. The
+[project coverage run](child-coverage.md) now includes the generator
+and the [role tests](library-roles.md). No new issue or conflict appeared. Keep
 syncreator-001 at S3-A pending independent scientific review.
 
 The focused three-class run also included ChemicalSpaceTest and

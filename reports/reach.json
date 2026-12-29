@@ -141,7 +141,7 @@
     },
     "com.actelion.research.chem.chemicalspaces": {
       "both": 1,
-      "entered": 1,
+      "entered": 9,
       "explicit": 1,
       "public": 9
     },
@@ -344,9 +344,9 @@
       "public": 48
     },
     "com.actelion.research.chem.io": {
-      "both": 218,
-      "entered": 251,
-      "explicit": 218,
+      "both": 226,
+      "entered": 253,
+      "explicit": 231,
       "public": 271
     },
     "com.actelion.research.chem.io.pdb.calc": {
@@ -380,9 +380,9 @@
       "public": 107
     },
     "com.actelion.research.chem.name": {
-      "both": 5,
+      "both": 6,
       "entered": 6,
-      "explicit": 5,
+      "explicit": 9,
       "public": 10
     },
     "com.actelion.research.chem.optimization": {
@@ -435,7 +435,7 @@
     },
     "com.actelion.research.chem.properties.fractaldimension": {
       "both": 33,
-      "entered": 33,
+      "entered": 34,
       "explicit": 33,
       "public": 35
     },
@@ -470,9 +470,9 @@
       "public": 6
     },
     "com.actelion.research.gui": {
-      "both": 147,
+      "both": 148,
       "entered": 160,
-      "explicit": 162,
+      "explicit": 163,
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
@@ -512,9 +512,9 @@
       "public": 100
     },
     "com.actelion.research.gui.generic": {
-      "both": 48,
-      "entered": 54,
-      "explicit": 50,
+      "both": 49,
+      "entered": 55,
+      "explicit": 79,
       "public": 148
     },
     "com.actelion.research.gui.hidpi": {
@@ -524,9 +524,9 @@
       "public": 66
     },
     "com.actelion.research.gui.swing": {
-      "both": 32,
-      "entered": 55,
-      "explicit": 32,
+      "both": 61,
+      "entered": 65,
+      "explicit": 61,
       "public": 108
     },
     "com.actelion.research.gui.table": {
@@ -662,9 +662,9 @@
       "public": 123
     },
     "smile.math": {
-      "both": 273,
-      "entered": 289,
-      "explicit": 275,
+      "both": 306,
+      "entered": 309,
+      "explicit": 308,
       "public": 316
     },
     "smile.math.distance": {
@@ -680,15 +680,15 @@
       "public": 4
     },
     "smile.math.matrix": {
-      "both": 158,
-      "entered": 162,
-      "explicit": 192,
+      "both": 160,
+      "entered": 164,
+      "explicit": 194,
       "public": 220
     },
     "smile.math.random": {
-      "both": 0,
-      "entered": 12,
-      "explicit": 0,
+      "both": 21,
+      "entered": 21,
+      "explicit": 28,
       "public": 28
     },
     "smile.math.rbf": {
@@ -716,9 +716,9 @@
       "public": 59
     },
     "smile.stat.distribution": {
-      "both": 32,
-      "entered": 33,
-      "explicit": 44,
+      "both": 34,
+      "entered": 35,
+      "explicit": 46,
       "public": 49
     },
     "smile.util": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7693,
-    "entered": 8247,
-    "explicit": 7969,
+    "both": 7791,
+    "entered": 8302,
+    "explicit": 8110,
     "public": 10268
   }
 }

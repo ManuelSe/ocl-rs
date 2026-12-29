@@ -1392,8 +1392,11 @@ def check_tests(cases):
             "spanningtree-001",
             "queryeditor-002",
             "substructure-005",
+            "goodturing-001",
+            "smileminimum-001",
+            "smileweights-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 830,
+        and len(deviations) == len(gate["unresolved"]) == 833,
         "review discrepancy registry",
     )
     for d in deviations:

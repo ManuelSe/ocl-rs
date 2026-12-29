@@ -43,8 +43,8 @@ fail the check. No product IDCode is used as the graph oracle.
 - Each generator runs in its own temporary working directory because
   the preview and RXN files are written relative to that directory.
   The child JVM is limited to two visible processors, 192 MiB heap
-  and a 30-second wait. The generator itself runs outside the parent
-  coverage agent. No large library, stereocenter, incomplete metadata
+  and a 30-second wait. The [project coverage run](child-coverage.md)
+  includes this child JVM. No large library, stereocenter, incomplete metadata
   map or stochastic two-role preview is exercised by these new tests.
 
 ## Focused verification

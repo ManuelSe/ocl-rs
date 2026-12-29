@@ -833,7 +833,10 @@
     "smilepdist-001",
     "spanningtree-001",
     "queryeditor-002",
-    "substructure-005"
+    "substructure-005",
+    "goodturing-001",
+    "smileminimum-001",
+    "smileweights-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

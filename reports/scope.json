@@ -129,6 +129,18 @@
         "signatures": 2
       },
       {
+        "component": "smile.math.random.UniversalGenerator",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 1,
+        "signatures": 10
+      },
+      {
+        "component": "smile.math.random.MersenneTwister",
+        "dependencies": 2,
+        "dependenciesMissingOverlap": 1,
+        "signatures": 11
+      },
+      {
         "component": "smile.sort.SortUtils",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -149,31 +161,37 @@
       {
         "component": "smile.clustering.BBDTree",
         "dependencies": 12,
-        "dependenciesMissingOverlap": 9,
+        "dependenciesMissingOverlap": 7,
         "signatures": 2
       },
       {
         "component": "smile.math.kernel.GaussianKernel",
         "dependencies": 13,
-        "dependenciesMissingOverlap": 10,
+        "dependenciesMissingOverlap": 8,
         "signatures": 3
       },
       {
         "component": "smile.math.Complex",
         "dependencies": 12,
-        "dependenciesMissingOverlap": 9,
+        "dependenciesMissingOverlap": 7,
         "signatures": 19
       },
       {
         "component": "smile.math.special.Erf",
         "dependencies": 12,
-        "dependenciesMissingOverlap": 9,
+        "dependenciesMissingOverlap": 7,
         "signatures": 5
+      },
+      {
+        "component": "smile.stat.distribution.GaussianDistribution",
+        "dependencies": 17,
+        "dependenciesMissingOverlap": 11,
+        "signatures": 16
       },
       {
         "component": "smile.regression.GaussianProcessRegression",
         "dependencies": 25,
-        "dependenciesMissingOverlap": 20,
+        "dependenciesMissingOverlap": 17,
         "signatures": 8
       },
       {
@@ -203,7 +221,7 @@
       {
         "component": "smile.data.Dataset",
         "dependencies": 16,
-        "dependenciesMissingOverlap": 12,
+        "dependenciesMissingOverlap": 10,
         "signatures": 28
       },
       {
@@ -221,19 +239,19 @@
       {
         "component": "smile.math.rbf.GaussianRadialBasis",
         "dependencies": 13,
-        "dependenciesMissingOverlap": 10,
+        "dependenciesMissingOverlap": 8,
         "signatures": 4
       },
       {
         "component": "smile.util.SmileUtils",
         "dependencies": 25,
-        "dependenciesMissingOverlap": 20,
+        "dependenciesMissingOverlap": 18,
         "signatures": 7
       },
       {
         "component": "smile.validation.RMSE",
         "dependencies": 13,
-        "dependenciesMissingOverlap": 10,
+        "dependenciesMissingOverlap": 8,
         "signatures": 3
       },
       {
@@ -257,7 +275,7 @@
       {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 103,
+        "dependenciesMissingOverlap": 100,
         "signatures": 16
       },
       {
@@ -1101,6 +1119,12 @@
         "signatures": 6
       },
       {
+        "component": "com.actelion.research.gui.swing.SwingDrawContext",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 5,
+        "signatures": 26
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.AtomTypeMap",
         "dependencies": 22,
         "dependenciesMissingOverlap": 10,
@@ -1175,7 +1199,7 @@
       {
         "component": "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImageCreator",
         "dependencies": 116,
-        "dependenciesMissingOverlap": 63,
+        "dependenciesMissingOverlap": 61,
         "signatures": 2
       },
       {
@@ -1451,7 +1475,7 @@
       {
         "component": "com.actelion.research.chem.mmp.MMPServices",
         "dependencies": 105,
-        "dependenciesMissingOverlap": 54,
+        "dependenciesMissingOverlap": 53,
         "signatures": 18
       },
       {
@@ -1810,8 +1834,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 570,
-    "withEntries": 558,
+    "withCalls": 578,
+    "withEntries": 559,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1835,16 +1859,16 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 7689,
+      "both": 7787,
       "callable": 9773,
-      "entered": 7995,
-      "explicit": 7965,
+      "entered": 8048,
+      "explicit": 8106,
       "owners": 977
     },
     "restrictedChain": {
       "both": 0,
       "callable": 489,
-      "entered": 246,
+      "entered": 248,
       "explicit": 0,
       "owners": 191
     }
@@ -1863,12 +1887,12 @@
     },
     "depiction": {
       "both": 135,
-      "branch": 1064,
+      "branch": 1076,
       "branchTotal": 1513,
       "declarations": 201,
       "entered": 135,
       "explicit": 143,
-      "line": 1918,
+      "line": 1927,
       "lineTotal": 2450,
       "public": 143
     },
@@ -1884,24 +1908,24 @@
       "public": 243
     },
     "formats": {
-      "both": 515,
-      "branch": 5145,
+      "both": 524,
+      "branch": 5154,
       "branchTotal": 8525,
       "declarations": 1009,
-      "entered": 572,
-      "explicit": 515,
-      "line": 8093,
+      "entered": 574,
+      "explicit": 532,
+      "line": 8100,
       "lineTotal": 10688,
       "public": 614
     },
     "graph": {
       "both": 564,
-      "branch": 6080,
+      "branch": 6084,
       "branchTotal": 7611,
       "declarations": 880,
       "entered": 572,
       "explicit": 567,
-      "line": 7417,
+      "line": 7418,
       "lineTotal": 8400,
       "public": 575
     },
@@ -1917,24 +1941,24 @@
       "public": 101
     },
     "interface": {
-      "both": 454,
-      "branch": 1572,
+      "both": 485,
+      "branch": 1578,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 588,
-      "explicit": 493,
-      "line": 4435,
+      "entered": 599,
+      "explicit": 552,
+      "line": 4474,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
-      "both": 1600,
-      "branch": 7166,
+      "both": 1658,
+      "branch": 7386,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1747,
-      "explicit": 1669,
-      "line": 14649,
+      "entered": 1780,
+      "explicit": 1734,
+      "line": 15070,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -1951,34 +1975,34 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6403,
+      "branch": 6439,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 1409,
+      "entered": 1410,
       "explicit": 1409,
-      "line": 13246,
+      "line": 13310,
       "lineTotal": 14651,
       "public": 1498
     },
     "reactions": {
       "both": 235,
-      "branch": 3315,
+      "branch": 3320,
       "branchTotal": 6922,
       "declarations": 421,
       "entered": 272,
       "explicit": 249,
-      "line": 4982,
+      "line": 4984,
       "lineTotal": 8574,
       "public": 292
     },
     "search": {
       "both": 319,
-      "branch": 2545,
+      "branch": 2742,
       "branchTotal": 3244,
       "declarations": 524,
-      "entered": 347,
+      "entered": 355,
       "explicit": 330,
-      "line": 4641,
+      "line": 5141,
       "lineTotal": 5840,
       "public": 402
     },
@@ -2000,15 +2024,15 @@
       "declarations": 1564,
       "entered": 981,
       "explicit": 924,
-      "line": 6872,
+      "line": 6874,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "66255f0d005067274693f9be38a5f464650892be87fbf51a96ef38dfad3b2805",
+  "inventory": "6cc9b4a92ed952d2c9d963be067d41d53ffb4af5c8cb579f700a2433014f0dec",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "b26e2e5fc7f79d1695586210ed3a148626a314f7cdb6333f64678fc28a27682e",
+  "records": "7667aa842b30838959fed47701c0d4c3b8cb5156d4a2eab466484c78e33b00ff",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2036,5 +2060,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "459a60c3e0c47923fee6aea8ef16ea5a23f361831f3268bdf7ff5ccb75e3e2b8"
+  "tests": "526dd343f5857598385bc4938d81c09300187eec8c93158f282bff14fc212581"
 }

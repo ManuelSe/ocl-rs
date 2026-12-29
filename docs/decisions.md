@@ -1714,3 +1714,16 @@ comparison must never supersede a residual on the default path.
 Pool complementary corrections when individual changes leave different
 failures of the same contract. Demonstrate the combined effect with
 controls for both parts. Preserve individual ratings and reproductions.
+
+## 2026-12-29 · Isolated processes and mirrored trees
+
+Preserve isolated Java processes for tests of file generation, character
+sets and locale settings. When measuring coverage, forward only the
+project JaCoCo argument to the Java worker. Verify the same selection
+both with and without the agent. A higher entry count can reflect
+improved observation of existing tests.
+
+For nested ligand permutations, predict classes by reducing the ordered
+branches from the leaves inward. Check global mirror identity separately
+from mapped parity. Canonical encodings from two toolkits need only
+induce the same partition.

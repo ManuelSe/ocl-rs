@@ -572,6 +572,10 @@ class CandidateComparison(unittest.TestCase):
                 "ExcludedNeighbourTest.mixedNeighbours",
                 "ExcludedNeighbourTest.multipleSelection",
             }),
+            ("syncreator-001", {
+                "ChemicalSpaceTest.roleContributions",
+                "SplitLibraryTest.oxygenInsertion",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

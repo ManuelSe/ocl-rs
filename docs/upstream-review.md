@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [830 characterizations](../validation/deviations/open.json) remain
+All [833 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 398 awaiting review. Of the latter, 175 grouped
-drafts and 223 singles cover 649 findings. Every pending severity and
+87 merged, 76 open, 400 awaiting review. Of the latter, 176 grouped
+drafts and 224 singles cover 652 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -936,6 +936,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | spanningtree-001 | A triangle with edges 2, 3 and 1 in the upper half returns only the edge of weight 1. Filling the ignored lower entries with 42 changes the result to 43. The two lighter edges connect all three vertices and cost 3, regardless of the lower triangle. | [Controls](distance-matrices.md) · local review |
 | queryeditor-002 | Both “exactly 0” and “at least 1” accept both methane and methanol when F is excluded. Only methane matches the zero count and only methanol matches the lower bound. Fluoromethane stays excluded. | [Controls](query-constraints.md) · local review |
 | substructure-005 | A C query at −2 rejects its decoded copy. A C query at 0 accepts that same −2 fragment. Equal explicit oxidation states should match. Different explicit states should fail. | [Controls](query-constraints.md) · local review |
+| goodturing-001 | 600 million singletons in 2.4 billion observations give an unseen probability near −0.31663. A terminal frequency of Integer.MAX_VALUE can give NaN class estimates. Singletons account for one quarter of this sample. Observed and unobserved probability mass must sum to one. | [Controls](sampling-and-mass.md) · local review |
+| smileminimum-001 | Both minimizers throw a line-search exception when started at x = 1 for 2 + (x − 1)². A zero tolerance also loses an exact solution reached in one step. The minimum value is 2 and x should remain at 1. No descent step is required at an exact solution. | [Controls](sampling-and-mass.md) · local review |
+| smileweights-001 | With seed 23 and weights [0, 0.125], index zero is returned in 13 of 32 draws. Multiplying both weights of [0.25, 0.75] by four changes the sampled indices. Only the positive entry may be selected. A common scale factor must preserve the distribution. | [Controls](sampling-and-mass.md) · local review |
 
 ## Documentation only
 

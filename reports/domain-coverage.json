@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        701,
+        713,
         1086
       ],
       "LINE": [
-        1095,
+        1104,
         1551
       ],
       "METHOD": [
@@ -684,7 +684,7 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        640,
+        641,
         822
       ],
       "LINE": [
@@ -852,11 +852,11 @@
     },
     "com.actelion.research.chem.TautomerHelper": {
       "BRANCH": [
-        257,
+        261,
         290
       ],
       "LINE": [
-        306,
+        307,
         308
       ],
       "METHOD": [
@@ -2786,15 +2786,15 @@
     },
     "com.actelion.research.chem.io.AbstractParser": {
       "BRANCH": [
-        59,
+        63,
         80
       ],
       "LINE": [
-        99,
+        103,
         107
       ],
       "METHOD": [
-        15,
+        17,
         18
       ]
     },
@@ -2856,11 +2856,11 @@
     },
     "com.actelion.research.chem.io.CompoundFileHelper": {
       "BRANCH": [
-        281,
+        283,
         297
       ],
       "LINE": [
-        363,
+        364,
         364
       ],
       "METHOD": [
@@ -2912,11 +2912,11 @@
     },
     "com.actelion.research.chem.io.Mol2FileParser": {
       "BRANCH": [
-        98,
+        101,
         128
       ],
       "LINE": [
-        173,
+        175,
         186
       ],
       "METHOD": [
@@ -4248,11 +4248,11 @@
     },
     "com.actelion.research.chem.reaction.Reactor": {
       "BRANCH": [
-        330,
+        335,
         438
       ],
       "LINE": [
-        390,
+        392,
         466
       ],
       "METHOD": [
@@ -4812,7 +4812,7 @@
         120
       ],
       "LINE": [
-        312,
+        314,
         314
       ],
       "METHOD": [
@@ -5220,15 +5220,15 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        729,
+        873,
         1002
       ],
       "LINE": [
-        1265,
+        1531,
         1632
       ],
       "METHOD": [
-        256,
+        272,
         273
       ]
     },

@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 830 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 833 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Nested exchanges](branched-stereo.md) | 2,048 SMILES, 256 identities, 16 meso | Relative stereo and cyclic arms |
+| [Reaction review](review-reactions.md) | Classification, reuse and [library output](split-library.md) | External registry policy |
+| [Drawing](swing-drawing.md) | Headless operations, transforms and stroke state | Zero-width dotted strokes and native devices |
+| [Format callbacks](format-callbacks.md) | XML events, molecular records and parser dispatch | Network and file choosers |
+| [Numerical contracts](sampling-and-mass.md) | Sampling, frequency tables and stationary points | Statistical quality beyond selected samples |
 | [MMFF charge pairs](ccd-mmff.md#charge-separated-pairs) | 586 structures with 24,502 atoms | Default preprocessing still differs on 2BZ |
 | [Fused ring assignments](mmff-fusions.md) | 1,500 inputs in four presentations plus [512 substitutions](mmff-five-ring.md) | Kekulé-sensitive six-ring assignments and energies |
 | [Fragment targets](query-constraints.md) | Excluded neighbour counts and stored oxidation states | Conflicting fragment restrictions |
@@ -404,11 +409,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1071 differences across
-830 focused regressions and 241 related methods. All 769 distinct paired
+time with proposed expectations. The pin produced 1075 differences across
+833 focused regressions and 242 related methods. All 772 distinct paired
 controls passed.
 
-The 3079 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3104 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -430,7 +435,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 558 groups with at least one measured entry. In 301 groups every public
+The [component analysis](scope.md#dependency-group-review) found 559 groups with at least one measured entry. In 305 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 54 groups.
@@ -454,16 +459,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7969 of 13,582 public
-declarations, leaving 5,613 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8110 of 13,582 public
+declarations, leaving 5,472 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 570
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 578
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,247 were entered](../reports/reach.json)
-(80.3%), 7969 were explicitly called (77.6%) and 7693 were both entered and explicitly called. 276 targets without a measured entry
+Of 10,268 public methods and constructors, [8,302 were entered](../reports/reach.json)
+(80.9%), 8110 were explicitly called (79.0%) and 7791 were both entered and explicitly called. 319 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -482,7 +487,7 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 1095 / 1551 | 701 / 1086 |
+| AbstractDepictor | 1104 / 1551 | 713 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 40 / 46 |
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
@@ -518,7 +523,7 @@ is made from internal execution.
 | NamedSubstituents | 35 / 36 | 27 / 28 |
 | RingCollection | 420 / 435 | 362 / 400 |
 | RingHelper | 36 / 37 | 14 / 16 |
-| SSSearcher | 809 / 899 | 640 / 822 |
+| SSSearcher | 809 / 899 | 641 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
@@ -530,7 +535,7 @@ is made from internal execution.
 | StructureInfo | 24 / 24 | 13 / 14 |
 | StructureSearch | 116 / 117 | 68 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
-| TautomerHelper | 306 / 308 | 257 / 290 |
+| TautomerHelper | 307 / 308 | 261 / 290 |
 | TautomerHelper$BondOrders | 19 / 19 | 15 / 16 |
 | TextDrawingObject | 143 / 152 | 58 / 69 |
 | KabschAlignment | 61 / 61 | 17 / 18 |
@@ -671,16 +676,16 @@ is made from internal execution.
 | InteractionAtomTypeCalculator | 175 / 175 | 181 / 196 |
 | InteractionDistanceStatistics | 184 / 195 | 92 / 102 |
 | WaterInteractionHelper | 11 / 11 | 12 / 12 |
-| AbstractParser | 99 / 107 | 59 / 80 |
+| AbstractParser | 103 / 107 | 63 / 80 |
 | CDX2CDXML | 185 / 311 | 78 / 152 |
 | CDXMLParser | 276 / 308 | 164 / 213 |
 | CDXParser | 62 / 65 | 34 / 35 |
 | CompoundFileFilter | 56 / 57 | 28 / 30 |
-| CompoundFileHelper | 363 / 364 | 281 / 297 |
+| CompoundFileHelper | 364 / 364 | 283 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
 | DWARFileCreator | 144 / 147 | 65 / 66 |
 | DWARFileParser | 349 / 374 | 245 / 286 |
-| Mol2FileParser | 173 / 186 | 98 / 128 |
+| Mol2FileParser | 175 / 186 | 101 / 128 |
 | ODEFileParser | 141 / 144 | 102 / 118 |
 | RDFileParser | 130 / 135 | 77 / 84 |
 | RXNFileCreator | 32 / 36 | 9 / 12 |
@@ -778,7 +783,7 @@ is made from internal execution.
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 174 / 178 | 101 / 110 |
 | ReactionSearchSpecification | 61 / 64 | 48 / 64 |
-| Reactor | 390 / 466 | 330 / 438 |
+| Reactor | 392 / 466 | 335 / 438 |
 | SRSearcher | 211 / 211 | 142 / 152 |
 | SRSearcher$1 | 3 / 3 | 8 / 8 |
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
@@ -818,7 +823,7 @@ is made from internal execution.
 | SmoothingSplineInterpolator | 85 / 85 | 47 / 48 |
 | SortedList | 68 / 68 | 46 / 46 |
 | String2DoubleArray | 26 / 35 | 8 / 10 |
-| ByteVec | 312 / 314 | 120 / 120 |
+| ByteVec | 314 / 314 | 120 / 120 |
 | DoubleArray | 134 / 137 | 51 / 52 |
 | IntArray | 216 / 221 | 77 / 80 |
 | IntVec | 742 / 754 | 253 / 257 |
@@ -848,7 +853,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1265 / 1632 | 729 / 1002 |
+| Math | 1531 / 1632 | 873 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
 | RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |

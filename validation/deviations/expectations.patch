@@ -5135,3 +5135,47 @@
    private static final int[] STATES = {-4, -2, 0, 2, 4};
 
    private static StereoMolecule carbon(int state) {
+--- a/FrequencyMassTest.java
++++ b/FrequencyMassTest.java
+@@ -5,7 +5,7 @@
+ import smile.math.Math;
+
+ class FrequencyMassTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static double estimate(int[] r, int[] nr, double[] p) {
+     int[] original = r.clone(), counts = nr.clone();
+--- a/StationaryPointTest.java
++++ b/StationaryPointTest.java
+@@ -5,7 +5,7 @@
+ import smile.math.Math;
+
+ class StationaryPointTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Bowl implements DifferentiableMultivariateFunction {
+     final boolean coupled;
+--- a/WeightedSampleTest.java
++++ b/WeightedSampleTest.java
+@@ -6,7 +6,7 @@
+ import smile.math.Math;
+
+ class WeightedSampleTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void seeded(Runnable check) throws Exception {
+     var task = new FutureTask<Void>(check, null);
+--- a/SplitLibraryTest.java
++++ b/SplitLibraryTest.java
+@@ -13,7 +13,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class SplitLibraryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   static StereoMolecule mol(String s) {

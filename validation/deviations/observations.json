@@ -382,6 +382,7 @@
   "FragmentTreeSearchTest.reuse": "org.opentest4j.AssertionFailedError reuse:114",
   "FragmentTreeSearchTest.ringGeneration": "java.lang.NullPointerException ringGeneration:376",
   "FragmentTreeSearchTest.slotOrder": "org.opentest4j.AssertionFailedError slotOrder:90",
+  "FrequencyMassTest.largeCounts": "org.opentest4j.AssertionFailedError power:32",
   "FunctionalHierarchyTest.dictionaryAndScores": "org.opentest4j.AssertionFailedError dictionaryAndScores:51",
   "FunctionalHierarchyTest.manyOccurrences": "org.opentest4j.AssertionFailedError manyOccurrences:28",
   "GaussianLawTest.fittedAndLimitingLaws": "org.opentest4j.MultipleFailuresError fittedAndLimitingLaws:147",
@@ -930,9 +931,11 @@
   "SparseSupportTest.tableOutput": "org.opentest4j.AssertionFailedError tableOutput:257",
   "SplineBoundaryTest.endpoint": "org.opentest4j.AssertionFailedError endpoint:92",
   "SplineBoundaryTest.residuals": "org.opentest4j.AssertionFailedError residuals:135",
+  "SplitLibraryTest.oxygenInsertion": "org.opentest4j.AssertionFailedError preview:163",
   "StandardizationAuditTest.chargedFragmentOrder": "org.opentest4j.AssertionFailedError chargedFragmentOrder:234",
   "StandardizationAuditTest.explicitAcidProton": "org.opentest4j.AssertionFailedError explicitAcidProton:300",
   "StandardizationAuditTest.strictAzide": "org.opentest4j.AssertionFailedError charges:33",
+  "StationaryPointTest.exact": "java.lang.IllegalArgumentException minimize:35",
   "StatisticalDihedralTest.angularInputs": "org.opentest4j.AssertionFailedError degreeLookup:53",
   "StereoBondProjectionTest.fischerRoundTrip": "java.lang.Exception fischerRoundTrip:241",
   "StereoBondProjectionTest.stripHydrogen": "org.opentest4j.AssertionFailedError stripHydrogen:138",
@@ -1069,5 +1072,6 @@
   "WMFExportTest.repeatWrite": "org.opentest4j.AssertionFailedError decode:85",
   "WMFExportTest.signedVertices": "org.opentest4j.AssertionFailedError signedVertices:390",
   "WMFExportTest.verticalCrops": "org.opentest4j.AssertionFailedError verticalCrops:661",
+  "WeightedSampleTest.scaled": "java.util.concurrent.ExecutionException seeded:14",
   "WindowHistogramTest.rigidWindow": "org.opentest4j.MultipleFailuresError rigidWindow:53"
 }

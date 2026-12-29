@@ -675,3 +675,36 @@ directions. Both integrations produced
 `d8e31453d504496349578784bc507b09406293c9` on 46b34fc3.
 All 649 pending member ratings were visible on desktop and mobile.
 The server and browser guards for molfile-003 still passed.
+
+## December 29 probability and stationary-point changes
+
+The two probability calculations in Smile share a draft with separate
+examples for zero weights and overflow in frequency totals. The
+minimizer change has its own gradient checks. All six application
+orders of the three numerical patches produced the same source on
+each tested base.
+
+The combined integration on 46b34fc3 had 477 proposals and 598
+overlapping pairs before pooling and 476 proposals and 586 pairs
+afterwards. Both gave `5cfda861d2f282099d9e8e66cd6dcab982910f0b`
+without conflicts. All 400 pending drafts reproduced both diff views,
+all 29 altered checks were rejected and all 652 individual ratings
+were visible at both tested widths. The molfile-003 guard still blocked
+the browser request and direct server actions.
+
+## Combined example replay on d8e31453
+
+Alongside the conflict checks, 746 runnable demonstrations across the
+474 open and pending proposals were compared in isolation and together.
+Each isolated overlay used the proposal's changed classes and resources
+on 4a80692d. Both executions used fresh temporary directories. Of 746
+pairs, 740 yielded byte-identical stdout, stderr and exit status.
+Six differed only in stack trace line numbers, the memory diagnostic,
+temporary paths or elapsed time. Four examples intentionally ended
+with the same exception on both builds, covering mismatched array rows,
+truncated fragments, stereo enumeration overflow and uninitialized
+fragment generation. No other differences or timeouts were observed.
+
+This checks the examples supplied with those revisions. It cannot rule
+out every semantic interaction or establish compatibility with future
+upstream commits.

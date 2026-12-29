@@ -36,7 +36,11 @@ class ReactionClassifierTest {
     Path result = folder.resolve("out");
     var command = new ArrayList<String>();
     command.add(Path.of(System.getProperty("java.home"), "bin", "java").toString());
-    Collections.addAll(command, "-ea", "-cp", cp, ReactionClassifierTest.class.getName(), folder.toString());
+    Collections.addAll(
+        command,
+        "-ea", "-cp", cp,
+        ReactionClassifierTest.class.getName(),
+        folder.toString());
     var child = ChildJvm.launch(command)
         .directory(folder.toFile()).redirectOutput(result.toFile()).redirectErrorStream(true).start();
     try {
