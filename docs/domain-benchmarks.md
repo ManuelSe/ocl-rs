@@ -1,5 +1,10 @@
 # Warm Java domain benchmarks
 
+The current v4 plan adds [MMFF94 energy and gradient
+checks](mmff-benchmark.md) to the four v3 workloads below. Five kernels
+with three forks at two worker counts give 30 JVMs. The same timing
+and variation rules apply. Archived reports need their original protocol.
+
 Run from a prepared Linux checkout with JDK 21 and the clean pinned
 submodule. Use `python3 scripts/project.py setup` first on a new checkout.
 The [driver](../scripts/domain_bench.py) leaves the pilot
@@ -58,7 +63,7 @@ especially partial correspondences, large targets and new query classes.
 
 ## Timing protocol
 
-Three fresh JVMs per kernel and worker count give 24 processes. The
+In v3 three fresh JVMs per kernel and worker count give 24 processes. The
 kernel order rotates and the worker order alternates. Each JVM uses G1,
 128 MiB initial heap, 512 MiB maximum heap and two active processors.
 Protocol v2 uses HotSpot's `-Xbatch` to wait for requested compilation.
