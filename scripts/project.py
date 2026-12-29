@@ -527,6 +527,7 @@ def main():
             run(sys.executable, "scripts/test_two_rotors.py")
             run(sys.executable, "scripts/test_handed_conformers.py")
             run(sys.executable, "scripts/test_inverse_effect.py")
+            run(sys.executable, "scripts/test_torsion_pairs.py")
             run(sys.executable, "scripts/test_return_depth.py")
             run(sys.executable, "scripts/test_three_rotors.py")
             run(sys.executable, "scripts/test_audit_three_rotors.py")
