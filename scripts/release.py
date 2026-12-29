@@ -205,11 +205,13 @@ def check_stochastic(plan, evidence):
         require(delta + study["radius"] < study["margin"], "inconclusive interval")
 
 
-def check_packet(scope, runs, packet, review, trusted, reports):
+def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
     The caller must obtain the trusted digest separately. No value read
-    from the packet or review supplies that trust. Production has no anchor.
+    from the packet or review supplies that trust. Supply current input
+    hashes, per-test calls and mutant outcomes independently of the packet.
+    Production has no anchor.
     """
     require(trusted and digest(review) == trusted, "untrusted review")
     fields(review, "decision reviewer date findings scope packet".split())
@@ -241,13 +243,18 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         size = 40 if role == "pin" else 64
         require(re.fullmatch(r"[0-9a-f]{%d}" % size, value), "invalid " + role)
     require(runs["binding"] == binding, "different execution inputs")
+    fields(current, ["binding", "calls", "kills"])
+    require(current["binding"] == binding, "stale execution inputs")
     tests = names(scope["tests"])
     require(names(runs["passed"]) == tests, "suite")
     require(runs["skipped"] == [] and runs["failed"] == [], "unsuccessful tests")
     signatures = keys(scope["signatures"])
     fields(runs["calls"], tests)
-    for called in runs["calls"].values():
-        require(names(called, empty=True) <= signatures, "unclassified call")
+    fields(current["calls"], tests)
+    for test, called in runs["calls"].items():
+        actual = names(called, empty=True)
+        require(actual <= signatures, "unclassified call")
+        require(actual == names(current["calls"][test], empty=True), "changed test calls")
 
     domains = keys(scope["domains"])
     issues = keys(scope["discrepancies"], empty=True)
@@ -256,6 +263,7 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         f"{d}/{r}" for d in domains for r in ("branches", "lines", "mutation")
     }
     fields(scope["measurements"], measurements)
+    fields(current["kills"], {d + "/mutation" for d in domains})
     roles.update(measurements)
     roles.update(i + "/scientific" for i in issues)
     fields(scope["artifacts"], roles)
@@ -280,6 +288,15 @@ def check_packet(scope, runs, packet, review, trusted, reports):
         keys(report["evidence"])
         if role in measurements:
             check_measurement(role, scope["measurements"][role], report["evidence"], tests)
+            if role.endswith("/mutation"):
+                recorded = report["evidence"]["observed"]
+                observed = current["kills"][role]
+                fields(observed, recorded)
+                for mutant, witnesses in recorded.items():
+                    require(
+                        set(witnesses) == names(observed[mutant], empty=True),
+                        "different mutation witnesses",
+                    )
         elif role == "release":
             check_corpus(scope[role], report["evidence"])
         elif role == "benchmark":
@@ -351,9 +368,9 @@ def check_packet(scope, runs, packet, review, trusted, reports):
                       reports[issue + "/scientific"], decision, tests, outcomes)
 
 
-def consistent(scope, runs, packet, review, trusted, reports):
+def consistent(scope, runs, packet, review, trusted, reports, *, current):
     try:
-        check_packet(scope, runs, packet, review, trusted, reports)
+        check_packet(scope, runs, packet, review, trusted, reports, current=current)
     except (
         KeyError,
         TypeError,

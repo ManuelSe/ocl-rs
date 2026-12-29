@@ -23,6 +23,7 @@ runs during verify. The exercise checks the following responsibilities.
 |---|---|
 | Independent scope | Input digests, authors, required tests, operations and behavior witnesses, component classifications, domains, discrepancies and expected measurement inputs |
 | Executed runs | Identical bindings, complete named results, calls per test, successful replay, release corpus, stochastic, benchmark and CI measurements and per-domain line, branch and mutation evidence |
+| Independent comparison | Current pin, jar, resources, corpus, test, comparator and inventory digests, per-test calls and per-mutant witnesses |
 | Candidate packet | Scope and run digests, classification reasons, a tested target per behavior, rationales for grouping, independent and boundary evidence, negative controls, bounded dispositions |
 | External review | Exact packet and scope digests, independent reviewer, review date, findings and decision. Its digest must be authenticated outside the packet. |
 
@@ -183,17 +184,25 @@ binding digests after each change. Skip four regenerated fields that
 would simply be overwritten. Of 1,811 individual positions, 1,224 are in
 report payloads and 587 are in the surrounding objects.
 
-All 1,811 null substitutions and 1,811 incorrect containers were rejected.
-Of 1,811 omissions, 1,808 were rejected. Removing either one of two eligible
-mutation witnesses still leaves the claimed kill. Removing both fails.
-The other accepted omission leaves the call list for T.control empty.
-The test still has its named negative role and recorded outcomes. The
-operation witnesses in this fixture are T.normal and T.edge.
+All 5,433 omissions, null substitutions and incorrect containers were
+rejected. The earlier check accepted three omissions. Removing either
+test from a two-test mutant kill preserved the kill count. Removing
+the sole recorded call from T.control preserved its role as a negative
+control. Neither change disturbed any required operation witness.
 
-A valid consistency check cannot establish which code ran inside a
-control. For production, compare the call lists with independently
-derived evidence and inspect how each control fails. An indirect test
-can be valuable even when it has no direct call to the signature.
+The rehearsal now requires a separate `current` argument. Its seven
+input hashes must agree with the reviewed inputs even if an entire
+older packet, its reports and its authenticated review still agree with
+one another. Per-test targets and per-mutant witnesses must match the
+independent lists as sets. Duplicates fail. A known indirect test may
+have an empty list. A surviving mutant must have an explicit empty list.
+In each case the independent comparison must confirm the empty list.
+
+This fixture supplies synthetic comparison data. In production these
+values must come from independently checked current inputs, attributed
+calls and the original mutation run. Copying these fields from a packet
+would defeat the comparison. A fresh stochastic rerun may exercise
+different paths and cannot replace the original execution record.
 
 Run from the checkout root with Python 3.12 and assertions enabled.
 
@@ -245,12 +254,8 @@ for role in [*t.reports, "scope", "runs", "packet", "review"]:
                 ok = t.evaluate()
             if ok:
                 accepted.add((role,path,op))
-assert total == {"omit":777, "null":777, "container":777}
-assert accepted == {
-    ("graph/mutation", ("observed","edge",0), "omit"),
-    ("graph/mutation", ("observed","edge",1), "omit"),
-    ("runs", ("calls","T.control",0), "omit"),
-}
+assert total == {"omit":1811, "null":1811, "container":1811}
+assert not accepted
 t.build()
 t.reports["graph/mutation"]["evidence"]["observed"]["edge"] = []
 assert not t.remeasure("graph/mutation")

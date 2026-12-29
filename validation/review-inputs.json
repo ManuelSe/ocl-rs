@@ -62,7 +62,7 @@
       "scripts/rdkit_rxn.py": "9f76c7693ffaf0ba38753d2f55c0c1a236f5516354b255ef29b29fb4ed0c19e1",
       "scripts/record_bench.py": "853c40a4e9ee326af9fe9722bcd53c18edf2e0a77fc281bfc8961f8b11b0bb65",
       "scripts/relative_chains.py": "e052973d3c7cc0fbe766e055746b440568da0e067a5e84c96c76e21d35a1610c",
-      "scripts/release.py": "f5fa5bf94212122164e19a43bc9f1402be0e7021f8c37e4a9c1f1ff69aed7ac0",
+      "scripts/release.py": "3e903f5ec2de29b7e837af219d09d8577a54fe64d79081a879b252ad04b59741",
       "scripts/requirements.txt": "eeee65f69622878f48408f368aa5a70563a97cfcea0594116d957df6b5521929",
       "scripts/resource_inventory.py": "dfc515d2b19e875070d08469fcc16df9c39eeaf3f864073207d003f8240fdfb3",
       "scripts/return_depth.py": "2c0c6804237c0ea1565397c002a797d3ebf4490399b795f704db663736c50e1b",
@@ -95,7 +95,7 @@
       "scripts/test_maven.py": "ee9c55a64cae1ef506b15ba43101c1aa25b62f13fe2fb442f01b7e102a2527a5",
       "scripts/test_movement_reports.py": "fa83c1b88786057af7f8896c50ffafbba08bd0d110c00f45cbb1a5fccb1f1784",
       "scripts/test_record_bench.py": "1a39d8205f57a101e26a731acbad8a4ebcbe675b02288202398288fec77db886",
-      "scripts/test_release.py": "91e3f33fa3a451637ecc6dcb46a1e3e75313ea1b41f61e5dcf419885d95f7eeb",
+      "scripts/test_release.py": "bdc7b51b787bcd74757840199b4a21af0424cda82b6ff47483980e9528ebee5c",
       "scripts/test_return_depth.py": "ac119694d8d39f1f728265140b3870776752a6d7c5eba0259858c650f1fe8177",
       "scripts/test_return_stops.py": "c62bdbebb5374c6278062e5b8cae02bbc809438a14308fe042ce39935fa36e62",
       "scripts/test_review_merges.py": "964de9326de38935517a862de4223207e48ff491e8057061306f69c38393344f",
@@ -829,6 +829,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "a3718793271eb2b63a4c34113aa0fe3ac5b657f81e88e403b6dfedb790188d26",
+  "scope": "4d494f803399bb630043425c5a548cdee75993b03a7455e8a03ce2964a0f03c0",
   "status": "pending-independent-review"
 }

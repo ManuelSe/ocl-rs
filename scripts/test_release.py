@@ -16,6 +16,7 @@ class ReleaseEvidence(unittest.TestCase):
             for k in "jar resources corpus tests comparators inventory".split()
         }
         binding["pin"] = "a" * 40
+        self.current = dict(binding=dict(binding))
         self.scope = dict(
             binding=dict(binding),
             authors=["author"],
@@ -173,6 +174,10 @@ class ReleaseEvidence(unittest.TestCase):
             date="2026-01-01",
             findings="Synthetic packet for consistency tests only",
         )
+        self.current["kills"] = {
+            "graph/mutation": {"edge": ["T.edge", "T.control"], "default": []}
+        }
+        self.current["calls"] = deepcopy(self.runs["calls"])
         self.bind()
 
     def bind(self):
@@ -182,12 +187,45 @@ class ReleaseEvidence(unittest.TestCase):
 
     def evaluate(self):
         return consistent(
-            self.scope, self.runs, self.packet, self.review, self.anchor, self.reports
+            self.scope, self.runs, self.packet, self.review, self.anchor, self.reports,
+            current=self.current,
         )
 
     def test_intact_fixture_and_absent_trust(self):
         self.assertTrue(self.evaluate())
         self.anchor = None
+        self.assertFalse(self.evaluate())
+
+    def test_whole_archive_against_current_inputs(self):
+        # The review and all recorded digests remain intact in every case.
+        for role, value in self.current["binding"].items():
+            with self.subTest(role=role):
+                self.build()
+                self.current["binding"][role] = "b" * len(value)
+                self.assertFalse(self.evaluate())
+                del self.current["binding"][role]
+                self.assertFalse(self.evaluate())
+        for bad in [None, {}, {"binding": self.scope["binding"]}]:
+            self.current = bad
+            self.assertFalse(self.evaluate())
+
+    def test_control_call_omission_after_rebinding(self):
+        self.runs["calls"]["T.control"] = []
+        self.bind()
+        self.assertFalse(self.evaluate())
+        # A known indirect control is still allowed.
+        self.current["calls"]["T.control"] = []
+        self.assertTrue(self.evaluate())
+
+    def test_independent_call_map(self):
+        self.group("C.other")
+        self.current["calls"]["T.normal"].append("C.other")
+        self.runs["calls"]["T.normal"].insert(0, "C.other")
+        self.bind()
+        self.assertTrue(self.evaluate())
+        self.current["calls"]["T.normal"].append("C.other")
+        self.assertFalse(self.evaluate())
+        del self.current["calls"]["T.normal"]
         self.assertFalse(self.evaluate())
 
     def group(self, alias, target="C.h", test="T.normal"):
@@ -222,10 +260,12 @@ class ReleaseEvidence(unittest.TestCase):
         self.scope["signatures"]["C.h"]["normal"].append(test)
         self.group("C.other", test=test)
         self.runs["calls"]["T.normal"].append("C.other")
+        self.current["calls"] = deepcopy(self.runs["calls"])
         self.bind()
         self.assertTrue(self.evaluate())
         # The suite still calls both operations, but this test lost its target.
         self.runs["calls"][test] = ["C.other"]
+        self.current["calls"] = deepcopy(self.runs["calls"])
         self.bind()
         self.assertFalse(self.evaluate())
 
@@ -233,6 +273,7 @@ class ReleaseEvidence(unittest.TestCase):
         first = self.group("C.first")
         self.group("C.second", target="C.first")
         self.runs["calls"]["T.normal"].extend(["C.first", "C.second"])
+        self.current["calls"] = deepcopy(self.runs["calls"])
         self.bind()
         self.assertFalse(self.evaluate())
         first["target"] = "C.second"
@@ -325,11 +366,6 @@ class ReleaseEvidence(unittest.TestCase):
         # bind() writes these fields unconditionally. Test stale digests separately.
         generated = {("packet", "scope"), ("packet", "observations"),
                      ("review", "scope"), ("review", "packet")}
-        allowed = {
-            ("graph/mutation", ("observed", "edge", 0)),
-            ("graph/mutation", ("observed", "edge", 1)),
-            ("runs", ("calls", "T.control", 0)),
-        }
         accepted = set()
         for role in [*self.reports, "scope", "runs", "packet", "review"]:
             self.build()
@@ -356,7 +392,7 @@ class ReleaseEvidence(unittest.TestCase):
                     if ok:
                         self.assertEqual(op, "omit", (role, path))
                         accepted.add((role, path))
-        self.assertEqual(accepted, allowed)
+        self.assertEqual(accepted, set())
         self.build()
         self.reports["graph/mutation"]["evidence"]["observed"]["edge"] = []
         self.assertFalse(self.remeasure("graph/mutation"))
@@ -615,6 +651,21 @@ class ReleaseEvidence(unittest.TestCase):
                     observed=observed, total=total, covered=covered
                 )
                 self.assertFalse(self.remeasure(role))
+
+    def test_mutant_witnesses_with_identical_counts(self):
+        role = "graph/mutation"
+        observed = self.current["kills"][role]
+        observed["edge"].reverse()
+        self.assertTrue(self.evaluate())
+        observed["edge"].pop()
+        self.assertFalse(self.evaluate())
+        self.reports[role]["evidence"]["observed"]["edge"] = ["T.control"]
+        self.assertTrue(self.remeasure(role))
+        observed["edge"].append("T.control")
+        self.assertFalse(self.evaluate())
+        observed["edge"].pop()
+        del observed["default"]
+        self.assertFalse(self.evaluate())
 
     def test_mutant_outcomes(self):
         role = "graph/mutation"

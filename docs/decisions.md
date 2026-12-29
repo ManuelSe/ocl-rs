@@ -1900,3 +1900,11 @@ reaction sides. Pair MMFF water preparation with report numbering to test
 the rows exposed by corrected preparation. Keep docking derivatives separate.
 Track asymmetric COD key availability as a model question. No reference
 inputs, tolerances or scientific defaults have been changed.
+
+## December 29 · Compare release packets with independent records
+
+Require separately supplied current input hashes, calls per test and
+witnesses per mutant in the synthetic consistency check. Totals alone
+can hide loss of a witness. Ignore order within each list while requiring
+unique entries and explicit empty lists for indirect tests and survivors.
+Authentication and the production release path remain outstanding.

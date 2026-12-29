@@ -6,6 +6,15 @@ the domain matrix. Review the [856 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 29 detached release checks
+
+The [release rehearsal](release-checks.md#field-level-rehearsal) now requires
+current inputs, attributed calls and mutant witnesses supplied separately.
+Run `python3 scripts/test_release.py` for all 39 tests. The documented
+example rejects all 5,433 field changes, including the three omissions
+previously accepted. These synthetic tests do not verify a real reviewer
+or authorize the port.
+
 ## December 29 edits before repaint and atom order
 
 [Editor undo](review-editor.md) before the first layout exposed a failure

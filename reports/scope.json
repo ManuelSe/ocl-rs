@@ -2043,12 +2043,12 @@
     },
     "math": {
       "both": 1714,
-      "branch": 7644,
+      "branch": 7642,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1816,
       "explicit": 1794,
-      "line": 15595,
+      "line": 15594,
       "lineTotal": 18603,
       "public": 2015
     },

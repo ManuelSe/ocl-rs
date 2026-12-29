@@ -4,6 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Release rehearsal](release-checks.md#field-level-rehearsal) | 39 tests, all 5,433 field changes rejected | Synthetic data only, external authentication pending |
 | [Editor undo](review-editor.md) | 216 sequences each with assertions on and off | Native event timing and clipboard |
 | [MMFF input order](mmff-order-paths.md) | 1,728 water cases and chlorine controls | Separate docking correction required |
 | [Flexophore selection](visible-mode.md) | 3,030 checks on point identity and properties | Compact descriptor semantics |
