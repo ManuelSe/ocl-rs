@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 712 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 715 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Reaction seeds](reaction-seeds.md) | Seven tests and repeated mappings | Larger reaction families |
+| [Node scores](node-similarity.md) | Five direct and factory modes | Prevalence of large nodes |
+| [Structure lookup](structure-lookups.md) | Eight tests covering 17 signatures | Missing column policy |
+| [CCD rings](ring-shortcuts.md#ccd-development-records) | 41,840 paired records | Seven long retries unresolved |
 | [Shortcut checks](ring-shortcuts.md) | 3,060 chorded cycles plus controls | Enumeration limit in large systems |
 | [List filtering](subsumption.md) | Paths and cycles with five preparation levels | Strict edge subset convention |
 | [Local geometry](rule-geometry.md) | Seven tests including amide and ester rule order | Global poses and downstream convergence |
@@ -316,11 +320,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 874 differences across
-712 focused regressions and 162 related methods. All 652 distinct paired
+time with proposed expectations. The pin produced 877 differences across
+715 focused regressions and 162 related methods. All 655 distinct paired
 controls passed.
 
-The 2454 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2473 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -342,7 +346,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 395 groups with at least one measured entry. In 163 groups every public
+The [component analysis](scope.md#dependency-group-review) found 396 groups with at least one measured entry. In 165 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 31 groups.
@@ -361,16 +365,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5595 of 13,582 public
-declarations, leaving 7,987 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5635 of 13,582 public
+declarations, leaving 7,947 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 348
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 353
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,258 were entered](../reports/reach.json)
-(60.9%), 5595 were explicitly called (54.5%) and 5456 were both entered and explicitly called. 139 targets without a measured entry
+Of 10,268 public methods and constructors, [6,268 were entered](../reports/reach.json)
+(61.0%), 5635 were explicitly called (54.9%) and 5482 were both entered and explicitly called. 153 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -425,7 +429,7 @@ is made from internal execution.
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 420 / 435 | 362 / 400 |
 | RingHelper | 36 / 37 | 14 / 16 |
-| SSSearcher | 792 / 899 | 619 / 822 |
+| SSSearcher | 792 / 899 | 620 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
@@ -433,9 +437,9 @@ is made from internal execution.
 | SmilesParser | 633 / 820 | 608 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
-| StereoMolecule | 225 / 238 | 193 / 230 |
+| StereoMolecule | 225 / 238 | 197 / 230 |
 | StructureInfo | 24 / 24 | 13 / 14 |
-| StructureSearch | 38 / 117 | 16 / 74 |
+| StructureSearch | 116 / 117 | 68 / 74 |
 | StructureSearchSpecification | 51 / 56 | 47 / 66 |
 | TautomerHelper | 306 / 308 | 257 / 290 |
 | TautomerHelper$BondOrders | 19 / 19 | 15 / 16 |
@@ -690,7 +694,7 @@ is made from internal execution.
 | SRSearcher$1 | 3 / 3 | 8 / 8 |
 | SRSearcher$2 | 3 / 3 | 8 / 8 |
 | Transformer | 71 / 71 | 40 / 42 |
-| TransformerRule | 71 / 96 | 41 / 76 |
+| TransformerRule | 92 / 96 | 58 / 76 |
 | ChemicalRule | 125 / 157 | 96 / 142 |
 | ChemicalRuleEnhancedReactionMapper | 99 / 116 | 40 / 64 |
 | MappingScorer | 96 / 113 | 105 / 136 |

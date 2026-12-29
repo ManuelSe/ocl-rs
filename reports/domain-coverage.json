@@ -684,7 +684,7 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        619,
+        620,
         822
       ],
       "LINE": [
@@ -796,7 +796,7 @@
     },
     "com.actelion.research.chem.StereoMolecule": {
       "BRANCH": [
-        193,
+        197,
         230
       ],
       "LINE": [
@@ -824,15 +824,15 @@
     },
     "com.actelion.research.chem.StructureSearch": {
       "BRANCH": [
-        16,
+        68,
         74
       ],
       "LINE": [
-        38,
+        116,
         117
       ],
       "METHOD": [
-        5,
+        7,
         7
       ]
     },
@@ -4318,11 +4318,11 @@
     },
     "com.actelion.research.chem.reaction.TransformerRule": {
       "BRANCH": [
-        41,
+        58,
         76
       ],
       "LINE": [
-        71,
+        92,
         96
       ],
       "METHOD": [

@@ -1,0 +1,63 @@
+{
+  "capture": "9f47d671063d90cab9a83db6e66a3708893213c72ba9825292201175a89a6139",
+  "completed": 41841,
+  "controls": 7,
+  "inputs": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "library": "5dfaec17b7f5deb05ceee904d5d61d59e893eeadf6aad72e24555ece3e122eb4",
+  "original": {
+    "anyChange": 0,
+    "anyMiss": 0,
+    "capacity": 70,
+    "changed": 0,
+    "cycles": 276079,
+    "cyclic": 38349,
+    "falsePositive": 0,
+    "missed": 0,
+    "rotated": 6000236,
+    "shortcut": 152634,
+    "wrongMaximum": 0
+  },
+  "paired": {
+    "cycles": 59,
+    "eitherChanged": 0,
+    "eitherWrong": 0,
+    "maximum": 15,
+    "maximumAtCapacity": 15,
+    "reported": 15
+  },
+  "records": 41857,
+  "reversed": {
+    "anyChange": 0,
+    "anyMiss": 0,
+    "capacity": 70,
+    "changed": 0,
+    "cycles": 275881,
+    "cyclic": 38349,
+    "falsePositive": 0,
+    "missed": 0,
+    "rotated": 5967128,
+    "shortcut": 152333,
+    "wrongMaximum": 0
+  },
+  "script": "025c8ffa1b56ee0f6df2a14f201ea61acab08626da30f746f476a49fd8ad7880",
+  "seconds": 10,
+  "source": "c611aa755b978ef98ae3a8421d7240bdc1d7f913ad3ccdb7a047a776676ef1e9",
+  "timeouts": [
+    "60C",
+    "9UK",
+    "A1JAD",
+    "A1JGJ",
+    "C8L",
+    "CB5",
+    "CWO",
+    "GXW",
+    "JGH",
+    "JQJ",
+    "OSW",
+    "OWK",
+    "OY5",
+    "OY8",
+    "UZC",
+    "ZRW"
+  ]
+}

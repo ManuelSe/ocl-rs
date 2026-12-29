@@ -715,7 +715,10 @@
     "docking-016",
     "selforganizer-007",
     "ring-004",
-    "extfunc-013"
+    "extfunc-013",
+    "automap-001",
+    "search-009",
+    "ppnode-009"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

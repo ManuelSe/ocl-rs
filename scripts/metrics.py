@@ -1274,8 +1274,11 @@ def check_tests(cases):
             "selforganizer-007",
             "ring-004",
             "extfunc-013",
+            "automap-001",
+            "search-009",
+            "ppnode-009",
         }
-        and len(deviations) == len(gate["unresolved"]) == 712,
+        and len(deviations) == len(gate["unresolved"]) == 715,
         "review discrepancy registry",
     )
     for d in deviations:

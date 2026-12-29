@@ -7138,5 +7138,35 @@
     "evidence": "docs/subsumption.md",
     "observed": "Ethane is kept alongside propane even after helper preparation. A three-carbon path is also kept alongside its triangle when both are marked as fragments.",
     "expected": "Only the larger structure should remain in each proper containment pair. Duplicate entries should stay in place."
+  },
+  {
+    "id": "automap-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReactionSeedTest.sparseSeed",
+    "control": "ReactionSeedTest.seededRecursion",
+    "evidence": "docs/reaction-seeds.md",
+    "observed": "Assigning the two carbons label 42 throws ArrayIndexOutOfBoundsException before the oxygens are paired.",
+    "expected": "The two carbon labels should remain 42 and both oxygens should be assigned the free label 1."
+  },
+  {
+    "id": "search-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureLookupTest.generatedDescriptors",
+    "control": "StructureLookupTest.suppliedDescriptors",
+    "evidence": "docs/structure-lookups.md",
+    "observed": "At a FragFp threshold of 1, CCO.NN matches ethanol with the supplied largest-fragment fingerprint and misses it with the fingerprint calculated by StructureSearch.",
+    "expected": "The same query and row should match whether the requested fingerprint is supplied or calculated."
+  },
+  {
+    "id": "ppnode-009",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NodeSimilarityTest.reuseByModeAndSize",
+    "control": "NodeSimilarityTest.fiveModes",
+    "evidence": "docs/node-similarity.md",
+    "observed": "After simple mode has been selected, a request for carbon mode still gives 0.844856 for carbon versus oxygen. Comparing a realized node with 21 valid types to itself throws.",
+    "expected": "The requested carbon rule excludes the cross-element pair. The wide self-comparison has a perfect match for every type."
   }
 ]

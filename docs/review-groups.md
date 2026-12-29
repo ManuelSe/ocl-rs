@@ -304,3 +304,13 @@ were clean. Both aggregate orders gave tree
 portable comparison outcomes. There were 361 pending decisions covering
 530 findings. Both sorting directions and all 530 assessments were
 checked in the browser at 390 and 1,430 pixels. The PR 280 hold remains.
+
+## Reaction seeds and similarity queries
+
+At the 440-head checkpoint 76 open changes and 364 drafts were
+combined against 46b34fc3. All 691 overlapping pairs merged in both
+orders. The independent integration gave the same tree
+`3484dd6a38d28ceb6b6ad9b29b612b65559b80d1`.
+The search proposal combines both descriptor paths. The PPNode
+proposal covers serial scoring and workspace size. Seed numbering
+is independent. The existing molfile hold remains in force.

@@ -217,3 +217,5 @@ corruption checks were rejected. Replaying the same captures twice
 gave identical report bytes. Use the command above with
 `reports/local/ccd-merged208` as the second directory. All 10,569
 reserved entries stayed outside Java evaluation.
+
+See also the [independent ring distance checks](ring-shortcuts.md#ccd-development-records) on the same development partition.

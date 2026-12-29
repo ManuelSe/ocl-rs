@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [712 characterizations](../validation/deviations/open.json) remain
+All [715 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 361 awaiting review. Of the latter, 120 grouped
-drafts and 241 singles cover 530 findings. Every pending severity and
+87 merged, 76 open, 364 awaiting review. Of the latter, 120 grouped
+drafts and 244 singles cover 533 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -813,6 +813,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | selforganizer-007 | The same unsaturated amide gives three torsion rules in one atom order and two in the other. Changing only the order of the plane rules reproduces the difference. A torsion covered by a single plane should be skipped wherever that plane occurs. Both linker rotations should be retained. | [Controls](rule-geometry.md) · local review |
 | ring-004 | The largest ring is reported as five for some labelings of a triangle fused to a four-membered ring. The shared bond shortens the five-atom perimeter. Both starting points should exclude it and leave a largest size of four. | [Controls](ring-shortcuts.md) · local review |
 | extfunc-013 | Ethane is kept alongside propane even after helper preparation. A three-carbon path is also kept alongside its triangle when both are marked as fragments. Only the larger structure should remain in each proper containment pair. Duplicate entries should stay in place. | [Controls](subsumption.md) · local review |
+| automap-001 | Assigning the two carbons label 42 throws ArrayIndexOutOfBoundsException before the oxygens are paired. The two carbon labels should remain 42 and both oxygens should be assigned the free label 1. | [Controls](reaction-seeds.md) · local review |
+| search-009 | At a FragFp threshold of 1, CCO.NN matches ethanol with the supplied largest-fragment fingerprint and misses it with the fingerprint calculated by StructureSearch. The same query and row should match whether the requested fingerprint is supplied or calculated. | [Controls](structure-lookups.md) · local review |
+| ppnode-009 | After simple mode has been selected, a request for carbon mode still gives 0.844856 for carbon versus oxygen. Comparing a realized node with 21 valid types to itself throws. The requested carbon rule excludes the cross-element pair. The wide self-comparison has a perfect match for every type. | [Controls](node-similarity.md) · local review |
 
 ## Documentation only
 

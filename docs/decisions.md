@@ -1472,3 +1472,12 @@ the buriedness loop. Retain the 120 second limit and the same result
 checks. Keep all four proposals separate because they concern receptor
 occupancy, plane selection, ring traversal and list filtering. Each
 incorporates the related variants for its contract.
+
+## 2026-12-29 · Reference graphs and search contracts
+
+Use an independent shortest-path calculation on the development CCD
+projection. Report timeouts separately and keep the bounded enumeration
+limitation visible. Add the real 0GX example to ring-004 without
+opening a second proposal. Record automap-001 at S2-A. Retain S2-B
+for search-009 and ppnode-009 because the fallback contract and the
+frequency of very large nodes are uncertain.

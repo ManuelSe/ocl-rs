@@ -3961,3 +3961,35 @@
    @TempDir Path temp;
 
    private static StereoMolecule parse(String text) {
+--- a/ReactionSeedTest.java
++++ b/ReactionSeedTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReactionSeedTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String s) {
+     var parser = new SmilesParser();
+--- a/StructureLookupTest.java
++++ b/StructureLookupTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructureLookupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String R = "F[C@](Cl)(Br)I", S = "F[C@@](Cl)(Br)I";
+   private static final DescriptorHandlerLongFFP512 FP =
+       DescriptorHandlerLongFFP512.getDefaultInstance();
+--- a/NodeSimilarityTest.java
++++ b/NodeSimilarityTest.java
+@@ -10,6 +10,6 @@
+ import org.junit.jupiter.api.Test;
+
+ public class NodeSimilarityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int C = 390, N = 391, O = 392, F = 9, SP2_O = 264;
+   private static final double EPS = 1e-11;
