@@ -281,3 +281,34 @@ All nine altered copies described above were rejected after their outer
 digests were recomputed. The separate benzene pilot retained the IDCode
 `gFp@DiTt@@@` with a median of 66.14 ms per 1,000 records after three
 warmups, ranging from 47.87 to 74.18 ms over seven measured batches.
+
+## December 29 stereo benchmark
+
+Protocol v3 completed 24 fresh processes in 117.1 seconds at commit
+0033697. The saved report passed a separate replay. Both benchmark
+test modules passed four tests each, including replacement of all
+stereo digests at once. On private copies of the input, replacing
+the second ligand ordering with its mirror, removing both isotope
+labels in one pair, swapping an alkene geometry and switching an
+alanine configuration each stopped the JVM at the partition check.
+
+The initial one-minute load was 21.96 with parallel validation active.
+No scaling claim is made. Rates and median absolute deviations are
+in operations per second. Batch latencies are in milliseconds.
+
+| Work | Workers | Median | MAD | p50 / p95 / p99 ms | Peak KiB | Variable | Ratio |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | ---: |
+| carbonyl | 1 | 679,979 | 28,837 | 5.72 / 9.30 / 13.30 | 154,688 | no | — |
+| carbonyl | 2 | 1,594,455 | 197,392 | 5.39 / 9.02 / 11.32 | 155,312 | yes | 2.34× |
+| ffp512 | 1 | 2,167 | 194 | 31.62 / 45.88 / 54.91 | 154,372 | yes | — |
+| ffp512 | 2 | 3,001 | 307 | 37.66 / 57.82 / 113.97 | 171,372 | yes | 1.38× |
+| rigidFit | 1 | 202,998 | 16,168 | 9.23 / 14.03 / 28.30 | 150,420 | yes | — |
+| rigidFit | 2 | 290,578 | 75,604 | 10.25 / 23.22 / 63.09 | 150,468 | yes | 1.43× |
+| stereo | 1 | 171,621 | 45,944 | 1.14 / 2.52 / 11.09 | 157,472 | yes | — |
+| stereo | 2 | 158,522 | 11,108 | 1.27 / 4.34 / 10.47 | 160,992 | yes | 0.92× |
+
+The local report payload has SHA-256
+`47eeaf490b521be1864f9674c08d12390ba4813df3e67f57b0f7a0ff8bf4ca67`.
+The separate benzene pilot retained `gFp@DiTt@@@` with a median
+of 59.51 ms over seven measured batches after three warmups.
+Use the historical verifier for older protocols.
