@@ -1677,3 +1677,15 @@ and input permutation. Keep untyped inputs and shared discrepancies in
 the [ion report](ccd-mmff.md). Require a nonzero exit for residuals.
 Do not change a supplied charge, delete H or reclassify a failure as a
 pass to match another toolkit.
+
+## 2026-12-29 · Editor review and draft integrity
+
+Check mapped positions as well as CIP assignments whenever fragment
+and combined molecule helper states can differ. Preserve the failing
+original revision for review and require new evidence for the replacement.
+A passing combined check conveys no approval.
+
+Keep reviewed diffs byte-exact. Git may use longer abbreviated object
+names as the repository grows. Reproduce both context lengths from
+the same commit with the recorded abbreviation length and preserve
+line endings. Reject any other discrepancy.

@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        699,
+        701,
         1086
       ],
       "LINE": [
-        1093,
+        1095,
         1551
       ],
       "METHOD": [

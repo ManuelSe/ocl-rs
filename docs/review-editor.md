@@ -76,8 +76,8 @@ A three-way merge against the integration source with the original
 editor patch removed matched the independently assembled source.
 All 22 tests in the four editor JUnit classes passed on each revised
 build under both assertion settings, using the appropriate expectations
-for unrelated editor proposals. Two additional methods in the review
-variant of EditorStereoTest exercise the following cases.
+for unrelated editor proposals. Two additional methods now in the main
+EditorStereoTest exercise the following cases.
 
 - 72 layouts combine H, D and T, wedge to Br or hydrogen, hydroxyl in
   a separate component, both component orders, initial merged CIP on
@@ -150,3 +150,11 @@ for mode in -ea -da; do
   probe "$mode" "$INTEGRATED:$UNION" editor
 done
 ```
+
+## Revision for review
+
+Revision `fa6df2493a223a89fa4500b956d007e8a939a4c6` supersedes
+`30b7e3a7`. Use the replacement source for REVISED and its merged
+classes for INTEGRATED. The [combined tree](review-groups.md)
+passed the portable suite with both additional methods. Both fail at
+the mapped position checks on the pin when correction is required.

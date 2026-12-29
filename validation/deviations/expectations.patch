@@ -5003,3 +5003,25 @@
 
    private static StereoMolecule molecule(String smiles) {
      return new SmilesParser().parseMolecule(smiles);
+--- a/PairedOrderTest.java
++++ b/PairedOrderTest.java
+@@ -10,7 +10,7 @@
+ import smile.sort.QuickSort;
+
+ class PairedOrderTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private record Tag(int index) {}
+
+--- a/StreamingRanksTest.java
++++ b/StreamingRanksTest.java
+@@ -8,7 +8,7 @@
+ import smile.sort.SortUtils;
+
+ class StreamingRanksTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void sift() {

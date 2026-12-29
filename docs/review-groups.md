@@ -621,3 +621,25 @@ The tree was 2a5a91e94cf245cde2b5422d0521605f9538b26e.
 All 637 pending member ratings were displayed at desktop and mobile
 widths. Both approval holds rejected publication and warned in the
 browser. The editor case remained outside the green combined suite.
+
+## December 29 editor revision and paired sorting
+
+Both sort index changes were pooled because the same signed midpoint
+addition occurs in both classes. The upper quartile example used
+715,827,883 integers. The parent indexed outside the array. Isolated
+and grouped results were both zero. The small QuickSort example shows
+the arithmetic, with separate bounded bytecode checks for eleven loops.
+
+Pooling 468 heads into 467 preserved tree
+`3d6324ad6e1dc32c35b70ece565e4a0dfe2e0bda`.
+Replacing the editor revision produced
+`c60f4fa95086cb9fdb6fe1d82265becdf382c351`.
+All 467 heads integrated on 46b34fc3. The 556 overlapping pairs
+were checked in both orders, directly and against that upstream
+base. None conflicted. All 3,040 portable checks passed together.
+The administrative hold for molfile-003 remains in force.
+
+The review app reproduced both displayed diffs on all 391 pending
+drafts. Of these, 382 used eight-character object names. All 29
+altered samples were rejected. No stored review text was rewritten
+for the object name change.

@@ -436,6 +436,8 @@ class CandidateComparison(unittest.TestCase):
                 "EditorStereoTest.enantiomers",
                 "EditorStereoTest.reaction",
                 "EditorStereoTest.explicitHydrogen",
+                "EditorStereoTest.hydrogenOrder",
+                "EditorStereoTest.queryHydrogenPolicy",
             }),
             ("smiledata-001", {
                 "AttributeDataTest.namedValues",

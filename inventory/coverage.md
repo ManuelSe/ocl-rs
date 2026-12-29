@@ -1,6 +1,6 @@
 # Dependency queue
 
-{"binaryKinds":{"accessor":255,"assertion flag":20,"bridge":314,"captured variable":11,"class initializer":226,"enclosing object":134,"enum array":20,"enum array factory":20,"lambda":237,"switch table":4,"synthetic class":21,"synthetic constructor":19},"capturedConstructors":61,"compiledOnly":1281,"complete":0,"components":748,"declarations":22178,"dynamicKinds":{"XML provider":1,"array allocation":5,"class lookup":5,"classpath":18,"constructor lookup":4,"field lookup":1,"file parser":2,"matrix factory":3,"method lookup":9,"native library":1,"properties":5,"reflective access":1,"reflective construction":4,"reflective invocation":8,"web view":1},"dynamicSites":68,"excluded":0,"indirectResources":20,"mapped":7827,"partial":546,"public":13582,"resources":85,"sources":911,"unlinked":8,"unmatched":0}
+{"binaryKinds":{"accessor":255,"assertion flag":20,"bridge":314,"captured variable":11,"class initializer":226,"enclosing object":134,"enum array":20,"enum array factory":20,"lambda":237,"switch table":4,"synthetic class":21,"synthetic constructor":19},"capturedConstructors":61,"compiledOnly":1281,"complete":0,"components":748,"declarations":22178,"dynamicKinds":{"XML provider":1,"array allocation":5,"class lookup":5,"classpath":18,"constructor lookup":4,"field lookup":1,"file parser":2,"matrix factory":3,"method lookup":9,"native library":1,"properties":5,"reflective access":1,"reflective construction":4,"reflective invocation":8,"web view":1},"dynamicSites":68,"excluded":0,"indirectResources":20,"mapped":7883,"partial":551,"public":13582,"resources":85,"sources":911,"unlinked":8,"unmatched":0}
 
 Counts include public types and fields. Mapped means an explicit validation call site. See [workstream evidence](../docs/dashboard.md). No component is complete.
 
@@ -98,9 +98,9 @@ Counts include public types and fields. Mapped means an explicit validation call
 | [smile.math.random.UniversalGenerator](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/math/random/UniversalGenerator.java) | 1 | 1 | 0 / 11 | 11 |
 | [smile.math.random.MersenneTwister](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/math/random/MersenneTwister.java) | 1 | 2 | 0 / 12 | 12 |
 | [smile.math.SparseArray](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/math/SparseArray.java) | 1 | 0 | 5 / 13 | 8 |
-| [smile.sort.SortUtils](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/SortUtils.java) | 1 | 0 | 0 / 13 | 13 |
-| [smile.sort.QuickSelect](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/QuickSelect.java) | 1 | 1 | 8 / 17 | 9 |
-| [smile.sort.QuickSort](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/QuickSort.java) | 1 | 1 | 0 / 26 | 26 |
+| [smile.sort.SortUtils](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/SortUtils.java) | 1 | 0 | 12 / 13 | 1 |
+| [smile.sort.QuickSelect](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/QuickSelect.java) | 1 | 1 | 16 / 17 | 1 |
+| [smile.sort.QuickSort](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/QuickSort.java) | 1 | 1 | 25 / 26 | 1 |
 | [smile.math.Math](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/math/Math.java) | 2 | 10 | 248 / 294 | 46 |
 | [smile.clustering.BBDTree](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/BBDTree.java) | 1 | 1 | 2 / 3 | 1 |
 | [smile.clustering.ClusteringDistance](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/ClusteringDistance.java) | 1 | 0 | 1 / 6 | 5 |
@@ -748,9 +748,9 @@ Counts include public types and fields. Mapped means an explicit validation call
 | [smile.clustering.linkage.UPGMCLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/UPGMCLinkage.java) | 1 | 1 | 0 / 4 | 4 |
 | [smile.clustering.linkage.WPGMCLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/WPGMCLinkage.java) | 1 | 1 | 0 / 4 | 4 |
 | [smile.clustering.linkage.WardLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/WardLinkage.java) | 1 | 1 | 0 / 4 | 4 |
-| [smile.sort.IntHeapSelect](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/IntHeapSelect.java) | 1 | 1 | 0 / 7 | 7 |
-| [smile.clustering.HierarchicalClustering](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/HierarchicalClustering.java) | 1 | 6 | 0 / 6 | 6 |
+| [smile.sort.IntHeapSelect](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/sort/IntHeapSelect.java) | 1 | 1 | 6 / 7 | 1 |
+| [smile.clustering.HierarchicalClustering](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/HierarchicalClustering.java) | 1 | 6 | 4 / 6 | 2 |
 | [smile.clustering.linkage.CompleteLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/CompleteLinkage.java) | 1 | 1 | 0 / 4 | 4 |
-| [smile.clustering.linkage.SingleLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/SingleLinkage.java) | 1 | 1 | 0 / 4 | 4 |
+| [smile.clustering.linkage.SingleLinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/SingleLinkage.java) | 1 | 1 | 1 / 4 | 3 |
 | [smile.clustering.linkage.UPGMALinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/UPGMALinkage.java) | 1 | 1 | 0 / 4 | 4 |
 | [smile.clustering.linkage.WPGMALinkage](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/smile/clustering/linkage/WPGMALinkage.java) | 1 | 1 | 0 / 4 | 4 |

@@ -481,6 +481,8 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "EditorStereoTest.reaction",
             "EditorStereoTest.explicitHydrogen",
+            "EditorStereoTest.hydrogenOrder",
+            "EditorStereoTest.queryHydrogenPolicy",
         })
     if "smiledata-001" in outstanding:
         failures.update({

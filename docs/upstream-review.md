@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [818 characterizations](../validation/deviations/open.json) remain
+All [820 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 390 awaiting review. Of the latter, 171 grouped
-drafts and 219 singles cover 637 findings. Every pending severity and
+87 merged, 76 open, 391 awaiting review. Of the latter, 172 grouped
+drafts and 219 singles cover 639 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -924,6 +924,8 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | parserutils-001 | Opening sample.cdxml#2.cdxml reads the C–O bond from sample.cdxml instead of the C–N bond in the requested drawing. The wrong drawing can even be returned after the requested file is deleted. For an absolute filesystem path, the named file should be opened. Supplying the escaped file URI already gives the intended molecule. | [Controls](parser-input.md) · local review |
 | parserutils-002 | A request for 1,025 bytes transfers all 2,048 bytes. Two adjacent 152-byte CDXML records read in chunks of at most 83 bytes leave just 138 bytes for the second record. Read at most the requested byte count, whether a result array or a destination stream is used. Leave the next byte available for the next read. | [Controls](parser-input.md) · local review |
 | compoundcollection-001 | A two-row append reports 2..1. Pasting methanol then ethanol puts ethanol first. Both IDCode and coordinates occupy the Structure column, and a bare IDCode throws. Report 2..3, retain paste order and keep coordinates in the declared child column when present. | [Controls](compound-collection.md) · local review |
+| quicksort-001 | For bounds 750000001 to 1499999999 the compiled pivot calculation in all eleven sorting loops returns −1022483648. The midpoint 1125000000 lies within those bounds. | [Controls](paired-order.md) · local review |
+| smileheap-001 | For a heap of size three, the stream 1, 2, 3, 0 leaves 0, 1, 3. The third-smallest value reported before adding zero is 2. The first rank after adding only 1 is an unused zero. Keep 0, 1, 2. The third entry of the initial triple is 3. A single value has rank zero. A seven-cluster cut must leave seven distinct groups. | [Controls](paired-order.md) · local review |
 
 ## Documentation only
 

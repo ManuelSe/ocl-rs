@@ -123,21 +123,39 @@
         "signatures": 2
       },
       {
+        "component": "smile.sort.SortUtils",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 12
+      },
+      {
+        "component": "smile.sort.QuickSelect",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 16
+      },
+      {
+        "component": "smile.sort.QuickSort",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 25
+      },
+      {
         "component": "smile.clustering.BBDTree",
         "dependencies": 12,
-        "dependenciesMissingOverlap": 12,
+        "dependenciesMissingOverlap": 9,
         "signatures": 2
       },
       {
         "component": "smile.math.kernel.GaussianKernel",
         "dependencies": 13,
-        "dependenciesMissingOverlap": 13,
+        "dependenciesMissingOverlap": 10,
         "signatures": 3
       },
       {
         "component": "smile.regression.GaussianProcessRegression",
         "dependencies": 25,
-        "dependenciesMissingOverlap": 25,
+        "dependenciesMissingOverlap": 22,
         "signatures": 8
       },
       {
@@ -167,7 +185,7 @@
       {
         "component": "smile.data.Dataset",
         "dependencies": 16,
-        "dependenciesMissingOverlap": 15,
+        "dependenciesMissingOverlap": 12,
         "signatures": 28
       },
       {
@@ -203,7 +221,7 @@
       {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 111,
+        "dependenciesMissingOverlap": 108,
         "signatures": 16
       },
       {
@@ -1115,7 +1133,7 @@
       {
         "component": "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImageCreator",
         "dependencies": 116,
-        "dependenciesMissingOverlap": 66,
+        "dependenciesMissingOverlap": 63,
         "signatures": 2
       },
       {
@@ -1687,11 +1705,17 @@
         "dependencies": 18,
         "dependenciesMissingOverlap": 9,
         "signatures": 5
+      },
+      {
+        "component": "smile.sort.IntHeapSelect",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 6
       }
     ],
     "total": 748,
-    "withCalls": 546,
-    "withEntries": 543,
+    "withCalls": 551,
+    "withEntries": 548,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1715,16 +1739,16 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 7550,
+      "both": 7606,
       "callable": 9773,
-      "entered": 7883,
-      "explicit": 7823,
+      "entered": 7926,
+      "explicit": 7879,
       "owners": 977
     },
     "restrictedChain": {
       "both": 0,
       "callable": 489,
-      "entered": 240,
+      "entered": 244,
       "explicit": 0,
       "owners": 191
     }
@@ -1743,12 +1767,12 @@
     },
     "depiction": {
       "both": 135,
-      "branch": 1062,
+      "branch": 1064,
       "branchTotal": 1513,
       "declarations": 201,
       "entered": 135,
       "explicit": 143,
-      "line": 1916,
+      "line": 1918,
       "lineTotal": 2450,
       "public": 143
     },
@@ -1798,23 +1822,23 @@
     },
     "interface": {
       "both": 448,
-      "branch": 1314,
+      "branch": 1315,
       "branchTotal": 7307,
       "declarations": 2392,
       "entered": 582,
       "explicit": 487,
-      "line": 3891,
+      "line": 3892,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
-      "both": 1467,
-      "branch": 6594,
+      "both": 1523,
+      "branch": 6978,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1635,
-      "explicit": 1533,
-      "line": 13420,
+      "entered": 1682,
+      "explicit": 1589,
+      "line": 14235,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -1831,12 +1855,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6403,
+      "branch": 6402,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1409,
       "explicit": 1409,
-      "line": 13246,
+      "line": 13244,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -1885,10 +1909,10 @@
       "public": 1222
     }
   },
-  "inventory": "81b5ab2fe7ce1db63eb3edaee640b3f74e5411e190154f03b24a23935576913f",
+  "inventory": "fde5c4c769c5ef1e12f61b92c5772f2909464babcdf8e755f36c5b3d232a8972",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "b7d45aec79e8388ce059a2f8fa387bc596a2d561c4276fe7b4f663c8a4490dff",
+  "records": "65527361e68b512c0fecea42b83830f9da6747311785063469d2fbb91b5f5343",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1916,5 +1940,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "c4d2bd5ea7db4cbf22face54238d861ffa7585e375b53b3efb5c84859c73402a"
+  "tests": "c0ab24deec403a4ca4007c5a8ee19040a6a4021223506619be2120eec39d096e"
 }

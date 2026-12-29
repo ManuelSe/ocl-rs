@@ -644,15 +644,15 @@
       "public": 61
     },
     "smile.clustering": {
-      "both": 17,
-      "entered": 19,
-      "explicit": 19,
+      "both": 21,
+      "entered": 27,
+      "explicit": 23,
       "public": 44
     },
     "smile.clustering.linkage": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 1,
+      "entered": 5,
+      "explicit": 1,
       "public": 25
     },
     "smile.data": {
@@ -710,9 +710,9 @@
       "public": 111
     },
     "smile.sort": {
-      "both": 8,
-      "entered": 25,
-      "explicit": 8,
+      "both": 59,
+      "entered": 59,
+      "explicit": 59,
       "public": 59
     },
     "smile.stat.distribution": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7554,
-    "entered": 8129,
-    "explicit": 7827,
+    "both": 7610,
+    "entered": 8176,
+    "explicit": 7883,
     "public": 10268
   }
 }

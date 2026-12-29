@@ -220,6 +220,11 @@ class PairedOrderTest {
 
   @Test
   void pivot() throws Exception {
+    // Exercise the unmodified partition on the first bounded interval before probing large indices.
+    int[] keys = IntStream.range(0, 19).map(i -> 18 - i).toArray();
+    int[] original = keys.clone(), order = IntStream.range(0, keys.length).toArray();
+    QuickSort.sort(keys, order, keys.length);
+    check(original, keys.length, keys, order);
     for (int[] bounds :
         new int[][] {
           {0, 19},
