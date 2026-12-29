@@ -56,9 +56,9 @@
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
-      "both": 4,
-      "entered": 5,
-      "explicit": 4,
+      "both": 10,
+      "entered": 12,
+      "explicit": 10,
       "public": 14
     },
     "com.actelion.research.calc.regression.knn": {
@@ -344,9 +344,9 @@
       "public": 48
     },
     "com.actelion.research.chem.io": {
-      "both": 214,
-      "entered": 249,
-      "explicit": 214,
+      "both": 218,
+      "entered": 251,
+      "explicit": 218,
       "public": 271
     },
     "com.actelion.research.chem.io.pdb.calc": {
@@ -380,9 +380,9 @@
       "public": 107
     },
     "com.actelion.research.chem.name": {
-      "both": 4,
+      "both": 5,
       "entered": 6,
-      "explicit": 4,
+      "explicit": 5,
       "public": 10
     },
     "com.actelion.research.chem.optimization": {
@@ -488,9 +488,9 @@
       "public": 81
     },
     "com.actelion.research.gui.dnd": {
-      "both": 0,
-      "entered": 2,
-      "explicit": 0,
+      "both": 20,
+      "entered": 20,
+      "explicit": 20,
       "public": 61
     },
     "com.actelion.research.gui.dock": {
@@ -644,9 +644,9 @@
       "public": 61
     },
     "smile.clustering": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 17,
+      "entered": 19,
+      "explicit": 19,
       "public": 44
     },
     "smile.clustering.linkage": {
@@ -662,21 +662,21 @@
       "public": 123
     },
     "smile.math": {
-      "both": 251,
-      "entered": 267,
-      "explicit": 252,
+      "both": 252,
+      "entered": 270,
+      "explicit": 253,
       "public": 316
     },
     "smile.math.distance": {
       "both": 0,
       "entered": 0,
-      "explicit": 0,
+      "explicit": 1,
       "public": 1
     },
     "smile.math.kernel": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 3,
+      "entered": 3,
+      "explicit": 4,
       "public": 4
     },
     "smile.math.matrix": {
@@ -704,9 +704,9 @@
       "public": 5
     },
     "smile.regression": {
-      "both": 77,
-      "entered": 98,
-      "explicit": 80,
+      "both": 83,
+      "entered": 104,
+      "explicit": 86,
       "public": 111
     },
     "smile.sort": {
@@ -723,7 +723,7 @@
     },
     "smile.util": {
       "both": 0,
-      "entered": 3,
+      "entered": 4,
       "explicit": 0,
       "public": 11
     },
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7465,
-    "entered": 8029,
-    "explicit": 7719,
+    "both": 7523,
+    "entered": 8088,
+    "explicit": 7781,
     "public": 10268
   }
 }

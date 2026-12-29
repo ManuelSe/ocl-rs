@@ -4926,3 +4926,58 @@
 
    // Exchange equivalent branches, reversing the central orientation.
    static int swap(int word, int bit) {
+--- a/ChemicalTransferTest.java
++++ b/ChemicalTransferTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.*;
+
+ class ChemicalTransferTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final ClassLoader loader = Thread.currentThread().getContextClassLoader();
+
+   @AfterEach
+--- a/CentroidTreeTest.java
++++ b/CentroidTreeTest.java
+@@ -5,7 +5,7 @@
+ import smile.clustering.BBDTree;
+
+ class CentroidTreeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void assignment() {
+--- a/ProcessFitTest.java
++++ b/ProcessFitTest.java
+@@ -11,7 +11,7 @@
+ import smile.regression.GaussianProcessRegression;
+
+ class ProcessFitTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double TOL = 5e-14;
+
+   @SuppressWarnings("unchecked")
+--- a/ClusterScoreTest.java
++++ b/ClusterScoreTest.java
+@@ -7,7 +7,7 @@
+ import smile.math.distance.Distance;
+
+ class ClusterScoreTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void seeded(Runnable check) throws Exception {
+     var run = new FutureTask<Void>(check, null);
+--- a/ParserInputTest.java
++++ b/ParserInputTest.java
+@@ -14,7 +14,7 @@
+
+ @Isolated
+ class ParserInputTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   private static String doc(int element) {

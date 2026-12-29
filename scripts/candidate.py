@@ -585,6 +585,12 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "ReactionTextTest.plainSmiles",
         })
+    if "dnd-001" in outstanding:
+        failures.update({
+            "ChemicalTransferTest.moleculeFlavors",
+            "ChemicalTransferTest.reactionSmiles",
+            "ChemicalTransferTest.v3000Query",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

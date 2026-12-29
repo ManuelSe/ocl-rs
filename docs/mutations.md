@@ -353,3 +353,35 @@ Change the inclusive cumulative comparison to an exclusive one at
 the first pentane threshold. Separately divide the uniform contribution
 by one more than the number of peaks. Require failure at the exact
 endpoint and the rational grid counts respectively.
+
+### Charge transfer, directional coupling and signed surface
+
+Distributing the full negative formal charge to the neighboring
+atoms instead of half changes the independently calculated oxyanion
+charges. Both directional stretch-bend coefficients would be required
+to be nonzero if the inclusion test used AND instead of OR. The angle
+set then loses terms where only one coefficient is zero. Clamping
+the fitted relative surface area to zero hides a negative contribution
+from quaternary nitrogen. Require all three errors to be detected at
+the charge vector, complete angle set and signed ratio respectively.
+
+### Model calculations
+
+**Regression and learning.** With two orthogonal predictor columns and
+response 2x₁ + 3x₂, the two SIMPLS factors together recover the response
+exactly. Replacing the accumulated coefficient matrix with the last
+factor breaks the unit correlation check in `LatentScoreTest.orthogonalScores`.
+Changing the tanh derivative from 1 − h² to 1 − h breaks
+`NeuralLearningTest.numericalGradient`. The expected derivative comes from
+a scalar loss evaluated at two centered difference steps. Changing the
+numeric tree split from ≤ to < sends 3.5 to the wrong leaf in
+`TreeSplitTest.dense`. The two leaf means are 2 and 10.5. The next
+representable number above 3.5 belongs in the second leaf.
+
+**Fitted distributions.** Halving every observation weight halves the
+component mass while keeping the fitted mean at 3 and variance at 3.
+Dropping division by the total mass changes the fitted standard deviation
+in `GaussianLawTest.weightedFit`. A mixture of two univariate Gaussians
+has four location and scale parameters plus one free mixture weight.
+Omitting that weight from the penalty in `MixtureLawTest.ordinaryScore`
+changes the penalized log likelihood for two observations by ½ log 2.

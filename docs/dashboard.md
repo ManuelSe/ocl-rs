@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 811 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 817 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [CCD atom types](ccd-mmff.md) | 2,945 neutral components, four presentations, two captures per build | Nonzero net charges and untested elements |
+| [Chemical transfer](chemical-transfer.md) | V2000, V3000 query lists and mapped reaction SMILES | Native desktop negotiation |
+| [Parser input](parser-input.md) | Literal filenames and adjacent XML records | URL conventions and remote resources |
+| [Gaussian processes and clustering](gaussian-process.md) | Analytical fits, missing dimensions, one-step scoring, representable midpoint boundaries | Fit selection and behavior at extreme scales |
 | [CCD drawings](ccd-sketch.md) | 2,064 paired Sketch reader cases | Fourteen persistent identities and valence metadata |
 | [CCD reactions](ccd-rxn.md) | 288 synthetic mapped 3D reactions | External reaction files |
 | [Clipboard](clipboard-formats.md) | Reaction text and MDL byte lengths in memory | Native format negotiation |
@@ -388,11 +392,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1038 differences across
-811 focused regressions and 227 related methods. All 750 distinct paired
+time with proposed expectations. The pin produced 1047 differences across
+817 focused regressions and 230 related methods. All 756 distinct paired
 controls passed.
 
-The 3005 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3025 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -414,10 +418,10 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 533 groups with at least one measured entry. In 275 groups every public
+The [component analysis](scope.md#dependency-group-review) found 540 groups with at least one measured entry. In 281 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-49 groups.
+50 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
@@ -426,27 +430,27 @@ DescriptorInfo, DockingFailedException, DoubleVec, ExitVector,
 IndexCoordinates, IntArrayComparator, IntQueue, IntQueue, IsotopeHelper,
 LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
 MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
-ParameterizedStringList, PeriodicTable, PointDouble, PruningBarEvent,
-ReactionSearchSpecification, ResultFracDimCalcHeaderTags, ResultObjective,
-SimilarityCalculatorInfo, SimpleCombinatorialHit, SimpleSynthon, SortedList,
-SortedPair, SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper,
-svm_node, svm_parameter and svm_problem.
+ParameterizedStringList, ParserUtils, PeriodicTable, PointDouble,
+PruningBarEvent, ReactionSearchSpecification, ResultFracDimCalcHeaderTags,
+ResultObjective, SimilarityCalculatorInfo, SimpleCombinatorialHit,
+SimpleSynthon, SortedList, SortedPair, SortedStringList, StructureInfo,
+VDWRadii, WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7719 of 13,582 public
-declarations, leaving 5,863 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 7781 of 13,582 public
+declarations, leaving 5,801 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 529
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 543
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,029 were entered](../reports/reach.json)
-(78.2%), 7719 were explicitly called (75.2%) and 7465 were both entered and explicitly called. 254 targets without a measured entry
+Of 10,268 public methods and constructors, [8,088 were entered](../reports/reach.json)
+(78.8%), 7781 were explicitly called (75.8%) and 7523 were both entered and explicitly called. 258 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -494,7 +498,7 @@ is made from internal execution.
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
 | MolfileCreator | 248 / 360 | 185 / 291 |
-| MolfileParser | 569 / 793 | 333 / 586 |
+| MolfileParser | 571 / 793 | 334 / 586 |
 | MolfileV3Creator | 232 / 315 | 167 / 259 |
 | Mutation | 54 / 54 | 18 / 19 |
 | Mutator | 832 / 956 | 638 / 861 |
@@ -657,7 +661,7 @@ is made from internal execution.
 | AbstractParser | 99 / 107 | 59 / 80 |
 | CDX2CDXML | 185 / 311 | 78 / 152 |
 | CDXMLParser | 276 / 308 | 164 / 213 |
-| CDXParser | 62 / 65 | 33 / 35 |
+| CDXParser | 62 / 65 | 34 / 35 |
 | CompoundFileFilter | 56 / 57 | 28 / 30 |
 | CompoundFileHelper | 363 / 364 | 281 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
@@ -831,7 +835,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1244 / 1632 | 721 / 1002 |
+| Math | 1247 / 1632 | 721 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
 | RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |

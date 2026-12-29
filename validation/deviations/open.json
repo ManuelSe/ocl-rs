@@ -8128,5 +8128,65 @@
     "evidence": "docs/rank-summaries.md",
     "observed": "In CC.O both carbons are disconnected from oxygen and both matrix entries are −1. The integer summary returns 0. The median of a slice containing 10 and 20 can be returned as 55.",
     "expected": "A constant sample should keep its value. Only the two adjacent entries in the specified slice contribute to its midpoint."
+  },
+  {
+    "id": "dnd-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChemicalTransferTest.rejectedMolfile",
+    "control": "ChemicalTransferTest.serializedCopies",
+    "evidence": "docs/chemical-transfer.md",
+    "observed": "V3000 returns null. Truncated methanol returns a single carbon. Reaction SMILES is reported as unsupported even though its data can be read.",
+    "expected": "Return both valid molfile versions, reject parser failures and report the existing reaction SMILES flavor as supported."
+  },
+  {
+    "id": "smilebbd-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CentroidTreeTest.adjacent",
+    "control": "CentroidTreeTest.assignment",
+    "evidence": "docs/gaussian-process.md",
+    "observed": "A midpoint rounded down causes stack exhaustion. Rounding up can assign both points to the second center.",
+    "expected": "Construction should finish and each point should match itself with zero error."
+  },
+  {
+    "id": "smilekernel-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ProcessFitTest.units",
+    "control": "ProcessFitTest.oddResponse",
+    "evidence": "docs/gaussian-process.md",
+    "observed": "At widths of 1e−200 or 1e200 the correlation between zero and one width is NaN. Both two-point fits return NaN predictions.",
+    "expected": "The ratio of separation to width is exactly one. Correlation should be exp(−0.5) for both and prediction at zero should be about 0.44038."
+  },
+  {
+    "id": "smilekmeans-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClusterScoreTest.fittedState",
+    "control": "ClusterScoreTest.centroids",
+    "evidence": "docs/gaussian-process.md",
+    "observed": "Both partially observed rows are predicted as cluster zero. After one iteration the reported distortion is 146.75 for centers 2 and 11.",
+    "expected": "The two rows match different centers. Squared errors of the returned assignments sum to 136."
+  },
+  {
+    "id": "parserutils-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ParserInputTest.literalFilename",
+    "control": "ParserInputTest.localFiles",
+    "evidence": "docs/parser-input.md",
+    "observed": "Opening sample.cdxml#2.cdxml reads the C–O bond from sample.cdxml instead of the C–N bond in the requested drawing. The wrong drawing can even be returned after the requested file is deleted.",
+    "expected": "For an absolute filesystem path, the named file should be opened. Supplying the escaped file URI already gives the intended molecule."
+  },
+  {
+    "id": "parserutils-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ParserInputTest.outputLimit",
+    "control": "ParserInputTest.streamControls",
+    "evidence": "docs/parser-input.md",
+    "observed": "A request for 1,025 bytes transfers all 2,048 bytes. Two adjacent 152-byte CDXML records read in chunks of at most 83 bytes leave just 138 bytes for the second record.",
+    "expected": "Read at most the requested byte count, whether a result array or a destination stream is used. Leave the next byte available for the next read."
   }
 ]

@@ -586,11 +586,11 @@
     },
     "com.actelion.research.chem.MolfileParser": {
       "BRANCH": [
-        333,
+        334,
         586
       ],
       "LINE": [
-        569,
+        571,
         793
       ],
       "METHOD": [
@@ -2828,7 +2828,7 @@
     },
     "com.actelion.research.chem.io.CDXParser": {
       "BRANCH": [
-        33,
+        34,
         35
       ],
       "LINE": [
@@ -5224,11 +5224,11 @@
         1002
       ],
       "LINE": [
-        1244,
+        1247,
         1632
       ],
       "METHOD": [
-        252,
+        254,
         273
       ]
     },

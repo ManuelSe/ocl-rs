@@ -1373,8 +1373,14 @@ def check_tests(cases):
             "smilenn-001",
             "histogram-008",
             "median-001",
+            "dnd-001",
+            "smilebbd-001",
+            "smilekernel-001",
+            "smilekmeans-001",
+            "parserutils-001",
+            "parserutils-002",
         }
-        and len(deviations) == len(gate["unresolved"]) == 811,
+        and len(deviations) == len(gate["unresolved"]) == 817,
         "review discrepancy registry",
     )
     for d in deviations:

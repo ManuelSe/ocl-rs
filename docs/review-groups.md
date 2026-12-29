@@ -582,3 +582,31 @@ The source tree was 903d66acf5995d349b510ee0f3063773c159f8c5.
 The review app showed 384 pending drafts and 630 member ratings,
 including 14 S3-A drafts. The hold on molfile-003 was tested through
 the server and the browser.
+
+## December 29 through 465 proposals
+
+The six new corrections were tested on the pin, following release,
+parent, isolated branch and combined build. The two ParserUtils fixes
+were then combined. Their two example programs and four focused checks
+passed together. This reduced the combined set from 466 proposals
+with 557 overlapping pairs to 465 with 556 pairs. The same tree
+a722e0b89d1191267082c2f0e0adfe307609ef46 resulted. All pairs passed
+in both orders on the parent and on 46b34fc3.
+
+The app had 389 pending drafts with 636 member ratings. PLS validation
+and flexible alignment moved from S3-A to S2-A on the existing rubric.
+Twelve S3-A proposals remained. The reclassification changed no patch,
+title or PR body. Browser checks at 1,430 and 390 pixels confirmed the
+revised list and the approval hold on molfile-003.
+
+### Explicit hydrogen layout hold
+
+A separate review found an inversion in editorstereo-001 on an input
+with a leading H atom before helper preparation. The isolated and
+combined revisions change an R assignment to S while the unpatched
+parent leaves it unspecified. Keep the draft out of the submission queue
+until the ordering error is fixed and checked. At 12:34 UTC the app had
+no outstanding approval for it. Temporary-state server checks refused
+both approval and publication. A browser click showed the warning and
+sent no approval request. The separate molfile-003 hold also passed its
+browser check.

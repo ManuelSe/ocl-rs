@@ -540,6 +540,12 @@ class CandidateComparison(unittest.TestCase):
                 "ReactionTextTest.embeddedCode",
                 "ReactionTextTest.plainSmiles",
             }),
+            ("dnd-001", {
+                "ChemicalTransferTest.rejectedMolfile",
+                "ChemicalTransferTest.moleculeFlavors",
+                "ChemicalTransferTest.reactionSmiles",
+                "ChemicalTransferTest.v3000Query",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

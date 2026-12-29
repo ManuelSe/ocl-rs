@@ -1653,3 +1653,13 @@ than 255 bytes. Decline that representation rather than silently discard
 enhanced stereo or catalyst metadata. Exercise the alternate encodings
 and the classic writer failure path on an in-memory adapter. Native
 application behavior still needs separate evidence.
+
+## 2026-12-29 · Impact relative to a demonstrated input
+
+Treat wrong cross-validation scores and flexible-alignment gradients
+as S2 when the saved molecular record is unchanged. Retain A for the
+reproduced failures. For a silent wrong drawing from a local file path
+retain S3 with B confidence because the public method does not specify
+escaping rules. Include the adjacent-record stream fix in the same
+parser review. Do not treat test counts or clean merges as evidence
+of scientific validity.

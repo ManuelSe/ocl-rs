@@ -726,6 +726,54 @@
       "mutated": "31c375b8bdd0f19f14e9a0e0d8bc9a9870cd503ffcc9218a08f0f78673f6cf6a",
       "owner": "org.openmolecules.chem.conf.gen.BaseConformer",
       "test": "WeightedDrawTest.interpolation"
+    },
+    {
+      "assertion": "assertTrue(expected.isEmpty(), () -> smiles + \" \" + expected);",
+      "mutated": "7abde3510e32c9df0eb64a16d86c33f143ba14e2cf70d92c3f09bbedc0d4a23c",
+      "owner": "forcefield/mmff/StretchBend",
+      "test": "MmffStretchBendAuditTest.oneTermPerNonzeroAngle"
+    },
+    {
+      "assertion": "assertArrayEquals(expected, q, 1e-12, s.smiles);",
+      "mutated": "546418604385e481e10812ad58f02466c326f9290439c911476414911cad8a2b",
+      "owner": "forcefield/mmff/type/Charge",
+      "test": "ChargeAssignmentTest.oxyanions"
+    },
+    {
+      "assertion": "assertEquals(-7.62 / total, model.assessRelativePolarSurfaceArea(m), 1e-8);",
+      "mutated": "f443719a3efce0a7a52f783ae0c8e7ec8215593e2d2b66d0654534895f50d77e",
+      "owner": "prediction/TotalSurfaceAreaPredictor",
+      "test": "SurfaceIncrementTest.signedRegression"
+    },
+    {
+      "assertion": "assertEquals(1,scores.get(0,1),EPS);",
+      "mutated": "20f7b115eb71d119282de13924312d3c75d11975ab129eb75b8cff65e1cfd844",
+      "owner": "com.actelion.research.calc.regression.linear.pls.SimPLS",
+      "test": "LatentScoreTest.orthogonalScores"
+    },
+    {
+      "assertion": "assertEquals(expected, (w[k] - v) * 4, 2e-9);",
+      "mutated": "1f7bc447561c224cf17eb1f98e173376b315bc7705ddcc5b2c140d13e15b1933",
+      "owner": "smile.regression.NeuralNetwork",
+      "test": "NeuralLearningTest.numericalGradient"
+    },
+    {
+      "assertion": "assertArrayEquals( new double[] {2, 2, 10.5, 10.5}, model.predict(new double[][] {{-100}, {3.5}, {Math.nextUp(3.5)}, {100}}));",
+      "mutated": "fff0720eef6656d532e5a24314fb582d593afa0ef780e2af31af05ba22fab813",
+      "owner": "smile.regression.RegressionTree",
+      "test": "TreeSplitTest.dense"
+    },
+    {
+      "assertion": "assertEquals(Math.sqrt(3), half.distribution.sd());",
+      "mutated": "0d1beba58d7d8f60c5dafe7e66e203513b1e52c4bd36b8e66d1f81fff1c514bc",
+      "owner": "smile.stat.distribution.GaussianDistribution",
+      "test": "GaussianLawTest.weightedFit"
+    },
+    {
+      "assertion": "assertEquals(ll - 2.5 * Math.log(2), m.bic(new double[] {0, 0}), 2e-15);",
+      "mutated": "e50b53ebe3b8b724181873d3abaefa87e1618201876cd63179fd1faccf1566c3",
+      "owner": "smile.stat.distribution.Mixture",
+      "test": "MixtureLawTest.ordinaryScore"
     }
   ]
 }
