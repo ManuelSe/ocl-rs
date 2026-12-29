@@ -1,9 +1,15 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 738 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 749 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Combinations and neighbours](combination-grids.md) | 55 subset sizes and 600 scalar predictions | Ties and long identifiers |
+| [Map training](som-training.md) | Serial and parallel growth, windows and restart | New training output can change |
+| [Descriptor clustering](descriptor-clustering.md) | Two limits, cancellation, average linkage | Choice among ties |
+| [Linear regression](regression-points.md) | 30 diagnostic conditions and line controls | Degenerate inputs |
+| [String handling](string-functions.md) | 7,108 bracket cases | No claim about malformed field recovery |
+| [Fragment tables](fractal-dimension.md) | Ten tests and separate original-capacity run | Memory demand for large collections |
 | [PLS validation](pls-validation.md) | Seven split sizes and all 28 held-out pairs | Rank-deficient data and factor choice |
 | [Graph paths and SMARTS](path-and-query.md) | 11 tests with reversed and disconnected controls | Other recursive features |
 | [PDB and mmCIF](pdb-sections.md) | Seven cases including three locale settings | Network retrieval excluded from this panel |
@@ -340,11 +346,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 905 differences across
-738 focused regressions and 167 related methods. All 678 distinct paired
+time with proposed expectations. The pin produced 918 differences across
+749 focused regressions and 169 related methods. All 689 distinct paired
 controls passed.
 
-The 2595 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2651 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -366,10 +372,10 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 428 groups with at least one measured entry. In 213 groups every public
+The [component analysis](scope.md#dependency-group-review) found 445 groups with at least one measured entry. In 221 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-39 groups.
+41 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
@@ -377,26 +383,26 @@ Classification, ClassificationData, Coordinates, Csv, DescriptorEncoder,
 DockingFailedException, DoubleVec, IndexCoordinates, IntArrayComparator,
 IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
 MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, ParameterizedStringList,
-PeriodicTable, ReactionSearchSpecification, ResultObjective,
-SimpleCombinatorialHit, SimpleSynthon, SortedList, SortedPair,
-SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
-svm_parameter and svm_problem.
+PeriodicTable, PointDouble, ReactionSearchSpecification,
+ResultFracDimCalcHeaderTags, ResultObjective, SimpleCombinatorialHit,
+SimpleSynthon, SortedList, SortedPair, SortedStringList, StructureInfo,
+VDWRadii, WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 6114 of 13,582 public
-declarations, leaving 7,468 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 6370 of 13,582 public
+declarations, leaving 7,212 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 392
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 413
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,557 were entered](../reports/reach.json)
-(63.9%), 6114 were explicitly called (59.5%) and 5945 were both entered and explicitly called. 169 targets without a measured entry
+Of 10,268 public methods and constructors, [6,822 were entered](../reports/reach.json)
+(66.4%), 6370 were explicitly called (62.0%) and 6195 were both entered and explicitly called. 175 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -432,7 +438,7 @@ is made from internal execution.
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
 | ExtendedMolecule | 1689 / 1911 | 1622 / 2043 |
-| ExtendedMoleculeFunctions | 989 / 1004 | 578 / 617 |
+| ExtendedMoleculeFunctions | 989 / 1004 | 580 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
 | IsomericSmilesCreator | 436 / 577 | 405 / 598 |
@@ -515,14 +521,14 @@ is made from internal execution.
 | DescriptorHandlerStandardFactory | 27 / 27 | 19 / 20 |
 | DescriptorHelper | 31 / 32 | 22 / 22 |
 | DescriptorWeightsHelper | 30 / 36 | 18 / 18 |
-| SimilarityCalculatorDoubleArray | 4 / 6 | 2 / 4 |
+| SimilarityCalculatorDoubleArray | 5 / 6 | 2 / 4 |
 | ClusterNode | 39 / 39 | 10 / 10 |
 | DistHist | 121 / 128 | 45 / 54 |
 | DistHistHelper | 91 / 92 | 40 / 50 |
 | FlexophoreAtomContributionColors | 45 / 53 | 17 / 28 |
 | MDHFeature | 47 / 49 | 12 / 16 |
 | MDHIndexTables | 39 / 39 | 12 / 12 |
-| MolDistHist | 248 / 257 | 91 / 100 |
+| MolDistHist | 249 / 257 | 92 / 100 |
 | MolDistHistHelper | 154 / 155 | 82 / 86 |
 | MolDistHistViz | 590 / 643 | 302 / 352 |
 | MolDistHistVizEncoder | 96 / 99 | 37 / 38 |

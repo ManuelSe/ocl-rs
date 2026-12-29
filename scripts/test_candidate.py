@@ -396,6 +396,11 @@ class CandidateComparison(unittest.TestCase):
                 "FlexibleFeatureTest.featureRotation",
                 "FlexibleFeatureTest.weightedCenters",
             }),
+            ("stringfunctions-001", {
+                "StringDelimiterTest.absentOpener",
+                "StringDelimiterTest.shortBracketSequences",
+                "StringDelimiterTest.tagBounds",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

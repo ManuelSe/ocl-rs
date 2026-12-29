@@ -422,7 +422,7 @@
     },
     "com.actelion.research.chem.ExtendedMoleculeFunctions": {
       "BRANCH": [
-        578,
+        580,
         617
       ],
       "LINE": [
@@ -1576,11 +1576,11 @@
         4
       ],
       "LINE": [
-        4,
+        5,
         6
       ],
       "METHOD": [
-        3,
+        4,
         4
       ]
     },
@@ -1670,11 +1670,11 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.MolDistHist": {
       "BRANCH": [
-        91,
+        92,
         100
       ],
       "LINE": [
-        248,
+        249,
         257
       ],
       "METHOD": [

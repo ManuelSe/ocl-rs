@@ -1300,8 +1300,19 @@ def check_tests(cases):
             "mmcif-008",
             "pdb-019",
             "pls-001",
+            "som-001",
+            "som-002",
+            "som-003",
+            "stringfunctions-001",
+            "knn-001",
+            "similaritymc-001",
+            "clusterer-001",
+            "linear-002",
+            "fractal-001",
+            "fractal-002",
+            "fragmentids-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 738,
+        and len(deviations) == len(gate["unresolved"]) == 749,
         "review discrepancy registry",
     )
     for d in deviations:

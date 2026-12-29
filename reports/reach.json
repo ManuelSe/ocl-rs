@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 388,
-      "entered": 395,
-      "explicit": 388,
+      "both": 429,
+      "entered": 455,
+      "explicit": 429,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -14,9 +14,9 @@
       "public": 23
     },
     "com.actelion.research.calc.combinatorics": {
-      "both": 0,
-      "entered": 2,
-      "explicit": 0,
+      "both": 7,
+      "entered": 7,
+      "explicit": 7,
       "public": 14
     },
     "com.actelion.research.calc.distance": {
@@ -50,9 +50,9 @@
       "public": 58
     },
     "com.actelion.research.calc.regression": {
-      "both": 3,
-      "entered": 15,
-      "explicit": 3,
+      "both": 4,
+      "entered": 16,
+      "explicit": 4,
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
@@ -62,9 +62,9 @@
       "public": 14
     },
     "com.actelion.research.calc.regression.knn": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 13,
+      "entered": 13,
+      "explicit": 13,
       "public": 14
     },
     "com.actelion.research.calc.regression.linear.pls": {
@@ -80,9 +80,9 @@
       "public": 18
     },
     "com.actelion.research.calc.regression.linear.simple": {
-      "both": 0,
-      "entered": 8,
-      "explicit": 0,
+      "both": 19,
+      "entered": 19,
+      "explicit": 19,
       "public": 19
     },
     "com.actelion.research.calc.regression.median": {
@@ -116,15 +116,15 @@
       "public": 46
     },
     "com.actelion.research.calc.statistics.median": {
-      "both": 0,
-      "entered": 7,
-      "explicit": 0,
+      "both": 4,
+      "entered": 11,
+      "explicit": 4,
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 1071,
-      "entered": 1113,
-      "explicit": 1096,
+      "both": 1078,
+      "entered": 1125,
+      "explicit": 1103,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -194,9 +194,9 @@
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
-      "both": 196,
-      "entered": 208,
-      "explicit": 208,
+      "both": 197,
+      "entered": 209,
+      "explicit": 211,
       "public": 229
     },
     "com.actelion.research.chem.descriptor.flexophore": {
@@ -422,21 +422,21 @@
       "public": 11
     },
     "com.actelion.research.chem.prediction": {
-      "both": 46,
-      "entered": 48,
-      "explicit": 46,
+      "both": 47,
+      "entered": 49,
+      "explicit": 47,
       "public": 71
     },
     "com.actelion.research.chem.properties.complexity": {
-      "both": 137,
-      "entered": 159,
-      "explicit": 143,
+      "both": 139,
+      "entered": 161,
+      "explicit": 145,
       "public": 192
     },
     "com.actelion.research.chem.properties.fractaldimension": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 33,
+      "entered": 33,
+      "explicit": 33,
       "public": 35
     },
     "com.actelion.research.chem.reaction": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 209,
-      "entered": 272,
-      "explicit": 209,
+      "both": 303,
+      "entered": 367,
+      "explicit": 303,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -584,9 +584,9 @@
       "public": 4
     },
     "com.actelion.research.util.datamodel": {
-      "both": 257,
-      "entered": 272,
-      "explicit": 257,
+      "both": 284,
+      "entered": 299,
+      "explicit": 288,
       "public": 349
     },
     "com.actelion.research.util.datamodel.table": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5945,
-    "entered": 6557,
-    "explicit": 6114,
+    "both": 6195,
+    "entered": 6822,
+    "explicit": 6370,
     "public": 10268
   }
 }

@@ -202,6 +202,10 @@ class FractalDimensionTest {
 
   @Test
   void commandLineRow() throws Throwable {
+    // Independently check the size fields and the short-graph branch of the CLI row.
+    var ethanol = mol("CCO");
+    assertEquals(3, ethanol.getAtoms());
+    assertEquals(2, ethanol.getBonds());
     Path file = dir.resolve("paths.smi");
     Files.writeString(file, "CCO\n");
     var paths = new LinkedHashSet<String>();

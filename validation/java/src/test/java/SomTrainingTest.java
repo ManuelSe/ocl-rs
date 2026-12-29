@@ -303,6 +303,11 @@ class SomTrainingTest {
   @TempDir Path tmp;
 
   private void grow(int cpus, boolean fails) throws Exception {
+    // The child must grow back to the full requested dimensions.
+    var initial = own(new Fixed(16, 16, GROW));
+    assertEquals(16, initial.getWidth());
+    assertEquals(16, initial.getHeight());
+    assertEquals(GROW, initial.getCreationMode());
     var paths = new LinkedHashSet<String>();
     for (Class<?> cl :
         List.of(Grow.class, SelfOrganizedMap.class, VectorSOM.class, SOMController.class))

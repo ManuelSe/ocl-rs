@@ -1533,3 +1533,15 @@ validator. Retain lower-level controls on ordinary predictions.
 Resolve the overlapping compressed filename edits in the proposed
 mmCIF file overload before checking the queue. Preserve ownership of
 caller-supplied readers. Test the uppercase suffix under Turkish locale.
+
+## 2026-12-29 · Process boundaries and pooled proposals
+
+Run processor-count and command-line checks in bounded children. Check
+the premises of those calls with direct parent-side controls. The API map
+must still reject a new suite with no resolved call. The parent JaCoCo
+report does not establish entry in the child JVM.
+
+Require each example to retain its isolated result in a proposed group.
+An exception can be the expected corrected result for a truncated stream.
+Require the named EOFException on that branch. Reword claims about
+unchanged energy where a second correction changes the potential.

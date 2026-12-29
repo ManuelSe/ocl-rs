@@ -741,7 +741,18 @@
     "smiles-012",
     "mmcif-008",
     "pdb-019",
-    "pls-001"
+    "pls-001",
+    "som-001",
+    "som-002",
+    "som-003",
+    "stringfunctions-001",
+    "knn-001",
+    "similaritymc-001",
+    "clusterer-001",
+    "linear-002",
+    "fractal-001",
+    "fractal-002",
+    "fragmentids-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

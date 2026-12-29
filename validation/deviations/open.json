@@ -7398,5 +7398,115 @@
     "evidence": "docs/pls-validation.md",
     "observed": "Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit.",
     "expected": "Held-out records should be absent from training and errors should use predictions from the requested model."
+  },
+  {
+    "id": "som-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SomTrainingTest.parallelGrowth",
+    "control": "SomTrainingTest.serialGrowth",
+    "evidence": "docs/som-training.md",
+    "observed": "The initial grid is 2 by 2. A worker reads past row 1, throws and fails to signal completion.",
+    "expected": "The initial 2 by 2 and subsequent 4, 8 and 16 square grids should all be searched within their current bounds."
+  },
+  {
+    "id": "som-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SomTrainingTest.influenceWindow",
+    "control": "SomTrainingTest.fullWindow",
+    "evidence": "docs/som-training.md",
+    "observed": "A 2 by 2 map trained on a constant stream stops moving after its first update. A radius of one also skips the positive neighbour on each axis.",
+    "expected": "Both neighbours at equal distances should receive the same influence. With a radius below one, the winner should still be updated."
+  },
+  {
+    "id": "som-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SomTrainingTest.restartTraining",
+    "control": "SomTrainingTest.trainAndQuickSearch",
+    "evidence": "docs/som-training.md",
+    "observed": "After 128 cycles over three rows, the next run requests row 2 from a two-row controller.",
+    "expected": "Training a fresh set of reference vectors should begin with row 0 of the current controller."
+  },
+  {
+    "id": "stringfunctions-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StringDelimiterTest.absentOpener",
+    "control": "StringDelimiterTest.compactDescriptor",
+    "evidence": "docs/string-functions.md",
+    "observed": "MolDistHist.read(\"390)\") returns [(390)]. The field extracted from Aspirin</id> is irin.",
+    "expected": "The bracket search should return −1 for a missing opener. The documented result for a missing tag is empty."
+  },
+  {
+    "id": "knn-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "KnnOrderTest.trainingOrder",
+    "control": "KnnOrderTest.controlsAndCopies",
+    "evidence": "docs/combination-grids.md",
+    "observed": "For increasing cosine similarities 0.6, 0.8 and 1 with responses 0, 1 and 10, the scalar two-neighbour estimate is 10. The batch result is approximately 6.",
+    "expected": "The nearest two rows have scores 0.8 and 1. Their weighted mean is 6 apart from float rounding, independent of training order."
+  },
+  {
+    "id": "similaritymc-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SimilarityPairsTest.workerCountAndDiagonal",
+    "control": "SimilarityPairsTest.rectangular",
+    "evidence": "docs/combination-grids.md",
+    "observed": "A list of three descriptors reports three comparisons but produces six results. With one CPU, the default constructor leads to an IllegalArgumentException on run, also in KNNRegression.createModel.",
+    "expected": "The work count should include every queued pair, and at least one worker should be available by default."
+  },
+  {
+    "id": "clusterer-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DescriptorClusterTest.limits",
+    "control": "DescriptorClusterTest.threshold",
+    "evidence": "docs/descriptor-clustering.md",
+    "observed": "A zero maximum leaves both pair indices unset. Serial cleanup dereferences a null executor and cancellation leaves worker threads active.",
+    "expected": "Count-only clustering should reach two groups. A positive threshold should keep three and workers should close on cancellation."
+  },
+  {
+    "id": "linear-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StraightLineTest.diagnostics",
+    "control": "StraightLineTest.suppliedPoints",
+    "evidence": "docs/regression-points.md",
+    "observed": "The mean point is shifted by half a unit and a residual of −0.5 becomes zero.",
+    "expected": "The mean should match both scalar means and the residual should equal the observed value minus the fitted value."
+  },
+  {
+    "id": "fractal-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FractalDimensionTest.columnNames",
+    "control": "FractalDimensionTest.commandLineRow",
+    "evidence": "docs/fractal-dimension.md",
+    "observed": "The adjacent columns containing four atoms and three bonds for CCNO are both headed AtomCountNonH_Structure.",
+    "expected": "The numeric bond count should be headed BondCountNonH_Structure, preserving the configured suffix."
+  },
+  {
+    "id": "fractal-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FractalDimensionTest.firstPeak",
+    "control": "FractalDimensionTest.laterPeak",
+    "evidence": "docs/fractal-dimension.md",
+    "observed": "For CCNO the result states that the maximum occurs at one bond. Three missing-count markers are returned alongside the valid zero dimension.",
+    "expected": "The peak is at one bond. Three unique one-bond fragments have been counted, so the maximum and the sum through that peak are both three."
+  },
+  {
+    "id": "fragmentids-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FractalDimensionTest.smallerRequest",
+    "control": "FractalDimensionTest.freshRequest",
+    "evidence": "docs/fractal-dimension.md",
+    "observed": "Two three-bond IDCodes are still present after a two-bond calculation for ethanol, which has only two bonds in total.",
+    "expected": "When collection is enabled, the returned lists should contain only the current molecule’s fragments, as they do with a new calculator."
   }
 ]

@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [738 characterizations](../validation/deviations/open.json) remain
+All [749 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 375 awaiting review. Of the latter, 130 grouped
-drafts and 245 singles cover 556 findings. Every pending severity and
+87 merged, 76 open, 366 awaiting review. Of the latter, 145 grouped
+drafts and 221 singles cover 567 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -839,6 +839,17 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | mmcif-008 | A file with .CIF.GZ or .MMCIF.GZ yields a null entry ID where the same compressed data in .cif.gz yields TEST. The entry ID should be TEST regardless of filename case or default locale. | [Controls](pdb-sections.md) · local review |
 | pdb-019 | Both createResidue overloads return null for ILE and HIS. The geometry fallback loses the bond in a stretched Cα–Cβ control. The same template should be selected for uppercase and lowercase residue codes under every tested locale. | [Controls](pdb-sections.md) · local review |
 | pls-001 | Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit. Held-out records should be absent from training and errors should use predictions from the requested model. | [Controls](pls-validation.md) · local review |
+| som-001 | The initial grid is 2 by 2. A worker reads past row 1, throws and fails to signal completion. The initial 2 by 2 and subsequent 4, 8 and 16 square grids should all be searched within their current bounds. | [Controls](som-training.md) · local review |
+| som-002 | A 2 by 2 map trained on a constant stream stops moving after its first update. A radius of one also skips the positive neighbour on each axis. Both neighbours at equal distances should receive the same influence. With a radius below one, the winner should still be updated. | [Controls](som-training.md) · local review |
+| som-003 | After 128 cycles over three rows, the next run requests row 2 from a two-row controller. Training a fresh set of reference vectors should begin with row 0 of the current controller. | [Controls](som-training.md) · local review |
+| stringfunctions-001 | MolDistHist.read("390)") returns [(390)]. The field extracted from Aspirin</id> is irin. The bracket search should return −1 for a missing opener. The documented result for a missing tag is empty. | [Controls](string-functions.md) · local review |
+| knn-001 | For increasing cosine similarities 0.6, 0.8 and 1 with responses 0, 1 and 10, the scalar two-neighbour estimate is 10. The batch result is approximately 6. The nearest two rows have scores 0.8 and 1. Their weighted mean is 6 apart from float rounding, independent of training order. | [Controls](combination-grids.md) · local review |
+| similaritymc-001 | A list of three descriptors reports three comparisons but produces six results. With one CPU, the default constructor leads to an IllegalArgumentException on run, also in KNNRegression.createModel. The work count should include every queued pair, and at least one worker should be available by default. | [Controls](combination-grids.md) · local review |
+| clusterer-001 | A zero maximum leaves both pair indices unset. Serial cleanup dereferences a null executor and cancellation leaves worker threads active. Count-only clustering should reach two groups. A positive threshold should keep three and workers should close on cancellation. | [Controls](descriptor-clustering.md) · local review |
+| linear-002 | The mean point is shifted by half a unit and a residual of −0.5 becomes zero. The mean should match both scalar means and the residual should equal the observed value minus the fitted value. | [Controls](regression-points.md) · local review |
+| fractal-001 | The adjacent columns containing four atoms and three bonds for CCNO are both headed AtomCountNonH_Structure. The numeric bond count should be headed BondCountNonH_Structure, preserving the configured suffix. | [Controls](fractal-dimension.md) · local review |
+| fractal-002 | For CCNO the result states that the maximum occurs at one bond. Three missing-count markers are returned alongside the valid zero dimension. The peak is at one bond. Three unique one-bond fragments have been counted, so the maximum and the sum through that peak are both three. | [Controls](fractal-dimension.md) · local review |
+| fragmentids-001 | Two three-bond IDCodes are still present after a two-bond calculation for ethanol, which has only two bonds in total. When collection is enabled, the returned lists should contain only the current molecule’s fragments, as they do with a new calculator. | [Controls](fractal-dimension.md) · local review |
 
 ## Documentation only
 

@@ -389,3 +389,22 @@ matched. Integrating all heads in either order gave the same tree as
 the combined Java build, `76e50aa41aef027d840456a4251696d6c72ad83e`.
 The browser showed 556 assessments on desktop and mobile and the
 molfile-003 hold remained enforced. Nine pending drafts are S3-A.
+
+## December 29 further consolidation
+
+A second pass over pending work identified 15 pools. Two of these
+expand earlier groups, preserving the previous identifiers as links.
+The three SOM changes and two fractal table changes add two more groups.
+The 17 groups cover 39 findings. Each example was run on its parent,
+its own correction and the combined group. The 39 regressions and 39
+controls passed on the pooled code. The pre-existing fragment reader
+example demonstrates the expected EOFException by exiting with it.
+
+On 46b34fc3, 462 heads before these consolidations had 681 overlapping
+pairs. The 442 remaining heads had 644 pairs. All four checks per pair
+and both integration orders produced no conflicts. Both complete
+integrations matched tree `694304493d97508741c29efb2d7eb3e30665a75c`.
+The 76 open heads are included. The 366 pending drafts include 145
+groups and 221 singles. The 567 member ratings were checked in both
+browser layouts. The molfile-003 hold and server guard remain active.
+A successful merge makes no guarantee about a later upstream revision.

@@ -441,6 +441,11 @@ def expected_outcomes(outstanding, revision=None):
             "FlexibleFeatureTest.featureRotation",
             "FlexibleFeatureTest.weightedCenters",
         })
+    if "stringfunctions-001" in outstanding:
+        failures.update({
+            "StringDelimiterTest.shortBracketSequences",
+            "StringDelimiterTest.tagBounds",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

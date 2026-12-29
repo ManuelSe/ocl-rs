@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-167 additional methods exercise consequences of the same findings.
+169 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -170,6 +170,8 @@ basis. None of these sites authorizes a scientific exception.
 | FlexibleFeatureTest.emptyFeatures | Zero features on both molecules give a nonfinite flexible score even when the pharmacophore weight is zero. |
 | FlexibleFeatureTest.featureRotation | Centered rotations isolate the missing pharmacophore term in the flexible gradient. |
 | FlexibleFeatureTest.weightedCenters | Unequal Gaussian widths need the same product integral in self and cross terms. |
+| StringDelimiterTest.shortBracketSequences | Short bracket sequences also expose the missing opener check in nextClosing. |
+| StringDelimiterTest.tagBounds | A missing opening tag can be treated as an offset into the input. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -236,8 +238,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2595 JUnit methods, the following release check
-requires 807 specific failures among 2594 portable methods. Four are
+For the test revision with 2651 JUnit methods, the following release check
+requires 820 specific failures among 2650 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -327,6 +329,7 @@ For docking-001, 1 additional check is required.
 For shape-001, 1 additional check is required.
 For selforganizer-004, 1 additional check is required.
 For alignmentshape-011, 3 additional checks are required.
+For stringfunctions-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -661,8 +664,13 @@ rejects the comparison.
     --outstanding fragmentestimate-001 --outstanding conformergen-008 \
     --outstanding graphwalker-001 --outstanding smiles-012 \
     --outstanding mmcif-008 --outstanding pdb-019 \
-    --outstanding pls-001 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding pls-001 --outstanding som-001 \
+    --outstanding som-002 --outstanding som-003 \
+    --outstanding stringfunctions-001 --outstanding knn-001 \
+    --outstanding similaritymc-001 --outstanding clusterer-001 \
+    --outstanding linear-002 --outstanding fractal-001 \
+    --outstanding fractal-002 --outstanding fragmentids-001 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

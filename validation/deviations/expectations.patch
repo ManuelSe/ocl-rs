@@ -4224,3 +4224,79 @@
    private static final double EPS = 1e-7;
 
    static ModelXYIndex data(int... xs) {
+--- a/SomTrainingTest.java
++++ b/SomTrainingTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class SomTrainingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int GROW = cModeTopologyUnlimited | cModeGrowDuringOptimization;
+   private static final String GRID =
+       """
+--- a/StringDelimiterTest.java
++++ b/StringDelimiterTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StringDelimiterTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void compactDescriptor() {
+--- a/KnnOrderTest.java
++++ b/KnnOrderTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class KnnOrderTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double[] QUERY = {1, 0};
+   // Cosine similarities are stored as floats. The prediction is weighted in double precision.
+   private static final double TWO = (10.0 + 0.8f) / (1.0 + 0.8f);
+--- a/SimilarityPairsTest.java
++++ b/SimilarityPairsTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SimilarityPairsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static List<IdentifiedObject<double[]>> data() {
+     return List.of(
+--- a/DescriptorClusterTest.java
++++ b/DescriptorClusterTest.java
+@@ -10,7 +10,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class DescriptorClusterTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path tmp;
+
+   static Clusterer<long[]> clusters(int... bits) {
+--- a/StraightLineTest.java
++++ b/StraightLineTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StraightLineTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void diagnostics() {
+--- a/FractalDimensionTest.java
++++ b/FractalDimensionTest.java
+@@ -14,6 +14,6 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class FractalDimensionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final boolean oldStats = ExhaustiveFragmentsStatistics.isELUSIVE();
+   private final boolean oldGenerator = ExhaustiveFragmentGeneratorBonds.isELUSIVE();
