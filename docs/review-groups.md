@@ -610,3 +610,14 @@ no outstanding approval for it. Temporary-state server checks refused
 both approval and publication. A browser click showed the warning and
 sent no approval request. The separate molfile-003 hold also passed its
 browser check.
+
+## December 29 collection edits
+
+Listener ranges, paste order and coordinate export for the same
+collection model were reviewed in one draft with a memory-backed
+transfer and local file selection. With the collection patch included,
+466 proposals and 556 overlapping pairs integrated without conflicts.
+The tree was 2a5a91e94cf245cde2b5422d0521605f9538b26e.
+All 637 pending member ratings were displayed at desktop and mobile
+widths. Both approval holds rejected publication and warned in the
+browser. The editor case remained outside the green combined suite.

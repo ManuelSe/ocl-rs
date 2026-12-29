@@ -546,6 +546,11 @@ class CandidateComparison(unittest.TestCase):
                 "ChemicalTransferTest.reactionSmiles",
                 "ChemicalTransferTest.v3000Query",
             }),
+            ("compoundcollection-001", {
+                "CompoundExportTest.compactDwar",
+                "CompoundBatchTest.pasteOrder",
+                "CompoundBatchTest.updateRanges",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

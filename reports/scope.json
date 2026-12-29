@@ -1690,8 +1690,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 543,
-    "withEntries": 540,
+    "withCalls": 546,
+    "withEntries": 543,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1715,10 +1715,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 7519,
+      "both": 7550,
       "callable": 9773,
-      "entered": 7842,
-      "explicit": 7777,
+      "entered": 7883,
+      "explicit": 7823,
       "owners": 977
     },
     "restrictedChain": {
@@ -1765,7 +1765,7 @@
     },
     "formats": {
       "both": 515,
-      "branch": 5144,
+      "branch": 5145,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 572,
@@ -1797,19 +1797,19 @@
       "public": 101
     },
     "interface": {
-      "both": 417,
-      "branch": 1266,
+      "both": 448,
+      "branch": 1314,
       "branchTotal": 7307,
       "declarations": 2392,
-      "entered": 541,
-      "explicit": 441,
-      "line": 3721,
+      "entered": 582,
+      "explicit": 487,
+      "line": 3891,
       "lineTotal": 13901,
       "public": 1792
     },
     "math": {
       "both": 1467,
-      "branch": 6593,
+      "branch": 6594,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1635,
@@ -1885,10 +1885,10 @@
       "public": 1222
     }
   },
-  "inventory": "44e0fe474219ad211d102520e403b252b93118af46f695486d8889d6b7aaebf8",
+  "inventory": "81b5ab2fe7ce1db63eb3edaee640b3f74e5411e190154f03b24a23935576913f",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "c53ddfc4c3e81574fce1c0bc12b27e245a38f382940b9ebb90f01bbdf4006e9a",
+  "records": "b7d45aec79e8388ce059a2f8fa387bc596a2d561c4276fe7b4f663c8a4490dff",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1916,5 +1916,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "e3fe5d45ef4f5da24a68d78238f2ee2547ba299bef297aaf39d51ba1ee312dce"
+  "tests": "c4d2bd5ea7db4cbf22face54238d861ffa7585e375b53b3efb5c84859c73402a"
 }

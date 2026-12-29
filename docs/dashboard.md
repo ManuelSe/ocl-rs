@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 817 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 818 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [CCD ions](ccd-mmff.md#charged-results-and-retained-failures) | 542 inputs and 24,496 atoms | 22 flagged on the pin, 21 with combined corrections |
+| [Compound collections](compound-collection.md) | Batch order, listener ranges and reimport | Platform clipboard and file chooser |
+| [Prediction review](review-predictions.md) | Independent PLS splits and 312 alignment derivative checks | Effect on other datasets and poses |
 | [CCD atom types](ccd-mmff.md) | 2,945 neutral components, four presentations, two captures per build | Nonzero net charges and untested elements |
 | [Chemical transfer](chemical-transfer.md) | V2000, V3000 query lists and mapped reaction SMILES | Native desktop negotiation |
 | [Parser input](parser-input.md) | Literal filenames and adjacent XML records | URL conventions and remote resources |
@@ -392,11 +395,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1047 differences across
-817 focused regressions and 230 related methods. All 756 distinct paired
+time with proposed expectations. The pin produced 1050 differences across
+818 focused regressions and 232 related methods. All 757 distinct paired
 controls passed.
 
-The 3025 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3033 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -418,7 +421,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 540 groups with at least one measured entry. In 281 groups every public
+The [component analysis](scope.md#dependency-group-review) found 543 groups with at least one measured entry. In 281 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 50 groups.
@@ -441,16 +444,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7781 of 13,582 public
-declarations, leaving 5,801 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 7827 of 13,582 public
+declarations, leaving 5,755 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 543
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 546
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,088 were entered](../reports/reach.json)
-(78.8%), 7781 were explicitly called (75.8%) and 7523 were both entered and explicitly called. 258 targets without a measured entry
+Of 10,268 public methods and constructors, [8,129 were entered](../reports/reach.json)
+(79.2%), 7827 were explicitly called (76.2%) and 7554 were both entered and explicitly called. 273 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -666,7 +669,7 @@ is made from internal execution.
 | CompoundFileHelper | 363 / 364 | 281 / 297 |
 | CompoundFileParser | 54 / 57 | 26 / 28 |
 | DWARFileCreator | 144 / 147 | 65 / 66 |
-| DWARFileParser | 349 / 374 | 244 / 286 |
+| DWARFileParser | 349 / 374 | 245 / 286 |
 | Mol2FileParser | 173 / 186 | 98 / 128 |
 | ODEFileParser | 141 / 144 | 102 / 118 |
 | RDFileParser | 130 / 135 | 77 / 84 |

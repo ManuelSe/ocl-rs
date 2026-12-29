@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [817 characterizations](../validation/deviations/open.json) remain
+All [818 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 389 awaiting review. Of the latter, 171 grouped
-drafts and 218 singles cover 636 findings. Every pending severity and
+87 merged, 76 open, 390 awaiting review. Of the latter, 171 grouped
+drafts and 219 singles cover 637 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -923,6 +923,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smilekmeans-001 | Both partially observed rows are predicted as cluster zero. After one iteration the reported distortion is 146.75 for centers 2 and 11. The two rows match different centers. Squared errors of the returned assignments sum to 136. | [Controls](gaussian-process.md) · local review |
 | parserutils-001 | Opening sample.cdxml#2.cdxml reads the C–O bond from sample.cdxml instead of the C–N bond in the requested drawing. The wrong drawing can even be returned after the requested file is deleted. For an absolute filesystem path, the named file should be opened. Supplying the escaped file URI already gives the intended molecule. | [Controls](parser-input.md) · local review |
 | parserutils-002 | A request for 1,025 bytes transfers all 2,048 bytes. Two adjacent 152-byte CDXML records read in chunks of at most 83 bytes leave just 138 bytes for the second record. Read at most the requested byte count, whether a result array or a destination stream is used. Leave the next byte available for the next read. | [Controls](parser-input.md) · local review |
+| compoundcollection-001 | A two-row append reports 2..1. Pasting methanol then ethanol puts ethanol first. Both IDCode and coordinates occupy the Structure column, and a bare IDCode throws. Report 2..3, retain paste order and keep coordinates in the declared child column when present. | [Controls](compound-collection.md) · local review |
 
 ## Documentation only
 

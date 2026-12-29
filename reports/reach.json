@@ -470,9 +470,9 @@
       "public": 6
     },
     "com.actelion.research.gui": {
-      "both": 116,
-      "entered": 119,
-      "explicit": 116,
+      "both": 147,
+      "entered": 160,
+      "explicit": 162,
       "public": 486
     },
     "com.actelion.research.gui.clipboard": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7523,
-    "entered": 8088,
-    "explicit": 7781,
+    "both": 7554,
+    "entered": 8129,
+    "explicit": 7827,
     "public": 10268
   }
 }

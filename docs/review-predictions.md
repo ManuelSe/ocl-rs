@@ -1,6 +1,6 @@
 # Independent checks of regression validation and flexible alignment
 
-These two pending S3-A drafts have mathematical oracles, but the impact
+These two drafts initially rated S3-A have mathematical oracles, but the impact
 on molecular identity or stored records was less clear. The independent
 checks support **S2-A for each** under [the review rubric](review-calibration.md).
 They demonstrate incorrect calculations on ordinary inputs. Validation

@@ -8188,5 +8188,15 @@
     "evidence": "docs/parser-input.md",
     "observed": "A request for 1,025 bytes transfers all 2,048 bytes. Two adjacent 152-byte CDXML records read in chunks of at most 83 bytes leave just 138 bytes for the second record.",
     "expected": "Read at most the requested byte count, whether a result array or a destination stream is used. Leave the next byte available for the next read."
+  },
+  {
+    "id": "compoundcollection-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "CompoundExportTest.compactDwar",
+    "control": "CompoundExportTest.moleculeDwar",
+    "evidence": "docs/compound-collection.md",
+    "observed": "A two-row append reports 2..1. Pasting methanol then ethanol puts ethanol first. Both IDCode and coordinates occupy the Structure column, and a bare IDCode throws.",
+    "expected": "Report 2..3, retain paste order and keep coordinates in the declared child column when present."
   }
 ]

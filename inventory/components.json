@@ -149,6 +149,8 @@
       "CommandFormatTest",
       "CommonSubstructureTest",
       "ComponentExtractionTest",
+      "CompoundBatchTest",
+      "CompoundExportTest",
       "CompoundFilesTest",
       "ConformerApiTest",
       "ConformerIndexTest",

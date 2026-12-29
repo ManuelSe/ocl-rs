@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-230 additional methods exercise consequences of the same findings.
+232 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -233,6 +233,8 @@ basis. None of these sites authorizes a scientific exception.
 | ChemicalTransferTest.moleculeFlavors | An advertised V3000 molecule transfer cannot be read by the drop adapter. |
 | ChemicalTransferTest.reactionSmiles | The reaction SMILES flavor is reported as unsupported even though its data is transferred. |
 | ChemicalTransferTest.v3000Query | A valid V3000 atom list query is dropped instead of being read with its alternatives intact. |
+| CompoundBatchTest.pasteOrder | Pasting a batch at the same position reverses the incoming molecule order. |
+| CompoundBatchTest.updateRanges | An append to a nonempty collection reports an end index before the start. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -299,8 +301,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3025 JUnit methods, the following release check
-requires 949 specific failures among 3024 portable methods. Four are
+For the test revision with 3033 JUnit methods, the following release check
+requires 952 specific failures among 3032 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -420,6 +422,7 @@ For enumeration-004, 1 additional check is required.
 For clipboard-002, 3 additional checks are required.
 For clipboard-001, 1 additional check is required.
 For dnd-001, 3 additional checks are required.
+For compoundcollection-001, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -794,7 +797,8 @@ rejects the comparison.
     --outstanding dnd-001 --outstanding smilebbd-001 \
     --outstanding smilekernel-001 --outstanding smilekmeans-001 \
     --outstanding parserutils-001 --outstanding parserutils-002 \
-    --outstanding srsearch-004 --outstanding cip-003
+    --outstanding compoundcollection-001 --outstanding srsearch-004 \
+    --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

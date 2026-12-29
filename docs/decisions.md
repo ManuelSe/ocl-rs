@@ -1663,3 +1663,17 @@ retain S3 with B confidence because the public method does not specify
 escaping rules. Include the adjacent-record stream fix in the same
 parser review. Do not treat test counts or clean merges as evidence
 of scientific validity.
+
+## 2026-12-29 · Statistical power and charge comparisons
+
+The synthetic release rehearsal must check the error bound of the
+reviewed design even if the observed difference is zero. Set the power
+target in the independently reviewed scope. Preserve the proportional
+margin when testing a larger schedule. Retain the earlier example as
+a failing design. The rehearsal cannot establish actual seed independence.
+
+Separate formal and partial charge conservation from atom typing agreement
+and input permutation. Keep untyped inputs and shared discrepancies in
+the [ion report](ccd-mmff.md). Require a nonzero exit for residuals.
+Do not change a supplied charge, delete H or reclassify a failure as a
+pass to match another toolkit.

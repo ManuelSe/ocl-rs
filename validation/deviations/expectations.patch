@@ -4981,3 +4981,25 @@
    @TempDir Path dir;
 
    private static String doc(int element) {
+--- a/CompoundExportTest.java
++++ b/CompoundExportTest.java
+@@ -13,7 +13,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class CompoundExportTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String VIEW = "com.actelion.research.gui.CompoundCollectionPane";
+   private static final String CHOOSER = "com.actelion.research.gui.FileHelper";
+   private static Class<?> viewClass, chooser;
+--- a/CompoundBatchTest.java
++++ b/CompoundBatchTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CompoundBatchTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String smiles) {
+     return new SmilesParser().parseMolecule(smiles);
