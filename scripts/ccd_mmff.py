@@ -15,10 +15,15 @@ VALENCE = {1: 1, 6: 4, 7: 3, 8: 2, 9: 1, 17: 1, 35: 1}
 SOURCE = ROOT / "validation/differential/CcdMMFF.java"
 
 
-def eligible(row):
+def eligible(row, rings=False):
     atoms, bonds = row["atoms"], row["bonds"]
     n = len(atoms)
-    if len(bonds) != n - 1 or any(a[0] not in VALENCE or a[1] or a[2] for a in atoms):
+    if rings:
+        if len(bonds) < n or any(order != 1 for _, _, order in bonds):
+            return False
+    elif len(bonds) != n - 1:
+        return False
+    if any(a[0] not in VALENCE or a[1] or a[2] for a in atoms):
         return False
     if not {1, 6} <= {a[0] for a in atoms}:
         return False
@@ -152,11 +157,25 @@ def controls():
         + [[a, i + 4, 1] for i, a in enumerate([0, 0, 1, 1, 2, 2, 3, 3, 3, 3])],
     }
     require(not eligible(row), "disconnected graph")
+    ring = {
+        "atoms": [[z, 0, 0] for z in [6] * 3 + [1] * 6],
+        "bonds": row["bonds"][:3] + [[i // 2, i + 3, 1] for i in range(6)],
+    }
+    require(eligible(ring, True) and not eligible(ring), "cyclopropane")
+    ring["bonds"][0][2] = 2
+    ring["bonds"][3:] = [[0, 3, 1], [1, 4, 1], [2, 5, 1], [2, 6, 1]]
+    ring["atoms"] = ring["atoms"][:-2]
+    require(not eligible(ring, True), "unsaturated cycle")
 
 
 def main():
     controls()
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--rings",
+        action="store_true",
+        help="select saturated cyclic records instead of trees",
+    )
     p.add_argument("reference", type=Path)
     p.add_argument("jar", type=Path)
     p.add_argument("out", type=Path)
@@ -167,7 +186,8 @@ def main():
     ]
     require(digest(args.reference) == expected, "wrong development rows")
     with args.reference.open() as f:
-        records = {r["id"]: r for r in map(json.loads, f) if eligible(r)}
+        records = {r["id"]: r for r in map(json.loads, f) if eligible(r, args.rings)}
+    require(records, "empty development selection")
     target = args.out
     target.mkdir(exist_ok=False, parents=True)
     with (target / "input").open("w") as f:

@@ -58,7 +58,7 @@ public class CcdMMFF {
       String key = t.nextToken();
       int[] elements = new int[Integer.parseInt(t.nextToken())];
       for (int i = 0; i < elements.length; i++) elements[i] = Integer.parseInt(t.nextToken());
-      int[][] bonds = new int[elements.length - 1][3];
+      int[][] bonds = new int[t.countTokens() / 3][3];
       for (int[] bond : bonds)
         for (int k = 0; k < 3; k++) bond[k] = Integer.parseInt(t.nextToken());
       if (t.hasMoreTokens()) throw new AssertionError(key);

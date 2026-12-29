@@ -69,3 +69,18 @@ with at least one cycle, allowing any number of rings, with only single
 bonds throughout. This excludes multiple bonds outside rings too.
 Preserve any unexplained differences. Do not use agreement between the
 libraries to tune structure selection.
+
+## Saturated ring results
+
+Pass `--rings` with a fresh output directory. The first driver assumed
+a tree had been supplied and rejected the extra bond in 026. Read the
+full endpoint and order triples instead and reject any trailing tokens.
+Added cyclopropane and cyclopropene controls for the two selections.
+All 631 eligible records and 24,083 atoms passed the same four
+presentations and repeat checks on all four builds. There were no
+typing or charge differences under the predeclared criteria.
+
+- Selected graph stream SHA-256
+  `d90cc302bb7a16a5fd05b5a6bf075a25089e2574cf017bee8829f493ff7ab9d1`.
+- Each Java capture SHA-256
+  `d74c65966f42076827f6cd40b563d401cc96d1c254f510de7dec360319683322`.
