@@ -16,10 +16,14 @@ VALENCE = {1: 1, 6: 4, 7: 3, 8: 2, 9: 1, 17: 1, 35: 1}
 SOURCE = ROOT / "validation/differential/CcdMMFF.java"
 
 
-def eligible(row, rings=False, unsaturated=False):
+def eligible(row, rings=False, unsaturated=False, ions=False):
     atoms, bonds = row["atoms"], row["bonds"]
     n = len(atoms)
-    if unsaturated:
+    if ions:
+        sites = [(a[0], a[2]) for a in atoms if a[2] != 0]
+        if sites not in ([(7, 1)], [(8, -1)]):
+            return False
+    elif unsaturated:
         if len(bonds) < n or not any(order > 1 for _, _, order in bonds):
             return False
     elif rings:
@@ -27,7 +31,7 @@ def eligible(row, rings=False, unsaturated=False):
             return False
     elif len(bonds) != n - 1:
         return False
-    if any(a[0] not in VALENCE or a[1] != 0 or a[2] != 0 for a in atoms):
+    if any(a[0] not in VALENCE or a[1] != 0 or (not ions and a[2] != 0) for a in atoms):
         return False
     if not {1, 6} <= {a[0] for a in atoms}:
         return False
@@ -40,7 +44,7 @@ def eligible(row, rings=False, unsaturated=False):
         used[j] += o
         edges[i].append(j)
         edges[j].append(i)
-    if used != [VALENCE[a[0]] for a in atoms]:
+    if used != [VALENCE[a[0]] + a[2] for a in atoms]:
         return False
     seen = {0}
     stack = [0]
@@ -56,6 +60,7 @@ def compare(row):
     m = Chem.RWMol()
     for atom in row["atoms"]:
         a = Chem.Atom(atom[0])
+        a.SetFormalCharge(atom[2])
         a.SetNoImplicit(True)
         m.AddAtom(a)
     for a, b, order in row["bonds"]:
@@ -76,7 +81,7 @@ def compare(row):
     ]
 
 
-def evaluate(a, b):
+def evaluate(a, b, net=0):
     require(len(a) == len(b), "atom count")
     mismatches = set()
     for x, y in zip(a, b, strict=True):
@@ -91,7 +96,7 @@ def evaluate(a, b):
         if abs(x[2] - y[2]) > 1.0e-12:
             mismatches.add("partial")
     for name, c in [("formalSum", 1), ("partialSum", 2)]:
-        if any(abs(math.fsum(x[c] for x in data)) > 1.0e-10 for data in (a, b)):
+        if any(abs(math.fsum(x[c] for x in data) - net) > 1.0e-10 for data in (a, b)):
             mismatches.add(name)
     return sorted(mismatches)
 
@@ -113,20 +118,34 @@ def audit(records, path):
     with path.open() as stream:
         for key, row in records.items():
             n = len(row["atoms"])
+            net = sum(a[2] for a in row["atoms"])
             obs = [read(stream, key, i, n) for i in range(4)]
             rd = compare(row)
             counts.update(records=1, atoms=n)
             flags = set()
             if rd is None:
                 flags.add("comparisonMissing")
+            else:
+                flags.update("comparison-" + f for f in evaluate(rd, rd, net))
             for v in obs:
+                if isinstance(v, str) != isinstance(obs[0], str) or (
+                    isinstance(v, str) and v != obs[0]
+                ):
+                    flags.add("order-typing")
                 if isinstance(v, str):
                     flags.add(v)
                     continue
+                flags.update("java-" + f for f in evaluate(v, v, net))
                 if rd is not None:
-                    flags.update(evaluate(v, rd))
+                    flags.update(
+                        f for f in evaluate(v, rd, net) if not f.endswith("Sum")
+                    )
                 if isinstance(obs[0], list):
-                    flags.update("order-" + f for f in evaluate(v, obs[0]))
+                    flags.update(
+                        "order-" + f
+                        for f in evaluate(v, obs[0], net)
+                        if not f.endswith("Sum")
+                    )
             if flags:
                 bad[key] = sorted(flags)
                 counts.update(flags)
@@ -138,6 +157,11 @@ def controls():
     # Offsetting errors must be detectable even if their sum is unchanged.
     q = [(1, 0, -0.15), (6, 0, 0.15)]
     require(not evaluate(q, q), "unchanged pair")
+    require(
+        set(evaluate(q, q, -1)) == {"formalSum", "partialSum"}, "missing net charge"
+    )
+    ion = [(1, 0, 0.2), (34, 1, 0.8)]
+    require(not evaluate(ion, ion, 1), "positive vector")
     for flag, trial in [
         ("type", [(2, 0, -0.15), q[1]]),
         ("formal", [(1, 1, -0.15), (6, -1, 0.15)]),
@@ -183,6 +207,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group()
     group.add_argument(
+        "--ions",
+        action="store_true",
+        help="sample singly charged oxygen and nitrogen records",
+    )
+    group.add_argument(
         "--unsaturated",
         action="store_true",
         help="sample 512 cyclic graphs with multiple bonds",
@@ -205,9 +234,23 @@ def main():
         records = {
             r["id"]: r
             for r in map(json.loads, f)
-            if eligible(r, args.rings, args.unsaturated)
+            if eligible(r, args.rings, args.unsaturated, args.ions)
         }
     require(records, "empty development selection")
+    if args.ions:
+        order = sorted(
+            records,
+            key=lambda k: (
+                hashlib.sha256(("ccd-ions-1/" + k).encode("ascii")).digest(),
+                k,
+            ),
+        )
+        signs = {k: sum(a[2] for a in r["atoms"]) for k, r in records.items()}
+        require(set(signs.values()) == {-1, 1}, "missing charge stratum")
+        selected = []
+        for sign in (-1, 1):
+            selected.extend([k for k in order if signs[k] == sign][:512])
+        records = {k: records[k] for k in selected}
     if args.unsaturated:
 
         def rank(key):
@@ -222,7 +265,7 @@ def main():
             print(
                 key,
                 len(row["atoms"]),
-                *(a[0] for a in row["atoms"]),
+                *(str(a[0]) + (":" + str(a[2]) if a[2] else "") for a in row["atoms"]),
                 *(v for b in row["bonds"] for v in b),
                 file=f,
             )

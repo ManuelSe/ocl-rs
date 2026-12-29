@@ -133,3 +133,51 @@ against the external MMFF assignment, without requiring a localized
 input charge to remain localized. Keep the same atom-level bounds and
 check presentation invariance. Investigate all exceptions, typing and
 numerical differences without removing components from the panel.
+
+## Charged results and retained failures
+
+Run with `--ions` and inspect `report.json`. This run deliberately
+returns a nonzero status after writing the report if any record is
+untyped or disagrees. Keep these failures outside the green neutral
+sample. Both strata were below the cap. All 37 O⁻ and 505 N⁺ records
+were included, totaling 24,496 atoms. The four presentations agreed
+within each build, including the failure to assign types. No change in
+atom order accounted for a charge difference. A net charge error present
+in all presentations is reported as a sum failure per toolkit.
+
+The pin, 2026.12.2 and 4a80692d agreed on every observation. Of 542
+records, 520 passed all checks. The remaining 22 are accounted for below.
+The numbering of source atoms is zero based.
+
+| Input | Observations |
+| --- | --- |
+| OKG | Neither toolkit assigned MMFF types to this terminal peroxide anion. Java threw BadAtomTypeException. |
+| 562, 56C, FUY, 5YY, 5Z4, 4I4, AZH, A1H5W, OEL, 8P5, 04U, 48O, 66V, 4LZ, RBH, 0NP | Both assign type 53 to the formally positive middle N of N=N=N. |
+| A1L9J, CG3 | Both assign type 67 to the N in the input N⁺(=O)OH group. |
+| ENC | The triply bonded N is type 61 without the type 42 neighbor needed for the special diazonium assignment. |
+| ZZR | Both assign the positive N at position 7 type 79. At carbon 2, Java assigns type 78 and RDKit assigns type 2. Partial charges differ. |
+| A1H2Z | N at position 15 and H at 45 have types 8 and 23 in Java, versus 10 and 28 in RDKit. The total charge is preserved. |
+
+The 20 inputs from the type 53 row through ZZR have input charge +1.
+Both implementations produce zero for the formal and partial totals.
+In particular, the supplied terminal N in the type 53 cases carries H.
+Do not silently remove H to obtain an uncharged group. The charge
+assignments depend on the supported chemical environments of the
+parameter types. Agreement on the wrong total cannot justify a correction
+to a particular site. See the [earlier scope examples](mmff-charge-assignment.md#other-applicability-limits).
+The fused nitrogen-rich rings in ZZR also need independent assessment
+of the aromaticity and carbon type conventions. These observations
+are unresolved, with no new proposed parameter change.
+
+The [hydrazone proposal](mmff-empirical-torsions.md#mmffparam-002)
+alone changes A1H2Z to match the external assignment. Every other
+record is byte-identical to the parent. The isolated fix and combined
+tree a722e0b8 agree on all records, leaving 21 flagged. Both captures
+matched per build. The three neutral panels also reproduced their
+original results with the charge-aware reader.
+
+| Stream | SHA-256 |
+| --- | --- |
+| Selected ions | `79390ccc212655485d1f39460169a4f4447f2ea53d3801e640f5a59588190708` |
+| Pin, release and parent | `896c6633addf1dd068d2b7f7677e491e51188eb242b6e2f18e922a63a7869e79` |
+| Isolated and combined | `97b9b078b6f17f2ded1db829dd426a2b1bef031e425b56b3edfa3783f7da857c` |

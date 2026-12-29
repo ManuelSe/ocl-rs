@@ -6,7 +6,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.*;
 
 public class CcdMMFF {
-  static String observe(String key, int[] elements, int[][] bonds, int mode, Tables tables)
+  static String observe(
+      String key, int[] elements, int[] charges, int[][] bonds, int mode, Tables tables)
       throws Exception {
     int n = elements.length;
     StereoMolecule source = new StereoMolecule();
@@ -14,7 +15,10 @@ public class CcdMMFF {
     for (int atomClass : new int[] {0, 1}) {
       for (int k = 0; k < n; k++) {
         int i = (mode & 1) == 0 ? k : n - k - 1;
-        if ((elements[i] == 1 ? 1 : 0) == atomClass) index[i] = source.addAtom(elements[i]);
+        if ((elements[i] == 1 ? 1 : 0) == atomClass) {
+          index[i] = source.addAtom(elements[i]);
+          if (charges[i] != 0) source.setAtomCharge(index[i], charges[i]);
+        }
       }
     }
     boolean flip = mode >= 2;
@@ -37,8 +41,9 @@ public class CcdMMFF {
     StringBuilder out = new StringBuilder();
     for (int i = 0; i < n; i++) {
       int j = index[i];
-      if (m.getAtomicNo(j) != elements[i] || m.getImplicitHydrogens(j) != 0)
-        throw new AssertionError("atom " + key);
+      if (m.getAtomicNo(j) != elements[i]
+          || m.getAtomCharge(j) != charges[i]
+          || m.getImplicitHydrogens(j) != 0) throw new AssertionError("atom " + key);
       out.append(" ")
           .append(m.getAtomType(j))
           .append(",")
@@ -57,7 +62,16 @@ public class CcdMMFF {
       StringTokenizer t = new StringTokenizer(line);
       String key = t.nextToken();
       int[] elements = new int[Integer.parseInt(t.nextToken())];
-      for (int i = 0; i < elements.length; i++) elements[i] = Integer.parseInt(t.nextToken());
+      int[] charges = new int[elements.length];
+      for (int i = 0; i < elements.length; i++) {
+        String field = t.nextToken();
+        int split = field.indexOf(':');
+        if (split < 0) elements[i] = Integer.parseInt(field);
+        else {
+          elements[i] = Integer.parseInt(field.substring(0, split));
+          charges[i] = Integer.parseInt(field.substring(split + 1));
+        }
+      }
       int[][] bonds = new int[t.countTokens() / 3][3];
       for (int[] bond : bonds)
         for (int k = 0; k < 3; k++) bond[k] = Integer.parseInt(t.nextToken());
@@ -65,7 +79,7 @@ public class CcdMMFF {
       for (int mode = 0; mode < 4; mode++) {
         String value;
         try {
-          value = observe(key, elements, bonds, mode, tables);
+          value = observe(key, elements, charges, bonds, mode, tables);
         } catch (Exception e) {
           value = " error=" + e.getClass().getSimpleName();
         }
