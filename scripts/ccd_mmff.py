@@ -1,6 +1,7 @@
 """Development-only differential MMFF94 typing and charge audit."""
 
 import argparse
+import hashlib
 import json
 import math
 import subprocess
@@ -15,10 +16,13 @@ VALENCE = {1: 1, 6: 4, 7: 3, 8: 2, 9: 1, 17: 1, 35: 1}
 SOURCE = ROOT / "validation/differential/CcdMMFF.java"
 
 
-def eligible(row, rings=False):
+def eligible(row, rings=False, unsaturated=False):
     atoms, bonds = row["atoms"], row["bonds"]
     n = len(atoms)
-    if rings:
+    if unsaturated:
+        if len(bonds) < n or not any(order > 1 for _, _, order in bonds):
+            return False
+    elif rings:
         if len(bonds) < n or any(order != 1 for _, _, order in bonds):
             return False
     elif len(bonds) != n - 1:
@@ -165,13 +169,22 @@ def controls():
     ring["bonds"][0][2] = 2
     ring["bonds"][3:] = [[0, 3, 1], [1, 4, 1], [2, 5, 1], [2, 6, 1]]
     ring["atoms"] = ring["atoms"][:-2]
-    require(not eligible(ring, True), "unsaturated cycle")
+    require(
+        not eligible(ring, True) and eligible(ring, unsaturated=True),
+        "unsaturated cycle",
+    )
 
 
 def main():
     controls()
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument(
+    group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--unsaturated",
+        action="store_true",
+        help="sample 512 cyclic graphs with multiple bonds",
+    )
+    group.add_argument(
         "--rings",
         action="store_true",
         help="select saturated cyclic records instead of trees",
@@ -186,8 +199,19 @@ def main():
     ]
     require(digest(args.reference) == expected, "wrong development rows")
     with args.reference.open() as f:
-        records = {r["id"]: r for r in map(json.loads, f) if eligible(r, args.rings)}
+        records = {
+            r["id"]: r
+            for r in map(json.loads, f)
+            if eligible(r, args.rings, args.unsaturated)
+        }
     require(records, "empty development selection")
+    if args.unsaturated:
+
+        def rank(key):
+            return hashlib.sha256(("ccd-mmff-1/" + key).encode("ascii")).digest(), key
+
+        require(len(records) >= 512, "too few cyclic inputs")
+        records = {k: records[k] for k in sorted(records, key=rank)[:512]}
     target = args.out
     target.mkdir(exist_ok=False, parents=True)
     with (target / "input").open("w") as f:

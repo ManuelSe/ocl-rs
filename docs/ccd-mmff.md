@@ -97,3 +97,20 @@ to investigate. Do not substitute another component for any failure.
 Treat the source Kekulé form and the graph as read in each toolkit as
 distinct evidence when interpreting a discrepancy. For this phase do
 not supply aromatic flags to either library.
+
+## Unsaturated sample results
+
+Pass `--unsaturated` instead of `--rings`. All 512 records and 24,082
+atoms matched under the same type, formal charge and partial charge
+criteria. Each of the four Java builds gave identical capture bytes
+in both runs. No component had to be set aside for review.
+
+- Selected graph stream SHA-256
+  `e2b7c760e2024effe90072a83ef99924c85f90098f5dafdc20dd1f8677d197c3`.
+- Each Java capture SHA-256
+  `51fbd21687c8d33d6f6e5d905b3b4372eac76714afde5e77ca22a0dcbd266ad3`.
+
+Across the three disjoint panels, 2,945 development components and
+106,869 atoms were evaluated. These include no input formal charges.
+Agreement does not settle competing choices of protonation, resonance
+form or redistribution of a nonzero net charge.
