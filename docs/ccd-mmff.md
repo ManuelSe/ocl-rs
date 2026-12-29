@@ -114,3 +114,22 @@ Across the three disjoint panels, 2,945 development components and
 106,869 atoms were evaluated. These include no input formal charges.
 Agreement does not settle competing choices of protonation, resonance
 form or redistribution of a nonzero net charge.
+
+## Charged panel plan
+
+Use the same development reference bytes and elements, now requiring
+exactly one atom with nonzero input charge. Permit one N⁺ with total
+bond order four or one O⁻ with total bond order one. Keep all other
+valence requirements, connectivity, explicit H and isotope checks.
+Include trees and rings, with or without multiple bonds. Rank eligible
+records within each charge sign by SHA-256 of ASCII `ccd-ions-1/`
+followed by the component ID, then by ID. Compare the first 512 per
+sign or the entire stratum if smaller.
+
+Retain all four presentations. Require the formal and partial charge
+sums to equal the input net charge within 1e-10. Per-site formal charge
+can be redistributed between equivalent atoms. As a result, check it
+against the external MMFF assignment, without requiring a localized
+input charge to remain localized. Keep the same atom-level bounds and
+check presentation invariance. Investigate all exceptions, typing and
+numerical differences without removing components from the panel.
