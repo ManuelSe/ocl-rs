@@ -563,6 +563,15 @@ class CandidateComparison(unittest.TestCase):
                 "QueryEditorTest.halogens",
                 "QueryEditorTest.highestOxidation",
             }),
+            ("substructure-005", {
+                "FragmentOxidationTest.storedTargets",
+                "FragmentOxidationTest.indexed",
+            }),
+            ("queryeditor-002", {
+                "ExcludedNeighbourTest.omittedFluorine",
+                "ExcludedNeighbourTest.mixedNeighbours",
+                "ExcludedNeighbourTest.multipleSelection",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

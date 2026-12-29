@@ -1701,3 +1701,16 @@ the rotation correction.
 Test each reader against each writer, including old dense byte streams.
 Report silent changes separately from rejected records. Never infer
 compatibility from a shared version label.
+
+## 2026-12-29 · Keep localized and sanitized comparisons separate
+
+Record the default comparison even when the external toolkit reassigns
+bond orders. A second, explicitly labeled comparison can preserve the
+localized graph before the force-field calculation. Check the bond
+orders and atom charges before using this second result. Compare the
+two runs against identical Java captures. A successful fixed-input
+comparison must never supersede a residual on the default path.
+
+Pool complementary corrections when individual changes leave different
+failures of the same contract. Demonstrate the combined effect with
+controls for both parts. Preserve individual ratings and reproductions.

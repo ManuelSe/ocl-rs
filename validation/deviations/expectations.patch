@@ -5069,3 +5069,69 @@
 
    private static StereoMolecule pair(int code) {
      StereoMolecule q = new StereoMolecule();
+--- a/MmffFiveRingTest.java
++++ b/MmffFiveRingTest.java
+@@ -10,7 +10,7 @@
+ import org.openmolecules.chem.conf.gen.ConformerGenerator;
+
+ class MmffFiveRingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final Tables STANDARD = Tables.newMMFF94(MMFF94);
+
+   private static MMFFMolecule prepare(StereoMolecule m) throws Exception {
+--- a/LinkageDistancesTest.java
++++ b/LinkageDistancesTest.java
+@@ -6,7 +6,7 @@
+ import smile.clustering.linkage.*;
+
+ class LinkageDistancesTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 2e-6;
+
+   private static double[][] data() {
+--- a/EuclideanPairsTest.java
++++ b/EuclideanPairsTest.java
+@@ -8,7 +8,7 @@
+ import smile.validation.RegressionMeasure;
+
+ class EuclideanPairsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void geometry() {
+--- a/EdgeTreeTest.java
++++ b/EdgeTreeTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class EdgeTreeTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double Q = Double.NaN;
+   private static final int[] A = {0, 0, 0, 1, 1, 2}, B = {1, 2, 3, 2, 3, 3};
+
+--- a/ExcludedNeighbourTest.java
++++ b/ExcludedNeighbourTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ExcludedNeighbourTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule query(String smiles, int... exclude) {
+     var q = new SmilesParser().parseMolecule(smiles);
+--- a/FragmentOxidationTest.java
++++ b/FragmentOxidationTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FragmentOxidationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] STATES = {-4, -2, 0, 2, 4};
+
+   private static StereoMolecule carbon(int state) {

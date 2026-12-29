@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 824 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 830 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [MMFF charge pairs](ccd-mmff.md#charge-separated-pairs) | 586 structures with 24,502 atoms | Default preprocessing still differs on 2BZ |
+| [Fused ring assignments](mmff-fusions.md) | 1,500 inputs in four presentations plus [512 substitutions](mmff-five-ring.md) | Kekulé-sensitive six-ring assignments and energies |
+| [Fragment targets](query-constraints.md) | Excluded neighbour counts and stored oxidation states | Conflicting fragment restrictions |
+| [Distance matrices](distance-matrices.md) | Pairwise options, 3,834 trees and seven linkages | Direct reverse-order merge convention |
 | [Query editing](query-editor.md) | Lists, oxidation states, inclusive ranges and direct and indexed ring matches | Native modal host and JavaFX |
 | [Complex and Gaussian functions](complex-and-gaussian.md) | Eigenvectors, hash keys, integrals and fitted widths | Degenerate centers and random stream effects |
 | [Shape and distance review](review-physical.md) | 2,160 direct checks, 720 restored poses and 168 histograms | Old dense records and version policy |
@@ -400,11 +404,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1062 differences across
-824 focused regressions and 238 related methods. All 763 distinct paired
+time with proposed expectations. The pin produced 1071 differences across
+830 focused regressions and 241 related methods. All 769 distinct paired
 controls passed.
 
-The 3060 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3079 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -426,7 +430,7 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 552 groups with at least one measured entry. In 291 groups every public
+The [component analysis](scope.md#dependency-group-review) found 558 groups with at least one measured entry. In 301 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 54 groups.
@@ -450,16 +454,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 7934 of 13,582 public
-declarations, leaving 5,648 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 7969 of 13,582 public
+declarations, leaving 5,613 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 559
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 570
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,221 were entered](../reports/reach.json)
-(80.1%), 7934 were explicitly called (77.3%) and 7660 were both entered and explicitly called. 274 targets without a measured entry
+Of 10,268 public methods and constructors, [8,247 were entered](../reports/reach.json)
+(80.3%), 7969 were explicitly called (77.6%) and 7693 were both entered and explicitly called. 276 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -655,7 +659,7 @@ is made from internal execution.
 | com.actelion.research.chem.forcefield.mmff.table.Torsion | 139 / 139 | 151 / 175 |
 | com.actelion.research.chem.forcefield.mmff.table.VanDerWaals | 19 / 19 | 0 / 0 |
 | com.actelion.research.chem.forcefield.mmff.type.Angle | 40 / 40 | 43 / 45 |
-| com.actelion.research.chem.forcefield.mmff.type.Atom | 656 / 668 | 798 / 911 |
+| com.actelion.research.chem.forcefield.mmff.type.Atom | 656 / 668 | 800 / 911 |
 | com.actelion.research.chem.forcefield.mmff.type.Charge | 133 / 134 | 110 / 121 |
 | com.actelion.research.chem.forcefield.mmff.type.Torsion | 37 / 37 | 37 / 40 |
 | BitSetTree | 68 / 153 | 36 / 56 |
@@ -844,7 +848,7 @@ is made from internal execution.
 | RFInteractionList | 52 / 60 | 38 / 54 |
 | RFKnowledgeBase | 84 / 90 | 23 / 26 |
 | RFKnowledgeBase$RFDetail | 17 / 17 | 0 / 0 |
-| Math | 1247 / 1632 | 721 / 1002 |
+| Math | 1265 / 1632 | 729 / 1002 |
 | SparseArray | 16 / 38 | 6 / 18 |
 | RegressionTree | 154 / 161 | 72 / 82 |
 | QuickSelect | 148 / 148 | 88 / 88 |

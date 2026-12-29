@@ -608,6 +608,15 @@ def expected_outcomes(outstanding, revision=None):
             "QueryEditorTest.halogens",
             "QueryEditorTest.highestOxidation",
         })
+    if "substructure-005" in outstanding:
+        failures.update({
+            "FragmentOxidationTest.indexed",
+        })
+    if "queryeditor-002" in outstanding:
+        failures.update({
+            "ExcludedNeighbourTest.mixedNeighbours",
+            "ExcludedNeighbourTest.multipleSelection",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

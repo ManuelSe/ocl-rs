@@ -8258,5 +8258,65 @@
     "evidence": "docs/query-editor.md",
     "observed": "An 8–11 ring query finds all twelve bonds in a 12-membered carbon ring.",
     "expected": "Exclude all twelve bonds from the 8–11 range while keeping them in the 12 or more range."
+  },
+  {
+    "id": "mmffparam-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmffFiveRingTest.fused",
+    "control": "MmffFiveRingTest.donors",
+    "evidence": "docs/mmff-five-ring.md",
+    "observed": "A neutral ten-atom perimeter with two adjacent nitrogens is assigned two charges of −0.5. CCD 2BZ also receives a total charge of −1.",
+    "expected": "Both sums should be zero. A genuine pyrazolide anion must retain its two half charges."
+  },
+  {
+    "id": "smilelinkage-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LinkageDistancesTest.reversed",
+    "control": "LinkageDistancesTest.ascending",
+    "evidence": "docs/distance-matrices.md",
+    "observed": "Merging 2 into 0 gives a squared distance of 25 to the remaining point. Reversing the IDs gives 30.625 for the same two merged points.",
+    "expected": "Both centroids are at 1. Squared distance to 6 is 25 and self-distance stays zero."
+  },
+  {
+    "id": "smilepdist-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EuclideanPairsTest.options",
+    "control": "EuclideanPairsTest.full",
+    "evidence": "docs/distance-matrices.md",
+    "observed": "Two points separated by 3 and 4 give 5 in both triangles when squared and lower-only are both requested. A triangular array throws.",
+    "expected": "Return 25 in the lower triangle and leave the upper triangle untouched."
+  },
+  {
+    "id": "spanningtree-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "EdgeTreeTest.upper",
+    "control": "EdgeTreeTest.symmetric",
+    "evidence": "docs/distance-matrices.md",
+    "observed": "A triangle with edges 2, 3 and 1 in the upper half returns only the edge of weight 1. Filling the ignored lower entries with 42 changes the result to 43.",
+    "expected": "The two lighter edges connect all three vertices and cost 3, regardless of the lower triangle."
+  },
+  {
+    "id": "queryeditor-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ExcludedNeighbourTest.omittedFluorine",
+    "control": "ExcludedNeighbourTest.bridgeAndRequired",
+    "evidence": "docs/query-constraints.md",
+    "observed": "Both “exactly 0” and “at least 1” accept both methane and methanol when F is excluded.",
+    "expected": "Only methane matches the zero count and only methanol matches the lower bound. Fluoromethane stays excluded."
+  },
+  {
+    "id": "substructure-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentOxidationTest.storedTargets",
+    "control": "FragmentOxidationTest.ordinaryCarbon",
+    "evidence": "docs/query-constraints.md",
+    "observed": "A C query at −2 rejects its decoded copy. A C query at 0 accepts that same −2 fragment.",
+    "expected": "Equal explicit oxidation states should match. Different explicit states should fail."
   }
 ]

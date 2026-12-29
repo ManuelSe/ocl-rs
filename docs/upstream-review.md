@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [824 characterizations](../validation/deviations/open.json) remain
+All [830 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 395 awaiting review. Of the latter, 172 grouped
-drafts and 223 singles cover 643 findings. Every pending severity and
+87 merged, 76 open, 398 awaiting review. Of the latter, 175 grouped
+drafts and 223 singles cover 649 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -930,6 +930,12 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smilecomplex-001 | A lookup by the conjugate of 2 + 0i returns null. A value containing NaN compares unequal to itself. Equal keys must have the same hash and each object must equal itself. | [Controls](complex-and-gaussian.md) · local review |
 | queryeditor-001 | X,N drops N. The range 1–2 on FCF still matches FC(F)F. Oxidation +8 throws. A disabled six-membered size blocks an acyclic match. Preserve list entries and inclusive limits, open all supported oxidation states and apply only active ring-size choices. | [Controls](query-editor.md) · local review |
 | substructure-004 | An 8–11 ring query finds all twelve bonds in a 12-membered carbon ring. Exclude all twelve bonds from the 8–11 range while keeping them in the 12 or more range. | [Controls](query-editor.md) · local review |
+| mmffparam-004 | A neutral ten-atom perimeter with two adjacent nitrogens is assigned two charges of −0.5. CCD 2BZ also receives a total charge of −1. Both sums should be zero. A genuine pyrazolide anion must retain its two half charges. | [Controls](mmff-five-ring.md) · local review |
+| smilelinkage-001 | Merging 2 into 0 gives a squared distance of 25 to the remaining point. Reversing the IDs gives 30.625 for the same two merged points. Both centroids are at 1. Squared distance to 6 is 25 and self-distance stays zero. | [Controls](distance-matrices.md) · local review |
+| smilepdist-001 | Two points separated by 3 and 4 give 5 in both triangles when squared and lower-only are both requested. A triangular array throws. Return 25 in the lower triangle and leave the upper triangle untouched. | [Controls](distance-matrices.md) · local review |
+| spanningtree-001 | A triangle with edges 2, 3 and 1 in the upper half returns only the edge of weight 1. Filling the ignored lower entries with 42 changes the result to 43. The two lighter edges connect all three vertices and cost 3, regardless of the lower triangle. | [Controls](distance-matrices.md) · local review |
+| queryeditor-002 | Both “exactly 0” and “at least 1” accept both methane and methanol when F is excluded. Only methane matches the zero count and only methanol matches the lower bound. Fluoromethane stays excluded. | [Controls](query-constraints.md) · local review |
+| substructure-005 | A C query at −2 rejects its decoded copy. A C query at 0 accepts that same −2 fragment. Equal explicit oxidation states should match. Different explicit states should fail. | [Controls](query-constraints.md) · local review |
 
 ## Documentation only
 

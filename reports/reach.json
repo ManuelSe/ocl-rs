@@ -20,9 +20,9 @@
       "public": 14
     },
     "com.actelion.research.calc.distance": {
-      "both": 0,
-      "entered": 1,
-      "explicit": 0,
+      "both": 2,
+      "entered": 2,
+      "explicit": 2,
       "public": 3
     },
     "com.actelion.research.calc.filter": {
@@ -32,15 +32,15 @@
       "public": 5
     },
     "com.actelion.research.calc.geometry": {
-      "both": 0,
-      "entered": 1,
-      "explicit": 0,
+      "both": 2,
+      "entered": 2,
+      "explicit": 2,
       "public": 3
     },
     "com.actelion.research.calc.graph": {
-      "both": 0,
+      "both": 2,
       "entered": 2,
-      "explicit": 0,
+      "explicit": 2,
       "public": 2
     },
     "com.actelion.research.calc.histogram": {
@@ -644,15 +644,15 @@
       "public": 61
     },
     "smile.clustering": {
-      "both": 30,
-      "entered": 37,
-      "explicit": 32,
+      "both": 31,
+      "entered": 38,
+      "explicit": 33,
       "public": 44
     },
     "smile.clustering.linkage": {
-      "both": 1,
-      "entered": 5,
-      "explicit": 1,
+      "both": 23,
+      "entered": 24,
+      "explicit": 24,
       "public": 25
     },
     "smile.data": {
@@ -662,9 +662,9 @@
       "public": 123
     },
     "smile.math": {
-      "both": 271,
-      "entered": 286,
-      "explicit": 273,
+      "both": 273,
+      "entered": 289,
+      "explicit": 275,
       "public": 316
     },
     "smile.math.distance": {
@@ -728,17 +728,17 @@
       "public": 11
     },
     "smile.validation": {
-      "both": 1,
-      "entered": 2,
-      "explicit": 1,
+      "both": 3,
+      "entered": 3,
+      "explicit": 4,
       "public": 4
     }
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 7660,
-    "entered": 8221,
-    "explicit": 7934,
+    "both": 7693,
+    "entered": 8247,
+    "explicit": 7969,
     "public": 10268
   }
 }

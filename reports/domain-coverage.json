@@ -2622,7 +2622,7 @@
     },
     "com.actelion.research.chem.forcefield.mmff.type.Atom": {
       "BRANCH": [
-        798,
+        800,
         911
       ],
       "LINE": [
@@ -5220,15 +5220,15 @@
     },
     "smile.math.Math": {
       "BRANCH": [
-        721,
+        729,
         1002
       ],
       "LINE": [
-        1247,
+        1265,
         1632
       ],
       "METHOD": [
-        254,
+        256,
         273
       ]
     },

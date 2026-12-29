@@ -658,3 +658,20 @@ and no conflicts. Tree `e409acd1dc63ae90edc98165fdaadccdb1e4a77a`
 passed all 3,059 portable checks. The app displayed all 643 pending
 ratings at both widths. The two shape drafts cross-reference the pose
 dependency. Dense records have a separate compatibility warning.
+
+## December 29 excluded neighbours and fragment matching
+
+Three pairs were pooled. The atom editor needs both its boundary
+and excluded-neighbour changes to reject all six excess matches.
+The matcher draft addresses ring size and oxidation constraints.
+The Flexophore objective draft checks capacity and invalid query
+diagnostics. Each body has two numbered Java examples. Both examples
+were replayed against the unchanged parent, their individual corrections
+and the grouped source.
+
+Before grouping, all 477 heads and 572 overlapping pairs passed.
+After grouping, the 474 heads and 565 pairs passed in all four
+directions. Both integrations produced
+`d8e31453d504496349578784bc507b09406293c9` on 46b34fc3.
+All 649 pending member ratings were visible on desktop and mobile.
+The server and browser guards for molfile-003 still passed.
