@@ -851,7 +851,9 @@
     "smilecov-001",
     "hidden-006",
     "smiles-013",
-    "docking-018"
+    "docking-018",
+    "ring-005",
+    "reaction-016"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

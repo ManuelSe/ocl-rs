@@ -656,11 +656,11 @@
     },
     "com.actelion.research.chem.RingCollection": {
       "BRANCH": [
-        367,
+        368,
         400
       ],
       "LINE": [
-        420,
+        421,
         435
       ],
       "METHOD": [
@@ -4178,15 +4178,15 @@
     },
     "com.actelion.research.chem.reaction.ReactionClassifier": {
       "BRANCH": [
-        439,
+        547,
         1621
       ],
       "LINE": [
-        657,
+        769,
         2108
       ],
       "METHOD": [
-        16,
+        18,
         37
       ]
     },

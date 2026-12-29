@@ -5388,3 +5388,25 @@
 
    private static void check(int oxygen, int helpers, boolean ido) {
      var m = new StereoMolecule();
+--- a/RingWalkCostTest.java
++++ b/RingWalkCostTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RingWalkCostTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Prism extends StereoMolecule {
+     long reads;
+--- a/ClassifierRemapTest.java
++++ b/ClassifierRemapTest.java
+@@ -13,7 +13,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class ClassifierRemapTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Path location(Class<?> type) throws Exception {
+     return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI());

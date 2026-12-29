@@ -669,6 +669,11 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "RecursiveHydrogenTest.nestedCounts",
         })
+    if "reaction-016" in outstanding:
+        failures.update({
+            "ClassifierRemapTest.oldCapacity",
+            "ClassifierRemapTest.exhaustedCapacity",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

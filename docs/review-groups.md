@@ -944,3 +944,29 @@ all 5,280 extraction sequences passed. Formatting remains independently
 reviewable. The matrix comparison and selection changes alone left
 30 separator and 36 tagged-output failures. The formatting draft
 corrected them on both the merged subset and the complete tree.
+
+## December 29 assembly and classification
+
+| Draft | Rating | Scope |
+| --- | --- | --- |
+| ring-005 | S1-A | Skip the immediate return on the starting bond |
+| dbreaction-group-001 | S3-B | Registration, capacity and failed remaps |
+| pdb-group-006 | S3-B | Metal contacts, solvent assignment and water geometry |
+| flexmatch-group-007 | S2-B | Descriptor creation and atom mapping |
+| flexmatch-group-009 | S2-D | Matching at the point limit, cache state and zero lengths |
+
+The final group inherits D from the invalid-query diagnostic. The
+assignment equality change remains separate. No loss of a search
+result was shown. The registry problem is S3-A individually. The
+additional retry case is S2-B because failure is already signalled.
+
+The same four orders gave tree
+`fcc2451b293946f2c62c3d317d43c3a140714017` for 446 heads and
+472 overlapping pairs against 46b34fc3. The 17 original examples
+and their paired controls were repeated on the four pools. Four
+combined examples were checked on the pin, release, parent, pooled
+build and complete tree. The latter passed 1,536 assembly checks,
+478 matcher checks and 1,512 classifier checks. All 370 pending
+diffs passed and 29 negative controls were rejected. Approval of
+the superseded classifier revision remains blocked. No review
+approval was inferred from these results.

@@ -1,9 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 848 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 850 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Ring walk cost](ring-walk.md) | 10,240 cycle lists and 41,857 CCD development records | JGH timeout and incomplete capped sets |
+| [Classification retries](reaction-classification.md) | 265 calls, 1,512 checks and 64 change subsets | Error handling and registration under reuse |
+| [PDB assembly](assembly-order-paths.md) | 1,536 contact and solvent cases | Existing protonation heuristic |
+| [Flexophore matching](flex-match-paths.md) | 64 change subsets with controls | No assignment loss established |
 | [Ligand atom order](ligand-order.md) | 28,800 permutations, 576 minimizations, 48 poses | Edits after a detached copy |
 | [Ligand selection](selection-contacts.md) | 5,280 prepared call sequences | Triple bonds require #292 |
 | [Catalog labels](alert-catalog.md) | 768 substituted rings, 45 hydroxyl patterns and two mutants | Individual catalog definitions |
@@ -452,11 +456,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1111 differences across
-848 focused regressions and 263 related methods. All 787 distinct paired
+time with proposed expectations. The pin produced 1115 differences across
+850 focused regressions and 265 related methods. All 789 distinct paired
 controls passed.
 
-The 3194 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3200 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -565,7 +569,7 @@ is made from internal execution.
 | Mutation | 54 / 54 | 18 / 19 |
 | Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 35 / 36 | 27 / 28 |
-| RingCollection | 420 / 435 | 367 / 400 |
+| RingCollection | 421 / 435 | 368 / 400 |
 | RingHelper | 36 / 37 | 14 / 16 |
 | SSSearcher | 809 / 899 | 641 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
@@ -822,7 +826,7 @@ is made from internal execution.
 | MCSReactionMapper | 83 / 145 | 33 / 84 |
 | Reaction | 333 / 357 | 243 / 296 |
 | ReactionArrow | 128 / 135 | 53 / 61 |
-| ReactionClassifier | 657 / 2108 | 439 / 1621 |
+| ReactionClassifier | 769 / 2108 | 547 / 1621 |
 | ReactionEncoder | 398 / 410 | 309 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 174 / 178 | 101 / 110 |

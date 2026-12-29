@@ -19,14 +19,30 @@ class ClassifierRemapTest {
     return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI());
   }
 
+  @TempDir Path directory;
+
   // Classification can truncate errout.txt. Only the child in this test's directory may call it.
   private static List<String> observe(Path directory, int label, boolean split) throws Exception {
+    if (directory == null) {
+      collect(label, split);
+      return List.of();
+    }
     String cp = location(ClassifierRemapTest.class) + File.pathSeparator + location(Reaction.class);
     Path output = directory.resolve("output");
-    Process child = ChildJvm.launch(Path.of(System.getProperty("java.home"), "bin", "java").toString(),
-            "-ea", "-cp", cp, ClassifierRemapTest.class.getName(), directory.toString(),
-            Integer.toString(label), Boolean.toString(split))
-        .directory(directory.toFile()).redirectOutput(output.toFile()).redirectErrorStream(true).start();
+    Process child =
+        ChildJvm.launch(
+                Path.of(System.getProperty("java.home"), "bin", "java").toString(),
+                "-ea",
+                "-cp",
+                cp,
+                ClassifierRemapTest.class.getName(),
+                directory.toString(),
+                Integer.toString(label),
+                Boolean.toString(split))
+            .directory(directory.toFile())
+            .redirectOutput(output.toFile())
+            .redirectErrorStream(true)
+            .start();
     try {
       assertTrue(child.waitFor(30, TimeUnit.SECONDS));
       assertEquals(0, child.exitValue());
@@ -37,16 +53,21 @@ class ClassifierRemapTest {
   }
 
   public static void main(String[] args) throws Exception {
-    if (args.length != 3 || !Files.isSameFile(Path.of("."), Path.of(args[0])) || Files.exists(Path.of("errout.txt")))
+    if (args.length != 3
+        || !Files.isSameFile(Path.of("."), Path.of(args[0]))
+        || Files.exists(Path.of("errout.txt")))
       throw new IllegalArgumentException("Run in the test directory");
-    int label = Integer.parseInt(args[1]);
+    observe(null, Integer.parseInt(args[1]), Boolean.parseBoolean(args[2]));
+  }
+
+  private static void collect(int label, boolean split) {
     SmilesParser p = new SmilesParser();
     p.setRandomSeed(19);
     Reaction r = new Reaction();
     r.addReactant(p.parseMolecule("[CH3:4]CBr"));
     r.addReactant(p.parseMolecule("[NH3:2]"));
     r.getReactant(0).setAtomMapNo(1, label, false);
-    if (Boolean.parseBoolean(args[2])) {
+    if (split) {
       r.addProduct(p.parseMolecule("C[NH:2]C"));
       r.addProduct(p.parseMolecule("[CH4:4]"));
       r.getProduct(0).setAtomMapNo(0, label, false);
@@ -60,7 +81,8 @@ class ClassifierRemapTest {
     for (int attempt = 0; attempt < 2; attempt++) {
       try {
         int code = c.classify(r);
-        System.out.println(code + "/" + r.getReactants() + "/" + r.getHighestMapNo() + "/" + r.isMapped());
+        System.out.println(
+            code + "/" + r.getReactants() + "/" + r.getHighestMapNo() + "/" + r.isMapped());
       } catch (ArrayIndexOutOfBoundsException e) {
         System.out.println("bounds");
       }
@@ -68,25 +90,28 @@ class ClassifierRemapTest {
   }
 
   @Test
-  void incompleteFragment(@TempDir Path directory) throws Exception {
-    assertEquals(PIN ? List.of("9/3/5/false", "9/4/5/false") : List.of("9/2/5/false", "9/2/5/false"),
+  void incompleteFragment() throws Exception {
+    assertEquals(
+        PIN ? List.of("9/3/5/false", "9/4/5/false") : List.of("9/2/5/false", "9/2/5/false"),
         observe(directory, 5, true));
   }
 
   @Test
-  void ordinaryDuplicate(@TempDir Path directory) throws Exception {
+  void ordinaryDuplicate() throws Exception {
     assertEquals(List.of("0/3/7/true", "0/3/7/true"), observe(directory, 5, false));
   }
 
   @Test
-  void oldCapacity(@TempDir Path directory) throws Exception {
-    assertEquals(PIN ? List.of("9/3/511/false", "9/4/511/false") : List.of("0/3/513/true", "0/3/513/true"),
+  void oldCapacity() throws Exception {
+    assertEquals(
+        PIN ? List.of("9/3/511/false", "9/4/511/false") : List.of("0/3/513/true", "0/3/513/true"),
         observe(directory, 511, false));
   }
 
   @Test
-  void exhaustedCapacity(@TempDir Path directory) throws Exception {
-    assertEquals(PIN ? List.of("bounds", "bounds") : List.of("9/2/32766/false", "9/2/32766/false"),
+  void exhaustedCapacity() throws Exception {
+    assertEquals(
+        PIN ? List.of("bounds", "bounds") : List.of("9/2/32766/false", "9/2/32766/false"),
         observe(directory, 32766, false));
   }
 }

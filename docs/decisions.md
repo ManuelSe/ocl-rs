@@ -1868,3 +1868,14 @@ Separate classpath overlays would test only the first class.
 Use the pattern detectors as label and indexing tests. Separate their
 literal catalog and ring-count conventions from predictive claims.
 Retain deliberate paired missing value differences for review.
+
+## 2026-12-29 · Count redundant walks and preserve failed remaps
+
+Use neighbour reads for a repeatable ring traversal cost check. Keep the
+deadline diagnostic separate and report unresolved inputs. A shorter
+search cannot establish completeness of the capped ring collection.
+
+Check failed remapping twice on the same reaction. Pool changes to label
+capacity with product registration and deferred insertion. Keep file
+logging and the last-result policy independently reviewable. Require a
+single jar when a child resolves classes from their code source.

@@ -624,6 +624,11 @@ class CandidateComparison(unittest.TestCase):
                 "RecursiveHydrogenTest.ringAmine",
                 "RecursiveHydrogenTest.nestedCounts",
             }),
+            ("reaction-016", {
+                "ClassifierRemapTest.incompleteFragment",
+                "ClassifierRemapTest.oldCapacity",
+                "ClassifierRemapTest.exhaustedCapacity",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

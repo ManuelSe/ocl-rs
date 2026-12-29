@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-263 additional methods exercise consequences of the same findings.
+265 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -266,6 +266,8 @@ basis. None of these sites authorizes a scientific exception.
 | VisibilityDestinationTest.replace | An old mask of four hidden points on a view that shrinks to two points must not give a negative visible count. |
 | VisibilityDestinationTest.transfer | At fixed size, visible indices must be derived from the copied source mask and remain independent. |
 | RecursiveHydrogenTest.nestedCounts | A nested primary amine query must preserve the two-hydrogen restriction at the root and in a terminal position, excluding secondary and tertiary amines. |
+| ClassifierRemapTest.oldCapacity | Two available labels beyond the old classifier limit must permit successful duplication and stable retries in the combined correction. |
+| ClassifierRemapTest.exhaustedCapacity | A two-label remap with only one available slot must fail without growing the reactant list, including on retry. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -332,8 +334,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3194 JUnit methods, the following release check
-requires 1013 specific failures among 3193 portable methods. Four are
+For the test revision with 3200 JUnit methods, the following release check
+requires 1017 specific failures among 3199 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -468,6 +470,7 @@ For markush-003, 1 additional check is required.
 For smilecov-001, 3 additional checks are required.
 For hidden-006, 2 additional checks are required.
 For smiles-013, 1 additional check is required.
+For reaction-016, 2 additional checks are required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -857,7 +860,8 @@ rejects the comparison.
     --outstanding frag3d-005 --outstanding structureselection-001 \
     --outstanding molfile-006 --outstanding smilecov-001 \
     --outstanding hidden-006 --outstanding smiles-013 \
-    --outstanding docking-018 --outstanding srsearch-004 \
+    --outstanding docking-018 --outstanding ring-005 \
+    --outstanding reaction-016 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

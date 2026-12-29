@@ -8498,5 +8498,25 @@
     "evidence": "docs/ligand-order.md",
     "observed": "On fresh H–O–H the oxygen is assigned a hydrogen coordinate and an empty ChemPLP site scores 120.8355.",
     "expected": "The oxygen must stay at the origin. The strain lies below the cutoff and the site must score zero."
+  },
+  {
+    "id": "ring-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RingWalkCostTest.backtrack",
+    "control": "RingWalkCostTest.cube",
+    "evidence": "docs/ring-walk.md",
+    "observed": "A 16-sided carbon prism takes 13,823,795 neighbour reads to collect 1,025 rings.",
+    "expected": "Paths that can never close should be skipped. The same collection takes 70,655 reads."
+  },
+  {
+    "id": "reaction-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClassifierRemapTest.incompleteFragment",
+    "control": "ClassifierRemapTest.ordinaryDuplicate",
+    "evidence": "docs/reaction-classification.md",
+    "observed": "After two rejected remaps the reactant count grows from two to four.",
+    "expected": "On error 9 no duplicate should be inserted. Successful remapping still adds exactly one reactant."
   }
 ]
