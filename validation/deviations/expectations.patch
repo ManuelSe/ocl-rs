@@ -4551,3 +4551,69 @@
 +  private static final boolean PIN = false;
    private boolean negativeSize = true;
    @TempDir Path dir;
+--- a/DrawingSyntaxTest.java
++++ b/DrawingSyntaxTest.java
+@@ -16,7 +16,7 @@
+
+ @Isolated
+ class DrawingSyntaxTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void text(ByteBuffer b, int tag, String s) {
+     byte[] bytes = s.getBytes(UTF_8);
+--- a/ChemistryClipboardTest.java
++++ b/ChemistryClipboardTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.io.TempDir;
+
+ class ChemistryClipboardTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String VIEW = "com.actelion.research.gui.JChemistryView";
+   private static final String HANDLER = "com.actelion.research.gui.clipboard.ClipboardHandler";
+   private static Class<?> viewClass, handler;
+--- a/ChemistryViewStateTest.java
++++ b/ChemistryViewStateTest.java
+@@ -14,7 +14,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ChemistryViewStateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule mol(String smiles) {
+     SmilesParser p = new SmilesParser();
+--- a/StructureViewTest.java
++++ b/StructureViewTest.java
+@@ -12,7 +12,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructureViewTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule molecule(String s) {
+     return new SmilesParser().parseMolecule(s);
+--- a/PharmGraphEncodingTest.java
++++ b/PharmGraphEncodingTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PharmGraphEncodingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String[] MARKERS = {"[U]", "[Np]", "[Pu]", "[Am]"};
+
+   private static StereoMolecule mol(String s) {
+--- a/FragmentCancellationTest.java
++++ b/FragmentCancellationTest.java
+@@ -6,7 +6,7 @@
+ import org.openmolecules.chem.conf.gen.*;
+
+ class FragmentCancellationTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static StereoMolecule prepared(String s) {
+     var m = new SmilesParser().parseMolecule(s);

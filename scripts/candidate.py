@@ -492,6 +492,29 @@ def expected_outcomes(outstanding, revision=None):
             "NativeReaderTest.reactionPartners",
             "NativeReaderTest.importedParity",
         })
+    if "chemistryview-001" in outstanding:
+        failures.update({
+            "ChemistryClipboardTest.componentOrder",
+        })
+    if "chemistryview-002" in outstanding:
+        failures.update({
+            "ChemistryViewStateTest.detached",
+            "ChemistryViewStateTest.range",
+        })
+    if "structureview-001" in outstanding:
+        failures.update({
+            "StructureViewTest.clear",
+            "StructureViewTest.staleSelection",
+        })
+    if "cdx-015" in outstanding:
+        failures.update({
+            "DrawingSyntaxTest.attributeFidelity",
+            "DrawingSyntaxTest.textBoundary",
+        })
+    if "rigidfragment-005" in outstanding:
+        failures.update({
+            "FragmentCancellationTest.throughGenerator",
+        })
     if "sar-001" in outstanding:
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:

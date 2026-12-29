@@ -7758,5 +7758,65 @@
     "evidence": "docs/native-variation.md",
     "observed": "Three linked entries return fields 11, 33, 22. Moving the first record within the file can cause the second field to disappear. Molecule loading also asserts during bond assignment.",
     "expected": "Field and catalyst order should follow the three child identifiers regardless of the start offset. The two specified configurations should be readable with assertions enabled."
+  },
+  {
+    "id": "cdx-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DrawingSyntaxTest.attributeText",
+    "control": "DrawingSyntaxTest.plainDrawing",
+    "evidence": "docs/drawing-syntax.md",
+    "observed": "An unescaped less-than sign, ampersand or double quote makes a warning attribute malformed. A label containing the CDATA terminator alone also produces invalid XML. Non-ASCII attribute text and line breaks are changed.",
+    "expected": "The converted CDXML should parse with the original warning and label intact."
+  },
+  {
+    "id": "chemistryview-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChemistryClipboardTest.merge",
+    "control": "ChemistryClipboardTest.single",
+    "evidence": "docs/swing-chemistry-views.md",
+    "observed": "Only the final C–N pair reaches the clipboard handler. A three-component example also keeps only the last pair.",
+    "expected": "All selected components should be passed as one disconnected graph with each displayed coordinate transformation applied once."
+  },
+  {
+    "id": "chemistryview-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ChemistryViewStateTest.disabledBeforeLoad",
+    "control": "ChemistryViewStateTest.union",
+    "evidence": "docs/swing-chemistry-views.md",
+    "observed": "Disabling an empty view and painting a detached view can throw NullPointerException. Index −1 throws instead of returning null.",
+    "expected": "The view can be disabled before loading, painted offscreen and queried safely outside its molecule range."
+  },
+  {
+    "id": "structureview-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "StructureViewTest.coordinates",
+    "control": "StructureViewTest.duplicate",
+    "evidence": "docs/swing-chemistry-views.md",
+    "observed": "Vertical coordinates are ignored and no notification is sent. A constructor-supplied molecule survives a clear request. A selection can dereference a removed display structure.",
+    "expected": "Refresh the drawing for new coordinates, clear existing contents and ignore only genuine duplicate requests."
+  },
+  {
+    "id": "pharmgraph-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PharmGraphEncodingTest.connectorsAndClosures",
+    "control": "PharmGraphEncodingTest.cyclicAndAcyclicControls",
+    "evidence": "docs/pharmacophore-graph.md",
+    "observed": "C[U] throws. In O[Np] the connector merges into the oxygen group. A nine-membered cyclic ether loses one bond and changes its descriptor with atom order.",
+    "expected": "The four connector roles used by the tree generator should remain identifiable. A ring above the eight-atom compression limit should remain connected around the entire cycle."
+  },
+  {
+    "id": "rigidfragment-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "FragmentCancellationTest.emptyPool",
+    "control": "FragmentCancellationTest.running",
+    "evidence": "docs/fragment-cancellation.md",
+    "observed": "Cancelling before the first conformer causes a NullPointerException in RigidFragmentProvider. ConformerGenerator initialization also fails with the exception.",
+    "expected": "An empty result should return null from the provider and false from the generator without caching a missing conformer."
   }
 ]

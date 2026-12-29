@@ -96,3 +96,15 @@ cancellation remains a separate path.
   builds, its individual correction and the joint combined result.
   The interruption example uses one processor to select its worker.
   Full inventory and gate verification remain central integration work.
+
+### December 29 monitor check
+
+The original probe intermittently counted the initial wait as a retry.
+The failure recurred at iteration 993, then at 707 with instrumentation.
+The caller was already WAITING when its reported wait count changed
+from zero to one. The result was still empty and the flag was cleared.
+The probe now takes the initial count while holding the worker monitor
+after the caller releases it. A later cleanup join is excluded. All
+result, flag and retry assertions remain in place. With four processors,
+5,000 repetitions each on the reference and the combined correction
+passed for both reaction and structure search.

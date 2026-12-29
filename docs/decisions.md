@@ -1588,3 +1588,16 @@ Run the long MCS and fragment probes outside the default test scan. The
 original polling delay and per-worker allocation are part of this evidence.
 Keep normal timing and production allocation intact. Report the standalone
 MCS case alongside the dashboard without adding it to fast-suite totals.
+
+## 2026-12-29 · Headless clipboard and fragment evidence
+
+Capture the graph passed by the real Copy Molecules action using an
+isolated clipboard handler. Require order, mapping, isotope, charge,
+connectivity and relative coordinates. Keep desktop serialization as a
+separate untested boundary. Combine copy and initialization fixes within
+JChemistryView. Keep JStructureView cache invalidation independently
+reviewable because it changes when listeners receive an event.
+
+Exercise cancellation with an already stopped controller and an expired
+deadline. Check a fresh cache, retry, and public generator outcome. Keep
+the archive inventory separate from scientific geometry expectations.

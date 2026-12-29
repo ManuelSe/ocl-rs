@@ -777,7 +777,13 @@
     "smilelu-001",
     "smilesvd-001",
     "smiledata-001",
-    "nativemdl-001"
+    "nativemdl-001",
+    "cdx-015",
+    "chemistryview-001",
+    "chemistryview-002",
+    "structureview-001",
+    "pharmgraph-001",
+    "rigidfragment-005"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

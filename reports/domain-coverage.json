@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        690,
+        697,
         1086
       ],
       "LINE": [
-        1074,
+        1093,
         1551
       ],
       "METHOD": [
@@ -394,11 +394,11 @@
     },
     "com.actelion.research.chem.ExtendedDepictor": {
       "BRANCH": [
-        155,
+        157,
         190
       ],
       "LINE": [
-        257,
+        258,
         284
       ],
       "METHOD": [
@@ -446,7 +446,7 @@
     },
     "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention": {
       "BRANCH": [
-        528,
+        530,
         820
       ],
       "LINE": [
@@ -516,11 +516,11 @@
     },
     "com.actelion.research.chem.Molecule": {
       "BRANCH": [
-        1145,
+        1146,
         1417
       ],
       "LINE": [
-        1513,
+        1514,
         1667
       ],
       "METHOD": [
@@ -684,11 +684,11 @@
     },
     "com.actelion.research.chem.SSSearcher": {
       "BRANCH": [
-        620,
+        621,
         822
       ],
       "LINE": [
-        792,
+        794,
         899
       ],
       "METHOD": [
@@ -1946,11 +1946,11 @@
     },
     "com.actelion.research.chem.descriptor.pharmacophoretree.IonizableGroupDetector2D": {
       "BRANCH": [
-        93,
+        94,
         108
       ],
       "LINE": [
-        110,
+        111,
         112
       ],
       "METHOD": [
@@ -2800,25 +2800,25 @@
     },
     "com.actelion.research.chem.io.CDX2CDXML": {
       "BRANCH": [
-        59,
+        78,
         152
       ],
       "LINE": [
-        136,
+        185,
         311
       ],
       "METHOD": [
-        22,
+        27,
         36
       ]
     },
     "com.actelion.research.chem.io.CDXMLParser": {
       "BRANCH": [
-        153,
+        164,
         213
       ],
       "LINE": [
-        270,
+        276,
         308
       ],
       "METHOD": [
@@ -2832,11 +2832,11 @@
         35
       ],
       "LINE": [
-        60,
+        62,
         65
       ],
       "METHOD": [
-        12,
+        13,
         13
       ]
     },
@@ -5102,7 +5102,7 @@
     },
     "org.openmolecules.chem.conf.so.ConformationSelfOrganizer": {
       "BRANCH": [
-        262,
+        263,
         336
       ],
       "LINE": [

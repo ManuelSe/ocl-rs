@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [774 characterizations](../validation/deviations/open.json) remain
+All [780 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 371 awaiting review. Of the latter, 160 grouped
-drafts and 211 singles cover 593 findings. Every pending severity and
+87 merged, 76 open, 376 awaiting review. Of the latter, 161 grouped
+drafts and 215 singles cover 599 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -880,6 +880,12 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | smilesvd-001 | Two singular values are returned for a 2 × 3 matrix. Three are read during the solve, condition and basis operations. For the two independent rows (3,0,4) and (0,2,0), the condition number is 2.5 and nullity is 1. The shortest solution for (5,6) is (0.6,3,0.8). | [Controls](dense-factorizations.md) · local review |
 | smiledata-001 | Summarizing A=9, B=1, C=5 changes the first pair to A=1. Printing a single summary row from seven input columns throws an index exception. The same value should stay with each sample. Each summary row should have six headings from min through max. | [Controls](attribute-data.md) · local review |
 | nativemdl-001 | Three linked entries return fields 11, 33, 22. Moving the first record within the file can cause the second field to disappear. Molecule loading also asserts during bond assignment. Field and catalyst order should follow the three child identifiers regardless of the start offset. The two specified configurations should be readable with assertions enabled. | [Controls](native-variation.md) · local review |
+| cdx-015 | An unescaped less-than sign, ampersand or double quote makes a warning attribute malformed. A label containing the CDATA terminator alone also produces invalid XML. Non-ASCII attribute text and line breaks are changed. The converted CDXML should parse with the original warning and label intact. | [Controls](drawing-syntax.md) · local review |
+| chemistryview-001 | Only the final C–N pair reaches the clipboard handler. A three-component example also keeps only the last pair. All selected components should be passed as one disconnected graph with each displayed coordinate transformation applied once. | [Controls](swing-chemistry-views.md) · local review |
+| chemistryview-002 | Disabling an empty view and painting a detached view can throw NullPointerException. Index −1 throws instead of returning null. The view can be disabled before loading, painted offscreen and queried safely outside its molecule range. | [Controls](swing-chemistry-views.md) · local review |
+| structureview-001 | Vertical coordinates are ignored and no notification is sent. A constructor-supplied molecule survives a clear request. A selection can dereference a removed display structure. Refresh the drawing for new coordinates, clear existing contents and ignore only genuine duplicate requests. | [Controls](swing-chemistry-views.md) · local review |
+| pharmgraph-001 | C[U] throws. In O[Np] the connector merges into the oxygen group. A nine-membered cyclic ether loses one bond and changes its descriptor with atom order. The four connector roles used by the tree generator should remain identifiable. A ring above the eight-atom compression limit should remain connected around the entire cycle. | [Controls](pharmacophore-graph.md) · local review |
+| rigidfragment-005 | Cancelling before the first conformer causes a NullPointerException in RigidFragmentProvider. ConformerGenerator initialization also fails with the exception. An empty result should return null from the provider and false from the generator without caching a missing conformer. | [Controls](fragment-cancellation.md) · local review |
 
 ## Documentation only
 

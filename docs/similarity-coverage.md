@@ -23,3 +23,8 @@ the six orders can be sorted by comparisons that never see the first
 argument greater than the second. The output order and membership are
 checked independently. Method coverage matched. Opposite changes to
 the totals would have cancelled in a project-wide report.
+
+Run 52507749815 at c0ac853 replayed 2,757 tests with matching method
+entry and mutation reports. The only source counter difference was
+IdentifiedObject line 136. This time the hosted run took the greater-than
+branch and the local one did not.

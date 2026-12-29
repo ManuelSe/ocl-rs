@@ -465,3 +465,13 @@ This includes 76 open and 371 pending proposals. Eleven pending
 proposals are S3-A. Both browser widths showed all 593 member ratings
 and the molfile-003 hold still prevented approval. The standalone MCS
 test was checked separately on five builds, including the full tree.
+
+## December 29 chemistry view checkpoint
+
+Combining the two JChemistryView drafts reduced 453 heads to 452 and
+611 shared-path pairs to 610. Both examples and four tests passed
+on the group. The four pair checks and both aggregate merge orders on
+46b34fc3 produced no conflicts. The aggregate tree stayed
+`ba79e00cf4345101cf6e6a9aa4824f6e9c4d48fc`.
+This covers 76 open and 376 pending proposals. Both display widths
+showed all 599 pending member ratings and blocked molfile-003.

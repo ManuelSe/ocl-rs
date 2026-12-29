@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-191 additional methods exercise consequences of the same findings.
+199 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -194,6 +194,14 @@ basis. None of these sites authorizes a scientific exception.
 | AttributeDataTest.summaryRows | Summary rows are bound to the old schema and can be printed with incorrect column labels. |
 | NativeReaderTest.reactionPartners | Catalyst selection uses the same link offset. Bond conversion asserts on the first molecule. |
 | NativeReaderTest.importedParity | The SEMA import assertion is also triggered for both marked configurations of CHBrClF. |
+| ChemistryClipboardTest.componentOrder | Copying three components also loses graph content when the display order is reversed. |
+| ChemistryViewStateTest.detached | Painting a detached view fails without inherited colours. |
+| ChemistryViewStateTest.range | A negative bounds index throws despite the documented null result. |
+| StructureViewTest.clear | An empty IDCode leaves a previously supplied graph visible. |
+| StructureViewTest.staleSelection | Selection uses the old depictor after the display molecule is cleared. |
+| DrawingSyntaxTest.attributeFidelity | XML attribute processing changes the original warning text. |
+| DrawingSyntaxTest.textBoundary | A CDATA terminator inside a label breaks the XML document. |
+| FragmentCancellationTest.throughGenerator | Generator initialization dereferences a missing conformer on cancellation. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -260,8 +268,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2804 JUnit methods, the following release check
-requires 867 specific failures among 2803 portable methods. Four are
+For the test revision with 2842 JUnit methods, the following release check
+requires 881 specific failures among 2841 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -360,6 +368,11 @@ For editorundo-001, 6 additional checks are required.
 For editorstereo-001, 2 additional checks are required.
 For smiledata-001, 2 additional checks are required.
 For nativemdl-001, 2 additional checks are required.
+For chemistryview-001, 1 additional check is required.
+For chemistryview-002, 2 additional checks are required.
+For structureview-001, 2 additional checks are required.
+For cdx-015, 2 additional checks are required.
+For rigidfragment-005, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -712,7 +725,10 @@ rejects the comparison.
     --outstanding editorstereo-001 --outstanding editorundo-001 \
     --outstanding smilechol-001 --outstanding smilelu-001 \
     --outstanding smilesvd-001 --outstanding smiledata-001 \
-    --outstanding nativemdl-001 --outstanding srsearch-004 \
+    --outstanding nativemdl-001 --outstanding cdx-015 \
+    --outstanding chemistryview-001 --outstanding chemistryview-002 \
+    --outstanding structureview-001 --outstanding pharmgraph-001 \
+    --outstanding rigidfragment-005 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

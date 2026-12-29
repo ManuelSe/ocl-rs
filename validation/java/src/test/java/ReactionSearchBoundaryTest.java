@@ -241,9 +241,9 @@ class ReactionSearchBoundaryTest {
               || info.getLockInfo().getIdentityHashCode() != System.identityHashCode(worker.get()))
             continue;
           if (first == -1) {
-            first = info.getWaitedCount();
-            caller.interrupt();
-          } else if (info.getWaitedCount() > first) {
+            first = interruptWait(mx, caller, worker.get());
+            continue;
+          } else if (info.getWaitedCount() > first && !returned.get()) {
             retried.set(true);
             break;
           }
@@ -293,6 +293,16 @@ class ReactionSearchBoundaryTest {
       assertEquals("successful", answer.status());
       assertFalse(answer.interrupted());
       assertArrayEquals(new int[] {0}, answer.result());
+    }
+  }
+
+  private static long interruptWait(ThreadMXBean mx, Thread caller, Thread worker) {
+    // WAITING can be visible before the first wait is counted.
+    // Snapshot after wait() releases the monitor and before the caller can reacquire it.
+    synchronized (worker) {
+      long count = mx.getThreadInfo(caller.threadId()).getWaitedCount();
+      caller.interrupt();
+      return count;
     }
   }
 }

@@ -447,6 +447,29 @@ class CandidateComparison(unittest.TestCase):
                 "NativeReaderTest.reactionPartners",
                 "NativeReaderTest.importedParity",
             }),
+            ("chemistryview-001", {
+                "ChemistryClipboardTest.merge",
+                "ChemistryClipboardTest.componentOrder",
+            }),
+            ("chemistryview-002", {
+                "ChemistryViewStateTest.disabledBeforeLoad",
+                "ChemistryViewStateTest.detached",
+                "ChemistryViewStateTest.range",
+            }),
+            ("structureview-001", {
+                "StructureViewTest.coordinates",
+                "StructureViewTest.clear",
+                "StructureViewTest.staleSelection",
+            }),
+            ("cdx-015", {
+                "DrawingSyntaxTest.attributeText",
+                "DrawingSyntaxTest.attributeFidelity",
+                "DrawingSyntaxTest.textBoundary",
+            }),
+            ("rigidfragment-005", {
+                "FragmentCancellationTest.emptyPool",
+                "FragmentCancellationTest.throughGenerator",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",
