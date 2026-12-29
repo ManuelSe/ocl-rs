@@ -18,8 +18,9 @@ sequence of atomic numbers and formal charges and on the multiset of
 undirected bond endpoints on every record. Compare the more limited
 fields available in OCL's inspect output separately. Heavy atom labels
 including charge, net charge and bond count agreed in every case.
-These tests do not compare bond orders, aromaticity, implicit hydrogen
-counts or stereo. No toolkit vote resolves the chemical interpretation
+A [separate comparison](nci-edges.md) checks all three readers
+against the written bond orders and atom positions. Aromaticity,
+implicit hydrogen counts and stereo remain outside these checks. No toolkit vote resolves the chemical interpretation
 of the eight structures. The holdout is untouched.
 
 ## Local replay
@@ -95,4 +96,82 @@ assert good != graph(labels[:2] + [(9, 0)], edges)
 assert good != graph(labels[:2] + [(8, -1)], edges)
 assert good != graph(labels, [(0, 1), (0, 2)])
 print(len(first), "records per order")
+```
+
+## Raw warnings and metal cleanup
+
+The earlier [validation replay](chains.md#replaying-validation-after-parsing)
+examined raw valence warnings within the eight rejections. Scanning
+all 4,999 records found ten warnings on nine records. The additional
+record, 3432, has a warning on carbon 4 yet passes normal sanitization.
+To separate cleanup from validation, parse a fresh molecule for each
+operation. Check for changes to bond types when only organometallic
+cleanup runs. Compare normal sanitization with the same operation
+disabled. Atom indices below start at zero.
+
+| Record | Single bond converted to dative | Full sanitization | Without metal cleanup |
+| --- | --- | --- | --- |
+| 2110 | N 9 → Hg 12 | Properties failed | Properties failed |
+| 3432 | C 4 → Fe 9 | Passed | Properties failed |
+| Other seven rejections | None | Properties failed | Properties failed |
+| Other 4,990 records | None | Passed | Passed |
+
+Both processing orders gave the same result. A raw warning alone
+would have overcounted sanitization failures. For record 2110 the
+change of bond type was insufficient for the record to pass. This
+diagnostic leaves the eight rejections open and supplies no judgment
+about the intended coordination chemistry.
+
+Use the same local files as above with RDKit 2025.09.3.
+
+```python
+from pathlib import Path
+from rdkit import Chem, rdBase
+
+import hashlib, json
+
+if not __debug__:
+    raise RuntimeError("Assertions required")
+source = Path("reports/local/nci/first_5K.smi").read_bytes()
+manifest = json.loads(Path("reports/nci.json").read_text())
+assert hashlib.sha256(source).hexdigest() == manifest["input"]
+assert rdBase.rdkitVersion == manifest["rdkit"] == "2025.09.3"
+rows = source.decode().splitlines()
+assert len(rows) == 4999
+metal = Chem.SANITIZE_CLEANUP_ORGANOMETALLICS
+
+def changes(lines):
+    found = {}
+    with rdBase.BlockLogs():
+        for row in lines:
+            s, key = row.split()
+            raw = Chem.MolFromSmiles(s, sanitize=False)
+            problems = Chem.DetectChemistryProblems(raw)
+            assert all(p.GetType() == "AtomValenceException" for p in problems)
+            idx = tuple(p.GetAtomIdx() for p in problems)
+            m = Chem.MolFromSmiles(s, sanitize=False)
+            Chem.SanitizeMol(m, sanitizeOps=metal)
+            diff = []
+            for b, c in zip(raw.GetBonds(), m.GetBonds(), strict=True):
+                assert sorted((b.GetBeginAtomIdx(), b.GetEndAtomIdx())) == sorted(
+                    (c.GetBeginAtomIdx(), c.GetEndAtomIdx()))
+                if b.GetBondType() != c.GetBondType():
+                    assert b.GetBondType() == Chem.BondType.SINGLE and c.GetBondType() == Chem.BondType.DATIVE
+                    diff.append((c.GetBeginAtomIdx(), c.GetEndAtomIdx(),
+                                 c.GetBeginAtom().GetSymbol(), c.GetEndAtom().GetSymbol()))
+            flags = tuple(str(Chem.SanitizeMol(Chem.MolFromSmiles(s, sanitize=False), sanitizeOps=ops, catchErrors=True))
+                          for ops in (Chem.SANITIZE_ALL, Chem.SANITIZE_ALL ^ metal))
+            if diff or idx or flags != ("SANITIZE_NONE",)*2:
+                found[key] = (idx, diff, flags)
+    return found
+first = changes(rows)
+assert first == changes(reversed(rows))
+assert set(first) == set(manifest["review"]) | {"3432"}
+assert sum(len(i) for i, _, _ in first.values()) == 10
+assert {k: d for k, (_, d, _) in first.items() if d} == {
+    "2110": [(9, 12, "N", "Hg")], "3432": [(4, 9, "C", "Fe")]}
+failed = "SANITIZE_PROPERTIES"
+for key, (_, _, flags) in first.items():
+    assert flags == (("SANITIZE_NONE" if key == "3432" else failed), failed)
+print(len(first), "records with raw warnings")
 ```

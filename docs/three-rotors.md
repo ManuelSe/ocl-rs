@@ -71,3 +71,71 @@ frequencies, interval widths, missing cells and a wrong overall result.
 The two raw files are local development data, 441,691,545 bytes each.
 This is a second implementation of the calculation by the same project,
 with no independent scientific sign-off.
+
+## December 30 paired paths
+
+The slot comparison left a question open. When a molecule is entered
+from the other end, does a generator visit the same sectors in a
+different order, or does it visit different sectors? Both occurred.
+This follow-up reuses the two captures. It supplies no new independent
+draws, equivalence margin or power claim.
+
+The [comparator](../scripts/three_paths.py) retains all 12,288 seed pairs
+per strategy. Stop each sequence at its first exhausted slot after
+validating the entire tail. Compare ordered sectors, sets, visit counts
+and counts of directed transitions including a final edge to exhaustion.
+No stream visited a sector twice, so the transitions and terminal edge
+determine the entire path. Every pair differed in both sequence and
+transition counts.
+
+| Paired result | Pure random | Adaptive random |
+| --- | ---: | ---: |
+| Same sectors, different order | 11,727 | 10,066 |
+| Different sectors, same number of poses | 557 | 80 |
+| Different number of poses | 4 | 2,142 |
+| First sector agrees | 5,201 | 12,288 |
+| Longest common initial run observed | 7 | 6 |
+| Same sector among slots with two poses | 110,102 / 257,010 | 73,571 / 255,521 |
+| Slots with only one pose | 4 | 2,342 |
+
+Match visits within a sector by occurrence number. Compare distances
+between the methyl carbon and chlorine in Å. These distances are
+invariant to translating or rotating a pose. One distance cannot
+establish geometric equivalence. The thresholds below are descriptive.
+
+| Pose accounting | Pure random | Adaptive random |
+| --- | ---: | ---: |
+| Poses across both orders | 514,024 | 513,384 |
+| Matched pairs | 256,429 | 255,428 |
+| Unmatched poses | 1,166 | 2,528 |
+| Absolute difference above 0.05 Å | 324 | 324 |
+| Absolute difference above 0.10 Å | 0 | 0 |
+| Maximum difference in Å | 0.078483 | 0.078483 |
+
+The identical counts above 0.05 Å refer to the same 324 seed and
+sector combinations across 116 seeds. Both endpoint distances were
+also identical across strategies for every such combination. Counting
+these twice as independent evidence would overstate the sample size.
+
+Most paired differences involved return order alone at this sector
+resolution. Adaptive sampling always started in the same sector within
+a pair, yet ended with different numbers of poses much more often.
+The earlier frequency comparison pools seeds within each slot and
+can therefore pass even when individual seed trajectories change.
+No requirement for identical paths across input orders was assumed.
+
+Run after the [original capture](#reproduction) in the recorded environment.
+
+```sh
+python3 scripts/test_three_paths.py
+python3 scripts/three_paths.py
+cmp reports/local/three-paths.json reports/three-paths.json
+```
+
+Both captures must match the recorded digest. The second pass exchanges
+the two orders. A [Java recount](../validation/ensembles/ThreeRotorPaths.java)
+recomputes the sectors using plane normals and dense membership tables,
+checking the [counts and prefix histograms](../reports/three-paths.json)
+and maximum distances. The [controls](../scripts/test_three_paths.py)
+include reordered and repeated visits, early exhaustion, a changed seed,
+threshold equality and altered recounts.

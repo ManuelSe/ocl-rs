@@ -72,8 +72,9 @@ establish the correct valence of a coordinated metal.
 | Unbalanced charge | 183 | 4844 |
 | Pass | 4,786 | 2110, 3402 |
 
-The raw RDKit structures have nine explicit-valence complaints across
-eight records. Both oxygens of 4563 are flagged. For 2110 and 3402 the
+Among the eight rejections RDKit reports nine explicit-valence
+complaints. The [full scan](nci-readers.md#raw-warnings-and-metal-cleanup)
+adds one raw warning on a record that passes after cleanup. Both oxygens of 4563 are flagged. For 2110 and 3402 the
 parser supplies abnormal valences of five for N and six for Si. The Java
 occupied valence and corrected maximum are both six in each case. For
 4844 the phosphorus has an abnormal setting of six and the charge sum

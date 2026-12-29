@@ -6,6 +6,36 @@ the domain matrix. Review the [858 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 30 paired paths and cached entries
+
+The [three-rotor comparison](three-rotors.md#december-30-paired-paths)
+found different sector sequences in every seed pair. Distinct sectors
+changed in 561 pure and 2,222 adaptive pairs out of 12,288 each.
+The same 116 seeds contributed every matched endpoint difference
+above 0.05 Å in both strategies. Keep these exploratory measurements
+separate from the original slot screen and from physical populations.
+
+All 8,052 signatures had a [stable match](method-panel.md#december-30-cache-checks)
+in two identical panel reports. The 922 unmatched pairs were unchanged.
+In fresh JVMs all eight charge tests entered the table factory. The
+[NCI input check](nci-edges.md) matched 82,157 written atom labels
+and charges and 84,488 bonds across all three readers. The
+[metal cleanup comparison](nci-readers.md#raw-warnings-and-metal-cleanup)
+distinguishes a ninth raw warning on 3432 from the eight unresolved
+sanitization failures.
+
+The [hosted replay of fc78840](https://github.com/ManuelSe/ocl-rs/actions/runs/52638182996)
+passed 3,235 tests. Reach and mutation reports agreed. Scope differed
+at the empty queue check and wait in SimilarityMulticore, lines 309–310.
+The first local verification of the paired paths stopped at a missing
+report link. Adding the generated aggregate before verification resolved
+it. The six path controls and the full verification passed on rerun.
+
+The [hosted replay of d480523](https://github.com/ManuelSe/ocl-rs/actions/runs/52635569613)
+passed all 3,231 tests. Reach and mutation reports agreed. Scope
+differed at worker completion and empty queue checks in
+ExhaustiveFragmentsStatistics, RunBondVector2IdCode and SimilarityMulticore.
+
 ## December 30 enhanced stereo and quinone recovery
 
 On the [CDX panel](cdx-enhanced-stereo.md) Indigo rejected all 130
@@ -744,7 +774,7 @@ distinguishes re-encoded records from explicit-bond controls.
 at 524a3cd passed. Downloaded evidence replayed all 2,454 tests using
 that revision. Reach, scope and domain mutation reports matched.
 The [three-rotor protocol](three-rotors.md) was fixed before collection.
-Its two fresh passes are still running and no conclusion has been drawn.
+The [two passes](three-rotors.md#december-29-development-result) subsequently agreed byte for byte.
 
 ## December 29 reaction seeds, similarity and CCD
 
@@ -1676,7 +1706,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8389 explicit public targets, 8,517 measured method or constructor entries,
   596 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 874 inputs and the resource digest. Verify rejects 17 damaged
+  binds 877 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -2009,3 +2009,21 @@ Keep the regular ortho ring counterexample alongside the development
 records. A change favoring the higher oxidation score also changed a
 distorted diol control. Retain the unresolved order dependence for
 scientific review without changing the scoring rule.
+
+## 2026-12-30 · Paired paths and cold execution
+
+Keep path diagnostics separate from the prespecified three-rotor
+slot screen. Compare ordered sequences and sets before comparing
+geometry within a sector. Treat the two strategies as paired because
+the same seeds are used. Distances across one chain are descriptive.
+No physical population claim or tolerance change follows from them.
+
+Keep fresh JVM observations separate from attribution in shared
+test runs. Table creation in a fresh process clarifies cache behavior
+without adding a stable hit to the shared test window.
+
+For the fixed NCI development set, read atom symbols, formal charges,
+branches, closure labels and written bond orders directly. Compare
+with the three raw readers before interpreting valence differences.
+Limit this supplementary check to the observed SMILES subset. Retain
+the eight open cases and leave all raw molecule data local.

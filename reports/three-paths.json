@@ -1,0 +1,94 @@
+{
+  "binding": {
+    "normals": "10dcff16f61ea04cee2c324d6608132253ac197b723244e73cb81b43a5913639",
+    "probe": "5bd953745b12dbd79eff8062b29ef5ab3b64f55865571600cdb013c105cc5d97",
+    "script": "4eca0a5e31d001aba33a982f200284de1f220c9e450e3e743994082cf6dc95a8",
+    "study": {
+      "build": "0c4abb6b24f4d61c7917c2ac6780a731847b9072791d2d23b898c72404e30208",
+      "common": "dbccb327e998b1a33e021593f4dcdd3b5d42b6a24f4b4e572bb3a867adfe7f95",
+      "comparator": "d64d47a4a9427ecea8f155d174521d97ffe717370416a0e189f0d0966adab8f7",
+      "depth": "2c0c6804237c0ea1565397c002a797d3ebf4490399b795f704db663736c50e1b",
+      "first": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
+      "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+      "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+      "probe": "3789c55e21f3e34a3cfbd0944015351f862aa3c5f6b2ed3a3bdeb6eabb0b3a54",
+      "rotors": "2f674337999f7106d14e38d0d663a0a07652485b83935d4f707bf4df3b0e7f1c",
+      "runtime": "openjdk 21.0.10 2026-01-20\nOpenJDK Runtime Environment (build 21.0.10+7-Ubuntu-124.04)\nOpenJDK 64-Bit Server VM (build 21.0.10+7-Ubuntu-124.04, mixed mode, sharing)",
+      "transitions": "1269b173bba63cf093b064313bd8f69b3941ac3216715c00d7da3f7d620c5db5"
+    }
+  },
+  "largeBySector": {
+    "1": 36,
+    "2": 36,
+    "4": 22,
+    "5": 86,
+    "7": 86,
+    "8": 22,
+    "9": 1,
+    "10": 17,
+    "18": 1,
+    "20": 17
+  },
+  "largeSeeds": 116,
+  "maximum": {
+    "2": 0.07848260045982425,
+    "4": 0.07848260045982425
+  },
+  "prefix": {
+    "2": {
+      "0": 7087,
+      "1": 3098,
+      "2": 1329,
+      "3": 521,
+      "4": 172,
+      "5": 57,
+      "6": 19,
+      "7": 5
+    },
+    "4": {
+      "1": 4850,
+      "2": 4107,
+      "3": 2913,
+      "4": 385,
+      "5": 30,
+      "6": 3
+    }
+  },
+  "raw": "59ae989713db6f904a748852fcb3890086e565350df99d1538684a8c44754b55",
+  "totals": {
+    "2": {
+      "above005": 324,
+      "above010": 0,
+      "bothSlots": 257010,
+      "countsChanged": 561,
+      "edgesChanged": 12288,
+      "lengthChanged": 4,
+      "matched": 256429,
+      "oneSlot": 4,
+      "pairs": 12288,
+      "poses": 514024,
+      "repeats": 0,
+      "sameSlot": 110102,
+      "sequenceChanged": 12288,
+      "setChanged": 561,
+      "unmatched": 1166
+    },
+    "4": {
+      "above005": 324,
+      "above010": 0,
+      "bothSlots": 255521,
+      "countsChanged": 2222,
+      "edgesChanged": 12288,
+      "lengthChanged": 2142,
+      "matched": 255428,
+      "oneSlot": 2342,
+      "pairs": 12288,
+      "poses": 513384,
+      "repeats": 0,
+      "sameSlot": 73571,
+      "sequenceChanged": 12288,
+      "setChanged": 2222,
+      "unmatched": 2528
+    }
+  }
+}

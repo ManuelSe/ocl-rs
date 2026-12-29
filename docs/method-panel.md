@@ -120,3 +120,58 @@ At least one window matched in 3,213 tests. Of 40,621 pairs, 39,699
 matched in both orders. The other 922 still need interpretation.
 These matches attribute execution. They do not establish the correctness
 of each result or cover the declarations outside the panel.
+
+## December 30 cache checks
+
+The 3,235-test panel matched all 8,052 signatures in both orders.
+There were 39,792 stable matches among 40,714 pairs and 3,224 tests
+with a match. The 922 remaining pairs include 159 deferred from the
+marker pass. Comparing pair identities with the 3,224-test run found
+93 additional stable matches and no losses. The new signatures were
+NumericalRecipes.svdcmp and svbksb. All 922 unresolved pairs were
+unchanged. They span 315 tests and 469 signatures. Each signature
+has a stable match in at least one other window.
+
+Launching [classifier tests separately](child-sessions.md#cold-classifier-launches)
+accounts for 105 deferred pairs. The classifier and the charge table
+cache account for the 30 and three order-dependent pairs respectively.
+
+ChargeAssignmentTest stores parameter tables by name using
+computeIfAbsent. The applicability test uses only MMFF94. When it
+runs first, chargeParameters still needs two additional variants.
+When sulfurControls runs first it loads all variants. In isolation
+all eight methods entered Tables.newMMFF94 in both runs. The probe
+records presence in a window, so repeated calls inside a method
+cannot be counted this way.
+
+Run after the complete panel, from the project root with the project
+environment active. Keep the Maven build fixed during the run.
+
+```sh
+PYTHONPATH=scripts python3 - <<'PY'
+import os
+from tempfile import TemporaryDirectory
+from common import Path, jar, local, read, run
+from method_panel import TEST_SOURCE, jacoco, receivers, windows
+
+pairs = sorted((n, k) for n, k in read(local / "method-panel.json")["missing"]
+               if n.startswith("ChargeAssignmentTest.") and ".Tables#newMMFF94(" in k)
+assert len(pairs) == 8 and len(set(k for n, k in pairs)) == 1
+with TemporaryDirectory() as work:
+    tmp = Path(work)
+    cp, tests = receivers.compile_tests(TEST_SOURCE, tmp)
+    agent = jacoco("agent", "runtime", "47e700ccb0fdb9e27c5241353f8161938f4e53c3561dd35e063c5fe88dc3349b")
+    cli = jacoco("cli", "nodeps", "8f748683833d4dc4d72cea5d6b43f49344687b831e0582c97bcb9b984e3de0a3")
+    cp = os.pathsep.join([cp, str(tests), str(cli), str(agent)])
+    run("javac", "-proc:none", "-cp", cp, "-d", tmp, windows.PROBE)
+    for order in ("forward", "reverse"):
+        for n, k in pairs:
+            single = windows.launch(tmp, cp, [(n, k)], jar, order)
+            assert list(single) == [n] and k in single[n]
+        warm = windows.launch(tmp, cp, pairs, jar, order)
+        assert sorted(warm) == [n for n, k in pairs]
+        expected = ["applicability", "chargeParameters"] if order == "forward" else ["sulfurControls"]
+        assert [n.split(".")[1] for n in warm if k in warm[n]] == expected
+        print(order, len(pairs), "isolated hits and warm hits in", expected)
+PY
+```

@@ -531,6 +531,7 @@ def main():
             run(sys.executable, "scripts/test_return_depth.py")
             run(sys.executable, "scripts/test_three_rotors.py")
             run(sys.executable, "scripts/test_audit_three_rotors.py")
+            run(sys.executable, "scripts/test_three_paths.py")
             run(sys.executable, "scripts/test_rotor_transitions.py")
             run(sys.executable, "scripts/test_flexible_moves.py")
             run(sys.executable, "scripts/test_ccd_nitro.py")
