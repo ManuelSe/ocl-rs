@@ -1,9 +1,10 @@
 # Linear support-vector regression
 
 The [regression wrapper](../upstream/openchemlib/src/main/java/com/actelion/research/calc/regression/svm/SVMRegression.java)
-uses the bundled org.machinelearning.svm.libsvm implementation. This
-development probe calls that implementation directly. It leaves the
-wrapper's feature preparation and scientific model selection open.
+uses the org.machinelearning.svm.libsvm data classes and a separate
+progress-aware solver in the wrapper's own package. This development
+probe calls the org.machinelearning solver directly. [SVR models](svr-models.md)
+covers both solver copies, feature conversion and automatic settings.
 
 ## Exact predictions
 
