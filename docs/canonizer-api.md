@@ -135,3 +135,42 @@ isolated snapshot fixes and the combined pin. The nine adjacent suites
 for canonical orbits, stereo, CIP, coordinates and graph overloads
 passed 45/45 on the original and combined pin. Run
 `python3 scripts/project.py test-java` for the integrated tests.
+
+## Direct and warmed inversion replay
+
+Run `python3 scripts/relative_chains.py` after setup. The
+[generator](../scripts/relative_chains.py) covers the same 21,328
+directed comparisons above. The [probe](../validation/regression/RelativeChains.java)
+uses independent SMILES parses seeded with 42. Compare immediate
+assignment followed by a new Canonizer with a second path preparing
+CIP helpers before assignment and again afterwards. Check the
+IDCodes directly. No absolute enantiomer normalization is used.
+
+The input center test uses a separate rule. Only the central site of
+an odd chain with identical ends can have two equal arms. Read one
+side backwards and complement the tags for reversal. If this matches
+the other arm, the middle position is redundant. Record the input
+center flags before setting relative groups. All flags matched the
+rule, even on inputs that tag a redundant position. Keep those inputs
+in the enumeration and check the eligibility of the two members of
+each failed comparison explicitly.
+
+Both pin captures, 2026.12.2 and 4a80692d were byte-identical.
+The canonical-006 overlay and the integrated changes on 46b34fc3
+(tree 5cfda861) also agreed. On every build the two preparation
+paths returned identical IDCodes for every input. All 752 directed
+failures before correction and all 448 after correction had every
+position marked as a stereocenter in both drawings. There were no
+newly failing pairs. The two group types had identical counts. No
+chain with unlike ends failed. Counts are directed, so each pair
+is seen twice. They describe one open issue, not 448 separate bugs.
+
+Four damaged records with altered request, site mask, ID or warmed
+result were rejected. The command preserves both TSV files and writes
+`reports/local/relative-chains.json` before returning nonzero on
+unresolved failures. It does not promote either capture to a reference.
+
+| Build | SHA-256 of ordered TSV |
+| --- | --- |
+| Pin, release and parent | `4ddc3867d060911e920128f2a3564cc430270833dfc26b3fe6ea6aa4a6a5b954` |
+| Isolated change and integrated build | `b9db3aca86bf4361598a60a85a67aff3971dd594a5a0cebe01e4591beb098bfd` |
