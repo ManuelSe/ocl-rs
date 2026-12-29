@@ -1,10 +1,23 @@
-# Java Reference Validation 1.0 · 2026-12-27
+# Java Reference Validation 1.0 · 2026-12-29
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
 the domain matrix. Review the [695 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 29 checkpoint
+
+The [unassigned-center comparison](odd-chains.md#omitted-middle-configuration)
+agreed through seven sites on two JVM runs and RDKit. No new discrepancy
+or Java API mapping was needed. [All 451 proposals](review-groups.md#december-29-compatibility-check)
+were integrated locally, including the revised but still held molfile-003.
+An initial comparison without molfile-003 reported seven changed methods
+while the reference build was being regenerated. An isolated rerun with the
+same JAR matched every expected outcome. The cause of the first run was
+not established. Run candidate checks separately from reference builds.
+The first verification rejected the outdated review manifest. Only the
+comparator hashes and scope were regenerated. Independent review is pending.
 
 ## Current verification
 
@@ -41,6 +54,7 @@ python3 scripts/ring_corpus.py
 python3 scripts/bridges.py 7
 python3 scripts/stereo_chains.py
 python3 scripts/odd_chains.py
+python3 scripts/unknown_centers.py
 python3 scripts/corpus_order.py
 python3 scripts/alkanes.py --carbons 18 --trials 10
 python3 scripts/project.py coverage-java

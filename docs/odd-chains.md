@@ -58,3 +58,45 @@ OCL IDCodes and RDKit canonical isomeric SMILES. Two JVMs must produce
 byte-identical captures. Corrupt each of the fourteen recorded fields
 and challenge four incorrect identity relations separately. This synthetic
 family excludes unspecified stereochemistry and equivalent ring paths.
+
+## Omitted middle configuration
+
+Run `python3 scripts/unknown_centers.py` for chains through five
+sites. The extended comparison uses the same [environment](chains.md).
+
+```sh
+.cache/comparison/bin/python scripts/unknown_centers.py --rdkit --max-sites 7
+```
+
+For each pair of fully oriented chains differing at the middle site,
+write a third SMILES with that site unmarked. Use the **set of possible
+fully assigned identities** as its key. A reversal inverts the markers
+and reverses their order. If both arms are identical when read outwards,
+reversing the chain changes only the middle marker. The two completions
+are then the same class. Otherwise two distinct completions are possible
+and the unmarked input must have a third identity. This includes the
+case of mirror-related arms. The test assigns no stereoisomer ratios.
+
+There are three choices of central halogen and six choices at each
+position on the left. For each such choice there is exactly one right
+arm making the central marker redundant. The other unmarked inputs
+come in reversal pairs. With n sites this predicts 6ⁿ/2 assigned
+classes plus half the number in the last column below.
+
+| Sites | Input triples | Redundant marker | Distinct completions |
+| ---: | ---: | ---: | ---: |
+| 1 | 3 | 3 | 0 |
+| 3 | 108 | 18 | 90 |
+| 5 | 3,888 | 108 | 3,780 |
+| 7 | 139,968 | 648 | 139,320 |
+
+Both pin JVMs produced the same 431,901 rows, SHA-256
+`74c7f4a0f965649e561f8566e6b8111a3c8dcbe11864daa49ad3a323d09e861d`.
+The 215,562 predicted classes matched both IDCode and RDKit 2025.09.3
+isomeric SMILES partitions. The reader checks the mapped graph, hydrogens,
+center flags, ordered parity and IDCode on decoding. At a distinct unmarked
+center the expected parity is unknown. Chirality category zero is checked
+as an OCL convention. Each field was corrupted once on an unmarked
+three-site example. Replacing unknown parity with absent, first or second
+parity before or after decoding was also rejected, for 20 controls.
+Multiple missing assignments and ring paths remain outside this family.

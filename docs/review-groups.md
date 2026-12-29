@@ -19,7 +19,7 @@ browser edits can be downloaded in the relevant section. Each
 combined revision requires its own approval. Individual approvals
 cannot be submitted for superseded drafts.
 
-**Hold molfile-003.** The current draft conflicts with
+**Hold molfile-003.** The original draft conflicted with
 [PR 280](https://github.com/Actelion/openchemlib/pull/280) in
 MolfileParser. Approval attempts display a warning and are rejected by
 the server. Publication is also blocked. After resolution of PR 280,
@@ -27,7 +27,32 @@ rebase, verify the allene and substitution cases together, and review
 the replacement revision before removing the hold. A change in the
 GitHub status alone cannot release this draft.
 
-## Verification
+## December 29 compatibility check
+
+The [merge checker](../scripts/review_merges.py) takes a local repository,
+an exact upstream SHA and a JSON object mapping names to commit hashes.
+It uses temporary Git objects and leaves the refs and working tree alone.
+Use `--hold molfile-003 io-006` only to reproduce the original conflict.
+An unexpected conflict or a stale exception fails the check.
+
+At upstream `46b34fc3`, the 76 open and 375 pending revisions had 761
+pairs with overlapping paths. Only the two resets added immediately
+after the hydrogen map reset conflicted. In the revised allene patch
+`01612e1c` the independent stereo reset runs immediately before that
+line. No change to PR 280 was needed. All 451 revisions merged cleanly
+against upstream and both aggregate orders produced tree
+`d6c9778a381c6fa03026be523b7d4100972988f8`. No overlapping pair conflicted.
+
+The Java example printed false on the parent and true on both the
+isolated patch and the integrated build. Three of seven allene tests
+failed on the parent. All seven passed on both builds. The combined
+JAR matched all 2,374 portable corrected outcomes, 36 pilot observations
+and 52 state traces. This covers these revisions and tests only. Recheck
+new upstream edits, draft changes and possible semantic interactions.
+The [approval hold](https://github.com/Actelion/openchemlib/pull/280)
+remains active. Both the browser warning and server rejection were tested.
+
+## December 27 verification
 
 The local review repository contains one commit per group on parent
 4a80692d. For each group the changed Java files were compiled against

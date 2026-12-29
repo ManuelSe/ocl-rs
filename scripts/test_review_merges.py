@@ -1,0 +1,59 @@
+"""Small local histories with a conflicting pair and an independent fix."""
+
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from review_merges import check
+
+
+class ReviewMerges(unittest.TestCase):
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.repo, text=True).strip()
+
+    def change(self, file, content):
+        (self.repo / file).write_text(content + "\n")
+        self.git("add", file)
+        self.git("commit", "-qm", content)
+        return self.git("rev-parse", "HEAD")
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.repo = Path(tmp.name)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Local check")
+        self.git("config", "user.email", "check@example.invalid")
+        self.git("config", "commit.gpgSign", "false")
+        self.base = self.change("common", "base")
+        self.heads = {}
+        for name, path in [("left", "common"), ("right", "common"), ("other", "new")]:
+            self.git("checkout", "-q", "--detach", self.base)
+            self.heads[name] = self.change(path, name)
+
+    def test_conflict_and_hold(self):
+        before = self.git("count-objects", "-v")
+        with self.assertRaisesRegex(ValueError, "unexpected conflict"):
+            check(self.repo, self.base, self.heads, {})
+        result = check(self.repo, self.base, self.heads, {"right": "left"})
+        self.assertEqual(result["overlapping_pairs"], 1)
+        self.assertEqual(result["integrated"], 2)
+        self.assertEqual(before, self.git("count-objects", "-v"))
+        self.assertEqual(self.git("rev-parse", "HEAD"), self.heads["other"])
+        self.assertFalse(self.git("status", "--porcelain"))
+        self.change("common", "left")
+        self.assertEqual(result["tree"], self.git("rev-parse", "HEAD^{tree}"))
+
+    def test_stale_hold(self):
+        del self.heads["right"]
+        with self.assertRaisesRegex(ValueError, "unexpected conflict"):
+            check(self.repo, self.base, self.heads, {"left": "other"})
+
+    def test_changed_upstream(self):
+        with self.assertRaisesRegex(ValueError, "upstream conflict"):
+            check(self.repo, self.heads["left"], {"right": self.heads["right"]}, {})
+
+
+if __name__ == "__main__":
+    unittest.main()

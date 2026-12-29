@@ -1388,3 +1388,16 @@ for internal review. The highest severity and weakest confidence
 determine a combined draft’s position. Retain each member’s rationale,
 exposure and compatibility risk. Keep grades outside published text
 and approval inputs. A high grade does not override a conflict hold.
+
+## 2026-12-29 · Missing configuration and review compatibility
+
+Compare a chain with one unknown center using the set of its fully
+assigned reversal classes. Test the partition independently against each
+tool. Preserve all pin observations. See [odd chains](odd-chains.md).
+
+Check the current upstream base, overlapping pairs and both integration
+orders before releasing revised drafts. Pool related fixes when the
+behavior can be reviewed together. Preserve approved revisions and
+rebind internal ratings on revision changes. Resolve the allene overlap
+in the unsubmitted draft and keep the [PR 280 hold](review-groups.md)
+until the upstream result can be reviewed.

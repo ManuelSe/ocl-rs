@@ -60,6 +60,7 @@ jobs:
           python3 scripts/bridges.py 7
           python3 scripts/stereo_chains.py
           python3 scripts/odd_chains.py
+          python3 scripts/unknown_centers.py
           python3 scripts/stereo_rings.py
           python3 scripts/corpus_order.py
           python3 scripts/alkanes.py --carbons 14 --trials 4
