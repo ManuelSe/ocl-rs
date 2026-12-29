@@ -1,0 +1,205 @@
+package com.actelion.research.gui.clipboard;
+
+import static com.actelion.research.chem.dnd.ChemistryFlavors.*;
+
+import com.actelion.research.chem.*;
+import com.actelion.research.gui.JChemistryView;
+import com.actelion.research.gui.dnd.MoleculeTransferable;
+import java.awt.*;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.event.ActionEvent;
+import java.awt.image.BufferedImage;
+import java.util.*;
+import javax.swing.*;
+
+/** Compile in a private scratch directory. The test entry point IS the in-memory handler. */
+public class ClipboardHandler {
+  private static MoleculeTransferable payload;
+  private static StereoMolecule handed;
+  private static int copies;
+  private static boolean appended, guarded;
+
+  public boolean copyMolecule(StereoMolecule m) {
+    handed = m;
+    payload = new MoleculeTransferable(m);
+    copies++;
+    return true;
+  }
+
+  public StereoMolecule pasteMolecule() {
+    return read(DF_SERIALIZED_MOLECULE);
+  }
+
+  private static void check(boolean ok, String context) {
+    if (!ok) throw new AssertionError(context);
+  }
+
+  private static StereoMolecule parse(String s) {
+    var parser = new SmilesParser();
+    parser.setRandomSeed(42);
+    return Objects.requireNonNull(parser.parseMolecule(s));
+  }
+
+  private static StereoMolecule read(DataFlavor f) {
+    try {
+      Object value = payload.getTransferData(f);
+      if (f.equals(DF_SERIALIZED_MOLECULE)) return (StereoMolecule) value;
+      if (f.equals(DF_IDCODE)) return new IDCodeParser().getCompactMolecule((String) value);
+      if (f.equals(DF_SMILES)) return parse((String) value);
+      var m = new StereoMolecule();
+      check(new MolfileParser().parse(m, (String) value), "molfile read");
+      return m;
+    } catch (Exception ex) {
+      throw new AssertionError(ex);
+    }
+  }
+
+  private static void command(JChemistryView v, String name) {
+    v.actionPerformed(new ActionEvent(v, ActionEvent.ACTION_PERFORMED, name + " Molecules"));
+  }
+
+  private static void copy(JChemistryView v) {
+    int old = copies;
+    command(v, "Copy");
+    check(copies == old + 1, "capture");
+  }
+
+  private static JChemistryView view() {
+    var v = new JChemistryView(ExtendedDepictor.TYPE_MOLECULES, 0, 0);
+    new JPanel().add(v);
+    v.setForeground(Color.BLACK);
+    v.setBackground(Color.WHITE);
+    v.setSize(640, 240);
+    return v;
+  }
+
+  private static void paint(JChemistryView v) {
+    Graphics2D graphics = new BufferedImage(640, 240, BufferedImage.TYPE_INT_ARGB).createGraphics();
+    try {
+      v.paintComponent(graphics);
+    } finally {
+      graphics.dispose();
+    }
+  }
+
+  private static void salt(String charge, boolean reverse, boolean disabled) {
+    String cation = "[13CH3][C" + charge + "H](F)[NH3+]";
+    var a = parse(cation);
+    var b = parse("[Cl-]");
+    b.translateCoords(12, 0);
+    var v = view();
+    if (disabled) {
+      try {
+        v.setEnabled(false);
+        check(guarded, "unexpected disable success");
+      } catch (NullPointerException ex) {
+        check(!guarded, "empty view failed");
+      }
+    }
+    var components = reverse ? new StereoMolecule[] {b, a} : new StereoMolecule[] {a, b};
+    v.setContent(components);
+    paint(v);
+    copy(v);
+    check(handed != a && handed != b, "merged input alias");
+    // Change both sources before the first lazy request for a data flavor.
+    a.setAtomMass(0, 14);
+    b.setAtomCharge(0, 0);
+    var reference = parse(appended ? cation + ".[Cl-]" : reverse ? cation : "[Cl-]");
+    String id = reference.getIDCode();
+    for (var flavor :
+        new DataFlavor[] {
+          DF_SERIALIZED_MOLECULE, DF_MDLMOLFILEV3, DF_MDLMOLFILE, DF_SMILES, DF_IDCODE
+        }) {
+      var result = read(flavor);
+      check(
+          result.getIDCode().equals(id),
+          flavor.getHumanPresentableName() + " " + reverse + " " + result.getAllAtoms());
+      if (appended) {
+        int net = 0, heavy = 0;
+        for (int i = 0; i < result.getAllAtoms(); i++) {
+          net += result.getAtomCharge(i);
+          if (result.getAtomMass(i) == 13) heavy++;
+        }
+        check(
+            result.getAllAtoms() == 5 && result.getAllBonds() == 3 && net == 0 && heavy == 1,
+            "salt balance");
+      }
+      result.setAtomMass(0, 15);
+      check(read(DF_SERIALIZED_MOLECULE).getIDCode().equals(id), "flavor alias");
+    }
+    for (boolean populated : new boolean[] {false, true}) {
+      var target = view();
+      if (populated) target.setContent(parse("Br"));
+      var before = handed;
+      int[] notifications = {0};
+      target.addStructureListener(x -> notifications[0]++);
+      command(target, "Paste");
+      check(notifications[0] == 0, "read-only paste");
+      target.setEditable(true);
+      command(target, "Paste");
+      check(notifications[0] == 1, "editable paste");
+      paint(target);
+      copy(target);
+      check(handed != before && handed.getIDCode().equals(id), "paste ownership");
+    }
+  }
+
+  private static void repeatedSource() {
+    var m = parse("CN");
+    m.setAtomList(0, new int[] {6, 7}, false);
+    m.setAtomCustomLabel(1, "site");
+    var v = view();
+    v.setContent(new StereoMolecule[] {m, m});
+    copy(v);
+    int n = appended ? 4 : 2;
+    check(handed.getAllAtoms() == n && handed.isFragment(), "repeated count");
+    m.getAtomList(0)[0] = 8;
+    m.getAtomCustomLabelBytes(1)[0] = 'X';
+    m.setAtomX(1, 77);
+    for (int i = 0; i < n; i += 2) {
+      check(handed.getAtomList(i)[0] == 6, "list alias");
+      check(handed.getAtomCustomLabel(i + 1).equals("site"), "label alias");
+      check(handed.getAtomX(i + 1) != 77, "coordinate alias");
+      handed.getAtomList(i)[0] = 9;
+      handed.getAtomCustomLabelBytes(i + 1)[0] = 'Z';
+    }
+    check(m.getAtomList(0)[0] == 8 && m.getAtomCustomLabel(1).equals("Xite"), "reverse alias");
+  }
+
+  private static void single() {
+    var v = view();
+    var m = parse("CN");
+    v.setContent(m);
+    copy(v);
+    check(handed == m, "single handoff");
+    var first = read(DF_SERIALIZED_MOLECULE);
+    m.setAtomMass(0, 13);
+    check(
+        first.getAtomMass(0) == 0 && read(DF_SERIALIZED_MOLECULE).getAtomMass(0) == 13,
+        "single lazy read");
+  }
+
+  public static void main(String[] args) throws Exception {
+    check(GraphicsEnvironment.isHeadless(), "requires headless JVM");
+    check(
+        JChemistryView.class.getClassLoader() == ClipboardHandler.class.getClassLoader(), "loader");
+    check(Set.of("parent", "copy", "state", "both").contains(args[0]), "mode");
+    appended = args[0].equals("copy") || args[0].equals("both");
+    guarded = args[0].equals("state") || args[0].equals("both");
+    SwingUtilities.invokeAndWait(
+        () -> {
+          var thread = Thread.currentThread();
+          var old = thread.getContextClassLoader();
+          try {
+            single();
+            repeatedSource();
+            for (String sign : new String[] {"@", "@@"})
+              for (boolean reverse : new boolean[] {false, true})
+                for (boolean disabled : new boolean[] {false, true}) salt(sign, reverse, disabled);
+            System.out.println("mode " + args[0] + " captures " + copies);
+          } finally {
+            thread.setContextClassLoader(old);
+          }
+        });
+  }
+}
