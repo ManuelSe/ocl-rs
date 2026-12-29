@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 721 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 726 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Shape ordering](ccd-shape.md) | 512 ligands × five arrangements, two runs | Quantized absolute coordinates |
+| [Flexophore records](flexophore-entities.md) | 1,890 sparse and 510 dense compatibility cases | Earlier readers reject extended counts |
+| [Ligand partition](structure-partition.md) | Six tests with order and preparation changes | Inactive methods remain stubs |
+| [3D utilities](molecule3d-utilities.md) | 432 explicit hydrogen and isotope checks | Metal coordination policy |
+| [Diagnostic exports](diagnostic-tables.md) | Five tables including 27 rule rows | Raw tables lack a DWAR file header |
 | [Chemical space](chemical-space.md) | Six tests including two-role enumeration | Large preview policy and concurrency |
 | [Shape records](shape-handler.md) | Seven tests with stereoisomers and isotope coordinates | Earlier misordered records require regeneration |
 | [Flexophore](flexophore-creation.md) | Nine creation tests, 42 new calls | Cancellation during generation |
@@ -326,11 +331,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 883 differences across
-721 focused regressions and 162 related methods. All 661 distinct paired
+time with proposed expectations. The pin produced 888 differences across
+726 focused regressions and 162 related methods. All 666 distinct paired
 controls passed.
 
-The 2500 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2519 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -352,35 +357,36 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 399 groups with at least one measured entry. In 168 groups every public
+The [component analysis](scope.md#dependency-group-review) found 404 groups with at least one measured entry. In 174 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-31 groups.
+32 groups.
 
-Angle, ArrayUtils, BadAtomTypeException, BadRingAromException, BinaryDecoder,
-BinaryEncoder, CanonizerBaseValue, ClassificationData, Coordinates, Csv,
-DescriptorEncoder, DockingFailedException, DoubleVec, IndexCoordinates,
-IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
-LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
-PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
-SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
-svm_parameter and svm_problem.
+Angle, ArrayUtils, AtomIndexLinkerId, BadAtomTypeException,
+BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
+ClassificationData, Coordinates, Csv, DescriptorEncoder,
+DockingFailedException, DoubleVec, IndexCoordinates, IntArrayComparator,
+IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
+MDHIndexTables, ParameterizedStringList, PeriodicTable,
+ReactionSearchSpecification, SortedList, SortedPair, SortedStringList,
+StructureInfo, VDWRadii, WaterInteractionHelper, svm_node, svm_parameter and
+svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5727 of 13,582 public
-declarations, leaving 7,855 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5802 of 13,582 public
+declarations, leaving 7,780 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 356
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 362
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,288 were entered](../reports/reach.json)
-(61.2%), 5727 were explicitly called (55.8%) and 5567 were both entered and explicitly called. 160 targets without a measured entry
+Of 10,268 public methods and constructors, [6,354 were entered](../reports/reach.json)
+(61.9%), 5802 were explicitly called (56.5%) and 5642 were both entered and explicitly called. 160 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -489,7 +495,7 @@ is made from internal execution.
 | CoordinateInventor | 1138 / 1185 | 738 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
-| DescriptorHandlerFlexophore | 202 / 221 | 85 / 102 |
+| DescriptorHandlerFlexophore | 204 / 221 | 85 / 102 |
 | DescriptorHandlerFunctionalGroups | 57 / 58 | 44 / 52 |
 | DescriptorHandlerIntVector | 23 / 25 | 19 / 20 |
 | DescriptorHandlerLongCFP | 52 / 53 | 28 / 34 |
@@ -517,7 +523,7 @@ is made from internal execution.
 | PPNodeViz | 101 / 104 | 11 / 12 |
 | PPNodeVizTriangle | 25 / 28 | 3 / 6 |
 | com.actelion.research.chem.descriptor.flexophore.calculator.GeometryCalculator | 39 / 40 | 8 / 8 |
-| StructureCalculator | 624 / 695 | 551 / 660 |
+| StructureCalculator | 652 / 695 | 572 / 660 |
 | ObjectiveBlurFlexophoreHardMatchUncovered | 458 / 509 | 207 / 230 |
 | ConstantsFlexophoreGenerator | 6 / 7 | 0 / 0 |
 | MultCoordFragIndex | 33 / 33 | 8 / 8 |
@@ -744,7 +750,7 @@ is made from internal execution.
 | svm | 426 / 899 | 235 / 580 |
 | BaseConformer | 222 / 244 | 132 / 162 |
 | ConformerGenerator | 420 / 441 | 272 / 297 |
-| ConformerSetDiagnostics | 16 / 165 | 0 / 60 |
+| ConformerSetDiagnostics | 165 / 165 | 59 / 60 |
 | RigidFragment | 33 / 34 | 7 / 8 |
 | RigidFragmentCache | 189 / 213 | 76 / 98 |
 | RigidFragmentProvider | 184 / 194 | 120 / 126 |

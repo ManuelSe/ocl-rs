@@ -1436,7 +1436,7 @@
         102
       ],
       "LINE": [
-        202,
+        204,
         221
       ],
       "METHOD": [
@@ -1824,15 +1824,15 @@
     },
     "com.actelion.research.chem.descriptor.flexophore.calculator.StructureCalculator": {
       "BRANCH": [
-        551,
+        572,
         660
       ],
       "LINE": [
-        624,
+        652,
         695
       ],
       "METHOD": [
-        66,
+        74,
         74
       ]
     },
@@ -4934,15 +4934,15 @@
     },
     "org.openmolecules.chem.conf.gen.ConformerSetDiagnostics": {
       "BRANCH": [
-        0,
+        59,
         60
       ],
       "LINE": [
-        16,
+        165,
         165
       ],
       "METHOD": [
-        9,
+        16,
         16
       ]
     },

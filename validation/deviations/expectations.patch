@@ -4048,3 +4048,58 @@
    @TempDir Path dir;
 
    private static StereoMolecule mol(String s) {
+--- a/FlexophoreDensityTest.java
++++ b/FlexophoreDensityTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreDensityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static MolDistHist graph(int count) {
+     var graph = new MolDistHist(count);
+--- a/FlexophoreEntityTest.java
++++ b/FlexophoreEntityTest.java
+@@ -9,7 +9,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class FlexophoreEntityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static String code(String smiles) {
+     return new SmilesParser().parseMolecule(smiles).getIDCode();
+--- a/StructurePartitionTest.java
++++ b/StructurePartitionTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StructurePartitionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] HELPERS = {cHelperNone, cHelperNeighbours, cHelperRings, cHelperCIP};
+
+   private static int add(Molecule3D m, int z, int tag, int flags) {
+--- a/Molecule3dUtilityTest.java
++++ b/Molecule3dUtilityTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class Molecule3dUtilityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static Molecule3D star(int z, int count, int mass, int offset, int direction, int helper) {
+     var m = new Molecule3D();
+--- a/DiagnosticTableTest.java
++++ b/DiagnosticTableTest.java
+@@ -9,7 +9,7 @@
+ import org.openmolecules.chem.conf.gen.*;
+
+ class DiagnosticTableTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   @TempDir Path dir;
+
+   static ConformerGenerator sample(int n) {

@@ -207,6 +207,12 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.Molecule3DFunctions",
+        "dependencies": 17,
+        "dependenciesMissingOverlap": 10,
+        "signatures": 4
+      },
+      {
         "component": "com.actelion.research.chem.MolfileV3Creator",
         "dependencies": 18,
         "dependenciesMissingOverlap": 10,
@@ -597,9 +603,15 @@
         "signatures": 13
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizFrag",
+        "dependencies": 95,
+        "dependenciesMissingOverlap": 73,
+        "signatures": 8
+      },
+      {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.SubFlexophoreGenerator",
         "dependencies": 98,
-        "dependenciesMissingOverlap": 76,
+        "dependenciesMissingOverlap": 75,
         "signatures": 17
       },
       {
@@ -633,10 +645,34 @@
         "signatures": 5
       },
       {
+        "component": "com.actelion.research.chem.descriptor.flexophore.entity.AtomIndexLinkerId",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 9
+      },
+      {
+        "component": "com.actelion.research.chem.descriptor.flexophore.entity.FlexophorePoint",
+        "dependencies": 6,
+        "dependenciesMissingOverlap": 4,
+        "signatures": 16
+      },
+      {
         "component": "com.actelion.research.util.datamodel.ByteVec",
         "dependencies": 6,
         "dependenciesMissingOverlap": 4,
         "signatures": 60
+      },
+      {
+        "component": "com.actelion.research.chem.descriptor.flexophore.entity.Linker",
+        "dependencies": 7,
+        "dependenciesMissingOverlap": 4,
+        "signatures": 16
+      },
+      {
+        "component": "com.actelion.research.chem.descriptor.flexophore.entity.PPNodeRGroup",
+        "dependencies": 50,
+        "dependenciesMissingOverlap": 36,
+        "signatures": 6
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.generator.InteractionTypeMap",
@@ -1012,8 +1048,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 356,
-    "withEntries": 399,
+    "withCalls": 362,
+    "withEntries": 404,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1037,10 +1073,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 5563,
+      "both": 5638,
       "callable": 9773,
-      "entered": 6096,
-      "explicit": 5723,
+      "entered": 6162,
+      "explicit": 5798,
       "owners": 977
     },
     "restrictedChain": {
@@ -1053,13 +1089,13 @@
   },
   "groups": {
     "coordinates": {
-      "both": 587,
-      "branch": 4795,
+      "both": 597,
+      "branch": 4860,
       "branchTotal": 5867,
       "declarations": 805,
-      "entered": 630,
-      "explicit": 597,
-      "line": 8330,
+      "entered": 639,
+      "explicit": 607,
+      "line": 8505,
       "lineTotal": 9525,
       "public": 657
     },
@@ -1152,13 +1188,13 @@
       "public": 289
     },
     "models": {
-      "both": 992,
-      "branch": 5162,
+      "both": 1057,
+      "branch": 5228,
       "branchTotal": 7856,
       "declarations": 1955,
-      "entered": 1155,
-      "explicit": 1014,
-      "line": 10570,
+      "entered": 1212,
+      "explicit": 1079,
+      "line": 10765,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -1197,20 +1233,20 @@
     },
     "support": {
       "both": 504,
-      "branch": 1469,
+      "branch": 1472,
       "branchTotal": 4396,
       "declarations": 1564,
       "entered": 587,
       "explicit": 504,
-      "line": 3789,
+      "line": 3792,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "408c9605b60d0ac2c3df8640e89ddb9dd9ba63bb2cba3bb023f0f421e21d8ea6",
+  "inventory": "7e8986c12593b7938491206925f88246a824b959886db9801f87649c9291424a",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "fa496e39c1dd370df37f9a75203e64f86ef259974b6cf8f4d351e41b85d3abe6",
+  "records": "3edc680d09fa0d0075de123e756325e4a484cb03225b8ff4ade86b640ad1bdfa",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -1238,5 +1274,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "017b42c52ce0c288aa25d6f5e847e33ebe47eca6983429c332f0ff773474e310"
+  "tests": "d54e6dd8ea7efc5a2b9717964b03b0ddb751807600685f259eaf624b8b847f4d"
 }

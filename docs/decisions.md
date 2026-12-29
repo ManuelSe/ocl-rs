@@ -1498,3 +1498,17 @@ Predefine a family of 1,568 paired comparisons for three rotors.
 Count exhaustion as an outcome at every slot to avoid selecting for
 longer surviving trajectories. Keep these results outside the release
 decision until collection, replay and review are complete.
+
+## 2026-12-29 · Dense histograms and review checks
+
+Keep the dense histogram extension separate because it changes
+reader compatibility. The previous six-bit count cannot encode
+64 occupied bins. Preserve the original representation for 1–63.
+Mark the new range explicitly. Older readers reject the extended
+records, so versioning or coordinated deployment requires upstream
+review. Keep equality and hashing in a separate pooled proposal.
+
+For the batch merge check compare both direct pair trees and both
+upstream-based trees in addition to reversed full integrations.
+Test the case where Git succeeds with different contents. Preserve
+the separate publication check and the hold on molfile-003.

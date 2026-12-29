@@ -724,7 +724,12 @@
     "shape-008",
     "shape-009",
     "chemspace-001",
-    "syncreator-001"
+    "syncreator-001",
+    "disthist-004",
+    "flexentity-001",
+    "structurecalc-011",
+    "molecule3d-007",
+    "conformergen-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

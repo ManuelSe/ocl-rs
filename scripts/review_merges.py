@@ -27,14 +27,16 @@ def check(repo, base, heads, held):
         return git("merge-tree", "--write-tree", "--no-messages", left, right,
                    allow_conflict=True)
 
+    def commit(tree, left, right):
+        return git("commit-tree", tree, "-p", left, "-p", right, "-m", "Review simulation")
+
     def integrate(names):
         rev = base
         for name in names:
             tree = merge(rev, heads[name])
             if not tree:
                 raise ValueError(f"aggregate conflict at {name}")
-            rev = git("commit-tree", tree, "-p", rev, "-p", heads[name],
-                      "-m", "Review simulation")
+            rev = commit(tree, rev, heads[name])
         return git("rev-parse", rev + "^{tree}")
 
     files = {}
@@ -55,14 +57,24 @@ def check(repo, base, heads, held):
         env.update(GIT_OBJECT_DIRECTORY=scratch, GIT_ALTERNATE_OBJECT_DIRECTORIES=objects)
         pairs = 0
         conflicts = set()
+        first = {}
         for name, rev in heads.items():
-            if not merge(base, rev):
+            tree = merge(base, rev)
+            if not tree:
                 raise ValueError(f"upstream conflict at {name}")
+            first[name] = commit(tree, base, rev)
         for left, right in combinations(sorted(heads), 2):
             if files[left].isdisjoint(files[right]):
                 continue
             pairs += 1
-            if not merge(heads[left], heads[right]):
+            direct = merge(heads[left], heads[right])
+            if direct != merge(heads[right], heads[left]):
+                raise ValueError(f"order-dependent pair {left}, {right}")
+            forward = merge(first[left], heads[right])
+            backward = merge(first[right], heads[left])
+            if forward != backward:
+                raise ValueError(f"order-dependent pair on upstream {left}, {right}")
+            if not direct or not forward:
                 conflicts.add((left, right))
         expected = {tuple(sorted(pair)) for pair in held.items()}
         if conflicts != expected:
@@ -72,6 +84,7 @@ def check(repo, base, heads, held):
         if integrate(reversed(ready)) != tree:
             raise ValueError("order-dependent aggregate")
         return dict(base=base, heads=len(heads), overlapping_pairs=pairs,
+                    pair_checks=["direct", "reverse", "upstream-left", "upstream-right"],
                     conflicts=sorted(conflicts), integrated=len(ready), tree=tree)
 
 

@@ -353,3 +353,12 @@ in a disposable object directory.
 The stricter batch check reproduced the 691-pair reaction checkpoint,
 the 666-pair consolidation and the 668-pair chemical space checkpoint
 above. Both orders were tested on and off the current upstream base.
+
+## December 29 diagnostic and histogram checkpoint
+
+With 369 pending drafts and 76 open heads, 676 pairs shared paths.
+The four pair checks and both aggregate orders passed against 46b34fc3.
+The aggregate tree was `7aee233806eb48a17cdf44ac51a3626b2d513348`.
+Review sorting and labels covered 544 individual assessments at both
+browser widths. The local server refused the test attempts to approve
+and publish the held molfile revision.

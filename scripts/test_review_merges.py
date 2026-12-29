@@ -45,6 +45,30 @@ class ReviewMerges(unittest.TestCase):
         self.change("common", "left")
         self.assertEqual(result["tree"], self.git("rev-parse", "HEAD^{tree}"))
 
+    def test_clean_pair_on_updated_upstream(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        base = self.change("common", "one\n2\n3\n4\n5\n6\nseven")
+        first = self.change("common", "ONE\n2\n3\n4\n5\n6\nseven")
+        self.git("checkout", "-q", "--detach", base)
+        last = self.change("common", "one\n2\n3\n4\n5\n6\nSEVEN")
+        self.git("checkout", "-q", "--detach", base)
+        upstream = self.change("common", "one\n2\n3\nFOUR\n5\n6\nseven")
+        heads = {"a": first, "b": last}
+        result = check(self.repo, upstream, heads, {})
+        self.assertEqual(1, result["overlapping_pairs"])
+        self.assertEqual(4, len(result["pair_checks"]))
+        self.change("common", "ONE\n2\n3\nFOUR\n5\n6\nSEVEN")
+        self.assertEqual(result["tree"], self.git("rev-parse", "HEAD^{tree}"))
+
+    def test_union_driver_accepts_both_orders_but_changes_contents(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        base = self.change(".gitattributes", "common merge=union")
+        left = self.change("common", "first")
+        self.git("checkout", "-q", "--detach", base)
+        right = self.change("common", "second")
+        with self.assertRaisesRegex(ValueError, "order-dependent pair"):
+            check(self.repo, base, {"left": left, "right": right}, {})
+
     def test_stale_hold(self):
         del self.heads["right"]
         with self.assertRaisesRegex(ValueError, "unexpected conflict"):

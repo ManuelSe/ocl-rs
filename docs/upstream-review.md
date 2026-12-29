@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [721 characterizations](../validation/deviations/open.json) remain
+All [726 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 364 awaiting review. Of the latter, 126 grouped
-drafts and 238 singles cover 539 findings. Every pending severity and
+87 merged, 76 open, 369 awaiting review. Of the latter, 126 grouped
+drafts and 243 singles cover 544 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -822,6 +822,11 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | shape-009 | In formaldehyde the carbon and oxygen references are reversed. Reconstructed stereochemical identities differ for both tested fluoroethanol enantiomers. A deuterium update receives the ordinary hydrogen’s coordinates. Each Gaussian should still refer to its original atom. Isotope positions and molecular identity should survive the round trip. | [Controls](shape-handler.md) · local review |
 | chemspace-001 | Adding the exchange rule through setReactions gives no products. With role A empty the nitrogen block is written under A. Four ordered pairs with only three distinct products keep the sampler running. The same two products should be generated as with constructor setup. Nitrogen belongs under B. Small symmetric libraries should finish after all pairs have been visited. | [Controls](chemical-space.md) · local review |
 | syncreator-001 | The acetyl fragment is lost. Reassembly leaves CO[U] with a connector still attached. An unprepared hand-built pair of reactants can also fail during map lookup. Both pieces from the first reactant must survive in its synthon. Reassembly should recover methyl acetate without any connectors. | [Controls](chemical-space.md) · local review |
+| disthist-004 | The 64-bin count is read as an end marker. With 80 occupied bins the decoder reads beyond its input. All 80 histogram weights should survive encoding and decoding, including edges before or after a dense one. | [Controls](flexophore-entities.md) · local review |
+| flexentity-001 | A linker edited through its 80-bin histogram compares equal to a fresh linker but the set lookup fails. Point interaction edits give the same result. Equal objects should have equal hash codes and occupy a single entry when all changes precede insertion. | [Controls](flexophore-entities.md) · local review |
+| structurecalc-011 | The surviving ligand hydrogen becomes rigid after deletion. In the second example neither the seven-carbon ligand nor the two-carbon receptor is classified. The ligand hydrogen should retain its flags. The two chains should be classified as they are after neighbour preparation. | [Controls](structure-partition.md) · local review |
+| molecule3d-007 | Removing isolated atoms leaves two unbonded hydrogens from explicit water. Repeating the operation removes them too. Only isolated vertices should disappear. Explicit water should retain three atoms and both bonds on every pass. | [Controls](molecule3d-utilities.md) · local review |
+| conformergen-007 | Conformer indices and torsion frequencies are emitted as character codes. Rigid fragment rows have a trailing empty field. Decimal values and data widths should agree with the headers in the three exported diagnostic tables. | [Controls](diagnostic-tables.md) · local review |
 
 ## Documentation only
 
