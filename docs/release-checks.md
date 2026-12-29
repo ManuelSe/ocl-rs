@@ -254,3 +254,37 @@ This check cannot authenticate a grouping claim or establish that two
 different serializations of the same structure have the same family.
 The [cross-source composition overlap](ccd.md) still needs disposition
 before release evaluation.
+
+## Replaying a downloaded Java run
+
+Use a prepared checkout at the artifact's commit with the pinned Java
+build and a matching review index. Download and extract the java-evidence
+artifact separately. From the project root run
+
+```sh
+.cache/venv/bin/python scripts/run_evidence.py path/to/extracted-artifact
+```
+
+This reads the three completion records and recomputes their output
+digests. It compares the upstream commit, jar, inputs and build metadata
+with the checkout. The JVM banner may differ by vendor, but the version
+must match the recorded compiler, and the original banner stays bound
+to the build digest. Test names, skips, corrected outcomes, mutant sources
+and assertion sites are checked. Coverage is regenerated from the supplied
+XML into temporary storage and compared with the supplied summaries.
+The final record must match the rebuilt result. No local run receipt is
+created or replaced. Extra files such as optional corpus reports and
+dispatch logs are outside these receipts.
+
+After evidence-java, run `.cache/venv/bin/python scripts/test_run_evidence.py`.
+The nine tests include missing and linked receipts, a changed gate claim,
+an invalid JVM banner, and fresh receipts over five damaged outputs.
+They also check that the local summary remains unchanged. CI runs these
+tests before upload.
+
+The replay prototype accepted both hosted archives for [089ff0c](https://github.com/ManuelSe/ocl-rs/actions/runs/52482060247)
+and [c25d505](https://github.com/ManuelSe/ocl-rs/actions/runs/52485776886)
+using archived source inputs at those revisions. It reproduced the
+reports from those runs. This does not authenticate the submitter,
+prove a clean environment or verify the origin of a supplied XML file.
+Evidence of independent review and release completeness is still required.

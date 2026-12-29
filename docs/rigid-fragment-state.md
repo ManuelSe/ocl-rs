@@ -100,3 +100,17 @@ corresponding isolated overlay and the combined overlay. All eight existing
 `EnsembleTest` and `PopulationAuditTest` methods passed on every isolated
 and combined overlay on the pin. Tests use local synthetic input and private
 caches. The distributed fragment archive was left unchanged.
+
+## Worker coverage on CI
+
+The hosted c25d505 report and local report differed by one covered
+line in the selected classes. In RigidFragmentCache the queue take
+and initialization at line 412 were missed on CI and reached locally.
+All public entry and domain mutation counts agreed. A separate
+workerCompletion run on the unchanged pin missed the line four times,
+twice with one CPU and twice with 16. In a scratch control with
+13 records, two workers, four queue slots and no deliberate pause,
+at least nine records must be consumed for the producer to finish.
+Both CPU settings then covered all eight instructions on the line.
+This is consistent with the already characterized interruption race.
+It does not establish which workers ran on the hosted machine.

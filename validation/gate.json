@@ -711,7 +711,11 @@
     "docking-015",
     "ode-001",
     "ode-002",
-    "phesa-table-001"
+    "phesa-table-001",
+    "docking-016",
+    "selforganizer-007",
+    "ring-004",
+    "extfunc-013"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

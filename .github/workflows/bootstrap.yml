@@ -71,6 +71,7 @@ jobs:
           python3 scripts/dispatch.py > reports/local/dispatch.json
           python3 scripts/project.py mutation-java
           python3 scripts/project.py evidence-java
+          python3 scripts/test_run_evidence.py
           python3 scripts/project.py upstream-check --local HEAD
           python3 scripts/project.py status
       - if: failure()

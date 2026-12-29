@@ -378,6 +378,10 @@ class CandidateComparison(unittest.TestCase):
                 "PharmacophoreVectorTest.aliphaticRotation",
                 "PointContractTest.noOrientation",
             }),
+            ("docking-001", {
+                "DockRankingAuditTest.idoStateDiscrepancy",
+                "DockPreparationTest.idoRefresh",
+            }),
             ("sar-001", {
                 "ScaffoldPartitionTest.externalPiBonds",
                 "ScaffoldPartitionTest.distinctSites",

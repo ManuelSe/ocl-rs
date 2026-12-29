@@ -27,7 +27,7 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-161 additional methods exercise consequences of the same findings.
+162 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
@@ -164,6 +164,7 @@ basis. None of these sites authorizes a scientific exception.
 | SmartsListHydrogenTest.automatic | Require positives for the redundant element list before testing the attached hydrogen exclusions. |
 | PointContractTest.receptorRecords | Simple receptor records lose type and center in the static decoder. |
 | PointContractTest.noOrientation | An identity rotation returns null for an aliphatic point. |
+| DockPreparationTest.idoRefresh | Refreshing IdoScore retains the earlier ligand state. |
 | ScaffoldPartitionTest.distinctSites | Keep exocyclic double bonds attached to distinct sites apart |
 | ScaffoldPartitionTest.siteOrderPartition | Preserve site and order when comparing scaffold partitions |
 | AtomListValenceTest.candidateCharge | Apply charge corrections to the same element as the valence lookup |
@@ -230,8 +231,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 2435 JUnit methods, the following release check
-requires 773 specific failures among 2434 portable methods. Four are
+For the test revision with 2454 JUnit methods, the following release check
+requires 777 specific failures among 2453 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -317,6 +318,7 @@ Count the failure once when both are missing. The two isolated builds,
 three unchanged builds and combined proposals gave the expected sites.
 For shape-002, 1 additional check is required.
 For ppoint-003, 1 additional check is required.
+For docking-001, 1 additional check is required.
 Every other named ID below has one failure.
 
 The srsearch-004 and cip-003 entries apply only to fca222ea and
@@ -636,7 +638,9 @@ rejects the comparison.
     --outstanding rxsearch-004 --outstanding search-008 \
     --outstanding inventor-003 --outstanding docking-015 \
     --outstanding ode-001 --outstanding ode-002 \
-    --outstanding phesa-table-001 --outstanding srsearch-004 \
+    --outstanding phesa-table-001 --outstanding docking-016 \
+    --outstanding selforganizer-007 --outstanding ring-004 \
+    --outstanding extfunc-013 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

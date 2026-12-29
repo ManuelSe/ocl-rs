@@ -1270,8 +1270,12 @@ def check_tests(cases):
             "ode-001",
             "ode-002",
             "phesa-table-001",
+            "docking-016",
+            "selforganizer-007",
+            "ring-004",
+            "extfunc-013",
         }
-        and len(deviations) == len(gate["unresolved"]) == 708,
+        and len(deviations) == len(gate["unresolved"]) == 712,
         "review discrepancy registry",
     )
     for d in deviations:

@@ -7098,5 +7098,45 @@
     "evidence": "docs/atomic-overlap.md",
     "observed": "Two array bounds exceptions arise when calculating xenon self-overlap and carbon overlap at 6 Å within a requested 7 Å cutoff.",
     "expected": "Both Gaussian products have finite integrals. Whether the public contract includes elements beyond iodine needs confirmation."
+  },
+  {
+    "id": "docking-016",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ReceptorGridTest.remoteAtom",
+    "control": "ReceptorGridTest.localOccupancy",
+    "evidence": "docs/dock-preparation.md",
+    "observed": "With a compact synthetic receptor the default image contains five shape sites. Eight are returned after a carbon is added outside the search volume.",
+    "expected": "The added atom is beyond the range of every probe. Both images should have the same eight sites."
+  },
+  {
+    "id": "selforganizer-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RuleGeometryTest.planeOrder",
+    "control": "RuleGeometryTest.isolatedPlanesAndLinkers",
+    "evidence": "docs/rule-geometry.md",
+    "observed": "The same unsaturated amide gives three torsion rules in one atom order and two in the other. Changing only the order of the plane rules reproduces the difference.",
+    "expected": "A torsion covered by a single plane should be skipped wherever that plane occurs. Both linker rotations should be retained."
+  },
+  {
+    "id": "ring-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RingShortcutTest.order",
+    "control": "RingShortcutTest.noShortcut",
+    "evidence": "docs/ring-shortcuts.md",
+    "observed": "The largest ring is reported as five for some labelings of a triangle fused to a four-membered ring.",
+    "expected": "The shared bond shortens the five-atom perimeter. Both starting points should exclude it and leave a largest size of four."
+  },
+  {
+    "id": "extfunc-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SubsumptionTest.chains",
+    "control": "SubsumptionTest.distinctAndDuplicate",
+    "evidence": "docs/subsumption.md",
+    "observed": "Ethane is kept alongside propane even after helper preparation. A three-carbon path is also kept alongside its triangle when both are marked as fragments.",
+    "expected": "Only the larger structure should remain in each proper containment pair. Duplicate entries should stay in place."
   }
 ]

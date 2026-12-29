@@ -3906,3 +3906,58 @@
    private static final double[][] TURN = {{0,1,0},{-1,0,0},{0,0,1}};
 
    private static void xyz(Coordinates c, double x, double y, double z) {
+--- a/ReceptorGridTest.java
++++ b/ReceptorGridTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ReceptorGridTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule shell(double r, boolean remote) {
+     var m = new StereoMolecule();
+--- a/RuleGeometryTest.java
++++ b/RuleGeometryTest.java
+@@ -9,7 +9,7 @@
+ import org.openmolecules.chem.conf.so.*;
+
+ class RuleGeometryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final double EPS = 1e-10;
+
+   private static StereoMolecule molecule(String smiles) {
+--- a/RingShortcutTest.java
++++ b/RingShortcutTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RingShortcutTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule cycle(int n, int start, int direction) {
+     StereoMolecule m = new StereoMolecule();
+--- a/SubsumptionTest.java
++++ b/SubsumptionTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SubsumptionTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule carbon(int n, boolean closed, boolean fragment, int level) {
+     StereoMolecule m = new StereoMolecule();
+--- a/DockPreparationTest.java
++++ b/DockPreparationTest.java
+@@ -14,7 +14,7 @@
+ import org.openmolecules.chem.interaction.AtomClassifier;
+
+ class DockPreparationTest {
+-  private static final boolean OLD_STATE = true; // docking-001
++  private static final boolean OLD_STATE = false; // docking-001
+   @TempDir Path temp;
+
+   private static StereoMolecule parse(String text) {

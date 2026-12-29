@@ -25,8 +25,8 @@ outputs = {
 report = local / "run-evidence.json"
 
 
-def path(stage):
-    return local / ("completed-" + stage + ".json")
+def path(stage, folder=local):
+    return folder / ("completed-" + stage + ".json")
 
 
 def invalidate(stage):
@@ -35,9 +35,21 @@ def invalidate(stage):
         path(stage).unlink(missing_ok=True)
 
 
-def binding():
+def binding(folder=local):
     inputs = review.inputs()
-    build = read(local / "build.json")
+    build = read(folder / "build.json")
+    if folder != local:
+        # Runtime vendor banners can differ. Bind the original banner in
+        # the receipt and compare every other field against the local build.
+        runtime = build["runtime"]
+        version = build["inputs"]["jdk"].removeprefix("javac ")
+        require(
+            isinstance(runtime, str) and runtime.startswith(
+                (f'openjdk version "{version}"', f'java version "{version}"')
+            ),
+            "runtime/compiler mismatch",
+        )
+        check(build, {**read(local / "build.json"), "runtime": runtime})
     require(build["jar"] == sha(jar) and build["inputs"]["pin"] == lock, "wrong JAR")
     return dict(
         pin=lock["sha"],
@@ -47,11 +59,11 @@ def binding():
     )
 
 
-def receipt(stage, bound):
+def receipt(stage, bound, folder=local):
     return dict(
         command=stage,
         binding=bound,
-        outputs={name: sha(local / name) for name in outputs[stage]},
+        outputs={name: sha(folder / name) for name in outputs[stage]},
     )
 
 
@@ -121,52 +133,51 @@ def validate_mutants(graph, domain):
         )
 
 
-def replay_coverage():
+def replay_coverage(folder):
     import metrics
 
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        metrics.summarize(local / "jacoco.xml", root)
+        metrics.summarize(folder / "jacoco.xml", root)
         for name in outputs["coverage-java"]:
             if name not in ("junit.json", "jacoco.xml"):
-                require(sha(root / name) == sha(local / name), "inconsistent " + name)
+                require(sha(root / name) == sha(folder / name), "inconsistent " + name)
 
 
-def collect():
-    invalidate("evidence-java")
-    bound = binding()
-    stages = {name: read(path(name)) for name in outputs}
-    check(stages, {name: receipt(name, bound) for name in outputs})
+def validate(folder):
+    bound = binding(folder)
+    stages = {name: read(path(name, folder)) for name in outputs}
+    check(stages, {name: receipt(name, bound, folder) for name in outputs})
     calls = read("inventory/test-api.json")
-    suite = read(local / "junit.json")
+    suite = read(folder / "junit.json")
     gate = read("validation/gate.json")
     issues = read("validation/deviations/open.json")
     review.validate(read(review.manifest), review.inputs(), suite, calls, gate, issues)
     import challenge
 
-    comparison = read(challenge.report)
+    comparison = read(folder / "challenge.json")
     require(comparison["jar"] == sha(jar), "wrong comparison library")
     challenge.validate(comparison["outcomes"])
-    measured = read(local / "scope.json")
+    measured = read(folder / "scope.json")
     require(
-        measured["records"] == sha(local / "api-scope.jsonl")
+        measured["records"] == sha(folder / "api-scope.jsonl")
         and measured["inventory"] == sha("inventory/generated.json")
         and measured["tests"] == sha("inventory/test-api.json")
         and measured["classification"] == sha(scope.__file__),
         "scope mapping",
     )
     for file in ["scope", "metrics", "reach", "domain-mutations", "mutations"]:
-        current = read(local / (file + ".json"))
+        current = read(folder / (file + ".json"))
         require(current["jar"] == bound["jar"], "different JAR " + file)
         if file not in ("domain-mutations", "mutations"):
             require(current["pin"] == bound["pin"], "different pin " + file)
 
-    mutations = read(local / "domain-mutations.json")["killed"]
-    graph = read(local / "mutations.json")["killed"]
+    mutations = read(folder / "domain-mutations.json")["killed"]
+    graph = read(folder / "mutations.json")["killed"]
     for rows, field in [(graph, "source"), (mutations, "mutated")]:
         require(rows and len({r[field] for r in rows}) == len(rows), "duplicate mutant")
     validate_mutants(graph, mutations)
-    replay_coverage()
+    replay_coverage(folder)
     from mutations import qualified_owner
 
     groups = Counter()
@@ -176,27 +187,54 @@ def collect():
         groups[scope.domain(owner)] += 1
     # These six have state-trace witnesses. Keep their own record format.
     require(len(graph) == 6 and len(mutations) == 121, "unexpected mutation inventory")
-    require(binding() == bound, "changed during collection")
-    check(stages, {name: read(path(name)) for name in outputs})
-    check(stages, {name: receipt(name, bound) for name in outputs})
-    write(
-        report,
-        dict(
-            gate="CLOSED",
-            status="pending-independent-review",
-            stages=stages,
-            controls=controls(stages),
-            junit=len(suite["passed"]),
-            pending=len(issues),
-            domainMutations=dict(groups),
-            graphMutations=len(graph),
-            missing=gate["missing"],
-        ),
+    require(binding(folder) == bound, "changed during collection")
+    check(stages, {name: read(path(name, folder)) for name in outputs})
+    check(stages, {name: receipt(name, bound, folder) for name in outputs})
+    return dict(
+        gate="CLOSED",
+        status="pending-independent-review",
+        stages=stages,
+        controls=controls(stages),
+        junit=len(suite["passed"]),
+        pending=len(issues),
+        domainMutations=dict(groups),
+        graphMutations=len(graph),
+        missing=gate["missing"],
     )
+
+
+def collect():
+    invalidate("evidence-java")
+    result = validate(local)
+    write(report, result)
     print(
         "Checked",
-        len(suite["passed"]),
+        result["junit"],
         "tests and",
-        len(graph) + len(mutations),
+        result["graphMutations"] + sum(result["domainMutations"].values()),
         "mutants against the same inputs. Rust CLOSED.",
     )
+
+
+def replay(folder):
+    """Read an extracted java-evidence artifact without issuing local receipts."""
+    required = {report.name, "build.json"}
+    for stage, files in outputs.items():
+        required.add(path(stage).name)
+        required.update(files)
+    require(folder.is_dir() and not folder.is_symlink(), "expected evidence directory")
+    for name in sorted(required):
+        file = folder / name
+        require(file.is_file() and not file.is_symlink(), "missing or linked " + name)
+    expected = validate(folder)
+    check(read(folder / report.name), expected)
+    return expected
+
+
+if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description=replay.__doc__)
+    parser.add_argument("folder", type=Path)
+    evidence = replay(parser.parse_args().folder)
+    print("Replayed", evidence["junit"], "tests. Rust CLOSED.")

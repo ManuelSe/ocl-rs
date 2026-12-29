@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-29
 
-All [708 characterizations](../validation/deviations/open.json) remain
+All [712 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -10,8 +10,8 @@ for the distinction between proposals and confirmed defects.
 
 ### December 29 through PR 351
 
-87 merged, 76 open, 357 awaiting review. Of the latter, 120 grouped
-drafts and 237 singles cover 526 findings. Every pending severity and
+87 merged, 76 open, 361 awaiting review. Of the latter, 120 grouped
+drafts and 241 singles cover 530 findings. Every pending severity and
 confidence record matches the current draft commit. PRs 300–351 were
 checked against approved text, head commits, filenames and blobs.
 The smallest gap across the 143 automated submissions was 74 seconds.
@@ -809,6 +809,10 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | ode-001 | The ammonium row returns the previous two-atom carbonyl. On a short third row the ammonium IDCode is retained. The second row should return the one-atom ion. The third row should be empty after the label. | [Controls](ode-records.md) · local review |
 | ode-002 | A native table written with Analyte first and Additive second returns the additive. Analyte appears among the text fields. Return the analyte and its associated coordinates and fingerprint. Only Label is a text field. | [Controls](ode-records.md) · local review |
 | phesa-table-001 | Two array bounds exceptions arise when calculating xenon self-overlap and carbon overlap at 6 Å within a requested 7 Å cutoff. Both Gaussian products have finite integrals. Whether the public contract includes elements beyond iodine needs confirmation. | [Controls](atomic-overlap.md) · local review |
+| docking-016 | With a compact synthetic receptor the default image contains five shape sites. Eight are returned after a carbon is added outside the search volume. The added atom is beyond the range of every probe. Both images should have the same eight sites. | [Controls](dock-preparation.md) · local review |
+| selforganizer-007 | The same unsaturated amide gives three torsion rules in one atom order and two in the other. Changing only the order of the plane rules reproduces the difference. A torsion covered by a single plane should be skipped wherever that plane occurs. Both linker rotations should be retained. | [Controls](rule-geometry.md) · local review |
+| ring-004 | The largest ring is reported as five for some labelings of a triangle fused to a four-membered ring. The shared bond shortens the five-atom perimeter. Both starting points should exclude it and leave a largest size of four. | [Controls](ring-shortcuts.md) · local review |
+| extfunc-013 | Ethane is kept alongside propane even after helper preparation. A three-carbon path is also kept alongside its triangle when both are marked as fragments. Only the larger structure should remain in each proper containment pair. Duplicate entries should stay in place. | [Controls](subsumption.md) · local review |
 
 ## Documentation only
 

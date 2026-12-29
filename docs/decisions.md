@@ -1457,3 +1457,18 @@ distinguish the undocumented support range from the demonstrated
 exceptions. Keep the receptor point decoder and aliphatic rotation
 as additional consequences of shape-002 and ppoint-003. Only the
 former correction was present in the comparison release.
+
+## 2026-12-29 · Execution evidence and graph order
+
+Use the same checks for local evidence and extracted hosted reports.
+Allow differing JVM vendor banners with matching compiler versions.
+Recompute coverage from the artifact and preserve the local report.
+A receipt check establishes internal consistency only. It cannot
+serve as reviewer approval or open the port gate.
+
+Run ReceptorGridTest in the existing separate ray batch. Sampling
+showed repeated exception allocation under full stack capture inside
+the buriedness loop. Retain the 120 second limit and the same result
+checks. Keep all four proposals separate because they concern receptor
+occupancy, plane selection, ring traversal and list filtering. Each
+incorporates the related variants for its contract.

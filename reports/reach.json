@@ -122,9 +122,9 @@
       "public": 30
     },
     "com.actelion.research.chem": {
-      "both": 1036,
-      "entered": 1098,
-      "explicit": 1047,
+      "both": 1039,
+      "entered": 1101,
+      "explicit": 1053,
       "public": 1180
     },
     "com.actelion.research.chem.alignment3d": {
@@ -260,21 +260,21 @@
       "public": 3
     },
     "com.actelion.research.chem.docking": {
-      "both": 45,
-      "entered": 48,
-      "explicit": 47,
+      "both": 49,
+      "entered": 50,
+      "explicit": 51,
       "public": 52
     },
     "com.actelion.research.chem.docking.receptorpharmacophore": {
-      "both": 2,
-      "entered": 5,
-      "explicit": 2,
+      "both": 6,
+      "entered": 6,
+      "explicit": 8,
       "public": 8
     },
     "com.actelion.research.chem.docking.scoring": {
       "both": 25,
       "entered": 27,
-      "explicit": 30,
+      "explicit": 31,
       "public": 33
     },
     "com.actelion.research.chem.docking.scoring.chemscore": {
@@ -338,9 +338,9 @@
       "public": 17
     },
     "com.actelion.research.chem.interactions.statistics": {
-      "both": 36,
-      "entered": 38,
-      "explicit": 44,
+      "both": 40,
+      "entered": 40,
+      "explicit": 48,
       "public": 48
     },
     "com.actelion.research.chem.io": {
@@ -626,15 +626,15 @@
       "public": 173
     },
     "org.openmolecules.chem.conf.so": {
-      "both": 46,
-      "entered": 68,
-      "explicit": 47,
+      "both": 70,
+      "entered": 72,
+      "explicit": 74,
       "public": 79
     },
     "org.openmolecules.chem.interaction": {
-      "both": 1,
+      "both": 2,
       "entered": 2,
-      "explicit": 4,
+      "explicit": 5,
       "public": 5
     },
     "org.openmolecules.chem.interaction.rf": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 5416,
-    "entered": 6246,
-    "explicit": 5546,
+    "both": 5456,
+    "entered": 6258,
+    "explicit": 5595,
     "public": 10268
   }
 }

@@ -1,9 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-29
 
-**Rust CLOSED.** 708 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 712 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Shortcut checks](ring-shortcuts.md) | 3,060 chorded cycles plus controls | Enumeration limit in large systems |
+| [List filtering](subsumption.md) | Paths and cycles with five preparation levels | Strict edge subset convention |
+| [Local geometry](rule-geometry.md) | Seven tests including amide and ester rule order | Global poses and downstream convergence |
+| [Receptor grids](dock-preparation.md) | 625 probes per panel and a four-carbon ligand | Effect on rankings unmeasured |
+| [Evidence replay](release-checks.md#replaying-a-downloaded-java-run) | Two hosted archives and nine checks | Independent review and origin |
 | [ODE records](ode-records.md) | Six methods, multiple structures and both row APIs | Typed column indices and subclasses |
 | [Atomic overlap](atomic-overlap.md) | 4,096 original and 3,072 extended site pairs | Intended element range |
 | [Point geometry](point-contracts.md) | Five tests including six receptor codes | Two already tracked behaviors |
@@ -311,11 +316,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 869 differences across
-708 focused regressions and 161 related methods. All 648 distinct paired
+time with proposed expectations. The pin produced 874 differences across
+712 focused regressions and 162 related methods. All 652 distinct paired
 controls passed.
 
-The 2435 JUnit methods include eight Bootstrap tests. Additional shared data
+The 2454 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -337,34 +342,35 @@ FFP512 and rigid fits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 394 groups with at least one measured entry. In 152 groups every public
+The [component analysis](scope.md#dependency-group-review) found 395 groups with at least one measured entry. In 163 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-29 groups.
+31 groups.
 
 Angle, ArrayUtils, BadAtomTypeException, BadRingAromException, BinaryDecoder,
 BinaryEncoder, CanonizerBaseValue, ClassificationData, Coordinates, Csv,
-DescriptorEncoder, DoubleVec, IndexCoordinates, IntArrayComparator,
-IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
-MDHIndexTables, ParameterizedStringList, PeriodicTable,
-ReactionSearchSpecification, SortedList, SortedPair, SortedStringList,
-StructureInfo, VDWRadii, svm_node, svm_parameter and svm_problem.
+DescriptorEncoder, DockingFailedException, DoubleVec, IndexCoordinates,
+IntArrayComparator, IsotopeHelper, LittleEndianDataInputStream,
+LittleEndianDataOutputStream, MDHIndexTables, ParameterizedStringList,
+PeriodicTable, ReactionSearchSpecification, SortedList, SortedPair,
+SortedStringList, StructureInfo, VDWRadii, WaterInteractionHelper, svm_node,
+svm_parameter and svm_problem.
 Independent review remains open.
 
 The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 5546 of 13,582 public
-declarations, leaving 8,036 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 5595 of 13,582 public
+declarations, leaving 7,987 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 342
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 348
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [6,246 were entered](../reports/reach.json)
-(60.8%), 5546 were explicitly called (54.0%) and 5416 were both entered and explicitly called. 130 targets without a measured entry
+Of 10,268 public methods and constructors, [6,258 were entered](../reports/reach.json)
+(60.9%), 5595 were explicitly called (54.5%) and 5456 were both entered and explicitly called. 139 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -399,8 +405,8 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 256 / 284 | 151 / 190 |
-| ExtendedMolecule | 1686 / 1911 | 1617 / 2043 |
-| ExtendedMoleculeFunctions | 987 / 1004 | 577 / 617 |
+| ExtendedMolecule | 1689 / 1911 | 1622 / 2043 |
+| ExtendedMoleculeFunctions | 989 / 1004 | 578 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 765 / 1231 | 528 / 820 |
 | IsomericSmilesCreator | 436 / 577 | 405 / 598 |
@@ -418,7 +424,7 @@ is made from internal execution.
 | Mutator | 832 / 956 | 638 / 861 |
 | NamedSubstituents | 34 / 36 | 27 / 28 |
 | RingCollection | 420 / 435 | 362 / 400 |
-| RingHelper | 33 / 37 | 12 / 16 |
+| RingHelper | 36 / 37 | 14 / 16 |
 | SSSearcher | 792 / 899 | 619 / 822 |
 | SSSearcherWithIndex | 286 / 286 | 178 / 178 |
 | SVGDepictor | 113 / 123 | 24 / 24 |
@@ -456,7 +462,7 @@ is made from internal execution.
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 87 / 89 | 44 / 48 |
 | ConformerSetGenerator | 47 / 47 | 16 / 18 |
-| HydrogenAssembler | 236 / 255 | 167 / 202 |
+| HydrogenAssembler | 236 / 255 | 168 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | TorsionDB | 260 / 271 | 207 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |
@@ -470,7 +476,7 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1134 / 1185 | 734 / 810 |
+| CoordinateInventor | 1138 / 1185 | 738 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
 | DescriptorHandlerFlexophore | 202 / 221 | 85 / 102 |
@@ -517,10 +523,10 @@ is made from internal execution.
 | TreeMatcher | 255 / 263 | 91 / 102 |
 | DockingEngine | 326 / 368 | 106 / 138 |
 | DockingEngine$DockingResult | 60 / 61 | 10 / 18 |
-| DockingUtils | 76 / 96 | 22 / 38 |
+| DockingUtils | 96 / 96 | 37 / 38 |
 | LigandPose | 141 / 142 | 40 / 42 |
-| ScoringTask | 28 / 29 | 11 / 12 |
-| NegativeReceptorImage | 163 / 322 | 76 / 181 |
+| ScoringTask | 29 / 29 | 11 / 12 |
+| NegativeReceptorImage | 163 / 322 | 77 / 181 |
 | ChemPLP | 320 / 372 | 142 / 186 |
 | IdoScore | 49 / 53 | 14 / 16 |
 | ProbeScanning | 122 / 122 | 60 / 61 |
@@ -569,9 +575,9 @@ is made from internal execution.
 | BitSetTree$SuperSetIterator | 51 / 55 | 30 / 36 |
 | InteractionPoint | 47 / 47 | 17 / 18 |
 | SplineFunction | 17 / 19 | 2 / 2 |
-| InteractionAtomTypeCalculator | 174 / 175 | 181 / 196 |
+| InteractionAtomTypeCalculator | 175 / 175 | 181 / 196 |
 | InteractionDistanceStatistics | 184 / 195 | 92 / 102 |
-| WaterInteractionHelper | 10 / 11 | 12 / 12 |
+| WaterInteractionHelper | 11 / 11 | 12 / 12 |
 | AbstractParser | 99 / 107 | 59 / 80 |
 | CDX2CDXML | 136 / 311 | 59 / 152 |
 | CDXMLParser | 270 / 308 | 153 / 213 |
@@ -739,11 +745,11 @@ is made from internal execution.
 | TorsionSetStrategy | 179 / 216 | 108 / 138 |
 | TorsionSetStrategyLikelySystematic | 61 / 72 | 39 / 54 |
 | TorsionSetStrategyRandom | 34 / 35 | 24 / 26 |
-| AxialStereoRule | 56 / 103 | 52 / 94 |
+| AxialStereoRule | 59 / 103 | 54 / 94 |
 | ConformationSelfOrganizer | 325 / 549 | 258 / 336 |
 | DistanceRule | 366 / 389 | 221 / 256 |
 | SelfOrganizedConformer | 41 / 41 | 19 / 20 |
-| StraightLineRule | 117 / 168 | 81 / 102 |
+| StraightLineRule | 120 / 168 | 81 / 102 |
 | InteractionGeometry | 114 / 120 | 60 / 74 |
 | RFInteraction | 27 / 27 | 0 / 0 |
 | RFInteractionList | 52 / 60 | 38 / 54 |

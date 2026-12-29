@@ -293,3 +293,14 @@ the same overlap calculation. The 357 drafts and 76 open heads at this
 checkpoint gave 681 overlapping pairs and no conflicts in either
 order. The combined tree `85a888c2221ac4e3ad2009115961a090062684df`
 also matched the 434-head run with the two ODE patches applied separately.
+
+## Receptor, conformation and graph checks
+
+The four additional proposals cover a compact receptor grid, multiple
+planes, ring traversal and list filtering. At upstream 46b34fc3 all
+437 open and pending heads applied together. All 689 overlapping pairs
+were clean. Both aggregate orders gave tree
+`86454ffe0492940d2466e213e815ab2f6b63f43a`. The same tree matched 2,453
+portable comparison outcomes. There were 361 pending decisions covering
+530 findings. Both sorting directions and all 530 assessments were
+checked in the browser at 390 and 1,430 pixels. The PR 280 hold remains.

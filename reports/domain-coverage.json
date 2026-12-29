@@ -408,11 +408,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1617,
+        1622,
         2043
       ],
       "LINE": [
-        1686,
+        1689,
         1911
       ],
       "METHOD": [
@@ -422,11 +422,11 @@
     },
     "com.actelion.research.chem.ExtendedMoleculeFunctions": {
       "BRANCH": [
-        577,
+        578,
         617
       ],
       "LINE": [
-        987,
+        989,
         1004
       ],
       "METHOD": [
@@ -670,11 +670,11 @@
     },
     "com.actelion.research.chem.RingHelper": {
       "BRANCH": [
-        12,
+        14,
         16
       ],
       "LINE": [
-        33,
+        36,
         37
       ],
       "METHOD": [
@@ -1194,7 +1194,7 @@
     },
     "com.actelion.research.chem.conf.HydrogenAssembler": {
       "BRANCH": [
-        167,
+        168,
         202
       ],
       "LINE": [
@@ -1390,11 +1390,11 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        734,
+        738,
         810
       ],
       "LINE": [
-        1134,
+        1138,
         1185
       ],
       "METHOD": [
@@ -2044,15 +2044,15 @@
     },
     "com.actelion.research.chem.docking.DockingUtils": {
       "BRANCH": [
-        22,
+        37,
         38
       ],
       "LINE": [
-        76,
+        96,
         96
       ],
       "METHOD": [
-        7,
+        10,
         10
       ]
     },
@@ -2076,17 +2076,17 @@
         12
       ],
       "LINE": [
-        28,
+        29,
         29
       ],
       "METHOD": [
-        2,
+        3,
         3
       ]
     },
     "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImage": {
       "BRANCH": [
-        76,
+        77,
         181
       ],
       "LINE": [
@@ -2748,11 +2748,11 @@
         196
       ],
       "LINE": [
-        174,
+        175,
         175
       ],
       "METHOD": [
-        19,
+        20,
         20
       ]
     },
@@ -2776,11 +2776,11 @@
         12
       ],
       "LINE": [
-        10,
+        11,
         11
       ],
       "METHOD": [
-        2,
+        3,
         3
       ]
     },
@@ -5088,15 +5088,15 @@
     },
     "org.openmolecules.chem.conf.so.AxialStereoRule": {
       "BRANCH": [
-        52,
+        54,
         94
       ],
       "LINE": [
-        56,
+        59,
         103
       ],
       "METHOD": [
-        6,
+        7,
         8
       ]
     },
@@ -5148,11 +5148,11 @@
         102
       ],
       "LINE": [
-        117,
+        120,
         168
       ],
       "METHOD": [
-        6,
+        7,
         8
       ]
     },
