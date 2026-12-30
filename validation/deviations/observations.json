@@ -939,6 +939,7 @@
   "SketchRecordsTest.readerGrowth": "java.lang.ArrayIndexOutOfBoundsException read:91",
   "SlidingFilterTest.floatingSignal": "org.opentest4j.AssertionFailedError compare:66",
   "SmallRingGroupTest.aromaticFraction": "org.opentest4j.MultipleFailuresError aromaticFraction:99",
+  "SmallRingLimitTest.limit": "org.opentest4j.AssertionFailedError limit:26",
   "SmartsClosureTest.closingBond": "org.opentest4j.AssertionFailedError closingBond:44",
   "SmartsClosureTest.combined": "org.opentest4j.AssertionFailedError combined:98",
   "SmartsClosureTest.reusedDigits": "org.opentest4j.AssertionFailedError reusedDigits:112",

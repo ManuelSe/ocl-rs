@@ -40540,6 +40540,29 @@
     "com.actelion.research.chem.descriptor.flexophore.redgraph.SubGraphExtractor#getSmallRingsWithConnEndStanding(Lcom/actelion/research/chem/StereoMolecule;)Ljava/util/List;",
     "com.actelion.research.chem.descriptor.flexophore.redgraph.SubGraphIndices#getAtomIndices()[I"
   ],
+  "SmallRingLimitTest.controls": [
+    "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getBondRingSize(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#isRingBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isSmallRingAtom(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isSmallRingBond(I)Z",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "SmallRingLimitTest.limit": [
+    "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",
+    "com.actelion.research.chem.ExtendedMolecule#getBondRingSize(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getRingSet()Lcom/actelion/research/chem/RingCollection;",
+    "com.actelion.research.chem.ExtendedMolecule#isRingBond(I)Z",
+    "com.actelion.research.chem.ExtendedMolecule#isSmallRingBond(I)Z",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.RingCollection#getSize()I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
   "SmartsClosureTest.closingBond": [
     "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",
     "com.actelion.research.chem.Molecule#getBondQueryFeatures(I)I",

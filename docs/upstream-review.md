@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-30
 
-All [858 characterizations](../validation/deviations/open.json) remain
+All [859 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -15,12 +15,14 @@ pending at S2-A. The full ring helper correctly reports a size of
 three on the reduced graph while the small-ring flag is false. The
 change is in ExtendedMolecule flag assignment. The other ring drafts
 cover collection construction, ring features and traversal. The new
-case has separate evidence outside the frozen discrepancy registry.
+case is tracked in SmallRingLimitTest.limit.
 
 The new combined tree 6118389b integrated all 445 heads against
 46b34fc3 with no conflicts across 487 overlapping pairs. Both ordinary
 and squashed orders matched. The app holds 87 merged, 76 open and
-369 pending proposals covering 676 pending entries.
+369 pending proposals covering 676 pending entries. Of the 859 registered
+characterizations, 185 map to submitted work, 673 to drafts and one
+to the existing carbon dioxide PR.
 
 ### December 30 CDX interoperability
 
@@ -999,6 +1001,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | hidden-006 | A copied five-point view reports five visible points but throws on index four when the original destination held two points. All visible positions must point at the corresponding copied nodes, even when the destination changes size. | [Controls](visibility-destination.md) · local review |
 | smiles-013 | Automatic parsing of [$([NH]1CC1)] allows N-methylaziridine as well as aziridine. The query requires an N–H bond. The methylated nitrogen must not match. | [Controls](smarts-recursive-modes.md) · local review |
 | docking-018 | On fresh H–O–H the oxygen is assigned a hydrogen coordinate and an empty ChemPLP site scores 120.8355. The oxygen must stay at the origin. The strain lies below the cutoff and the site must score zero. | [Controls](ligand-order.md) · local review |
+| ring-006 | A bond in a triangle has minimum ring size three and a false small-ring flag when the collection reaches its limit. | [Controls](cycle-span.md#separate-small-ring-flag-check--ring-006) · local review |
 | ring-005 | A 16-sided carbon prism takes 13,823,795 neighbour reads to collect 1,025 rings. Paths that can never close should be skipped. The same collection takes 70,655 reads. | [Controls](ring-walk.md) · local review |
 | reaction-016 | After two rejected remaps the reactant count grows from two to four. On error 9 no duplicate should be inserted. Successful remapping still adds exactly one reactant. | [Controls](reaction-classification.md) · local review |
 | canonical-008 | Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle. Group labels carry no chemical information. Both assignments must give one stable IDCode. | [Controls](or-group-ranking.md) · local review |

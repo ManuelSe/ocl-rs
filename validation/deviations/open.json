@@ -8598,5 +8598,15 @@
     "evidence": "docs/cdx-enhanced-stereo.md",
     "observed": "The group number is correct, but the OR stereo type is written as 5. Indigo 1.49.0 rejects the molecule.",
     "expected": "The CDX type for OR is 3. The atom should remain in the same OR group."
+  },
+  {
+    "id": "ring-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SmallRingLimitTest.limit",
+    "control": "SmallRingLimitTest.controls",
+    "evidence": "docs/cycle-span.md",
+    "observed": "Bond 7–9 has minimum ring size 3 but isSmallRingBond returns false.",
+    "expected": "A bond in triangle 7–9–10 must have the small-ring flag."
   }
 ]

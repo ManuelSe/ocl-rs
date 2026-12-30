@@ -1420,8 +1420,9 @@ def check_tests(cases):
             "editorstate-002",
             "numerical-001",
             "cdx-016",
+            "ring-006",
         }
-        and len(deviations) == len(gate["unresolved"]) == 858,
+        and len(deviations) == len(gate["unresolved"]) == 859,
         "review discrepancy registry",
     )
     for d in deviations:

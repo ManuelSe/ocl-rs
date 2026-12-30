@@ -59,7 +59,7 @@
       "scripts/maven.py": "6ea2340c3041d7a554b7aeab0176244c73b156b259e4b54b9ec549d5410cb2ae",
       "scripts/method_panel.py": "08e0e2f808f13bc30a4143d5aa0821ab09001517ed4b56ca473963e0b177a0f6",
       "scripts/method_windows.py": "534300c6e9d4a4c8a593bca2c696e9f56258a32c879c6696096d99a82fe5370f",
-      "scripts/metrics.py": "10d1314d13a99bc4ce3b1ec30deee83eedab679554ce465d0421c80d3e5b3ead",
+      "scripts/metrics.py": "0f4ec47980578b8b4215e455f406fe4ba9c7f56f1af0fed19a7cb585c4011597",
       "scripts/mixed_rxn.py": "7552232e3dae34cf59881dd6fb78ffaeace7aad9c10d0684d36f3fa56fb24718",
       "scripts/mmff_fusions.py": "ac04980df58deb544bf9607ab405072aa1aaed40e74303e0ff1c62a1b11eecde",
       "scripts/moves.py": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
@@ -179,11 +179,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "6621834a49025b1d3e9436bea51fde3da1b8860d2e9f0c55ce7b4848333980fc",
+      "inventory/components.json": "8eed175301d525a7e537a791dcf6eebbf0e0957cadb309afac45af97c2e28797",
       "inventory/coverage.md": "60a11d1eba0b85ce6fb8cdf9acbd421f365c681877de2daadd83d779979e266f",
       "inventory/generated.json": "54acff102a6d17556361b0905c3933b11311903338df75301d6550fb61cb1d40",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "abab87ed91a2dbae29caca33844bf3b7549a795193af99a4bb35a8d0be91397f"
+      "inventory/test-api.json": "6ced2989dd195a6ab1def1928ea692a71ff68ac087e6c3a23a6b37683879e148"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -194,9 +194,9 @@
       "validation/datasets/README.md": "60c989bd49760c9586fbec187a69945df599097a523f1c2e2c946e47b4c2f205",
       "validation/datasets/SHA256SUMS": "c8c69fd66afa9f86349b133671c4457b071a5719deeb7b3ba427d43c61964df4",
       "validation/deviations/Challenge.java": "222d9276a9c6299d572771f3351094cf5bd51e095749b3711911ca98a3f75027",
-      "validation/deviations/expectations.patch": "6a5839c01313925000e56d7461ad4d6456ef80ca435cc6ae7fbb0b23bcd70496",
-      "validation/deviations/observations.json": "b29b714804c1293960534d078d5a17260ab29fb57e33b97cc0f61d1902016f51",
-      "validation/deviations/open.json": "1c0c91f11ea83bdfc854c5826edc9fe5b6ebe7a99f5673ed26839da34f6f9343",
+      "validation/deviations/expectations.patch": "afe4afd7fe89d552a163ce53d9d492f1be4cab05b940dfa78c6c5d950b477cab",
+      "validation/deviations/observations.json": "8c9cfea5d62c88c30e359ccf8895d636b3d15f5310aa75bfbf4a4ba97922f534",
+      "validation/deviations/open.json": "74f28a9401ef18ec33130bd298999ab35af590d9ee9a130664461792ebcb16f5",
       "validation/differential/AlkeneRxn.java": "19619ff369c31bc63f0658a6d3ae3a1ca886f5bb4cf6e5af9ee084d73f205494",
       "validation/differential/AssemblyOrderPaths.java": "2ddb5f907ab1b6369bb7957b4422b11fd433fdd110041a1af77d8f0ff633e747",
       "validation/differential/AtomListCensus.java": "67b44dd2cc589724ec9f596367a5ccdb2e0d919247fdca69a9c89502078dc2a4",
@@ -303,7 +303,7 @@
       "validation/formats/formate.json": "80355805d05be3672841a871aa82c4020446cf4112c838612da684636a3096f6",
       "validation/formats/formate.mol": "c27e1e01d6464c31a3ebb786868ebd4e2f6ed1a85aae360fa1bad4cba9bcb46b",
       "validation/formats/formate.v3.mol": "3234fd689d5adad4b9f7e88a30ec576542ffb9c2ccae20fef9a5fcf80873b0a8",
-      "validation/gate.json": "cb5418532cb392424d1613eeb0f1aebfa4b981dae0c158102b7e6b6c9a948bb3",
+      "validation/gate.json": "a3d8e956782c0e3f76c4e45ec21bfe38909061acb9843430175843c06ac81ff6",
       "validation/java/pom.xml": "4d1683a348d074ed1f7e5b8ced8825c40813bf9534655fa3b20a3568ba0739d1",
       "validation/java/src/main/java/Bench.java": "bc595c62660171fcb84c84d924638c7afd04b424b1c5eb98f216aa280eb4d7c9",
       "validation/java/src/main/java/Evidence.java": "47c5de78cef421462901d6884114834791d8f9d202be70f3a96439af2601f127",
@@ -769,6 +769,7 @@
       "validation/java/src/test/java/SketchRecordsTest.java": "34ca9eac25d28b0fbab64c0311d6ff4c2e538cece0ba7ed5ab2c42d8c4c39452",
       "validation/java/src/test/java/SlidingFilterTest.java": "0c335d9fafccbd7520eb58e553cd53688e76e7df9efbc5a712c5943b87d62120",
       "validation/java/src/test/java/SmallRingGroupTest.java": "6a7762adf3cb92c8e0e9ef9170e91da3dc8c9e35e4d0480f0b51232773e29650",
+      "validation/java/src/test/java/SmallRingLimitTest.java": "68221401c1dd180943826b3a6d4bba3d30a4c456b4254f29cca392a27978e96e",
       "validation/java/src/test/java/SmartsClosureTest.java": "f19767f70aeb3bde40726fc521fb141b478620efd4a17f5fe421217dbf52ef28",
       "validation/java/src/test/java/SmartsGuessTest.java": "7bf0e3baf98e4859c3cf8f217069b06710405bb158a682cd09872a3d3054e466",
       "validation/java/src/test/java/SmartsHydrogenTest.java": "19d749d476ab321a6354f4f5467f24c5fa41fd69c5d110b6961e298f706172ea",
@@ -895,6 +896,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "760052048de4c9ff18228e404ff8870c6a6f05551b7783407ce0480085b7a9c9",
+  "scope": "484f11c0d6f8326b90e29b52556201a9a5888f7a914fb2d7c4bc12981c2e727d",
   "status": "pending-independent-review"
 }

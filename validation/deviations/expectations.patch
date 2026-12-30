@@ -5499,3 +5499,13 @@
    private record Stereo(int type, int group) {}
 
    // Read bounded short properties on each node. Ignore object IDs and property order.
+--- a/SmallRingLimitTest.java
++++ b/SmallRingLimitTest.java
+@@ -23,6 +23,6 @@
+       assertTrue(m.getRingSet().getSize() >= RingCollection.MAX_SMALL_RING_COUNT);
+       assertTrue(m.isRingBond(bond));
+       assertEquals(3, m.getBondRingSize(bond));
+-      assertFalse(m.isSmallRingBond(bond));
++      assertTrue(m.isSmallRingBond(bond));
+     }
+   }

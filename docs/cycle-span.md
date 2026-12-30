@@ -428,3 +428,29 @@ on both builds. The review parent reproduced all 32 discrepancies.
 On both the isolated and combined builds all flags matched and the
 two-order minimum-size output remained byte-identical. These checks
 do not cover every downstream use of the changed flags.
+
+A supplementary sweep starting with levels 0, 1, 3, 7, 15, 31, 63,
+95 and 255 followed by cHelperRings reproduced the false flag on
+4a80692d in all nine cases. The isolated fix and combined tree
+6118389b returned true for all nine. The [test](../validation/java/src/test/java/SmallRingLimitTest.java)
+keeps five representative histories and records the false flag on
+the original library. The separate expectations patch requires true.
+
+For an additional ordering check use SmallRingLimitTest.graph with
+complete component sizes 0, 6, 7 and 8. For each size start a fresh
+java.util.Random with each seed from 1 through 256. Shuffle the atom
+table, then the bond table using the same generator. For each table,
+descend from its last index i to 1, swapping i with nextInt(i+1)
+unless the positions coincide. After cHelperRings every edge has a
+triangle witness and must have minimum size three and both ring flags.
+
+| Complete component | Bond checks | Parent missing flags | Affected permutations | Isolated and combined misses |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 2,048 | 0 | 0 | 0 |
+| 6 | 5,888 | 0 | 0 | 0 |
+| 7 | 7,424 | 152 | 112 | 0 |
+| 8 | 9,216 | 196 | 128 | 0 |
+
+All three builds retained every ordinary ring flag and minimum size.
+Every missing small-ring flag was observed at the collection limit.
+The complete graphs are stress fixtures only.

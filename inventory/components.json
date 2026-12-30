@@ -536,6 +536,7 @@
       "SketchRecordsTest",
       "SlidingFilterTest",
       "SmallRingGroupTest",
+      "SmallRingLimitTest",
       "SmartsClosureTest",
       "SmartsGuessTest",
       "SmartsHydrogenTest",

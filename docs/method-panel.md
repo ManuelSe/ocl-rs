@@ -175,3 +175,14 @@ with TemporaryDirectory() as work:
         print(order, len(pairs), "isolated hits and warm hits in", expected)
 PY
 ```
+
+## Small-ring limit supplement
+
+For the subsequent 3,237-test suite, select the two SmallRingLimitTest
+methods and their exact inventory/test-api.json signatures. Compile
+the class and MethodWindows with the existing coverage classpath.
+Run windows.launch in forward and reverse order in fresh JVMs. The
+listener observed controls before limit and then limit before controls.
+All nine control and ten regression references matched within the
+respective windows both times. This was an isolated follow-up. The
+40,714-pair shared-run counts above still refer to 3,235 tests.
