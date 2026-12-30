@@ -6,6 +6,19 @@ the domain matrix. Review the [859 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 30 indexed search attribution
+
+The [four indexed-search windows](method-panel.md#indexed-search-and-conditional-references)
+reproduced all 24 predicted omissions on the pin in both orders.
+The combined fixes activated the two guarded match-list calls.
+Two [unmapped audits](unmapped-audit.md) on the 3,237-test capture
+agreed on 465 indirect entries, 1,266 unentered and 148 without counters.
+
+The [hosted replay of 70c0506](https://github.com/ManuelSe/ocl-rs/actions/runs/52640911708)
+passed 3,235 tests. Reach and mutation reports matched local results.
+Scope differed at seven polling and waiting lines in
+ExhaustiveFragmentsStatistics, RunBondVector2IdCode and SimilarityMulticore.
+
 ## December 30 canonical replay and ring sizes
 
 The [mapped NCI round trip](nci-round-trip.md) passed for both

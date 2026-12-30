@@ -186,3 +186,29 @@ listener observed controls before limit and then limit before controls.
 All nine control and ten regression references matched within the
 respective windows both times. This was an isolated follow-up. The
 40,714-pair shared-run counts above still refer to 3,235 tests.
+
+## Indexed search and conditional references
+
+Isolate constructorMode, countModes, modeControls and excludedRingSize
+in [IndexedSearchTest](../validation/java/src/test/java/IndexedSearchTest.java).
+Use the same two fresh JVMs as for the small-ring supplement. Restrict
+the first three tests to the six setFragment and six setMolecule
+signatures each. For the last test select only getGraphMatcher and
+getMatchList. This gives 38 pairs in each order. The expected omissions
+can be derived from the arguments passed to Input.load and the guard in
+checkExclusion.
+
+| Test | Why the calls are absent on the pin | Pairs absent |
+| --- | --- | ---: |
+| constructorMode | All routes use long arrays. Neither role uses int arrays. | 6 |
+| countModes | The query uses a string, which also calls the byte overload. The target uses bytes. Neither uses molecule inputs. | 6 |
+| modeControls | Route zero with long arrays selects the molecule overload for each role. | 10 |
+| excludedRingSize | The pinned zero count skips both match-list accesses. | 2 |
+
+Both orders produced exactly these 24 absent pairs. With the
+combined proposals at tree 6118389b, use the same four tests with
+the expectations patch and the matching candidate JAR first on the
+classpath. A positive count now reaches both match-list accesses.
+Exactly the other 22 pairs remained absent in each order. The
+supplement explains these windows without changing the static
+inventory or promoting any test to scientific sign-off.
