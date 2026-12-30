@@ -1,0 +1,67 @@
+{
+  "capture": "67230567070b4395c1e612a621ed491749f1ef32d9629675310375e3e5170589",
+  "comparator": "7fb8e8d6eef252c54ca891035ca920d55d2d9772e2134296051cfbb6d51eb6f4",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "probe": "fbd3016e218383f22bedfb43fac4b87e4b3ecc03919b2342b06889edb9574fdf",
+  "sizes": "f629f3bf9470e606543fd0c38c45f9b3b906caccd4446f487227c9892d4e64f9",
+  "source": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "stats": {
+    "guardOnly": {
+      "original": {
+        "deficientGraphs": 13,
+        "deficit": 40,
+        "missed": 47,
+        "missedGraphs": 11,
+        "records": 17
+      },
+      "reverse": {
+        "deficientGraphs": 17,
+        "deficit": 62,
+        "missed": 74,
+        "missedGraphs": 17,
+        "records": 17
+      },
+      "union": {
+        "deficientGraphs": 6,
+        "deficit": 15,
+        "missed": 17,
+        "missedGraphs": 5,
+        "records": 17
+      }
+    },
+    "pinMatched": {
+      "original": {
+        "deficientGraphs": 23,
+        "deficit": 26,
+        "missed": 31,
+        "missedGraphs": 21,
+        "records": 41840
+      },
+      "reverse": {
+        "deficientGraphs": 35,
+        "deficit": 42,
+        "missed": 47,
+        "missedGraphs": 34,
+        "records": 41840
+      },
+      "union": {
+        "deficientGraphs": 7,
+        "deficit": 7,
+        "missed": 7,
+        "missedGraphs": 7,
+        "records": 41840
+      }
+    }
+  },
+  "totals": {
+    "atoms": 1095286,
+    "atomsCyclic": 633687,
+    "atomsLarge": 11902,
+    "bonds": 1177205,
+    "bondsCyclic": 667404,
+    "bondsLarge": 13813,
+    "dimension": 123780,
+    "records": 41857,
+    "threshold": 86
+  }
+}

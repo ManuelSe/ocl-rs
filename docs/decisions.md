@@ -2027,3 +2027,25 @@ branches, closure labels and written bond orders directly. Compare
 with the three raw readers before interpreting valence differences.
 Limit this supplementary check to the observed SMILES subset. Retain
 the eight open cases and leave all raw molecule data local.
+
+## 2026-12-30 · Canonical replay on the NCI development set
+
+Check the written graph before classifying any bond order differences
+after decoding. Validate canonical index maps and endpoint uniqueness,
+then require local balance and alternating changed bonds in this panel.
+Retain the counts of literal changes. Test IDCode creation on the
+coordinate-generating path as documented by IDCodeParser. Compare
+the same graph fields in both modes. Reuse the restricted text reader
+for the earlier cross-toolkit protocol.
+
+Evaluate raw ring enumeration separately from minimum size and
+membership. On the fixed development projection measure the rank
+of all listed cycles before any distance filter. Use shortest paths
+on the graph with one edge removed for minimum sizes. Attribute
+guard-only enumeration results separately, even where minimum
+sizes are available on the unmodified library.
+
+Treat small-ring flags as a separate contract from membership in
+any ring. A correct minimum size of three independently establishes
+membership in a ring of at most seven atoms. Preserve enumeration
+limits and use known minimum sizes in the proposed flag correction.

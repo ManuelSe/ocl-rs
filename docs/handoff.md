@@ -6,6 +6,30 @@ the domain matrix. Review the [858 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 30 canonical replay and ring sizes
+
+The [mapped NCI round trip](nci-round-trip.md) passed for both
+coordinate settings in both record orders. All 14,997 checks of
+table reversal preserved IDCodes. Decoding changed bond orders in 916
+records. Every change belonged to one of 989 alternating cycles with
+no change in local order sums. The eight valence cases remain open.
+Five test methods exercise the comparator and reject corrupted inputs.
+
+The [cycle space check](cycle-span.md) distinguishes incomplete
+enumeration from incorrect minimum sizes. The union of the two raw
+lists missed 24 cyclic bonds across 12 records. Both ordinary ring
+helper runs agreed with independent graph distances on all 1,095,286
+heavy atoms and 1,177,205 bonds. All 41,857 records ran on the pin for
+minimum sizes. The raw lists for 17 earlier timeouts used the guard.
+
+The separate [small-ring flag](cycle-span.md#separate-small-ring-flag-check--ring-006)
+was false on 26 triangle bonds across five records. The ring-006
+draft is pending at S2-A. Both the isolated and combined changes
+resolved all 32 observations, preserving every minimum size.
+The app tests passed for 676 pending entries at two widths. Retain
+the external fixture for integration into the frozen registry on
+the next suite refresh. The 858 registered cases exclude ring-006.
+
 ## December 30 paired paths and cached entries
 
 The [three-rotor comparison](three-rotors.md#december-30-paired-paths)
@@ -1706,7 +1730,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8389 explicit public targets, 8,517 measured method or constructor entries,
   596 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 877 inputs and the resource digest. Verify rejects 17 damaged
+  binds 880 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

@@ -8,6 +8,20 @@ be reviewed when its result changes.
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
 
+### December 30 small-ring flags
+
+[ring-006](cycle-span.md#separate-small-ring-flag-check--ring-006) is
+pending at S2-A. The full ring helper correctly reports a size of
+three on the reduced graph while the small-ring flag is false. The
+change is in ExtendedMolecule flag assignment. The other ring drafts
+cover collection construction, ring features and traversal. The new
+case has separate evidence outside the frozen discrepancy registry.
+
+The new combined tree 6118389b integrated all 445 heads against
+46b34fc3 with no conflicts across 487 overlapping pairs. Both ordinary
+and squashed orders matched. The app holds 87 merged, 76 open and
+369 pending proposals covering 676 pending entries.
+
 ### December 30 CDX interoperability
 
 The [CDX OR type](cdx-enhanced-stereo.md) is pending as cdx-016.

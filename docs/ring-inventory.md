@@ -97,3 +97,7 @@ within the remaining length. It preserved all ordered lists and was
 faster on JGH. The additional search raised neighbour reads on every
 prism control tested, including 70,655 to 105,198 on the 16-sided prism.
 This alternative stays outside the proposed correction and the report.
+
+The [cycle space and minimum-size analysis](cycle-span.md) measures
+the consequences of truncation separately for raw ring lists and
+ordinary ring helper queries.

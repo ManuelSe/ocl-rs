@@ -4,6 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [NCI canonical replay](nci-round-trip.md) | 14,997 table permutations and 989 alternating cycles | Development panel only, no stereo claim |
 | [NCI readers](nci-readers.md) | 4,999 records, [84,488 bond orders](nci-edges.md), three toolkits | Eight sanitization differences remain open |
 | [CDX stereo](cdx-enhanced-stereo.md) | 250 molecules and 250 reactions on each build, 130 OR molecules recovered | Binary properties only for reactions, no proprietary reader |
 | [Quinone orders](quinone-orders.md) | 6,080 supplied and 3,040 inferred connectivity runs, 576 synthetic cases | 4QS extra bond, order sensitivity at short ortho positions |
@@ -13,6 +14,8 @@
 | [Child sessions](child-sessions.md) | 108 tests, 16 child entry points, 7 extra signatures | Indirect calls and early throws |
 | [Ring RXN](cyclic-rxn.md) | 3,072 records on 11 paths, 864 substitutions rejected | Two assigned ring sites on 12 source structures |
 | [Relative fragment cycles](fragment-cycles.md) | 12,928 cases per build, 112 damaged controls | Known canonical splits on the pin |
+| [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
+| [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
 | [Individual test windows](method-panel.md) | 8,052 of 8,052 signatures have a match in both orders | 922 of 40,714 pairs lack a stable match |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |

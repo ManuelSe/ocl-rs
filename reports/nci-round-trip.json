@@ -1,0 +1,23 @@
+{
+  "comparator": "0d2b92fc4b8fe6f7d5c11161f732593b286c81914bdb1d9d6e0ea683edaffce5",
+  "input": "91e71c015f14939837f2943dcc904f7c87e5a3a0124d82b05c28ad2f23004def",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "perRecord": {
+    "0": 4083,
+    "1": 852,
+    "2": 58,
+    "3": 5,
+    "6": 1
+  },
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "9e9e38eb0f8628adc4ce763dc7643fa9a8ce03eff809cab0cad02f3e1ae10055",
+  "sizes": {
+    "6": 985,
+    "10": 4
+  },
+  "totals": {
+    "atoms": 82157,
+    "bonds": 84488,
+    "changed": 5950
+  }
+}
