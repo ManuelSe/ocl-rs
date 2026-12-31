@@ -1519,6 +1519,22 @@ def domain_specs():
             "twoArms",
             "assertEquals(expected, chosen, text);",
         ),
+        (
+            "coords/InventorTemplate",
+            "mAVBL = mFragment.getAverageBondLength();",
+            "mAVBL = 2.0 * mFragment.getAverageBondLength();",
+            "InventorCageTest",
+            "unitScaleAndIsolation",
+            "assertEquals(m.getAtomX(i) / scale, t.getNormalizedAtomX(i), 1e-12);",
+        ),
+        (
+            "ExtendedMolecule",
+            "bridgeAtomCount <= 6",
+            "bridgeAtomCount <= 5",
+            "NitrogenCageTest",
+            "pathLimits",
+            "assertEquals(allowed, m.isPyramidalBridgeHead(n));",
+        ),
     ]
 
 

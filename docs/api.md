@@ -56,7 +56,7 @@ See the [dashboard](dashboard.md) for boundaries. Python names, ownership,
 overload grouping and failure contracts outside the pilot are pending.
 
 Current [measured coverage](../reports/reach.json) spans 8,621 of 10,268
-public methods and constructors. Of 8488 explicit targets, 8153 were entered.
+public methods and constructors. Of 8491 explicit targets, 8156 were entered.
 The [RXN tests](reaction-files.md) exercise both ignoreIdCode settings.
 A true parse result alone cannot establish completeness. The
 [conformer tests](ensembles.md) record seed, strategy and explicit hydrogen

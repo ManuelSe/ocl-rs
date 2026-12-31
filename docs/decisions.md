@@ -2479,3 +2479,10 @@ runs. Retain all test classes, the separate exception trace group,
 the per-process timeout and the cumulative report checks. This changes
 the amount of work in each process and may change which tests share
 JVM state. Compare the complete test inventories and outcomes.
+
+## December 31 · Test relative configuration in a common atom order
+
+Translate rank parity to atom indices before a geometric comparison.
+Use one inversion bit per declared pseudo group and require agreement
+across its members. A one-centre error must still fail. Keep the
+OCL bridge-length table separate from the geometric evidence.

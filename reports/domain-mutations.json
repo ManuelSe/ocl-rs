@@ -1056,6 +1056,18 @@
       "mutated": "095ed38911aced02e0ed03d4be2016ff349bc2e8c30caf837c3011fb40597cb9",
       "owner": "reaction/FunctionalGroupClassifier",
       "test": "CarbonylFamilyTest.twoArms"
+    },
+    {
+      "assertion": "assertEquals(m.getAtomX(i) / scale, t.getNormalizedAtomX(i), 1e-12);",
+      "mutated": "3ff0e576ed4215f42ffca4347d37c31ddac9df23f44c25eaac9353f737861b95",
+      "owner": "coords/InventorTemplate",
+      "test": "InventorCageTest.unitScaleAndIsolation"
+    },
+    {
+      "assertion": "assertEquals(allowed, m.isPyramidalBridgeHead(n));",
+      "mutated": "0688a8421076852f6548c4d9dcac55173dfc014ff72675ab502fff9fa578297b",
+      "owner": "ExtendedMolecule",
+      "test": "NitrogenCageTest.pathLimits"
     }
   ]
 }

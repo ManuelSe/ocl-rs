@@ -14,6 +14,8 @@
 | [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
+| [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
+| [Bridgehead nitrogen](nitrogen-cages.md) | 624 synthetic graphs and 1,782 CCD nitrogen sites | Heuristic classification and signed volumes for assigned sites |
 | [Carbonyl environments](carbonyl-groups.md) | 596 synthetic structures and 252,590 PubChem records | 738 records change in a restricted neutral selection |
 | [Reserved compositions](grant-overlap.md) | 37,939 grant rows, CCD and seven PubChem manifests | Composition overlap does not identify exact duplicates |
 | [Four explicit ligands](grant-four.md) | 7,837 sites in 5,461 reactions | Four full reactant strings fail RDKit sanitation |
@@ -560,7 +562,7 @@ time with proposed expectations. The pin produced 1151 differences across
 882 focused regressions and 269 related methods. All 821 distinct paired
 controls passed.
 
-The 3347 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3355 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -585,19 +587,19 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 [Progress through the carbonyl panel](validation-progress.md) separates
 additional methods, branches and signed-off components by checkpoint.
 
-The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 331 groups every public
+The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 332 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-64 groups.
+65 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, AtomicFloat, BadAtomTypeException,
 BadRingAromException, BinaryDecoder, BinaryEncoder, ByteArray,
 ByteArrayComparator, CanonizerBaseValue, Classification, ClassificationData,
 Coordinates, Csv, Datum, DescriptorEncoder, DescriptorInfo,
 DockingFailedException, DoubleVec, ExitVector, IDCodeCoord, IndexCoordinates,
-IntArrayComparator, IntHeapSelect, IntQueue, IntQueue, IsotopeHelper,
-LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
-MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
+IntArrayComparator, IntHeapSelect, IntQueue, IntQueue, InventorChain,
+IsotopeHelper, LittleEndianDataInputStream, LittleEndianDataOutputStream,
+MDHIndexTables, MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
 ParameterizedStringList, ParserUtils, PeriodicTable, PointDouble,
 PruningBarEvent, QuickSelect, QuickSort, ReactionSearchSpecification,
 ResultFracDimCalcHeaderTags, ResultObjective, ScaleLabel,
@@ -611,16 +613,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8488 of 13,582 public
-declarations, leaving 5,094 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8491 of 13,582 public
+declarations, leaving 5,091 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 610
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 611
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
 Of 10,268 public methods and constructors, [8,621 were entered](../reports/reach.json)
-(84.0%), 8488 were explicitly called (82.7%) and 8153 were both entered and explicitly called. 335 targets without a measured entry
+(84.0%), 8491 were explicitly called (82.7%) and 8156 were both entered and explicitly called. 335 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -644,7 +646,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2200 / 2388 | 1958 / 2220 |
+| Canonizer | 2201 / 2388 | 1959 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 307 / 338 | 263 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -655,7 +657,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 258 / 284 | 157 / 190 |
-| ExtendedMolecule | 1724 / 1911 | 1660 / 2043 |
+| ExtendedMolecule | 1765 / 1911 | 1733 / 2043 |
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
@@ -726,7 +728,7 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1139 / 1185 | 741 / 810 |
+| CoordinateInventor | 1144 / 1185 | 751 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
 | DescriptorHandlerFlexophore | 204 / 221 | 86 / 102 |

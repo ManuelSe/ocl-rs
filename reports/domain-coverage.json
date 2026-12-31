@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1958,
+        1959,
         2220
       ],
       "LINE": [
-        2200,
+        2201,
         2388
       ],
       "METHOD": [
@@ -408,11 +408,11 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1660,
+        1733,
         2043
       ],
       "LINE": [
-        1724,
+        1765,
         1911
       ],
       "METHOD": [
@@ -1390,11 +1390,11 @@
     },
     "com.actelion.research.chem.coords.CoordinateInventor": {
       "BRANCH": [
-        741,
+        751,
         810
       ],
       "LINE": [
-        1139,
+        1144,
         1185
       ],
       "METHOD": [

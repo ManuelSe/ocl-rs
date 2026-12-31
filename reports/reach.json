@@ -188,9 +188,9 @@
       "public": 22
     },
     "com.actelion.research.chem.coords": {
-      "both": 20,
+      "both": 23,
       "entered": 26,
-      "explicit": 20,
+      "explicit": 23,
       "public": 26
     },
     "com.actelion.research.chem.descriptor": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8153,
+    "both": 8156,
     "entered": 8621,
-    "explicit": 8488,
+    "explicit": 8491,
     "public": 10268
   }
 }

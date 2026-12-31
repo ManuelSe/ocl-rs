@@ -1,0 +1,53 @@
+{
+  "captures": {
+    "combined-da": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83",
+    "combined-ea": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83",
+    "master-da": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83",
+    "master-ea": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83",
+    "pin-da": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83",
+    "pin-ea": "5a7441cf4271514f7cc181f1963019399da088b06d4482fb513fbd07a6d36b83"
+  },
+  "checker": "ec7e832e536e72c759dcbb5e50f4c2526419646730cb32dccdff9da66beca0aa",
+  "jars": [
+    "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "ad50a0d8c08e89c09a229e0072ba1a379418acdf41779e61aca53a29d3d12984"
+  ],
+  "negativeControls": 8,
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "selection": {
+    "compositionOrCoordinates": 16577,
+    "eligible": 25253,
+    "records": 41857,
+    "sites": 1782,
+    "valence": 27
+  },
+  "sites": "cea6cec2bfe48c391ac611b02864744a368ea91062feddf50f9301e11fc5edbb",
+  "source": "a7dfda97c90fcab66928a3c409011857bc60fc30e2d4c4813352b86a11a9f4a9",
+  "summary": {
+    "counts": {
+      "assigned": 30,
+      "bridge": 30,
+      "flat": 1593,
+      "invertedGroups": 52,
+      "orientedFrames": 120,
+      "other": 159,
+      "pseudo": 13,
+      "unchangedRankParity": 14
+    },
+    "rangesAngstrom": {
+      "bridge": [
+        0.0929342653524394,
+        0.5450015615619309
+      ],
+      "flat": [
+        0.0,
+        0.5600204217264243
+      ],
+      "other": [
+        0.06447037482610679,
+        0.6801209175961556
+      ]
+    }
+  }
+}

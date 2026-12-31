@@ -38,6 +38,7 @@
       "scripts/ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
       "scripts/ccd_angles.py": "2daef600dcaef46ccbe5caee5fc50c2e6b24951c2fe5e05dc444b6d1ac38dd23",
       "scripts/ccd_bond_charge.py": "ceaf391a91577388244dec1e0da67ff1efd29d87c3ec2c07c1cedd0948e0d69b",
+      "scripts/ccd_bridge.py": "ec7e832e536e72c759dcbb5e50f4c2526419646730cb32dccdff9da66beca0aa",
       "scripts/ccd_field.py": "22ceb6a55e0af307f7b0a6a09d57c870a68c385e4242e9780e37504c3951340e",
       "scripts/ccd_methyl.py": "4d3c884bf5b526ff107bfdb137e360219082de7b7268f8674fdc0b5db685b387",
       "scripts/ccd_mmff.py": "7be4d837065a43c3ffec2d05b98eb988075ecfb16674d953524d5c0a949f3225",
@@ -132,7 +133,7 @@
       "scripts/mixed_rxn.py": "7552232e3dae34cf59881dd6fb78ffaeace7aad9c10d0684d36f3fa56fb24718",
       "scripts/mmff_fusions.py": "ac04980df58deb544bf9607ab405072aa1aaed40e74303e0ff1c62a1b11eecde",
       "scripts/moves.py": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
-      "scripts/mutations.py": "e2a0584081c7ce8426e9343cc14b24034edb24bfcad099f41f9da7b7703ec9cb",
+      "scripts/mutations.py": "b1c61c0c41252c28cfdf0981cd9e96a420f104881e7778fabb4b9770d1e7c28d",
       "scripts/natural_inverse_capture.py": "25621c86974646a222d0ba1de91373e8c9a7e62a9b9d348ab799822e6a5d2bca",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_round_trip.py": "0d2b92fc4b8fe6f7d5c11161f732593b286c81914bdb1d9d6e0ea683edaffce5",
@@ -186,7 +187,7 @@
       "scripts/ring_walk.py": "91f069a4fcc50e14fffdd8e1a673df82878976594d756b115cbbde485d1bf9f0",
       "scripts/rooted_sweep.py": "ed01e4da34cc87c971ff4f75764683c859bbc28371e6eae646360cb3f1296ca8",
       "scripts/rotor_transitions.py": "07aa5fafc56360ce3a0e7d3c934dfb519d3d7a7cd112cebdccde95438ca9a02b",
-      "scripts/run_evidence.py": "8adbb026e1ee96448456e65a55a3440ec20cc6c4ce56139fee354b9408e886bf",
+      "scripts/run_evidence.py": "80aac634d0f9eb9ef026967ce5b9a5233a37f477998b07181135cef2ccf54600",
       "scripts/scale_grid.py": "7d268eb12e3401935af2a2c5816fc50ae49aa09cb49e56b4ef5cbf2b9f0fee2f",
       "scripts/scan.py": "e1ceb6f2bcf4bdea552b3848d114271671f4093b198bd4707f4b8e9adecf977d",
       "scripts/scope.py": "2f437bd4468aaccfffa8231b7606481a5da7b2896dda46385998e26adb40b995",
@@ -329,11 +330,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "31c3d544f5c0b9922dc7383384d0bbf9e2451aa3d7b2733f4f44cd106d8dee6f",
-      "inventory/coverage.md": "95e5f0a610749baf8ea06d701ebadc16e2ebb5503647bb359f9bfa4d5ab468fc",
-      "inventory/generated.json": "f852e3ff9a05784da41485cff23e6541730b4b4200cc9262fef6dfdb9cbfd279",
+      "inventory/components.json": "a32bac0e836911d981dfb3ed32a96a68774447aff25564d3c6fff5542b390d19",
+      "inventory/coverage.md": "016f5334e603bf97ec1631571e15dccf81a68954a8932881115bbc98ff7182ee",
+      "inventory/generated.json": "223d1e1eb66a43d2da42a9145db3e28902128f7955e2fc0f40b5ce2a7c4f66c0",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "64a507275644e40c8d4cbc74cb04431a2816780c336906f58e12a5342f01b09e"
+      "inventory/test-api.json": "1a4ef4273ddd4231ab6917d8eb7504cabe9b4c84966cc540f6794aa8cb621130"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -358,6 +359,7 @@
       "validation/differential/CallLog.java": "cac9c7b87d597fc2a02a388bbb1cd812ce44a39b3c022ea94564b09b9855fabf",
       "validation/differential/CallWindows.java": "335beb672c0db62b7746fe664a0803dcf2dd52196cdb793cde1a3f541953daeb",
       "validation/differential/CarbonylPanel.java": "5a37c26d364216e1df0db049cbe5416ae5c19d9642ad6e73e62f6e59de8888f6",
+      "validation/differential/CcdBridge.java": "a7dfda97c90fcab66928a3c409011857bc60fc30e2d4c4813352b86a11a9f4a9",
       "validation/differential/CcdMMFF.java": "b45cc0150891394c00e6c17893f57188b79139173224d3c2b42f12dc1fc6ff4f",
       "validation/differential/CcdNitro.java": "f0020a1169a8be82980983b9e101281560702f7dce83536ad16bbbcdc3140861",
       "validation/differential/CcdReader.java": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
@@ -763,6 +765,7 @@
       "validation/java/src/test/java/InteractionPointPlaneTest.java": "8046e8b0a487aa0f0ac2cc0e765bb79482dc3e74dc9e41e2244afaf00ecaa15a",
       "validation/java/src/test/java/InteractionProfilesTest.java": "71aa5e84891eb9517d87be49c07321ddb6f5478573290ed98670bf75d37716e0",
       "validation/java/src/test/java/InteractionStatisticsTest.java": "68384934f7c83e36146af04e961a7a4c2836aadd733e701dcc678f085b19e726",
+      "validation/java/src/test/java/InventorCageTest.java": "e7636da80f55fb5eae65710ee4e7621aa70c4829b6234b9d5365e85fcf3bb9aa",
       "validation/java/src/test/java/InversionRingTest.java": "ad09851e891b6a03602d453c08a86f4e6bcb4efe03e513faea85070ef56cc94e",
       "validation/java/src/test/java/IoAuditTest.java": "b4d0993a0ba42ec9f236aca0957cf53e7aa1e73ce8563d11697fa474ac9c4354",
       "validation/java/src/test/java/IonizationAuditTest.java": "34c51bbb1067275fb3cf445a17a8b8dec170ca4ef0b8d9c32635f83cecf32e18",
@@ -874,6 +877,7 @@
       "validation/java/src/test/java/NestedStereoTest.java": "309e949a45dbe0fd7da3842d609d7ea548127b426ddd92978512de5e9c155036",
       "validation/java/src/test/java/NeuralCopyTest.java": "3dbdc337692d503440d6d23b21818387a492c3a2e74f7989ba03adcb8a3c3291",
       "validation/java/src/test/java/NeuralLearningTest.java": "f298924dda913a306c557dc334c307b63ed7fde447972b188c13b012ba0ddd6d",
+      "validation/java/src/test/java/NitrogenCageTest.java": "7370da2086fd8b7c74168755d7f3dadcedcc7b30aa5f7709932ff7f0b4eec794",
       "validation/java/src/test/java/NodeSimilarityTest.java": "9f424dc9611f974881a87b627575f50234db2c669903e1f30d152826b9fafec9",
       "validation/java/src/test/java/NodeStorageTest.java": "3ec9fd4d8d8b13a6a980884b3d0da6bd2e43138e88590617a858452a92f08b13",
       "validation/java/src/test/java/NonbondedCutoffTest.java": "1329ab00eae2efaf4859c5a30ad8712041a2a875bd7201c1c80209deddc2a2c5",
@@ -1154,6 +1158,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "ed07da92282ebc14776f2d1c9adf07bf77194f715336b2d350cf2fe6262b87bb",
+  "scope": "da1f07b5a1a0a68bb889f463f71d21bd3ef9695ec0c675544d0aac84dcefc180",
   "status": "pending-independent-review"
 }

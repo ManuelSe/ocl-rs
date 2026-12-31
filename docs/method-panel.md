@@ -501,3 +501,11 @@ The panel matches 40,924 of 41,868 pairs. All 8,153 signatures
 have a hit. The 69 new pairs match and the earlier 944 misses
 are unchanged. There are 1,780 unmapped declarations. The additional
 cases exercise existing calls on different functional groups.
+
+## December 31 · Nitrogen cages and coordinate templates
+
+The panel matches 40,992 of 41,938 pairs. All 8,156 signatures have a
+hit. Of 70 new pairs, 68 match. Both additional misses among 946
+come from the conditional call to Molecule.setAtomCharge in the
+shared builder. NitrogenCageTest.flatQuery and reflection skip that
+branch. There are 1,777 unmapped declarations, including 465 entered.
