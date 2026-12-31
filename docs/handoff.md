@@ -1,10 +1,38 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [870 pinned findings](upstream-review.md),
+the domain matrix. Review the [871 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 31 hosted replay of b2215d0
+
+Both [hosted checks](https://github.com/ManuelSe/ocl-rs/actions/runs/52975234652)
+passed. The downloaded evidence replayed all 3,306 tests.
+Method reach and the mutation report agreed. The only differences in
+line and branch coverage were in the worker completion loop at
+ExhaustiveFragmentsStatistics lines 174–176. The hosted run waited
+for another poll. The local run found all workers finished.
+
+## December 31 repeated-arm identity
+
+The regression in b91ead6a5d is addressed in the new local
+[canonical-group-010 revision](repeated-arms.md) 46a1935c6.
+All 8,704 mapped drawings passed on the isolated fix, pooled
+draft and combined tree 098ae4f9. The retired revision remains
+blocked. Earlier limitations with enhanced stereo remain open.
+The 452 proposals integrated cleanly in four orders. Pair checks
+covered 507 overlaps. No upstream change is implied.
+
+## December 31 fixed atoms and convergence
+
+The [constrained relaxation panel](ccd-relax.md) tests 216 independently
+solved water geometries. The CCD experiment adds three fixed-atom
+masks on 1,797 complete trees in both atom orders. SHU stops near a
+saddle on one traversal. Two B3P energy basins persist after further
+minimization. These are numerical limitations. Keep the defaults
+and the unsuccessful all-fixed status checks in the evidence.
 
 ## December 31 torsion histograms and mirror sequences
 
@@ -1232,10 +1260,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,306 passed, zero skipped |
-| Proposed corrections on the pin | 1,139 expected differences across 870 findings, 809 distinct paired controls passed |
-| Combined local proposals | 3,305 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 175 detected at their required assertions |
+| JUnit on the unchanged pin | 3,309 passed, zero skipped |
+| Proposed corrections on the pin | 1,140 expected differences across 871 findings, 810 distinct paired controls passed |
+| Combined local proposals | 3,308 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 176 detected at their required assertions |
 | Public methods and constructors | 8,590 of 10,268 entered, 8,112 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 325 with complete callable overlap, zero signed off |
 
@@ -1958,7 +1986,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3306 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3309 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1977,7 +2005,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 870 discrepancies remain pending disposition on the unchanged pin.
+  All 871 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -2065,7 +2093,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8447 explicit public targets, 8,590 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1018 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1026 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

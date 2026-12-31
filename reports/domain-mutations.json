@@ -1014,6 +1014,12 @@
       "mutated": "55065ae14a490e7a9f7f1a6626324e79b623e02026044b755bc029b28bca6d37",
       "owner": "conf/TorsionDB",
       "test": "NaturalInverseTest.missingOrientations"
+    },
+    {
+      "assertion": "assertEquals(p[i], q[i], 0);",
+      "mutated": "0b374f7f17e070d133fc280a8b93ae50d45cc987a533fc728309a12c79a57fc1",
+      "owner": "forcefield/mmff/ForceFieldMMFF94",
+      "test": "ClampedWaterTest.shiftedAngle"
     }
   ]
 }

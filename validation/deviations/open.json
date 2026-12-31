@@ -8718,5 +8718,15 @@
     "evidence": "docs/torsion-bins.md",
     "observed": "The count of 127 at zero degrees is returned at 355 degrees after reflection. All 323 generated histograms are shifted.",
     "expected": "The zero-degree bin stays fixed. Counts at 5 and 355 degrees exchange places."
+  },
+  {
+    "id": "chirality-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RepeatedArmTest.repeated",
+    "control": "RepeatedArmTest.separate",
+    "evidence": "docs/repeated-arms.md",
+    "observed": "On the pin, 512 drawings give 40 IDs instead of 36. On the draft parent, 38 are returned. The decoded configurations of some arms also change.",
+    "expected": "Equivalent arm permutations preserve identity. An odd permutation inverts the central marker when all four arms differ. A duplicate makes that marker redundant."
   }
 ]

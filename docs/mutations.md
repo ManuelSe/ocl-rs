@@ -561,3 +561,10 @@ rows and their generated inverses. In a disposable TorsionDB copy,
 retain the forward frequency list when reflecting peaks. The iodine
 example then assigns 42 instead of 58 to 67°. The missingOrientations
 test fails at examine line 46. Stored orientations still pass.
+
+## Clamped water
+
+In the MMFF94 override of zeroGradient, clear y twice and leave x
+untouched. ClampedWaterTest.shiftedAngle detects a frozen oxygen
+moving 0.048 Å in exercise. The superclass change alone has no
+effect when the override is dispatched.

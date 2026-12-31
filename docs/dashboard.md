@@ -1,11 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 870 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 871 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Four-arm symmetry](repeated-arms.md) | 8,704 drawings, 436 identities | Revised pooled draft restores configurations lost on decoding |
+| [Fixed atoms](ccd-relax.md) | 216 water cases and 10,782 CCD runs per build | Check the status and the returned geometry separately |
 | [Inverse histograms](torsion-bins.md) | 7,382 direct and 323 generated arrays | Every generated array displaced on pin |
 | [Halogen sequences](halogen-results.md) | 786,432 slots and 4,352 comparisons | 94 failed bromine mirror contrasts |
 | [Original report digests](release-inputs.md) | 47 rehearsal tests, 5,601 damaged fields | Synthetic trust only |
@@ -529,11 +531,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1139 differences across
-870 focused regressions and 269 related methods. All 809 distinct paired
+time with proposed expectations. The pin produced 1140 differences across
+871 focused regressions and 269 related methods. All 810 distinct paired
 controls passed.
 
-The 3306 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3309 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

@@ -1,0 +1,187 @@
+{
+  "base-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 36,
+          "decoded/chirality": 120,
+          "decoded/root": 48,
+          "decoded/stereoFlags": 72,
+          "original/chirality": 96,
+          "original/root": 48
+        },
+        "expected": 36,
+        "observed": 38,
+        "splits": 2
+      },
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 168,
+          "decoded/chirality": 624,
+          "decoded/root": 288,
+          "decoded/stereoFlags": 336,
+          "original/chirality": 576,
+          "original/root": 288
+        },
+        "expected": 400,
+        "observed": 412,
+        "splits": 12
+      }
+    ],
+    "sha256": "f7b37c6e0409f6682beb4d9ec613cf0310738c813f890f9d02f42b549044a889"
+  },
+  "fix-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 36,
+        "observed": 36,
+        "splits": 0
+      },
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 400,
+        "observed": 400,
+        "splits": 0
+      }
+    ],
+    "sha256": "d0afff5bf2cb8a01404f32f3b50d01aae9e6b5dc77e7cfe3117cfc5a3c6942bd"
+  },
+  "group-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 36,
+        "observed": 36,
+        "splits": 0
+      },
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 400,
+        "observed": 400,
+        "splits": 0
+      }
+    ],
+    "sha256": "d0afff5bf2cb8a01404f32f3b50d01aae9e6b5dc77e7cfe3117cfc5a3c6942bd"
+  },
+  "master-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 36,
+          "decoded/chirality": 120,
+          "decoded/root": 48,
+          "decoded/stereoFlags": 72,
+          "original/chirality": 96,
+          "original/root": 48
+        },
+        "expected": 36,
+        "observed": 38,
+        "splits": 2
+      },
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 168,
+          "decoded/chirality": 624,
+          "decoded/root": 288,
+          "decoded/stereoFlags": 336,
+          "original/chirality": 576,
+          "original/root": 288
+        },
+        "expected": 400,
+        "observed": 412,
+        "splits": 12
+      }
+    ],
+    "sha256": "f7b37c6e0409f6682beb4d9ec613cf0310738c813f890f9d02f42b549044a889"
+  },
+  "old-cip-ea": {
+    "arms": [
+      {
+        "collisions": 4,
+        "errors": {
+          "decoded/arm": 72,
+          "decoded/chirality": 72,
+          "original/chirality": 48
+        },
+        "expected": 36,
+        "observed": 32,
+        "splits": 0
+      },
+      {
+        "collisions": 16,
+        "errors": {
+          "decoded/arm": 336,
+          "decoded/chirality": 336,
+          "original/chirality": 288
+        },
+        "expected": 400,
+        "observed": 384,
+        "splits": 0
+      }
+    ],
+    "sha256": "8f17fe7e2a5c6fc582a3695c3e31fd4bd9d1000749d32bf8e6c9a4059df76434"
+  },
+  "pin-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 68,
+          "decoded/chirality": 200,
+          "decoded/root": 112,
+          "decoded/stereoFlags": 136,
+          "original/chirality": 176,
+          "original/root": 96,
+          "reencoded": 16
+        },
+        "expected": 36,
+        "observed": 40,
+        "splits": 4
+      },
+      {
+        "collisions": 0,
+        "errors": {
+          "decoded/arm": 328,
+          "decoded/chirality": 976,
+          "decoded/root": 608,
+          "decoded/stereoFlags": 656,
+          "original/chirality": 928,
+          "original/root": 576,
+          "reencoded": 32
+        },
+        "expected": 400,
+        "observed": 424,
+        "splits": 24
+      }
+    ],
+    "sha256": "ec2b50ab623a4c046bcd45cab1371713cf716e2c3c22f6f8512a5f5016042024"
+  },
+  "union77-cip-ea": {
+    "arms": [
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 36,
+        "observed": 36,
+        "splits": 0
+      },
+      {
+        "collisions": 0,
+        "errors": {},
+        "expected": 400,
+        "observed": 400,
+        "splits": 0
+      }
+    ],
+    "sha256": "d0afff5bf2cb8a01404f32f3b50d01aae9e6b5dc77e7cfe3117cfc5a3c6942bd"
+  }
+}

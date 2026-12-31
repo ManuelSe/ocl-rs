@@ -1,12 +1,19 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [870 characterizations](../validation/deviations/open.json) remain
+All [871 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 repeated arms
+
+[Repeated chiral branches](repeated-arms.md) exposed a further
+case of overlapping mirror matches. The provisional correction
+is included in canonical-group-010 at S3-A. The superseded
+revision is blocked. No PR was opened.
 
 ### December 31 inverse histograms
 
@@ -987,6 +994,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| chirality-007 | Reversing a redundant marker between identical arms changes identity. Reading the IDCode can also change an arm configuration. | [Controls](repeated-arms.md) · local review |
 | torsion-006 | The 0° histogram count of 127 is returned at 355° when the mirror is generated. Reflection must leave zero fixed. | [Controls](torsion-bins.md) · local review |
 | chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · local review |
 | chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · local review |

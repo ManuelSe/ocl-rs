@@ -372,3 +372,11 @@ Every one of the 8,112 covered signatures had a match and 3,295
 of 3,306 tests had at least one. The unmapped replays still counted
 1,195 unentered signatures, 478 entered indirectly and 148 without
 a counter.
+
+## December 31 · Repeated arms and constrained relaxation
+
+The method panel matched 40,637 of 41,578 declared pairs. All 22
+additional mappings were exercised and the same 941 misses remain.
+All 8,112 covered signatures and 3,298 of 3,309 tests had a match.
+The unmapped audits agreed on 1,195 unentered signatures, 478 entered
+indirectly and 148 without a counter.

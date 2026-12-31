@@ -4,6 +4,66 @@ import java.io.*;
 import java.util.*;
 
 public class CcdTerms {
+  // The last term sees the unscaled gradient after every physical contribution.
+  static final class Trace implements EnergyTerm {
+    final List<double[]> frames = new ArrayList<>();
+
+    public double getEnergy(double[] pos) {
+      return 0;
+    }
+
+    public double getEnergy(double[] pos, StringBuilder detail, String id, boolean heavy) {
+      return 0;
+    }
+
+    public void getGradient(double[] pos, double[] gradient) {
+      frames.add(pos.clone());
+      frames.add(gradient.clone());
+    }
+
+    void save(DataOutputStream out, int[] idx) throws IOException {
+      out.writeInt(frames.size() / 2);
+      for (double[] frame : frames)
+        for (int a : idx) for (int d = 0; d < 3; d++) out.writeDouble(frame[3 * a + d]);
+    }
+  }
+
+  static void relax(
+      boolean trace, DataOutputStream out, StereoMolecule mol, int[] idx, double[] pos)
+      throws IOException {
+    out.writeBoolean(pos != null);
+    if (pos == null) return;
+    for (int mask = 0; mask < 3; mask++) {
+      var copy = new StereoMolecule(mol);
+      var ff = new ForceFieldMMFF94(copy, ForceFieldMMFF94.MMFF94);
+      int count = mask == 0 ? 0 : mask == 1 ? copy.getAtoms() : copy.getAllAtoms();
+      int[] fixed = java.util.stream.IntStream.range(0, count).toArray();
+      if (mask != 0) ff.setFixedAtoms(fixed);
+      double[] state = pos.clone(), gradient = new double[pos.length];
+      ff.getState(state);
+      if (!Arrays.equals(state, pos)) throw new AssertionError("start");
+      out.writeInt(count);
+      out.writeDouble(ff.getTotalEnergy());
+      var log = trace ? new Trace() : null;
+      if (trace) ff.addEnergyTerm(log);
+      int status = ff.minimise();
+      out.writeInt(status);
+      ff.getState(state);
+      out.writeDouble(ff.getTotalEnergy(state));
+      ff.addGradient(gradient);
+      if (trace) log.save(out, idx);
+      for (int a : idx) {
+        double[] site = {copy.getAtomX(a), copy.getAtomY(a), copy.getAtomZ(a)};
+        for (int d = 0; d < 3; d++) {
+          int k = 3 * a + d;
+          if (site[d] != (status == 0 ? state : pos)[k]) throw new AssertionError("copy back");
+          if (!Double.isFinite(gradient[k])) throw new AssertionError("gradient");
+          out.writeDouble(state[k]);
+        }
+      }
+    }
+  }
+
   static void write(
       String mode,
       DataOutputStream out,
@@ -65,6 +125,7 @@ public class CcdTerms {
       case "pair" -> pair(out, tables, m, source, idx, xyz == null ? null : pos);
       case "angle" -> angle(out, tables, m, source, idx, xyz == null ? null : pos);
       case "field" -> field(out, mol, idx, xyz == null ? null : pos);
+      case "relax", "trace" -> relax(mode.equals("trace"), out, mol, idx, xyz == null ? null : pos);
       case "quartet" -> quartet(out, tables, m, source, idx, xyz == null ? null : pos);
       default -> throw new IllegalArgumentException(mode);
     }
@@ -256,7 +317,8 @@ public class CcdTerms {
 
   public static void main(String[] args) throws Exception {
     var table = Tables.newMMFF94(ForceFieldMMFF94.MMFF94);
-    if (args[2].equals("field")) ForceFieldMMFF94.loadTable(ForceFieldMMFF94.MMFF94, table);
+    if (args[2].equals("field") || args[2].equals("relax") || args[2].equals("trace"))
+      ForceFieldMMFF94.loadTable(ForceFieldMMFF94.MMFF94, table);
     try (var in = new BufferedReader(new FileReader(args[0]));
         var out = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(args[1])))) {
       for (String line; (line = in.readLine()) != null; ) {

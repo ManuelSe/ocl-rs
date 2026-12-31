@@ -1463,6 +1463,14 @@ def domain_specs():
             "missingOrientations",
             "assertEquals(site[1], r.getDefaultFrequencies()[k]);",
         ),
+        (
+            "forcefield/mmff/ForceFieldMMFF94",
+            "mGrad[3*mappedIndex] = 0.0;",
+            "mGrad[3*mappedIndex+1] = 0.0;",
+            "ClampedWaterTest",
+            "shiftedAngle",
+            "assertEquals(p[i], q[i], 0);",
+        ),
     ]
 
 

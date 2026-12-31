@@ -5570,6 +5570,20 @@
     "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
   ],
+  "ClampedWaterTest.shiftedAngle": [
+    "com.actelion.research.chem.Coordinates#set(DDD)V",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#getState([D)V",
+    "com.actelion.research.chem.forcefield.AbstractForceField#minimise()I",
+    "com.actelion.research.chem.forcefield.AbstractForceField#setFixedAtoms([I)V",
+    "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#<init>(Lcom/actelion/research/chem/StereoMolecule;Ljava/lang/String;)V",
+    "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#getTotalEnergy()D",
+    "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#initialize(Ljava/lang/String;)V"
+  ],
   "ClassificationAuditTest.accumulationAndParsing": [
     "com.actelion.research.calc.classification.PrecisionAndRecall#<init>()V",
     "com.actelion.research.calc.classification.PrecisionAndRecall#add(Lcom/actelion/research/calc/classification/PrecisionAndRecall;)V",
@@ -37312,6 +37326,20 @@
   "RelativeParityOrderTest.oneCentre": [
     "com.actelion.research.chem.Molecule#setAtomESR(III)V",
     "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "RepeatedArmTest.repeated": [
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "RepeatedArmTest.separate": [
+    "com.actelion.research.chem.Molecule#getAllAtoms()I",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
     "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"

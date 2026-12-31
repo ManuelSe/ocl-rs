@@ -2283,3 +2283,19 @@ from natural_inverse_capture.py. Give the natural study its own raw
 files and lock. Recompute under the new binding and check the earlier
 prefix independently. The older capture in the separate study checkout
 remains untouched.
+
+## December 31 · Minimized coordinates
+
+Measure frozen positions, recomputed endpoint energy and minimizer
+status separately. Preserve order-dependent differences even when
+each final geometry is locally stable. Use independent continuation
+and symmetric probe displacements for diagnosis only. Neither changes
+the returned reference coordinates or the threshold for comparison.
+
+## December 31 · Validate the whole identity partition
+
+Test equivalent as well as distinct presentations. A smaller count
+of split classes can hide collisions between previously separate
+identities. Inspect mapped parity and absolute group membership
+after decoding, even when the encoded bytes are stable. Keep this
+regression in the existing stereo draft and block its previous SHA.

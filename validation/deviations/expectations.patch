@@ -5653,3 +5653,14 @@
 +  private static final boolean PIN = false;
    private static final String FULL = "gJXH@jAJzj@zhYIt[NCEM}@xIB";
    private static final String HALF = "daxH@@RYvjxHaAtdNM|pK[{X";
+--- a/RepeatedArmTest.java
++++ b/RepeatedArmTest.java
+@@ -5,7 +5,7 @@
+
+ class RepeatedArmTest {
+   // chirality-007
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String A = "[C@H](F)[C@H](Cl)C";
+   private static final String B = "[C@H](F)[C@@H](Cl)C";
+   private static final String C = "[C@@H](F)[C@@H](Cl)C";
