@@ -890,7 +890,10 @@
     "pdb-023",
     "canonical-012",
     "canonical-013",
-    "regparams-002"
+    "regparams-002",
+    "som-004",
+    "som-005",
+    "som-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

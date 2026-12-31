@@ -5840,3 +5840,36 @@
 
    @Test
    void constructor() {
+--- a/QuickAfterReadTest.java
++++ b/QuickAfterReadTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.*;
+
+ class QuickAfterReadTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final VectorSOM map =
+       new VectorSOM() {
+         private int count;
+--- a/ThinMapTest.java
++++ b/ThinMapTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.*;
+
+ class ThinMapTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final VectorSOM map = new VectorSOM();
+   private static final double STEP = 0.5 / Math.sqrt(3);
+
+--- a/SingletonTrainingTest.java
++++ b/SingletonTrainingTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SingletonTrainingTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Fixed extends VectorSOM {
+     Fixed(int width, int height, int mode) {

@@ -34171,6 +34171,25 @@
     "com.actelion.research.gui.generic.GenericActionEvent#<init>(Ljava/lang/Object;II)V",
     "com.actelion.research.gui.swing.SwingComboBox#getSelectedItem()Ljava/lang/String;"
   ],
+  "QuickAfterReadTest.restored": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocationQuickly(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#initializeReferenceVectors(III)V",
+    "com.actelion.research.calc.SelfOrganizedMap#organize()V",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.VectorSOM#read(Ljava/io/BufferedReader;)V",
+    "com.actelion.research.calc.VectorSOM#setParameterCount(I)V"
+  ],
+  "QuickAfterReadTest.trained": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocationQuickly(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#initializeReferenceVectors(III)V",
+    "com.actelion.research.calc.SelfOrganizedMap#organize()V",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.VectorSOM#setParameterCount(I)V"
+  ],
   "QuickSelectLimitTest.largeIndices": [
     "smile.sort.QuickSelect#q3([I)I",
     "smile.sort.QuickSelect#select([II)I"
@@ -41765,6 +41784,24 @@
     "com.actelion.research.util.datamodel.IdentifiedObject#getId()J",
     "com.actelion.research.util.datamodel.ScorePoint#getScore()D"
   ],
+  "SingletonTrainingTest.ordinary": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#getInfluence()[[D",
+    "com.actelion.research.calc.SelfOrganizedMap#getReferenceVector(II)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#organize()V",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.VectorSOM#<init>(III)V",
+    "com.actelion.research.calc.VectorSOM#setParameterCount(I)V"
+  ],
+  "SingletonTrainingTest.singleton": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#getInfluence()[[D",
+    "com.actelion.research.calc.SelfOrganizedMap#getReferenceVector(II)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#organize()V",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.VectorSOM#<init>(III)V",
+    "com.actelion.research.calc.VectorSOM#setParameterCount(I)V"
+  ],
   "SingularColumnTest.independentColumns": [
     "com.actelion.research.util.NumericalRecipes#svbksb([[D[D[[DII[D[D)V",
     "com.actelion.research.util.NumericalRecipes#svdcmp([[DII[D[[D)V"
@@ -42525,6 +42562,61 @@
   ],
   "SolverTest.tridiagonalSystems": [
     "smile.math.Math#solve([D[D[D[D)[D"
+  ],
+  "SomPersistenceTest.binaryRows": [
+    "com.actelion.research.calc.BinarySOM#<init>()V",
+    "com.actelion.research.calc.BinarySOM#getDissimilarity(Ljava/lang/Object;Ljava/lang/Object;)D",
+    "com.actelion.research.calc.BinarySOM#read(Ljava/io/BufferedReader;)V",
+    "com.actelion.research.calc.BinarySOM#write(Ljava/io/BufferedWriter;)V",
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#getCreationMode()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getDissimilarity(Ljava/lang/Object;Ljava/lang/Object;)D",
+    "com.actelion.research.calc.SelfOrganizedMap#getHeight()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getReferenceVector(II)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#getWidth()I",
+    "com.actelion.research.calc.SelfOrganizedMap#normalizeVector(Ljava/lang/Object;)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#read(Ljava/io/BufferedReader;)V"
+  ],
+  "SomPersistenceTest.populationScales": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SOMController#getInputVector(I)Ljava/lang/Object;",
+    "com.actelion.research.calc.SOMController#getInputVectorCount()I",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.VectorSOM#<init>()V",
+    "com.actelion.research.calc.VectorSOM#normalizeVector(Ljava/lang/Object;)Ljava/lang/Object;",
+    "com.actelion.research.calc.VectorSOM#setParameterCount(I)V"
+  ],
+  "SomPersistenceTest.replaceGrid": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#<init>()V",
+    "com.actelion.research.calc.SelfOrganizedMap#<init>(III)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#getCreationMode()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getHeight()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getReferenceVector(II)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#getWidth()I",
+    "com.actelion.research.calc.SelfOrganizedMap#initializeReferenceVectors(III)V",
+    "com.actelion.research.calc.SelfOrganizedMap#organize()V",
+    "com.actelion.research.calc.SelfOrganizedMap#read(Ljava/io/BufferedReader;)V",
+    "com.actelion.research.calc.SelfOrganizedMap#setController(Lcom/actelion/research/calc/SOMController;)V",
+    "com.actelion.research.calc.SelfOrganizedMap#write(Ljava/io/BufferedWriter;)V"
+  ],
+  "SomPersistenceTest.vectorRows": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SOMController#getInputVector(I)Ljava/lang/Object;",
+    "com.actelion.research.calc.SOMController#getInputVectorCount()I",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#getCreationMode()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getDissimilarity(Ljava/lang/Object;Ljava/lang/Object;)D",
+    "com.actelion.research.calc.SelfOrganizedMap#getHeight()I",
+    "com.actelion.research.calc.SelfOrganizedMap#getReferenceVector(II)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#getWidth()I",
+    "com.actelion.research.calc.SelfOrganizedMap#normalizeVector(Ljava/lang/Object;)Ljava/lang/Object;",
+    "com.actelion.research.calc.SelfOrganizedMap#read(Ljava/io/BufferedReader;)V",
+    "com.actelion.research.calc.VectorSOM#<init>()V",
+    "com.actelion.research.calc.VectorSOM#read(Ljava/io/BufferedReader;)V",
+    "com.actelion.research.calc.VectorSOM#write(Ljava/io/BufferedWriter;)V"
   ],
   "SomTrainingTest.binary": [
     "com.actelion.research.calc.BinarySOM#<init>()V",
@@ -46816,6 +46908,17 @@
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#<init>(ILcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;)V",
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#getSimilarity(Lcom/actelion/research/chem/phesa/pharmacophore/pp/PPGaussian;Lcom/actelion/research/chem/Coordinates;)D",
     "org.openmolecules.chem.conf.gen.ConformerGenerator#addHydrogenAtoms(Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
+  "ThinMapTest.oneAxis": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findBestMatchLocation(Ljava/lang/Object;)Ljava/awt/Point;",
+    "com.actelion.research.calc.SelfOrganizedMap#findExactMatchLocation(Ljava/lang/Object;)[D",
+    "com.actelion.research.calc.VectorSOM#read(Ljava/io/BufferedReader;)V"
+  ],
+  "ThinMapTest.ordinaryAndWrapped": [
+    "com.actelion.research.calc.DataProcessor#setVerbose(Z)V",
+    "com.actelion.research.calc.SelfOrganizedMap#findExactMatchLocation(Ljava/lang/Object;)[D",
+    "com.actelion.research.calc.VectorSOM#read(Ljava/io/BufferedReader;)V"
   ],
   "TorsionBinTest.reflected": [
     "com.actelion.research.chem.conf.TorsionDB#getTorsionBinCounts(Ljava/lang/String;)[B",

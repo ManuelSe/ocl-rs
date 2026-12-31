@@ -1543,6 +1543,14 @@ def domain_specs():
             "transformedBatch",
             "assertEquals(exact[i], out.get(i, 0), 1e-12);",
         ),
+        (
+            "com.actelion.research.calc.VectorSOM",
+            "Math.sqrt(mStandardDeviation[i]/(double)mController.getInputVectorCount())",
+            "Math.sqrt(mStandardDeviation[i]/(double)(mController.getInputVectorCount()-1))",
+            "SomPersistenceTest",
+            "populationScales",
+            "assertArrayEquals(expected, normalized);",
+        ),
     ]
 
 

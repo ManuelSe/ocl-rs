@@ -1074,6 +1074,12 @@
       "mutated": "5d3b1fa1d757453f1758393ada67b3e5a16cf71edebb8902528c3a7bca3465ca",
       "owner": "com.actelion.research.calc.regression.linear.pls.boxcox.PLSBoxCoxY",
       "test": "RegressionParameterTest.transformedBatch"
+    },
+    {
+      "assertion": "assertArrayEquals(expected, normalized);",
+      "mutated": "59d5a372a134f823c88dc6f401cc4e819bdf9f7c0c3ca12acacd7c06e88be9ff",
+      "owner": "com.actelion.research.calc.VectorSOM",
+      "test": "SomPersistenceTest.populationScales"
     }
   ]
 }

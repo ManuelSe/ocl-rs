@@ -8888,5 +8888,35 @@
     "evidence": "docs/parameter-coverage.md",
     "observed": "The classification defaults are rejected during construction, before setNu runs.",
     "expected": "Using the regression defaults and storing the supplied value should match the no-argument constructor followed by setNu."
+  },
+  {
+    "id": "som-004",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "QuickAfterReadTest.restored",
+    "control": "QuickAfterReadTest.trained",
+    "evidence": "docs/som-scoring.md",
+    "observed": "The search reads a training position that is absent from the saved map.",
+    "expected": "Without a previous location, the full search provides a valid starting result."
+  },
+  {
+    "id": "som-005",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ThinMapTest.oneAxis",
+    "control": "ThinMapTest.ordinaryAndWrapped",
+    "evidence": "docs/som-scoring.md",
+    "observed": "A missing neighbour is read on the only row or column.",
+    "expected": "The coordinate on a singleton axis is zero. The ordinary interpolation still applies along the other axis."
+  },
+  {
+    "id": "som-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SingletonTrainingTest.singleton",
+    "control": "SingletonTrainingTest.ordinary",
+    "evidence": "docs/som-scoring.md",
+    "observed": "A zero diagonal makes the centre weight NaN and leaves the reference unchanged.",
+    "expected": "The distance of a node from itself is zero. In the final step its weight should be 1/32."
   }
 ]

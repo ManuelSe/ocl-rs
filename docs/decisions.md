@@ -2535,3 +2535,11 @@ classify conformer geometry. Check the two captures against the
 stored aggregate, including raw digests. Seed labels alone do not
 prove that holdout coordinates were generated independently. Retain
 the original observations and the [read-only replay](population-replay.md).
+
+## December 31 · Map queries and centre weights
+
+Check the position on each axis independently. A one-node axis
+has no neighbour for interpolation and a single node has zero
+distance to itself. Pair the centre weight correction with the
+earlier neighbourhood bounds fix because a finite weight alone
+does not guarantee that all 16 updates are applied.

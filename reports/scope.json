@@ -39,6 +39,12 @@
         "signatures": 9
       },
       {
+        "component": "com.actelion.research.calc.VectorSOM",
+        "dependencies": 6,
+        "dependenciesMissingOverlap": 5,
+        "signatures": 9
+      },
+      {
         "component": "com.actelion.research.chem.Coordinates",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -97,6 +103,12 @@
         "dependencies": 1,
         "dependenciesMissingOverlap": 0,
         "signatures": 1
+      },
+      {
+        "component": "com.actelion.research.calc.BinarySOM",
+        "dependencies": 22,
+        "dependenciesMissingOverlap": 10,
+        "signatures": 6
       },
       {
         "component": "com.actelion.research.calc.CorrelationCalculator",
@@ -2038,7 +2050,7 @@
       }
     ],
     "total": 748,
-    "withCalls": 612,
+    "withCalls": 613,
     "withEntries": 582,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
@@ -2063,10 +2075,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8179,
+      "both": 8185,
       "callable": 9773,
       "entered": 8328,
-      "explicit": 8515,
+      "explicit": 8525,
       "owners": 977
     },
     "restrictedChain": {
@@ -2156,13 +2168,13 @@
       "public": 1792
     },
     "math": {
-      "both": 1763,
-      "branch": 7740,
+      "both": 1769,
+      "branch": 7774,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1846,
-      "explicit": 1842,
-      "line": 15812,
+      "explicit": 1852,
+      "line": 15845,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2233,10 +2245,10 @@
       "public": 1222
     }
   },
-  "inventory": "ec3289a1e9b2df8d06e7a8e740d43e9ba8350437ba29999c1af6c026c7733d0c",
+  "inventory": "c5c69ba313b791beee8a9eb27859fa55dfd56aa50c09bd22761f08f8f46f3901",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "651b0ad8687635c9cec48e60f4b12390e15036c2d7a970bd433d8c67e26d387c",
+  "records": "a5013cf3602073c10a32376e97adcd5f5a8181196fad442ec0d6c5e93903a1b5",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2264,5 +2276,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "1279f0aa63560b51b8c4022794b500964a398d7a520b7442357ac181a3276e85"
+  "tests": "e8deb783285c293db213c0c7300bcb7999c2adbb5f5ddfb8ed2a653033122002"
 }

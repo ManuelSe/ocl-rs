@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 461,
+      "both": 467,
       "entered": 476,
-      "explicit": 463,
+      "explicit": 473,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8183,
+    "both": 8189,
     "entered": 8622,
-    "explicit": 8519,
+    "explicit": 8529,
     "public": 10268
   }
 }

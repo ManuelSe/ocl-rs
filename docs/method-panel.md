@@ -535,3 +535,12 @@ getSvmParameter and setNu. The pinned branch checks the failure of
 the constructor taking a double. That overload is explicitly called
 but has no measured entry. There are 1,749 unmapped declarations,
 including 439 entered methods.
+
+## December 31 · Restored maps and singleton training
+
+The panel matches 41,282 of 42,235 pairs and all 8,189 signatures
+in the overlap. Of 75 added pairs, 74 match. The new miss is the
+call to getReferenceVector in SingletonTrainingTest.ordinary. Its
+shared exercise method reads the final reference only for a one-cell
+map. That branch is covered separately. There are 1,739 unmapped
+declarations, including 433 entered methods.
