@@ -1,0 +1,136 @@
+{
+  "builds": {
+    "combined": "a43c9916c792a85e13b997a84218853173c04d71f722a89e61d4dd758986ef0e",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "independent": {
+    "check": "bdeb6fa7f3e860db2af6730583bddf91f42263ea7ec9887f80c9122cee8b3581",
+    "counts": {
+      "agentOverlap": 1757,
+      "atoms": 1082608,
+      "checkedOverlap": 3448,
+      "compositionOverlap": 8026,
+      "reactantOverlap": 6882,
+      "sides": 34666,
+      "sites": 45712
+    },
+    "manifest": "bf759ea603c4e1e4539d3c0b4329339f6884ff24d19f8db07c1d1916539fb425",
+    "rdkit": "2025.09.3"
+  },
+  "outcomes": {
+    "combined": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 22856,
+        "default/right/match": 22856,
+        "roundtrip/left/match": 22856,
+        "roundtrip/right/match": 22856,
+        "separate/left/match": 22856,
+        "separate/right/match": 22856
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "bf759ea603c4e1e4539d3c0b4329339f6884ff24d19f8db07c1d1916539fb425",
+      "observations": "9d61de66c3e9a3e136b79fa1a1ed5be01c500d67fcc854ff98cce224cb28b6e9",
+      "records": 17333
+    },
+    "master": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 22856,
+        "default/right/match": 22856,
+        "roundtrip/left/match": 22856,
+        "roundtrip/right/match": 22856,
+        "separate/left/match": 22856,
+        "separate/right/match": 22856
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "bf759ea603c4e1e4539d3c0b4329339f6884ff24d19f8db07c1d1916539fb425",
+      "observations": "a84604cdf1b89ccb71893c3d33e58965dd1ce9eaaaae664e8ed555e6ffd060fa",
+      "records": 17333
+    },
+    "pin": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 22856,
+        "default/right/match": 22856,
+        "roundtrip/left/match": 22856,
+        "roundtrip/right/match": 22856,
+        "separate/left/match": 22856,
+        "separate/right/match": 22856
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "bf759ea603c4e1e4539d3c0b4329339f6884ff24d19f8db07c1d1916539fb425",
+      "observations": "a84604cdf1b89ccb71893c3d33e58965dd1ce9eaaaae664e8ed555e6ffd060fa",
+      "records": 17333
+    }
+  },
+  "selection": {
+    "changes": {
+      "opposite1": 172,
+      "opposite2": 767,
+      "opposite3": 11,
+      "same1": 3948,
+      "same2": 15762,
+      "same3": 2196
+    },
+    "counts": {
+      "duplicate": 111125,
+      "local": 28934,
+      "maps": 2075,
+      "noMarker": 1503789,
+      "reserved": 14428,
+      "roles": 10553,
+      "scope": 108560,
+      "selected": 17333,
+      "size": 359,
+      "syntax": 11781
+    },
+    "expectations": "174b53e32496561c5c6b28d9dcd1bd5464eabc26ae6528e5649bf1ca619c7a65",
+    "groups": 8107,
+    "inputs": "124d7fd9f87e56ae6c4ae03e15a0a0b15419fa44e1dd0c6677d94d8faa06c30d",
+    "patterns": {
+      "000010": 898,
+      "000020": 10,
+      "000100": 2021,
+      "000101": 11,
+      "000201": 5,
+      "010000": 886,
+      "010010": 5122,
+      "010020": 35,
+      "010100": 1470,
+      "010101": 20,
+      "010201": 6,
+      "020000": 18,
+      "020010": 26,
+      "020020": 757,
+      "020100": 62,
+      "100000": 2222,
+      "100010": 1516,
+      "100020": 120,
+      "100100": 7240,
+      "100101": 62,
+      "100201": 5,
+      "101000": 31,
+      "101010": 30,
+      "101100": 110,
+      "101101": 85,
+      "201000": 20,
+      "201010": 33,
+      "201020": 1,
+      "201100": 30,
+      "201201": 4
+    },
+    "selector": "637bcff07a03533541824937bd9201889ddd6c7b6569385ef9e46d439e771dcd",
+    "source": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626"
+  },
+  "sources": {
+    "GrantStereo.java": "ec8065ab0945c96bfe11b6b1428d0626f884c237ef039766386ab7a7ed255d28",
+    "ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+    "grant_check.py": "bdeb6fa7f3e860db2af6730583bddf91f42263ea7ec9887f80c9122cee8b3581",
+    "grant_compare.py": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+    "grant_rings.py": "637bcff07a03533541824937bd9201889ddd6c7b6569385ef9e46d439e771dcd",
+    "grant_stereo.py": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "ring_capture.py": "de362ee0404716f60e5d05ee81b49eb0c80867465b76d43649b60ebfdde57b92"
+  }
+}

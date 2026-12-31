@@ -1,0 +1,21 @@
+{
+  "changes": {
+    "even": 193,
+    "flipped": 1985,
+    "records": 12371,
+    "unspecified": 137,
+    "zero": 68209
+  },
+  "checker": "02e35463a7353e0d08f707fc49b41d6135b6ed2b865107143ae6a1cef47959a5",
+  "java": "a698690a833cb34b7a34b0575b7191eca98ce9c0dec51abd352bfa144f34ed3d",
+  "reader": "48da49bebbdc27e34b4c306151fe3fc7783d9c2c655d28548c61f2bb48213c25",
+  "summary": "fb86d3acdf30ecd0bdff82c05750e3281eb2f704a514534332899018dbe2f9c0",
+  "supplement": {
+    "combined-da.txt": "082b65c16c52c952e1b45ff7ff5129605a0aeaa06555f10954f353c90646a73d",
+    "combined-ea.txt": "082b65c16c52c952e1b45ff7ff5129605a0aeaa06555f10954f353c90646a73d",
+    "master-da.txt": "8d1388e7a15d8faf69e64823c1ecf6730a35165ff93b78e26508ba6f405a91c4",
+    "master-ea.txt": "8d1388e7a15d8faf69e64823c1ecf6730a35165ff93b78e26508ba6f405a91c4",
+    "pin-da.txt": "8d1388e7a15d8faf69e64823c1ecf6730a35165ff93b78e26508ba6f405a91c4",
+    "pin-ea.txt": "8d1388e7a15d8faf69e64823c1ecf6730a35165ff93b78e26508ba6f405a91c4"
+  }
+}

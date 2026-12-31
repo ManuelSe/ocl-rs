@@ -254,7 +254,7 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1955,
+        1958,
         2220
       ],
       "LINE": [
@@ -408,7 +408,7 @@
     },
     "com.actelion.research.chem.ExtendedMolecule": {
       "BRANCH": [
-        1657,
+        1660,
         2043
       ],
       "LINE": [

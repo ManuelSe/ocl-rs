@@ -1471,6 +1471,14 @@ def domain_specs():
             "shiftedAngle",
             "assertEquals(p[i], q[i], 0);",
         ),
+        (
+            "reaction/ReactionEncoder",
+            "if ((mode & INCLUDE_MAPPING) != 0",
+            "if ((mode & INCLUDE_MAPPING) != 0 && mode != INCLUDE_MAPPING",
+            "BridgeheadTest",
+            "bothEnds",
+            'assertTrue(a < 8, "missing map " + map[i]);',
+        ),
     ]
 
 

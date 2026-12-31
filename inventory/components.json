@@ -127,6 +127,7 @@
       "BoxCoxLawTest",
       "BranchedCentersTest",
       "BridgeTest",
+      "BridgeheadTest",
       "BrightnessTest",
       "ByteVectorTest",
       "CanonicalAuditTest",

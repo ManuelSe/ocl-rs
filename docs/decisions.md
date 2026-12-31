@@ -2299,3 +2299,11 @@ of split classes can hide collisions between previously separate
 identities. Inspect mapped parity and absolute group membership
 after decoding, even when the encoded bytes are stable. Keep this
 regression in the existing stereo draft and block its previous SHA.
+
+## December 31 · Ring labels and reaction identity
+
+Assign a ring neighbour its lexical digit position at both ends.
+Use a separate cohort when either end of a mapped comparison needs
+that rule. For the joint reaction study merge only identical source
+rows with equal map and composition metadata and disjoint sites.
+Keep temporary neighbour labels outside the source molecules.

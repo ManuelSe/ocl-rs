@@ -1,0 +1,90 @@
+{
+  "builds": {
+    "combined": "a43c9916c792a85e13b997a84218853173c04d71f722a89e61d4dd758986ef0e",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "checker": "a22dd27d02c1af134b7b99fd42f522c8c8374530f5bd01b51812ca46a7d000bb",
+  "probe": "c5ba860dcc1404f219d594c490130a469ba1190bb21016cf43998d3d12e74c0f",
+  "reader": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+  "results": {
+    "combined": {
+      "counts": {
+        "canonical/products/match": 49270,
+        "canonical/reactants/match": 49270,
+        "canonicalSource/products/match": 49270,
+        "canonicalSource/reactants/match": 49270,
+        "invented/products/match": 49270,
+        "invented/reactants/match": 49270,
+        "maps/products/match": 49270,
+        "maps/reactants/match": 49270,
+        "mapsSource/products/match": 49270,
+        "mapsSource/reactants/match": 49270,
+        "parse/products/match": 49270,
+        "parse/reactants/match": 49270,
+        "retained/products/match": 49270,
+        "retained/reactants/match": 49270,
+        "retainedSource/products/match": 49270,
+        "retainedSource/reactants/match": 49270
+      },
+      "errors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observations": "2c6f85d88a380da143a89faef8465c6e9ecb620ef575ebc040ea9a4d800b43eb"
+    },
+    "master": {
+      "counts": {
+        "canonical/products/match": 49270,
+        "canonical/reactants/match": 49270,
+        "canonicalSource/products/match": 49270,
+        "canonicalSource/reactants/match": 49270,
+        "invented/products/match": 49270,
+        "invented/reactants/match": 49270,
+        "maps/products/match": 49270,
+        "maps/reactants/match": 49270,
+        "mapsSource/products/match": 49270,
+        "mapsSource/reactants/match": 49270,
+        "parse/products/match": 49270,
+        "parse/reactants/match": 49270,
+        "retained/products/match": 49270,
+        "retained/reactants/match": 49270,
+        "retainedSource/products/match": 49270,
+        "retainedSource/reactants/match": 49270
+      },
+      "errors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observations": "2c6f85d88a380da143a89faef8465c6e9ecb620ef575ebc040ea9a4d800b43eb"
+    },
+    "pin": {
+      "counts": {
+        "canonical/products/match": 49270,
+        "canonical/reactants/match": 49270,
+        "canonicalSource/products/match": 49270,
+        "canonicalSource/reactants/match": 49270,
+        "invented/products/match": 49270,
+        "invented/reactants/match": 49270,
+        "maps/products/match": 49270,
+        "maps/reactants/match": 49270,
+        "mapsSource/products/match": 49270,
+        "mapsSource/reactants/match": 49270,
+        "parse/products/match": 49270,
+        "parse/reactants/match": 49270,
+        "retained/products/match": 49270,
+        "retained/reactants/match": 49270,
+        "retainedSource/products/match": 49270,
+        "retainedSource/reactants/match": 49270
+      },
+      "errors": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observations": "2c6f85d88a380da143a89faef8465c6e9ecb620ef575ebc040ea9a4d800b43eb"
+    }
+  },
+  "selection": {
+    "expectations": "d57454e462f019552f862d1959802798a5160bf3cb116b4ff00cf642ac97c42d",
+    "inputs": "b2ed34b0c5253c1b1b88244c7c3e3f383ec94d64b34404bcccc30e0737257f66",
+    "records": 32542,
+    "selector": "9d66e1496eb5a3746cc38f074a382ae3c1b61b5778ce86d91c567b109f77096b",
+    "shared": 5640,
+    "sites": 49270,
+    "sources": {
+      "rings": "bf759ea603c4e1e4539d3c0b4329339f6884ff24d19f8db07c1d1916539fb425",
+      "stereo": "d2974302ebc342ba8702236246d8fb5bf36f8026d674e2d41dc817cec8f17b56"
+    }
+  }
+}

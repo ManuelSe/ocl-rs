@@ -568,3 +568,9 @@ In the MMFF94 override of zeroGradient, clear y twice and leave x
 untouched. ClampedWaterTest.shiftedAngle detects a frozen oxygen
 moving 0.048 Å in exercise. The superclass change alone has no
 effect when the override is dispatched.
+
+## Mapping-only reaction codes
+
+Omit maps only when the mode is exactly INCLUDE_MAPPING in
+ReactionEncoder. BridgeheadTest.bothEnds passes the full-code
+checks and detects the missing atom map at verify line 44.

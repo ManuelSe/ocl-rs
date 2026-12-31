@@ -15,6 +15,30 @@ line and branch coverage were in the worker completion loop at
 ExhaustiveFragmentsStatistics lines 174–176. The hosted run waited
 for another poll. The local run found all workers finished.
 
+## December 31 hosted replay of afab5c8
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/52979042611)
+passed. All 3,309 tests replayed from the downloaded evidence. Method
+reach and the mutation report agreed. The worker completion loop in
+ExhaustiveFragmentsStatistics lines 174–176 accounts for all changed
+line and branch counters. This time the extra poll occurred locally.
+
+The first uninstrumented run with BridgeheadTest timed out in the
+Maven fork during concurrent docking and conformer captures. Repeating
+on separate CPU cores passed verification and coverage with the same
+120 second timeout, 3,310 tests and 177 mutation checks. Use separate
+cores for long captures when running the ordinary verification suite.
+
+## December 31 mapped reaction transport
+
+The [ring study](grant-rings.md) adds 22,856 sites. Of the 17,333
+grant rows, 5,640 overlap the earlier methine selection. The
+[native transport study](grant-transit.md) uses each reaction once.
+Two additional index-order ambiguities were resolved by comparing
+the local element environments. [Synthetic cages](bridgehead.md)
+cover opening two paths at the initial atom. These samples are
+development observations with no release review.
+
 ## December 31 repeated-arm identity
 
 The regression in b91ead6a5d is addressed in the new local
@@ -1260,10 +1284,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,309 passed, zero skipped |
+| JUnit on the unchanged pin | 3,310 passed, zero skipped |
 | Proposed corrections on the pin | 1,140 expected differences across 871 findings, 810 distinct paired controls passed |
-| Combined local proposals | 3,308 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 176 detected at their required assertions |
+| Combined local proposals | 3,309 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 177 detected at their required assertions |
 | Public methods and constructors | 8,590 of 10,268 entered, 8,112 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 325 with complete callable overlap, zero signed off |
 
@@ -1986,7 +2010,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3309 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3310 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2093,7 +2117,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8447 explicit public targets, 8,590 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1026 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1038 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

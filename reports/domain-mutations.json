@@ -1020,6 +1020,12 @@
       "mutated": "0b374f7f17e070d133fc280a8b93ae50d45cc987a533fc728309a12c79a57fc1",
       "owner": "forcefield/mmff/ForceFieldMMFF94",
       "test": "ClampedWaterTest.shiftedAngle"
+    },
+    {
+      "assertion": "assertTrue(a < 8, \"missing map \" + map[i]);",
+      "mutated": "0bcf47160178b13dbda90e57ff477d49a8269a84b5d9e4e8bd1e68f4ac3d5181",
+      "owner": "reaction/ReactionEncoder",
+      "test": "BridgeheadTest.bothEnds"
     }
   ]
 }

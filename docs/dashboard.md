@@ -6,6 +6,9 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Ring-labelled reaction sites](grant-rings.md) | 22,856 sites in 17,333 reactions | 5,640 rows also in the earlier selection |
+| [Native stereo](grant-transit.md) | 49,270 sites per side on 32,542 distinct reactions | Local configuration checks only |
+| [Two ring digits](bridgehead.md) | 96 reactions and 768 participant checks | One asymmetric cage |
 | [Four-arm symmetry](repeated-arms.md) | 8,704 drawings, 436 identities | Revised pooled draft restores configurations lost on decoding |
 | [Fixed atoms](ccd-relax.md) | 216 water cases and 10,782 CCD runs per build | Check the status and the returned geometry separately |
 | [Inverse histograms](torsion-bins.md) | 7,382 direct and 323 generated arrays | Every generated array displaced on pin |
@@ -535,7 +538,7 @@ time with proposed expectations. The pin produced 1140 differences across
 871 focused regressions and 269 related methods. All 810 distinct paired
 controls passed.
 
-The 3309 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3310 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -615,7 +618,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2200 / 2388 | 1955 / 2220 |
+| Canonizer | 2200 / 2388 | 1958 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 306 / 338 | 260 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
@@ -626,7 +629,7 @@ is made from internal execution.
 | DrawingObjectFactory | 15 / 15 | 10 / 10 |
 | DrawingObjectList | 25 / 27 | 14 / 14 |
 | ExtendedDepictor | 258 / 284 | 157 / 190 |
-| ExtendedMolecule | 1724 / 1911 | 1657 / 2043 |
+| ExtendedMolecule | 1724 / 1911 | 1660 / 2043 |
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |

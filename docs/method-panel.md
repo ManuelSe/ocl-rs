@@ -380,3 +380,11 @@ additional mappings were exercised and the same 941 misses remain.
 All 8,112 covered signatures and 3,298 of 3,309 tests had a match.
 The unmapped audits agreed on 1,195 unentered signatures, 478 entered
 indirectly and 148 without a counter.
+
+## December 31 · Two ring digits and reaction transport
+
+All 21 additional mappings in BridgeheadTest matched in the method
+panel. Of 41,599 pairs, 40,658 matched and the same 941 were
+unmatched. Every one of 8,112 signatures and 3,299 of 3,310 tests had
+a match. Both audits of the remaining signatures counted 1,195
+unentered, 478 entered indirectly and 148 without a counter.
