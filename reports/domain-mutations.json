@@ -1068,6 +1068,12 @@
       "mutated": "0688a8421076852f6548c4d9dcac55173dfc014ff72675ab502fff9fa578297b",
       "owner": "ExtendedMolecule",
       "test": "NitrogenCageTest.pathLimits"
+    },
+    {
+      "assertion": "assertEquals(exact[i], out.get(i, 0), 1e-12);",
+      "mutated": "5d3b1fa1d757453f1758393ada67b3e5a16cf71edebb8902528c3a7bca3465ca",
+      "owner": "com.actelion.research.calc.regression.linear.pls.boxcox.PLSBoxCoxY",
+      "test": "RegressionParameterTest.transformedBatch"
     }
   ]
 }

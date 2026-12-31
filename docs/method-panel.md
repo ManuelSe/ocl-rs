@@ -524,3 +524,14 @@ All 40 added test and method pairs match. The panel now matches
 The 946 missing pairs and 1,777 unmapped declarations remain unchanged.
 The new tests compare labels and configuration sets through existing
 stereo APIs.
+
+## December 31 · Regression parameter construction
+
+The panel matches 41,208 of 42,160 pairs. All 8,183 signatures in
+the overlap have a hit. Of 128 added pairs, 122 match. All six new
+misses are in SvmNuConstructorTest.constructor. Its corrected branch
+uses the no-argument constructor, equals, getProperties, getNu,
+getSvmParameter and setNu. The pinned branch checks the failure of
+the constructor taking a double. That overload is explicitly called
+but has no measured entry. There are 1,749 unmapped declarations,
+including 439 entered methods.

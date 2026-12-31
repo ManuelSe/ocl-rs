@@ -141,6 +141,12 @@
         "signatures": 2
       },
       {
+        "component": "com.actelion.research.calc.regression.ParameterRegressionMethod",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 13
+      },
+      {
         "component": "com.actelion.research.util.datamodel.XYIndex",
         "dependencies": 1,
         "dependenciesMissingOverlap": 1,
@@ -219,10 +225,22 @@
         "signatures": 8
       },
       {
+        "component": "com.actelion.research.calc.regression.gaussianprocess.GaussianProcessRegression",
+        "dependencies": 77,
+        "dependenciesMissingOverlap": 53,
+        "signatures": 7
+      },
+      {
         "component": "com.actelion.research.calc.regression.linear.pls.PLSRegressionModelCalculator",
         "dependencies": 49,
-        "dependenciesMissingOverlap": 37,
+        "dependenciesMissingOverlap": 36,
         "signatures": 15
+      },
+      {
+        "component": "com.actelion.research.calc.regression.linear.pls.boxcox.ParameterPLSBoxCox",
+        "dependencies": 31,
+        "dependenciesMissingOverlap": 21,
+        "signatures": 10
       },
       {
         "component": "com.actelion.research.util.datamodel.ModelXYClassLabel",
@@ -237,10 +255,28 @@
         "signatures": 3
       },
       {
+        "component": "com.actelion.research.calc.regression.linear.pls.boxcox.PLSBoxCoxY",
+        "dependencies": 54,
+        "dependenciesMissingOverlap": 37,
+        "signatures": 8
+      },
+      {
         "component": "com.actelion.research.calc.regression.median.ParameterMedian",
         "dependencies": 2,
-        "dependenciesMissingOverlap": 2,
+        "dependenciesMissingOverlap": 1,
         "signatures": 4
+      },
+      {
+        "component": "com.actelion.research.calc.regression.median.MedianRegression",
+        "dependencies": 42,
+        "dependenciesMissingOverlap": 29,
+        "signatures": 4
+      },
+      {
+        "component": "com.actelion.research.calc.regression.neuralnetwork.NeuralNetworkRegression",
+        "dependencies": 60,
+        "dependenciesMissingOverlap": 43,
+        "signatures": 6
       },
       {
         "component": "smile.data.NumericAttribute",
@@ -297,6 +333,12 @@
         "signatures": 3
       },
       {
+        "component": "com.actelion.research.calc.regression.randomforest.RandomForestRegression",
+        "dependencies": 81,
+        "dependenciesMissingOverlap": 54,
+        "signatures": 6
+      },
+      {
         "component": "org.machinelearning.svm.libsvm.svm_parameter",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -317,13 +359,13 @@
       {
         "component": "com.actelion.research.calc.regression.svm.SVMRegression",
         "dependencies": 62,
-        "dependenciesMissingOverlap": 47,
+        "dependenciesMissingOverlap": 46,
         "signatures": 8
       },
       {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 94,
+        "dependenciesMissingOverlap": 87,
         "signatures": 16
       },
       {
@@ -335,7 +377,7 @@
       {
         "component": "com.actelion.research.calc.regression.linear.pls.SimPLSLMOValidation",
         "dependencies": 53,
-        "dependenciesMissingOverlap": 39,
+        "dependenciesMissingOverlap": 38,
         "signatures": 6
       },
       {
@@ -1996,7 +2038,7 @@
       }
     ],
     "total": 748,
-    "withCalls": 611,
+    "withCalls": 612,
     "withEntries": 582,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
@@ -2021,10 +2063,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8152,
+      "both": 8179,
       "callable": 9773,
-      "entered": 8327,
-      "explicit": 8487,
+      "entered": 8328,
+      "explicit": 8515,
       "owners": 977
     },
     "restrictedChain": {
@@ -2114,13 +2156,13 @@
       "public": 1792
     },
     "math": {
-      "both": 1736,
-      "branch": 7726,
+      "both": 1763,
+      "branch": 7740,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1845,
-      "explicit": 1814,
-      "line": 15793,
+      "entered": 1846,
+      "explicit": 1842,
+      "line": 15812,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2191,10 +2233,10 @@
       "public": 1222
     }
   },
-  "inventory": "223d1e1eb66a43d2da42a9145db3e28902128f7955e2fc0f40b5ce2a7c4f66c0",
+  "inventory": "ec3289a1e9b2df8d06e7a8e740d43e9ba8350437ba29999c1af6c026c7733d0c",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "3885091f64d49e37a75712a6135d07a2d9a9280c557ef0a693f5ead6e1b9ebe8",
+  "records": "651b0ad8687635c9cec48e60f4b12390e15036c2d7a970bd433d8c67e26d387c",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2222,5 +2264,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "06dafa6963ec34bc857cb48dd7ef39dbc781dae9f68c2ca56527717624a71db2"
+  "tests": "1279f0aa63560b51b8c4022794b500964a398d7a520b7442357ac181a3276e85"
 }

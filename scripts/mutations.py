@@ -1535,6 +1535,14 @@ def domain_specs():
             "pathLimits",
             "assertEquals(allowed, m.isPyramidalBridgeHead(n));",
         ),
+        (
+            "com.actelion.research.calc.regression.linear.pls.boxcox.PLSBoxCoxY",
+            "return YHatTestRe;",
+            "return YHatTest;",
+            "RegressionParameterTest",
+            "transformedBatch",
+            "assertEquals(exact[i], out.get(i, 0), 1e-12);",
+        ),
     ]
 
 

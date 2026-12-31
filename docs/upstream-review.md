@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [886 characterizations](../validation/deviations/open.json) remain
+All [887 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -994,6 +994,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| regparams-002 | Constructor rejects its own classification defaults. | [Evidence](parameter-coverage.md) · S1-B in regparams-group-001 |
 | canonical-013 | Inverting a relative group changes the IDCode while central parity is pending. | [Evidence](pending-groups.md) · S2-A pooled with canonical-012 |
 | canonical-012 | Two spanning groups lose their relative configuration. | [Evidence](outside-groups.md) · S3-A held for PR 357 |
 | pdb-022 | Explicit H triggers metal-bound CO recognition. | [Evidence](metal-carbonyl.md) · pdb-group-022 S2-A |

@@ -8878,5 +8878,15 @@
     "evidence": "docs/pending-groups.md",
     "observed": "Two IDs are returned for the same pair of configurations. Words 1 and 5 also change on reading them back on the pin.",
     "expected": "Reversing every marker in the AND or OR group must preserve identity. The four distinct control pairs must remain separate."
+  },
+  {
+    "id": "regparams-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SvmNuConstructorTest.constructor",
+    "control": "SvmNuConstructorTest.controls",
+    "evidence": "docs/parameter-coverage.md",
+    "observed": "The classification defaults are rejected during construction, before setNu runs.",
+    "expected": "Using the regression defaults and storing the supplied value should match the no-argument constructor followed by setNu."
   }
 ]

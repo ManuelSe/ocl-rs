@@ -5829,3 +5829,14 @@
 
    static StereoMolecule make(int bits, int type, int helpers) {
      StringBuilder s = new StringBuilder("Cl");
+--- a/SvmNuConstructorTest.java
++++ b/SvmNuConstructorTest.java
+@@ -7,7 +7,7 @@
+ import org.machinelearning.svm.libsvm.svm_parameter;
+
+ class SvmNuConstructorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void constructor() {

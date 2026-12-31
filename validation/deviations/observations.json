@@ -1068,6 +1068,7 @@
   "SvgSemanticsTest.shifted": "org.opentest4j.AssertionFailedError shifted:240",
   "SvgSemanticsTest.unicode": "org.opentest4j.AssertionFailedError unicode:180",
   "SvgSemanticsTest.widths": "org.opentest4j.AssertionFailedError widths:229",
+  "SvmNuConstructorTest.constructor": "java.lang.RuntimeException constructor:19",
   "SynthonAssemblyTest.alignAndJoin": "org.opentest4j.AssertionFailedError point:34",
   "SynthonAssemblyTest.closeStereoRing": "org.opentest4j.AssertionFailedError closeStereoRing:280",
   "SynthonAssemblyTest.twoWedges": "org.opentest4j.AssertionFailedError twoWedges:255",

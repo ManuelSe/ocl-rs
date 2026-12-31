@@ -50,15 +50,15 @@
       "public": 58
     },
     "com.actelion.research.calc.regression": {
-      "both": 38,
-      "entered": 47,
-      "explicit": 42,
+      "both": 46,
+      "entered": 48,
+      "explicit": 50,
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
-      "both": 11,
+      "both": 13,
       "entered": 13,
-      "explicit": 11,
+      "explicit": 13,
       "public": 14
     },
     "com.actelion.research.calc.regression.knn": {
@@ -68,15 +68,15 @@
       "public": 14
     },
     "com.actelion.research.calc.regression.linear.pls": {
-      "both": 50,
+      "both": 52,
       "entered": 52,
-      "explicit": 56,
+      "explicit": 58,
       "public": 60
     },
     "com.actelion.research.calc.regression.linear.pls.boxcox": {
-      "both": 15,
+      "both": 18,
       "entered": 18,
-      "explicit": 15,
+      "explicit": 18,
       "public": 18
     },
     "com.actelion.research.calc.regression.linear.simple": {
@@ -86,27 +86,27 @@
       "public": 19
     },
     "com.actelion.research.calc.regression.median": {
-      "both": 7,
+      "both": 8,
       "entered": 8,
-      "explicit": 7,
+      "explicit": 8,
       "public": 8
     },
     "com.actelion.research.calc.regression.neuralnetwork": {
-      "both": 12,
-      "entered": 17,
-      "explicit": 12,
-      "public": 19
-    },
-    "com.actelion.research.calc.regression.randomforest": {
       "both": 17,
-      "entered": 18,
+      "entered": 17,
       "explicit": 17,
       "public": 19
     },
+    "com.actelion.research.calc.regression.randomforest": {
+      "both": 18,
+      "entered": 18,
+      "explicit": 18,
+      "public": 19
+    },
     "com.actelion.research.calc.regression.svm": {
-      "both": 46,
+      "both": 51,
       "entered": 52,
-      "explicit": 46,
+      "explicit": 52,
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8156,
-    "entered": 8621,
-    "explicit": 8491,
+    "both": 8183,
+    "entered": 8622,
+    "explicit": 8519,
     "public": 10268
   }
 }

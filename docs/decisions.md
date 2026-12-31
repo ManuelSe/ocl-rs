@@ -2519,3 +2519,19 @@ Keep [incremental counts](validation-progress.md) separate from
 scientific acceptance. Compare two committed snapshots on compatible
 inputs. Report net changes and current gaps by domain. Do not use an
 average of unrelated coverage percentages as a release estimate.
+
+## December 31 · SVM constructor and stored settings
+
+Check metadata separately from training effects. Retain the regression
+type restriction and validate the stored value against the explicit
+setter. Preserve the automatic tuning and solver defaults. A public
+constructor that always throws is reproducible. The intended role of
+the argument remains unclear, limiting confidence in the proposed fix.
+
+## December 31 · Paired population evidence
+
+Require the specified ordered seed sequences and independently
+classify conformer geometry. Check the two captures against the
+stored aggregate, including raw digests. Seed labels alone do not
+prove that holdout coordinates were generated independently. Retain
+the original observations and the [read-only replay](population-replay.md).

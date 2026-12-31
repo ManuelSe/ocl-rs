@@ -469,6 +469,7 @@ def main():
         import populations
 
         populations.capture()
+        run(sys.executable, "scripts/test_population_replay.py", "--captures", str(local))
     if cmd == "ensemble-java":
         import ensembles
 
@@ -534,6 +535,7 @@ def main():
             review.check()
             run(sys.executable, "scripts/test_status.py")
             run(sys.executable, "scripts/test_validation_progress.py")
+            run(sys.executable, "scripts/test_population_replay.py")
             run(sys.executable, "scripts/test_two_rotors.py")
             run(sys.executable, "scripts/test_handed_conformers.py")
             run(sys.executable, "scripts/test_labelled_trees.py")
