@@ -1,0 +1,91 @@
+{
+  "builds": {
+    "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "inputs": {
+    "GrantAlkenes.java": "e5a3f1962adb03ca72b888a6787e2f15905a604fbb3e2d94db33fc3db66ca5df",
+    "alkene_capture.py": "462a33225b85e7c656e8c55586a32638dfadf37b59e2ea6ef21633e5c97e953c",
+    "alkene_compare.py": "fc6d65c7eb73614e0d96754022193d03377e950a45f0479839ffb41fbc631649",
+    "ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+    "grant_alkenes.py": "4213b0f76c69928e6afc59634dc5f78d1a16157a497614b250327d008a0c8852",
+    "grant_geometry.py": "c602e37792983a56288613ddeaca7673a3396788d378e88f60c97cedf4a0f4e7",
+    "grant_stereo.py": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4"
+  },
+  "outcomes": {
+    "combined": {
+      "audit": "fc6d65c7eb73614e0d96754022193d03377e950a45f0479839ffb41fbc631649",
+      "counts": {
+        "E": 21036,
+        "Z": 6332
+      },
+      "mismatch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": "c157ba2f430c78f9a84afc692b1c700278ba21e182ef760036c8cf688faadc49"
+    },
+    "master": {
+      "audit": "fc6d65c7eb73614e0d96754022193d03377e950a45f0479839ffb41fbc631649",
+      "counts": {
+        "E": 21036,
+        "Z": 6332
+      },
+      "mismatch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": "c157ba2f430c78f9a84afc692b1c700278ba21e182ef760036c8cf688faadc49"
+    },
+    "pin": {
+      "audit": "fc6d65c7eb73614e0d96754022193d03377e950a45f0479839ffb41fbc631649",
+      "counts": {
+        "E": 21036,
+        "Z": 6332
+      },
+      "mismatch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "trace": "c157ba2f430c78f9a84afc692b1c700278ba21e182ef760036c8cf688faadc49"
+    }
+  },
+  "rdkit": {
+    "checker": "c602e37792983a56288613ddeaca7673a3396788d378e88f60c97cedf4a0f4e7",
+    "counts": {
+      "STEREOCIS": 1583,
+      "STEREOTRANS": 5259
+    },
+    "manifest": "44f18ecf193670861b3b36ce3222d12f5911d30ee9b3c2908ce9439d0167cb46",
+    "rdkit": "2025.09.3"
+  },
+  "selection": {
+    "counts": {
+      "adjacency": 47,
+      "duplicate": 16229,
+      "maps": 110,
+      "noBond": 1767784,
+      "repeated": 79,
+      "reserved": 863,
+      "roles": 5093,
+      "scope": 15177,
+      "selected": 3069,
+      "size": 17,
+      "syntax": 469
+    },
+    "expectations": "f546440fee1b169bd1058201c30c1ddd2a50ebb60133a8a1c6a356c68f81a4ba",
+    "groups": 1859,
+    "inputs": "74af2e7c33c058a00c191eabc57533ef93d3c3e3c29561c59124be843d2cb3b6",
+    "scanner": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "selector": "4213b0f76c69928e6afc59634dc5f78d1a16157a497614b250327d008a0c8852",
+    "sizes": {
+      "1": 2868,
+      "2": 139,
+      "3": 17,
+      "4": 19,
+      "5": 12,
+      "6": 11,
+      "7": 2,
+      "8": 1
+    },
+    "source": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626",
+    "types": {
+      "EE": 2607,
+      "EZ": 16,
+      "ZE": 29,
+      "ZZ": 769
+    }
+  }
+}

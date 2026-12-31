@@ -6,6 +6,33 @@ the domain matrix. Review the [865 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 mapped patent records and docking ties
+
+In the [patent methine panel](grant-stereo.md) 26,414 local assignments
+were compared across reaction sides in 20,849 records. All 158,484
+role and stage comparisons per build and mode passed. The 16,407
+combined-tree differences in raw traces were confined to post-export
+index order and compensating parity changes. Product grouping leaves
+9,563 records with a reactant or agent composition in the reserved
+fifth. Do not promote this panel to participant-disjoint validation.
+The complementary [ring test](ring-methine.md) exercises the virtual H
+and position of a ring-opening neighbour. The [alkene study](grant-alkenes.md)
+covers 3,421 pairs including conjugated systems. It checks 27,368
+observations per run. Both studies repeated byte for byte within builds.
+
+For the [docking tie study](dock-ties.md) all nine starts on the pin
+have equal alignment RMSD. All 84 triples are admissible. The combined
+tree permits only two. Recover the selected set before comparing scores.
+A maintained encounter order controls the variation. The public search
+does not promise a particular tie order. No new deviation was registered
+for these studies.
+
+The [hosted run for d09c388](https://github.com/ManuelSe/ocl-rs/actions/runs/52948309346)
+passed both jobs. The downloaded artifacts replayed 3,286 tests.
+Reach and mutation reports matched. Scope differed at the fragment
+worker wait loop in ExhaustiveFragmentsStatistics, lines 174–176.
+Keep both captures. No entered public method changed.
+
 ## December 31 matrix dispatch
 
 The [Gram panel](gram-operator.md) compares 560 multiplies with
@@ -1059,10 +1086,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,286 passed, zero skipped |
+| JUnit on the unchanged pin | 3,287 passed, zero skipped |
 | Proposed corrections on the pin | 1,134 expected differences across 865 findings, 804 distinct paired controls passed |
-| Combined local proposals | 3,285 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 170 detected at their required assertions |
+| Combined local proposals | 3,286 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 171 detected at their required assertions |
 | Public methods and constructors | 8,582 of 10,268 entered, 8,106 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 323 with complete callable overlap, zero signed off |
 
@@ -1785,7 +1812,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3286 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3287 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1892,7 +1919,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8441 explicit public targets, 8,582 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 926 inputs and the resource digest. Verify rejects 17 damaged
+  binds 944 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

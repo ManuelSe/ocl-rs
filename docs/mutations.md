@@ -526,3 +526,10 @@ loads the package-private class by name, checks the code source of
 both copies and accepts only the expected matrix factory message
 followed by the assertion receipt. The first full attempt rejected
 the extra factory message even though the assertion fired.
+
+## Ring opening order
+
+When completing a ring, substitute the position of its closing digit
+for the stored location of the opening digit. RingMethineTest must fail
+at the CIP label in check. The first F–C–O traversal changes from R to
+S. The direct structural checks still succeed.

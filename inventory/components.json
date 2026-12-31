@@ -514,6 +514,7 @@
       "RigidOverlapTest",
       "RingFeatureTest",
       "RingModeTest",
+      "RingMethineTest",
       "RingOrderTest",
       "RingPanelTest",
       "RingShortcutTest",

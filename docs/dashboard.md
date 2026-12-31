@@ -4,6 +4,10 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Patent methines](grant-stereo.md) | 52,828 local site labels and 1,349,168 mapped elements | Only product compositions define the split |
+| [Patent alkenes](grant-alkenes.md) | 3,421 pairs across 3,069 reactions | Explicit directional bonds without rings |
+| [Ring digit position](ring-methine.md) | 144 reactions, 576 participant checks | One O,N ring |
+| [MCS starts](dock-ties.md) | 870 searches across three builds | No tie-order guarantee |
 | [Gram operators](gram-operator.md) | 98 operators and 560 exact vector products | Small matrices, both dispatch paths |
 | [PubChem graphs](pubchem.md) | 359,715 records, 15,709,041 atoms, 16,141,225 bonds | 25 conflicting bond annotations in eight records |
 | [PubChem configurations](pubchem-stereo.md) | 123,271 sites across 36,673 records | One angular tie, 125 unassigned by RDKit, 76 parity conflicts |
@@ -512,7 +516,7 @@ time with proposed expectations. The pin produced 1134 differences across
 865 focused regressions and 269 related methods. All 804 distinct paired
 controls passed.
 
-The 3286 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3287 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

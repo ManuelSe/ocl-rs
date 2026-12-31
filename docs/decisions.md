@@ -2176,3 +2176,21 @@ the witness class loader and compare its real origin path before
 invoking its test. This permits package-private owners without making
 any production class public. Keep the factory's exact pure Java
 diagnostic in the expected mutation transcript for ATA alone.
+
+## December 31 · Patent stereo and exact docking ties
+
+Count each written correspondence as a file-level expectation. Assign
+local signs from the lexical order before running Java. Retain changes
+of handedness on export only after correcting for the observed index
+permutation. Check double-bond relations with and without simultaneous
+slash reversal. Bind the two panels separately. Preserve overlaps and
+avoid claiming either chemistry validation of patent text or separation
+of reactant families. The automated grantreview check independently
+reproduced the sampled signs and identified the participant overlap.
+It also prompted the exception-recording correction and explicit count
+checks. It cannot sign the release.
+
+Keep tie experiments outside the deterministic Java contract. Test
+every subset for the nine-start fixture. Use exact floating-point
+equality for admission at the cutoff. Separate the order-preserving
+diagnostic from the unchanged implementation.

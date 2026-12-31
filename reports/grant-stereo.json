@@ -1,0 +1,103 @@
+{
+  "builds": {
+    "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "independent": {
+    "check": "bdeb6fa7f3e860db2af6730583bddf91f42263ea7ec9887f80c9122cee8b3581",
+    "counts": {
+      "agentOverlap": 1981,
+      "atoms": 1349168,
+      "checkedOverlap": 4356,
+      "compositionOverlap": 9563,
+      "reactantOverlap": 8326,
+      "sides": 41698,
+      "sites": 52828
+    },
+    "manifest": "d2974302ebc342ba8702236246d8fb5bf36f8026d674e2d41dc817cec8f17b56",
+    "rdkit": "2025.09.3"
+  },
+  "outcomes": {
+    "combined": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 26414,
+        "default/right/match": 26414,
+        "roundtrip/left/match": 26414,
+        "roundtrip/right/match": 26414,
+        "separate/left/match": 26414,
+        "separate/right/match": 26414
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "d2974302ebc342ba8702236246d8fb5bf36f8026d674e2d41dc817cec8f17b56",
+      "observations": "b14e07f3fae3b57d2ab7fe2f6ea962602394ce07f07144ddcdc0d5751dfe2329",
+      "records": 20849
+    },
+    "master": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 26414,
+        "default/right/match": 26414,
+        "roundtrip/left/match": 26414,
+        "roundtrip/right/match": 26414,
+        "separate/left/match": 26414,
+        "separate/right/match": 26414
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "d2974302ebc342ba8702236246d8fb5bf36f8026d674e2d41dc817cec8f17b56",
+      "observations": "a471051be1f78d4d1745754796c44bce0760608ce7ff2ec4c4bfbae3104e0de9",
+      "records": 20849
+    },
+    "pin": {
+      "comparator": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+      "counts": {
+        "default/left/match": 26414,
+        "default/right/match": 26414,
+        "roundtrip/left/match": 26414,
+        "roundtrip/right/match": 26414,
+        "separate/left/match": 26414,
+        "separate/right/match": 26414
+      },
+      "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "manifest": "d2974302ebc342ba8702236246d8fb5bf36f8026d674e2d41dc817cec8f17b56",
+      "observations": "a471051be1f78d4d1745754796c44bce0760608ce7ff2ec4c4bfbae3104e0de9",
+      "records": 20849
+    }
+  },
+  "selection": {
+    "changes": {
+      "opposite1": 82,
+      "opposite2": 767,
+      "opposite3": 1,
+      "same1": 2726,
+      "same2": 22512,
+      "same3": 326
+    },
+    "counts": {
+      "duplicate": 111125,
+      "local": 25418,
+      "maps": 2075,
+      "noMarker": 1503789,
+      "reserved": 14428,
+      "roles": 10553,
+      "scope": 108560,
+      "selected": 20849,
+      "size": 359,
+      "syntax": 11781
+    },
+    "expectations": "1c6222923b65f6e420af9ef6c14da8815e56cebb327b93d62dd32fac987ad7e5",
+    "groups": 9480,
+    "inputs": "bb2736ffeadac42049739d51d7b3483cfa17ea636dbc9a4adaf8606dba00785c",
+    "selector": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "source": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626"
+  },
+  "sources": {
+    "GrantStereo.java": "ec8065ab0945c96bfe11b6b1428d0626f884c237ef039766386ab7a7ed255d28",
+    "ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+    "grant_capture.py": "68de38ebd0d4739916ddd632f83dbee6628233c1ee27e1ed2790394b3447d23b",
+    "grant_check.py": "bdeb6fa7f3e860db2af6730583bddf91f42263ea7ec9887f80c9122cee8b3581",
+    "grant_compare.py": "6840af9c170ad6f31d1b7092dae46cc5ccbd37ca3669036d4bcb17e1ba5b0bcf",
+    "grant_stereo.py": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4"
+  }
+}

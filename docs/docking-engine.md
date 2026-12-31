@@ -42,8 +42,8 @@ Replay applies only to this fixed geometry and seed. Regenerating a new
 reference for each search changes the input. In exploratory runs using a
 propane reference and pentane candidate, the same seed also allowed
 different returned sets. MCS ranking selects a limited subset of conformers
-and does not specify a tie breaker. No general replay guarantee or cause
-for that variation is assumed. Shape search, statistical convergence,
+and does not specify a tie breaker. The [follow-up](dock-ties.md) traced this variation to ties at
+the selection cutoff. Shape search, statistical convergence,
 binding affinity and biological performance are outside this check.
 
 Four tests passed in five isolated JVM runs with assertions enabled.

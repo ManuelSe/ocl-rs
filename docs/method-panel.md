@@ -323,3 +323,10 @@ and apply on ATA, which overrides both. The [dispatch audit](dispatch.md)
 explains the difference between an interface target and its receiver.
 Two unmapped audits gave 1,203 unentered, 476 indirect and 148 without
 a method counter.
+
+## December 31 ring methine windows
+
+The 3,287-test panel gave 40,438 matches among 41,379 pairs.
+All 8,106 shared signatures had a match across the two orders,
+with 3,276 tests contributing. All 18 added pairs matched. The
+941 previous gaps remain unchanged.

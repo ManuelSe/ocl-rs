@@ -984,6 +984,12 @@
       "mutated": "cb2688946b9cf61f52dae4cf8b62377c5301e99e04bd109262fa5d5066023191",
       "owner": "smile.math.matrix.ATA",
       "test": "GramOperatorTest.products"
+    },
+    {
+      "assertion": "assertEquals(expected, m.getAtomCIPParity(ix[0]));",
+      "mutated": "ad6cff4ca12f53959128290c334f8145f494b678de7f1101e136808ead7b2ba2",
+      "owner": "SmilesParser",
+      "test": "RingMethineTest.openingClosingAndInitialHydrogen"
     }
   ]
 }

@@ -1423,6 +1423,14 @@ def domain_specs():
             "products",
             "assertArrayEquals(expected, y, 0.0);",
         ),
+        (
+            "SmilesParser",
+            "parity.addNeighbor(baseAtom[bracketLevel], ringClosurePosition[number], false);",
+            "parity.addNeighbor(baseAtom[bracketLevel], position - 1, false);",
+            "RingMethineTest",
+            "openingClosingAndInitialHydrogen",
+            "assertEquals(expected, m.getAtomCIPParity(ix[0]));",
+        ),
     ]
 
 
