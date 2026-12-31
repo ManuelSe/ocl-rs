@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "reference": "higher-external-map",
+  "facts": [
+    {
+      "id": "straight-retain",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "opposite",
+          "product": "opposite"
+        }
+      ]
+    },
+    {
+      "id": "straight-invert",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "opposite",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "bent-retain",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "same",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "bent-invert",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "same",
+          "product": "opposite"
+        }
+      ]
+    },
+    {
+      "id": "mark-on-branch",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "same",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "reverse-product",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "same",
+          "product": "opposite"
+        }
+      ]
+    },
+    {
+      "id": "two-marks",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "opposite",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "map-over-mass",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            4,
+            6
+          ],
+          "reactant": "opposite",
+          "product": "opposite"
+        }
+      ]
+    },
+    {
+      "id": "swap-start",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            4,
+            6
+          ],
+          "reactant": "opposite",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "swap-end",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            1,
+            5
+          ],
+          "right": [
+            4,
+            6
+          ],
+          "reactant": "same",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "shared-flip",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "opposite",
+          "product": "same"
+        },
+        {
+          "endpoints": [
+            4,
+            5
+          ],
+          "left": [
+            0,
+            3
+          ],
+          "right": [
+            0,
+            6
+          ],
+          "reactant": "opposite",
+          "product": "same"
+        }
+      ]
+    },
+    {
+      "id": "shared-reverse",
+      "sites": [
+        {
+          "endpoints": [
+            2,
+            3
+          ],
+          "left": [
+            0,
+            1
+          ],
+          "right": [
+            0,
+            4
+          ],
+          "reactant": "opposite",
+          "product": "opposite"
+        },
+        {
+          "endpoints": [
+            4,
+            5
+          ],
+          "left": [
+            0,
+            3
+          ],
+          "right": [
+            0,
+            6
+          ],
+          "reactant": "same",
+          "product": "same"
+        }
+      ]
+    }
+  ]
+}

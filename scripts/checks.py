@@ -118,6 +118,11 @@ def capture(agent=None):
     )
     import states
 
+    if agent is None:
+        import alkene_traces
+
+        alkene_traces.capture(path)
+
     command = java("StateTrace")
     if agent:
         command.insert(1, agent)

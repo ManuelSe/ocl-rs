@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "protocol": "mapped-alkene-v1",
+  "cases": [
+    {
+      "id": "straight-retain",
+      "category": "linear",
+      "smiles": "[F:1]/[CH:2]=[CH:3]/[Cl:4]>>[Cl:4]/[CH:3]=[CH:2]/[F:1]"
+    },
+    {
+      "id": "straight-invert",
+      "category": "linear",
+      "smiles": "[F:1]/[CH:2]=[CH:3]/[Cl:4]>>[F:1]/[CH:2]=[CH:3]\\[Cl:4]"
+    },
+    {
+      "id": "bent-retain",
+      "category": "linear",
+      "smiles": "[F:1]/[CH:2]=[CH:3]\\[Cl:4]>>[Cl:4]/[CH:3]=[CH:2]\\[F:1]"
+    },
+    {
+      "id": "bent-invert",
+      "category": "linear",
+      "smiles": "[Cl:4]/[CH:3]=[CH:2]\\[F:1]>>[Cl:4]/[CH:3]=[CH:2]/[F:1]"
+    },
+    {
+      "id": "mark-on-branch",
+      "category": "three",
+      "smiles": "[F:1]/[C:2]([Cl:5])=[CH:3]/[Br:4]>>[F:1][C:2](/[Cl:5])=[CH:3]/[Br:4]"
+    },
+    {
+      "id": "reverse-product",
+      "category": "three",
+      "smiles": "[F:1]/[C:2]([Cl:5])=[CH:3]/[Br:4]>>[Br:4]/[CH:3]=[C:2]([Cl:5])\\[F:1]"
+    },
+    {
+      "id": "two-marks",
+      "category": "three",
+      "smiles": "[F:1]/[C:2](/[Cl:5])=[CH:3]\\[Br:4]>>[F:1][C:2](/[Cl:5])=[CH:3]/[Br:4]"
+    },
+    {
+      "id": "map-over-mass",
+      "category": "four",
+      "smiles": "[F:1]/[C:2]([Cl:5])=[C:3]([Br:6])/[I:4]>>[I:4]\\[C:3]([Br:6])=[C:2]([Cl:5])\\[F:1]"
+    },
+    {
+      "id": "swap-start",
+      "category": "four",
+      "smiles": "[I:4]\\[C:3]([Br:6])=[C:2]([Cl:5])\\[F:1]>>[Cl:5]/[C:2]([F:1])=[C:3]([Br:6])/[I:4]"
+    },
+    {
+      "id": "swap-end",
+      "category": "four",
+      "smiles": "[Cl:5]/[C:2]([F:1])=[C:3]([Br:6])/[I:4]>>[F:1]/[C:2]([Cl:5])=[C:3](/[Br:6])[I:4]"
+    },
+    {
+      "id": "shared-flip",
+      "category": "coupled",
+      "smiles": "[F:1]/[CH:2]=[CH:3]/[CH:4]=[CH:5]/[Cl:6]>>[F:1]/[CH:2]=[CH:3]\\[CH:4]=[CH:5]/[Cl:6]"
+    },
+    {
+      "id": "shared-reverse",
+      "category": "coupled",
+      "smiles": "[Cl:6]/[CH:5]=[CH:4]\\[CH:3]=[CH:2]\\[F:1]>>[F:1]/[CH:2]=[CH:3]/[CH:4]=[CH:5]\\[Cl:6]"
+    }
+  ]
+}

@@ -2119,12 +2119,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6451,
+      "branch": 6452,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13327,
+      "line": 13329,
       "lineTotal": 14651,
       "public": 1498
     },

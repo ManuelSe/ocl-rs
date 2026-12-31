@@ -25,3 +25,9 @@ validity mask in each row. The depiction is a 1-pixel PNG transport fixture with
 synthetic metadata, opaque expiring SDF handle and a compact JSON text fallback.
 No renderer, SDK server, Open WebUI integration or client evidence exists.
 The planned tools and isolation policy are in [architecture](../docs/architecture.md).
+
+### Mapped alkene fixtures
+
+The [development protocol](../docs/alkene-traces.md) defines
+alkenes.schema.json, alkene-facts.schema.json and alkene-trace.schema.json.
+They describe offline inputs, judgments and candidate JSON lines.

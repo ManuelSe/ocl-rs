@@ -6,6 +6,7 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Scale offsets](scale-offset.md) | 320 negative intervals and 2,842 ordinary controls | Narrow scales can lose labels or overflow |
 | [Call instructions](call-windows.md) | Launch-thread attempts and receiver replay | Child and worker activity is separate |

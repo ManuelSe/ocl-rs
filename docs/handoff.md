@@ -64,6 +64,15 @@ passed. The downloaded artifact replayed 3,310 tests. Reach, scope
 and domain mutations matched. All 116,738 package-qualified source
 lines had identical covered and missed instruction and branch counts.
 
+## December 31 portable geometry checks
+
+[Mapped reaction traces](alkene-traces.md) exercise 14 double
+bonds through five operations and two traversals of the direction
+marks. Reference candidates include the raw ordered observations
+and the bound inputs. Two fresh captures agreed and the replay
+controls caught a rehashed parity change. Chemical expectations
+are separately authored. No provisional baseline was replaced.
+
 ## December 31 substituted double bonds
 
 [Grant records](branched-grants.md) added 889 local sites per side.
@@ -2198,7 +2207,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8468 explicit public targets, 8,608 measured method or constructor entries,
   602 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1077 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1085 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

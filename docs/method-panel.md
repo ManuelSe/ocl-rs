@@ -459,3 +459,9 @@ were unentered and 148 have no counter.
 All 17 additional test and declaration pairs matched. The panel now
 matches 40,757 of 41,699 pairs with at least one entry for each of
 8,133 signatures. The same 1,800 declarations remain unmapped.
+
+## December 31 · Portable alkene traces
+
+The new trace comparison runs outside the JUnit method panel.
+The input digest changed and all method measurements stayed
+the same, including 40,757 matches among 41,699 pairs.

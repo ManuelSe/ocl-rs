@@ -2352,3 +2352,11 @@ Use a fixed external map pair for local geometry across changes
 of atom numbering. Keep both raw and transformed observations.
 On the synthetic halogen panel check CIP labels separately.
 Do not read a change in raw bond parity as chemical inversion.
+
+## December 31 · Bound reaction fixtures
+
+Use explicit external maps to state independent geometry expectations
+for portable reaction cases. Recheck the serialized candidate
+against those expectations even if the recorded checksum matches.
+Keep this probe outside instrumented coverage and the public pilot
+interface. Independent review is pending.
