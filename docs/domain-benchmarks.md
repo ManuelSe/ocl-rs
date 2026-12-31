@@ -1,9 +1,9 @@
 # Warm Java domain benchmarks
 
-The current v4 plan adds [MMFF94 energy and gradient
-checks](mmff-benchmark.md) to the four v3 workloads below. Five kernels
-with three forks at two worker counts give 30 JVMs. The same timing
-and variation rules apply. Archived reports need their original protocol.
+The v5 plan adds repeated carbon-13 edits to the four v3 workloads
+and the v4 [MMFF94 energy and gradient checks](mmff-benchmark.md).
+Six kernels with three forks at two worker counts give 36 JVMs.
+Archived reports need their original protocol.
 
 Run from a prepared Linux checkout with JDK 21 and the clean pinned
 submodule. Use `python3 scripts/project.py setup` first on a new checkout.
@@ -317,3 +317,29 @@ The local report payload has SHA-256
 The separate benzene pilot retained `gFp@DiTt@@@` with a median
 of 59.51 ms over seven measured batches after three warmups.
 Use the historical verifier for older protocols.
+
+## Repeated edits in v5
+
+For the four constitutional isomers of butanol, one edit labels a
+carbon with mass 13, reads its identity, removes the label and checks
+the original identity again. Each worker cycles through the sixteen
+sites eight times per batch. The timed checks use strings from fresh
+builds prepared outside the loop. The expected partition comes from
+the carbon graph rooted at oxygen. The straight-chain primary and
+secondary alcohols each have four inequivalent sites, isobutanol has
+three and tert-butanol two. See also the [larger tree panel](labelled-trees.md).
+
+The local 121.5 s run passed independent report verification. Changing
+the orbit checksum and recomputing the outer digest was rejected.
+The seven pilot measurements had a median of 43,832,786 ns.
+
+| Workers | Median edits/s | MAD | Peak RSS KiB | Batch p95 µs |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 204,257 | 3,217 | 159,820 | 1,228 |
+| 2 | 360,100 | 22,462 | 160,676 | 1,348 |
+
+The observed ratio was 1.76. Both series triggered the variation
+warning. Carbonyl, FFP512 and MMFF94 also triggered warnings during
+concurrent conformer collection. Keep this as a workload check only.
+The local report digest was
+`3683b801561f2f729e5e00b7b87e04dd014ae3f8f4b0f50b0e23de3f69e07510`.

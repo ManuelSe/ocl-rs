@@ -1,12 +1,14 @@
 {
-  "protocol": "domain-bench-v4",
+  "protocol": "domain-bench-v5",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "forks": 3,
   "workers": [1, 2],
   "warmupMs": 1200,
   "measureMs": 800,
   "minBatches": 12,
-  "operationsPerWorkerBatch": {"ffp512": 64, "carbonyl": 4096, "rigidFit": 2048, "stereo": 256, "mmffWater": 4096},
+  "operationsPerWorkerBatch": {"ffp512": 64, "carbonyl": 4096, "rigidFit": 2048, "stereo": 256, "mmffWater": 4096, "isotopeEdit": 128},
+  "alcohols": ["OCCCC", "OC(C)CC", "OCC(C)C", "OC(C)(C)C"],
+  "isotopeOrbits": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 11, 12, 12, 12],
   "waterAngstrom": [
     [0, 0, 0, 1, 0, 0, 0, 1, 0],
     [0, 0, 0, 0.969, 0, 0, 0, 0.969, 0],

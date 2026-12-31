@@ -2090,3 +2090,16 @@ group changes the pin's representative but preserves the decoded set.
 Reuse the generated dispatch case when two mutations call the same
 test. Each source edit must still compile independently and be caught
 at the specified assertion with a fresh baseline and mutant JVM.
+
+## 2026-12-31 · Labelled site symmetry and timing
+
+Use rooted words and permutation counts for the [tree study](labelled-trees.md).
+Include symmetry-equivalent placements so a cache that depends on edit
+history can be detected. Check the two terminal charge states per
+element separately. Keep the larger sizes local to limit CI time.
+
+Version the [benchmark plan](domain-benchmarks.md) for the new repeated
+edit workload. Require independent orbit counts during setup and a
+fresh-build comparison during timing. Keep noisy throughput measurements
+out of acceptance criteria. Exercise late arrivals in the fragment
+worker with a scripted queue to avoid relying on scheduler timing.

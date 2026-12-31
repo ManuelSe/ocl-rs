@@ -1,0 +1,219 @@
+{
+  "comparator": "601170b728fc93d3f243959fe360c624371e81771110e3db68b08e3a712545f0",
+  "distinct": 1470276,
+  "generator": "9756e42e530dad760879719006bb8316fd687cea7bc26d474f24209972178eff",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "maximum": 14,
+  "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+  "probe": "17c948ad6501730557f2b2f173f3b0ca1e8b2cd3b823e50afa1e5b531f088a63",
+  "rows": 1708416,
+  "sizes": [
+    {
+      "carbons": 1,
+      "distinct": 4,
+      "inputs": "368cf82651e48d67a3fbc7129586d373c1b4137e6beb8fc4d7550a56225751d3",
+      "marked": 1,
+      "multiplicities": {
+        "1": 4
+      },
+      "observations": "d49c878723d171dfde12eca637ba974d8b1cb2bbe12bc98a2e6cedb2b7814713",
+      "roots": 1,
+      "rows": 4
+    },
+    {
+      "carbons": 2,
+      "distinct": 8,
+      "inputs": "ae11d6c915d1788a34612dec6de72190e40b2594b3162d50be5a4795d23bedbb",
+      "marked": 2,
+      "multiplicities": {
+        "1": 8
+      },
+      "observations": "4f11814f850c8d07d06150496175c9eebfe6cb5b7e240c93f800d9e924bf9711",
+      "roots": 1,
+      "rows": 8
+    },
+    {
+      "carbons": 3,
+      "distinct": 20,
+      "inputs": "9ddc327313160456b3823bf2037795cf084b29fbaa042cde162a319351905a61",
+      "marked": 5,
+      "multiplicities": {
+        "1": 16,
+        "2": 4
+      },
+      "observations": "97bc5532cf6c9aa945c778fc22fd448eae0332a6fa857cf37c6482352d4fb3a3",
+      "roots": 2,
+      "rows": 24
+    },
+    {
+      "carbons": 4,
+      "distinct": 52,
+      "inputs": "e073656fb3b95b07d1b4aebe65ad4ef84c9fe24170baf6c916d8cfc50d249a75",
+      "marked": 13,
+      "multiplicities": {
+        "1": 44,
+        "2": 4,
+        "3": 4
+      },
+      "observations": "1f633f7c07769017debcf64d59f9c16e09d642161e4d3538a33a9584fcab61fc",
+      "roots": 4,
+      "rows": 64
+    },
+    {
+      "carbons": 5,
+      "distinct": 132,
+      "inputs": "d2cdbb63cde76a70d7afcacfde7d4b30b4b9a5955bdbb43a6aff5c0de2d96be7",
+      "marked": 33,
+      "multiplicities": {
+        "1": 108,
+        "2": 20,
+        "3": 4
+      },
+      "observations": "cdcf77ecc89f9a4d8e9f01ca6885d2f73da3e8099e7bd462b290d5496d802be1",
+      "roots": 8,
+      "rows": 160
+    },
+    {
+      "carbons": 6,
+      "distinct": 344,
+      "inputs": "eea871c7b23f035166804ce3e4ce5826ed1eeaa56011aa9d4dcd65e533187e7d",
+      "marked": 86,
+      "multiplicities": {
+        "1": 288,
+        "2": 48,
+        "3": 8
+      },
+      "observations": "6b7735374b956a58e09014b4ce3498b522f39438ba202f2d331587c300ec1e66",
+      "roots": 17,
+      "rows": 408
+    },
+    {
+      "carbons": 7,
+      "distinct": 908,
+      "inputs": "d0b42027fa8dcda2ecef19d13455d08708886bb70dc4d8d26e5b3ef3b0d32cf6",
+      "marked": 227,
+      "multiplicities": {
+        "1": 760,
+        "2": 116,
+        "3": 28,
+        "4": 4
+      },
+      "observations": "e9383addaa697861cbf83c84554da2c76149cf3d94b54559bafed2452cef2fac",
+      "roots": 39,
+      "rows": 1092
+    },
+    {
+      "carbons": 8,
+      "distinct": 2408,
+      "inputs": "4956d52d9aa74a0468f5f0cfe71af6dd4fd721f4e8a932d4bbc317e54f301e96",
+      "marked": 602,
+      "multiplicities": {
+        "1": 2040,
+        "2": 304,
+        "3": 56,
+        "4": 8
+      },
+      "observations": "7b699b8f3940d81ef681d7bd2294d77cc306c59f3f8eedfa72d31240bb0e95da",
+      "roots": 89,
+      "rows": 2848
+    },
+    {
+      "carbons": 9,
+      "distinct": 6432,
+      "inputs": "94d46b0cda3804eec9b56b21e18cb50d364ec479c109bfa2cb7f81286b75dd3d",
+      "marked": 1608,
+      "multiplicities": {
+        "1": 5460,
+        "2": 812,
+        "3": 136,
+        "4": 20,
+        "6": 4
+      },
+      "observations": "b46d66c4de226be4ef702fc9b8b8ada8e456444a7c0619d54f8ec7384ec39af7",
+      "roots": 211,
+      "rows": 7596
+    },
+    {
+      "carbons": 10,
+      "distinct": 17268,
+      "inputs": "e30e27c5e17daf88cd026e172f1bedcc258ed9c190cd3a9cd31f0fdd785dc2eb",
+      "marked": 4317,
+      "multiplicities": {
+        "1": 14760,
+        "2": 2084,
+        "3": 368,
+        "4": 44,
+        "6": 12
+      },
+      "observations": "9f4cb649bb8c08cbce5c62bd99b70622224ff56a8f3fa0158cfc786e9aac39a2",
+      "roots": 507,
+      "rows": 20280
+    },
+    {
+      "carbons": 11,
+      "distinct": 46540,
+      "inputs": "27bd2e7224fae385a8c75a2e89cae640a55176c7b49c07377ec4878c04917b87",
+      "marked": 11635,
+      "multiplicities": {
+        "1": 39900,
+        "2": 5552,
+        "3": 932,
+        "4": 132,
+        "6": 24
+      },
+      "observations": "6fc0255941b9c86bb7962df4e98524e986c51d85fbc5b6d5bde8e8f160164916",
+      "roots": 1238,
+      "rows": 54472
+    },
+    {
+      "carbons": 12,
+      "distinct": 125880,
+      "inputs": "3ec58e815e449758ca8fceacd35c91d051a9f38e96c50e44a297f9e49c2f6585",
+      "marked": 31470,
+      "multiplicities": {
+        "1": 108356,
+        "2": 14688,
+        "3": 2452,
+        "4": 328,
+        "6": 56
+      },
+      "observations": "b3b70ec26f6548e14e9b73a68be93d8c78fe7cc4f36b1a1e1f8495d1bd5e77d3",
+      "roots": 3057,
+      "rows": 146736
+    },
+    {
+      "carbons": 13,
+      "distinct": 341496,
+      "inputs": "303a5b788b6d694f792b2e25fd5bc488028c11e8c193e4b0adb5dd63fce2bb0c",
+      "marked": 85374,
+      "multiplicities": {
+        "1": 294660,
+        "2": 39264,
+        "3": 6556,
+        "4": 868,
+        "6": 144,
+        "9": 4
+      },
+      "observations": "6adb924e8bb0c4575876a69cbf64b8a21333d0b11c0d468000b150a0983d55bb",
+      "roots": 7639,
+      "rows": 397228
+    },
+    {
+      "carbons": 14,
+      "distinct": 928784,
+      "inputs": "f85aa7afb5308fc3d107f371081a2406fb02fbff20a9e22f891271b8383e4c8b",
+      "marked": 232196,
+      "multiplicities": {
+        "1": 803476,
+        "2": 105256,
+        "3": 17440,
+        "4": 2248,
+        "6": 360,
+        "9": 4
+      },
+      "observations": "4a19f959593c94951432b0713e1e43fba16023cd0c32d454306ab6ad15172aa1",
+      "roots": 19241,
+      "rows": 1077496
+    }
+  ]
+}

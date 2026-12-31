@@ -1359,6 +1359,14 @@ def domain_specs():
             "anchoredGroups",
             "assertEquals(expected, decoded(m, n, type), \"word \" + word);",
         ),
+        (
+            "mcs/RunBondVector2IdCode",
+            "continue;",
+            "break;",
+            "FragmentArrivalTest",
+            "intermittentProducer",
+            "assertEquals(size, output.sizePipe());",
+        ),
     ]
 
 

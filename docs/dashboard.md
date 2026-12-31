@@ -17,13 +17,14 @@
 | [SVD and basis solves](svd-panel.md) | 937,787 matrices compared twice, all 516,289 full-rank results bit-identical | 252,869 raw solves still disagree with the numerical pseudoinverse |
 | [Spiro RXN](spiro-rxn.md) | 2,304 inputs, 11 paths, 25,344 wrong stereo hypotheses rejected | Six development structures, no pseudoasymmetric junctions |
 | [Unmapped signatures](unmapped-audit.md) | Five chemistry routes checked by public operations | Bytecode paths alone do not establish execution |
-| [Child sessions](child-sessions.md) | 108 tests, 16 child entry points, 7 extra signatures | Indirect calls and early throws |
+| [Child sessions](child-sessions.md) | 116 tests, 21 child entry points, 7 extra signatures | Indirect calls and early throws |
 | [Ring RXN](cyclic-rxn.md) | 3,072 records on 11 paths, 864 substitutions rejected | Two assigned ring sites on 12 source structures |
 | [Relative fragment cycles](fragment-cycles.md) | 12,928 cases per build, 112 damaged controls | Known canonical splits on the pin |
 | [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
 | [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
-| [Individual test windows](method-panel.md) | 8,086 of 8,086 signatures have a match in both orders | 925 of 40,901 pairs on 3,253 tests lack a stable match |
+| [Individual test windows](method-panel.md) | 8,086 of 8,086 signatures have a match in both orders | 928 of 41,062 pairs on 3,265 tests lack a stable match |
+| [Labelled trees](labelled-trees.md) | 1,708,416 edits, 1,470,276 distinct identities | One labelled carbon, no assigned stereo |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
 | [Matched calls](method-windows.md) | 489 signatures with a paired test across 48 components | 26 of 1,922 pairs need separate interpretation |
@@ -498,7 +499,7 @@ time with proposed expectations. The pin produced 1132 differences across
 864 focused regressions and 268 related methods. All 803 distinct paired
 controls passed.
 
-The 3265 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3266 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -516,7 +517,7 @@ The [record benchmarks](record-benchmarks.md) check ordered identities
 through memory, copying and cached file reads across two CPU configurations.
 
 The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
-FFP512 and rigid fits with one and two workers.
+FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
 

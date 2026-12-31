@@ -125,3 +125,12 @@ with tempfile.TemporaryDirectory() as tmp:
     assert all(set(hits) == set(index[n]) and len(hits) == 15 for n, hits in cold.items())
     print(sum(map(len, cold.values())), "paired child calls per processor setting")
 ```
+
+## December 31 replay
+
+At 1771ac6 the panel contained 116 tests and 21 child entry points.
+With one visible processor each order produced 43 launches and 104
+distinct matching signatures. With two, each produced 41 launches and
+100 signatures. The same seven child-only signatures remained. The
+respective six and fifteen unobserved program and method pairs remain
+outside the positive evidence.

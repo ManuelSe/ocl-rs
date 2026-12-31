@@ -16,6 +16,7 @@ class DomainChecks(unittest.TestCase):
             "rigidFit": bench.digest([[float(x) for x in row]
                                       for row in plan["rigidReferenceAngstrom"]]),
             "ffp512": keys,
+            "isotopeEdit": bench.digest([*range(11), 10, 11, 12, 12, 12]),
             "mmffWater": bench.digest(plan["waterExpected"]),
             "stereo": bench.digest([0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7]),
         }
@@ -27,7 +28,7 @@ class DomainChecks(unittest.TestCase):
                  oracleSha256=oracles[name], gc=[dict(name="collector", collections=0, ms=0)])
             for fork, name, n in bench.order(plan)
         ]
-        self.result = dict(plan=plan, runs=rows, wallNs=100 * 10**9,
+        self.result = dict(plan=plan, runs=rows, wallNs=120 * 10**9,
                            summary=bench.summarize(plan, rows), provenance=bench.provenance(),
                            environment=bench.environment())
 
@@ -67,8 +68,17 @@ class DomainChecks(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "water oracle mismatch"):
                     bench.workload()
 
+    def test_broken_isotope_plan(self):
+        for key, index, value in (("isotopeOrbits", 11, 9), ("alcohols", 0, "OCCCO"),
+                                  ("operationsPerWorkerBatch", "isotopeEdit", 120)):
+            changed = deepcopy(self.result["plan"])
+            changed[key][index] = value
+            with self.subTest(key=key), patch.object(bench, "read", return_value=changed):
+                with self.assertRaises(ValueError):
+                    bench.workload()
+
     def test_forged_payloads(self):
-        for domain in ("ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater"):
+        for domain in ("ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater", "isotopeEdit"):
             changed = deepcopy(self.result)
             for row in changed["runs"]:
                 if row["domain"] == domain:

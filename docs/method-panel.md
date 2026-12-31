@@ -261,3 +261,15 @@ were new compared with the 3,237-test panel. No previous gap vanished.
   remainder zero in a shared helper. Only alignedImages takes that
   path. The call is statically reachable from completeImages, which
   deliberately supplies only remainders one and two.
+
+## December 31 classifier and anchor windows
+
+At 1771ac6 two runs produced identical reports. Across 3,265 tests
+there were 40,134 stable matches among 41,062 pairs. All 8,086 shared
+signatures had a stable match somewhere, spanning 3,254 tests.
+All 925 earlier unmatched pairs remained. Two new ones come from
+ClassifierWordTest.aligned and registry. Through a shared helper both
+can statically reach classify(Reaction), but both select the indexed
+full-permutation overload. MesoAnchorTest.absoluteControls never
+calls setAtomESR because its absolute type fails the guard. These
+three unexecuted paths remain visible in the count of 928.

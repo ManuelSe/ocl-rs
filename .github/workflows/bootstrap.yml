@@ -67,6 +67,7 @@ jobs:
           python3 scripts/corpus_order.py
           python3 scripts/alkanes.py --carbons 14 --trials 4
           python3 scripts/labellings.py reports/local/alkanes-14-4
+          python3 scripts/labelled_trees.py --carbons 9
           python3 scripts/project.py coverage-java
           python3 scripts/dispatch.py > reports/local/dispatch.json
           python3 scripts/project.py mutation-java
@@ -156,6 +157,7 @@ jobs:
           python3 scripts/corpus_order.py --full
           python3 scripts/alkanes.py --carbons 18 --trials 10
           python3 scripts/labellings.py reports/local/alkanes-18-10
+          python3 scripts/labelled_trees.py --carbons 12
       - if: failure() && github.event_name == 'schedule'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

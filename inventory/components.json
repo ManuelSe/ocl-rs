@@ -250,6 +250,7 @@
       "FormatTest",
       "FormulaAuditTest",
       "FractalDimensionTest",
+      "FragmentArrivalTest",
       "FragmentBitArrayTest",
       "FragmentCancellationTest",
       "FragmentDestinationTest",

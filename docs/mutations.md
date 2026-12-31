@@ -471,4 +471,17 @@ group. These are checked against [enumerated alternatives](meso-anchor.md).
 When two mutants use the same class and test method, the Java switch
 needs only one dispatch case. Mutation jobs and expected assertion
 locations are still checked separately. With this extension the
-required count is 156 domain changes plus six graph changes.
+required count at that stage was 156 domain changes plus six graph changes.
+
+## Fragment arrivals
+
+[FragmentArrivalTest](../validation/java/src/test/java/FragmentArrivalTest.java)
+reuses the worker for one, zero and three fragments. The input pipeline
+inserts the next entry just after an empty poll and before the worker
+checks completion. This fixes the event order without sleep-based
+synchronization in the test. Exiting the loop at that point loses a
+queued fragment and fails the output count. This covers the worker
+retry branch, leaving the outer coordinator's timing independent.
+
+The worker adds one domain change, bringing the total to 157 plus
+six graph changes.

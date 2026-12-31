@@ -15,7 +15,7 @@ public class DomainBench {
   record Example(String smiles, int carbonyl) {}
   record Plan(int warmupMs, int measureMs, int minBatches, Map<String,Integer> operationsPerWorkerBatch,
               double[][] waterAngstrom, long[][] waterExpected,
-              String[][] stereoPairs, Example[] molecules, double[][] rigidReferenceAngstrom) {}
+              String[] alcohols, int[] isotopeOrbits, String[][] stereoPairs, Example[] molecules, double[][] rigidReferenceAngstrom) {}
   record Job(Runnable operation, String checksum) {}
 
   static void check(boolean ok, String name) {
@@ -120,6 +120,43 @@ public class DomainBench {
     }, digest(classes));
   }
 
+  // Each timed operation labels one carbon and restores its natural mass.
+  static Job isotope(String[] panel, int[] expected, int count) throws Exception {
+    check(panel.length == 4 && expected.length == 16 && count % 16 == 0, "partial isotope panel");
+    var inputs = Arrays.stream(panel).map(DomainBench::parse).toArray(StereoMolecule[]::new);
+    var base = new String[4];
+    var labelled = new String[16];
+    var classes = new int[16];
+    var seen = new HashMap<String,Integer>();
+    for (int i = 0; i < 4; i++) {
+      var m = inputs[i];
+      check(m.getAtoms() == 5 && m.getAtomicNo(0) == 8, "alcohol");
+      base[i] = m.getIDCode();
+      check(base[i] != null && !base[i].isEmpty(), "base ID");
+      for (int j = 1; j <= 4; j++) {
+        int k = 4 * i + j - 1;
+        var fresh = parse(panel[i]);
+        check(fresh.getAtomicNo(j) == 6 && fresh.getAtomMass(j) == 0, "carbon site");
+        fresh.setAtomMass(j, 13);
+        String id = fresh.getIDCode();
+        check(id != null && !id.isEmpty() && !id.equals(base[i]), "isotope ID");
+        classes[k] = seen.computeIfAbsent(id, ignored -> seen.size());
+        check(classes[k] == expected[k], "carbon site orbit");
+        labelled[k] = id;
+      }
+    }
+    return new Job(() -> {
+      for (int i = 0; i < count; i++) {
+        int k = i % 16, row = k / 4, atom = k % 4 + 1;
+        var m = inputs[row];
+        m.setAtomMass(atom, 13);
+        check(labelled[k].equals(m.getIDCode()), "isotope edit");
+        m.setAtomMass(atom, 0);
+        check(base[row].equals(m.getIDCode()), "isotope restoration");
+      }
+    }, digest(classes));
+  }
+
   static Job water(double[][] points, long[][] expected, int count) throws Exception {
     check(points.length == 8 && expected.length == 8 && count % 8 == 0, "partial water panel");
     var mol = new StereoMolecule();
@@ -145,6 +182,7 @@ public class DomainBench {
 
   static Job job(Plan plan, String domain, int count) throws Exception {
     if (domain.equals("mmffWater")) return water(plan.waterAngstrom, plan.waterExpected, count);
+    if (domain.equals("isotopeEdit")) return isotope(plan.alcohols, plan.isotopeOrbits, count);
     if (domain.equals("stereo")) return stereo(plan.stereoPairs, count);
     if (domain.equals("rigidFit")) return alignment(plan.rigidReferenceAngstrom, count);
     var targets = Arrays.stream(plan.molecules).map(e -> parse(e.smiles)).toArray(StereoMolecule[]::new);

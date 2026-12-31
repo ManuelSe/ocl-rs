@@ -936,6 +936,12 @@
       "mutated": "da5596546b4149fbcbb346c2dabee29c9a21252a375572ed2aa743ef5bd9e263",
       "owner": "CanonizerMesoHelper",
       "test": "MesoAnchorTest.anchoredGroups"
+    },
+    {
+      "assertion": "assertEquals(size, output.sizePipe());",
+      "mutated": "d47adba9e4d90c65598a384b29365c51c0ab5a00f300631881221c4d9b63ed24",
+      "owner": "mcs/RunBondVector2IdCode",
+      "test": "FragmentArrivalTest.intermittentProducer"
     }
   ]
 }

@@ -67,12 +67,17 @@ def water_oracle(points):
 
 def workload():
     plan = read(PLAN)
-    require(plan["protocol"] == "domain-bench-v4" and plan["pin"] == lock["sha"], "plan pin")
+    require(plan["protocol"] == "domain-bench-v5" and plan["pin"] == lock["sha"], "plan pin")
     require(plan["workers"] == [1, 2] and plan["forks"] >= 3, "fork/worker plan")
     ops = plan["operationsPerWorkerBatch"]
-    require(set(ops) == {"ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater"}, "missing domain")
+    require(set(ops) == {"ffp512", "carbonyl", "rigidFit", "stereo", "mmffWater", "isotopeEdit"}, "missing domain")
     require(dump(plan["waterExpected"]) == dump(water_oracle(plan["waterAngstrom"])),
             "water oracle mismatch")
+    require(plan["alcohols"] == ["OCCCC", "OC(C)CC", "OCC(C)C", "OC(C)(C)C"], "alcohol panel")
+    # The two methyls of isobutanol and the three methyls of tert-butanol are equivalent.
+    orbits = [*range(11), 10, 11, 12, 12, 12]
+    require(dump(plan["isotopeOrbits"]) == dump(orbits), "isotope orbits")
+    require(ops["isotopeEdit"] % 16 == 0, "partial isotope panel")
     pairs = plan["stereoPairs"]
     require(len(pairs) == 8 and all(isinstance(p, list) and len(p) == 2 for p in pairs)
             and len({s for p in pairs for s in p}) == 16, "stereo pairs")
@@ -175,6 +180,7 @@ def check_oracles(plan, rows, keys):
         "carbonyl": digest([m["carbonyl"] for m in plan["molecules"]]),
         "rigidFit": digest([[float(x) for x in v] for v in plan["rigidReferenceAngstrom"]]),
         "ffp512": keys,
+        "isotopeEdit": digest(plan["isotopeOrbits"]),
         "mmffWater": digest(plan["waterExpected"]),
         "stereo": digest([i // 2 for i in range(16)]),
     }
@@ -189,7 +195,7 @@ def summarize(plan, rows):
     for (fork, domain, w), row in zip(order(plan), rows, strict=True):
         fields = set("fork domain workers operationsPerBatch warmupNs measuredNs peakRssKiB "
                      "preflightNs processNs oracleSha256".split())
-        domain_plan = plan["protocol"] == "domain-bench-v4"
+        domain_plan = plan["protocol"] == "domain-bench-v5"
         fields.add("gc" if domain_plan else "uptimeMs")
         require(isinstance(row, dict) and set(row) == fields, "run fields")
         for field in ("fork", "workers", "operationsPerBatch", "peakRssKiB", "preflightNs", "processNs"):
