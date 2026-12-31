@@ -363,3 +363,12 @@ of the 8,112 shared signatures and 3,291 tests had a match. Both
 unmapped audits recorded 1,195 unentered, 478 indirect and 148
 without a counter. The [isolated process study](isolated-windows.md)
 examines a subset of these misses under a different execution model.
+
+## December 31 · Inverse torsion lookups
+
+The two method panels matched 40,615 of 41,556 declared pairs.
+All 32 new mappings were exercised. The same 941 misses remain.
+Every one of the 8,112 covered signatures had a match and 3,295
+of 3,306 tests had at least one. The unmapped replays still counted
+1,195 unentered signatures, 478 entered indirectly and 148 without
+a counter.

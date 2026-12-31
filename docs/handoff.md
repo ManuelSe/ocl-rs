@@ -1,10 +1,41 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [869 pinned findings](upstream-review.md),
+the domain matrix. Review the [870 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 31 torsion histograms and mirror sequences
+
+[The new histogram draft](torsion-bins.md) corrects all 323 reflected
+arrays without changing the 7,382 stored ones. All 452 proposals
+integrated across 507 overlapping pairs. The combined tree f4223cc2
+was checked in four orders. The PR remains local at S2-A.
+
+[Fluoro- and bromobutane](halogen-results.md) passed the graph and
+chirality checks. Both captures matched. All 94 statistical failures
+involved bromine mirrors with different stored empirical data.
+Keep the failures open for scientific review. Do not change the
+resources. A [new development study](inverse-protocol.md) tests
+naturally generated inverse lookups. Its full captures are pending.
+
+The [release rehearsal](release-inputs.md) now rejects four changed
+outputs even when the archive and fixture review have been rebound.
+This does not provide an independent reviewer or an approved anchor.
+
+Both jobs for [23baf55](https://github.com/ManuelSe/ocl-rs/actions/runs/52969390010)
+passed. The hosted evidence replayed 3,302 tests locally. Method
+reach, domain mutations, scope and line counters matched. The next
+comparison on f4223cc2 matched all 3,305 portable outcomes.
+
+**Integration warning.** A new stereo probe outside these comparisons
+found four pairs of different identities with the same IDCode on
+f4223cc2. The same collisions occur on the isolated local proposal
+canonical-group-010 at b91ead6a5d. Approval and submission of that
+revision were blocked. The parent separates these pairs but gives
+38 identities where the symmetry calculation and RDKit both give 36.
+Keep this under investigation separately from the torsion results.
 
 ## December 31 MMFF94 contributions
 
@@ -1201,10 +1232,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,302 passed, zero skipped |
-| Proposed corrections on the pin | 1,138 expected differences across 869 findings, 808 distinct paired controls passed |
-| Combined local proposals | 3,301 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 174 detected at their required assertions |
+| JUnit on the unchanged pin | 3,306 passed, zero skipped |
+| Proposed corrections on the pin | 1,139 expected differences across 870 findings, 809 distinct paired controls passed |
+| Combined local proposals | 3,305 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 175 detected at their required assertions |
 | Public methods and constructors | 8,590 of 10,268 entered, 8,112 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 325 with complete callable overlap, zero signed off |
 
@@ -1927,7 +1958,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3302 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3306 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1946,7 +1977,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 869 discrepancies remain pending disposition on the unchanged pin.
+  All 870 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -2034,7 +2065,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8447 explicit public targets, 8,590 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1004 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1018 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

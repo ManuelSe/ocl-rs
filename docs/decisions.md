@@ -2264,3 +2264,22 @@ record. Restrict geometry checks to structures with complete coordinates.
 The [study](vdw-grid.md) records the preselected bounds and failure
 controls. Keep the external comparison environment separate from
 routine Java verification.
+
+## December 31 · Torsion grids and original outputs
+
+Keep documented torsion histogram centers distinct from subsequent
+spline abscissae. Test generated inverses against a reflected resource
+row. A separately stored mirror distribution is an empirical input
+with its own support. A failed comparison between such distributions
+requires scientific interpretation before a patch can be justified.
+
+Include the originally captured role output digests in the release
+rehearsal, separately from inputs and review authority. Preserve the
+semantic controls even when an archive has been consistently updated.
+No fixture supplies a production trust anchor.
+
+Keep the counterfactual resource study in inverse_capture.py separate
+from natural_inverse_capture.py. Give the natural study its own raw
+files and lock. Recompute under the new binding and check the earlier
+prefix independently. The older capture in the separate study checkout
+remains untouched.

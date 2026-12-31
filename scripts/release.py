@@ -220,6 +220,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     The caller must obtain the trusted digest separately. No value read
     from the packet or review supplies that trust. Supply current input
     hashes for the build and every report role independently of the packet.
+    Supply the original report digests separately, before archive assembly.
     Supply per-test calls, class counters and mutant outcomes from the
     original execution, including zero counts and surviving mutants.
     Production has no anchor.
@@ -254,7 +255,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         size = 40 if role == "pin" else 64
         require(re.fullmatch(r"[0-9a-f]{%d}" % size, value), "invalid " + role)
     require(runs["binding"] == binding, "different execution inputs")
-    fields(current, ["binding", "inputs", "calls", "coverage", "kills"])
+    fields(current, ["binding", "inputs", "outputs", "calls", "coverage", "kills"])
     require(current["binding"] == binding, "stale execution inputs")
     tests = names(scope["tests"])
     require(names(runs["passed"]) == tests, "suite")
@@ -281,6 +282,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     roles.update(i + "/scientific" for i in issues)
     fields(scope["artifacts"], roles)
     require(current["inputs"] == scope["artifacts"], "different measurement inputs")
+    fields(current["outputs"], roles)
     fields(runs["artifacts"], roles)
     fields(reports, roles)
     execution = digest(binding)
@@ -319,6 +321,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
             require(names(ci["passed"]) == tests and ci["failed"] == ci["skipped"] == [],
                     "incomplete CI")
         require(digest(report) == result["output"], "different report output")
+        require(result["output"] == current["outputs"][role], "changed report " + role)
 
     components = keys(scope["components"])
     fields(packet["components"], components)

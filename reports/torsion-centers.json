@@ -1,0 +1,30 @@
+{
+  "checker": "c00aad5c2dd0a0f03a10c97298b7acf0400017fc9401f3d2beb883f7d9a53f0c",
+  "medianAbsoluteDegrees": {
+    "180-all": {
+      "halfStep": 2.5465884994879957,
+      "integer": 1.5223485859076575,
+      "records": 12
+    },
+    "180-inverseAbsent": {
+      "halfStep": 1.7772301876218055,
+      "integer": 0.722769812378194,
+      "records": 1
+    },
+    "360-all": {
+      "halfStep": 2.56872393710065,
+      "integer": 0.6368041543885603,
+      "records": 332
+    },
+    "360-inverseAbsent": {
+      "halfStep": 2.5,
+      "integer": 0.3732353403381694,
+      "records": 83
+    }
+  },
+  "resources": {
+    "Angle": "0831ec0334d4b9beec43180cffc17a56baf0b546c5a2a03dd1338b52ff410a66",
+    "Bins": "229291326f4bae8c6518f89edf4e97576c88ba091ef8c0231314765b3c0b6bb5",
+    "ID": "a78eac31d7489e303d1f1501c461689fca696e9981cc68628e4755ceff05e4d7"
+  }
+}

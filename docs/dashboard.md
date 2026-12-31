@@ -1,11 +1,14 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 869 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 870 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Inverse histograms](torsion-bins.md) | 7,382 direct and 323 generated arrays | Every generated array displaced on pin |
+| [Halogen sequences](halogen-results.md) | 786,432 slots and 4,352 comparisons | 94 failed bromine mirror contrasts |
+| [Original report digests](release-inputs.md) | 47 rehearsal tests, 5,601 damaged fields | Synthetic trust only |
 | [Four-atom forces](ccd-quartet.md) | 134,343 torsions and 16,605 out-of-plane terms | Two known discrepancies on the pin |
 | [MMFF94 pair and angular forces](vdw-grid.md) | 9,025 type pairs, 56,902 bonds and 1,802 CCD trees | Five incomplete geometries |
 | [Uniform rings](uniform-rings.md) | 8,184 patterns, 16,164 relative cases on candidate | 458 mirrored ID round trips on pin |
@@ -526,11 +529,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1138 differences across
-869 focused regressions and 269 related methods. All 808 distinct paired
+time with proposed expectations. The pin produced 1139 differences across
+870 focused regressions and 269 related methods. All 809 distinct paired
 controls passed.
 
-The 3302 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3306 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -672,7 +675,7 @@ is made from internal execution.
 | PharmTreeSynthon | 51 / 51 | 18 / 18 |
 | PharmTreeSynthonLibrary | 18 / 21 | 2 / 2 |
 | SynthonReactor | 134 / 138 | 54 / 56 |
-| BondAngleSet | 199 / 265 | 161 / 211 |
+| BondAngleSet | 199 / 265 | 162 / 211 |
 | BondLengthSet | 127 / 131 | 89 / 94 |
 | BondRotationHelper | 191 / 206 | 99 / 126 |
 | Conformer | 121 / 121 | 52 / 52 |
@@ -683,7 +686,7 @@ is made from internal execution.
 | TorsionDB | 263 / 271 | 209 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |
 | TorsionDescriptorHelper | 171 / 192 | 119 / 152 |
-| TorsionDetail | 217 / 242 | 178 / 236 |
+| TorsionDetail | 217 / 242 | 180 / 236 |
 | TorsionPrediction | 239 / 239 | 116 / 156 |
 | TorsionRelevanceHelper | 25 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |

@@ -553,3 +553,11 @@ Set the MMFF van der Waals radius correction coefficient to zero
 for the branch without a donor. Both fragment orders in VdwMixingTest
 then failed at the radius assertion. The registered control requires
 methaneFirst to fail there.
+
+## Reflected peak weights
+
+NaturalInverseTest checks six traversal pairs across three direct COD
+rows and their generated inverses. In a disposable TorsionDB copy,
+retain the forward frequency list when reflecting peaks. The iodine
+example then assigns 42 instead of 58 to 67°. The missingOrientations
+test fails at examine line 46. Stored orientations still pass.

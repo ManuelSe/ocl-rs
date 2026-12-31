@@ -1110,7 +1110,7 @@
     },
     "com.actelion.research.chem.conf.BondAngleSet": {
       "BRANCH": [
-        161,
+        162,
         211
       ],
       "LINE": [
@@ -1264,7 +1264,7 @@
     },
     "com.actelion.research.chem.conf.TorsionDetail": {
       "BRANCH": [
-        178,
+        180,
         236
       ],
       "LINE": [

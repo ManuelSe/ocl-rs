@@ -1059,6 +1059,7 @@
   "TerminalAcceptorGradientTest.coordinateOrder": "org.opentest4j.AssertionFailedError coordinateOrder:142",
   "TerminalAcceptorGradientTest.nitrile": "org.opentest4j.AssertionFailedError nitrile:68",
   "TerminalAcceptorGradientTest.terminalGroups": "org.opentest4j.AssertionFailedError terminalGroups:119",
+  "TorsionBinTest.reflected": "org.opentest4j.AssertionFailedError reflected:47",
   "TorsionChoiceTest.equality": "java.lang.NullPointerException equality:37",
   "TorsionDerivativeTest.signedDerivatives": "org.opentest4j.AssertionFailedError virtualTerminals:75",
   "TorsionIntervalTest.wrappedDistances": "org.opentest4j.AssertionFailedError wrappedDistances:43",

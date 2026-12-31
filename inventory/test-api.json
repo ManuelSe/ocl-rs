@@ -29441,6 +29441,36 @@
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#table(Ljava/lang/String;)Lcom/actelion/research/chem/forcefield/mmff/Tables;",
     "com.actelion.research.chem.io.pdb.calc.MoleculeGrid#<init>(Lcom/actelion/research/chem/StereoMolecule;DLcom/actelion/research/chem/Coordinates;)V"
   ],
+  "NaturalInverseTest.missingOrientations": [
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.conf.TorsionDB#initialize(I)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#<init>(JLorg/openmolecules/chem/conf/gen/RigidFragmentCache;Z)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getRotatableBonds()[Lorg/openmolecules/chem/conf/gen/RotatableBond;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#initializeConformers(Lcom/actelion/research/chem/StereoMolecule;IIZ)Z",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultFrequencies()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultTorsionRanges()[[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultTorsions()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getTorsionAtoms()[I",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getTorsionID()Ljava/lang/String;"
+  ],
+  "NaturalInverseTest.storedOrientations": [
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.conf.TorsionDB#initialize(I)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#<init>(JLorg/openmolecules/chem/conf/gen/RigidFragmentCache;Z)V",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#getRotatableBonds()[Lorg/openmolecules/chem/conf/gen/RotatableBond;",
+    "org.openmolecules.chem.conf.gen.ConformerGenerator#initializeConformers(Lcom/actelion/research/chem/StereoMolecule;IIZ)Z",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultFrequencies()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultTorsionRanges()[[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getDefaultTorsions()[S",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getTorsionAtoms()[I",
+    "org.openmolecules.chem.conf.gen.RotatableBond#getTorsionID()Ljava/lang/String;"
+  ],
   "NestedStereoTest.nestedMirrors": [
     "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
     "com.actelion.research.chem.IDCodeParser#<init>()V",
@@ -46079,6 +46109,16 @@
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#<init>(ILcom/actelion/research/chem/phesa/pharmacophore/pp/IPharmacophorePoint;)V",
     "com.actelion.research.chem.phesa.pharmacophore.pp.PPGaussian#getSimilarity(Lcom/actelion/research/chem/phesa/pharmacophore/pp/PPGaussian;Lcom/actelion/research/chem/Coordinates;)D",
     "org.openmolecules.chem.conf.gen.ConformerGenerator#addHydrogenAtoms(Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
+  "TorsionBinTest.reflected": [
+    "com.actelion.research.chem.conf.TorsionDB#getTorsionBinCounts(Ljava/lang/String;)[B",
+    "com.actelion.research.chem.conf.TorsionDB#initialize(I)V",
+    "com.actelion.research.chem.conf.TorsionDB#normalizeID(Ljava/lang/String;)Ljava/lang/String;"
+  ],
+  "TorsionBinTest.stored": [
+    "com.actelion.research.chem.conf.TorsionDB#getTorsionBinCounts(Ljava/lang/String;)[B",
+    "com.actelion.research.chem.conf.TorsionDB#getTorsions(Ljava/lang/String;)[S",
+    "com.actelion.research.chem.conf.TorsionDB#initialize(I)V"
   ],
   "TorsionChoiceTest.equality": [
     "com.actelion.research.chem.SmilesParser#<init>()V",

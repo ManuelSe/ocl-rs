@@ -189,6 +189,7 @@ class ReleaseEvidence(unittest.TestCase):
             "graph/mutation": {"edge": ["T.edge", "T.control"], "default": []}
         }
         self.current["calls"] = deepcopy(self.runs["calls"])
+        self.current["outputs"] = {k: digest(v) for k, v in self.reports.items()}
         self.bind()
 
     def bind(self):
@@ -257,6 +258,8 @@ class ReleaseEvidence(unittest.TestCase):
         self.assertFalse(self.evaluate())
         # An independent inventory can genuinely contain no discrepancies.
         del self.current["inputs"]["D/scientific"]
+        self.assertFalse(self.evaluate())
+        del self.current["outputs"]["D/scientific"]
         self.assertTrue(self.evaluate())
 
     def test_original_coverage_rows(self):
@@ -350,6 +353,7 @@ class ReleaseEvidence(unittest.TestCase):
         self.runs["passed"].append(test)
         self.reports["ci"]["evidence"]["passed"].append(test)
         self.runs["artifacts"]["ci"]["output"] = digest(self.reports["ci"])
+        self.current["outputs"]["ci"] = digest(self.reports["ci"])
         self.runs["calls"][test] = ["C.h"]
         self.scope["signatures"]["C.h"]["normal"].append(test)
         self.group("C.other", test=test)
@@ -399,6 +403,7 @@ class ReleaseEvidence(unittest.TestCase):
                 self.reports[b]["input"] = source
                 results = self.runs["artifacts"]
                 results[b].update(input=source, output=digest(self.reports[b]))
+                self.current["outputs"][b] = digest(self.reports[b])
                 self.bind()
                 self.assertTrue(self.evaluate())
                 left, right = results[a], results[b]
@@ -440,7 +445,46 @@ class ReleaseEvidence(unittest.TestCase):
                 self.bind()
                 self.assertFalse(self.evaluate())
 
+    def test_original_outputs(self):
+        for role in self.reports:
+            with self.subTest(role=role):
+                self.build()
+                self.current["outputs"][role] = digest("another run")
+                self.assertFalse(self.evaluate())
+                del self.current["outputs"][role]
+                self.assertFalse(self.evaluate())
+        self.build()
+        self.current["outputs"]["extra"] = digest("extra")
+        self.assertFalse(self.evaluate())
+
+    def test_rebound_observations(self):
+        # Each substitution on its own satisfies the role-specific constraints.
+        for role in ("ci", "benchmark", "replay", "stochastic"):
+            with self.subTest(role=role):
+                self.build()
+                prior = self.anchor
+                data = self.reports[role]["evidence"]
+                if role == "ci":
+                    data["run"] = "another passing job"
+                elif role == "benchmark":
+                    data["memory"]["f1"]["elapsedNs"] += 1
+                elif role == "replay":
+                    data["first"]["raw"] = digest("other trace")
+                else:
+                    # Preserve counts but change which seed produced each outcome.
+                    values = data["outcome"]["left"]
+                    values[0], values[1] = values[1], values[0]
+                self.runs["artifacts"][role]["output"] = digest(self.reports[role])
+                self.bind()
+                self.assertFalse(self.evaluate())
+                self.current["outputs"][role] = digest(self.reports[role])
+                self.assertTrue(self.evaluate())
+                self.anchor = prior
+                self.assertFalse(self.evaluate())
+
     def remeasure(self, role):
+        # Simulate agreement of the separately retained output in semantic controls.
+        self.current["outputs"][role] = digest(self.reports[role])
         self.runs["artifacts"][role]["output"] = digest(self.reports[role])
         self.bind()
         return self.evaluate()

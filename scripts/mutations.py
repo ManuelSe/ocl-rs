@@ -1455,6 +1455,14 @@ def domain_specs():
             "methaneFirst",
             "assertEquals(R[k], term.rstar_ij, 2e-14);",
         ),
+        (
+            "conf/TorsionDB",
+            "ti.frequency[frequency.length-i-1]",
+            "ti.frequency[i]",
+            "NaturalInverseTest",
+            "missingOrientations",
+            "assertEquals(site[1], r.getDefaultFrequencies()[k]);",
+        ),
     ]
 
 

@@ -8708,5 +8708,15 @@
     "evidence": "docs/uniform-rings.md",
     "observed": "A nine-membered fluorinated ring is labelled nonchiral. Its IDCode is read back as the opposite enantiomer.",
     "expected": "The two enantiomers are distinct. Encoding and decoding must preserve the one that was supplied."
+  },
+  {
+    "id": "torsion-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "TorsionBinTest.reflected",
+    "control": "TorsionBinTest.stored",
+    "evidence": "docs/torsion-bins.md",
+    "observed": "The count of 127 at zero degrees is returned at 355 degrees after reflection. All 323 generated histograms are shifted.",
+    "expected": "The zero-degree bin stays fixed. Counts at 5 and 355 degrees exchange places."
   }
 ]

@@ -1008,6 +1008,12 @@
       "mutated": "c488482e578904b522c88334ab19e1b687897ecf07ed7acb85be038b2d9fff46",
       "owner": "forcefield/mmff/VanDerWaals",
       "test": "VdwMixingTest.methaneFirst"
+    },
+    {
+      "assertion": "assertEquals(site[1], r.getDefaultFrequencies()[k]);",
+      "mutated": "55065ae14a490e7a9f7f1a6626324e79b623e02026044b755bc029b28bca6d37",
+      "owner": "conf/TorsionDB",
+      "test": "NaturalInverseTest.missingOrientations"
     }
   ]
 }

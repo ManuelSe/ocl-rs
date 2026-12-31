@@ -872,7 +872,8 @@
     "smilemixture-002",
     "smilepair-001",
     "pdb-021",
-    "chirality-006"
+    "chirality-006",
+    "torsion-006"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

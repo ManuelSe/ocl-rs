@@ -420,6 +420,7 @@
       "NamedGroupTest",
       "NativeReaderTest",
       "NativeRefinementTest",
+      "NaturalInverseTest",
       "NestedStereoTest",
       "NeuralCopyTest",
       "NeuralLearningTest",
@@ -612,6 +613,7 @@
       "SynthonRankingTest",
       "TautomerStateTest",
       "TerminalAcceptorGradientTest",
+      "TorsionBinTest",
       "TorsionChoiceTest",
       "TorsionDerivativeTest",
       "TorsionIntervalTest",
@@ -632,6 +634,7 @@
       "UniformReturnTest",
       "UniformRingTest",
       "UniqueViewsTest",
+      "VdwMixingTest",
       "VectorGeometryAuditTest",
       "VectorResidualTest",
       "VectorSimilarityAuditTest",
@@ -645,8 +648,7 @@
       "WMFExportTest",
       "WeightedDrawTest",
       "WeightedSampleTest",
-      "WindowHistogramTest",
-      "VdwMixingTest"
+      "WindowHistogramTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

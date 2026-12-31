@@ -47,10 +47,34 @@ independent record. Separate controls allow a genuinely changed input
 or count when the independent comparison and a new review agree. An
 old review digest fails against each of the nine revised inputs.
 
-Run `python3 scripts/test_release.py`. The 45 tests include omission,
-null and wrong-container checks at 1,857 positions, including 46 in
-the independent comparison, for 5,571 damaged fixtures. The comparison
+Run `python3 scripts/test_release.py`. The 47 tests include omission,
+null and wrong-container checks at 1,867 positions, including 56 in
+the independent comparison, for 5,601 damaged fixtures. The comparison
 uses synthetic data throughout. Authenticating the external review,
 establishing the completeness of the inventory and retrieving original
 reports remain production requirements. Copying the independent fields
 from a submitted packet would defeat these checks.
+
+## Original report outputs
+
+The independent comparison now requires an output digest for each
+role in an additional outputs map. Retain the digest of the original
+role report at execution time independently of the submitted archive.
+Match its exact role, input, binding, status and evidence. Digest
+matching alone does not authenticate any of these records.
+
+The previous rehearsal at 9756829 accepted each of these substitutions
+when the enclosing report, archive and dummy review were rebuilt.
+
+* Replace a passing CI run identifier with a different identifier.
+* Change a benchmark fork time by one nanosecond.
+* Substitute the first raw replay hash while keeping all projections.
+* Exchange two different binary outcomes on the same side of a
+  stochastic comparison. The mean remains unchanged.
+
+The new rehearsal rejects all four, accepts a new independent output
+and corresponding new review in each case, and then rejects the
+previous review. Omitted and extra output roles are also rejected.
+For the semantic controls the fixture updates the independent output
+digest to agree with the altered report. This keeps malformed content
+tests sensitive to the role checks themselves.

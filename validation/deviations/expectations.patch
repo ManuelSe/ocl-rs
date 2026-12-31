@@ -5643,3 +5643,13 @@
 
    private static StereoMolecule parse(String s) {
      var parser = new SmilesParser(SmilesParser.SMARTS_MODE_IS_SMILES);
+--- a/TorsionBinTest.java
++++ b/TorsionBinTest.java
+@@ -4,6 +4,6 @@
+ import org.junit.jupiter.api.Test;
+
+ class TorsionBinTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String FULL = "gJXH@jAJzj@zhYIt[NCEM}@xIB";
+   private static final String HALF = "daxH@@RYvjxHaAtdNM|pK[{X";

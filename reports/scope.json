@@ -1996,7 +1996,7 @@
   "groups": {
     "coordinates": {
       "both": 628,
-      "branch": 4887,
+      "branch": 4890,
       "branchTotal": 5867,
       "declarations": 805,
       "entered": 642,
@@ -2095,12 +2095,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6452,
+      "branch": 6451,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13329,
+      "line": 13327,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -2152,7 +2152,7 @@
   "inventory": "5bf8ef79173f826665e68ce9fb6c79cb53453475a91ce3e0fded2482ad5de551",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "74043aac274f314a68c482e4cdb4921139971842ae527619d15e7f00e99a6317",
+  "records": "5e73aa41f9c10b5cbdb5d9e54cf4c58144bfd343ea1d26d29ae6b6843a28c371",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2180,5 +2180,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "b634c8926114b9b7358ada0d25f6aeb9e76751e064d7cc072e09062b5874d3d2"
+  "tests": "6a8f26ab083a470ac4087bcacea933fa763e2cca02fd841fa7bfe885a28bc0ca"
 }
