@@ -17,6 +17,54 @@ class InventoryTest(unittest.TestCase):
         cls.binary = cls.data["compiledOnly"]
         cls.key = next(k for k, r in cls.api.items() if len(r.get("captures", [])) == 5)
 
+    def test_named_helper(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from common import jar, java, loads, output
+
+        # Resolve real declarations without running the synthetic test methods.
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Bridge.java").write_text(
+                """package com.actelion.research.chem.mmp;
+import com.actelion.research.chem.Molecule;
+import java.util.function.ToIntFunction;
+public class Bridge {
+    public static int count(Molecule m) { return total(m); }
+    private static int total(Molecule m) {
+        ToIntFunction<Molecule> f = Molecule::getAllBonds;
+        return m.getAllAtoms() + f.applyAsInt(m);
+    }
+    public static int count(Molecule m, int i) { return m.getAtomicNo(i); }
+    public static Object hidden() throws Exception { return new MMPairs(); }
+    public static int unused(Molecule m) { return m.getAtomCharge(0); }
+}
+"""
+            )
+            (root / "Calls.java").write_text(
+                """import com.actelion.research.chem.Molecule;
+import com.actelion.research.chem.mmp.Bridge;
+import org.junit.jupiter.api.Test;
+class Calls {
+    @Test void mapped() { Bridge.count(null); }
+    @Test void other() { Bridge.count(null, 1); }
+    @Test void direct() { new Molecule(); }
+    @Test void hidden() throws Exception { Bridge.hidden(); }
+}
+"""
+            )
+            calls = loads(output(*java("Evidence", root, jar), timeout=60))
+        owner = "com.actelion.research.chem.Molecule#"
+        self.assertEqual(
+            calls,
+            {
+                "Calls.mapped": [owner + "getAllAtoms()I", owner + "getAllBonds()I"],
+                "Calls.other": [owner + "getAtomicNo(I)I"],
+                "Calls.direct": [owner + "<init>()V"],
+                "Calls.hidden": [],
+            },
+        )
+
     def test_measured_inputs(self):
         from pathlib import Path
         from review import generated

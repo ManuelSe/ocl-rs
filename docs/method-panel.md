@@ -552,3 +552,13 @@ All 8,189 signatures in the overlap have a hit. The 953 missing
 pairs and 1,739 unmapped declarations are unchanged. The additional
 checks compare configurations under group renumbering and inversion
 using already exercised APIs.
+
+## January 1 · Line search and packaged test helpers
+
+All nine additional pairs matched in both orders. Following helpers
+in named packages contributes two ATA constructor calls and three
+calls to Lnsrch. The other four pairs are optimizer calls from the two
+recovery tests. The panel matched 41,331 of 42,284 pairs, including
+at least one match for all 8,191 common signatures. The same 953 pairs
+lack a match. Of the 1,737 declarations without a direct test reference,
+431 were entered, 1,162 were unentered and 144 lacked counters.

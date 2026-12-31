@@ -386,9 +386,9 @@
       "public": 10
     },
     "com.actelion.research.chem.optimization": {
-      "both": 12,
+      "both": 13,
       "entered": 13,
-      "explicit": 15,
+      "explicit": 16,
       "public": 16
     },
     "com.actelion.research.chem.phesa": {
@@ -680,9 +680,9 @@
       "public": 4
     },
     "smile.math.matrix": {
-      "both": 168,
+      "both": 169,
       "entered": 187,
-      "explicit": 200,
+      "explicit": 201,
       "public": 220
     },
     "smile.math.random": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8189,
+    "both": 8191,
     "entered": 8622,
-    "explicit": 8529,
+    "explicit": 8531,
     "public": 10268
   }
 }

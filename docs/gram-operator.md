@@ -35,3 +35,14 @@ magnitude at most 252 are exactly representable. No tolerance is
 needed. Both forms of entry lookup, both Gram requests on the operator
 itself and four scaled or accumulating methods throw without changing
 the supplied output. Large dense threshold behavior is outside scope.
+
+## Attribution through a Java package
+
+The inventory now follows test methods declared in named packages,
+including private helpers. This recovers two calls to the same public
+ATA constructor via GramAccess in products and unsupported. Both had
+previously been attributed only indirectly by suite-wide execution.
+The constructor belongs to a package-private class. Its visibility
+to library clients has not changed. A [scanner fixture](../scripts/test_inventory.py)
+checks overloads and a method reference, excludes a disconnected
+helper and keeps a package-private upstream constructor out of the map.

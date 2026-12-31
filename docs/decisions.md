@@ -2554,3 +2554,20 @@ partitions must have identical encodings. Report that diagnostic
 separately. Keep the cases with reflected arms in a separate stratum,
 including all mismatches. Require the [same parent](group-order.md)
 and check both the individual and combined changes before review.
+
+## January 1 · Line-search side effects
+
+Use an analytic objective and the best evaluated point to test the
+reversal. Check the first accepted step as well as the final answer.
+A better result on one objective can move an unrelated docking pose
+in either direction. Keep both failing trajectory comparisons visible
+in the [combined trial](line-recovery.md) while checking the delivered
+coordinates and scores independently. No exception has been approved.
+
+## December 31 · Package access in tests
+
+Resolve test calls through methods declared in the analyzed sources,
+regardless of package. Apply the public-member filter to calls into
+the upstream binary, preserve the declaring type's visibility and
+measure actual entry separately. This corrects attribution for
+[GramAccess](gram-operator.md) and the line-search bridge.

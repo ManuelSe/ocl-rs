@@ -5895,3 +5895,14 @@
    static final int[] HELPERS = {
      0,
      cHelperNeighbours,
+--- a/LineRecoveryTest.java
++++ b/LineRecoveryTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class LineRecoveryTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static class Dyadic implements Evaluable {
+     final double origin, target, k;

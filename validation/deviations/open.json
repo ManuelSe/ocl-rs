@@ -8938,5 +8938,15 @@
     "evidence": "docs/group-order.md",
     "observed": "The drawings encode the same alternatives but return different IDs.",
     "expected": "The identity must be unchanged by inversion of either complete group."
+  },
+  {
+    "id": "force-021",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LineRecoveryTest.reverse",
+    "control": "LineRecoveryTest.acceptedOrRejected",
+    "evidence": "docs/line-recovery.md",
+    "observed": "The first step lowers the objective. The reduced step is then taken from the start in the wrong direction.",
+    "expected": "Reversing the search direction must preserve the selected point and negate its projected slope."
   }
 ]

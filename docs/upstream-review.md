@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [892 characterizations](../validation/deviations/open.json) remain
+All [893 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -994,6 +994,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| force-021 | Reversing a search direction loses a lower-energy trial on a smooth quadratic. | [Impact and controls](line-recovery.md) · S2-A, local review |
 | canonical-014 | Renumbering two AND groups changes the ID of the same chain or ring. | [Controls](group-order.md) · S2-A in canonical-group-012 |
 | canonical-015 | Inverting the opposite single-member group on a substituted cyclobutane changes its ID. | [Controls](group-order.md) · S2-A in canonical-group-012 |
 | som-004 | Restored maps lack per-row search history. | [Evidence](som-scoring.md) · som-group-001 S2-A |

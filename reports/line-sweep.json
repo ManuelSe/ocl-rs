@@ -1,0 +1,122 @@
+{
+  "both": {
+    "changed": 2982,
+    "changedElsewhere": 0,
+    "converged": 27528,
+    "firstSearchAccepted": 27528,
+    "improved": 2982,
+    "lostBest": 0,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "63b7f9e2883cdfb5b6cd99aaf91e98c0cfdec421f84249f22ed9e69b8b652c4d",
+    "worse": 0
+  },
+  "current26": {
+    "changed": 0,
+    "changedElsewhere": 0,
+    "converged": 24546,
+    "firstSearchAccepted": 24546,
+    "improved": 0,
+    "lostBest": 2982,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "cd90f8d0c3d15a5725665db68c559e5b99296992a73aa77c066982a2628313ca",
+    "worse": 0
+  },
+  "force-021": {
+    "changed": 2982,
+    "changedElsewhere": 0,
+    "converged": 27528,
+    "firstSearchAccepted": 27528,
+    "improved": 2982,
+    "lostBest": 0,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "63b7f9e2883cdfb5b6cd99aaf91e98c0cfdec421f84249f22ed9e69b8b652c4d",
+    "worse": 0
+  },
+  "master": {
+    "changed": 0,
+    "changedElsewhere": 0,
+    "converged": 24546,
+    "firstSearchAccepted": 24546,
+    "improved": 0,
+    "lostBest": 2982,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "cd90f8d0c3d15a5725665db68c559e5b99296992a73aa77c066982a2628313ca",
+    "worse": 0
+  },
+  "pin": {
+    "changed": 0,
+    "changedElsewhere": 0,
+    "converged": 24546,
+    "firstSearchAccepted": 24546,
+    "improved": 0,
+    "lostBest": 2982,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "cd90f8d0c3d15a5725665db68c559e5b99296992a73aa77c066982a2628313ca",
+    "worse": 0
+  },
+  "point": {
+    "changed": 2982,
+    "changedElsewhere": 0,
+    "converged": 27528,
+    "firstSearchAccepted": 27528,
+    "improved": 2982,
+    "lostBest": 0,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "06adbf0698ffa54d0e4cb9551462a907bf4174e4a39354349ad9cb8a0200a2b1",
+    "worse": 0
+  },
+  "pool": {
+    "changed": 2982,
+    "changedElsewhere": 0,
+    "converged": 27528,
+    "firstSearchAccepted": 27528,
+    "improved": 2982,
+    "lostBest": 0,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "63b7f9e2883cdfb5b6cd99aaf91e98c0cfdec421f84249f22ed9e69b8b652c4d",
+    "worse": 0
+  },
+  "slope": {
+    "changed": 0,
+    "changedElsewhere": 0,
+    "converged": 24546,
+    "firstSearchAccepted": 24546,
+    "improved": 0,
+    "lostBest": 2982,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "cd90f8d0c3d15a5725665db68c559e5b99296992a73aa77c066982a2628313ca",
+    "worse": 0
+  },
+  "union93": {
+    "changed": 0,
+    "changedElsewhere": 0,
+    "converged": 24546,
+    "firstSearchAccepted": 24546,
+    "improved": 0,
+    "lostBest": 2982,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "cd90f8d0c3d15a5725665db68c559e5b99296992a73aa77c066982a2628313ca",
+    "worse": 0
+  },
+  "union94": {
+    "changed": 2982,
+    "changedElsewhere": 0,
+    "converged": 27528,
+    "firstSearchAccepted": 27528,
+    "improved": 2982,
+    "lostBest": 0,
+    "reversals": 2982,
+    "rows": 27648,
+    "sha256": "63b7f9e2883cdfb5b6cd99aaf91e98c0cfdec421f84249f22ed9e69b8b652c4d",
+    "worse": 0
+  }
+}

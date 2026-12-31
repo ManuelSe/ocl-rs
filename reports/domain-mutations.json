@@ -1080,6 +1080,12 @@
       "mutated": "59d5a372a134f823c88dc6f401cc4e819bdf9f7c0c3ca12acacd7c06e88be9ff",
       "owner": "com.actelion.research.calc.VectorSOM",
       "test": "SomPersistenceTest.populationScales"
+    },
+    {
+      "assertion": "assertEquals(List.of(sign * .1), longStep.steps);",
+      "mutated": "c1b2118a712d33f92b4b945605b002eeef107091a0ede2ec9d22352763d9769a",
+      "owner": "optimization/Lnsrch",
+      "test": "LineProtocolTest.bounds"
     }
   ]
 }

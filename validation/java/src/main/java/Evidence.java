@@ -27,8 +27,8 @@ public class Evidence {
       void add(String caller) {
         var e = Inventory.trees.getElement(getCurrentPath());
         if (caller != null && e instanceof ExecutableElement) {
-          String pkg = Inventory.elements.getPackageOf(e).getQualifiedName().toString();
-          if (pkg.isEmpty()
+          // Follow source helpers in any package. Binary calls still require a public OCL member.
+          if (Inventory.trees.getTree(e) != null
               || (e.getModifiers().contains(Modifier.PUBLIC)
                   && e.getEnclosingElement() instanceof TypeElement owner
                   && Inventory.binary.containsKey(Inventory.name(owner)))) {

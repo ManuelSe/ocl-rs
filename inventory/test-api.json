@@ -17559,6 +17559,7 @@
     "smile.math.matrix.Matrix#trace()D"
   ],
   "GramOperatorTest.products": [
+    "smile.math.matrix.ATA#<init>(Lsmile/math/matrix/Matrix;)V",
     "smile.math.matrix.Matrix#atx([D[D)[D",
     "smile.math.matrix.Matrix#ax([D[D)[D",
     "smile.math.matrix.Matrix#isSymmetric()Z",
@@ -17568,6 +17569,7 @@
     "smile.math.matrix.Matrix#transpose()Lsmile/math/matrix/Matrix;"
   ],
   "GramOperatorTest.unsupported": [
+    "smile.math.matrix.ATA#<init>(Lsmile/math/matrix/Matrix;)V",
     "smile.math.matrix.Matrix#aat()Lsmile/math/matrix/Matrix;",
     "smile.math.matrix.Matrix#apply(II)D",
     "smile.math.matrix.Matrix#ata()Lsmile/math/matrix/Matrix;",
@@ -22322,6 +22324,23 @@
   "LineFindTest.empty": [
     "com.actelion.research.io.BufferedReaderHelper#skipUntilLineMatchesRegEx(Ljava/io/BufferedReader;Ljava/lang/String;)V",
     "com.actelion.research.io.BufferedReaderHelper#skipUntilLineMatchesRegEx(Ljava/io/BufferedReader;Ljava/lang/String;I)Ljava/lang/String;"
+  ],
+  "LineProtocolTest.bounds": [
+    "com.actelion.research.chem.optimization.Lnsrch#minimizeEnergyAroundDirection(Lcom/actelion/research/chem/optimization/Evaluable;D[D[DD)[Ljava/lang/Object;"
+  ],
+  "LineProtocolTest.constantSlope": [
+    "com.actelion.research.chem.optimization.Lnsrch#minimizeEnergyAroundDirection(Lcom/actelion/research/chem/optimization/Evaluable;D[D[DD)[Ljava/lang/Object;"
+  ],
+  "LineProtocolTest.twoOvershoots": [
+    "com.actelion.research.chem.optimization.Lnsrch#minimizeEnergyAroundDirection(Lcom/actelion/research/chem/optimization/Evaluable;D[D[DD)[Ljava/lang/Object;"
+  ],
+  "LineRecoveryTest.acceptedOrRejected": [
+    "com.actelion.research.chem.optimization.OptimizerLBFGS#<init>(ID)V",
+    "com.actelion.research.chem.optimization.OptimizerLBFGS#optimize(Lcom/actelion/research/chem/optimization/Evaluable;)[D"
+  ],
+  "LineRecoveryTest.reverse": [
+    "com.actelion.research.chem.optimization.OptimizerLBFGS#<init>(ID)V",
+    "com.actelion.research.chem.optimization.OptimizerLBFGS#optimize(Lcom/actelion/research/chem/optimization/Evaluable;)[D"
   ],
   "LineWeightsTest.unit": [
     "com.actelion.research.util.NumericalRecipes#fit([D[DI[DI)V"

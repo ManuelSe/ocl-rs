@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2027-01-01
 
-**Rust CLOSED.** 892 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 893 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -16,6 +16,7 @@
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
 | [Population replay](population-replay.md) | Six captures, 2,186 frames and 1,024 first returns | Ordered seed and geometric checks on one protocol |
+| [Line search](line-recovery.md) | 27,648 quadratics per build and 48 pose scores | 120 steep cases remain. Two downstream comparisons fail with the proposal |
 | [Group order and recovered centres](group-order.md) | 512 chains and 97,664 rings per build | Renumbering and inversion defects. Separate axis cases retained |
 | [Self-organizing maps](som-scoring.md) | 10,800 queries per build and one-cell training | Original quick match, interpolation and weight failures |
 | [Regression settings](parameter-coverage.md) | Ten tests and one response-scale mutation | Constructor intent and automatic tuning remain open |
@@ -566,11 +567,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1161 differences across
-892 focused regressions and 269 related methods. All 831 distinct paired
+time with proposed expectations. The pin produced 1162 differences across
+893 focused regressions and 269 related methods. All 832 distinct paired
 controls passed.
 
-The 3387 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3392 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -621,8 +622,8 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8529 of 13,582 public
-declarations, leaving 5,053 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8531 of 13,582 public
+declarations, leaving 5,051 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 613
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
@@ -630,7 +631,7 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 expressions and retains eight unlinked assets.
 
 Of 10,268 public methods and constructors, [8,622 were entered](../reports/reach.json)
-(84.0%), 8529 were explicitly called (83.1%) and 8189 were both entered and explicitly called. 340 targets without a measured entry
+(84.0%), 8531 were explicitly called (83.1%) and 8191 were both entered and explicitly called. 340 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

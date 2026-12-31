@@ -191,7 +191,7 @@ def validate(folder):
         owner = qualified_owner(row["owner"])
         groups[scope.domain(owner)] += 1
     # These six have state-trace witnesses. Keep their own record format.
-    require(len(graph) == 6 and len(mutations) == 180, "unexpected mutation inventory")
+    require(len(graph) == 6 and len(mutations) == 181, "unexpected mutation inventory")
     require(binding(folder) == bound, "changed during collection")
     check(stages, {name: read(path(name, folder)) for name in outputs})
     check(stages, {name: receipt(name, bound, folder) for name in outputs})

@@ -1551,6 +1551,14 @@ def domain_specs():
             "populationScales",
             "assertArrayEquals(expected, normalized);",
         ),
+        (
+            "optimization/Lnsrch",
+            "final double STPMAX = .1;",
+            "final double STPMAX = .11;",
+            "LineProtocolTest",
+            "bounds",
+            "assertEquals(List.of(sign * .1), longStep.steps);",
+        ),
     ]
 
 

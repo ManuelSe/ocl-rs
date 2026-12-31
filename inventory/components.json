@@ -340,6 +340,8 @@
       "LigandOrderTest",
       "LigandStrainSumTest",
       "LineFindTest",
+      "LineProtocolTest",
+      "LineRecoveryTest",
       "LineWeightsTest",
       "LinearAlgebraAuditTest",
       "LinearSvmTest",

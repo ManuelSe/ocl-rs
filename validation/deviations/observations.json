@@ -527,6 +527,7 @@
   "LigandOrderTest.fresh": "org.opentest4j.AssertionFailedError check:36",
   "LigandStrainSumTest.internalContributions": "org.opentest4j.AssertionFailedError singlePair:51",
   "LineFindTest.empty": "org.opentest4j.AssertionFailedError empty:18",
+  "LineRecoveryTest.reverse": "org.opentest4j.AssertionFailedError reverse:57",
   "LineWeightsTest.weights": "org.opentest4j.AssertionFailedError check:24",
   "LinearAlgebraAuditTest.wideFactors": "java.lang.ArrayIndexOutOfBoundsException factors:61",
   "LinkageDistancesTest.reversed": "org.opentest4j.AssertionFailedError reversed:102",
