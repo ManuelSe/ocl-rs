@@ -680,8 +680,8 @@
       "public": 4
     },
     "smile.math.matrix": {
-      "both": 166,
-      "entered": 175,
+      "both": 168,
+      "entered": 187,
       "explicit": 200,
       "public": 220
     },
@@ -736,8 +736,8 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8104,
-    "entered": 8570,
+    "both": 8106,
+    "entered": 8582,
     "explicit": 8441,
     "public": 10268
   }

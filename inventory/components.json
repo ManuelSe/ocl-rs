@@ -279,6 +279,7 @@
       "GenericGeometryTest",
       "GeometryCalculatorTest",
       "GlobularityGeometryTest",
+      "GramOperatorTest",
       "GraphBondMaskTest",
       "GraphConstructionTest",
       "GraphEditTest",

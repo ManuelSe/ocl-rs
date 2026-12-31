@@ -1415,6 +1415,14 @@ def domain_specs():
             "terminalCarbon",
             "assertEquals(count, m.getStereoCenterCount());",
         ),
+        (
+            "smile.math.matrix.ATA",
+            "AtA.ax(x, y);",
+            "AtA.ax(x, y); y[0] += 1;",
+            "GramOperatorTest",
+            "products",
+            "assertArrayEquals(expected, y, 0.0);",
+        ),
     ]
 
 
@@ -1503,6 +1511,11 @@ def domain_mutant(cp, owner, old, new, suite, method, assertion):
                 "com.actelion.research.gui.clipboard.external.ChemDrawCDX": 4,
             }[owner]
             prefix = "Using JAXP/SAX XML parser.\n" * documents
+        if owner == "smile.math.matrix.ATA":
+            prefix = (
+                "smile-netlib module is not available in the classpath. "
+                "Pure Java matrix library will be employed.\n"
+            )
         require(result == prefix + "caught", "unverified failure " + test_id)
         return dict(
             owner=owner, mutated=sha(mutant), test=test_id, assertion=assertion
@@ -1528,7 +1541,7 @@ def compile_witnesses(changes, build):
     for owner, _, _, suite, method, _ in changes:
         cls = qualified_owner(owner)
         calls.append(
-            f'case "{owner}:{suite}.{method}": verifyOrigin({cls}.class, args[3]); '
+            f'case "{owner}:{suite}.{method}": verifyOrigin("{cls}", args[3]); '
             f"new {suite}().{method}(); break;"
         )
     witness.write_text(
@@ -1537,7 +1550,9 @@ import java.nio.file.Path;
 import org.opentest4j.AssertionFailedError;
 
 class Witness {
-  static void verifyOrigin(Class<?> target, String expected) throws Exception {
+  static void verifyOrigin(String name, String expected) throws Exception {
+    // A package-private implementation may sit behind a public interface.
+    Class<?> target = Class.forName(name, false, Witness.class.getClassLoader());
     var actual = Path.of(target.getProtectionDomain().getCodeSource().getLocation().toURI());
     if (!actual.toRealPath().equals(Path.of(expected).toRealPath()))
       throw new AssertionError("wrong source for " + target.getName());

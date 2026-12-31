@@ -4,6 +4,7 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Gram operators](gram-operator.md) | 98 operators and 560 exact vector products | Small matrices, both dispatch paths |
 | [PubChem graphs](pubchem.md) | 359,715 records, 15,709,041 atoms, 16,141,225 bonds | 25 conflicting bond annotations in eight records |
 | [PubChem configurations](pubchem-stereo.md) | 123,271 sites across 36,673 records | One angular tie, 125 unassigned by RDKit, 76 parity conflicts |
 | [Alditols](alditols.md) | 2,046 words, 4,092 isotope removals, 10,230 decodes | Linear saturated chains |
@@ -511,7 +512,7 @@ time with proposed expectations. The pin produced 1134 differences across
 865 focused regressions and 269 related methods. All 804 distinct paired
 controls passed.
 
-The 3283 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3286 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -566,8 +567,8 @@ partial groups and no exclusions. The [inventory audit](inventory-audit.md) reco
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,570 were entered](../reports/reach.json)
-(83.5%), 8441 were explicitly called (82.2%) and 8104 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,582 were entered](../reports/reach.json)
+(83.6%), 8441 were explicitly called (82.2%) and 8106 were both entered and explicitly called. 335 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

@@ -310,3 +310,16 @@ The new unmatched pair is AlditolTest.reversalAndMirror calling
 Molecule.setAtomMass through a shared helper. That test only compares
 unlabelled molecules. The terminalCarbon test enters the mass setter
 and requires symmetry to be restored. All 933 earlier gaps remain.
+
+## December 31 Gram windows
+
+The 3,286-test panel recorded 40,420 matches in 41,361 pairs across
+3,275 tests. All 8,106 shared signatures had a stable match. The
+934 previous unmatched pairs remain. The seven additions are dispatch
+cases. Five older calls on JMatrix now appear in the panel because
+the Gram view enters Matrix.isSymmetric and Matrix.setSymmetric
+elsewhere. GramOperatorTest.products and unsupported call isSymmetric
+and apply on ATA, which overrides both. The [dispatch audit](dispatch.md)
+explains the difference between an interface target and its receiver.
+Two unmapped audits gave 1,203 unentered, 476 indirect and 148 without
+a method counter.

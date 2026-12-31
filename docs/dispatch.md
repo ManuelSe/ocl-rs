@@ -141,3 +141,64 @@ metadata in the JaCoCo XML changes.
 The 513-test run repeated the static cross-check for all 22 targets.
 The additional entered implementation was AngleConstraint.getFGValue.
 Its counter does not identify a particular call through the interface.
+
+## December 31 · entry markers before matrix defaults
+
+At 0f315f8 the explicit calls without a measured entry covered 337
+declarations. The [receiver study](receivers.md) handled the 295
+abstract or interface declarations, including 13 events in seven
+isolated runs. All 295 were attempted and 293 had normal returns.
+Only 256 had a candidate implemented in the pinned jar among the
+actual receivers. This last count can include a declaration also
+implemented by test code. The separate static inventory listed 265
+with at least one plausible body showing a hit anywhere in the suite.
+
+For the 13 concrete methods and constructors and 29 generated enum
+methods, use the existing [method windows](method-windows.md) with
+a different target list. From that checkout, after coverage, set
+COMBINED to the jar built from tree 45124585. Use the same JDK and
+Python environment as the full method panel.
+
+```sh
+python3 scripts/dispatch.py >reports/local/dispatch.json
+PYTHONPATH=scripts python3 - "$COMBINED" <<'PY'
+import json
+from pathlib import Path
+import sys
+from method_windows import capture
+
+rows = json.loads(Path("reports/local/dispatch.json").read_text())["targets"]
+targets = {
+    k: dict(calls=v["roots"], component=k.split("#")[0])
+    for k, v in rows.items()
+    if v["kind"] in ("concrete", "enum-values", "enum-valueOf")
+}
+report = capture(targets, Path(sys.argv[1]))
+Path("reports/local/direct.json").write_text(json.dumps(report, sort_keys=True))
+PY
+```
+
+Two runs matched on all 34 tests. The ordinary JaCoCo runs matched
+none of the 59 pairs in either order. Temporary entry markers in a
+separate diagnostic JVM saw 47 pairs on the pin and 54 with the
+combined proposals and corresponding challenge expectations. Both
+entered all 41 enum pairs. Six calls on the pin entered four concrete
+bodies, Molecule3D.clear, IdoScore.updateState,
+EvaluableFlexibleOverlap.clone and ModelXYIndex.getDeepClone.
+
+The corrected assertions additionally reach Math.sd and six members
+of RegressionModelCalculatorOptimumFactors. All five pairs remaining
+on both builds target Matrix.isSymmetric or Matrix.setSymmetric. The
+factory supplies a JMatrix with overrides. The subsequently added
+[Gram operator checks](gram-operator.md) exercise both defaults on
+an interface view and enter the internal implementation on dense
+and matrix-free inputs. Keep the diagnostic counts separate from the
+unmodified jar coverage.
+
+After adding the Gram panel, both diagnostic runs gave the same 40
+targets and 54 pairs across 30 tests. All 54 pairs still lacked an
+ordinary match within those tests. Direct markers recorded 47 on
+the pin and 54 with the combined proposals. The five Matrix pairs
+left this particular audit because separate tests now enter the two
+defaults. That does not imply that the five original callers reach
+the default implementations.

@@ -2165,3 +2165,14 @@ ambiguous sites.
 Use orbit counts and traversal permutations for [alditols](alditols.md).
 Request new helpers after isotope removal. This protects the case
 where the formerly distinguishable ends become interchangeable.
+
+## December 31 · Matrix defaults and internal implementations
+
+Use a test-only package helper for the operator returned internally
+by Matrix.svd. Exercise the public Matrix interface on both a factory
+object and a minimal view. Attribute a default body only when execution
+enters it. Resolve each mutated owner without initialization through
+the witness class loader and compare its real origin path before
+invoking its test. This permits package-private owners without making
+any production class public. Keep the factory's exact pure Java
+diagnostic in the expected mutation transcript for ATA alone.

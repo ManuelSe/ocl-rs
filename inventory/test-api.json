@@ -17288,6 +17288,33 @@
     "com.actelion.research.chem.conf.Conformer#setCoordinates(ILcom/actelion/research/chem/Coordinates;)V",
     "com.actelion.research.chem.prediction.GlobularityCalculator#assessGlobularityFromSVD(Lcom/actelion/research/chem/conf/Conformer;)D"
   ],
+  "GramOperatorTest.metadata": [
+    "smile.math.matrix.Matrix#diag()[D",
+    "smile.math.matrix.Matrix#eye(I)Lsmile/math/matrix/DenseMatrix;",
+    "smile.math.matrix.Matrix#isSymmetric()Z",
+    "smile.math.matrix.Matrix#setSymmetric(Z)V",
+    "smile.math.matrix.Matrix#trace()D"
+  ],
+  "GramOperatorTest.products": [
+    "smile.math.matrix.Matrix#atx([D[D)[D",
+    "smile.math.matrix.Matrix#ax([D[D)[D",
+    "smile.math.matrix.Matrix#isSymmetric()Z",
+    "smile.math.matrix.Matrix#ncols()I",
+    "smile.math.matrix.Matrix#newInstance([[D)Lsmile/math/matrix/DenseMatrix;",
+    "smile.math.matrix.Matrix#nrows()I",
+    "smile.math.matrix.Matrix#transpose()Lsmile/math/matrix/Matrix;"
+  ],
+  "GramOperatorTest.unsupported": [
+    "smile.math.matrix.Matrix#aat()Lsmile/math/matrix/Matrix;",
+    "smile.math.matrix.Matrix#apply(II)D",
+    "smile.math.matrix.Matrix#ata()Lsmile/math/matrix/Matrix;",
+    "smile.math.matrix.Matrix#atxpy([D[D)[D",
+    "smile.math.matrix.Matrix#atxpy([D[DD)[D",
+    "smile.math.matrix.Matrix#axpy([D[D)[D",
+    "smile.math.matrix.Matrix#axpy([D[DD)[D",
+    "smile.math.matrix.Matrix#eye(I)Lsmile/math/matrix/DenseMatrix;",
+    "smile.math.matrix.Matrix#get(II)D"
+  ],
   "GraphBondMaskTest.missingEndpoints": [
     "com.actelion.research.chem.ExtendedMolecule#copyMoleculeByBonds(Lcom/actelion/research/chem/ExtendedMolecule;[ZZ[I)[I",
     "com.actelion.research.chem.Molecule#addAtom(I)I",

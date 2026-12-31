@@ -515,3 +515,14 @@ removal the two ends of the shortest [alditol](alditols.md) are
 identical. The mutant retains a count of one where zero centres are
 possible. AlditolTest.terminalCarbon checks the count after requesting
 CIP helpers.
+
+## Gram operator
+
+Add one to the first returned entry of the dense Gram product.
+[GramOperatorTest.products](../validation/java/src/test/java/GramOperatorTest.java)
+starts with the one-by-one matrix [−6]. The unit vector must give 36.
+The mutation produces 37 at the zero-delta assertion. The witness
+loads the package-private class by name, checks the code source of
+both copies and accepts only the expected matrix factory message
+followed by the assertion receipt. The first full attempt rejected
+the extra factory message even though the assertion fired.

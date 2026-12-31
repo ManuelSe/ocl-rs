@@ -6,6 +6,20 @@ the domain matrix. Review the [865 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 matrix dispatch
+
+The [Gram panel](gram-operator.md) compares 560 multiplies with
+independent row or column dot products. The [dispatch audit](dispatch.md)
+prompted direct tests of inherited Matrix methods. The previous
+factory object reached overrides. Keep the package access helper
+under tests. Extending mutation origin checks to package-private
+classes preserved the check on the exact failing assertion.
+
+The [hosted replay of 0c2f204](https://github.com/ManuelSe/ocl-rs/actions/runs/52938520032)
+confirmed 3,281 tests and 168 mutations. Scope, reach and mutation
+artifacts matched locally. The [hosted replay of 0f315f8](https://github.com/ManuelSe/ocl-rs/actions/runs/52943954752)
+confirmed 3,283 tests with matching scope, reach and mutation reports.
+
 ## December 31 PubChem and isotope symmetry
 
 The [first PubChem interval](pubchem.md) yielded 359,715 development
@@ -1045,11 +1059,11 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,283 passed, zero skipped |
+| JUnit on the unchanged pin | 3,286 passed, zero skipped |
 | Proposed corrections on the pin | 1,134 expected differences across 865 findings, 804 distinct paired controls passed |
-| Combined local proposals | 3,282 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 169 detected at their required assertions |
-| Public methods and constructors | 8,570 of 10,268 entered, 8,104 both explicitly called and entered |
+| Combined local proposals | 3,285 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 170 detected at their required assertions |
+| Public methods and constructors | 8,582 of 10,268 entered, 8,106 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 323 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
@@ -1771,7 +1785,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3283 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3286 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1876,9 +1890,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8441 explicit public targets, 8,570 measured method or constructor entries,
+- 8441 explicit public targets, 8,582 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 924 inputs and the resource digest. Verify rejects 17 damaged
+  binds 926 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)
