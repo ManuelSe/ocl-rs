@@ -1,0 +1,439 @@
+{
+  "builds": [
+    "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "d30e923173c37d2bc0819565fa11902a0cfb809eb884d91107cf21c837d5e45a",
+    "2b1d8abe225c9fd172aa172199620092571b7cb7060f58ff7a3257ac772a51d7"
+  ],
+  "captures": {
+    "combined-da": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "combined-ea": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "master-da": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "master-ea": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "pin-da": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "pin-ea": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "pooled-da": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51",
+    "pooled-ea": "fea79d6912de393df47d6fd61ef3a74b16af97eca3a2496c6c42e06851654d51"
+  },
+  "checker": "170c533811a1b696ddd8432f206ec36158e31dbec4066525f7e2021fc979dca6",
+  "inputs": "31ee8d03d1166308ff8c34dc5bfb3add58b3292b7680de0a10cc00f4eeb61feb",
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "results": {
+    "7OT": {
+      "16-17/-0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "16-17/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "16-17/0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "16-17/0.04": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 2,
+        "2": 2,
+        "4": 2,
+        "6": 2
+      },
+      "shuffledExact": {
+        "0": 111,
+        "2": 110,
+        "4": 111,
+        "6": 110
+      },
+      "source": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      }
+    },
+    "A1EFU": {
+      "1-2/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-2/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-2/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "1-2/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "5-19/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "5-19/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "5-19/0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "5-19/0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 5,
+        "2": 5,
+        "4": 5,
+        "6": 5
+      },
+      "shuffledExact": {
+        "0": 44,
+        "2": 60,
+        "4": 44,
+        "6": 60
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "A1L0S": {
+      "8-22/-0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "8-22/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "8-22/0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "8-22/0.04": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 2,
+        "2": 2,
+        "4": 2,
+        "6": 2
+      },
+      "shuffledExact": {
+        "0": 121,
+        "2": 121,
+        "4": 121,
+        "6": 121
+      },
+      "source": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      }
+    },
+    "BOC": {
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "project": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "shuffledExact": {
+        "0": 0,
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "source": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "trigonal": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "CRT": {
+      "16-17/-0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "16-17/-0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "16-17/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "16-17/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/-0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/-0.04": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "26-27/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 4,
+        "2": 5,
+        "4": 4,
+        "6": 5
+      },
+      "shuffledExact": {
+        "0": 100,
+        "2": 101,
+        "4": 100,
+        "6": 101
+      },
+      "source": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      }
+    },
+    "DH7": {
+      "7-9/-0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/-0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/-0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/-0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 0,
+        "2": 128,
+        "4": 0,
+        "6": 128
+      },
+      "source": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      }
+    },
+    "I7D": {
+      "9-10/-0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "9-10/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "9-10/0.02": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "9-10/0.04": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 6,
+        "2": 6,
+        "4": 6,
+        "6": 6
+      },
+      "shuffledExact": {
+        "0": 81,
+        "2": 76,
+        "4": 81,
+        "6": 76
+      },
+      "source": {
+        "0": true,
+        "2": false,
+        "4": true,
+        "6": false
+      }
+    },
+    "PW6": {
+      "1-15/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 10,
+        "2": 10,
+        "4": 10,
+        "6": 10
+      },
+      "shuffledExact": {
+        "0": 37,
+        "2": 39,
+        "4": 37,
+        "6": 39
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    }
+  },
+  "sources": {
+    "TreeFollowup": "b058e3da5a909d8162d44c155ff30d1ba534172eea0e1ef0b2a43f80d43bea4a",
+    "TreeOrders": "465e2096f781590d77099c315c88debac72e5084492cf0958631010812c97864"
+  }
+}

@@ -1,0 +1,391 @@
+{
+  "builds": {
+    "alkyne": {
+      "HaloGrid": "ac8f16c44e558960d3178384f9df70c07c37d8c6b2acd19e70f34ec1bf22d5d4",
+      "TreeOrders": "7cb1d1fd3f6d842855f37f6e3d820c6ceb37e39227e6b69717e2da6cb636ba3d",
+      "jar": "83180d9d7a74370fa1bd0dac3d8e55c5805285b776be7dff1d3b772a7ee66882"
+    },
+    "combinedAfter": {
+      "HaloGrid": "ac8f16c44e558960d3178384f9df70c07c37d8c6b2acd19e70f34ec1bf22d5d4",
+      "TreeOrders": "7cb1d1fd3f6d842855f37f6e3d820c6ceb37e39227e6b69717e2da6cb636ba3d",
+      "jar": "2b1d8abe225c9fd172aa172199620092571b7cb7060f58ff7a3257ac772a51d7"
+    },
+    "combinedBefore": {
+      "HaloGrid": "72b274a2a2f1d7ff05ff0a5618dcb7d8254cb4ff415c385070b958454cb69358",
+      "TreeOrders": "1f3145f2fd8099a44ee329d46f3a6a089e74c836dbd3a4501c3fa33a9b7f7a12",
+      "jar": "ad50a0d8c08e89c09a229e0072ba1a379418acdf41779e61aca53a29d3d12984"
+    },
+    "formyl": {
+      "HaloGrid": "72b274a2a2f1d7ff05ff0a5618dcb7d8254cb4ff415c385070b958454cb69358",
+      "TreeOrders": "1f3145f2fd8099a44ee329d46f3a6a089e74c836dbd3a4501c3fa33a9b7f7a12",
+      "jar": "ae630a665d560ddb926ecb27250abc05b896b9d2ba15b3e4a6d196ed3709a588"
+    },
+    "master": {
+      "HaloGrid": "72b274a2a2f1d7ff05ff0a5618dcb7d8254cb4ff415c385070b958454cb69358",
+      "TreeOrders": "1f3145f2fd8099a44ee329d46f3a6a089e74c836dbd3a4501c3fa33a9b7f7a12",
+      "jar": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432"
+    },
+    "parent": {
+      "HaloGrid": "72b274a2a2f1d7ff05ff0a5618dcb7d8254cb4ff415c385070b958454cb69358",
+      "TreeOrders": "1f3145f2fd8099a44ee329d46f3a6a089e74c836dbd3a4501c3fa33a9b7f7a12",
+      "jar": "3561d4f61f2a113dcd357ba117582921faa7184aea563f710b74d28fae8a3a7b"
+    },
+    "pin": {
+      "HaloGrid": "72b274a2a2f1d7ff05ff0a5618dcb7d8254cb4ff415c385070b958454cb69358",
+      "TreeOrders": "1f3145f2fd8099a44ee329d46f3a6a089e74c836dbd3a4501c3fa33a9b7f7a12",
+      "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+    },
+    "pooled": {
+      "HaloGrid": "ac8f16c44e558960d3178384f9df70c07c37d8c6b2acd19e70f34ec1bf22d5d4",
+      "TreeOrders": "7cb1d1fd3f6d842855f37f6e3d820c6ceb37e39227e6b69717e2da6cb636ba3d",
+      "jar": "d30e923173c37d2bc0819565fa11902a0cfb809eb884d91107cf21c837d5e45a"
+    }
+  },
+  "changed": {
+    "HQX": 16,
+    "IIV": 16,
+    "IJR": 16,
+    "ISK": 16,
+    "IT8": 16
+  },
+  "checker": "ddcb1479cf86177fdfff50d68ea4102f95d193ba00e23266e742c6330f026b98",
+  "corrected": {
+    "affected": {
+      "6DN": [
+        "missing"
+      ],
+      "7OT": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "A1EFU": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "A1L0S": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "BOC": [
+        "deficit",
+        "order"
+      ],
+      "CN": [
+        "missing"
+      ],
+      "CRT": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "DH7": [
+        "order"
+      ],
+      "I7D": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "LYC": [
+        "missing"
+      ],
+      "MAE": [
+        "missing"
+      ],
+      "PW6": [
+        "connectivityMode",
+        "index",
+        "order"
+      ],
+      "TTH": [
+        "missing"
+      ]
+    },
+    "changedPairs": {
+      "connectivityMode": 14,
+      "index": 14
+    },
+    "modes": [
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "exact": 1794,
+        "missing": 4,
+        "order": 4
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "deficit": 3,
+        "exact": 1794,
+        "missing": 5,
+        "order": 3
+      },
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "exact": 1795,
+        "missing": 4,
+        "order": 3
+      },
+      {
+        "exact": 1794,
+        "missing": 4,
+        "order": 4
+      },
+      {
+        "deficit": 5,
+        "exact": 1792,
+        "missing": 5,
+        "order": 5
+      },
+      {
+        "deficit": 3,
+        "exact": 1794,
+        "missing": 5,
+        "order": 3
+      }
+    ]
+  },
+  "grid": {
+    "1.2 2 to 3": 24
+  },
+  "inputs": "62022de14920b65be4f6187df11b0e8547c2ee87be79743cdcfe80afefd25eaf",
+  "pin": {
+    "affected": {
+      "6DN": [
+        "missing"
+      ],
+      "7OT": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "A1EFU": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "A1L0S": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "BOC": [
+        "deficit",
+        "order"
+      ],
+      "CN": [
+        "missing"
+      ],
+      "CRT": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "DH7": [
+        "order"
+      ],
+      "HQX": [
+        "deficit",
+        "order"
+      ],
+      "I7D": [
+        "connectivityMode",
+        "deficit",
+        "index",
+        "order"
+      ],
+      "IIV": [
+        "deficit",
+        "order"
+      ],
+      "IJR": [
+        "deficit",
+        "order"
+      ],
+      "ISK": [
+        "deficit",
+        "order"
+      ],
+      "IT8": [
+        "deficit",
+        "order"
+      ],
+      "LYC": [
+        "missing"
+      ],
+      "MAE": [
+        "missing"
+      ],
+      "PW6": [
+        "connectivityMode",
+        "index",
+        "order"
+      ],
+      "TTH": [
+        "missing"
+      ]
+    },
+    "changedPairs": {
+      "connectivityMode": 14,
+      "index": 14
+    },
+    "modes": [
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "exact": 1789,
+        "missing": 4,
+        "order": 9
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "deficit": 8,
+        "exact": 1789,
+        "missing": 5,
+        "order": 8
+      },
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "exact": 1790,
+        "missing": 4,
+        "order": 8
+      },
+      {
+        "exact": 1789,
+        "missing": 4,
+        "order": 9
+      },
+      {
+        "deficit": 10,
+        "exact": 1787,
+        "missing": 5,
+        "order": 10
+      },
+      {
+        "deficit": 8,
+        "exact": 1789,
+        "missing": 5,
+        "order": 8
+      }
+    ]
+  },
+  "probes": {
+    "HaloGrid": "ad3e09569223783559cd883b8965fc159752971e3da11226453eecbe2f299f94",
+    "TreeOrders": "465e2096f781590d77099c315c88debac72e5084492cf0958631010812c97864"
+  },
+  "source": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2"
+}

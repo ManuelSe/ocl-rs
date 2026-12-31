@@ -5785,3 +5785,25 @@
 
    static void check(String text, int id, int bridge, int other) {
      for (int level :
+--- a/MetalCarbonylTest.java
++++ b/MetalCarbonylTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MetalCarbonylTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static int atom(Molecule3D m, int z, double x, double y) {
+     int i = m.addAtom(z);
+--- a/HaloalkyneTest.java
++++ b/HaloalkyneTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class HaloalkyneTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static int order(int z, double r, double cc, double angle, int flags, int helper)
+       throws Exception {

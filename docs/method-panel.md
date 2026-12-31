@@ -509,3 +509,10 @@ hit. Of 70 new pairs, 68 match. Both additional misses among 946
 come from the conditional call to Molecule.setAtomCharge in the
 shared builder. NitrogenCageTest.flatQuery and reflection skip that
 branch. There are 1,777 unmapped declarations, including 465 entered.
+
+## December 31 · Bond-order inference
+
+All 54 new pairs match. The panel matches 41,046 of 41,992 pairs.
+Each of the 8,156 signatures has at least one hit. The 946 missing
+pairs and the 1,777 declarations without an explicit map are unchanged.
+The added tests cover different chemical environments on existing calls.

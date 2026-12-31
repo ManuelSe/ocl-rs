@@ -8838,5 +8838,25 @@
     "evidence": "docs/carbonyl-groups.md",
     "observed": "CC(=O)N=CC contributes group 0290 instead of 0294.",
     "expected": "Only a single bond to another centre bearing a double bond to a heteroatom qualifies."
+  },
+  {
+    "id": "pdb-022",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MetalCarbonylTest.explicitHydrogen",
+    "control": "MetalCarbonylTest.controls",
+    "evidence": "docs/metal-carbonyl.md",
+    "observed": "A C–O triple bond and charges −1/+1 are assigned in H₂CO at 1.199 Å. Carbon has a bond order sum of five.",
+    "expected": "The double bond and neutral carbon and oxygen should be retained."
+  },
+  {
+    "id": "pdb-023",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "HaloalkyneTest.terminalHalogen",
+    "control": "HaloalkyneTest.controls",
+    "evidence": "docs/tree-orders.md",
+    "observed": "Order 2 is assigned to C≡C in all 80 presentations of five brominated CCD entries.",
+    "expected": "Restore the triple bond required by valence with explicit hydrogens and supported by the coordinates."
   }
 ]

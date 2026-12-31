@@ -885,7 +885,9 @@
     "doubleformat-001",
     "linefind-001",
     "pointgrid-001",
-    "functional-003"
+    "functional-003",
+    "pdb-022",
+    "pdb-023"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -2486,3 +2486,13 @@ Translate rank parity to atom indices before a geometric comparison.
 Use one inversion bit per declared pseudo group and require agreement
 across its members. A one-centre error must still fail. Keep the
 OCL bridge-length table separate from the geometric evidence.
+
+## December 31 · Bond orders and explicit valence
+
+Use exhaustive leaf elimination on neutral closed-shell trees as
+a separate expectation. Keep missing coordinates visible. Distinguish
+a heuristic disagreement from an identified counting error. Pool both
+BondOrderCalculator proposals and retain their separate controls.
+Reject the first length fallback because it changed 49 longer-bond
+cases. Restrict the new estimate to terminal halogens adjacent to
+a carbon pair with independent length support for a triple bond.

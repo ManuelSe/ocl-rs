@@ -1,0 +1,423 @@
+{
+  "capture": "79041323c669a43ec444cecff46d772fb1ca6e76a7a2efad3b319593372daee5",
+  "checker": "844e77b3fde7122957322b002c246ce8c36ea4cc46b75647956f75bca0c68f04",
+  "inputs": "31ee8d03d1166308ff8c34dc5bfb3add58b3292b7680de0a10cc00f4eeb61feb",
+  "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+  "overlay": "e98225f0eddee05c25f3aab16b3cbf2061f851325a41053ddc7e590820d0cbb2",
+  "results": {
+    "7OT": {
+      "16-17/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "16-17/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "16-17/0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "16-17/0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 128,
+        "2": 128,
+        "4": 128,
+        "6": 128
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "A1EFU": {
+      "1-2/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-2/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-2/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "1-2/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "5-19/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "5-19/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "5-19/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "5-19/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 128,
+        "2": 128,
+        "4": 128,
+        "6": 128
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "A1L0S": {
+      "8-22/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "8-22/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "8-22/0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "8-22/0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 128,
+        "2": 128,
+        "4": 128,
+        "6": 128
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "BOC": {
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "project": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "shuffledExact": {
+        "0": 0,
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "source": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "trigonal": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "CRT": {
+      "16-17/-0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "16-17/-0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "16-17/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "16-17/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/-0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "26-27/0.02": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "26-27/0.04": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 0,
+        "2": 0,
+        "4": 0,
+        "6": 0
+      },
+      "source": {
+        "0": false,
+        "2": false,
+        "4": false,
+        "6": false
+      }
+    },
+    "DH7": {
+      "7-9/-0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/-0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "7-9/0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/-0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/-0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/0.02": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "8-10/0.04": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 0,
+        "2": 128,
+        "4": 0,
+        "6": 128
+      },
+      "source": {
+        "0": false,
+        "2": true,
+        "4": false,
+        "6": true
+      }
+    },
+    "I7D": {
+      "9-10/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "9-10/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "9-10/0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "9-10/0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 128,
+        "2": 128,
+        "4": 128,
+        "6": 128
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    },
+    "PW6": {
+      "1-15/-0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/-0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/0.02": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "1-15/0.04": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      },
+      "distinctOutputs": {
+        "0": 1,
+        "2": 1,
+        "4": 1,
+        "6": 1
+      },
+      "shuffledExact": {
+        "0": 128,
+        "2": 128,
+        "4": 128,
+        "6": 128
+      },
+      "source": {
+        "0": true,
+        "2": true,
+        "4": true,
+        "6": true
+      }
+    }
+  },
+  "runner": "32b5cd5a8d5d52010e342c3df4e0301b84e9d6e0b8f1bb5affef383f9b0a1ada",
+  "source": "bfb76856ead07994e1755f78eac1677275c25354dd21c0108f8a046dc1092fca"
+}

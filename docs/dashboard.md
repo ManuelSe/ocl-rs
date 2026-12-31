@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 882 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 884 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -15,6 +15,8 @@
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
+| [Acyclic bond orders](tree-orders.md) | 28,760 usable presentations and 144 sensitivity frames | Eight residual records, 72 missing presentations |
+| [Metal-bound CO](metal-carbonyl.md) | Explicit H, length boundary and two metal controls | Synthetic defect, incidence unknown |
 | [Bridgehead nitrogen](nitrogen-cages.md) | 624 synthetic graphs and 1,782 CCD nitrogen sites | Heuristic classification and signed volumes for assigned sites |
 | [Carbonyl environments](carbonyl-groups.md) | 596 synthetic structures and 252,590 PubChem records | 738 records change in a restricted neutral selection |
 | [Reserved compositions](grant-overlap.md) | 37,939 grant rows, CCD and seven PubChem manifests | Composition overlap does not identify exact duplicates |
@@ -558,11 +560,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1151 differences across
-882 focused regressions and 269 related methods. All 821 distinct paired
+time with proposed expectations. The pin produced 1153 differences across
+884 focused regressions and 269 related methods. All 823 distinct paired
 controls passed.
 
-The 3355 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3359 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -646,7 +648,7 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2201 / 2388 | 1959 / 2220 |
+| Canonizer | 2203 / 2388 | 1962 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
 | CanonizerMesoHelper | 307 / 338 | 263 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
