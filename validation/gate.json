@@ -896,7 +896,10 @@
     "som-006",
     "canonical-014",
     "canonical-015",
-    "force-021"
+    "force-021",
+    "torsion-007",
+    "torsion-008",
+    "torsion-009"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

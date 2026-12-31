@@ -1,0 +1,104 @@
+{
+  "effects": {
+    "current26/torsion-007": {
+      "C[C@@](C(O)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@@](C(OC)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@](C(O)=O)(N)O": {
+        "allMax": 1.0539064,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0248969,
+        "poses": 640
+      },
+      "C[C@](C(OC)=O)(N)O": {
+        "allMax": 0.9594841,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0245458,
+        "poses": 640
+      }
+    },
+    "current26/torsion-group-006": {
+      "C[C@@](C(O)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@@](C(OC)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@](C(O)=O)(N)O": {
+        "allMax": 1.0539064,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0248969,
+        "poses": 640
+      },
+      "C[C@](C(OC)=O)(N)O": {
+        "allMax": 0.9594841,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0245458,
+        "poses": 640
+      }
+    },
+    "union94/union95": {
+      "C[C@@](C(O)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@@](C(OC)=O)(N)O": {
+        "allMax": 0.0,
+        "differentCenter": 0,
+        "differentCoordinates": 0,
+        "heavyMax": 0.0,
+        "poses": 640
+      },
+      "C[C@](C(O)=O)(N)O": {
+        "allMax": 1.0079011,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0293818,
+        "poses": 640
+      },
+      "C[C@](C(OC)=O)(N)O": {
+        "allMax": 0.9302314,
+        "differentCenter": 0,
+        "differentCoordinates": 640,
+        "heavyMax": 0.0303223,
+        "poses": 640
+      }
+    }
+  },
+  "files": {
+    "current26": "3b0b6fb9073b9cacf2f5abdf108352c7da544df10a16945234f1dc771af96332",
+    "master": "3b0b6fb9073b9cacf2f5abdf108352c7da544df10a16945234f1dc771af96332",
+    "source": "3b0b6fb9073b9cacf2f5abdf108352c7da544df10a16945234f1dc771af96332",
+    "torsion-007": "f42e52d606730d2cd37680bfe436da587666e655b9dc650f2c0b7dc61b0703f8",
+    "torsion-group-006": "f42e52d606730d2cd37680bfe436da587666e655b9dc650f2c0b7dc61b0703f8",
+    "union94": "d4bef11c422b9d0627d858e0baa58b846ef7be51acd23b01793703003f7f8aad",
+    "union95": "a5d9e7828f6215045e428b7c1bd65c1ac8ed0fb4613b991276086c46a128796f"
+  },
+  "numpy": "2.5.5"
+}

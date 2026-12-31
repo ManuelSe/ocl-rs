@@ -1086,6 +1086,18 @@
       "mutated": "c1b2118a712d33f92b4b945605b002eeef107091a0ede2ec9d22352763d9769a",
       "owner": "optimization/Lnsrch",
       "test": "LineProtocolTest.bounds"
+    },
+    {
+      "assertion": "assertEquals(all.isEmpty() ? 0 : 1, found);",
+      "mutated": "e3af706a1652233e72b1c13f1286cee084e8db5f48e7ba8fe76c3538cbe4875f",
+      "owner": "mcs/SubStructSearchExhaustiveTreeWalker",
+      "test": "MappingNodeTest.ringThenPath"
+    },
+    {
+      "assertion": "assertEquals(new Match(0, 1, a), check(List.of(a, b), List.of(b, a)));",
+      "mutated": "84e617848a8fd2ffd8efc6b124cfd1cd177b28b9ba37c1b96f22d7ed57b49b43",
+      "owner": "reaction/CommonSubGraphHelper",
+      "test": "ReactionOverlapTest.tiesAndEmptySides"
     }
   ]
 }

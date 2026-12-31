@@ -1264,11 +1264,11 @@
     },
     "com.actelion.research.chem.conf.TorsionDetail": {
       "BRANCH": [
-        180,
+        185,
         236
       ],
       "LINE": [
-        217,
+        219,
         242
       ],
       "METHOD": [

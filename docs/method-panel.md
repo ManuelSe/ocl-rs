@@ -562,3 +562,12 @@ recovery tests. The panel matched 41,331 of 42,284 pairs, including
 at least one match for all 8,191 common signatures. The same 953 pairs
 lack a match. Of the 1,737 declarations without a direct test reference,
 431 were entered, 1,162 were unentered and 144 lacked counters.
+
+## January 1 · Bridge traversal, reaction overlap and circular torsions
+
+The 18 new methods contributed 177 matching pairs. Of 42,461 pairs,
+41,508 matched in both orders. The same 953 pairs missed. All 8,224
+shared signatures had a match. Of the 33 signatures with new direct
+references, 32 were previously entered indirectly. The remaining
+1,704 declarations without references include 399 entered, 1,161
+unentered and 144 without counters.

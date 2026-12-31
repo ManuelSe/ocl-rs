@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [893 characterizations](../validation/deviations/open.json) remain
+All [896 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -994,6 +994,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| torsion-007 | A merged maximum lies outside its range or at 360°. | [Weighted checks](torsion-cycle.md) · torsion-group-006 S2-A |
+| torsion-008 | Strain ignores the part of a range across zero. | [Degree grid](torsion-cycle.md) · torsion-group-006 S2-A |
+| torsion-009 | A stored range can be lost when the normalized entry is absent. | [Lookup](torsion-cycle.md) · torsion-group-006 S2-A |
 | force-021 | Reversing a search direction loses a lower-energy trial on a smooth quadratic. | [Impact and controls](line-recovery.md) · S2-A, local review |
 | canonical-014 | Renumbering two AND groups changes the ID of the same chain or ring. | [Controls](group-order.md) · S2-A in canonical-group-012 |
 | canonical-015 | Inverting the opposite single-member group on a substituted cyclobutane changes its ID. | [Controls](group-order.md) · S2-A in canonical-group-012 |
@@ -1017,7 +1020,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | numerical-002 | The slope uses standard deviations in the wrong mode. | [Line weights](fitting.md) · S1-A |
 | numerical-003 | With fixed parameters, variance can be assigned to the wrong coefficient. | [Covariance](fitting.md) · S2-A |
 | chirality-007 | Reversing a redundant marker between identical arms changes identity. Reading the IDCode can also change an arm configuration. | [Controls](repeated-arms.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
-| torsion-006 | The 0° histogram count of 127 is returned at 355° when the mirror is generated. Reflection must leave zero fixed. | [Controls](torsion-bins.md) · local review |
+| torsion-006 | The 0° histogram count of 127 is returned at 355° when the mirror is generated. Reflection must leave zero fixed. | [Controls](torsion-bins.md) · torsion-group-006 S2-A |
 | chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · [PR 353](https://github.com/Actelion/openchemlib/pull/353) |
 | chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
 | iocl-001 | Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException. Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written. | [Controls](iocl.md) · local review |

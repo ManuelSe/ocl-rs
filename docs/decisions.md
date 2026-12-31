@@ -2571,3 +2571,14 @@ regardless of package. Apply the public-member filter to calls into
 the upstream binary, preserve the declaring type's visibility and
 measure actual entry separately. This corrects attribution for
 [GramAccess](gram-operator.md) and the line-search bridge.
+
+## January 1 · Periodic profiles and internal access
+
+Use a half-open turn for maxima and a continuous local interval for
+the limits of each peak. Check the stored weights and angular ranges
+independently from the integer strain classifications. Preserve the
+choice of the normalized entry when both orientations are available.
+Keep the four related [TorsionDB changes](torsion-cycle.md) together
+for review. Access package-private types only from test code. Verify
+the helper's behavior against a separate chemical or mathematical
+construction before counting any additional measured reach.

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2027-01-01
 
-**Rust CLOSED.** 893 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 896 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -16,6 +16,10 @@
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
 | [Population replay](population-replay.md) | Six captures, 2,186 frames and 1,024 first returns | Ordered seed and geometric checks on one protocol |
+| [Periodic torsion lookup](torsion-cycle.md) | 7,705 IDs, 360 integer angles, four merge spans | Weighted merging, circular strain and 227 missing lookups |
+| [Torsion profiles](torsion-profile.md) | Four symmetry classes, inverse, weighted merges | Discrete peaks and bins |
+| [Mapping state](mapping-node.md) | Ring closures and 864 searches | Small asymmetric hosts with one disjoint match at most |
+| [Reaction overlap](overlap-result.md) | 30 search cases and a mutable result | Path inputs, equal-size ties |
 | [Line search](line-recovery.md) | 27,648 quadratics per build and 48 pose scores | 120 steep cases remain. Two downstream comparisons fail with the proposal |
 | [Group order and recovered centres](group-order.md) | 512 chains and 97,664 rings per build | Renumbering and inversion defects. Separate axis cases retained |
 | [Self-organizing maps](som-scoring.md) | 10,800 queries per build and one-cell training | Original quick match, interpolation and weight failures |
@@ -567,11 +571,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1162 differences across
-893 focused regressions and 269 related methods. All 832 distinct paired
+time with proposed expectations. The pin produced 1165 differences across
+896 focused regressions and 269 related methods. All 835 distinct paired
 controls passed.
 
-The 3392 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3410 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -596,7 +600,7 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 [Progress through the carbonyl panel](validation-progress.md) separates
 additional methods, branches and signed-off components by checkpoint.
 
-The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 341 groups every public
+The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 343 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 66 groups.
@@ -622,16 +626,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8531 of 13,582 public
-declarations, leaving 5,051 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8564 of 13,582 public
+declarations, leaving 5,018 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 613
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,622 were entered](../reports/reach.json)
-(84.0%), 8531 were explicitly called (83.1%) and 8191 were both entered and explicitly called. 340 targets without a measured entry
+Of 10,268 public methods and constructors, [8,623 were entered](../reports/reach.json)
+(84.0%), 8564 were explicitly called (83.4%) and 8224 were both entered and explicitly called. 340 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -728,7 +732,7 @@ is made from internal execution.
 | TorsionDB | 263 / 271 | 209 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |
 | TorsionDescriptorHelper | 171 / 192 | 119 / 152 |
-| TorsionDetail | 217 / 242 | 180 / 236 |
+| TorsionDetail | 219 / 242 | 185 / 236 |
 | TorsionPrediction | 239 / 239 | 116 / 156 |
 | TorsionRelevanceHelper | 25 / 26 | 18 / 20 |
 | VDWRadii | 4 / 4 | 4 / 4 |

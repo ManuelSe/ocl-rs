@@ -583,6 +583,7 @@ def main():
             run(sys.executable, "scripts/test_som_scoring.py")
             run(sys.executable, "scripts/test_group_order.py")
             run(sys.executable, "scripts/test_line_sweep.py")
+            run(sys.executable, "scripts/test_torsion_cycle.py")
             run(sys.executable, "scripts/test_line_trial.py")
             run(sys.executable, "scripts/test_fit_panel.py")
             run(sys.executable, "scripts/test_receivers.py")

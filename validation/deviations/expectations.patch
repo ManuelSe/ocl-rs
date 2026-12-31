@@ -5906,3 +5906,36 @@
 
    private static class Dyadic implements Evaluable {
      final double origin, target, k;
+--- a/PeakWrapTest.java
++++ b/PeakWrapTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PeakWrapTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void limits() {
+--- a/CircularStrainTest.java
++++ b/CircularStrainTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class CircularStrainTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String ID = "gFp@LdaahUTrGVrVmsMkiC__dmc`>";
+
+   @Test
+--- a/StoredStrainTest.java
++++ b/StoredStrainTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class StoredStrainTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String ID = "gGQHBHaIfjiQIChqSfmu`tH<";
+
+   @Test

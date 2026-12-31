@@ -1559,6 +1559,22 @@ def domain_specs():
             "bounds",
             "assertEquals(List.of(sign * .1), longStep.steps);",
         ),
+        (
+            "mcs/SubStructSearchExhaustiveTreeWalker",
+            "final int ringClosures = possMapFrag2MolNext.getRingClosures();",
+            "final int ringClosures = 0;",
+            "MappingNodeTest",
+            "ringThenPath",
+            "assertEquals(all.isEmpty() ? 0 : 1, found);",
+        ),
+        (
+            "reaction/CommonSubGraphHelper",
+            "\n" + " " * 24 + "if (max < na)",
+            "\n" + " " * 24 + "if (max <= na)",
+            "ReactionOverlapTest",
+            "tiesAndEmptySides",
+            "assertEquals(new Match(0, 1, a), check(List.of(a, b), List.of(b, a)));",
+        ),
     ]
 
 
