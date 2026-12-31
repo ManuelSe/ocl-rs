@@ -684,6 +684,8 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({"ScaffoldPartitionTest.distinctSites", "ScaffoldPartitionTest.siteOrderPartition"})
     if "moledit-004" in outstanding:
         failures.update({"AtomListValenceTest.candidateCharge", "AtomListValenceTest.nextValence"})
+    if "canonical-010" in outstanding:
+        failures.add("MesoAnchorTest.anchoredGroups")
     if "canonical-007" in outstanding:
         failures.update({
             "MixedAxisIdentityTest.mixedAllene",

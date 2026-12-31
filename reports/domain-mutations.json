@@ -906,6 +906,36 @@
       "mutated": "8d5b74c674a98c9be03c3fc8ec9230f16bacdf39f9962a48df69e410701156ea",
       "owner": "Canonizer",
       "test": "ReactionPriorityShiftTest.alkene"
+    },
+    {
+      "assertion": "assertEquals(16 + n, word >>> 27);",
+      "mutated": "2607c692c7b463706e50dad15e3c734b23ba17f8856614c8590ce99d7862a3d2",
+      "owner": "reaction/ReactionClassifier",
+      "test": "ClassifierCarbonTest.electrocycles"
+    },
+    {
+      "assertion": "assertEquals((opening ? \"EF\" : \"AC\") + \"'\".repeat(n / 2 - 1), s[1]);",
+      "mutated": "f0c70636ba133dd278372ce6a8c34d3adbc7947d817de77bd15bbad043d8a26f",
+      "owner": "reaction/ReactionClassifier",
+      "test": "ClassifierCarbonTest.electrocycles"
+    },
+    {
+      "assertion": "assertEquals(expected, rows.get(index++));",
+      "mutated": "52e7de642b8dfc9eca1c9cae7210cb55ae475963bcf4dccc4e21e705fe41f685",
+      "owner": "reaction/ReactionClassifier",
+      "test": "CopeClassificationTest.allylStrands"
+    },
+    {
+      "assertion": "assertEquals(expected, decoded(m, n, type), \"word \" + word);",
+      "mutated": "fbeb199e20f931cf0461fc1fd126159607f6e7edbda9b9f22993685332c2883b",
+      "owner": "CanonizerMesoHelper",
+      "test": "MesoAnchorTest.anchoredGroups"
+    },
+    {
+      "assertion": "assertEquals(expected, decoded(m, n, type), \"word \" + word);",
+      "mutated": "da5596546b4149fbcbb346c2dabee29c9a21252a375572ed2aa743ef5bd9e263",
+      "owner": "CanonizerMesoHelper",
+      "test": "MesoAnchorTest.anchoredGroups"
     }
   ]
 }

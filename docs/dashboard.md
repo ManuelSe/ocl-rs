@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 860 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 864 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Classifier outputs](classifier-output.md) | 504 calls per build, 16,777,216 registry inputs, 48 Cope rearrangements | Three output corrections pending |
+| [Meso anchors](meso-anchor.md) | 1,056 encodings with decoded alternatives checked | Equivalent inputs can split on the pin |
+| [Complexity window](complexity-window.md) | 96 public comparisons on seven builds | Short tables can return a sentinel product |
 | [Priority changes in RXN](reaction-priority-shift.md) | 512 reactions, eight checkpoints, 3,072 independent participant labels | Local geometry and descriptor changes can disagree |
 | [Spiro priority](spiro-priority.md) | 896 assignments and 96 identity classes | Restricted to a single pair of stereo ligands |
 | [MMP image transport](mmp-images.md) | 288 synthetic images and seven public exports per build, all 35 public Base64 signatures entered | Incomplete PNG checksum on the pin |
@@ -20,7 +23,7 @@
 | [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
 | [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
-| [Individual test windows](method-panel.md) | 8,052 of 8,052 signatures have a match in both orders | 922 of 40,733 pairs on 3,237 tests lack a stable match |
+| [Individual test windows](method-panel.md) | 8,086 of 8,086 signatures have a match in both orders | 925 of 40,901 pairs on 3,253 tests lack a stable match |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
 | [Matched calls](method-windows.md) | 489 signatures with a paired test across 48 components | 26 of 1,922 pairs need separate interpretation |
@@ -491,11 +494,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1127 differences across
-860 focused regressions and 267 related methods. All 799 distinct paired
+time with proposed expectations. The pin produced 1132 differences across
+864 focused regressions and 268 related methods. All 803 distinct paired
 controls passed.
 
-The 3253 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3265 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -575,9 +578,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2200 / 2388 | 1953 / 2220 |
+| Canonizer | 2200 / 2388 | 1955 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 277 / 338 | 236 / 306 |
+| CanonizerMesoHelper | 306 / 338 | 260 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor | 39 / 55 | 12 / 16 |
@@ -861,7 +864,7 @@ is made from internal execution.
 | MCSReactionMapper | 83 / 145 | 33 / 84 |
 | Reaction | 333 / 357 | 243 / 296 |
 | ReactionArrow | 128 / 135 | 53 / 61 |
-| ReactionClassifier | 769 / 2108 | 547 / 1621 |
+| ReactionClassifier | 1442 / 2108 | 922 / 1621 |
 | ReactionEncoder | 398 / 410 | 309 / 358 |
 | ReactionIndexer | 328 / 473 | 173 / 317 |
 | ReactionSearch | 174 / 178 | 101 / 110 |

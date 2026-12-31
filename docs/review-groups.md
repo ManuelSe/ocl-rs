@@ -1043,3 +1043,16 @@ the existing name and locale tests passed alongside the image checks.
 All 445 proposals integrated at 46b34fc3 in both orders with and without
 squashing. The 487 overlapping pairs had no conflicts. The resulting
 tree 1e7d10c7 matched the earlier combination plus the image edit.
+
+### December 31 classifier result fields
+
+| Proposal | Members | Shared scope |
+| --- | --- | --- |
+| reaction-group-017 | reaction-017, reaction-018, reaction-019 | Index bits, highlighted bonds and half-reaction names |
+
+The [classifier panel](classifier-output.md) confirms the three effects
+separately. The earlier proposals cover logging, rejection and mapping
+changes. At 46b34fc3 the 447 heads merged cleanly in both orders and
+both squashed orders. The integrated tree 18becf9a matched the combined
+build. The app retained 371 pending proposals covering 681 pending
+entries and ten proposals in the S3-A filter. Both tested widths passed.

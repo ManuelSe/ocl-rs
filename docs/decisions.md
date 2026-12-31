@@ -2069,3 +2069,24 @@ A reflective test call alone did not satisfy the public method map.
 Exercise the public Base64 decoder on aligned data as well. Record
 incidental calls during initialization separately when diagnosing
 method windows.
+
+## 2026-12-31 · Missing fit and reaction output fields
+
+For a centered three-point slope, mark fewer than three available
+rows as unavailable. Keep the public calculator check outside routine
+JUnit because of its large work arrays. Check the partial summary and
+the first complete fit in the normal suite. Retain the existing
+one-size generator observation separately.
+
+Pool the three changes to successful classification results. The
+registry corruption is S3-A because different database identities can
+produce the same stored identifier. The molecule reference and label
+issues are S1-A. Preserve mode-specific yield packing. Run repeated
+calls in a temporary directory and compare complete classification
+results. Include the previously untested electrocyclic and Cope paths.
+
+Count the anchored meso examples under canonical-010. Inverting one
+group changes the pin's representative but preserves the decoded set.
+Reuse the generated dispatch case when two mutations call the same
+test. Each source edit must still compile independently and be caught
+at the specified assertion with a fresh baseline and mutant JVM.

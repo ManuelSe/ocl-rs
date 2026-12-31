@@ -8618,5 +8618,45 @@
     "evidence": "docs/mmp-images.md",
     "observed": "The 68-byte PNG decodes to 66 bytes. One or two checksum bytes are lost for partial groups.",
     "expected": "The decoded image must match all bytes written by ImageIO, including the final IEND checksum."
+  },
+  {
+    "id": "complexity-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ComplexityBoundaryTest.incompleteWindow",
+    "control": "ComplexityBoundaryTest.fittedWindow",
+    "evidence": "docs/complexity-window.md",
+    "observed": "CCCNCO gives a finite score of −868.3516512215228 with only two rows. No regression was performed.",
+    "expected": "The public calculator documents NaN for an unavailable score. A centered fit requires three rows."
+  },
+  {
+    "id": "reaction-017",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClassifierWordTest.registry",
+    "control": "ClassifierWordTest.aligned",
+    "evidence": "docs/classifier-output.md",
+    "observed": "For a methyl substitution with registry number 2 the first index word is 3. Numbers 2 and 3 collide.",
+    "expected": "Registry number 2 must still be 2 when the first word is read back."
+  },
+  {
+    "id": "reaction-018",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClassifierFlashTest.bondEndpoints",
+    "control": "ClassifierFlashTest.strands",
+    "evidence": "docs/classifier-output.md",
+    "observed": "In the coupling of two methyl bromides both endpoint molecule numbers are −1 despite valid atom indices.",
+    "expected": "The two carbons belong to reactants 0 and 1."
+  },
+  {
+    "id": "reaction-019",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ClassifierHalfNameTest.halves",
+    "control": "ClassifierHalfNameTest.twoBonds",
+    "evidence": "docs/classifier-output.md",
+    "observed": "The classification succeeds but the unit name is null for coupling two methyl bromides.",
+    "expected": "The two RC halves must be reported together in the unit name."
   }
 ]

@@ -458,3 +458,17 @@ label. Each mutation must fail its designated descriptor assertion.
 The evidence collector requires 151 domain mutations and six graph
 mutations. The first expanded run detected all four new mutations
 and was rejected by the previous 147-domain count.
+
+## Shared mutation witnesses
+
+Two mutations target ClassifierCarbonTest.electrocycles. One changes
+the reported ring size, and one reverses the closure decision. A
+third changes the Cope strand length. The [classification examples](classifier-output.md)
+give their independent expectations. Two additional mutants disable
+detection of a second anchor and propagation through an intermediate
+group. These are checked against [enumerated alternatives](meso-anchor.md).
+
+When two mutants use the same class and test method, the Java switch
+needs only one dispatch case. Mutation jobs and expected assertion
+locations are still checked separately. With this extension the
+required count is 156 domain changes plus six graph changes.

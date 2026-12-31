@@ -5520,3 +5520,60 @@
    private static final byte[] IEND = HexFormat.of().parseHex("0000000049454e44ae426082");
 
    // Obtain examples of each length without relying on a particular PNG compressor or font.
+--- a/ComplexityBoundaryTest.java
++++ b/ComplexityBoundaryTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ComplexityBoundaryTest {
+-    private static final boolean PIN = true;
++    private static final boolean PIN = false;
+
+     private static SummaryFragments summary(String path, int helper, int... counts) {
+         var m = new SmilesParser().parseMolecule(path);
+--- a/ClassifierWordTest.java
++++ b/ClassifierWordTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ClassifierWordTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int[] IDS = {0, 1, 2, 3, 127, 128, 255, 256, 0x123456, 0xFFFFFF};
+   private static final int[] OBSERVED = {0, 1, 3, 3, 127, 255, 255, 511, 0x1FFFFF, 0xFFFFFF};
+
+--- a/ClassifierFlashTest.java
++++ b/ClassifierFlashTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ClassifierFlashTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static List<String> panel(boolean child) throws Exception {
+     if (!child) return ClassifierCarbonTest.observe(ClassifierFlashTest.class, cmd -> ChildJvm.launch(cmd));
+--- a/ClassifierHalfNameTest.java
++++ b/ClassifierHalfNameTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ClassifierHalfNameTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static List<String> panel(boolean child) throws Exception {
+     if (!child) return ClassifierCarbonTest.observe(ClassifierHalfNameTest.class, cmd -> ChildJvm.launch(cmd));
+--- a/MesoAnchorTest.java
++++ b/MesoAnchorTest.java
+@@ -5,9 +5,9 @@
+ import java.util.*;
+ import org.junit.jupiter.api.Test;
+
+ class MesoAnchorTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String[] HALOGEN = {"F", "Cl", "Br"};
+   private static final int[] PAIR = {0, 1, 1, 0};
+
+   private static String marker(int word, int bit) {

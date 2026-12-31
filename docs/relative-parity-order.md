@@ -44,3 +44,7 @@ the IDs directly. No migration of historical records has been tested.
 
 The domain of this enumeration is linear chains. General nested mirror
 and enhanced stereo interactions still need separate assessment.
+
+The [anchored group extension](meso-anchor.md) tests linked meso
+fragments and one external centre. It exercises the same correction
+as canonical-010 with a separate regression and absolute controls.

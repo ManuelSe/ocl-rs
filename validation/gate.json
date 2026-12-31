@@ -863,7 +863,11 @@
     "numerical-001",
     "cdx-016",
     "ring-006",
-    "mmp-015"
+    "mmp-015",
+    "complexity-003",
+    "reaction-017",
+    "reaction-018",
+    "reaction-019"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -1319,6 +1319,46 @@ def domain_specs():
             "alkene",
             "assertEquals(invert ^ oxidized ? cBondCIPParityZorM : cBondCIPParityEorP, m.getBondCIPParity(bond));",
         ),
+        (
+            "reaction/ReactionClassifier",
+            "bndIndex[bi] |= connLength;",
+            "bndIndex[bi] |= connLength - 1;",
+            "ClassifierCarbonTest",
+            "electrocycles",
+            "assertEquals(16 + n, word >>> 27);",
+        ),
+        (
+            "reaction/ReactionClassifier",
+            "if (ringClosure)",
+            "if (!ringClosure)",
+            "ClassifierCarbonTest",
+            "electrocycles",
+            "assertEquals((opening ? \"EF\" : \"AC\") + \"'\".repeat(n / 2 - 1), s[1]);",
+        ),
+        (
+            "reaction/ReactionClassifier",
+            "mResult.mRearStrandLen[strnd] = strLngth[strnd];",
+            "mResult.mRearStrandLen[strnd] = strLngth[strnd] - 1;",
+            "CopeClassificationTest",
+            "allylStrands",
+            "assertEquals(expected, rows.get(index++));",
+        ),
+        (
+            "CanonizerMesoHelper",
+            "secondAnchorFound = true;",
+            "secondAnchorFound = false;",
+            "MesoAnchorTest",
+            "anchoredGroups",
+            "assertEquals(expected, decoded(m, n, type), \"word \" + word);",
+        ),
+        (
+            "CanonizerMesoHelper",
+            "\t\tchainExtentionFound = true;",
+            "\t\tchainExtentionFound = false;",
+            "MesoAnchorTest",
+            "anchoredGroups",
+            "assertEquals(expected, decoded(m, n, type), \"word \" + word);",
+        ),
     ]
 
 
@@ -1427,6 +1467,7 @@ def assertion_line(suite, assertion):
 def compile_witnesses(changes, build):
     # Compile a closed set of calls once. Each call still runs in its own JVM.
     witness = Path(build) / "Witness.java"
+    # Different mutations can share a test. Emit its dispatch case once.
     calls = []
     for owner, _, _, suite, method, _ in changes:
         cls = qualified_owner(owner)
@@ -1468,7 +1509,7 @@ class Witness {
   }
 }
 """
-        % "\n        ".join(calls)
+        % "\n        ".join(dict.fromkeys(calls))
     )
     cp = os.pathsep.join(
         [

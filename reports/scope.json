@@ -2027,12 +2027,12 @@
     },
     "identity": {
       "both": 84,
-      "branch": 3084,
+      "branch": 3152,
       "branchTotal": 3872,
       "declarations": 137,
       "entered": 94,
       "explicit": 86,
-      "line": 3729,
+      "line": 3788,
       "lineTotal": 4584,
       "public": 101
     },
@@ -2049,12 +2049,12 @@
     },
     "math": {
       "both": 1714,
-      "branch": 7645,
+      "branch": 7644,
       "branchTotal": 9863,
       "declarations": 2409,
       "entered": 1816,
       "explicit": 1794,
-      "line": 15596,
+      "line": 15595,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2071,34 +2071,34 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6451,
+      "branch": 6452,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13327,
+      "line": 13329,
       "lineTotal": 14651,
       "public": 1498
     },
     "reactions": {
       "both": 235,
-      "branch": 3449,
+      "branch": 3824,
       "branchTotal": 6922,
       "declarations": 421,
       "entered": 273,
       "explicit": 249,
-      "line": 5109,
+      "line": 5782,
       "lineTotal": 8574,
       "public": 292
     },
     "search": {
       "both": 319,
-      "branch": 2741,
+      "branch": 2742,
       "branchTotal": 3244,
       "declarations": 524,
       "entered": 355,
       "explicit": 330,
-      "line": 5140,
+      "line": 5141,
       "lineTotal": 5840,
       "public": 402
     },
@@ -2128,7 +2128,7 @@
   "inventory": "4ddafcb99f68ceeef320e2f927b4c8b1562b1a47bd1941eb7635cbefa90689c6",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "6f47813cd9add7ab4c480e3bdcc29860d3edd11b510103f7f1ef931122db8df7",
+  "records": "35433fb98c72cb54d6c0f9da8d94fdfe56f54b5bd2cc76f2d31bbd514430b901",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2156,5 +2156,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "ca05661867fc621e5c9a787314e2b1aed316aeff4f5f4fde0654cdccecdfc92b"
+  "tests": "7b47d74bc67170e733be9037fe7d9454f09309e0acfcb123152a10a4885dd70d"
 }

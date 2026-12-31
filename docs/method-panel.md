@@ -244,3 +244,20 @@ The pinned compact representation joins structure and coordinates
 in one column. The separate coordinate check is conditional on
 separate columns. Keep the two indirect hits outside the count
 of verified direct calls.
+
+## December 31 Base64 windows
+
+The 3,253-test panel gave 39,976 stable matches among 40,901 pairs.
+8,086 signatures had at least one match, across 3,242 tests. All
+seven reorderable groups changed order. There were 33 order differences
+and 159 deferred pairs. Of the 925 unmatched pairs, exactly three
+were new compared with the 3,237-test panel. No previous gap vanished.
+
+* Two were one-line Base64 wrappers in Base64TransportTest.invalidInputs.
+  The delegate rejects the input before either wrapper returns. Entry
+  markers confirmed both encodeObject(Serializable) and decode(String),
+  raising the marker count from 104 to 106.
+* The call to Base64.decode(String) in MmpPngTest is guarded by
+  remainder zero in a shared helper. Only alignedImages takes that
+  path. The call is statically reachable from completeImages, which
+  deliberately supplies only remainders one and two.

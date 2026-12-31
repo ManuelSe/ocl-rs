@@ -1,10 +1,35 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [860 pinned findings](upstream-review.md),
+the domain matrix. Review the [864 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 31 classifier and complexity boundaries
+
+Three [classifier result fields](classifier-output.md) were checked
+on ten builds. The registry writer collapses the 24-bit input range
+to 25 distinct values. All 16,777,216 were preserved by the logical
+shift. A separate comparison of 504 public calls per build confirmed
+that only the predicted fields changed. The [short-table check](complexity-window.md)
+found that −10000 enters the score when no three-point slope is
+available. All 48 fitted controls were bit-identical across seven builds.
+
+The [anchored group test](meso-anchor.md) adds 1,056 cases to
+canonical-010. On both builds the decoded alternatives matched the
+predicted sets. Only the pin split equivalent inputs. The classifier
+proposal and complexity fix are pending review in the local app.
+All 447 open and pending proposals merged cleanly against 46b34fc3,
+including 491 overlapping pairs and both squashed orders. Merge
+compatibility alone cannot establish semantic independence.
+
+The [3,253-test method panel](method-panel.md#december-31-base64-windows)
+replayed identically. The new 3,265-test suite adds cases to previously
+exercised public methods. Five further domain mutations include two
+pairs that share a witness method. The runner checks each change
+separately. A duplicate Python test definition with the same body
+was removed and a separate negative control added for canonical-010.
 
 ## December 31 priority and transport checks
 
@@ -939,10 +964,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,253 passed, zero skipped |
-| Proposed corrections on the pin | 1,127 expected differences across 860 findings, 799 distinct paired controls passed |
-| Combined local proposals | 3,252 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 157 detected at their required assertions |
+| JUnit on the unchanged pin | 3,265 passed, zero skipped |
+| Proposed corrections on the pin | 1,132 expected differences across 864 findings, 803 distinct paired controls passed |
+| Combined local proposals | 3,264 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 162 detected at their required assertions |
 | Public methods and constructors | 8,548 of 10,268 entered, 8,086 both explicitly called and entered |
 | Dependency groups | 573 of 748 entered, 321 with complete callable overlap, zero signed off |
 
@@ -1665,7 +1690,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3253 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3265 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1684,7 +1709,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 860 discrepancies remain pending disposition on the unchanged pin.
+  All 864 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1772,7 +1797,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8423 explicit public targets, 8,548 measured method or constructor entries,
   597 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 885 inputs and the resource digest. Verify rejects 17 damaged
+  binds 896 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

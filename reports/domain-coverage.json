@@ -254,7 +254,7 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1953,
+        1955,
         2220
       ],
       "LINE": [
@@ -282,15 +282,15 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        236,
+        260,
         306
       ],
       "LINE": [
-        277,
+        306,
         338
       ],
       "METHOD": [
-        17,
+        18,
         19
       ]
     },
@@ -4178,15 +4178,15 @@
     },
     "com.actelion.research.chem.reaction.ReactionClassifier": {
       "BRANCH": [
-        547,
+        922,
         1621
       ],
       "LINE": [
-        769,
+        1442,
         2108
       ],
       "METHOD": [
-        18,
+        36,
         37
       ]
     },

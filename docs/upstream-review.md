@@ -1,12 +1,23 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [860 characterizations](../validation/deviations/open.json) remain
+All [864 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 classifier results and short fragment tables
+
+[reaction-group-017](classifier-output.md) pools three changes to
+successful classifications. Its S3-A priority comes from a silent
+collision of registry numbers. [complexity-003](complexity-window.md)
+is S2-A and checks the minimum regression length. The app holds 87
+merged, 76 open and 371 pending proposals covering 681 entries. Of 864
+registered characterizations, 185 map to submitted work, 678 to
+drafts and one to the existing carbon dioxide PR. The [meso extension](meso-anchor.md)
+is additional evidence for canonical-010.
 
 ### December 31 MMP image export
 

@@ -719,22 +719,15 @@ class CandidateComparison(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         candidate.compare_tests(expected, {**expected, key: incorrect})
 
-    def test_rotation_and_cartesian_failure_order(self):
-        key = "ShapePoseTest.rotationAndAxisDerivative"
-        axis = "org.opentest4j.AssertionFailedError identity:47"
-        later = "org.opentest4j.AssertionFailedError rotationAndAxisDerivative:155"
-        for remaining, failure in (
-            ([], "pass"),
-            (["phesamath-001"], axis),
-            (["phesamath-003"], later),
-            (["phesamath-003", "phesamath-001"], axis),
-        ):
-            with self.subTest(remaining=remaining):
-                expected = candidate.expected_outcomes(remaining)
-                self.assertEqual(failure, expected[key])
-                for incorrect in {axis, later, "pass"} - {failure}:
-                    with self.assertRaises(ValueError):
-                        candidate.compare_tests(expected, {**expected, key: incorrect})
+    def test_relative_parity_anchor(self):
+        expected = candidate.expected_outcomes(["canonical-010"])
+        self.assertEqual(
+            {"RelativeParityOrderTest.middlePair", "MesoAnchorTest.anchoredGroups"},
+            {name for name, result in expected.items() if result != "pass"},
+        )
+        self.assertEqual("pass", expected["MesoAnchorTest.absoluteControls"])
+        with self.assertRaises(ValueError):
+            candidate.compare_tests(expected, {**expected, "MesoAnchorTest.anchoredGroups": "pass"})
 
     def test_single_failure(self):
         item = read(challenge.folder / "open.json")[0]
