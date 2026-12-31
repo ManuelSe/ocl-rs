@@ -1,0 +1,65 @@
+{
+  "capture": "85ed2b49f8680f3cd3e575b31e91ea19f6520163db4a9d0889e5848032115679",
+  "checker": "7b153314c71032d319d425271307b066b73552465f02c190bbc294f400010d63",
+  "counts": {
+    "atoms": 58704,
+    "components": 702108,
+    "fields": 7188,
+    "inactivePlanes": 2628,
+    "plane": 16605,
+    "records": 1802,
+    "torsion": 134343
+  },
+  "maxima": {
+    "plane": 0.0,
+    "planeGradient": 1.9567680809018384e-14,
+    "planeHeavy": 2.706168622523819e-16,
+    "planeTotal": 2.706168622523819e-16,
+    "torsion": 0.0,
+    "torsionGradient": 7.36736450383628e-14,
+    "torsionHeavy": 66.74147633219498,
+    "torsionTotal": 2.1316282072803006e-14
+  },
+  "mismatches": {
+    "force-019": {
+      "examples": [
+        [
+          "000",
+          0,
+          1
+        ],
+        [
+          "000",
+          1,
+          1
+        ],
+        [
+          "00D",
+          0,
+          1
+        ],
+        [
+          "00D",
+          1,
+          1
+        ],
+        [
+          "00V",
+          0,
+          1
+        ]
+      ],
+      "observations": 3560,
+      "records": 1780
+    }
+  },
+  "missing": {
+    "6DN": 30,
+    "CN": 1,
+    "LYC": 96,
+    "MAE": 12,
+    "TTH": 54
+  },
+  "rdkit": "2025.09.3",
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2"
+}

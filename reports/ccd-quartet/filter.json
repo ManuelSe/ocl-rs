@@ -1,0 +1,19 @@
+{
+  "after": "981d05141093955f44dd967b30c050fc6b73ca66e76d2ad0a34b4b92914a70df",
+  "before": "85ed2b49f8680f3cd3e575b31e91ea19f6520163db4a9d0889e5848032115679",
+  "counts": {
+    "torsionHeavy": 3560
+  },
+  "examples": {
+    "torsionHeavy": [
+      "4RF",
+      1,
+      1,
+      -73.73523591520888,
+      5.648996290128379
+    ]
+  },
+  "maximumDifference": {
+    "torsionHeavy": 79.38423220533726
+  }
+}

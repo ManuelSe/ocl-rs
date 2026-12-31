@@ -354,3 +354,12 @@ windows. At least one match was recorded for each of the 8,112
 shared signatures and for 3,289 tests. Both unmapped audits recorded
 1,195 unentered signatures, 478 indirect entries and 148 without
 a counter.
+
+## December 31 methane and water windows
+
+The 3,302-test panel matched 40,583 of 41,524 pairs. All 30 new
+pairs matched. The 941 previous misses remained unchanged. Each
+of the 8,112 shared signatures and 3,291 tests had a match. Both
+unmapped audits recorded 1,195 unentered, 478 indirect and 148
+without a counter. The [isolated process study](isolated-windows.md)
+examines a subset of these misses under a different execution model.

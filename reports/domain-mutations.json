@@ -1002,6 +1002,12 @@
       "mutated": "13730cfe9eef405764d4fbd36a84d6c821f4ff023b7224d0c85c77fc6d48d80b",
       "owner": "Canonizer",
       "test": "RootedRingTest.axisParities"
+    },
+    {
+      "assertion": "assertEquals(R[k], term.rstar_ij, 2e-14);",
+      "mutated": "c488482e578904b522c88334ab19e1b687897ecf07ed7acb85be038b2d9fff46",
+      "owner": "forcefield/mmff/VanDerWaals",
+      "test": "VdwMixingTest.methaneFirst"
     }
   ]
 }

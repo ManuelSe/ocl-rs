@@ -1,0 +1,41 @@
+{
+  "capture": "8f6bb78045cd28cd0e269951e80a79928d7ee9a5a4447ead90aa0b92bb588d9f",
+  "checker": "ceaf391a91577388244dec1e0da67ff1efd29d87c3ec2c07c1cedd0948e0d69b",
+  "counts": {
+    "atoms": 58704,
+    "bond": 56902,
+    "components": 1053162,
+    "default": 185105,
+    "default14": 26319,
+    "fields": 10782,
+    "local": 40110,
+    "local14": 26275,
+    "records": 1802
+  },
+  "distinctStretches": 68,
+  "maxima": {
+    "bondGradient": 3.277774290719722e-13,
+    "bondHeavy": 1.5689002654185502e-14,
+    "bondTotal": 1.6134511241643657e-14,
+    "defaultGradient": 9.271284417310121e-16,
+    "defaultHeavy": 3.6804880667566535e-16,
+    "defaultProduct": 2.220446049250313e-16,
+    "defaultTotal": 2.3104640889492226e-16,
+    "kb": 4.440892098500626e-16,
+    "localGradient": 1.1587635369286993e-15,
+    "localHeavy": 4.657237583253987e-16,
+    "localProduct": 1.1102230246251565e-16,
+    "localTotal": 5.656376447462291e-16,
+    "r0": 0.0
+  },
+  "missing": {
+    "6DN": 30,
+    "CN": 1,
+    "LYC": 96,
+    "MAE": 12,
+    "TTH": 54
+  },
+  "rdkit": "2025.09.3",
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "shared": "b1cf9b5b66c28cacf30e8c8efafb1bb7739805b9d1206b7a2488e9be3a9a804c"
+}

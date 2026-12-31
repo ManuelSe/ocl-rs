@@ -645,7 +645,8 @@
       "WMFExportTest",
       "WeightedDrawTest",
       "WeightedSampleTest",
-      "WindowHistogramTest"
+      "WindowHistogramTest",
+      "VdwMixingTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

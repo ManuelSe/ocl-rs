@@ -1447,6 +1447,14 @@ def domain_specs():
             "axisParities",
             "else assertTrue(p == cAtomParity1 || p == cAtomParity2);",
         ),
+        (
+            "forcefield/mmff/VanDerWaals",
+            ": table.vdws.b*",
+            ": 0.0*",
+            "VdwMixingTest",
+            "methaneFirst",
+            "assertEquals(R[k], term.rstar_ij, 2e-14);",
+        ),
     ]
 
 

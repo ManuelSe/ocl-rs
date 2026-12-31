@@ -2253,3 +2253,14 @@ Measure redocking in the receptor frame twice using different assignment
 algorithms. Retain the stricter nitrogen roles alongside the resonance
 comparison. Report search conditions and repetitions separately. The
 native-defined site and retained calcium limit interpretation.
+
+## December 31 · Separate pair equations from atom assignment
+
+Use all parameter combinations in a disposable JVM for the isolated
+MMFF test, then require independent atom assignments and pair membership
+on explicit development structures. Keep signed summation errors scaled
+by absolute contributions. Preserve the graph of every incomplete
+record. Restrict geometry checks to structures with complete coordinates.
+The [study](vdw-grid.md) records the preselected bounds and failure
+controls. Keep the external comparison environment separate from
+routine Java verification.

@@ -6,6 +6,39 @@ the domain matrix. Review the [869 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 MMFF94 contributions
+
+The [whole-field comparison](ccd-field.md) reproduced the effects
+of force-003, force-004 and force-019. All combined results passed.
+RDKit differed on 20 D22 derivative components, which remain visible.
+Separate 64-digit Cartesian differences support the analytic result.
+The [fresh JVM audit](isolated-windows.md) recovered 110 of 164
+selected method pairs in the previous panel. Retain the original
+941 ordinary misses separately.
+
+[Four-atom terms](ccd-quartet.md) gave 13,016 gradient mismatches
+on the pin for force-004, resolved on master. The filtered torsion
+total still disagrees on 1,780 development structures for force-019.
+Only the 3,560 affected totals changed with the pending correction
+in force-group-007 on master. The local review evidence now records
+the study. No approval or change to the proposed patch was made.
+
+The [MMFF94 checks](vdw-grid.md) passed on the pin, 46b34fc3 and
+combined tree bf73bb12 with both assertion settings. Decimal finite
+differences covered 63,175 pair and distance combinations. RDKit and
+independent calculations agreed on the selected CCD trees for
+stretching, bends, coupling, electrostatic and van der Waals terms, including all
+2,457,378 accumulated derivative components. Keep the five incomplete
+coordinate records in the topological and parameter checks only.
+The comparison environment is required for the corpus studies.
+
+Both jobs on [9756829](https://github.com/ManuelSe/ocl-rs/actions/runs/52965429672)
+passed. The downloaded evidence replayed all 3,300 tests. Coverage
+scope, method reach, mutation evidence and line counters matched.
+The new local comparison matched all 3,301 portable outcomes on
+bf73bb12. All 13 external comparison tests passed, alongside four
+grid and three fresh-process checker tests.
+
 ## December 31 cyclic configurations and redocking
 
 The [single chlorine study](rooted-rings.md) agrees with the exact
@@ -1168,10 +1201,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,300 passed, zero skipped |
+| JUnit on the unchanged pin | 3,302 passed, zero skipped |
 | Proposed corrections on the pin | 1,138 expected differences across 869 findings, 808 distinct paired controls passed |
-| Combined local proposals | 3,299 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 173 detected at their required assertions |
+| Combined local proposals | 3,301 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 174 detected at their required assertions |
 | Public methods and constructors | 8,590 of 10,268 entered, 8,112 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 325 with complete callable overlap, zero signed off |
 
@@ -1894,7 +1927,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3300 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3302 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2001,7 +2034,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8447 explicit public targets, 8,590 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 984 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1004 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

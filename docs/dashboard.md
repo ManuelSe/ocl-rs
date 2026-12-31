@@ -4,6 +4,10 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
+| [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Four-atom forces](ccd-quartet.md) | 134,343 torsions and 16,605 out-of-plane terms | Two known discrepancies on the pin |
+| [MMFF94 pair and angular forces](vdw-grid.md) | 9,025 type pairs, 56,902 bonds and 1,802 CCD trees | Five incomplete geometries |
 | [Uniform rings](uniform-rings.md) | 8,184 patterns, 16,164 relative cases on candidate | 458 mirrored ID round trips on pin |
 | [Single chlorine](rooted-rings.md) | 4,092 classes and 186 meso identities | Saturated rings through size 12 |
 | [Trypsin redocking](redocking.md) | 768 runs with 3,072 checked poses | One native-defined site |
@@ -526,7 +530,7 @@ time with proposed expectations. The pin produced 1138 differences across
 869 focused regressions and 269 related methods. All 808 distinct paired
 controls passed.
 
-The 3300 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3302 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

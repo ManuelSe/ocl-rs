@@ -1,0 +1,273 @@
+{
+  "checker": "22ceb6a55e0af307f7b0a6a09d57c870a68c385e4242e9780e37504c3951340e",
+  "complete": 1797,
+  "java": {
+    "master": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultHeavy": 3594,
+        "defaultHeavyOutside": 3560,
+        "defaultScale": 3594,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localHeavy": 3594,
+        "localHeavyOutside": 3560,
+        "localScale": 3594,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          2.15638604877064e-14,
+          "ARF",
+          9,
+          -2.9804430778720956,
+          -2.980443077871891
+        ],
+        "defaultHeavy": [
+          4.681172368487873,
+          "ULI",
+          1,
+          -64.96738092126022,
+          1.774095410934697
+        ],
+        "defaultScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          2.820766937187418e-14,
+          "ARF",
+          9,
+          -1.5072744534981226,
+          -1.5072744534979168
+        ],
+        "localHeavy": [
+          5.117225932099513,
+          "ULI",
+          1,
+          -63.752464438279546,
+          2.9890118939154267
+        ],
+        "localScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {
+        "defaultHeavy": 1780,
+        "localHeavy": 1780
+      }
+    },
+    "pin": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultGradientOutside": 14896,
+        "defaultHeavy": 3594,
+        "defaultHeavyOutside": 3560,
+        "defaultScale": 3594,
+        "defaultScaleOutside": 26,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localGradientOutside": 14134,
+        "localHeavy": 3594,
+        "localHeavyOutside": 3560,
+        "localScale": 3594,
+        "localScaleOutside": 14,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          0.8597960367924556,
+          "L2P",
+          373,
+          -19.14512095104696,
+          -191.4512095104697
+        ],
+        "defaultHeavy": [
+          4.681172368487873,
+          "ULI",
+          1,
+          -64.96738092126022,
+          1.774095410934697
+        ],
+        "defaultScale": [
+          0.09,
+          "148",
+          2,
+          0.1,
+          0.010000000000000002
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          0.8599246801690353,
+          "L2P",
+          373,
+          -19.145277152032914,
+          -191.4527715203293
+        ],
+        "localHeavy": [
+          5.117225932099513,
+          "ULI",
+          1,
+          -63.752464438279546,
+          2.9890118939154267
+        ],
+        "localScale": [
+          0.09,
+          "148",
+          2,
+          0.1,
+          0.010000000000000002
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {
+        "defaultGradient": 389,
+        "defaultHeavy": 1780,
+        "defaultScale": 13,
+        "localGradient": 384,
+        "localHeavy": 1780,
+        "localScale": 7
+      }
+    },
+    "union": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultHeavy": 3594,
+        "defaultScale": 3594,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localHeavy": 3594,
+        "localScale": 3594,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          2.15638604877064e-14,
+          "ARF",
+          9,
+          -2.9804430778720956,
+          -2.980443077871891
+        ],
+        "defaultHeavy": [
+          2.4714887081368183e-15,
+          "TCV",
+          1,
+          7.542216494260602,
+          7.542216494260633
+        ],
+        "defaultScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          2.820766937187418e-14,
+          "ARF",
+          9,
+          -1.5072744534981226,
+          -1.5072744534979168
+        ],
+        "localHeavy": [
+          3.623643464765431e-15,
+          "3KP",
+          1,
+          7.274899649085112,
+          7.274899649085153
+        ],
+        "localScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {}
+    }
+  },
+  "observations": {
+    "master": "771006d9cb0c2365869fc1b9dd50ea8a39705f367b12f5d24ddc6915af2693ec",
+    "pin": "ff3a2e75c59ee781806a262d954cd3e87d039dc2966d4400434bf086212b7f7d",
+    "union": "03a0732cd7885fc2689a7a546048d496faeae8c46997354c63958aa916f509a9"
+  },
+  "rdkit": {
+    "checks": {
+      "gradient": 175527,
+      "gradientOutside": 20,
+      "total": 1797
+    },
+    "maxima": {
+      "gradient": [
+        1.0340486751166692e-09,
+        "D22",
+        62,
+        -4.878004724998207,
+        -4.878004736085711
+      ],
+      "total": [
+        2.5350622676089518e-15,
+        "O8N",
+        0,
+        -1.0244289187016449,
+        -1.0244289187019293
+      ]
+    },
+    "outside": {
+      "gradient": 1
+    }
+  },
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "scaleHistogram": {
+    "0.010000000000000002": 20,
+    "0.1": 3574
+  }
+}

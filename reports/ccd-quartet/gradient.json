@@ -1,0 +1,19 @@
+{
+  "after": "0e66d99f4e41e060198f24573e88eebc07a2e648e89d822abcd25b70cecce88d",
+  "before": "6f2e2a5f7a6e9ffcf8706de5c737c49ce97e3e446e5d66c3d83b93c3faabba44",
+  "counts": {
+    "torsionGradient": 55966
+  },
+  "examples": {
+    "torsionGradient": [
+      "NS0",
+      0,
+      91,
+      0.23385892706756006,
+      0.23349649054041377
+    ]
+  },
+  "maximumDifference": {
+    "torsionGradient": 0.0003624365271462926
+  }
+}

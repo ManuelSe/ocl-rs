@@ -546,3 +546,10 @@ In Canonizer the single-feature deletion was extended to groups
 of two. RootedRingTest.axisParities then found a missing assigned
 parity at line 106 in the synthetic even cycle. The negative control
 uses the pin independently of the uniform-ring correction.
+
+## Methane and water sites
+
+Set the MMFF van der Waals radius correction coefficient to zero
+for the branch without a donor. Both fragment orders in VdwMixingTest
+then failed at the radius assertion. The registered control requires
+methaneFirst to fail there.

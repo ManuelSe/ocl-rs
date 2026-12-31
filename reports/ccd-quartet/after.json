@@ -1,0 +1,28 @@
+{
+  "after": "981d05141093955f44dd967b30c050fc6b73ca66e76d2ad0a34b4b92914a70df",
+  "before": "4912b06b0dbe64ed957c878d71065c90e55688d62bf5192ed51a7760c1efd87e",
+  "counts": {
+    "torsionHeavy": 322,
+    "torsionTotal": 246
+  },
+  "examples": {
+    "torsionHeavy": [
+      "98R",
+      0,
+      1,
+      3.8389803274969823,
+      3.8389803274969956
+    ],
+    "torsionTotal": [
+      "4AG",
+      1,
+      0,
+      -48.875400272575305,
+      -48.87540027257532
+    ]
+  },
+  "maximumDifference": {
+    "torsionHeavy": 1.3322676295501878e-14,
+    "torsionTotal": 1.4210854715202004e-14
+  }
+}

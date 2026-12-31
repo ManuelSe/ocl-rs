@@ -1,0 +1,38 @@
+{
+  "capture": "ec16ffbc2aa498ece31b6e71c13acbb80d7b2002040973d8844caec83e63905a",
+  "checker": "2daef600dcaef46ccbe5caee5fc50c2e6b24951c2fe5e05dc444b6d1ac38dd23",
+  "counts": {
+    "angle": 100958,
+    "asymmetric": 73804,
+    "atoms": 58704,
+    "components": 702108,
+    "coupling": 100874,
+    "fields": 7188,
+    "linear": 84,
+    "orientationDeltas": 22,
+    "records": 1802
+  },
+  "maxima": {
+    "angleGradient": 8.981704269217516e-14,
+    "angleHeavy": 1.7763568394002505e-14,
+    "angleTotal": 1.7208456881689926e-14,
+    "couplingGradient": 4.7406523151494184e-14,
+    "couplingHeavy": 1.2872045039078359e-14,
+    "couplingTotal": 1.099120794378905e-14,
+    "ka": 4.440892098500626e-16,
+    "kba": 0.0,
+    "linear": 0.0,
+    "orientation": 4.440892098500626e-16,
+    "r0": 0.0,
+    "theta": 0.0
+  },
+  "missing": {
+    "6DN": 30,
+    "CN": 1,
+    "LYC": 96,
+    "MAE": 12,
+    "TTH": 54
+  },
+  "rdkit": "2025.09.3",
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2"
+}

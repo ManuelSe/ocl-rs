@@ -1,0 +1,33 @@
+{
+  "capture": "981d05141093955f44dd967b30c050fc6b73ca66e76d2ad0a34b4b92914a70df",
+  "checker": "7b153314c71032d319d425271307b066b73552465f02c190bbc294f400010d63",
+  "counts": {
+    "atoms": 58704,
+    "components": 702108,
+    "fields": 7188,
+    "inactivePlanes": 2628,
+    "plane": 16605,
+    "records": 1802,
+    "torsion": 134343
+  },
+  "maxima": {
+    "plane": 0.0,
+    "planeGradient": 1.9567680809018384e-14,
+    "planeHeavy": 2.706168622523819e-16,
+    "planeTotal": 2.706168622523819e-16,
+    "torsion": 0.0,
+    "torsionGradient": 7.36736450383628e-14,
+    "torsionHeavy": 1.1268763699945339e-14,
+    "torsionTotal": 2.1316282072803006e-14
+  },
+  "mismatches": {},
+  "missing": {
+    "6DN": 30,
+    "CN": 1,
+    "LYC": 96,
+    "MAE": 12,
+    "TTH": 54
+  },
+  "rdkit": "2025.09.3",
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2"
+}

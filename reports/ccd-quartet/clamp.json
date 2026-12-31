@@ -1,0 +1,28 @@
+{
+  "after": "85ed2b49f8680f3cd3e575b31e91ea19f6520163db4a9d0889e5848032115679",
+  "before": "0e66d99f4e41e060198f24573e88eebc07a2e648e89d822abcd25b70cecce88d",
+  "counts": {
+    "torsionHeavy": 246,
+    "torsionTotal": 246
+  },
+  "examples": {
+    "torsionHeavy": [
+      "4AG",
+      1,
+      1,
+      -48.875400272575305,
+      -48.87540027257532
+    ],
+    "torsionTotal": [
+      "4AG",
+      1,
+      0,
+      -48.875400272575305,
+      -48.87540027257532
+    ]
+  },
+  "maximumDifference": {
+    "torsionHeavy": 1.4210854715202004e-14,
+    "torsionTotal": 1.4210854715202004e-14
+  }
+}
