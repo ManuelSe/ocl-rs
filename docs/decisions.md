@@ -2337,3 +2337,11 @@ of pH. Compare paired neutral and deprotonated inputs for the same
 scaffold. Treat specific metal-bound tautomers as alternative inputs.
 Keep the docking correction separate from merged PR 228, which
 balances an outstanding total charge in a different caller.
+
+## December 31 · Bounded scale checks and invocation evidence
+
+Use the negative translation as a safe regression for index narrowing.
+Keep resource exhaustion checks outside JUnit in a process with a
+heap and wall time limit. For the call diagnostic retain the
+invoked declaration, actual receiver and predicted override separately.
+A normal return does not certify the declaration body or its semantics.

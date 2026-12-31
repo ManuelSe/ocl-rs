@@ -547,6 +547,7 @@
       "ScalarMathTest",
       "ScaleAuditTest",
       "ScaleGradientAuditTest",
+      "ScaleOffsetTest",
       "ScalingTest",
       "SearchExecutionTest",
       "SearchReactionTest",

@@ -446,3 +446,10 @@ entry. The only new unmatched pair is the neutral control calling
 the shared helper with swapping disabled. The order test enters
 `Molecule.swapAtoms` through that same helper. The number of
 unmapped declarations is unchanged at 1,803.
+
+## December 31 · Scale labels
+
+All four new pairs matched, bringing the total to 40,740 of 41,682.
+All 8,133 signatures have an entry. Three newly mapped declarations
+bring the unmapped count to 1,800. Of these, 475 were entered, 1,177
+were unentered and 148 have no counter.

@@ -39406,6 +39406,14 @@
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#initialize(Ljava/lang/String;)V",
     "com.actelion.research.chem.forcefield.mmff.ForceFieldMMFF94#updateGradient()D"
   ],
+  "ScaleOffsetTest.ordinary": [
+    "com.actelion.research.util.ScaleLabel#<init>(Ljava/lang/String;DD)V",
+    "com.actelion.research.util.ScaleLabelCreator#createLinearLabelList(DD)Ljava/util/ArrayList;",
+    "com.actelion.research.util.ScaleLabelCreator#createLogarithmicLabelList(DD)Ljava/util/ArrayList;"
+  ],
+  "ScaleOffsetTest.translated": [
+    "com.actelion.research.util.ScaleLabelCreator#createLinearLabelList(DD)Ljava/util/ArrayList;"
+  ],
   "ScalingTest.customRange": [
     "smile.math.Math#scale([[D)V",
     "smile.math.Math#scale([[DDD)V"

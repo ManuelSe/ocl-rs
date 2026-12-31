@@ -918,6 +918,7 @@
   "ScaleGradientAuditTest.highGradientScale": "org.opentest4j.AssertionFailedError check:42",
   "ScaleGradientAuditTest.ionPairScale": "org.opentest4j.AssertionFailedError ionPairScale:85",
   "ScaleGradientAuditTest.oneStepConvergence": "org.opentest4j.AssertionFailedError oneStepConvergence:67",
+  "ScaleOffsetTest.translated": "org.opentest4j.AssertionFailedError check:13",
   "ScalingTest.customRange": "org.opentest4j.AssertionFailedError customRange:12",
   "ScalingTest.extremeLengths": "org.opentest4j.AssertionFailedError extremeLengths:53",
   "SearchExecutionTest.activeStatus": "org.opentest4j.AssertionFailedError activeStatus:144",

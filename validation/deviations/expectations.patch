@@ -5697,3 +5697,14 @@
 
    private static int[] result(String smiles, boolean swap, int level) throws Exception {
      var mol = new SmilesParser().parseMolecule(smiles);
+--- a/ScaleOffsetTest.java
++++ b/ScaleOffsetTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ScaleOffsetTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private void check(double low, int omitted) {
+     List<ScaleLabel> labels = ScaleLabelCreator.createLinearLabelList(low, low + 8);

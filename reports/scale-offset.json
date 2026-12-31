@@ -1,0 +1,24 @@
+{
+  "after": {
+    "counts": {
+      "adjacent": 288,
+      "coincident": 1,
+      "linear": 2205,
+      "log": 637,
+      "narrow": 49,
+      "negative": 320,
+      "positive": 320
+    },
+    "digest": "82b780c1c7cb242f59ba7b1dc78e9bab8d424c1a140c547610555c1464a48d7d",
+    "translatedMismatches": 0
+  },
+  "before": {
+    "counts": {
+      "linear": 2205,
+      "log": 637,
+      "negative": 320
+    },
+    "digest": "ca83b3da46a2218990c365d6442016ea09f9035685b00fc3f4393852f6b615e9",
+    "translatedMismatches": 315
+  }
+}
