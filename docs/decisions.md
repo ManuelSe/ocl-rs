@@ -2322,3 +2322,10 @@ Use per-test atomic flags for the temporary entry probe after
 checking both the targeted and incidental hits against the
 [previous recorder](method-panel.md#checking-the-direct-entry-recorder).
 Keep entry evidence separate from coverage and scientific assertions.
+
+## December 31 · Separate whole-pose and local coordination errors
+
+Define the native copy by archive links. Include alternate ligand
+copies as wrong-site controls. Validate the coordinating distance
+along with the whole-ligand RMSD and record zinc charge and links
+after extraction. Keep repeated searches out of the denominator.

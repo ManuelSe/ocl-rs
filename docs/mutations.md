@@ -574,3 +574,9 @@ effect when the override is dispatched.
 Omit maps only when the mode is exactly INCLUDE_MAPPING in
 ReactionEncoder. BridgeheadTest.bothEnds passes the full-code
 checks and detects the missing atom map at verify line 44.
+
+## Zinc coordination radius
+
+Moving the ChemPLP metal site radius from 2.2 to 3.2 Å puts the
+vacancy out of range of the native probe. ZincShellTest.vacancy
+detects the missing contribution at the probe assertion.

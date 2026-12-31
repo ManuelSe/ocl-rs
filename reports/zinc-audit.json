@@ -1,0 +1,9 @@
+{
+  "code": "bd654534863f7106cdc64979dd6e9d8c2250f230af03b26def14870723a4bf57",
+  "gemmi": "0.7.3",
+  "maxError": 3.552713678800501e-15,
+  "numpy": "2.5.5",
+  "poses": 1536,
+  "rdkit": "2025.09.3",
+  "report": "01311d54741daf8f6df16aab755bc7229acb54c84091f08fff4d465ede643464"
+}

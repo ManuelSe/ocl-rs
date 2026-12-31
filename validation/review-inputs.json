@@ -111,7 +111,7 @@
       "scripts/mixed_rxn.py": "7552232e3dae34cf59881dd6fb78ffaeace7aad9c10d0684d36f3fa56fb24718",
       "scripts/mmff_fusions.py": "ac04980df58deb544bf9607ab405072aa1aaed40e74303e0ff1c62a1b11eecde",
       "scripts/moves.py": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
-      "scripts/mutations.py": "88e289274e63a3037464d0dfa6e7c12591bdb5594d03b6560f4c8acdb1527e25",
+      "scripts/mutations.py": "3dbfb863acc2b0abdb467df671567e202964bc8d5f18c5ab78eb746caf87636e",
       "scripts/natural_inverse_capture.py": "25621c86974646a222d0ba1de91373e8c9a7e62a9b9d348ab799822e6a5d2bca",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_round_trip.py": "0d2b92fc4b8fe6f7d5c11161f732593b286c81914bdb1d9d6e0ea683edaffce5",
@@ -161,7 +161,7 @@
       "scripts/ring_walk.py": "91f069a4fcc50e14fffdd8e1a673df82878976594d756b115cbbde485d1bf9f0",
       "scripts/rooted_sweep.py": "ed01e4da34cc87c971ff4f75764683c859bbc28371e6eae646360cb3f1296ca8",
       "scripts/rotor_transitions.py": "07aa5fafc56360ce3a0e7d3c934dfb519d3d7a7cd112cebdccde95438ca9a02b",
-      "scripts/run_evidence.py": "0b406e2a96a04dacb3a1f6d6268d45a96cb8cf23c669b21714edbafb42747fb7",
+      "scripts/run_evidence.py": "e9b28b38cd132813f1b13ff6aa2a2a519d7788db2edf06d63c10e3c982c1af38",
       "scripts/scan.py": "e1ceb6f2bcf4bdea552b3848d114271671f4093b198bd4707f4b8e9adecf977d",
       "scripts/scope.py": "2f437bd4468aaccfffa8231b7606481a5da7b2896dda46385998e26adb40b995",
       "scripts/sequence_panel.py": "2ec8c6833a11edae42a74aa91fcd073ad91c383475212acd9f035ec711f6a4c3",
@@ -234,6 +234,7 @@
       "scripts/test_two_rotors.py": "df6275e8424552f5922db6a3ac7192bc77cfb99bf12ce864ea470700fd12eea7",
       "scripts/test_unmapped_audit.py": "56a8fe979f51feaaa110390ffb92a3d58de04e5d7ccefbd789321a8e5c0cfe36",
       "scripts/test_vdw_grid.py": "8ff97ff7c30935838a23ec8c846f1a7aa190021aa0766bb605b25afc43c074f3",
+      "scripts/test_zinc_compare.py": "f9f182b7546a982f9d7860f35537cb160ce20a75abb45b2682caa242a311dc79",
       "scripts/three_paths.py": "4eca0a5e31d001aba33a982f200284de1f220c9e450e3e743994082cf6dc95a8",
       "scripts/three_rotors.py": "d64d47a4a9427ecea8f155d174521d97ffe717370416a0e189f0d0966adab8f7",
       "scripts/torsion_centers.py": "c00aad5c2dd0a0f03a10c97298b7acf0400017fc9401f3d2beb883f7d9a53f0c",
@@ -245,7 +246,11 @@
       "scripts/unknown_centers.py": "7ba3c0894af6ad67c3f43a1084f3136e5b6bdf5aa4878b201a155023844b16d8",
       "scripts/unmapped_audit.py": "6ef815b332131b0a9d50a2a2ea8455ce68061448fbd1933ed9f6578b805a8833",
       "scripts/vdw_grid.py": "17612a1e6da068535ac7cebc02e6b5c6c4d63e18a2a74b52db4de1048c8c0028",
-      "scripts/well_mutants.py": "d1471e862b6724c49f0b55daa75f2e3edfd5cc1daa3e2b0513d432817618069e"
+      "scripts/well_mutants.py": "d1471e862b6724c49f0b55daa75f2e3edfd5cc1daa3e2b0513d432817618069e",
+      "scripts/zinc_audit.py": "bd654534863f7106cdc64979dd6e9d8c2250f230af03b26def14870723a4bf57",
+      "scripts/zinc_capture.py": "b0cc3dd6d4c60c25109008c07bd3bfbd38b010485b893240999639731eda512c",
+      "scripts/zinc_compare.py": "22de5fc6508d7795d5db0b56f16c4478f8edc0d4d947f86606e509abc40589c7",
+      "scripts/zinc_shell.py": "d33e1028ea1e9a4ce88bc49824b34988c1f0d7bac4ce9d4e71548279e68f0d33"
     },
     "contracts": {
       "contracts/README.md": "d3efd5b14b0c915a40190291cff9b7a2b23db4ce92db31b4f255b74df38d0c7d",
@@ -273,11 +278,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "9dd1412a5692b247f1ddcc67ca0f27d0ad3e49412d52991af0d681351594865c",
+      "inventory/components.json": "c6e57bbeb4d6dfa30c04da223f34226620392c015b399af8206a9c3ddbcac20a",
       "inventory/coverage.md": "6a4410746e478939ccf1b3169db6143dceb95223cf54801c5bcd202859eae1ae",
       "inventory/generated.json": "bf729c1cff63945bfd93192f3171a661b1e79fe23b6a3e90b3b3b4e809a92bfe",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "76cd2dd005f646f2b25ea6e827b9a64f537b67ab64d07b1d6d015dd41b573275"
+      "inventory/test-api.json": "d90e102f64c841ab3cb673714fcf8468ca110b5a611bd17544246bfbbeeb17a4"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -425,6 +430,7 @@
       "validation/ensembles/ThreeRotorProbe.java": "3789c55e21f3e34a3cfbd0944015351f862aa3c5f6b2ed3a3bdeb6eabb0b3a54",
       "validation/ensembles/TransitionProbe.java": "9ec2412588643fc2f36247e8658e8aa788bebe711a972dbb046faaf097e8432c",
       "validation/ensembles/TwoRotorProbe.java": "3006e57fb2cebdf2b0eff643a051c367f3158f443f9f753c19e68388d7e9b56b",
+      "validation/ensembles/ZincPose.java": "35a4cde88d4ceaa725908a14f528f386f60097743e7c948b076688024fbb08b2",
       "validation/ensembles/protocol.json": "b7c91d309dbdc388d47e8b5028bb7b0d9b83a92953a7987f3b6891b584678768",
       "validation/force/TorsionSweep.java": "0e885254fb855efa4df1881feb7002b482edcbf65faee150d45680a6fd5b6ab1",
       "validation/force/types.json": "19f6a584258a57d8c786dabad283f275740af2c33c280eaa07e93262ac38c372",
@@ -1015,6 +1021,7 @@
       "validation/java/src/test/java/WeightedDrawTest.java": "2c77ead1d853e24402afd1d31178ff27e606145b1dbb8b7be6ab1c2e7832dc60",
       "validation/java/src/test/java/WeightedSampleTest.java": "24923297aa876308941a9970f81a13d68c2394c0e0572399488e87c31c048c68",
       "validation/java/src/test/java/WindowHistogramTest.java": "4d97ef337c4da4ce101d49c2f8a69f2392af1bd7de64c8002122414fd2a6cfd0",
+      "validation/java/src/test/java/ZincShellTest.java": "3629e03d246d4dbb91a67c151211281b433c67488693f15f7cc88c1c790d06c9",
       "validation/java/src/test/java/com/actelion/research/chem/io/pdb/parser/SectionAccess.java": "5ad762e15cfb0d8a5590b9fe06080d039dfeca4edcbda46bf8f7810a305d4485",
       "validation/java/src/test/java/com/actelion/research/chem/mmp/MmpRecordsAccess.java": "eac4d4dd60b412f5ab8f66deb287882f167a0a7b58f2b5fb0262ad7908c84140",
       "validation/java/src/test/java/smile/math/matrix/GramAccess.java": "72dafdb99da5490075b442f640cd33be27acac605d5174d8d98caf62da22d022",
@@ -1062,6 +1069,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "928f588c584732d043b11c0f0648bf6bcf34f96ee8804ce1ca030f2c78ea5470",
+  "scope": "27b23cded351bd3a7aa2b65a237a73769334d1938ea64a4f85afdd4ec7ec79c7",
   "status": "pending-independent-review"
 }

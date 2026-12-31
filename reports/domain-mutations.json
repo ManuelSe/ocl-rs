@@ -1026,6 +1026,12 @@
       "mutated": "0bcf47160178b13dbda90e57ff477d49a8269a84b5d9e4e8bd1e68f4ac3d5181",
       "owner": "reaction/ReactionEncoder",
       "test": "BridgeheadTest.bothEnds"
+    },
+    {
+      "assertion": "assertEquals(expected, pose.getContributions().get(\"METAL\"), 1e-12);",
+      "mutated": "221579471b6c26ccbf5c14cfadaecd309c2a2d0293f1e2f703f5d5856edc5973",
+      "owner": "docking/scoring/ChemPLP",
+      "test": "ZincShellTest.vacancy"
     }
   ]
 }

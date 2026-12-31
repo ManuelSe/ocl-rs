@@ -654,7 +654,8 @@
       "WMFExportTest",
       "WeightedDrawTest",
       "WeightedSampleTest",
-      "WindowHistogramTest"
+      "WindowHistogramTest",
+      "ZincShellTest"
     ],
     "expected": [
       "validation/reference/provisional.json",

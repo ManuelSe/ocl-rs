@@ -6,6 +6,8 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Zinc coordination](zinc-shell.md) | 204 assignments, 72 probe checks | Geometry with surrogate acceptors |
+| [3HS4](zinc-poses.md) | 96 search conditions, four fresh processes each | 92 top poses within 2 Å, 48 also recover the zinc distance |
 | [Numerical fitting](fitting.md) | 243 lines, 720 cubic fits, 2,112 pivot checks | Two additional findings in one existing proposal |
 | [Ring-labelled reaction sites](grant-rings.md) | 22,856 sites in 17,333 reactions | 5,640 rows also in the earlier selection |
 | [Native stereo](grant-transit.md) | 49,270 sites per side on 32,542 distinct reactions | Local configuration checks only |
@@ -539,7 +541,7 @@ time with proposed expectations. The pin produced 1142 differences across
 873 focused regressions and 269 related methods. All 812 distinct paired
 controls passed.
 
-The 3317 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3318 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

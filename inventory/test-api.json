@@ -48932,5 +48932,27 @@
     "com.actelion.research.chem.descriptor.flexophore.SlidingWindowDistHist#<init>([D)V",
     "com.actelion.research.chem.descriptor.flexophore.SlidingWindowDistHist#apply(Lcom/actelion/research/chem/descriptor/flexophore/DistHist;)V",
     "com.actelion.research.chem.descriptor.flexophore.SlidingWindowDistHist#apply2RigidOnly(Lcom/actelion/research/chem/descriptor/flexophore/DistHist;)V"
+  ],
+  "ZincShellTest.vacancy": [
+    "com.actelion.research.chem.Coordinates#<init>(DDD)V",
+    "com.actelion.research.chem.Coordinates#distance(Lcom/actelion/research/chem/Coordinates;)D",
+    "com.actelion.research.chem.Coordinates#set(DDD)V",
+    "com.actelion.research.chem.Coordinates#set(Lcom/actelion/research/chem/Coordinates;)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#addAtom(I)I",
+    "com.actelion.research.chem.Molecule#addBond(III)I",
+    "com.actelion.research.chem.Molecule#getAtomCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.Molecule#setAtomCharge(II)V",
+    "com.actelion.research.chem.Molecule3D#<init>()V",
+    "com.actelion.research.chem.Molecule3D#addAtom(I)I",
+    "com.actelion.research.chem.StereoMolecule#<init>()V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.conf.Conformer#<init>(Lcom/actelion/research/chem/StereoMolecule;)V",
+    "com.actelion.research.chem.conf.Conformer#getCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
+    "com.actelion.research.chem.docking.LigandPose#<init>(Lcom/actelion/research/chem/conf/Conformer;Lcom/actelion/research/chem/docking/scoring/AbstractScoringEngine;D)V",
+    "com.actelion.research.chem.docking.LigandPose#getContributions()Ljava/util/Map;",
+    "com.actelion.research.chem.docking.LigandPose#getLigConf()Lcom/actelion/research/chem/conf/Conformer;",
+    "com.actelion.research.chem.docking.LigandPose#setState([D)V",
+    "com.actelion.research.chem.docking.scoring.ChemPLP#<init>(Lcom/actelion/research/chem/Molecule3D;Ljava/util/Set;Lcom/actelion/research/chem/io/pdb/calc/MoleculeGrid;)V",
+    "com.actelion.research.chem.io.pdb.calc.MoleculeGrid#<init>(Lcom/actelion/research/chem/StereoMolecule;DLcom/actelion/research/chem/Coordinates;)V"
   ]
 }

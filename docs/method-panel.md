@@ -430,3 +430,11 @@ after switching the direct recorder. Of 1,803 declarations outside
 the explicit map, 474 were entered, 1,181 were unentered and
 148 had no counter. These are diagnostics. Entry evidence alone
 does not check the weight formulas or the covariance layout.
+
+## December 31 · Zinc shell
+
+All 20 new pairs matched. Of 41,658 pairs, 40,717 matched in
+both orders. Each of the 8,130 signatures still had at least one
+entry. The missed set was unchanged, as were the 1,803 unmapped
+declarations. The standalone redocking experiments do not add
+entries to this JUnit measurement.

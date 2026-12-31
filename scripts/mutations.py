@@ -1479,6 +1479,14 @@ def domain_specs():
             "bothEnds",
             'assertTrue(a < 8, "missing map " + map[i]);',
         ),
+        (
+            "docking/scoring/ChemPLP",
+            "METAL_OPTIMAL_DIST = 2.2;",
+            "METAL_OPTIMAL_DIST = 3.2;",
+            "ZincShellTest",
+            "vacancy",
+            'assertEquals(expected, pose.getContributions().get("METAL"), 1e-12);',
+        ),
     ]
 
 
