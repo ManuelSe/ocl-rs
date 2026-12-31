@@ -301,3 +301,12 @@ retained a match, with 3,270 tests contributing one or more. All 933
 unmatched pairs are identical to the preceding panel. The unmapped
 audit repeated with 1,213 unentered, 466 indirect and 148 signatures
 without counters.
+
+## December 31 alditol windows
+
+Both 3,283-test runs produced identical reports. Of 41,347 pairs,
+40,413 matched across 3,272 tests. All 8,104 signatures have matches.
+The new unmatched pair is AlditolTest.reversalAndMirror calling
+Molecule.setAtomMass through a shared helper. That test only compares
+unlabelled molecules. The terminalCarbon test enters the mass setter
+and requires symmetry to be restored. All 933 earlier gaps remain.

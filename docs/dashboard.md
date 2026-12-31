@@ -4,6 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [PubChem graphs](pubchem.md) | 359,715 records, 15,709,041 atoms, 16,141,225 bonds | 25 conflicting bond annotations in eight records |
+| [PubChem configurations](pubchem-stereo.md) | 123,271 sites across 36,673 records | One angular tie, 125 unassigned by RDKit, 76 parity conflicts |
+| [Alditols](alditols.md) | 2,046 words, 4,092 isotope removals, 10,230 decodes | Linear saturated chains |
 | [Residue configuration](pdb-residue-stereo.md) | 144 synthetic paths and 70 affected sites in 3PTB | Apply pdb-020 before #327 |
 | [Crystal assignments](crystal-pose.md) | 2,592 perturbations on nine ligand atoms | Interaction types permit extra matches |
 | [Crystal contacts](crystal-contacts.md) | 321,024 neighbour memberships per capture | Carbon terms alone |
@@ -32,7 +35,7 @@
 | [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
 | [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
-| [Individual test windows](method-panel.md) | 8,104 of 8,104 signatures have a match in both orders | 933 of 41,315 pairs on 3,281 tests lack a stable match |
+| [Individual test windows](method-panel.md) | 8,104 of 8,104 signatures have a match in both orders | 934 of 41,347 pairs on 3,283 tests lack a stable match |
 | [Labelled trees](labelled-trees.md) | 1,708,416 edits, 1,470,276 distinct identities | One labelled carbon, no assigned stereo |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
@@ -508,7 +511,7 @@ time with proposed expectations. The pin produced 1134 differences across
 865 focused regressions and 269 related methods. All 804 distinct paired
 controls passed.
 
-The 3281 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3283 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

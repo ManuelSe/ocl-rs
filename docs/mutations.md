@@ -507,3 +507,11 @@ entry still delivers a result and fails the matrix assertion.
 - Drop the projection onto the second direction in one derivative.
   [MmffPlaneAtlasTest.obliqueGradients](mmff-plane-atlas.md) compares
   the accumulated derivative with a finite difference at an oblique site.
+
+## December 31 · loss of terminal isotope asymmetry
+
+Keep the old helpers on a non-hydrogen mass edit. After carbon-13
+removal the two ends of the shortest [alditol](alditols.md) are
+identical. The mutant retains a count of one where zero centres are
+possible. AlditolTest.terminalCarbon checks the count after requesting
+CIP helpers.

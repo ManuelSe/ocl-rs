@@ -972,6 +972,12 @@
       "mutated": "ee3bfcb32752deaad2b17242987b7a0babc5623b39c05ba76cd4f3f99239aa4e",
       "owner": "forcefield/mmff/OutOfPlane",
       "test": "MmffPlaneAtlasTest.obliqueGradients"
+    },
+    {
+      "assertion": "assertEquals(count, m.getStereoCenterCount());",
+      "mutated": "a036512b862993f4877e2c9b38906a7a6ffd3d0c6bc3178daee54c908f720f55",
+      "owner": "Molecule",
+      "test": "AlditolTest.terminalCarbon"
     }
   ]
 }

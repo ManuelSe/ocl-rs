@@ -2142,3 +2142,26 @@ a merge dependency even though the patches merge cleanly.
 Count the new [MMFF assignment](mmff-plane-atlas.md) as another
 comparison for mmffparam-001. Check lock masks in both storage orders
 and retain the [rollback cases](constrained-pose.md) in the total.
+
+## 2026-12-31 · External drawings and terminal isotope symmetry
+
+Use the first [PubChem shard](pubchem.md) for exploration. Retain every
+development record and all eight graph differences. Separate redundant
+atom parity, drawn wedge direction, bond order and radical annotations.
+The initial radical comparison missed singlets specified through
+carbon valence. Check that convention with a separate removal.
+
+The first drawing prediction depended on raw distances. Keep the
+325 differences and report the angle-based check separately. Freeze
+both before a broader trial. The automated check_ccd reviewer on
+2026-12-31 independently normalized lengths and computed triangle
+orientations. It reproduced every defined angular sign, identified
+the redundant atom field as a second comparison and flagged the
+radical coverage gap. The [report](../reports/pubchem.json) records
+the split, site selection, prediction and observation digests. This
+review provides no release authorization or physical assignment for
+ambiguous sites.
+
+Use orbit counts and traversal permutations for [alditols](alditols.md).
+Request new helpers after isotope removal. This protects the case
+where the formerly distinguishable ends become interchangeable.

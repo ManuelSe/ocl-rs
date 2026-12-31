@@ -1407,6 +1407,14 @@ def domain_specs():
             "obliqueGradients",
             "assertEquals(expected, g[j] - .125, 3e-8, s.label());",
         ),
+        (
+            "Molecule",
+            "mValidHelperArrays &= (mAtomicNo[atom] == 1) ? cHelperNone : cHelperRings;",
+            "if (mAtomicNo[atom] == 1) mValidHelperArrays = cHelperNone;",
+            "AlditolTest",
+            "terminalCarbon",
+            "assertEquals(count, m.getStereoCenterCount());",
+        ),
     ]
 
 

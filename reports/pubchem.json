@@ -1,0 +1,215 @@
+{
+  "graphs": {
+    "combined": {
+      "capture": "a477f90cb0ccedc2372cdf5c0ddec34b7032c893b3d006e85b6ef9d959b84af7",
+      "comparator": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539",
+      "controls": 11,
+      "counts": {
+        "agree": 359707,
+        "order": 8
+      },
+      "differences": "f6e5e27973e94c030d8bfcebfcd629c6c376162cea3077df549bc3d38d53c917",
+      "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+      "library": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+      "reader": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+      "sizes": {
+        "10": 4766,
+        "100": 85843,
+        "200": 11074,
+        "25": 58722,
+        "50": 198850,
+        "999": 460
+      },
+      "split": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40"
+    },
+    "master": {
+      "capture": "a477f90cb0ccedc2372cdf5c0ddec34b7032c893b3d006e85b6ef9d959b84af7",
+      "comparator": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539",
+      "controls": 11,
+      "counts": {
+        "agree": 359707,
+        "order": 8
+      },
+      "differences": "f6e5e27973e94c030d8bfcebfcd629c6c376162cea3077df549bc3d38d53c917",
+      "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+      "library": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+      "reader": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+      "sizes": {
+        "10": 4766,
+        "100": 85843,
+        "200": 11074,
+        "25": 58722,
+        "50": 198850,
+        "999": 460
+      },
+      "split": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40"
+    },
+    "pin": {
+      "capture": "a477f90cb0ccedc2372cdf5c0ddec34b7032c893b3d006e85b6ef9d959b84af7",
+      "comparator": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539",
+      "controls": 11,
+      "counts": {
+        "agree": 359707,
+        "order": 8
+      },
+      "differences": "f6e5e27973e94c030d8bfcebfcd629c6c376162cea3077df549bc3d38d53c917",
+      "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+      "library": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+      "reader": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+      "sizes": {
+        "10": 4766,
+        "100": 85843,
+        "200": 11074,
+        "25": 58722,
+        "50": 198850,
+        "999": 460
+      },
+      "split": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40"
+    }
+  },
+  "java": {
+    "builds": {
+      "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+      "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+      "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+    },
+    "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+    "probe": "dc8b003e306735c1d0a86e9bbb711cc1796610a22007cf690acf61e606ec7c66"
+  },
+  "parity": {
+    "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+    "counts": {
+      "rounding/radial": 68,
+      "same": 123195,
+      "separate/angular": 3,
+      "separate/radial": 5
+    },
+    "fields": {
+      "1": 67842,
+      "2": 55429,
+      "with_hydrogen": 108314
+    },
+    "mismatches": "04ec7c1f17ebee295c926789aa99669ba1a630f6a50431eeb584c5ca003e91f1",
+    "sites": "52564c956293da6b0d5cbced93a1679b2c1f82b813771fc6e6033c1f628acc43"
+  },
+  "radicals": {
+    "capture": "3fde4adb9deac601a1474bdcf0801b73d867f04be736f0c880aa8fe63016d939",
+    "comparator": "5651d5615664357302de29619911a5212ae9236c33e71ad3fdafcba704357192",
+    "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+    "libraries": {
+      "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+      "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+      "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+    },
+    "reader": "90b7ba28e78f36bebb9b1f2ae5fcd018d88b95c5ac355358a107c4b13073c2f3",
+    "records": 390,
+    "source": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40",
+    "states": {
+      "0": 12698,
+      "1": 4,
+      "2": 1013
+    },
+    "variants": 781
+  },
+  "split": {
+    "atoms": 15709041,
+    "bonds": 16141225,
+    "development": "ca43b18ce17a1e1b0f6788968d0645e159fe250d099852cbab1e3142618fc826",
+    "groups": {
+      "development": 55887,
+      "holdout": 13893
+    },
+    "manifest": "b42940faf29d31112801804def0f798816679b638ac877ba68f089e7c0b3cc9d",
+    "orders": {
+      "1": 13962849,
+      "2": 2157130,
+      "3": 21246
+    },
+    "properties": {
+      "M  CHG": 54957,
+      "M  ISO": 1970,
+      "M  RAD": 429
+    },
+    "records": {
+      "development": 359715,
+      "holdout": 85114
+    },
+    "source": "8a32451440a50f8921cc9b5b284f49f287489d3850dcae30e1726b53a87843ad"
+  },
+  "stereo": {
+    "angular": {
+      "agree": 123270,
+      "undefined": 1
+    },
+    "capture": "d6265ced2682892fa53815e6fd214eb2ea00600b515fb39c5037cfc674ed8253",
+    "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+    "radial": {
+      "agree": 122946,
+      "different": 325
+    },
+    "rdkit": "2025.09.3",
+    "selection": {
+      "counts": {
+        "coordination_or_wedges": 34,
+        "deeper_tie": 46772,
+        "marked": 196232,
+        "molecules": 36673,
+        "record_scope": 26155,
+        "shell1": 3878,
+        "shell2": 119393
+      },
+      "predictions": "b8ed2bb635dce74213f729962de8184815a21309df3187010a22361393379583",
+      "requests": "c12015004b96c49e19d6fd5117905a7cb48304754a3738fdc0b338f178c5c9b2",
+      "script": "e710bcb95bf4a90a3857aa80789fdac2979c8aa559ae3ece861c480f9614e8c5",
+      "split": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40"
+    },
+    "sites": "52564c956293da6b0d5cbced93a1679b2c1f82b813771fc6e6033c1f628acc43",
+    "states": {
+      "coincident/missing": 1,
+      "rounding/missing": 121,
+      "separate/agree": 123146,
+      "separate/missing": 3
+    }
+  },
+  "wedges": {
+    "builds": {
+      "combined": {
+        "capture": "824a80d00720ae7f32aee616983d699edf87f1d253edea1707ccc78a2f4de186",
+        "library": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8"
+      },
+      "master": {
+        "capture": "824a80d00720ae7f32aee616983d699edf87f1d253edea1707ccc78a2f4de186",
+        "library": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432"
+      },
+      "pin": {
+        "capture": "824a80d00720ae7f32aee616983d699edf87f1d253edea1707ccc78a2f4de186",
+        "library": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+      }
+    },
+    "codes": {
+      "1/0": 13766310,
+      "1/1": 100885,
+      "1/6": 95654,
+      "2/0": 2114025,
+      "2/1": 13,
+      "2/3": 43080,
+      "2/6": 12,
+      "3/0": 21246
+    },
+    "comparator": "a262e855e7302d0e390e4744c712a86a7fdee65ff377d86841ae86a018d483ab",
+    "edits": {
+      "123106": 3,
+      "160932": 2,
+      "169258": 2,
+      "24401": 3,
+      "24959": 6,
+      "30318": 4,
+      "61604": 3,
+      "88415": 2
+    },
+    "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+    "rdkit": "2025.09.3",
+    "reader": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+    "split": "c1080ccf05898d62ba9a93f2c161b78f0171f496c2d65482676846957bdcba40"
+  }
+}

@@ -80,6 +80,7 @@
       "AbstractDrawingTest",
       "AcceptorGradientTest",
       "AcceptorSumGradientTest",
+      "AlditolTest",
       "AlertCatalogTest",
       "AlignmentAuditTest",
       "AnalyticalSvrTest",

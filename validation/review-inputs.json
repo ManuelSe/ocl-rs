@@ -68,7 +68,7 @@
       "scripts/mixed_rxn.py": "7552232e3dae34cf59881dd6fb78ffaeace7aad9c10d0684d36f3fa56fb24718",
       "scripts/mmff_fusions.py": "ac04980df58deb544bf9607ab405072aa1aaed40e74303e0ff1c62a1b11eecde",
       "scripts/moves.py": "c9313c25608db615f23ef7e21ea05db1b57285f84475a3f61febcf916456b865",
-      "scripts/mutations.py": "f182031e6ea3793dbe938955170383c5743da8d88141fd4bbdc7f71d324a86fb",
+      "scripts/mutations.py": "a6194696385d10bd4af220adac7be31f23765ef73798e5138b1f3c8aac97eb30",
       "scripts/nci.py": "8837f0b47525dfd4c0d02163d08bd7936bd5dafdc35908db6cfa7bd403bfc89d",
       "scripts/nci_round_trip.py": "0d2b92fc4b8fe6f7d5c11161f732593b286c81914bdb1d9d6e0ea683edaffce5",
       "scripts/nci_validation.py": "8eb348f3a33f450eca44167be037ce245fab58a8925fcf1f6472fcdfee878172",
@@ -82,6 +82,15 @@
       "scripts/powered.py": "23734f58d2154dcb0ec71c45f35917f5fc058f66c8260f645e8bda741a110170",
       "scripts/project.py": "62fe420ca22de4500e936eb848e5bf3ef817a0328bd8fe5a7ed6df028dc7e730",
       "scripts/protocol_hits.py": "c83b80b48b7b75f902c8333489b2692a2e451bd1e0f5cf171038b83d85db1947",
+      "scripts/pubchem_angles.py": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+      "scripts/pubchem_capture.py": "2ae71b0ab8f471b16c287ec2e510eb1983666f9e054dce3945d60014a2d20ece",
+      "scripts/pubchem_centres.py": "e710bcb95bf4a90a3857aa80789fdac2979c8aa559ae3ece861c480f9614e8c5",
+      "scripts/pubchem_graph.py": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539",
+      "scripts/pubchem_parity.py": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+      "scripts/pubchem_radicals.py": "5651d5615664357302de29619911a5212ae9236c33e71ad3fdafcba704357192",
+      "scripts/pubchem_split.py": "177fdede6036e0cb1c6a7c3031b807aaf83192d7519d7c44ac3d2af4a4ac2359",
+      "scripts/pubchem_stereo.py": "be630e4814e9fd3943b48c07c1386bdca773504accb809257d412416b611e41d",
+      "scripts/pubchem_wedges.py": "a262e855e7302d0e390e4744c712a86a7fdee65ff377d86841ae86a018d483ab",
       "scripts/quinone_orders.py": "459a79b10efbe5a2ff848214f382f4b774ad5a0688bfb3c9d3e1a53696d4099b",
       "scripts/radii.py": "d7d4c882bc079b86665e9d137439a312026e20eef637c680ffbffe3712d7d611",
       "scripts/rdkit_rxn.py": "9f76c7693ffaf0ba38753d2f55c0c1a236f5516354b255ef29b29fb4ed0c19e1",
@@ -100,7 +109,7 @@
       "scripts/ring_retries.py": "9f3ec6d51f35e20b05f0a72525d56fb58258d08cba9aea01f327e07ba3d924e5",
       "scripts/ring_walk.py": "91f069a4fcc50e14fffdd8e1a673df82878976594d756b115cbbde485d1bf9f0",
       "scripts/rotor_transitions.py": "07aa5fafc56360ce3a0e7d3c934dfb519d3d7a7cd112cebdccde95438ca9a02b",
-      "scripts/run_evidence.py": "137def1ea0fc67d68d99946102cc0d563f0d2573ebbf8dae43730f6abe052aee",
+      "scripts/run_evidence.py": "27f4ae5ae8e0e51faa54df78914f3fc2a40a6127d5560f45e6a4c0de1ac2d980",
       "scripts/scan.py": "e1ceb6f2bcf4bdea552b3848d114271671f4093b198bd4707f4b8e9adecf977d",
       "scripts/scope.py": "2f437bd4468aaccfffa8231b7606481a5da7b2896dda46385998e26adb40b995",
       "scripts/source.xml": "e4afd2c2c2f77a8456ef57d8dcd6abdc1a7192072f7e6f34b7d1f4c7ecb76eae",
@@ -185,11 +194,11 @@
     },
     "inventory": {
       "inventory/README.md": "30ddffa17b5169da613c715f8b9c617278d3cc2002a4f6c2d23c7e8aacbb5d4d",
-      "inventory/components.json": "f08d8a0cf8687fd02e1c593b43414dc53cb11ede01431d597850ba6b0e505e48",
+      "inventory/components.json": "eb17737244ef30a87caa2bf3590e78912ce6bbd2c6a5107548ac1ec297accbbf",
       "inventory/coverage.md": "a7fba43379ae17e4b72a70065bbedc7337d6f316c574d0e29c7852d99dad31a5",
       "inventory/generated.json": "d9e7ca14f3c8b3a061dd1e9f4864112c3f31abca72005d80b8a2ee232d09666e",
       "inventory/schema.json": "df2ef9c0a5c792ef5b22c02d7b4ff8ca7c7d558af3162ed4e95764b6d85516fa",
-      "inventory/test-api.json": "4ce979202c2576f36c2ebbca61220a79338dd0cc74d20da7fb2d63ede2d1099f"
+      "inventory/test-api.json": "282916c6f021ab84775fa94d386ca5ecc5cdacab48bf01ca4e503b146b90aee4"
     },
     "reference": {
       "upstream/upstream.lock": "b265a95541c362270356d060c771dd2fa17cbd21dbe4be51955944d0b7e5a733"
@@ -249,6 +258,8 @@
       "validation/differential/OrGroupPaths.java": "62c5466c57c5be49464edfc05a50757a0c38d47ddbf2ffcdb64950e2927e64f7",
       "validation/differential/ParallelFragmentCounts.java": "debddb1422a9773815eb128cb1118eebc96bf017be6351083b488c3d3c501d5d",
       "validation/differential/ProteinAssembly.java": "0e75ee54ed3284d5cc707bb93ae3f5529b2840ba32ac07cd4d73a7e63d2e76f5",
+      "validation/differential/PubchemCentres.java": "dc8b003e306735c1d0a86e9bbb711cc1796610a22007cf690acf61e606ec7c66",
+      "validation/differential/PubchemRadicals.java": "90b7ba28e78f36bebb9b1f2ae5fcd018d88b95c5ac355358a107c4b13073c2f3",
       "validation/differential/QueryAxis.java": "de2a3566795e6210df5166441a62c9e0ea055c429f18dbdbcfa43edca87ae564",
       "validation/differential/QuinoneOrders.java": "2e4c6d2d64fd503d97cecfec39ea198e21e140ced797e43bd33c463c20055502",
       "validation/differential/README.md": "6297f9b7c72b56b1c6c999a252e6804386be72228f82f86befbcb2603a54a87b",
@@ -325,6 +336,7 @@
       "validation/java/src/test/java/AbstractDrawingTest.java": "e5be386f7bc16fd19e68ed1377be5291a112151db7cc73edf7aa9b9e3b27fa4b",
       "validation/java/src/test/java/AcceptorGradientTest.java": "d927f01565ad9e2a2ca0d195a3b5aa77cfcc3c4b8a10275e23090e3f60e58be6",
       "validation/java/src/test/java/AcceptorSumGradientTest.java": "427f6e362b2e3a31dc4c8d3b35ee7148fa9b97ac27eea1cfee8710c658c44eb0",
+      "validation/java/src/test/java/AlditolTest.java": "08b23a2b3d5aca41b6d00272886355ffcc9de458ab8c232cea2cb1c448e07871",
       "validation/java/src/test/java/AlertCatalogTest.java": "54186f84992da4d11a316c28d24cf11c8ec8ff6bab2942ab72a31fed64032aa4",
       "validation/java/src/test/java/AlignmentAuditTest.java": "fc6c0965a7a2a30108c1d9904bdba3cc4867c976e45fed3015f952fb763fc993",
       "validation/java/src/test/java/AnalyticalSvrTest.java": "399605f5e032074b05cbb16d697a928e8d057939722e47c9e6b105505e013a80",
@@ -927,6 +939,6 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "resources": "65ce23b68be6f14eab381efc294dd49bc1eac5d48b04e0f9209a74e0f5865349",
-  "scope": "eb2a3b4014964ac91de993b58d4ff57ca75b96241d97e208f5bac77ad90994a2",
+  "scope": "cead749d6363405c2659b1503718a890962f76d967768a9876a1049bdfda38bf",
   "status": "pending-independent-review"
 }
