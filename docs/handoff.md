@@ -6,6 +6,18 @@ the domain matrix. Review the [875 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 hosted replay of d2c6c46
+
+Both [GitHub jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53021041865)
+passed. All 3,324 tests replayed. Method reach, mutations, scope
+and all 116,738 line and branch records matched locally.
+
+## December 31 hosted replay of e8894aa
+
+Both [GitHub jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53018247537)
+passed. All 3,323 tests replayed. Method reach, mutations, scope
+and all 116,738 line and branch records agreed with the local run.
+
 ## December 31 hosted replay of ae19130
 
 Both [jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53015084629)
@@ -71,6 +83,21 @@ Both [hosted checks](https://github.com/ManuelSe/ocl-rs/actions/runs/52984774477
 passed. The downloaded artifact replayed 3,310 tests. Reach, scope
 and domain mutations matched. All 116,738 package-qualified source
 lines had identical covered and missed instruction and branch counts.
+
+## December 31 scope completeness rehearsal
+
+[Release inputs](release-inputs.md#classification-and-behavior-inventory)
+now cover missing aliases, changed classifications and dropped
+behavior requirements. All 49 synthetic tests passed, including
+5,619 damaged field variants. Independent production review is pending.
+
+## December 31 coverage replay
+
+[The replay](release-checks.md#replaying-a-downloaded-java-run)
+now includes raw JaCoCo execution data. One changed line count
+survived the previous summary check. It failed direct XML regeneration.
+Check older hosted bundles at their own revisions. Do not infer raw
+probe coverage from an archived XML file alone.
 
 ## December 31 disconnected biaryl axes
 

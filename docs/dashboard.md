@@ -6,6 +6,7 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Raw coverage replay](release-checks.md#replaying-a-downloaded-java-run) | Regenerate XML from execution probes | Origin and environment still need external verification |
 | [Repeated axes](axis-counts.md) | 2,952 drawings per build, 384 further 3D starts | Two-group ordering and migration of existing identifiers |
 | [Conjugated directions](conjugated.md) | 96 sources and 232 single-mark edits | Explicit, nonredundant directions on acyclic sites |
 | [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |

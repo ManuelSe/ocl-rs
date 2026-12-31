@@ -23,7 +23,7 @@ runs during verify. The exercise checks the following responsibilities.
 |---|---|
 | Independent scope | Input digests, authors, required tests, operations and behavior witnesses, component classifications, domains, discrepancies and expected measurement inputs |
 | Executed runs | Identical bindings, complete named results, calls per test, successful replay, release corpus, stochastic, benchmark and CI measurements and per-domain line, branch and mutation evidence |
-| Independent comparison | Current pin, jar, resources, corpus, test, comparator and inventory digests, per-test calls, per-mutant witnesses, input digests per role and class-level coverage |
+| Independent comparison | Current pin, jar, resources, corpus, test, comparator and inventory digests, component classifications, behavior requirements, per-test calls, per-mutant witnesses, input digests per role and class-level coverage |
 | Candidate packet | Scope and run digests, classification reasons, a tested target per behavior, rationales for grouping, independent and boundary evidence, negative controls, bounded dispositions |
 | External review | Exact packet and scope digests, independent reviewer, review date, findings and decision. Its digest must be authenticated outside the packet. |
 
@@ -182,11 +182,11 @@ A second pass on the synthetic fixture traverses the scope, run,
 packet, review and [current comparison](release-inputs.md) objects
 plus each report's evidence. Rebuild all
 binding digests after each change. Skip four regenerated fields that
-would simply be overwritten. Of 1,867 individual positions, 1,224 are in
-report payloads, 587 in the surrounding objects and 56 in the
+would simply be overwritten. Of 1,873 individual positions, 1,224 are in
+report payloads, 587 in the surrounding objects and 62 in the
 independent comparison.
 
-All 5,601 omissions, null substitutions and incorrect containers were
+All 5,619 omissions, null substitutions and incorrect containers were
 rejected. The earlier check accepted three omissions. Removing either
 test from a two-test mutant kill preserved the kill count. Removing
 the sole recorded call from T.control preserved its role as a negative
@@ -315,6 +315,23 @@ artifact separately. From the project root run
 .cache/venv/bin/python scripts/run_evidence.py path/to/extracted-artifact
 ```
 
+The bundle must contain `jacoco.exec` and `jacoco.xml` from the
+same run. Archive the execution probes alongside the recorded XML.
+Use the pinned JaCoCo 0.8.13 CLI and the verified JAR to regenerate
+the report in a temporary directory. Only the newly rendered file
+is parsed for the coverage summaries. The XML must match byte for
+byte, including each source line and session record. Earlier bundles
+can be replayed at their own commit using that revision's checks.
+
+A one-unit increase in a source line's covered instruction count
+left class, branch and method totals unchanged and passed the older
+coverage reader. Two fresh renders of the intact report were
+byte-identical. Negative controls now include a changed line with
+renewed receipts, invalid execution data and missing or linked
+probes. A bounded subprocess renders the probes. Replacing both raw
+and derived artifacts together still requires an independent check
+of the execution's origin.
+
 This reads the three completion records and recomputes their output
 digests. It compares the upstream commit, jar, inputs and build metadata
 with the checkout. The JVM banner may differ by vendor, but the version
@@ -327,7 +344,7 @@ created or replaced. Extra files such as optional corpus reports and
 dispatch logs are outside these receipts.
 
 After evidence-java, run `.cache/venv/bin/python scripts/test_run_evidence.py`.
-The nine tests include missing and linked receipts, a changed gate claim,
+The twelve tests include missing and linked receipts, a changed gate claim,
 an invalid JVM banner, and fresh receipts over five damaged outputs.
 They also check that the local summary remains unchanged. CI runs these
 tests before upload.

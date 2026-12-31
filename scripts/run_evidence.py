@@ -16,6 +16,7 @@ outputs = {
         "metrics.json",
         "reach.json",
         "scope.json",
+        "jacoco.exec",
         "jacoco.xml",
         "api-scope.jsonl",
         "unentered.json",
@@ -138,9 +139,13 @@ def replay_coverage(folder):
 
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
-        metrics.summarize(folder / "jacoco.xml", root)
+        # Only parse the XML regenerated from the recorded probes and pinned bytecode.
+        xml = root / "jacoco.xml"
+        metrics.render_coverage(folder / "jacoco.exec", xml)
+        require(sha(xml) == sha(folder / "jacoco.xml"), "coverage differs from probes")
+        metrics.summarize(xml, root)
         for name in outputs["coverage-java"]:
-            if name not in ("junit.json", "jacoco.xml"):
+            if name not in ("junit.json", "jacoco.exec", "jacoco.xml"):
                 require(sha(root / name) == sha(folder / name), "inconsistent " + name)
 
 

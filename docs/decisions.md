@@ -2384,3 +2384,19 @@ from the independent group-inversion equivalence. Record the extra
 challenge under canonical-007. Preserve the submitted revision and
 test its dependent follow-up as a separate head including the parent.
 Run overlap checks both ways, once per version of the stack.
+
+## December 31 · Regenerate the full coverage report
+
+Keep the execution data in the hosted bundle and the coverage
+receipt. Regenerate XML with the pinned CLI and bytecode in a fresh
+folder. Verify it before extracting method or class evidence. This
+comparison is within a run. Session IDs and timing can differ
+across separate runs. The receipt is still an integrity check and
+cannot establish independent origin.
+
+## December 31 · Check the reviewed behavior inventory independently
+
+Retain component classifications and behavior names per signature
+from the separate inventory review. A grouped operation can disappear
+without changing the execution call map. Compare this record when
+rehearsing a release even if every submitted digest agrees.

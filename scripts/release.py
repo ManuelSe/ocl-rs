@@ -221,6 +221,8 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     from the packet or review supplies that trust. Supply current input
     hashes for the build and every report role independently of the packet.
     Supply the original report digests separately, before archive assembly.
+    Supply component classifications and behavior names from the original
+    inventory review, including grouped signatures with no direct calls.
     Supply per-test calls, class counters and mutant outcomes from the
     original execution, including zero counts and surviving mutants.
     Production has no anchor.
@@ -255,12 +257,21 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         size = 40 if role == "pin" else 64
         require(re.fullmatch(r"[0-9a-f]{%d}" % size, value), "invalid " + role)
     require(runs["binding"] == binding, "different execution inputs")
-    fields(current, ["binding", "inputs", "outputs", "calls", "coverage", "kills"])
+    fields(current, [
+        "binding", "inputs", "outputs", "calls", "coverage", "kills",
+        "components", "behaviors",
+    ])
     require(current["binding"] == binding, "stale execution inputs")
     tests = names(scope["tests"])
     require(names(runs["passed"]) == tests, "suite")
     require(runs["skipped"] == [] and runs["failed"] == [], "unsuccessful tests")
     signatures = keys(scope["signatures"])
+    fields(current["behaviors"], signatures)
+    for signature in signatures:
+        require(
+            keys(scope["signatures"][signature]) == names(current["behaviors"][signature]),
+            "changed behavior requirements",
+        )
     fields(runs["calls"], tests)
     fields(current["calls"], tests)
     for test, called in runs["calls"].items():
@@ -324,6 +335,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         require(result["output"] == current["outputs"][role], "changed report " + role)
 
     components = keys(scope["components"])
+    require(current["components"] == scope["components"], "changed component inventory")
     fields(packet["components"], components)
     for component, record in packet["components"].items():
         fields(record, ["classification", "rationale"])

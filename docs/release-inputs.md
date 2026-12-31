@@ -47,9 +47,9 @@ independent record. Separate controls allow a genuinely changed input
 or count when the independent comparison and a new review agree. An
 old review digest fails against each of the nine revised inputs.
 
-Run `python3 scripts/test_release.py`. The 47 tests include omission,
-null and wrong-container checks at 1,867 positions, including 56 in
-the independent comparison, for 5,601 damaged fixtures. The comparison
+Run `python3 scripts/test_release.py`. The 49 tests include omission,
+null and wrong-container checks at 1,873 positions, including 62 in
+the independent comparison, for 5,619 damaged fixtures. The comparison
 uses synthetic data throughout. Authenticating the external review,
 establishing the completeness of the inventory and retrieving original
 reports remain production requirements. Copying the independent fields
@@ -78,3 +78,29 @@ previous review. Omitted and extra output roles are also rejected.
 For the semantic controls the fixture updates the independent output
 digest to agree with the altered report. This keeps malformed content
 tests sensitive to the role checks themselves.
+
+## Classification and behavior inventory
+
+An execution call map cannot establish which aliases should have
+been classified. A grouped overload can have a valid representative
+without any direct test calls. Likewise, a successful method call
+does not establish which failure cases should have been required.
+
+The rehearsal takes two more fields in the independently supplied
+comparison. Supply them from the original inventory review. Preserve
+the earlier revision even if a new archive arrives.
+
+* `components` maps each component ID to its reviewed classification
+  of `compute` or `noncomputational`.
+* `behaviors` maps each required signature to its complete nonempty
+  list of behavior names. Ordering has no significance. Duplicates,
+  unknown signatures and missing requirements fail the check.
+
+The former checker accepted a synthetic archive after a component
+was reclassified, a component was removed, a grouped signature was
+dropped or a failure case was omitted. In each trial the scope,
+packet and dummy review agreed. The checker now rejects all four
+against the unchanged comparison. Updating the independent record
+and supplying a corresponding new review passes. Reusing the earlier
+review still fails. This tests consistency. Determining that the
+original review covers the entire inventory remains independent work.

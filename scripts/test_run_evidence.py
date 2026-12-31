@@ -82,6 +82,30 @@ class ReplayTest(unittest.TestCase):
         self.rebind()
         self.rejected()
 
+    def test_rebound_source_line(self):
+        # The existing metrics use class and method counters, not source-line entries.
+        path = self.root / "jacoco.xml"
+        raw = path.read_bytes()
+        pos = raw.index(b' ci="') + len(b' ci="')
+        end = raw.index(b'"', pos)
+        path.write_bytes(raw[:pos] + str(int(raw[pos:end]) + 1).encode() + raw[end:])
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "coverage differs from probes"):
+            evidence.replay(self.root)
+
+    def test_rebound_invalid_probes(self):
+        (self.root / "jacoco.exec").write_bytes(b"not execution data")
+        self.rebind()
+        with self.assertRaisesRegex(ValueError, "cannot render JaCoCo"):
+            evidence.replay(self.root)
+
+    def test_missing_and_linked_probes(self):
+        path = self.root / "jacoco.exec"
+        path.unlink()
+        self.rejected()
+        path.symlink_to((local / "jacoco.exec").resolve())
+        self.rejected()
+
     def test_rebound_coverage(self):
         self.replace("reach.json", lambda d: d["totals"].update(entered=0))
         self.rebind()

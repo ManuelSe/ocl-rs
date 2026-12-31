@@ -28,6 +28,8 @@ class ReleaseEvidence(unittest.TestCase):
             "D/scientific",
         ]
         self.current = dict(
+            components={"graph": "compute"},
+            behaviors={"C.h": ["normal", "failure"]},
             binding=dict(binding),
             inputs={k: digest(k) for k in roles},
             coverage={
@@ -326,12 +328,65 @@ class ReleaseEvidence(unittest.TestCase):
         self.assertFalse(self.evaluate())
 
     def group(self, alias, target="C.h", test="T.normal"):
+        self.current["behaviors"][alias] = ["normal"]
         self.scope["signatures"][alias] = dict(normal=[test])
         witness = dict(
             test=test, target=target, equivalence="Fixed default on the fixture"
         )
         self.packet["operations"][alias] = dict(normal=witness)
         return witness
+
+    def test_inventory_changes_after_rebinding(self):
+        # A grouped alias may have no direct calls. Current execution
+        # counters alone cannot detect that it disappeared.
+        for change in ("classification", "component", "alias", "behavior"):
+            with self.subTest(change=change):
+                self.build()
+                self.group("C.alias")
+                self.current["components"]["helper"] = "noncomputational"
+                self.scope["components"]["helper"] = "noncomputational"
+                self.packet["components"]["helper"] = dict(
+                    classification="noncomputational", rationale="UI fixture"
+                )
+                self.bind()
+                self.assertTrue(self.evaluate())
+                old_review = self.anchor
+                if change == "classification":
+                    self.scope["components"]["helper"] = "compute"
+                    self.packet["components"]["helper"]["classification"] = "compute"
+                elif change == "component":
+                    del self.scope["components"]["helper"]
+                    del self.packet["components"]["helper"]
+                elif change == "alias":
+                    del self.scope["signatures"]["C.alias"]
+                    del self.packet["operations"]["C.alias"]
+                else:
+                    del self.scope["signatures"]["C.h"]["failure"]
+                    del self.packet["operations"]["C.h"]["failure"]
+                self.bind()
+                self.assertFalse(self.evaluate())
+                # A new independent inventory and review can change scope.
+                if change == "classification":
+                    self.current["components"]["helper"] = "compute"
+                elif change == "component":
+                    del self.current["components"]["helper"]
+                elif change == "alias":
+                    del self.current["behaviors"]["C.alias"]
+                else:
+                    self.current["behaviors"]["C.h"] = ["normal"]
+                self.assertTrue(self.evaluate())
+                self.anchor = old_review
+                self.assertFalse(self.evaluate())
+
+    def test_behavior_inventory_is_an_unordered_set(self):
+        self.current["behaviors"]["C.h"].reverse()
+        self.assertTrue(self.evaluate())
+        for value in (["normal", "normal", "failure"], ["normal", "failure", "state"], []):
+            self.current["behaviors"]["C.h"] = value
+            self.assertFalse(self.evaluate())
+        self.build()
+        self.current["behaviors"]["C.extra"] = ["normal"]
+        self.assertFalse(self.evaluate())
 
     def test_group_requires_direct_representative(self):
         witness = self.group("C.other")

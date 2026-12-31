@@ -66,14 +66,27 @@ def instrument():
     return f"-javaagent:{agent}=destfile={execution.absolute()},includes={selected}"
 
 
-def report():
+def render_coverage(probes, xml):
+    import subprocess
+
     cli = jacoco(
         "cli",
         "nodeps",
         "8f748683833d4dc4d72cea5d6b43f49344687b831e0582c97bcb9b984e3de0a3",
     )
+    try:
+        run(
+            "java", "-Xmx512m", "-XX:ActiveProcessorCount=2", "-jar", cli,
+            "report", probes, "--classfiles", jar, "--xml", xml,
+            timeout=90, capture_output=True,
+        )
+    except subprocess.SubprocessError as exc:
+        raise ValueError("cannot render JaCoCo execution data") from exc
+
+
+def report():
     xml = local / "jacoco.xml"
-    run("java", "-jar", cli, "report", execution, "--classfiles", jar, "--xml", xml)
+    render_coverage(execution, xml)
     summarize(xml, local)
 
 

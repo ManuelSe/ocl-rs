@@ -471,3 +471,9 @@ the same, including 40,757 matches among 41,699 pairs.
 All 16 additional pairs matched. The panel now matches 40,773 of
 41,715 pairs with a hit for every one of 8,133 signatures. The 942
 missing pairs and 1,800 unmapped declarations are unchanged.
+
+## December 31 · Raw coverage and release checks
+
+The replay and release checks change no Java test. The new panel
+still matches 40,773 of 41,715 pairs and all 8,133 signatures. The
+942 missing pairs and 1,800 unmapped declarations remain unchanged.
