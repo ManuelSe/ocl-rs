@@ -1,0 +1,40 @@
+{
+  "pdb": "288f7954d4d013fa8eab3808e1037e2958e2dcd12c9eca65a3f1014404a9f9a2",
+  "cif": "d2744dbacfb97ec9b4ff7f5cf4b204418bccf92e46b63130bfebb3916260232f",
+  "comparator": "fe54923966c2259b9c7cd280bc86cba5679f00ad03f41de86207cd7ef984bc01",
+  "probe": "10c70872ffeda55c8071e2fb480b168c4fe7fa747edf2a7e04c775b2257ed5a4",
+  "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+  "controls": 8,
+  "segments": {
+    "0": 80,
+    "1": 46,
+    "2": 674,
+    "3": 1336
+  },
+  "builds": {
+    "pin": {
+      "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+      "capture": "79ea7af1f99b6b9eae75fb834bb07ee031545be216e98492b5c1ff0eab77077d",
+      "queries": 11232,
+      "contacts": 321024,
+      "max_energy_error": 2.5757174171303632e-14,
+      "max_gradient_error": 3.368860745922575e-10
+    },
+    "master": {
+      "jar": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+      "capture": "79ea7af1f99b6b9eae75fb834bb07ee031545be216e98492b5c1ff0eab77077d",
+      "queries": 11232,
+      "contacts": 321024,
+      "max_energy_error": 2.5757174171303632e-14,
+      "max_gradient_error": 3.368860745922575e-10
+    },
+    "combined": {
+      "jar": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+      "capture": "79ea7af1f99b6b9eae75fb834bb07ee031545be216e98492b5c1ff0eab77077d",
+      "queries": 11232,
+      "contacts": 321024,
+      "max_energy_error": 2.5757174171303632e-14,
+      "max_gradient_error": 3.368860745922575e-10
+    }
+  }
+}

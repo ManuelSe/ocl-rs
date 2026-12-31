@@ -139,6 +139,7 @@ class CandidateComparison(unittest.TestCase):
                 "MmffStaticPlaneTest.phenylSubstitutedCarbon",
                 "MmffCsvTest.allPackagedTables",
                 "MmffPanelTest.torsionAndOutOfPlaneVariants",
+                "MmffPlaneAtlasTest.fusedCarbon",
             }),
             ("mfun-002", {
                 "MatrixFunctionsTest.negativePivot",

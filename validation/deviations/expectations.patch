@@ -5577,3 +5577,25 @@
    private static final int[] PAIR = {0, 1, 1, 0};
 
    private static String marker(int word, int bit) {
+--- a/MmffPlaneAtlasTest.java
++++ b/MmffPlaneAtlasTest.java
+@@ -10,7 +10,7 @@
+
+ class MmffPlaneAtlasTest {
+   // mmffparam-001. Only static row 105 differs from the independent coefficient.
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final List<String> VARIANTS = List.of(MMFF94, MMFF94S, MMFF94SPLUS);
+
+   // RDKit 2025.09.3 on explicit-H molecules and the independently indexed CSV keys.
+--- a/PdbResidueStereoTest.java
++++ b/PdbResidueStereoTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PdbResidueStereoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static Molecule3D residue(String name, int sign, boolean reverse, boolean useMap) {
+     String[] labels = {"CA", "N", "C", "O", "CB"};

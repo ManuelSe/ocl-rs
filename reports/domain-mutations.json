@@ -960,6 +960,18 @@
       "mutated": "d94bb2457128839f95d8c78d92927a807d51182353648380126ae70e178a0353",
       "owner": "docking/receptorpharmacophore/NegativeReceptorImage",
       "test": "PolarImageTest.complementarySites"
+    },
+    {
+      "assertion": "assertEquals(0, error, EPS);",
+      "mutated": "2ffd2baee7ea6d6b3528cb3cd62cad15688bc73a61695a4b00a315f30e5f6dec",
+      "owner": "optimization/MCHelper",
+      "test": "ConstrainedPoseTest.mixedOrder"
+    },
+    {
+      "assertion": "assertEquals(expected, g[j] - .125, 3e-8, s.label());",
+      "mutated": "ee3bfcb32752deaad2b17242987b7a0babc5623b39c05ba76cd4f3f99239aa4e",
+      "owner": "forcefield/mmff/OutOfPlane",
+      "test": "MmffPlaneAtlasTest.obliqueGradients"
     }
   ]
 }

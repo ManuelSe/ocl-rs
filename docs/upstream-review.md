@@ -1,12 +1,20 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [864 characterizations](../validation/deviations/open.json) remain
+All [865 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 protein configuration
+
+[pdb-020](pdb-residue-stereo.md) is pending at S3-A. Merge the
+residue change before graphedit-004. The [review app](review-groups.md)
+lists 87 merged, 76 open and 372 pending proposals. The 682 pending
+entries include 679 pinned cases. Another 185 of the 865 cases map to
+submitted changes and one to the existing carbon dioxide PR.
 
 ### December 31 classifier results and short fragment tables
 
@@ -908,6 +916,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | graphwalker-001 | After a successful search followed by a miss, getBestScore returns NaN but getBestScoringPath still contains the old atoms. With one component ordering a previously assigned double bond becomes single. No path should be returned on a miss. Adding the unrelated component should leave the selected bond order unchanged. | [Controls](path-and-query.md) · local review |
 | smiles-012 | Only the carbonyl bond is retained. A query bond before the recursive group causes an array bounds exception, and isSmarts misses recursive expressions. The nitrogen must be bonded directly to the carbonyl carbon. A bond query should be attached to that same edge. | [Controls](path-and-query.md) · local review |
 | mmcif-008 | A file with .CIF.GZ or .MMCIF.GZ yields a null entry ID where the same compressed data in .cif.gz yields TEST. The entry ID should be TEST regardless of filename case or default locale. | [Controls](pdb-sections.md) · local review |
+| pdb-020 | Mirrored alanine records give opposite CIP labels but the same identity through a template AND group. | [Controls](pdb-residue-stereo.md) · local review |
 | pdb-019 | Both createResidue overloads return null for ILE and HIS. The geometry fallback loses the bond in a stretched Cα–Cβ control. The same template should be selected for uppercase and lowercase residue codes under every tested locale. | [Controls](pdb-sections.md) · local review |
 | pls-001 | Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit. Held-out records should be absent from training and errors should use predictions from the requested model. | [Controls](pls-validation.md) · local review |
 | som-001 | The initial grid is 2 by 2. A worker reads past row 1, throws and fails to signal completion. The initial 2 by 2 and subsequent 4, 8 and 16 square grids should all be searched within their current bounds. | [Controls](som-training.md) · local review |

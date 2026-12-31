@@ -34,13 +34,14 @@ def keys(obj, empty=False):
     return names(list(obj), empty)
 
 
-def check_measurement(role, plan, evidence, tests):
+def check_measurement(role, plan, evidence, tests, original):
     """Recompute coverage and mutant kills using the externally reviewed scope."""
     fields(plan, ["units", "minimum", "rationale"])
     label(plan["rationale"])
     units = keys(plan["units"], empty=True)
     fields(evidence, ["observed", "total", "covered"])
     fields(evidence["observed"], units)
+    fields(original, units)
     total = covered = 0
     for unit in units:
         expected = plan["units"][unit]
@@ -50,12 +51,20 @@ def check_measurement(role, plan, evidence, tests):
             eligible = names(expected)
             witnesses = names(actual, empty=True)
             require(witnesses <= eligible <= tests, "unknown or ineligible kill")
+            require(witnesses == names(original[unit], empty=True),
+                    "different mutation witnesses")
             total += 1
             covered += bool(witnesses)
         else:
             # Per-class line and branch counts, including zero-branch classes.
             require(type(expected) is int and expected >= 0, "bad denominator")
             require(type(actual) is int and 0 <= actual <= expected, "bad hit count")
+            row = original[unit]
+            fields(row, ["total", "covered"])
+            require(type(row["total"]) is int and row["total"] == expected,
+                    "different class denominator")
+            require(type(row["covered"]) is int and row["covered"] == actual,
+                    "different class hits")
             total += expected
             covered += actual
     for key, value in (("total", total), ("covered", covered)):
@@ -210,7 +219,9 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
 
     The caller must obtain the trusted digest separately. No value read
     from the packet or review supplies that trust. Supply current input
-    hashes, per-test calls and mutant outcomes independently of the packet.
+    hashes for the build and every report role independently of the packet.
+    Supply per-test calls, class counters and mutant outcomes from the
+    original execution, including zero counts and surviving mutants.
     Production has no anchor.
     """
     require(trusted and digest(review) == trusted, "untrusted review")
@@ -243,7 +254,7 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         size = 40 if role == "pin" else 64
         require(re.fullmatch(r"[0-9a-f]{%d}" % size, value), "invalid " + role)
     require(runs["binding"] == binding, "different execution inputs")
-    fields(current, ["binding", "calls", "kills"])
+    fields(current, ["binding", "inputs", "calls", "coverage", "kills"])
     require(current["binding"] == binding, "stale execution inputs")
     tests = names(scope["tests"])
     require(names(runs["passed"]) == tests, "suite")
@@ -263,10 +274,13 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         f"{d}/{r}" for d in domains for r in ("branches", "lines", "mutation")
     }
     fields(scope["measurements"], measurements)
-    fields(current["kills"], {d + "/mutation" for d in domains})
+    mutations = {d + "/mutation" for d in domains}
+    fields(current["kills"], mutations)
+    fields(current["coverage"], measurements - mutations)
     roles.update(measurements)
     roles.update(i + "/scientific" for i in issues)
     fields(scope["artifacts"], roles)
+    require(current["inputs"] == scope["artifacts"], "different measurement inputs")
     fields(runs["artifacts"], roles)
     fields(reports, roles)
     execution = digest(binding)
@@ -287,16 +301,9 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
         require(report["passed"] is True, "failed report")
         keys(report["evidence"])
         if role in measurements:
-            check_measurement(role, scope["measurements"][role], report["evidence"], tests)
-            if role.endswith("/mutation"):
-                recorded = report["evidence"]["observed"]
-                observed = current["kills"][role]
-                fields(observed, recorded)
-                for mutant, witnesses in recorded.items():
-                    require(
-                        set(witnesses) == names(observed[mutant], empty=True),
-                        "different mutation witnesses",
-                    )
+            original = current["kills" if role in mutations else "coverage"][role]
+            check_measurement(role, scope["measurements"][role], report["evidence"],
+                              tests, original)
         elif role == "release":
             check_corpus(scope[role], report["evidence"])
         elif role == "benchmark":

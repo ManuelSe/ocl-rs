@@ -1,21 +1,26 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [864 pinned findings](upstream-review.md),
+the domain matrix. Review the [865 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
-## Integration warning for #327
+## December 31 protein configuration and pose checks
 
-A separate development check after the portable comparison found a
-semantic dependency. The 3PTB protein has 70 residues with a relative
-stereo group inherited from a template. With [#327](https://github.com/Actelion/openchemlib/pull/327)
-alone, and on tree 18becf9a, assembly exceeds the 32-group limit.
-The pin and upstream 46b34fc3 complete assembly. A companion draft,
-pdb-020, restores assembly on both PDB and mmCIF input. The live review
-app flags the merge order. Keep this larger case separate from the
-portable counts below until it has been integrated.
+Apply [pdb-020](pdb-residue-stereo.md) before [#327](https://github.com/Actelion/openchemlib/pull/327).
+In both 3PTB formats, 70 of 223 residues inherit relative stereo.
+The limit in #327 alone rejects the protein in ten of ten assembly
+paths. Clearing relative groups on the residue copy restores all ten
+with the limit intact. The review app displays the dependency.
+The [crystal assignments](crystal-pose.md) and [neighbour checks](crystal-contacts.md)
+use the same public files. No held-out structure was used.
+
+[Constrained moves](constrained-pose.md) check every lock combination
+on a five-rotor chain. The [MMFF panel](mmff-plane-atlas.md) supplies
+an additional witness to mmffparam-001. The [release rehearsal](release-inputs.md)
+rejects 14 additional stale packets by comparing role inputs and
+class-level coverage with the independent execution record.
 
 ## December 31 paired reactions, polar sites and rendering
 
@@ -39,7 +44,10 @@ The [hosted run for 6f9be39](https://github.com/ManuelSe/ocl-rs/actions/runs/529
 timed out in the instrumented test fork. With [three ordinary
 forks](run-evidence.md#coverage-jvms) on the expanded panel, all
 3,272 local tests and all 116,738 JaCoCo line counters agreed with
-the unsplit run. Hosted timing remains to be verified.
+the unsplit run. Both jobs passed on the
+[hosted rerun](https://github.com/ManuelSe/ocl-rs/actions/runs/52935907725)
+at 74ab504. The downloaded evidence replayed with matching scope,
+public reach and domain mutations.
 
 ## December 31 labelled trees and fragment queues
 
@@ -1019,10 +1027,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,272 passed, zero skipped |
-| Proposed corrections on the pin | 1,132 expected differences across 864 findings, 803 distinct paired controls passed |
-| Combined local proposals | 3,271 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 166 detected at their required assertions |
+| JUnit on the unchanged pin | 3,281 passed, zero skipped |
+| Proposed corrections on the pin | 1,134 expected differences across 865 findings, 804 distinct paired controls passed |
+| Combined local proposals | 3,280 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 168 detected at their required assertions |
 | Public methods and constructors | 8,570 of 10,268 entered, 8,104 both explicitly called and entered |
 | Dependency groups | 575 of 748 entered, 323 with complete callable overlap, zero signed off |
 
@@ -1745,7 +1753,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3272 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3281 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1764,7 +1772,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 864 discrepancies remain pending disposition on the unchanged pin.
+  All 865 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1852,7 +1860,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8441 explicit public targets, 8,570 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 904 inputs and the resource digest. Verify rejects 17 damaged
+  binds 912 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

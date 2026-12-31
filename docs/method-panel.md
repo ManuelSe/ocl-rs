@@ -292,3 +292,12 @@ and reuse both call the direct paint path of the shared pixel helper
 and skip update. PolarImageTest.controls returns as soon as the point
 list is verified empty. It skips the simple point's centre and type
 accessors and the coordinate distance call used for positive cases.
+
+## December 31 protein and force field windows
+
+Both full measurements agreed for 3,281 tests. The matched pair count
+rose by 142 to 40,382 of 41,315. Every one of the 8,104 shared signatures
+retained a match, with 3,270 tests contributing one or more. All 933
+unmatched pairs are identical to the preceding panel. The unmapped
+audit repeated with 1,213 unentered, 466 indirect and 148 signatures
+without counters.

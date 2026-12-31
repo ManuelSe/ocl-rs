@@ -8658,5 +8658,15 @@
     "evidence": "docs/classifier-output.md",
     "observed": "The classification succeeds but the unit name is null for coupling two methyl bromides.",
     "expected": "The two RC halves must be reported together in the unit name."
+  },
+  {
+    "id": "pdb-020",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbResidueStereoTest.copiedGroup",
+    "control": "PdbResidueStereoTest.absoluteControls",
+    "evidence": "docs/pdb-residue-stereo.md",
+    "observed": "Mirror images of alanine are given the same IDCode. An AND group from the template survives on the alpha carbon in six residue types.",
+    "expected": "The opposite configurations specified by the 3D coordinates should have distinct identities. No relative stereo group was supplied."
   }
 ]

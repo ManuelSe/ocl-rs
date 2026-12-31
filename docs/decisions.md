@@ -2123,3 +2123,22 @@ for ordinary classes after the hosted coverage timeout. Keep a fourth
 fork for exact exception frames. Preserve the per-fork timeout and
 verify the full method inventory after joining the reports. Rerun
 both sorts of the individual method panel separately.
+
+## 2026-12-31 · Measured inputs and crystal contacts
+
+Compare the original per-role inputs and class counters to the
+[release packet](release-inputs.md) even when the totals match. Keep
+synthetic trust and hypothetical review separate from live decisions.
+
+Use [3PTB](crystal-pose.md) as a development example for paired file
+formats, [contacts](crystal-contacts.md) and [assembly](pdb-residue-stereo.md).
+Keep the source records local. Publish only the
+source hashes and summaries. Distinguish author insertion codes. Use both
+native reader frames when evaluating neighbours. Keep the relative
+stereo correction separate from the overflow proposal because it
+also changes the identity of isolated residues on the pin. Record
+a merge dependency even though the patches merge cleanly.
+
+Count the new [MMFF assignment](mmff-plane-atlas.md) as another
+comparison for mmffparam-001. Check lock masks in both storage orders
+and retain the [rollback cases](constrained-pose.md) in the total.

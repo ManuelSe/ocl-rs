@@ -7,6 +7,11 @@ independent AND groups or more than 32 independent OR groups.
 This failure mode is a proposal. The pinned Java implementation can
 silently merge groups in this case.
 
+**Integration dependency.** Apply [pdb-020](pdb-residue-stereo.md)
+first. The overflow check alone breaks protein assembly on both
+3PTB formats. After correcting inherited groups on the residue copy,
+the protein assembles without relaxing the overflow check.
+
 ## Reproduction with two groups
 
 [GraphEsrMergeTest](../validation/java/src/test/java/GraphEsrMergeTest.java)

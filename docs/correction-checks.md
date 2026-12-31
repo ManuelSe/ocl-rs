@@ -27,10 +27,13 @@ A site match alone cannot show that an expectation is scientifically correct.
 An independent reviewer still needs to inspect both the assertion and its
 basis. None of these sites authorizes a scientific exception.
 
-266 additional methods exercise consequences of the same findings.
+269 additional methods exercise consequences of the same findings.
 
 | Method | Reason |
 |---|---|
+| CdxExportTest.stereoNodeFields | A doublet on stereogenic phosphorus needs the CDX radical value 2 |
+| MesoAnchorTest.anchoredGroups | Equivalent relative configurations with absolute anchors must retain their identities |
+| MmffPlaneAtlasTest.fusedCarbon | Molecular assignment of the static inversion coefficient on fused carbon |
 | MetalCoordinationTest.tiltedRamp | The tilted metal contact follows the analytic ramp |
 | MetalCoordinationTest.equatorialFirst | Oxygen reordering retains the same vacancy |
 | MetalCoordinationTest.equatorialPlane | Equatorial sites are eligible as the first occupied position |
@@ -335,8 +338,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3272 JUnit methods, the following release check
-requires 1034 specific failures among 3271 portable methods. Four are
+For the test revision with 3281 JUnit methods, the following release check
+requires 1036 specific failures among 3280 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -870,8 +873,8 @@ rejects the comparison.
     --outstanding cdx-016 --outstanding ring-006 \
     --outstanding mmp-015 --outstanding complexity-003 \
     --outstanding reaction-017 --outstanding reaction-018 \
-    --outstanding reaction-019 --outstanding srsearch-004 \
-    --outstanding cip-003
+    --outstanding reaction-019 --outstanding pdb-020 \
+    --outstanding srsearch-004 --outstanding cip-003
 ```
 
 Use no outstanding IDs for a build expected to pass every proposed

@@ -16,7 +16,31 @@ class ReleaseEvidence(unittest.TestCase):
             for k in "jar resources corpus tests comparators inventory".split()
         }
         binding["pin"] = "a" * 40
-        self.current = dict(binding=dict(binding))
+        roles = [
+            "benchmark",
+            "replay",
+            "release",
+            "stochastic",
+            "ci",
+            "graph/branches",
+            "graph/lines",
+            "graph/mutation",
+            "D/scientific",
+        ]
+        self.current = dict(
+            binding=dict(binding),
+            inputs={k: digest(k) for k in roles},
+            coverage={
+                "graph/lines": {
+                    "C": dict(total=3, covered=3),
+                    "Helper": dict(total=2, covered=1),
+                },
+                "graph/branches": {
+                    "C": dict(total=2, covered=2),
+                    "Helper": dict(total=0, covered=0),
+                },
+            },
+        )
         self.scope = dict(
             binding=dict(binding),
             authors=["author"],
@@ -31,20 +55,7 @@ class ReleaseEvidence(unittest.TestCase):
             ),
             tests=["T.normal", "T.edge", "T.control"],
             unknowns=[],
-            artifacts={
-                k: digest(k)
-                for k in [
-                    "benchmark",
-                    "replay",
-                    "release",
-                    "stochastic",
-                    "ci",
-                    "graph/branches",
-                    "graph/lines",
-                    "graph/mutation",
-                    "D/scientific",
-                ]
-            },
+            artifacts={k: digest(k) for k in roles},
             measurements={
                 "graph/lines": dict(
                     units={"C": 3, "Helper": 2}, minimum=4, rationale="Fixture lines"
@@ -209,6 +220,89 @@ class ReleaseEvidence(unittest.TestCase):
             self.current = bad
             self.assertFalse(self.evaluate())
 
+    def test_archive_against_current_role_inputs(self):
+        # The archive, original review and all seven execution hashes stay intact.
+        for role in self.current["inputs"]:
+            with self.subTest(role=role):
+                self.build()
+                self.current["inputs"][role] = digest("replacement input")
+                self.assertFalse(self.evaluate())
+                del self.current["inputs"][role]
+                self.assertFalse(self.evaluate())
+        self.build()
+        self.current["inputs"]["unlisted"] = digest("extra")
+        self.assertFalse(self.evaluate())
+
+    def test_rebound_role_inputs(self):
+        # A new review of the wrong measurement input still fails comparison.
+        for role in self.reports:
+            with self.subTest(role=role):
+                self.build()
+                prior_review = self.anchor
+                replacement = digest(["replacement", role])
+                self.scope["artifacts"][role] = replacement
+                self.runs["artifacts"][role]["input"] = replacement
+                self.reports[role]["input"] = replacement
+                self.assertFalse(self.remeasure(role))
+                self.current["inputs"][role] = replacement
+                self.assertTrue(self.evaluate())
+                self.anchor = prior_review
+                self.assertFalse(self.evaluate())
+
+    def test_omitted_entire_scientific_record(self):
+        del self.scope["discrepancies"]["D"], self.packet["dispositions"]["D"]
+        for table in (self.scope["artifacts"], self.runs["artifacts"], self.reports):
+            del table["D/scientific"]
+        self.bind()
+        self.assertFalse(self.evaluate())
+        # An independent inventory can genuinely contain no discrepancies.
+        del self.current["inputs"]["D/scientific"]
+        self.assertTrue(self.evaluate())
+
+    def test_original_coverage_rows(self):
+        # Recompute totals and every seal. Preserve the per-class denominator.
+        role = "graph/lines"
+        for c, helper in ((2, 2), (3, 2)):
+            with self.subTest(c=c, helper=helper):
+                self.build()
+                self.reports[role]["evidence"].update(
+                    observed={"C": c, "Helper": helper}, covered=c + helper
+                )
+                self.assertFalse(self.remeasure(role))
+                rows = self.current["coverage"][role]
+                rows["C"]["covered"], rows["Helper"]["covered"] = c, helper
+                self.assertTrue(self.evaluate())
+
+    def test_shifted_class_sizes(self):
+        # Preserve the domain denominator, covered count and every hit count.
+        role = "graph/lines"
+        self.scope["measurements"][role]["units"].update(C=4, Helper=1)
+        self.bind()
+        self.assertFalse(self.evaluate())
+        rows = self.current["coverage"][role]
+        rows["C"]["total"], rows["Helper"]["total"] = 4, 1
+        self.assertTrue(self.evaluate())
+
+    def test_current_coverage_inventory(self):
+        role = "graph/branches"
+        self.scope["measurements"][role]["units"].pop("Helper")
+        self.reports[role]["evidence"]["observed"].pop("Helper")
+        self.assertFalse(self.remeasure(role))
+        for change in (
+            lambda coverage: coverage.pop(role),
+            lambda coverage: coverage.update({"other/lines": {}}),
+            lambda coverage: coverage[role].pop("Helper"),
+            lambda coverage: coverage[role].update({"extra": dict(total=0, covered=0)}),
+            lambda coverage: coverage[role]["C"].update(total=3),
+            lambda coverage: coverage[role]["C"].update(covered=1),
+            lambda coverage: coverage[role]["C"].pop("covered"),
+            lambda coverage: coverage[role]["Helper"].update(total=False),
+            lambda coverage: coverage[role]["Helper"].update(covered=0.0),
+        ):
+            self.build()
+            change(self.current["coverage"])
+            self.assertFalse(self.evaluate())
+
     def test_control_call_omission_after_rebinding(self):
         self.runs["calls"]["T.control"] = []
         self.bind()
@@ -300,6 +394,7 @@ class ReleaseEvidence(unittest.TestCase):
                 a, b = "graph/lines", "graph/branches"
                 # Both measurements can legitimately use the same execution data.
                 source = self.scope["artifacts"][a]
+                self.current["inputs"][b] = self.current["inputs"][a]
                 self.scope["artifacts"][b] = source
                 self.reports[b]["input"] = source
                 results = self.runs["artifacts"]
@@ -367,7 +462,7 @@ class ReleaseEvidence(unittest.TestCase):
         generated = {("packet", "scope"), ("packet", "observations"),
                      ("review", "scope"), ("review", "packet")}
         accepted = set()
-        for role in [*self.reports, "scope", "runs", "packet", "review"]:
+        for role in [*self.reports, "scope", "runs", "packet", "review", "current"]:
             self.build()
             for path in paths(payload(role)):
                 if (role, path[0]) in generated:
@@ -542,6 +637,7 @@ class ReleaseEvidence(unittest.TestCase):
 
     def shared_discrepancy(self):
         role = "E/scientific"
+        self.current["inputs"][role] = self.current["inputs"]["D/scientific"]
         self.scope["artifacts"][role] = self.scope["artifacts"]["D/scientific"]
         self.runs["artifacts"][role] = deepcopy(self.runs["artifacts"]["D/scientific"])
         self.reports[role] = deepcopy(self.reports["D/scientific"])
@@ -709,7 +805,9 @@ class ReleaseEvidence(unittest.TestCase):
             units={"Helper": 0}, minimum=0, rationale="Only a straight-line method"
         )
         self.reports[role]["evidence"].update(observed={"Helper": 0}, total=0, covered=0)
-        self.assertTrue(self.remeasure(role))
+        self.assertFalse(self.remeasure(role))
+        del self.current["coverage"][role]["C"]
+        self.assertTrue(self.evaluate())
         del self.reports[role]["evidence"]["observed"]["Helper"]
         self.assertFalse(self.remeasure(role))
 

@@ -23,7 +23,7 @@ runs during verify. The exercise checks the following responsibilities.
 |---|---|
 | Independent scope | Input digests, authors, required tests, operations and behavior witnesses, component classifications, domains, discrepancies and expected measurement inputs |
 | Executed runs | Identical bindings, complete named results, calls per test, successful replay, release corpus, stochastic, benchmark and CI measurements and per-domain line, branch and mutation evidence |
-| Independent comparison | Current pin, jar, resources, corpus, test, comparator and inventory digests, per-test calls and per-mutant witnesses |
+| Independent comparison | Current pin, jar, resources, corpus, test, comparator and inventory digests, per-test calls, per-mutant witnesses, input digests per role and class-level coverage |
 | Candidate packet | Scope and run digests, classification reasons, a tested target per behavior, rationales for grouping, independent and boundary evidence, negative controls, bounded dispositions |
 | External review | Exact packet and scope digests, independent reviewer, review date, findings and decision. Its digest must be authenticated outside the packet. |
 
@@ -179,12 +179,14 @@ power threshold or scientific margin is implied.
 ## Field-level rehearsal
 
 A second pass on the synthetic fixture traverses the scope, run,
-packet and review objects plus each report's evidence. Rebuild all
+packet, review and [current comparison](release-inputs.md) objects
+plus each report's evidence. Rebuild all
 binding digests after each change. Skip four regenerated fields that
-would simply be overwritten. Of 1,811 individual positions, 1,224 are in
-report payloads and 587 are in the surrounding objects.
+would simply be overwritten. Of 1,857 individual positions, 1,224 are in
+report payloads, 587 in the surrounding objects and 46 in the
+independent comparison.
 
-All 5,433 omissions, null substitutions and incorrect containers were
+All 5,571 omissions, null substitutions and incorrect containers were
 rejected. The earlier check accepted three omissions. Removing either
 test from a two-test mutant kill preserved the kill count. Removing
 the sole recorded call from T.control preserved its role as a negative
@@ -197,6 +199,10 @@ one another. Per-test targets and per-mutant witnesses must match the
 independent lists as sets. Duplicates fail. A known indirect test may
 have an empty list. A surviving mutant must have an explicit empty list.
 In each case the independent comparison must confirm the empty list.
+Also compare every expected input role and its digest with the original
+execution. Match line and branch totals and hits per class, including
+classes without branches. The [input study](release-inputs.md) describes
+14 consistent changes that escaped the previous comparison.
 
 This fixture supplies synthetic comparison data. In production these
 values must come from independently checked current inputs, attributed
@@ -229,7 +235,7 @@ def payload(role):
 
 accepted = set()
 total = Counter()
-for role in [*t.reports, "scope", "runs", "packet", "review"]:
+for role in [*t.reports, "scope", "runs", "packet", "review", "current"]:
     t.build()
     for path in paths(payload(role)):
         if (role,path[0]) in regenerated:
@@ -254,7 +260,7 @@ for role in [*t.reports, "scope", "runs", "packet", "review"]:
                 ok = t.evaluate()
             if ok:
                 accepted.add((role,path,op))
-assert total == {"omit":1811, "null":1811, "container":1811}
+assert total == {"omit":1857, "null":1857, "container":1857}
 assert not accepted
 t.build()
 t.reports["graph/mutation"]["evidence"]["observed"]["edge"] = []

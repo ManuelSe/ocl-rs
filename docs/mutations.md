@@ -498,3 +498,12 @@ matrix entry, equal to the binary32 result for the cosine of (1,0)
 and (3,4). Repeat on the same engine three times. Reflection replaces
 only the queue so the event order can be forced. Zeroing the matrix
 entry still delivers a result and fails the matrix assertion.
+
+## December 31 · rotor locks and inversion gradients
+
+- Index the rotation directly by its position in the list of permitted
+  moves. [ConstrainedPoseTest.mixedOrder](constrained-pose.md) compares
+  the measured displacement with the rotation on the original bond.
+- Drop the projection onto the second direction in one derivative.
+  [MmffPlaneAtlasTest.obliqueGradients](mmff-plane-atlas.md) compares
+  the accumulated derivative with a finite difference at an oblique site.

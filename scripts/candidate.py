@@ -191,6 +191,7 @@ def expected_outcomes(outstanding, revision=None):
         failures.update({
             "MmffCsvTest.allPackagedTables",
             "MmffPanelTest.torsionAndOutOfPlaneVariants",
+            "MmffPlaneAtlasTest.fusedCarbon",
         })
     if "mfun-002" in outstanding:
         failures.update({

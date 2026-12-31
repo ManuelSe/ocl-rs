@@ -1391,6 +1391,22 @@ def domain_specs():
             "complementarySites",
             "assertEquals(DONOR.getIndex(), frame.verify(Site.NITRILE, true));",
         ),
+        (
+            "optimization/MCHelper",
+            "int bond = mcsRotBondIndeces[random.nextInt(mcsRotBondIndeces.length)];",
+            "int bond = random.nextInt(mcsRotBondIndeces.length);",
+            "ConstrainedPoseTest",
+            "mixedOrder",
+            "assertEquals(0, error, EPS);",
+        ),
+        (
+            "forcefield/mmff/OutOfPlane",
+            "(rji.x - rjk.x*cosTheta) * term2",
+            "rji.x * term2",
+            "MmffPlaneAtlasTest",
+            "obliqueGradients",
+            "assertEquals(expected, g[j] - .125, 3e-8, s.label());",
+        ),
     ]
 
 

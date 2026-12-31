@@ -1056,3 +1056,17 @@ changes. At 46b34fc3 the 447 heads merged cleanly in both orders and
 both squashed orders. The integrated tree 18becf9a matched the combined
 build. The app retained 371 pending proposals covering 681 pending
 entries and ten proposals in the S3-A filter. Both tested widths passed.
+
+## December 31 · residue templates and overflow
+
+The pdb-020 proposal has rating S3-A. Opposite configurations
+collapse on a single residue. The app links the [assembly regression](pdb-residue-stereo.md)
+in both directions. The residue correction must land before #327.
+The existing submitted revision remains unchanged. No approved draft
+was edited. The desktop and narrow list checks found 682 pending
+entries in 372 proposals including 11 S3-A proposals.
+
+The 76 open heads and 372 pending proposals based on 46b34fc3 had
+492 overlapping pairs. Both merge orders and both squash orders
+succeeded, with combined tree 45124585780e60780666d3baf247e251163e3cb9.
+A clean merge alone missed the protein regression in the prior tree.
