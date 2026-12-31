@@ -2543,3 +2543,14 @@ has no neighbour for interpolation and a single node has zero
 distance to itself. Pair the centre weight correction with the
 earlier neighbourhood bounds fix because a finite weight alone
 does not guarantee that all 16 updates are applied.
+
+## December 31 · Relative stereo transformations
+
+Group labels are arbitrary. Test label exchange independently of
+permuting the atoms and of inverting all centres of one group. Check
+the latter by enumeration of the configurations allowed by each drawing.
+An identical expansion alone cannot establish that different group
+partitions must have identical encodings. Report that diagnostic
+separately. Keep the cases with reflected arms in a separate stratum,
+including all mismatches. Require the [same parent](group-order.md)
+and check both the individual and combined changes before review.

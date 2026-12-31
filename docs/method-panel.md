@@ -544,3 +544,11 @@ call to getReferenceVector in SingletonTrainingTest.ordinary. Its
 shared exercise method reads the final reference only for a one-cell
 map. That branch is covered separately. There are 1,739 unmapped
 declarations, including 433 entered methods.
+
+## January 1 · Group order and recovered stereocentres
+
+All 40 new pairs matched, bringing the total to 41,322 of 42,275.
+All 8,189 signatures in the overlap have a hit. The 953 missing
+pairs and 1,739 unmapped declarations are unchanged. The additional
+checks compare configurations under group renumbering and inversion
+using already exercised APIs.

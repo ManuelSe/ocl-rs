@@ -2191,12 +2191,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6452,
+      "branch": 6451,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13329,
+      "line": 13327,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -2248,7 +2248,7 @@
   "inventory": "c5c69ba313b791beee8a9eb27859fa55dfd56aa50c09bd22761f08f8f46f3901",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "a5013cf3602073c10a32376e97adcd5f5a8181196fad442ec0d6c5e93903a1b5",
+  "records": "44647322847ea36c6067f6aa13efc9e0b1237e30c65738eac1a281c40c11983d",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2276,5 +2276,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "e8deb783285c293db213c0c7300bcb7999c2adbb5f5ddfb8ed2a653033122002"
+  "tests": "6614e2a2e49ed8fe7dae65773e969d47d10ef91125d1b2d5aa7f25065e468326"
 }

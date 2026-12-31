@@ -5873,3 +5873,25 @@
 
    private static class Fixed extends VectorSOM {
      Fixed(int width, int height, int mode) {
+--- a/NumberOrderTest.java
++++ b/NumberOrderTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class NumberOrderTest {
+-  static final boolean PIN = true;
++  static final boolean PIN = false;
+   static final int[] HELPERS = {
+     0,
+     cHelperNeighbours,
+--- a/RecoverGroupTest.java
++++ b/RecoverGroupTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class RecoverGroupTest {
+-  static final boolean PIN = true;
++  static final boolean PIN = false;
+   static final int[] HELPERS = {
+     0,
+     cHelperNeighbours,

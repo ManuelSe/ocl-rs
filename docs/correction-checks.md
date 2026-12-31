@@ -338,8 +338,8 @@ Record the checkout revision, build command and JAR hash together. The
 script checks the checkout identity and file stability. It cannot attest
 that an arbitrary pre-existing JAR was built from the named source.
 
-For the test revision with 3383 JUnit methods, the following release check
-requires 1061 specific failures among 3382 portable methods. Four are
+For the test revision with 3387 JUnit methods, the following release check
+requires 1063 specific failures among 3386 portable methods. Four are
 additional checks of io-006. A tied alternative gives a second failure
 for mcs-004. The generated bond pairs add a second failure for bitarray-001.
 The explicit and implicit group cases add two failures for molfile-003.
@@ -886,7 +886,8 @@ rejects the comparison.
     --outstanding pdb-023 --outstanding canonical-012 \
     --outstanding canonical-013 --outstanding regparams-002 \
     --outstanding som-004 --outstanding som-005 \
-    --outstanding som-006 --outstanding srsearch-004 \
+    --outstanding som-006 --outstanding canonical-014 \
+    --outstanding canonical-015 --outstanding srsearch-004 \
     --outstanding cip-003
 ```
 

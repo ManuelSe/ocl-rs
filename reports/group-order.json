@@ -1,0 +1,578 @@
+{
+  "canonical-014": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        }
+      },
+      "sha256": "5b02676941cf210b1e576afc260b30a80527051c0ad6970b9d11246692ec7edf"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 4848
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 16880,
+          "flipB": 12400,
+          "otherRepresentation": 29232,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 22464
+        }
+      },
+      "sha256": "69964032df05fdaeeb7e8c4a64fb48e836b11c600434d088837843d87e83e712"
+    },
+    "from_pr357": {
+      "changedKeys": 256,
+      "changedPassingKeys": 0,
+      "newlyFailedChecks": 0,
+      "repairedRows": 384
+    }
+  },
+  "canonical-015": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "091933a649c44348babbe1fde3b3661313be11ea46c229a23a623eafed6f8b0d"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 256,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 256,
+          "transformationFailures": 5104
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 1632,
+          "flipB": 192,
+          "otherRepresentation": 26528,
+          "reflection": 0,
+          "renumber": 128,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 128,
+          "transformationFailures": 1952
+        }
+      },
+      "sha256": "4afed6d84493b25d01a6cec58af968fd5fb7214750704bb7b70157efac6451a2"
+    },
+    "from_pr357": {
+      "changedKeys": 14556,
+      "changedPassingKeys": 0,
+      "newlyFailedChecks": 0,
+      "repairedRows": 20640
+    }
+  },
+  "master": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 256,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "9dcc4f883f29ee4f85c6033b9c1d01044e3fe28e4a8ab4059a7ea2a0f99ffea3"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 6408,
+          "reflection": 3072,
+          "renumber": 2144,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 2272,
+          "transformationFailures": 10160
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 16064,
+          "flipB": 32000,
+          "otherRepresentation": 35600,
+          "reflection": 1232,
+          "renumber": 816,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 976,
+          "transformationFailures": 42208
+        }
+      },
+      "sha256": "5a329c6208d3ff514a4b684bbd8044400e92fbf4a88d25258947c62b09b46180"
+    }
+  },
+  "pin": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 256,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "9dcc4f883f29ee4f85c6033b9c1d01044e3fe28e4a8ab4059a7ea2a0f99ffea3"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 6408,
+          "reflection": 3072,
+          "renumber": 2144,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 2272,
+          "transformationFailures": 10160
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 16064,
+          "flipB": 32000,
+          "otherRepresentation": 35600,
+          "reflection": 1232,
+          "renumber": 816,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 976,
+          "transformationFailures": 42208
+        }
+      },
+      "sha256": "5a329c6208d3ff514a4b684bbd8044400e92fbf4a88d25258947c62b09b46180"
+    }
+  },
+  "plus": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        }
+      },
+      "sha256": "5b02676941cf210b1e576afc260b30a80527051c0ad6970b9d11246692ec7edf"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 4848
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 0,
+          "flipB": 0,
+          "otherRepresentation": 26464,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 0
+        }
+      },
+      "sha256": "7530b3baca3487768d444680d98cb54ac0a9a04d6374633abd619b6367d21583"
+    },
+    "from_pool": {
+      "changedKeys": 4544,
+      "changedPassingKeys": 3024,
+      "newlyFailedChecks": 0,
+      "repairedRows": 1824
+    }
+  },
+  "pool": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        }
+      },
+      "sha256": "5b02676941cf210b1e576afc260b30a80527051c0ad6970b9d11246692ec7edf"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 4848
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 1632,
+          "flipB": 192,
+          "otherRepresentation": 26464,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 1824
+        }
+      },
+      "sha256": "3cbad425eb3e9fee1dc9c4f171afb8c6a2359f4c44d2a47b4b614bfceb731e12"
+    },
+    "from_pool12": {
+      "changedKeys": 10232,
+      "changedPassingKeys": 0,
+      "newlyFailedChecks": 0,
+      "repairedRows": 15136
+    },
+    "from_pr357": {
+      "changedKeys": 15224,
+      "changedPassingKeys": 0,
+      "newlyFailedChecks": 0,
+      "repairedRows": 21024
+    }
+  },
+  "pool12": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "091933a649c44348babbe1fde3b3661313be11ea46c229a23a623eafed6f8b0d"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 256,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 256,
+          "transformationFailures": 5104
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 12784,
+          "flipB": 7408,
+          "otherRepresentation": 29008,
+          "reflection": 0,
+          "renumber": 128,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 128,
+          "transformationFailures": 16704
+        }
+      },
+      "sha256": "c0c9ed1d1a0fd0db5f8b3686342297881ced952b4027035c0fc08c8ea1031ad4"
+    }
+  },
+  "pr357": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "091933a649c44348babbe1fde3b3661313be11ea46c229a23a623eafed6f8b0d"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 256,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 256,
+          "transformationFailures": 5104
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 16880,
+          "flipB": 12400,
+          "otherRepresentation": 29296,
+          "reflection": 0,
+          "renumber": 128,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 128,
+          "transformationFailures": 22592
+        }
+      },
+      "sha256": "63db9f5c8beaf491a3d50fb01aee112394f165aa6ae602c748e54f26ad3bbaf0"
+    }
+  },
+  "union91": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 128,
+          "joins": 0,
+          "renumber": 256,
+          "reverse": 0,
+          "roundTrip": 256,
+          "splits": 64
+        }
+      },
+      "sha256": "091933a649c44348babbe1fde3b3661313be11ea46c229a23a623eafed6f8b0d"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 256,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 256,
+          "transformationFailures": 5104
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 8080,
+          "flipB": 6512,
+          "otherRepresentation": 28480,
+          "reflection": 0,
+          "renumber": 128,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 128,
+          "transformationFailures": 11104
+        }
+      },
+      "sha256": "0c7e8a388e3baafed03b4091c31c6a4dc6645a791f342eee5adc8efe662e99e7"
+    }
+  },
+  "union93": {
+    "CrossLabels": {
+      "counts": {
+        "1": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        },
+        "2": {
+          "alternativeSets": 64,
+          "ids": 64,
+          "joins": 0,
+          "renumber": 0,
+          "reverse": 0,
+          "roundTrip": 0,
+          "splits": 0
+        }
+      },
+      "sha256": "5b02676941cf210b1e576afc260b30a80527051c0ad6970b9d11246692ec7edf"
+    },
+    "DoubleRing": {
+      "counts": {
+        "axis": {
+          "decode": 4848,
+          "flipA": 4016,
+          "flipB": 2896,
+          "otherRepresentation": 5368,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 36664,
+          "sharedKey": 3056,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 4848
+        },
+        "ordinary": {
+          "decode": 0,
+          "flipA": 0,
+          "flipB": 0,
+          "otherRepresentation": 26464,
+          "reflection": 0,
+          "renumber": 0,
+          "rows": 61000,
+          "sharedKey": 0,
+          "shuffleAndSwap": 0,
+          "transformationFailures": 0
+        }
+      },
+      "sha256": "7530b3baca3487768d444680d98cb54ac0a9a04d6374633abd619b6367d21583"
+    },
+    "from_union91": {
+      "changedKeys": 7640,
+      "changedPassingKeys": 0,
+      "newlyFailedChecks": 0,
+      "repairedRows": 11360
+    }
+  }
+}

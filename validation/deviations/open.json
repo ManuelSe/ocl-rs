@@ -8918,5 +8918,25 @@
     "evidence": "docs/som-scoring.md",
     "observed": "A zero diagonal makes the centre weight NaN and leaves the reference unchanged.",
     "expected": "The distance of a node from itself is zero. In the final step its weight should be 1/32."
+  },
+  {
+    "id": "canonical-014",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NumberOrderTest.labels",
+    "control": "NumberOrderTest.distinguish",
+    "evidence": "docs/group-order.md",
+    "observed": "Different IDs are returned for the same AND groups on both a chain and a ring.",
+    "expected": "Arbitrary group numbers must have no effect on identity. Distinct configurations must remain separate."
+  },
+  {
+    "id": "canonical-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "RecoverGroupTest.flip",
+    "control": "RecoverGroupTest.controls",
+    "evidence": "docs/group-order.md",
+    "observed": "The drawings encode the same alternatives but return different IDs.",
+    "expected": "The identity must be unchanged by inversion of either complete group."
   }
 ]

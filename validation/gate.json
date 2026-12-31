@@ -893,7 +893,9 @@
     "regparams-002",
     "som-004",
     "som-005",
-    "som-006"
+    "som-006",
+    "canonical-014",
+    "canonical-015"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

@@ -581,6 +581,7 @@ def main():
             run(sys.executable, "scripts/test_outside_groups.py")
             run(sys.executable, "scripts/test_pending_groups.py")
             run(sys.executable, "scripts/test_som_scoring.py")
+            run(sys.executable, "scripts/test_group_order.py")
             run(sys.executable, "scripts/test_fit_panel.py")
             run(sys.executable, "scripts/test_receivers.py")
             run(sys.executable, "scripts/test_call_windows.py")
