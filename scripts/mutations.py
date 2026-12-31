@@ -1511,6 +1511,14 @@ def domain_specs():
             "ringToken",
             "assertEquals(expected, m.getAtomParity(center));",
         ),
+        (
+            "reaction/FunctionalGroupClassifier",
+            "return 0x0285;",
+            "return 0x0284;",
+            "CarbonylFamilyTest",
+            "twoArms",
+            "assertEquals(expected, chosen, text);",
+        ),
     ]
 
 

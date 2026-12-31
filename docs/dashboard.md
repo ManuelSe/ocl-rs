@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 881 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 882 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -14,6 +14,7 @@
 | [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
+| [Carbonyl environments](carbonyl-groups.md) | 596 synthetic structures and 252,590 PubChem records | 738 records change in a restricted neutral selection |
 | [Reserved compositions](grant-overlap.md) | 37,939 grant rows, CCD and seven PubChem manifests | Composition overlap does not identify exact duplicates |
 | [Four explicit ligands](grant-four.md) | 7,837 sites in 5,461 reactions | Four full reactant strings fail RDKit sanitation |
 | [Utility boundaries](support-boundaries.md) | 3,364 nested comparisons and 65,536 byte pairs | Prefix order, signedness, text and coordinate limits |
@@ -555,11 +556,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1150 differences across
-881 focused regressions and 269 related methods. All 820 distinct paired
+time with proposed expectations. The pin produced 1151 differences across
+882 focused regressions and 269 related methods. All 821 distinct paired
 controls passed.
 
-The 3340 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3347 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -580,6 +581,9 @@ The [domain benchmarks](domain-benchmarks.md) exercise carbonyl search,
 FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
+
+[Progress through the carbonyl panel](validation-progress.md) separates
+additional methods, branches and signed-off components by checkpoint.
 
 The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 331 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
@@ -922,7 +926,7 @@ is made from internal execution.
 | SymmetryCalculator | 12 / 13 | 4 / 4 |
 | Classification | 14 / 14 | 0 / 0 |
 | ClassificationData | 116 / 116 | 21 / 22 |
-| FunctionalGroupClassifier | 210 / 1663 | 189 / 1639 |
+| FunctionalGroupClassifier | 694 / 1663 | 623 / 1639 |
 | MCSReactionMapper | 83 / 145 | 33 / 84 |
 | Reaction | 333 / 357 | 243 / 296 |
 | ReactionArrow | 128 / 135 | 53 / 61 |

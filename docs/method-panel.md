@@ -494,3 +494,10 @@ The panel matches 40,855 of 41,799 pairs across 3,340 tests. All
 8,153 signatures have a hit. All 56 added pairs match. The 944
 missing pairs are unchanged. There are 1,780 declarations without
 an explicit mapping.
+
+## December 31 · Carbonyl environments
+
+The panel matches 40,924 of 41,868 pairs. All 8,153 signatures
+have a hit. The 69 new pairs match and the earlier 944 misses
+are unchanged. There are 1,780 unmapped declarations. The additional
+cases exercise existing calls on different functional groups.

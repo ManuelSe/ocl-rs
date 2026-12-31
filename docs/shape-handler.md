@@ -51,6 +51,8 @@ policy or propagation into another thread's handler copy is proposed.
 
 ## shape-009 · S3-A · matching coordinates to atoms
 
+[PR 361](https://github.com/Actelion/openchemlib/pull/361) was opened on December 31.
+
 A supplied ConformerSet must contain conformers of the same molecule.
 It has no canonical atom-order requirement. DescriptorHandlerShape.encode
 writes a canonical molecule, but its volumes retain the input indices.

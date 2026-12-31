@@ -13,6 +13,7 @@
   "AngleDifferenceTest.unwrappedArguments": "org.opentest4j.AssertionFailedError check:25",
   "AngleNormalizationTest.manyTurns": "org.opentest4j.AssertionFailedError manyTurns:24",
   "AngleOrderingTest.acrossBoundary": "org.opentest4j.AssertionFailedError directions:13",
+  "AnhydrideTest.doubleBond": "org.opentest4j.AssertionFailedError check:31",
   "ArithmeticTest.largeProducts": "org.opentest4j.AssertionFailedError largeProducts:34",
   "ArithmeticTest.shiftedVariance": "org.opentest4j.AssertionFailedError shiftedVariance:101",
   "ArithmeticTest.totalAndMean": "java.lang.ArithmeticException totalAndMean:16",

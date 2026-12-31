@@ -169,9 +169,9 @@ def tests(agent=None):
     sources = sorted((pilot / "src/test/java").glob("*Test.java"))
     traced = [path.stem for path in sources if "getStackTrace(" in path.read_text()]
     ordinary = [path.stem for path in sources if path.stem not in traced]
-    # Each instrumented fork has its own 120 s budget. Split whole classes
+    # Each fork has its own 120 s budget. In both modes split whole classes
     # deterministically and append to the same freshly initialized JaCoCo file.
-    forks = 3 if agent else 1
+    forks = 3
     batches = [ordinary[i::forks] for i in range(forks)]
     reports = pilot / "target/surefire-reports"
     for report in reports.glob("TEST-*.xml"):

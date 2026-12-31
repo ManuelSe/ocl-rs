@@ -1,10 +1,23 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [881 pinned findings](upstream-review.md),
+the domain matrix. Review the [882 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+Two attempts at ordinary verification exceeded the 120 second fork
+limit on the carbonyl panel. Both logs were retained locally. The
+repeat uses the same class batches as instrumented verification.
+
+## December 31 hosted replay of 28c4925
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53032316800)
+passed. All 3,340 tests replayed from the downloaded evidence. Public
+reach and mutation results matched locally. Three of 116,738 line and
+branch records differed. The hosted run took the unfinished-worker
+branch at ExhaustiveFragmentsStatistics lines 174–176. This also
+changed the group coverage summary.
 
 ## December 31 hosted replay of ce26d82
 
@@ -16,6 +29,18 @@ branch at ExhaustiveFragmentsStatistics lines 174–176. This also
 changed the group coverage summary.
 
 ## December 31 approved submissions
+
+The watcher recorded [PR 358](https://github.com/Actelion/openchemlib/pull/358)
+for all three Sketch corrections and [PR 359](https://github.com/Actelion/openchemlib/pull/359)
+for both JChemistryView corrections. Both PRs were open at registration.
+The same checks confirmed [PR 360](https://github.com/Actelion/openchemlib/pull/360)
+for dense histograms and [PR 361](https://github.com/Actelion/openchemlib/pull/361)
+for PheSA atom order.
+[PR 362](https://github.com/Actelion/openchemlib/pull/362) was opened
+for retaining product fragments from one reactant.
+Both ODE corrections were submitted in [PR 363](https://github.com/Actelion/openchemlib/pull/363).
+[PR 364](https://github.com/Actelion/openchemlib/pull/364) covers the
+nitro oxygen charge correction.
 
 The watcher records [352](https://github.com/Actelion/openchemlib/pull/352)
 for spiro junctions, [353](https://github.com/Actelion/openchemlib/pull/353)
@@ -188,6 +213,14 @@ and the subsequent independent calculation remain separate.
 [Whole static fields](ccd-static.md) now cover both insertion orders
 and cutoffs. All combined Java results matched. Known pin and master
 failures and 20 D22 components in the RDKit comparison are retained.
+
+## December 31 carbonyl classification
+
+[The carbonyl panel](carbonyl-groups.md) records 738 discrepancies
+under one S2-A draft. The correction changes precisely those records
+in the 26-leaf comparison. The original graph walk and the original
+SMARTS each made a different mistake. Preserve their disagreement
+and both corrected analyses.
 
 ## December 31 exposure audit
 
@@ -1523,10 +1556,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,340 passed, zero skipped |
-| Proposed corrections on the pin | 1,151 expected differences across 881 findings, 820 distinct paired controls passed |
-| Combined local proposals | 3,339 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 181 detected at their required assertions |
+| JUnit on the unchanged pin | 3,347 passed, zero skipped |
+| Proposed corrections on the pin | 1,152 expected differences across 882 findings, 821 distinct paired controls passed |
+| Combined local proposals | 3,346 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 182 detected at their required assertions |
 | Public methods and constructors | 8,621 of 10,268 entered, 8,153 both explicitly called and entered |
 | Dependency groups | 582 of 748 entered, 331 with complete callable overlap, zero signed off |
 
@@ -2249,7 +2282,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3340 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3347 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2268,7 +2301,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 881 discrepancies remain pending disposition on the unchanged pin.
+  All 882 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -2356,7 +2389,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8488 explicit public targets, 8,621 measured method or constructor entries,
   610 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1132 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1139 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

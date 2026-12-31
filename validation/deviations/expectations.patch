@@ -5774,3 +5774,14 @@
 
    private static void check(int x, int y, int dx, int dy, boolean empty) {
      Point a = new Point(x - dx, y - dy), b = new Point(x, y);
+--- a/AnhydrideTest.java
++++ b/AnhydrideTest.java
+@@ -7,7 +7,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class AnhydrideTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static void check(String text, int id, int bridge, int other) {
+     for (int level :

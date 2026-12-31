@@ -109,4 +109,4 @@ above. Only the corresponding change affected each example. The two
 stereo booleans changed from false to true, the reported reactant and
 finite-coordinate check changed from 8 and false to 6 and true, and
 the bounds exception was replaced by 257 atoms and 256 bonds. These
-findings await review.
+findings were submitted together in [PR 358](https://github.com/Actelion/openchemlib/pull/358).

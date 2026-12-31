@@ -53,10 +53,11 @@ summary. All seven failed. Restoring the original reports restored success.
 [Hosted run 52931126256](https://github.com/ManuelSe/ocl-rs/actions/runs/52931126256)
 at 6f9be39 timed out in the instrumented Surefire fork before an
 evidence artifact could be uploaded. The ordinary tests had passed.
-During coverage, sort the ordinary test classes by filename, distribute
+For both ordinary verification and coverage, sort the ordinary test classes by filename, distribute
 whole classes round-robin over three successive forks and keep the
-exception-trace group in its own fork. The uninstrumented run still
-uses one ordinary fork plus the trace group. Each fork has 120 seconds.
+exception-trace group in its own fork. During local verification of the carbonyl panel, the initial
+ordinary test fork exceeded its 120 second limit. Use identical
+partitions in both modes. Each fork retains the 120 second limit.
 
 Clear prior reports before the first fork. Compare the cumulative XML
 filenames against the selected classes after each invocation. Reject

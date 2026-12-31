@@ -1,5 +1,7 @@
 # ODE record identity
 
+[PR 363](https://github.com/Actelion/openchemlib/pull/363) was opened on December 31 for both findings.
+
 [ODERecordTest](../validation/java/src/test/java/ODERecordTest.java) exercises
 [ODEFileParser](https://github.com/Actelion/openchemlib/blob/8b796f0e9e24d0e216baf42419806ed62f863ccf/src/main/java/com/actelion/research/chem/io/ODEFileParser.java)
 at the reference pin. `CompoundFileHelper.readStructuresFromFile` routes a

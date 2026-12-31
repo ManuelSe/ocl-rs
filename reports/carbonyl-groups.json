@@ -1,0 +1,106 @@
+{
+  "builds": {
+    "combined": "4b9264688e9711611169941bee7c85ca5c207c5a8c738324b1519934b3f3f7dc",
+    "current26": "3561d4f61f2a113dcd357ba117582921faa7184aea563f710b74d28fae8a3a7b",
+    "fixed": "75b788c4c2fececa574f86a725e643a44ee065caa2f4f6d605e49e5dca13e8e9",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+    "union85": "ad50a0d8c08e89c09a229e0072ba1a379418acdf41779e61aca53a29d3d12984"
+  },
+  "captures": {
+    "combined": "c5a699d1dd95593b2577f058e6c1eca529ee67af2f766cd0360e885e6caffd7e",
+    "current26": "c5a699d1dd95593b2577f058e6c1eca529ee67af2f766cd0360e885e6caffd7e",
+    "fixed": "325c0a9ff3ac2952b0c5ac03aaced906c438bfd2932db2544b6be2b93a770406",
+    "master": "c5a699d1dd95593b2577f058e6c1eca529ee67af2f766cd0360e885e6caffd7e",
+    "pin": "c5a699d1dd95593b2577f058e6c1eca529ee67af2f766cd0360e885e6caffd7e",
+    "union85": "325c0a9ff3ac2952b0c5ac03aaced906c438bfd2932db2544b6be2b93a770406"
+  },
+  "changes": {
+    "656": 769,
+    "664": 1
+  },
+  "inputs": {
+    "expected": "1424f2583656ed992493cfe2d46a6d18d96b83b3c1df6e1fb89e403635fad0aa",
+    "leaves": {
+      "640": 17948,
+      "641": 11915,
+      "642": 773,
+      "643": 32,
+      "644": 728,
+      "645": 107,
+      "646": 68,
+      "648": 51,
+      "649": 7,
+      "650": 13,
+      "656": 24419,
+      "657": 2202,
+      "658": 71,
+      "660": 62817,
+      "661": 93416,
+      "662": 891,
+      "663": 473,
+      "664": 54,
+      "665": 2,
+      "668": 856,
+      "669": 297,
+      "670": 3,
+      "671": 2
+    },
+    "linear": "ee6102d7a92d9c08ec5f726270653f07aca3a733590f96a51425ce928ea5da8a",
+    "original": "ce6cc04fba941ef829fae6c53fa83890eb86dac48c2656d99d80077e51312f14",
+    "recursive": "1424f2583656ed992493cfe2d46a6d18d96b83b3c1df6e1fb89e403635fad0aa",
+    "selected": "1204a414907e907b34faadef02ab3f1efd491f699522c89c2d8087ee938db994",
+    "selector": "32385e291df023fd8468132de3a3261b80c6658f2d23b843d17ac30836e47c99",
+    "source": "ca43b18ce17a1e1b0f6788968d0645e159fe250d099852cbab1e3142618fc826",
+    "totals": {
+      "charge": 41524,
+      "elements": 29679,
+      "negative": 119607,
+      "positive": 132983,
+      "radical": 367,
+      "size": 13391,
+      "valence": 22164
+    }
+  },
+  "rdkit": "2025.09.3",
+  "sites": {
+    "640": 17948,
+    "641": 11915,
+    "642": 773,
+    "643": 32,
+    "644": 728,
+    "645": 107,
+    "646": 68,
+    "648": 51,
+    "649": 7,
+    "650": 13,
+    "656": 24419,
+    "657": 2202,
+    "658": 71,
+    "660": 62817,
+    "661": 93416,
+    "662": 891,
+    "663": 473,
+    "664": 54,
+    "665": 2,
+    "668": 856,
+    "669": 297,
+    "670": 3,
+    "671": 2
+  },
+  "tools": {
+    "CarbonylPanel.java": "5a37c26d364216e1df0db049cbe5416ae5c19d9642ad6e73e62f6e59de8888f6",
+    "carbonyl_compare.py": "080bc2fef8bd3ccfd9f727a61b74b6951c8cbf64dd9c618e108198246c85795d",
+    "carbonyl_reference.py": "1bd95af4361ff95a95abe0dd5e59182083d0b0eff5cb9a6cd27e4ab99d153777",
+    "pubchem_graph.py": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539"
+  },
+  "totals": {
+    "fixedDisagreements": 0,
+    "linear": 1,
+    "originalDisagreements": 739,
+    "pinDisagreements": 738,
+    "positives": 132983,
+    "records": 252590,
+    "walk": 738
+  }
+}

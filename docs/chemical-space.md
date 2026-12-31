@@ -28,6 +28,8 @@ reagent suitability is intended.
 
 ### syncreator-001 · roleContributions
 
+[PR 362](https://github.com/Actelion/openchemlib/pull/362) was opened on December 31.
+
 Inserting oxygen 5 between acetone atoms 2 and 4 splits the first
 reactant's contribution into acetyl and methyl pieces. The pin stores
 only map 4 and connector 93. The other role supplies oxygen and both

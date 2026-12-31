@@ -53,6 +53,8 @@ practical exposure is uncertain.
 
 ## aromaticity-002 · Charge on a double-bonded oxygen
 
+[PR 364](https://github.com/Actelion/openchemlib/pull/364) was opened on December 31.
+
 Specify the positions of C and N among the four heavy atoms. The
 remaining positions are O. Cross the 12 possibilities with six edge
 orders, two bond encodings, explicit and implicit methyl hydrogens,

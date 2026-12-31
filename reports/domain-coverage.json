@@ -4122,15 +4122,15 @@
     },
     "com.actelion.research.chem.reaction.FunctionalGroupClassifier": {
       "BRANCH": [
-        189,
+        623,
         1639
       ],
       "LINE": [
-        210,
+        694,
         1663
       ],
       "METHOD": [
-        21,
+        35,
         44
       ]
     },

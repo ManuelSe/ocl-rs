@@ -2461,3 +2461,21 @@ Preserve the original composition partition. Report a separate
 overlap indicator for each reserved family observed in development
 reactants or agents. Count shared source rows once and retain the
 panel memberships. A product-only split leaves these roles unrestricted.
+
+## December 31 · Single bonds in anhydride classification
+
+Apply the bond order in the group definition explicitly. Check a
+ring closure independently from a walk returning along the same
+bond. Retain both initial interpretations as negative controls.
+Keep C=O and C=N in one change to the shared predicate. The count
+width and scoring changes in functional-group-001 can be reviewed
+separately because their compatibility decisions differ.
+
+## December 31 · Keep local and instrumented class partitions identical
+
+The ordinary test fork exceeded 120 seconds during local validation
+of the carbonyl panel. Use the existing coverage partition for both
+runs. Retain all test classes, the separate exception trace group,
+the per-process timeout and the cumulative report checks. This changes
+the amount of work in each process and may change which tests share
+JVM state. Compare the complete test inventories and outcomes.

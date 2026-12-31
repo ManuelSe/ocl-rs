@@ -884,7 +884,8 @@
     "byteorder-001",
     "doubleformat-001",
     "linefind-001",
-    "pointgrid-001"
+    "pointgrid-001",
+    "functional-003"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

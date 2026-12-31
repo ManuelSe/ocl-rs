@@ -8828,5 +8828,15 @@
     "evidence": "docs/support-boundaries.md",
     "observed": "A single point at Integer.MAX_VALUE yields an empty rectangle.",
     "expected": "Both corners are included, even if they coincide."
+  },
+  {
+    "id": "functional-003",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "AnhydrideTest.doubleBond",
+    "control": "AnhydrideTest.controls",
+    "evidence": "docs/carbonyl-groups.md",
+    "observed": "CC(=O)N=CC contributes group 0290 instead of 0294.",
+    "expected": "Only a single bond to another centre bearing a double bond to a heteroatom qualifies."
   }
 ]

@@ -1050,6 +1050,12 @@
       "mutated": "c1a39f41e051a0c62e5a6524e29e48a600601c7daaa12343cea23035c0590fd9",
       "owner": "SmilesParser",
       "test": "FourLigandTest.ringToken"
+    },
+    {
+      "assertion": "assertEquals(expected, chosen, text);",
+      "mutated": "095ed38911aced02e0ed03d4be2016ff349bc2e8c30caf837c3011fb40597cb9",
+      "owner": "reaction/FunctionalGroupClassifier",
+      "test": "CarbonylFamilyTest.twoArms"
     }
   ]
 }

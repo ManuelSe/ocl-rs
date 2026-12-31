@@ -1,5 +1,7 @@
 # Swing chemistry views, transfer and selection
 
+[PR 359](https://github.com/Actelion/openchemlib/pull/359) was opened on December 31 for both findings.
+
 These checks run Swing operations on the event dispatch thread with
 `-Djava.awt.headless=true`. Both drag and drop actions are explicitly
 disabled in the constructors. Drawing uses an ARGB image. The checks use

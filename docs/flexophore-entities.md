@@ -74,6 +74,8 @@ cardinalities 64 through 80.
 
 ### disthist-004
 
+[PR 360](https://github.com/Actelion/openchemlib/pull/360) was opened on December 31.
+
 The six-bit occupied-bin count wraps to zero at 64, which ends the
 stream. A histogram containing 37 in bin zero and one in bins 1 through
 63 returns all zeros. The run length has the same width. The all-ones

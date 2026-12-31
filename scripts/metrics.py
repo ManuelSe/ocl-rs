@@ -1456,8 +1456,9 @@ def check_tests(cases):
             "doubleformat-001",
             "linefind-001",
             "pointgrid-001",
+            "functional-003",
         }
-        and len(deviations) == len(gate["unresolved"]) == 881,
+        and len(deviations) == len(gate["unresolved"]) == 882,
         "review discrepancy registry",
     )
     for d in deviations:
