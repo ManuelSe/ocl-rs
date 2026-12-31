@@ -1495,6 +1495,14 @@ def domain_specs():
             "exchange",
             'assertEquals(e ? cBondCIPParityEorP : cBondCIPParityZorM, m.getBondCIPParity(b));',
         ),
+        (
+            "SmilesParser",
+            "paritiesFound = true;",
+            "paritiesFound = true; mMol.setBondType(refBond[1], Molecule.cBondTypeSingle); mMol.ensureHelperArrays(Molecule.cHelperRings);",
+            "ConjugatedDirectionTest",
+            "sharedDirection",
+            'assertEquals(sameMarks ^ adjacent ? cBondParityEor1 : cBondParityZor2, m.getBondParity(b));',
+        ),
     ]
 
 

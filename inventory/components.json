@@ -176,6 +176,7 @@
       "ConformerIndexTest",
       "ConformerSetAuditTest",
       "ConformerSubsetTest",
+      "ConjugatedDirectionTest",
       "ConstrainedPoseTest",
       "CoordinateDecodeAuditTest",
       "CoordinateOverloadTest",

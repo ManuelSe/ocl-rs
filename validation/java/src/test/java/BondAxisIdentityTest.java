@@ -116,8 +116,7 @@ class BondAxisIdentityTest {
 
   @Test
   void repeatedComponentLimit() {
-    // Identical biaryls cannot be ordered by constitution. The candidate deliberately
-    // leaves this case unchanged, including its unresolved inversion discrepancy.
+    // Two identical isolated axes admit only like and opposite relative configurations.
     String repeated = AXIS + "." + AXIS;
     String[] ids = new String[4];
     for (int mask = 0; mask < 4; mask++) {
@@ -126,6 +125,8 @@ class BondAxisIdentityTest {
       assertEquals(ids[mask], new IDCodeParser().getCompactMolecule(ids[mask]).getIDCode());
     }
     assertEquals(ids[1], ids[2]);
-    assertNotEquals(ids[0], ids[3]);
+    assertNotEquals(ids[0], ids[1]);
+    if (PIN) assertNotEquals(ids[0], ids[3]);
+    else assertEquals(ids[0], ids[3]);
   }
 }

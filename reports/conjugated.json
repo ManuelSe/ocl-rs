@@ -1,0 +1,113 @@
+{
+  "independent": "36df1ad3301b0a17d66f9d73512b5a4e29420d65e83bd53e37f4690823cba8c9",
+  "java": "569b3cb5c3fe78157e67f207e428776e3b3b040399e044fe8d73c2bd6855e67b",
+  "probe": "1af81cab098015656edb75f65fe35f79ea3d6e22ab7ece457eeba4bd71e6477e",
+  "rdkit": "2025.09.3",
+  "reader": "61ee58b6e1bc8e29d4520bbeb6439eb74df3b68f29506f89b1bdfeb1ed59263f",
+  "results": {
+    "combined": {
+      "counts": {
+        "inverted-matched": 4640,
+        "original-matched": 5760,
+        "otherRole-matched": 9080,
+        "otherSite-matched": 4440
+      },
+      "digest": "75a014b4b1e7bc6dd3db30cc1ab8f63d4a9ffa1333374fe78af96b3464d4106c",
+      "failures": [],
+      "totals": {
+        "all": 4784,
+        "invent": 4784,
+        "maps": 4784,
+        "parse": 4784,
+        "smiles": 4784
+      }
+    },
+    "master": {
+      "counts": {
+        "inverted-matched": 4640,
+        "original-matched": 5760,
+        "otherRole-matched": 9080,
+        "otherSite-matched": 4440
+      },
+      "digest": "75a014b4b1e7bc6dd3db30cc1ab8f63d4a9ffa1333374fe78af96b3464d4106c",
+      "failures": [],
+      "totals": {
+        "all": 4784,
+        "invent": 4784,
+        "maps": 4784,
+        "parse": 4784,
+        "smiles": 4784
+      }
+    },
+    "pin": {
+      "counts": {
+        "inverted-matched": 4640,
+        "original-matched": 5760,
+        "otherRole-matched": 9080,
+        "otherSite-matched": 4440
+      },
+      "digest": "75a014b4b1e7bc6dd3db30cc1ab8f63d4a9ffa1333374fe78af96b3464d4106c",
+      "failures": [],
+      "totals": {
+        "all": 4784,
+        "invent": 4784,
+        "maps": 4784,
+        "parse": 4784,
+        "smiles": 4784
+      }
+    },
+    "rdkit": {
+      "counts": {
+        "inverted-matched": 928,
+        "original-matched": 1152,
+        "otherRole-matched": 1816,
+        "otherSite-matched": 888
+      },
+      "failures": [],
+      "totals": {
+        "rdkit": 4784
+      }
+    }
+  },
+  "selection": {
+    "cases": 328,
+    "counts": {
+      "direction": 713,
+      "duplicate": 31171,
+      "maps": 122,
+      "noMarks": 1721796,
+      "noShared": 234,
+      "reserved": 688,
+      "roles": 18245,
+      "scope": 33949,
+      "selected": 96,
+      "sites": 1538,
+      "syntax": 385
+    },
+    "edits": {
+      "0": 116,
+      "1": 116,
+      "None": 96
+    },
+    "groups": 59,
+    "helpers": {
+      "branched_grants": "6e813ad61cd758d67d8366a203ff9932d9bf792beb264e690ae2a29c2d9f2d6f",
+      "ccd": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+      "grant_alkenes": "4213b0f76c69928e6afc59634dc5f78d1a16157a497614b250327d008a0c8852",
+      "grant_stereo": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4"
+    },
+    "inputs": "e3f941094b00373db3c2f5cc26b0a992a499697dc8148205685e250fdfed1beb",
+    "selector": "664060c4c5b481079d315cc982b804643dbafb9d36684401ebaa9fea29f50421",
+    "sites": "97b0c8dea6520cd6dd62d4843edcb0c3a6ba5fa2be59cb1ebe826d630e7b3642",
+    "sizes": {
+      "2": 62,
+      "3": 4,
+      "4": 22,
+      "5": 1,
+      "6": 1,
+      "8": 1,
+      "9": 5
+    },
+    "source": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626"
+  }
+}

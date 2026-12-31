@@ -6,6 +6,9 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Repeated axes](axis-counts.md) | 2,952 drawings per build, 384 further 3D starts | Two-group ordering and migration of existing identifiers |
+| [Conjugated directions](conjugated.md) | 96 sources and 232 single-mark edits | Explicit, nonredundant directions on acyclic sites |
+| [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Scale offsets](scale-offset.md) | 320 negative intervals and 2,842 ordinary controls | Narrow scales can lose labels or overflow |
@@ -547,7 +550,7 @@ time with proposed expectations. The pin produced 1144 differences across
 875 focused regressions and 269 related methods. All 814 distinct paired
 controls passed.
 
-The 3323 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3324 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -642,7 +645,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
-| IsomericSmilesCreator | 450 / 577 | 425 / 598 |
+| IsomericSmilesCreator | 457 / 577 | 433 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |

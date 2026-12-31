@@ -72,3 +72,12 @@ type are outside these claims.
 
 The finding remains provisional pending independent review. No accepted
 data or upstream files were changed.
+
+## December 31 follow-up
+
+The limitation in [PR 313](https://github.com/Actelion/openchemlib/pull/313)
+is now exercised by the [repeated axis panel](axis-counts.md). The
+pinned expectation remains unchanged. The corrected expectation in
+`repeatedComponentLimit` requires joint inversion of the two like
+axes to preserve identity and a single inversion to change it.
+The first proposal alone still fails this additional assertion.

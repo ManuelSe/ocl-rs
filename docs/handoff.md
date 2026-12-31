@@ -6,6 +6,14 @@ the domain matrix. Review the [875 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 hosted replay of ae19130
+
+Both [jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53015084629)
+passed and all 3,323 tests replayed. Reach and mutations matched.
+Only three of 116,738 line and branch records differed. The hosted
+run saw an unfinished worker on lines 174–176 of
+ExhaustiveFragmentsStatistics. This changed group coverage.
+
 ## December 31 hosted replay of 8b840dd
 
 Both [jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53000192731)
@@ -63,6 +71,32 @@ Both [hosted checks](https://github.com/ManuelSe/ocl-rs/actions/runs/52984774477
 passed. The downloaded artifact replayed 3,310 tests. Reach, scope
 and domain mutations matched. All 116,738 package-qualified source
 lines had identical covered and missed instruction and branch counts.
+
+## December 31 disconnected biaryl axes
+
+[Axis counts](axis-counts.md) extend the known canonical-007
+limitation. The separate follow-up to upstream #313 removed 47
+remaining class splits in the main 1,800 drawings. The other 1,152
+two-group controls retain 44 split classes. The approved #313 was
+preserved. The local review interface holds canonical-011 pending
+the exact parent. No new scientific exception is counted.
+
+## December 31 local changes in conjugated chains
+
+[The shared-direction study](conjugated.md) checked 328 original
+and perturbed strings. RDKit agreed on 4,784 local relations. Each
+Java build passed 23,920 comparisons. Clearing a direction before
+the next double bond was reached failed the synthetic triene panel.
+
+## December 31 zinc contact sensitivity
+
+[The linked-site study](zinc-factors.md) separated contact recovery
+from whole-ligand RMSD. Across 32 subsets the top poses recovered
+the Zn–N1 distance in 20 cases without perturbations and all 32
+after twelve. Two longer runs differed from the earlier integration
+captures. Accounting for exponential-map and ShapeVolume changes
+reproduced every byte. The original failures remain visible. No
+docking default or independent expectation was changed.
 
 ## December 31 portable geometry checks
 
@@ -1374,10 +1408,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,323 passed, zero skipped |
-| Proposed corrections on the pin | 1,144 expected differences across 875 findings, 814 distinct paired controls passed |
-| Combined local proposals | 3,322 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 179 detected at their required assertions |
+| JUnit on the unchanged pin | 3,324 passed, zero skipped |
+| Proposed corrections on the pin | 1,145 expected differences across 875 findings, 814 distinct paired controls passed |
+| Combined local proposals | 3,323 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 180 detected at their required assertions |
 | Public methods and constructors | 8,608 of 10,268 entered, 8,133 both explicitly called and entered |
 | Dependency groups | 578 of 748 entered, 329 with complete callable overlap, zero signed off |
 
@@ -2100,7 +2134,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3323 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3324 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2207,7 +2241,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8468 explicit public targets, 8,608 measured method or constructor entries,
   602 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1085 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1098 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

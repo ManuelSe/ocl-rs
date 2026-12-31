@@ -465,3 +465,9 @@ matches 40,757 of 41,699 pairs with at least one entry for each of
 The new trace comparison runs outside the JUnit method panel.
 The input digest changed and all method measurements stayed
 the same, including 40,757 matches among 41,699 pairs.
+
+## December 31 · Shared direction marks
+
+All 16 additional pairs matched. The panel now matches 40,773 of
+41,715 pairs with a hit for every one of 8,133 signatures. The 942
+missing pairs and 1,800 unmapped declarations are unchanged.

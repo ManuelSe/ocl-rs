@@ -2360,3 +2360,27 @@ for portable reaction cases. Recheck the serialized candidate
 against those expectations even if the recorded checksum matches.
 Keep this probe outside instrumented coverage and the public pilot
 interface. Independent review is pending.
+
+## December 31 · Distinguish pose recovery from exact replay
+
+A joint correction can move a ligand to a different optimum even
+when each individual regression test passes. Compare contacts and
+whole-ligand poses separately. Preserve exact replay failures when
+adding factors identified after an initial comparison. Keep this
+single-site sensitivity experiment separate from any powered claim.
+
+## December 31 · Single-mark controls in conjugated chains
+
+Changing a direction can affect both neighboring double bonds.
+Test the predicted two reversals and retain unchanged sites in
+both roles as negative controls. Exclude edits that introduce a
+conflicting second mark on the same end.
+
+## December 31 · Repeated axial components
+
+Use counts of orientation per component type to challenge relative
+identity. Keep arbitrary group numbering and atom ordering separate
+from the independent group-inversion equivalence. Record the extra
+challenge under canonical-007. Preserve the submitted revision and
+test its dependent follow-up as a separate head including the parent.
+Run overlap checks both ways, once per version of the stack.

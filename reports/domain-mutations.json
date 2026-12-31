@@ -1038,6 +1038,12 @@
       "mutated": "fd49479f8d1adf82ef5b194301b0c1d2774fd7aefe0a77ae36b0ee357281f508",
       "owner": "IsomericSmilesCreator",
       "test": "BranchedAlkeneTest.exchange"
+    },
+    {
+      "assertion": "assertEquals(sameMarks ^ adjacent ? cBondParityEor1 : cBondParityZor2, m.getBondParity(b));",
+      "mutated": "4076e7350e8cf990f5f7543186432a9175b22d85c742a9d572b883efe7ae32b7",
+      "owner": "SmilesParser",
+      "test": "ConjugatedDirectionTest.sharedDirection"
     }
   ]
 }

@@ -656,6 +656,7 @@ class CandidateComparison(unittest.TestCase):
                 "BondAxisIdentityTest.singleAxis",
                 "BondAxisIdentityTest.jointAndIndependent",
                 "BondAxisIdentityTest.orGroup",
+                "BondAxisIdentityTest.repeatedComponentLimit",
             }),
             ("racemate-001", {"RacemateStateTest.warmRequest", "RacemateStateTest.relativeGroups"}),
             ("molfile-003", {"ReactionAlleneTest.groupRoundTrip", "ReactionAlleneTest.eitherOwner",

@@ -695,6 +695,7 @@ def expected_outcomes(outstanding, revision=None):
             "BondAxisIdentityTest.singleAxis",
             "BondAxisIdentityTest.jointAndIndependent",
             "BondAxisIdentityTest.orGroup",
+            "BondAxisIdentityTest.repeatedComponentLimit",
         })
     if "racemate-001" in outstanding:
         failures.add("RacemateStateTest.relativeGroups")

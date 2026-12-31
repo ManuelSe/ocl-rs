@@ -1,0 +1,403 @@
+{
+  "probe": "29e35bd254bb07fd4a4712c89d708601444a40b6fc16d2f0593776b3c4922145",
+  "reader": "9f51ab66e437c9fc6713a9a1625182fdbb2001cd9cee4e6cd38b398b5a7d50bf",
+  "results": {
+    "combined": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "0562392e28e738e7edda28fd557f136003211cb60735a2fea490145e49976f3e",
+      "issues": {
+        "identical-and": {
+          "split": 8
+        },
+        "identical-independent": {
+          "split": 4
+        },
+        "identical-or": {
+          "split": 8
+        },
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-and": {
+          "split": 12
+        },
+        "oneDifferent-independent": {
+          "split": 3
+        },
+        "oneDifferent-or": {
+          "split": 12
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "draft": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "0562392e28e738e7edda28fd557f136003211cb60735a2fea490145e49976f3e",
+      "issues": {
+        "identical-and": {
+          "split": 8
+        },
+        "identical-independent": {
+          "split": 4
+        },
+        "identical-or": {
+          "split": 8
+        },
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-and": {
+          "split": 12
+        },
+        "oneDifferent-independent": {
+          "split": 3
+        },
+        "oneDifferent-or": {
+          "split": 12
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "integrated": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "aaf6347d2dc9e2fa2139bc1a1e5d7be0732c9303b652fa62126a62fc2f651460",
+      "issues": {
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "isolated": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "aaf6347d2dc9e2fa2139bc1a1e5d7be0732c9303b652fa62126a62fc2f651460",
+      "issues": {
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "master": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "ca463e53f431b7d42f4ba0f6473163a18ef1b0e7b1ce37d7b2078e76ef03196a",
+      "issues": {
+        "identical-and": {
+          "split": 8
+        },
+        "identical-independent": {
+          "split": 4
+        },
+        "identical-or": {
+          "split": 8
+        },
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-and": {
+          "split": 14
+        },
+        "oneDifferent-independent": {
+          "split": 4
+        },
+        "oneDifferent-or": {
+          "split": 14
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "parent": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "ca463e53f431b7d42f4ba0f6473163a18ef1b0e7b1ce37d7b2078e76ef03196a",
+      "issues": {
+        "identical-and": {
+          "split": 8
+        },
+        "identical-independent": {
+          "split": 4
+        },
+        "identical-or": {
+          "split": 8
+        },
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-and": {
+          "split": 14
+        },
+        "oneDifferent-independent": {
+          "split": 4
+        },
+        "oneDifferent-or": {
+          "split": 14
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    },
+    "pin": {
+      "classes": {
+        "identical-absolute": 18,
+        "identical-and": 10,
+        "identical-directed": 18,
+        "identical-independent": 4,
+        "identical-or": 10,
+        "identical-two": 14,
+        "oneDifferent-absolute": 28,
+        "oneDifferent-and": 14,
+        "oneDifferent-directed": 28,
+        "oneDifferent-independent": 4,
+        "oneDifferent-or": 14,
+        "oneDifferent-two": 30
+      },
+      "counts": {
+        "identical-absolute": 180,
+        "identical-and": 180,
+        "identical-directed": 180,
+        "identical-independent": 180,
+        "identical-or": 180,
+        "identical-two": 576,
+        "oneDifferent-absolute": 180,
+        "oneDifferent-and": 180,
+        "oneDifferent-directed": 180,
+        "oneDifferent-independent": 180,
+        "oneDifferent-or": 180,
+        "oneDifferent-two": 576
+      },
+      "digest": "cc62251d77e44b9bb992f159a58e50a56cc75445bb5b93708a03cd66de539034",
+      "issues": {
+        "identical-and": {
+          "split": 8
+        },
+        "identical-directed": {
+          "copyClass": 180,
+          "copyId": 180,
+          "decodeClass": 180,
+          "decodeId": 180
+        },
+        "identical-independent": {
+          "split": 4
+        },
+        "identical-or": {
+          "copyClass": 180,
+          "copyId": 180,
+          "decodeClass": 180,
+          "decodeId": 180,
+          "split": 8
+        },
+        "identical-two": {
+          "permutation": 164,
+          "split": 14
+        },
+        "oneDifferent-and": {
+          "split": 14
+        },
+        "oneDifferent-directed": {
+          "copyClass": 180,
+          "copyId": 180,
+          "decodeClass": 180,
+          "decodeId": 180
+        },
+        "oneDifferent-independent": {
+          "split": 4
+        },
+        "oneDifferent-or": {
+          "copyClass": 180,
+          "copyId": 180,
+          "decodeClass": 180,
+          "decodeId": 180,
+          "split": 14
+        },
+        "oneDifferent-two": {
+          "permutation": 104,
+          "split": 30
+        }
+      }
+    }
+  }
+}

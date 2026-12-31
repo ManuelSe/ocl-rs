@@ -74,6 +74,7 @@
   "BitVectorAuditTest.negativeOffset": "org.opentest4j.AssertionFailedError negativeOffset:20",
   "BondAxisIdentityTest.jointAndIndependent": "org.opentest4j.AssertionFailedError partition:75",
   "BondAxisIdentityTest.orGroup": "org.opentest4j.AssertionFailedError partition:75",
+  "BondAxisIdentityTest.repeatedComponentLimit": "org.opentest4j.AssertionFailedError repeatedComponentLimit:130",
   "BondAxisIdentityTest.singleAxis": "org.opentest4j.AssertionFailedError partition:75",
   "BondDirectionGradientTest.cartesianScores": "org.opentest4j.AssertionFailedError cartesianScores:99",
   "BondDirectionGradientTest.remappedCoordinates": "org.opentest4j.AssertionFailedError remappedCoordinates:127",
