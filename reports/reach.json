@@ -104,9 +104,9 @@
       "public": 19
     },
     "com.actelion.research.calc.regression.svm": {
-      "both": 41,
-      "entered": 47,
-      "explicit": 41,
+      "both": 46,
+      "entered": 52,
+      "explicit": 46,
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8107,
-    "entered": 8585,
-    "explicit": 8442,
+    "both": 8112,
+    "entered": 8590,
+    "explicit": 8447,
     "public": 10268
   }
 }

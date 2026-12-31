@@ -3202,11 +3202,11 @@
     },
     "com.actelion.research.chem.io.pdb.parser.StructureAssembler": {
       "BRANCH": [
-        231,
+        232,
         266
       ],
       "LINE": [
-        307,
+        308,
         318
       ],
       "METHOD": [

@@ -754,6 +754,7 @@
   "PdbEntryTest.ownedStreams": "org.opentest4j.AssertionFailedError ownedStreams:270",
   "PdbResidueLocaleTest.fixedCodes": "org.opentest4j.AssertionFailedError verify:85",
   "PdbResidueStereoTest.copiedGroup": "org.opentest4j.AssertionFailedError check:44",
+  "PdbSequenceTest.insertedFirst": "org.opentest4j.AssertionFailedError insertedFirst:103",
   "PharmGraphEncodingTest.connectorsAndClosures": "org.opentest4j.MultipleFailuresError connectorsAndClosures:184",
   "PharmacophoreTriangleTest.enumerationLimit": "org.opentest4j.AssertionFailedError enumerationLimit:315",
   "PharmacophoreTriangleTest.noncommutingRotations": "org.opentest4j.AssertionFailedError same:32",

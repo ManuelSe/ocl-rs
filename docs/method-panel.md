@@ -338,3 +338,10 @@ The 3,291-test panel matched 40,452 of 41,393 pairs, including all
 signatures and for 3,280 tests. The 941 missed pairs were unchanged.
 The two unmapped audits counted 1,200 unentered methods, 478 entered
 indirectly and 148 without a counter.
+
+## December 31 peptide sequence and radial regression windows
+
+The 3,295-test panel matched 40,494 of 41,435 pairs. All 42 additions
+matched. The previous 941 misses were unchanged. All 8,112 shared
+signatures and 3,284 tests had a match. The repeated unmapped audits
+counted 1,195 unentered, 478 indirect and 148 without a counter.

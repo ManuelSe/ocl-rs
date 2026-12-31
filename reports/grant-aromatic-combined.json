@@ -1,0 +1,18 @@
+{
+  "audit": "27100cc868cd6f8ca35c5cf95992f814c09d3883d2a24587e49de186da002b13",
+  "build": "combined",
+  "capture": "c951c4752fcd2dc22fa9cd4d231f0490d5c5038bb50affcbe2747c00cd7ef48e",
+  "counts": {
+    "1/0/aromatic": 16808,
+    "1/1/aromatic": 23,
+    "1/2/aromatic": 16519,
+    "2/0/aromatic": 16808,
+    "2/1/aromatic": 23,
+    "2/2/aromatic": 16519
+  },
+  "diff": "0da163590cd74c82250e0434dcf1893a01319e83064dab5295cad7f7b497c87a",
+  "issues": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "manifest": "677b5898a93bfe5c2abeddaffe4e29c2202e12000c37fc956d1eff0a320100af",
+  "rdkit": "2025.09.3",
+  "summary": "e268c994394b8548b0c687aac1c82d72556fed21256c65516ef4d13e07c61915"
+}

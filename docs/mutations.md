@@ -533,3 +533,9 @@ When completing a ring, substitute the position of its closing digit
 for the stored location of the opening digit. RingMethineTest must fail
 at the CIP label in check. The first F–C–O traversal changes from R to
 S. The direct structural checks still succeed.
+
+## Radial kernel width
+
+In SVMRegression.setGamma double the supplied gamma. Require the
+prediction check against exact powers of two in [CubeSvrTest](cube-svr.md)
+to fail. Both fitted and off-grid predictions enter the maximum error.

@@ -2214,3 +2214,29 @@ distance independently. Pool both cache errors. Keep this internal
 helper separate from the public centroid merge proposal because its
 two affected methods have no identified production caller. Include
 the single-edge increase after a whole-point refresh in the regression.
+
+## December 31 · Sequence and structural evidence
+
+Use sequence labels before atom serials to resolve equal chain and
+author numbers. Preserve the order for distinct numbers in this
+proposal. Check chain boundaries and record the overlap with historical
+cysteine failures. The PDB example is a development fixture.
+
+Count the union of the two patent cohorts by source record. Require a
+labelled bijection before attributing any bond shifts to aromaticity.
+Use equal graph sizes even when the secondary matcher runs alone.
+Check explicit hydrogens from bonds and tokens without inferring the
+answer from a Java valence helper. Retain the sparse PubChem interval
+and initialize its empty selection at zero. The held-out partitions
+are still reserved. Check radial regression with dyadic kernel values
+so that the single-precision training cache can store them exactly.
+
+### Verify the observation tools alongside the Java tests (2026-12-31)
+
+Include the dependency-free bridge, ring, tie, pose, child session,
+leaf, method window, receiver and unmapped audit checks in
+`project.py verify`. These 13 scripts exercise 43 unit tests plus the
+exhaustive six-vertex cycle check. The receiver fixture uses the
+already prepared JUnit classpath. Keep the receipt replay after all
+four verification stages in CI, since it requires complete receipts.
+Keep NumPy and Gemmi checks in the documented comparison environments.

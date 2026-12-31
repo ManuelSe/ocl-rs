@@ -990,6 +990,12 @@
       "mutated": "ad6cff4ca12f53959128290c334f8145f494b678de7f1101e136808ead7b2ba2",
       "owner": "SmilesParser",
       "test": "RingMethineTest.openingClosingAndInitialHydrogen"
+    },
+    {
+      "assertion": "assertTrue(worst < TOL,",
+      "mutated": "1f9c04c5e17aec3957296bcce12bb2a00fe1a2e193d44da55e52af07f04d2e00",
+      "owner": "com.actelion.research.calc.regression.svm.SVMRegression",
+      "test": "CubeSvrTest.predictions"
     }
   ]
 }

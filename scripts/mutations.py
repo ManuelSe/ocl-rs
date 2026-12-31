@@ -1431,6 +1431,14 @@ def domain_specs():
             "openingClosingAndInitialHydrogen",
             "assertEquals(expected, m.getAtomCIPParity(ix[0]));",
         ),
+        (
+            "com.actelion.research.calc.regression.svm.SVMRegression",
+            "getParameter().setGamma(gamma);",
+            "getParameter().setGamma(gamma * 2);",
+            "CubeSvrTest",
+            "predictions",
+            "assertTrue(worst < TOL,",
+        ),
     ]
 
 

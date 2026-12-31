@@ -7668,6 +7668,32 @@
     "com.actelion.research.calc.CorrelationCalculator#getValueCount()I",
     "com.actelion.research.util.datamodel.DoubleArray#<init>([D)V"
   ],
+  "CubeSvrTest.controls": [
+    "com.actelion.research.calc.regression.ARegressionMethod#getParameter()Lcom/actelion/research/calc/regression/ParameterRegressionMethod;",
+    "com.actelion.research.calc.regression.svm.ParameterSVM#<init>(Lorg/machinelearning/svm/libsvm/svm_parameter;)V",
+    "com.actelion.research.calc.regression.svm.ParameterSVM#getNu()D",
+    "com.actelion.research.calc.regression.svm.ParameterSVM#toString()Ljava/lang/String;",
+    "com.actelion.research.calc.regression.svm.SVMParameterHelper#standard()Lorg/machinelearning/svm/libsvm/svm_parameter;",
+    "com.actelion.research.calc.regression.svm.SVMRegression#<init>(Lcom/actelion/research/calc/regression/svm/ParameterSVM;)V",
+    "com.actelion.research.calc.regression.svm.SVMRegression#compareTo(Lcom/actelion/research/calc/regression/svm/SVMRegression;)I",
+    "com.actelion.research.calc.regression.svm.SVMRegression#setGamma(D)V",
+    "com.actelion.research.calc.regression.svm.SVMRegression#setNu(D)V"
+  ],
+  "CubeSvrTest.predictions": [
+    "com.actelion.research.calc.Matrix#<init>([[D)V",
+    "com.actelion.research.calc.Matrix#cols()I",
+    "com.actelion.research.calc.Matrix#get(II)D",
+    "com.actelion.research.calc.Matrix#rows()I",
+    "com.actelion.research.calc.regression.svm.ParameterSVM#<init>(Lorg/machinelearning/svm/libsvm/svm_parameter;)V",
+    "com.actelion.research.calc.regression.svm.SVMParameterHelper#standard()Lorg/machinelearning/svm/libsvm/svm_parameter;",
+    "com.actelion.research.calc.regression.svm.SVMRegression#<init>(Lcom/actelion/research/calc/regression/svm/ParameterSVM;)V",
+    "com.actelion.research.calc.regression.svm.SVMRegression#calculateYHat(Lcom/actelion/research/calc/Matrix;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.regression.svm.SVMRegression#calculateYHat([D)D",
+    "com.actelion.research.calc.regression.svm.SVMRegression#createModel(Lcom/actelion/research/util/datamodel/ModelXYIndex;)Lcom/actelion/research/calc/Matrix;",
+    "com.actelion.research.calc.regression.svm.SVMRegression#setGamma(D)V",
+    "com.actelion.research.calc.regression.svm.SVMRegression#setNu(D)V",
+    "com.actelion.research.util.datamodel.ModelXYIndex#<init>()V"
+  ],
   "CustomAtomInputTest.invalidHydrogen": [
     "com.actelion.research.chem.ExtendedMolecule#getOccupiedValence(I)I",
     "com.actelion.research.chem.Molecule#addAtom(I)I",
@@ -31405,6 +31431,30 @@
     "com.actelion.research.chem.io.pdb.mmcif.MMCIFElement#<init>()V",
     "com.actelion.research.chem.io.pdb.mmcif.MMCIFElement#init(Ljava/lang/String;Ljava/io/BufferedReader;)V",
     "com.actelion.research.chem.io.pdb.mmcif.MMCIFElement#isDone()Z"
+  ],
+  "PdbSequenceTest.boundaries": [
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I",
+    "com.actelion.research.chem.Molecule3D#getAtomSequence(I)I",
+    "com.actelion.research.chem.Molecule3D#getBond(II)I",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFParser#parse(Ljava/io/BufferedReader;)Lcom/actelion/research/chem/io/pdb/parser/PDBFileEntry;",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileEntry#extractMols(ZZ)Ljava/util/Map;",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileParser#<init>()V",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileParser#parse(Ljava/io/BufferedReader;)Lcom/actelion/research/chem/io/pdb/parser/PDBFileEntry;"
+  ],
+  "PdbSequenceTest.insertedFirst": [
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#getBondOrder(I)I",
+    "com.actelion.research.chem.Molecule3D#getAtomSequence(I)I",
+    "com.actelion.research.chem.Molecule3D#getBond(II)I",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.io.pdb.mmcif.MMCIFParser#parse(Ljava/io/BufferedReader;)Lcom/actelion/research/chem/io/pdb/parser/PDBFileEntry;",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileEntry#extractMols(ZZ)Ljava/util/Map;",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileParser#<init>()V",
+    "com.actelion.research.chem.io.pdb.parser.PDBFileParser#parse(Ljava/io/BufferedReader;)Lcom/actelion/research/chem/io/pdb/parser/PDBFileEntry;"
   ],
   "PharmGraphEncodingTest.connectorsAndClosures": [
     "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",

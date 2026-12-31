@@ -1429,8 +1429,9 @@ def check_tests(cases):
             "pdb-020",
             "smilemixture-002",
             "smilepair-001",
+            "pdb-021",
         }
-        and len(deviations) == len(gate["unresolved"]) == 867,
+        and len(deviations) == len(gate["unresolved"]) == 868,
         "review discrepancy registry",
     )
     for d in deviations:

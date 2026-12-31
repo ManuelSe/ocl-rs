@@ -1,0 +1,122 @@
+{
+  "builds": {
+    "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "inputs": {
+    "GrantGraphs.java": "b5da327b3ad53892ac1d570cf54d917f9403fe86b4b11590aa2c6d97df82cc68",
+    "ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+    "grant_graphs.py": "55320a616616186a8bd328ff9f43e977276a31eaa752112a284ef174b76850b7",
+    "grant_native.py": "6eebb106c6bae471e2896b37d9c8532b30f4cda5ccc2bee23b7a7bda1c83c780",
+    "grant_stereo.py": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "grant_topology.py": "fd40a00b3c13d34899d860ccb37aa2bc265e08a81b235034875fccf891f6711d",
+    "gson-2.11.0.jar": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+  },
+  "outcomes": {
+    "combined": {
+      "capture": "c951c4752fcd2dc22fa9cd4d231f0490d5c5038bb50affcbe2747c00cd7ef48e",
+      "checker": "fd40a00b3c13d34899d860ccb37aa2bc265e08a81b235034875fccf891f6711d",
+      "counts": {
+        "0/0/exact": 23625,
+        "0/1/exact": 23625,
+        "0/2/exact": 23625,
+        "1/0/cycle": 16808,
+        "1/0/exact": 6817,
+        "1/1/cycle": 23,
+        "1/1/exact": 23602,
+        "1/2/cycle": 16519,
+        "1/2/exact": 7106,
+        "2/0/cycle": 16808,
+        "2/0/exact": 6817,
+        "2/1/cycle": 23,
+        "2/1/exact": 23602,
+        "2/2/cycle": 16519,
+        "2/2/exact": 7106,
+        "3/0/exact": 23625,
+        "3/1/exact": 23625,
+        "3/2/exact": 23625,
+        "unchanged": 23625
+      },
+      "diff": "0da163590cd74c82250e0434dcf1893a01319e83064dab5295cad7f7b497c87a",
+      "manifest": "677b5898a93bfe5c2abeddaffe4e29c2202e12000c37fc956d1eff0a320100af"
+    },
+    "master": {
+      "capture": "90942cc7e545b74c51c5258c0afbbe1e22e1cc5193f7956628e7f497fac900da",
+      "checker": "fd40a00b3c13d34899d860ccb37aa2bc265e08a81b235034875fccf891f6711d",
+      "counts": {
+        "0/0/exact": 23625,
+        "0/1/exact": 23625,
+        "0/2/exact": 23625,
+        "1/0/cycle": 16808,
+        "1/0/exact": 6817,
+        "1/1/cycle": 23,
+        "1/1/exact": 23602,
+        "1/2/cycle": 16519,
+        "1/2/exact": 7106,
+        "2/0/cycle": 16808,
+        "2/0/exact": 6817,
+        "2/1/cycle": 23,
+        "2/1/exact": 23602,
+        "2/2/cycle": 16519,
+        "2/2/exact": 7106,
+        "3/0/exact": 23625,
+        "3/1/exact": 23625,
+        "3/2/exact": 23625,
+        "unchanged": 23625
+      },
+      "diff": "0da163590cd74c82250e0434dcf1893a01319e83064dab5295cad7f7b497c87a",
+      "manifest": "677b5898a93bfe5c2abeddaffe4e29c2202e12000c37fc956d1eff0a320100af"
+    },
+    "pin": {
+      "capture": "90942cc7e545b74c51c5258c0afbbe1e22e1cc5193f7956628e7f497fac900da",
+      "checker": "fd40a00b3c13d34899d860ccb37aa2bc265e08a81b235034875fccf891f6711d",
+      "counts": {
+        "0/0/exact": 23625,
+        "0/1/exact": 23625,
+        "0/2/exact": 23625,
+        "1/0/cycle": 16808,
+        "1/0/exact": 6817,
+        "1/1/cycle": 23,
+        "1/1/exact": 23602,
+        "1/2/cycle": 16519,
+        "1/2/exact": 7106,
+        "2/0/cycle": 16808,
+        "2/0/exact": 6817,
+        "2/1/cycle": 23,
+        "2/1/exact": 23602,
+        "2/2/cycle": 16519,
+        "2/2/exact": 7106,
+        "3/0/exact": 23625,
+        "3/1/exact": 23625,
+        "3/2/exact": 23625,
+        "unchanged": 23625
+      },
+      "diff": "0da163590cd74c82250e0434dcf1893a01319e83064dab5295cad7f7b497c87a",
+      "manifest": "677b5898a93bfe5c2abeddaffe4e29c2202e12000c37fc956d1eff0a320100af"
+    }
+  },
+  "selection": {
+    "counts": {
+      "agents": 18570,
+      "alkenes": 3069,
+      "atoms": 1862071,
+      "bonds": 1932215,
+      "charged": 7316,
+      "left": 61342,
+      "mapped": 1504112,
+      "methines": 20849,
+      "overlap": 293,
+      "records": 23625,
+      "right": 23625
+    },
+    "inputs": "9e844c55af7b256de18cd2afa8c8c6d587954833b80de40d85dc21b2b8ba5557",
+    "prior": "4b12be4a968f384137bd126bab6629e45129cf18a6807dd58e7a80afd62a760a",
+    "scanner": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "selector": "55320a616616186a8bd328ff9f43e977276a31eaa752112a284ef174b76850b7",
+    "sources": {
+      "alkenes": "74af2e7c33c058a00c191eabc57533ef93d3c3e3c29561c59124be843d2cb3b6",
+      "methines": "bb2736ffeadac42049739d51d7b3483cfa17ea636dbc9a4adaf8606dba00785c"
+    }
+  }
+}

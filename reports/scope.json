@@ -297,9 +297,15 @@
         "signatures": 1
       },
       {
+        "component": "com.actelion.research.calc.regression.svm.SVMRegression",
+        "dependencies": 62,
+        "dependenciesMissingOverlap": 47,
+        "signatures": 8
+      },
+      {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 96,
+        "dependenciesMissingOverlap": 95,
         "signatures": 16
       },
       {
@@ -1973,10 +1979,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8103,
+      "both": 8108,
       "callable": 9773,
-      "entered": 8291,
-      "explicit": 8438,
+      "entered": 8296,
+      "explicit": 8443,
       "owners": 977
     },
     "restrictedChain": {
@@ -2023,12 +2029,12 @@
     },
     "formats": {
       "both": 524,
-      "branch": 5387,
+      "branch": 5388,
       "branchTotal": 8525,
       "declarations": 1009,
       "entered": 584,
       "explicit": 532,
-      "line": 8303,
+      "line": 8304,
       "lineTotal": 10688,
       "public": 614
     },
@@ -2066,13 +2072,13 @@
       "public": 1792
     },
     "math": {
-      "both": 1717,
-      "branch": 7659,
+      "both": 1722,
+      "branch": 7721,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1831,
-      "explicit": 1795,
-      "line": 15634,
+      "entered": 1836,
+      "explicit": 1800,
+      "line": 15744,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2089,12 +2095,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6451,
+      "branch": 6452,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13327,
+      "line": 13329,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -2143,10 +2149,10 @@
       "public": 1222
     }
   },
-  "inventory": "1c2bc3414a10c551e0f903b91cb7f7eba2bb796fdc8331798b6f154d387a64cc",
+  "inventory": "5bf8ef79173f826665e68ce9fb6c79cb53453475a91ce3e0fded2482ad5de551",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "5570bd0c5fc56fc48490e9d9bd4982a77686fae8af5308755c7834eb13dc06f5",
+  "records": "0f386ef9da8e1a3fdb42be5942e865ba93e0c2857c6c8bfdd5772be5e620ddaf",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2174,5 +2180,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "d0d0a92adc3170ce5073f6b560b6f2817ada309e6aaeff8ff67a6ba19e9e4f87"
+  "tests": "5046044744dbede5161cd565667e9f8c04f7e4452bd2978aca09d3b65c1f46cd"
 }

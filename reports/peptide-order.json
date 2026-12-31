@@ -1,0 +1,48 @@
+{
+  "checker": "2ec8c6833a11edae42a74aa91fcd073ad91c383475212acd9f035ec711f6a4c3",
+  "distances": [
+    1.2768559041645995,
+    1.3771223620288782
+  ],
+  "outputs": {
+    "current26": {
+      "failed": 72,
+      "missing": 9,
+      "trace": "bcdb7de921129e9b2582464749a2730313dd6ebe825cec4eff48b7320940cb62"
+    },
+    "master": {
+      "failed": 72,
+      "missing": 9,
+      "trace": "bcdb7de921129e9b2582464749a2730313dd6ebe825cec4eff48b7320940cb62"
+    },
+    "pdb-021": {
+      "failed": 0,
+      "missing": 0,
+      "trace": "09ee6e1087ddd569f3ecd7395b4ff47057db4700fa3faeea33ba348e78198007"
+    },
+    "pin": {
+      "failed": 72,
+      "missing": 20,
+      "trace": "ef102949c922a3bc3c494dd450bdcdb4d35ea332f8586f8f3632a714dbd3ba1e"
+    },
+    "pinfix": {
+      "failed": 0,
+      "missing": 12,
+      "trace": "9b3e84830098c2ddcbd86d79c435f5f9b930b8295d9a15ad368c5af5c22d2984"
+    },
+    "union73": {
+      "failed": 72,
+      "missing": 9,
+      "trace": "d977abeaef194627ab0494cca536d64f64e9691bd26ddc98f673a4849780b846"
+    },
+    "union74": {
+      "failed": 0,
+      "missing": 0,
+      "trace": "5841344d13e5a3f1510ee1dc7ea276f5036d697d37eddf4917004379b6b01bec"
+    }
+  },
+  "source": [
+    "288f7954d4d013fa8eab3808e1037e2958e2dcd12c9eca65a3f1014404a9f9a2",
+    "d2744dbacfb97ec9b4ff7f5cf4b204418bccf92e46b63130bfebb3916260232f"
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "binding": {
+    "CcdReader.java": "5e4e1165480cb5fd9eb39e7c47d6075aa95be23344aac2d8bf3384d1d2430b33",
+    "PubchemCentres.java": "dc8b003e306735c1d0a86e9bbb711cc1796610a22007cf690acf61e606ec7c66",
+    "gson-2.11.0.jar": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+    "pubchem_angles.py": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+    "pubchem_capture.py": "2ae71b0ab8f471b16c287ec2e510eb1983666f9e054dce3945d60014a2d20ece",
+    "pubchem_centres.py": "e710bcb95bf4a90a3857aa80789fdac2979c8aa559ae3ece861c480f9614e8c5",
+    "pubchem_graph.py": "bd1ee8124a1179dde043dafd77e42ea5694dfeca26042358508cd6df8214f539",
+    "pubchem_intervals.py": "386fda3c16040d08efdd570c2ac207aff8cb336442ad7f8a7404c72e307b221b",
+    "pubchem_parity.py": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+    "pubchem_radicals.py": "5651d5615664357302de29619911a5212ae9236c33e71ad3fdafcba704357192",
+    "pubchem_split.py": "177fdede6036e0cb1c6a7c3031b807aaf83192d7519d7c44ac3d2af4a4ac2359",
+    "pubchem_stereo.py": "be630e4814e9fd3943b48c07c1386bdca773504accb809257d412416b611e41d",
+    "pubchem_trial.py": "50ab57ca13c27c36424fd5b76b45aa6dccd8de68f1fb70e49e6efd760d0f1b44",
+    "pubchem_wedges.py": "a262e855e7302d0e390e4744c712a86a7fdee65ff377d86841ae86a018d483ab"
+  },
+  "builds": {
+    "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "conflicts": {
+    "25021825": 3,
+    "25041364": 3
+  },
+  "controls": {
+    "combined": "d2b95505dbb8c29085a2bb0013119044773aea996ea2130cdd0c7abf4d72dbaf",
+    "master": "d2b95505dbb8c29085a2bb0013119044773aea996ea2130cdd0c7abf4d72dbaf",
+    "pin": "d2b95505dbb8c29085a2bb0013119044773aea996ea2130cdd0c7abf4d72dbaf"
+  },
+  "groupsIncludingInitial": {
+    "development": 107027,
+    "holdout": 26633
+  },
+  "new": {
+    "angular": {
+      "agree": 902951,
+      "undefined": 33
+    },
+    "graphs": {
+      "agree": 1071594,
+      "order": 2
+    },
+    "parity": {
+      "coincident/radial": 25,
+      "rounding/radial": 719,
+      "same": 902156,
+      "separate/angular": 62,
+      "separate/radial": 22
+    },
+    "radial": {
+      "agree": 901497,
+      "different": 1487
+    },
+    "records": {
+      "atoms": 60005372,
+      "bonds": 62295583,
+      "development": 1071596,
+      "holdout": 265698
+    },
+    "selection": {
+      "coordination_or_wedges": 185,
+      "deeper_tie": 171209,
+      "marked": 1157311,
+      "molecules": 550514,
+      "record_scope": 82933,
+      "shell1": 4109,
+      "shell2": 898875
+    },
+    "states": {
+      "coincident/missing": 33,
+      "rounding/missing": 1081,
+      "separate/agree": 901809,
+      "separate/missing": 61
+    }
+  },
+  "partition": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+  "script": "cb279605861ca543ab68be8dd957366bca54d2442cb561ad52a54ea237aba93e",
+  "shards": {
+    "100": {
+      "centres": {
+        "angular": {
+          "agree": 345066,
+          "undefined": 10
+        },
+        "capture": "fea2d0b5238dee0f41bc9025975fbf5f4b99b8947ba3b56a8971f989eeb803ab",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {
+          "agree": 345031,
+          "different": 45
+        },
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "deeper_tie": 18623,
+            "marked": 376340,
+            "molecules": 272305,
+            "record_scope": 12641,
+            "shell1": 488,
+            "shell2": 344588
+          },
+          "predictions": "5c9a36d40d84a14c87fb6e9c824158d3ced947af7d3ae3a92481c7220a843101",
+          "requests": "46754e6269d1cd8bca18e95efbd224ffecf57405e85880b641812d8f520e6b82",
+          "split": "a9d2bf89752e3ecf0f14fa6080d589b1a1348e1e767cc4704884d726cf6f9a15"
+        },
+        "sites": "724a896710078b8c11f504fb21c119512fc4b9017e32154065a4437b0590420a",
+        "states": {
+          "coincident/missing": 10,
+          "rounding/missing": 40,
+          "separate/agree": 345026
+        }
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 372643
+        },
+        "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "marked": 0
+      },
+      "interval": "a9d2bf89752e3ecf0f14fa6080d589b1a1348e1e767cc4704884d726cf6f9a15",
+      "observations": {
+        "graph": "4da2a356b3b57c6bed054cdab13b0d6b5c58eb92b831fcc7f7d4e46c888a29a2",
+        "stereo": "fea2d0b5238dee0f41bc9025975fbf5f4b99b8947ba3b56a8971f989eeb803ab"
+      },
+      "overlap": {
+        "development": 8982,
+        "holdout": 2187
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {
+          "coincident/radial": 10,
+          "rounding/radial": 34,
+          "same": 345032
+        },
+        "fields": {
+          "1": 167168,
+          "2": 177908,
+          "with_hydrogen": 340280
+        },
+        "mismatches": "17a037123e7e31c145754dc8faf8a18a2366442cc6516bdec956eb1cbc4635fd",
+        "sites": "724a896710078b8c11f504fb21c119512fc4b9017e32154065a4437b0590420a"
+      },
+      "split": {
+        "development": "9c9fb9b10c3e33c4c50830c4371db79769f02a9dbeacf74de9a7d753ae5bb533",
+        "groups": {
+          "development": 11322,
+          "holdout": 2814
+        },
+        "lower": 100000001,
+        "manifest": "c4fd46903d4f5331b7cba1dc7e67f845a810a1c009d8f89226bfeaf26622db22",
+        "records": {
+          "atoms": 22028644,
+          "bonds": 22792067,
+          "development": 372643,
+          "holdout": 91952
+        },
+        "source": "08d24e05031ea1f0f10f97ad90109b52924678b3c33b7825e370a88c1ac004c7",
+        "upper": 100500000
+      }
+    },
+    "125": {
+      "centres": {
+        "angular": {
+          "agree": 257806,
+          "undefined": 9
+        },
+        "capture": "289514ede8fcea7838b93c7416336224b8f427444aad93cfc9fce1639d449ea5",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {
+          "agree": 257576,
+          "different": 239
+        },
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "coordination_or_wedges": 133,
+            "deeper_tie": 82473,
+            "marked": 355150,
+            "molecules": 158487,
+            "record_scope": 14729,
+            "shell1": 924,
+            "shell2": 256891
+          },
+          "predictions": "8b3098a960407465656eaea10b0246a74f6c2e10936fa9f9e63a227f9740d9c8",
+          "requests": "6a44f60002d8275297cf385cd1459c08e430d21d324e59656908fe46ee49488e",
+          "split": "7be5c8b294bd3396f9e6af67e07f87b75231e8f74efe61c254a7db329e59b20c"
+        },
+        "sites": "1e21939903b843fc3bca7b58661e913411140baeb68d7d13396f61429d32d49a",
+        "states": {
+          "coincident/missing": 9,
+          "rounding/missing": 211,
+          "separate/agree": 257564,
+          "separate/missing": 31
+        }
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 206493
+        },
+        "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "marked": 0
+      },
+      "interval": "7be5c8b294bd3396f9e6af67e07f87b75231e8f74efe61c254a7db329e59b20c",
+      "observations": {
+        "graph": "01defdadcb2136b44ce08a6d99d4e10d5b553ea36f417ddb56fe02d4f7bc111a",
+        "stereo": "289514ede8fcea7838b93c7416336224b8f427444aad93cfc9fce1639d449ea5"
+      },
+      "overlap": {
+        "development": 11869,
+        "holdout": 2968
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {
+          "coincident/radial": 9,
+          "rounding/radial": 100,
+          "same": 257696,
+          "separate/angular": 2,
+          "separate/radial": 8
+        },
+        "fields": {
+          "1": 140007,
+          "2": 117808,
+          "with_hydrogen": 238879
+        },
+        "mismatches": "37dccff3dd4e844b9884e8a99038e1c61840bde8185a4ed8b3d6f6c5e9a6c0b8",
+        "sites": "1e21939903b843fc3bca7b58661e913411140baeb68d7d13396f61429d32d49a"
+      },
+      "split": {
+        "development": "12139f97d98050d2b8f5ff135d088aaa95ab6e768a72e150e2a143be325d355b",
+        "groups": {
+          "development": 13950,
+          "holdout": 3502
+        },
+        "lower": 125000001,
+        "manifest": "8430570d1ab398ee3b921a8ccbb87fa09dd3d52311954dbb0959b170400661b9",
+        "records": {
+          "atoms": 10950993,
+          "bonds": 11372036,
+          "development": 206493,
+          "holdout": 52262
+        },
+        "source": "cec418a98820c44bcab2cb629a657c99384de6518bad10629f6fddc0ae149190",
+        "upper": 125500000
+      }
+    },
+    "150": {
+      "centres": {
+        "angular": {
+          "agree": 9383
+        },
+        "capture": "fcc7f117243582ebf60b481dc2737109aebbda51168f4dc740000a2b746cbbc5",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {
+          "agree": 9372,
+          "different": 11
+        },
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "deeper_tie": 2379,
+            "marked": 13755,
+            "molecules": 5756,
+            "record_scope": 1993,
+            "shell1": 348,
+            "shell2": 9035
+          },
+          "predictions": "3d807bd2de4e05fc03ab3ae53f1711c6d28360cd1801f79ac3f869f62f9d91ee",
+          "requests": "4b728a7ebb86c7ff06feb23f6a294d222fca4141925953cbc0ab526d79f2c69c",
+          "split": "38484c457e62a6be164c9c005cdd8efa16d1ce0f2e2e5cc542d9bfc45a81a77e"
+        },
+        "sites": "40289ff34f8c9f8e3a2d8c2a35a7b54800831b5d7c13d6e887c0eb045276eb81",
+        "states": {
+          "rounding/missing": 14,
+          "separate/agree": 9369
+        }
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 54122
+        },
+        "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "marked": 0
+      },
+      "interval": "38484c457e62a6be164c9c005cdd8efa16d1ce0f2e2e5cc542d9bfc45a81a77e",
+      "observations": {
+        "graph": "1da7c2a25dc7949e0a523813f8bf90c150d5188fa7356bfd1541ed3826e228dc",
+        "stereo": "fcc7f117243582ebf60b481dc2737109aebbda51168f4dc740000a2b746cbbc5"
+      },
+      "overlap": {
+        "development": 14052,
+        "holdout": 3477
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {
+          "rounding/radial": 7,
+          "same": 9375,
+          "separate/angular": 1
+        },
+        "fields": {
+          "1": 5231,
+          "2": 4152,
+          "with_hydrogen": 8573
+        },
+        "mismatches": "08678279d2e0389a5de48e8f20984c03ad954541b92ca6e66867fe1cf874ff43",
+        "sites": "40289ff34f8c9f8e3a2d8c2a35a7b54800831b5d7c13d6e887c0eb045276eb81"
+      },
+      "split": {
+        "development": "8e167eb462c622de329720111440d5423f8971a313e1fbde62a8bde85ca25455",
+        "groups": {
+          "development": 20549,
+          "holdout": 5087
+        },
+        "lower": 150000001,
+        "manifest": "ebf1f964dba8e786f3a8b59ac133d3f2e7b6bb78797620d52b7425e65324aa8d",
+        "records": {
+          "atoms": 2529321,
+          "bonds": 2611051,
+          "development": 54122,
+          "holdout": 13297
+        },
+        "source": "e3bcc743cec856fb27b45a2075fded64a43b90326161aa80ba682f8c5c9375dc",
+        "upper": 150500000
+      }
+    },
+    "25": {
+      "centres": {
+        "angular": {
+          "agree": 278196,
+          "undefined": 14
+        },
+        "capture": "72ad110ca04d7d0349e081eb8844f68b10e14bc9b68eddd6a0d330669ed8c305",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {
+          "agree": 277025,
+          "different": 1185
+        },
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "coordination_or_wedges": 51,
+            "deeper_tie": 64575,
+            "marked": 395558,
+            "molecules": 106821,
+            "record_scope": 52722,
+            "shell1": 2322,
+            "shell2": 275888
+          },
+          "predictions": "3c4c206b140378bedc5966a0a85e8645f763b656b279cfc05d66d5d9471e9d09",
+          "requests": "29c40aa9a1bdc670016d91f1c7529371a2a26d86383e2ffec68c2531a98c9269",
+          "split": "12890f4dc701791338ca18f050f11480384da83de5ca6e2864793d16fac69565"
+        },
+        "sites": "69d826304ff8b4e0ec9f50c0401324bd949ecb626706e37828ca680dacbaafb3",
+        "states": {
+          "coincident/missing": 14,
+          "rounding/missing": 807,
+          "separate/agree": 277359,
+          "separate/missing": 30
+        }
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 286737,
+          "order": 2
+        },
+        "differences": "56b35544e51a567a766b45482496e0e0dcf4f716b8a758db1712713d72ea162d",
+        "marked": 6
+      },
+      "interval": "12890f4dc701791338ca18f050f11480384da83de5ca6e2864793d16fac69565",
+      "observations": {
+        "graph": "f20581e39a01fba9b5475a8bcdf1665b97df1df11c77d821d032d8cfc7b43bb1",
+        "stereo": "72ad110ca04d7d0349e081eb8844f68b10e14bc9b68eddd6a0d330669ed8c305"
+      },
+      "overlap": {
+        "development": 17447,
+        "holdout": 4403
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {
+          "coincident/radial": 6,
+          "rounding/radial": 571,
+          "same": 277560,
+          "separate/angular": 59,
+          "separate/radial": 14
+        },
+        "fields": {
+          "1": 150850,
+          "2": 127360,
+          "with_hydrogen": 260310
+        },
+        "mismatches": "6a42e828cfeab43d3acd7331136ce7f2fd9ea3badafdc6fe71d01ab3ac6c1af8",
+        "sites": "69d826304ff8b4e0ec9f50c0401324bd949ecb626706e37828ca680dacbaafb3"
+      },
+      "split": {
+        "development": "e2102c124c6e46c07fb04bdfe362e074ee9babb067bf5d66afacd4a48d6f58a2",
+        "groups": {
+          "development": 51274,
+          "holdout": 12841
+        },
+        "lower": 25000001,
+        "manifest": "8bf66f3b22bb8852f692bf854943a58d036822803800004fabdf40806e5b0584",
+        "records": {
+          "atoms": 17291666,
+          "bonds": 18025308,
+          "development": 286739,
+          "holdout": 71988
+        },
+        "source": "f4d84d8bbdaa8ddfd14ba3ce78b63e6d91ebf01b6db98293579e29be243a8460",
+        "upper": 25500000
+      }
+    },
+    "50": {
+      "centres": {
+        "angular": {},
+        "capture": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {},
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "molecules": 0
+          },
+          "predictions": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "requests": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "split": "41736e1ea30b8abab9624878c7c69bdbc6bfd0a00a47ca6c83790ad6275d5aa5"
+        },
+        "sites": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "states": {}
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 49
+        },
+        "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "marked": 0
+      },
+      "interval": "41736e1ea30b8abab9624878c7c69bdbc6bfd0a00a47ca6c83790ad6275d5aa5",
+      "observations": {
+        "graph": "95e4800b88c78a65fc2d00ec888b6d67a1866b0b5ba20dd1db0be5b768292315",
+        "stereo": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "overlap": {
+        "development": 26,
+        "holdout": 3
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {},
+        "fields": {},
+        "mismatches": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "sites": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "split": {
+        "development": "188a39cd0a9a9fda0dbde887293f925a35a8addfa75b6060e847a86a66cc4513",
+        "groups": {
+          "development": 39,
+          "holdout": 8
+        },
+        "lower": 50000001,
+        "manifest": "89dab9f45692761c636a43caeba895874388011b0d334f3849790f529d6674d0",
+        "records": {
+          "atoms": 4254,
+          "bonds": 4409,
+          "development": 49,
+          "holdout": 8
+        },
+        "source": "b604ce95dfb6e4eadd1222ae63d5c336b94fad03b87c2b45450288ab9affd657",
+        "upper": 50500000
+      }
+    },
+    "75": {
+      "centres": {
+        "angular": {
+          "agree": 12500
+        },
+        "capture": "3e701ed83f4b255dd406f356bc39d1d07885653ffce4d33ba709252e15c9f412",
+        "comparator": "e08be7f275817a84191e745fb8e76819a880cd8e5df112b37a54f64ef57466df",
+        "radial": {
+          "agree": 12493,
+          "different": 7
+        },
+        "rdkit": "2025.09.3",
+        "selection": {
+          "counts": {
+            "coordination_or_wedges": 1,
+            "deeper_tie": 3159,
+            "marked": 16508,
+            "molecules": 7145,
+            "record_scope": 848,
+            "shell1": 27,
+            "shell2": 12473
+          },
+          "predictions": "e34996b83e8ace367b6ff591e8e2b67d0465fd8f1dc87258e189958ad3f43639",
+          "requests": "869265db1d9e520270f519d77b6d4ea1419c467fc807fb86cba98efb50e9150b",
+          "split": "2adb792f64679d3898c4259a091c4af0d18072b3b1cb362878304cca3dc339e4"
+        },
+        "sites": "a7f16e78970fdec9019acfdb925ab8a0edb3ea6996857ecede38920c082d37e6",
+        "states": {
+          "rounding/missing": 9,
+          "separate/agree": 12491
+        }
+      },
+      "graph": {
+        "controls": 11,
+        "counts": {
+          "agree": 151550
+        },
+        "differences": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "marked": 0
+      },
+      "interval": "2adb792f64679d3898c4259a091c4af0d18072b3b1cb362878304cca3dc339e4",
+      "observations": {
+        "graph": "1aeaf69e62aa11c780a4f0a803996884b1fcb7a903a11f31b0517b3b175f07d1",
+        "stereo": "3e701ed83f4b255dd406f356bc39d1d07885653ffce4d33ba709252e15c9f412"
+      },
+      "overlap": {
+        "development": 14869,
+        "holdout": 3779
+      },
+      "parity": {
+        "comparator": "c065afe391c8a3f1eda2832101e92ce4e312d900c274fbbb601a9a22f7e78832",
+        "counts": {
+          "rounding/radial": 7,
+          "same": 12493
+        },
+        "fields": {
+          "1": 7612,
+          "2": 4888,
+          "with_hydrogen": 11937
+        },
+        "mismatches": "018a1f9913d102c8864809f9d8f198b3350a10f828b2c09bb26301d98d694ade",
+        "sites": "a7f16e78970fdec9019acfdb925ab8a0edb3ea6996857ecede38920c082d37e6"
+      },
+      "split": {
+        "development": "79c0413f8be0ae717d2d9b4d5ffa4e4b3aad5d9b3b6d0fd401f12ab643cee924",
+        "groups": {
+          "development": 21251,
+          "holdout": 5305
+        },
+        "lower": 75000001,
+        "manifest": "f80d9951f37ebc4881e32d6493b97570a68dd524eb90197911a363371df02359",
+        "records": {
+          "atoms": 7200494,
+          "bonds": 7490712,
+          "development": 151550,
+          "holdout": 36191
+        },
+        "source": "f9d08f086838af61ab7b3be96d78e88e54a18f7ac7c9855e215864672fcdc8bb",
+        "upper": 75500000
+      }
+    }
+  }
+}

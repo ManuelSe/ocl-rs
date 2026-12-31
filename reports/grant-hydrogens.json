@@ -1,0 +1,82 @@
+{
+  "builds": {
+    "combined": "2f7cc055e89ddc5ac6cbbc90abba13acd500bd0959f4a8d16742111afd0117e8",
+    "master": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+    "pin": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced"
+  },
+  "inputs": {
+    "GrantHydrogens.java": "09751f4ebfbd3868dbb07026fe195a77252a2b9e426f48feb06b5a8f34404ce5",
+    "ccd.py": "3ed8896f7036cdf72017e99d043a6a0978afc9d255a942c41d16d0aff200ee26",
+    "grant_h_capture.py": "a4f4b51869bd32317beca265cd7fa0698056082db009b6f5bb4b6f1956707965",
+    "grant_h_compare.py": "352d4b80d52f7e05aac7f68273a11a1c21819371a607b99865aa3c12b842335f",
+    "grant_hydrogens.py": "6db6868ea3011463ad5ce96daede77c7c761bb63bb05a4601ee3b967da5ba869",
+    "grant_stereo.py": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "gson-2.11.0.jar": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b"
+  },
+  "outcomes": {
+    "combined": {
+      "capture": "cfd6dc252b43560eb7bfaaddd09421c330f96b8d07dc0901e84fdcd15bbee7fd",
+      "checker": "352d4b80d52f7e05aac7f68273a11a1c21819371a607b99865aa3c12b842335f",
+      "counts": {
+        "0/matches": 1504112,
+        "1/matches": 1504112,
+        "2/matches": 1504112,
+        "3/matches": 1504112,
+        "4/matches": 1504112,
+        "5/matches": 1504112,
+        "cases": 66649
+      },
+      "issues": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "master": {
+      "capture": "cfd6dc252b43560eb7bfaaddd09421c330f96b8d07dc0901e84fdcd15bbee7fd",
+      "checker": "352d4b80d52f7e05aac7f68273a11a1c21819371a607b99865aa3c12b842335f",
+      "counts": {
+        "0/matches": 1504112,
+        "1/matches": 1504112,
+        "2/matches": 1504112,
+        "3/matches": 1504112,
+        "4/matches": 1504112,
+        "5/matches": 1504112,
+        "cases": 66649
+      },
+      "issues": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pin": {
+      "capture": "cfd6dc252b43560eb7bfaaddd09421c330f96b8d07dc0901e84fdcd15bbee7fd",
+      "checker": "352d4b80d52f7e05aac7f68273a11a1c21819371a607b99865aa3c12b842335f",
+      "counts": {
+        "0/matches": 1504112,
+        "1/matches": 1504112,
+        "2/matches": 1504112,
+        "3/matches": 1504112,
+        "4/matches": 1504112,
+        "5/matches": 1504112,
+        "cases": 66649
+      },
+      "issues": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "selection": {
+    "cohort": "9e844c55af7b256de18cd2afa8c8c6d587954833b80de40d85dc21b2b8ba5557",
+    "counts": {
+      "H0": 625931,
+      "H1": 527118,
+      "H2": 230036,
+      "H3": 121026,
+      "H4": 1,
+      "L": 43024,
+      "R": 23625,
+      "hydrogens": 1350272,
+      "larger": 66373,
+      "mapped": 1504112,
+      "single": 276,
+      "unmapped": 18318
+    },
+    "expected": "d12a69b5d8bf9ff7d2ddbe6c04243d5b66e578f740801c1a1390053bf69cfc8b",
+    "inputs": "15e786c94a6f1aea7bfe1aee0c9843f8599a088e4707e124e7aa004862578d3a",
+    "rdkit": "2025.09.3",
+    "scanner": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "selector": "6db6868ea3011463ad5ce96daede77c7c761bb63bb05a4601ee3b967da5ba869"
+  }
+}

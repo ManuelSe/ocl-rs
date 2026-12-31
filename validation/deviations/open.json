@@ -8688,5 +8688,15 @@
     "evidence": "docs/fast-pair.md",
     "observed": "After a distance falls to 3, the minimum is 0. Reinsertion into a singleton returns Float.MAX_VALUE. An increase after a point update can leave the wrong pair.",
     "expected": "Each result must name two distinct active points at the minimum distance and return that distance. Tied minimizers are interchangeable."
+  },
+  {
+    "id": "pdb-021",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PdbSequenceTest.insertedFirst",
+    "control": "PdbSequenceTest.boundaries",
+    "evidence": "docs/peptide-order.md",
+    "observed": "Two adjacent glycines with the same author number are disconnected when the inserted residue comes first. The current parent loses nine links in 3PTB.",
+    "expected": "The peptide at 1.33 Å must be connected regardless of whether 7A precedes 7. The deposited chain in 3PTB has 222 adjacent pairs."
   }
 ]

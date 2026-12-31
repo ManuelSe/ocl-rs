@@ -5621,3 +5621,14 @@
 
    private static final class Distances extends SingleLinkage {
      float edge = 8;
+--- a/PdbSequenceTest.java
++++ b/PdbSequenceTest.java
+@@ -8,7 +8,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PdbSequenceTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final String[] NAMES = {" N  ", " CA ", " C  ", " O  "};
+   private static final double[][] XY = {
+     {0, 0}, {1.45, 0}, {2, 1.4}, {1.25, 2.4}, {3.33, 1.4}, {4.1, 2.6}, {5.59, 2.5}, {6.24, 3.5}
