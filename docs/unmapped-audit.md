@@ -203,3 +203,11 @@ path predicates and scoring in BondOrderCalculator$2. Six set or
 wrote CDX atom charge, radical and enhanced stereo group properties.
 Of 1,879 signatures without explicit references, 465 ran indirectly,
 1,266 had no entry and 148 lacked counters.
+
+The two 3,253-test captures of the audit agreed on 1,845 signatures
+without explicit references. There were 462 indirect entries, 1,235
+unentered signatures and 148 without counters. The 34 new explicit
+calls in [Base64TransportTest](mmp-images.md#base64-support-component)
+cover 31 previously unentered signatures and three previously indirect
+ones. The class resolver is still reached indirectly. All 35 public
+Base64 signatures have a measured entry.

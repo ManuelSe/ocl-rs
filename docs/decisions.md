@@ -2049,3 +2049,23 @@ Treat small-ring flags as a separate contract from membership in
 any ring. A correct minimum size of three independently establishes
 membership in a ring of at most seven atoms. Preserve enumeration
 limits and use known minimum sizes in the proposed flag correction.
+
+## 2026-12-31 · Priority changes and transport integrity
+
+Compare mapped local configurations separately from CIP descriptors.
+A remote carbonyl changes priority without requiring a local inversion.
+For a pseudoasymmetric spiro junction compare both orderings of the
+two arms, then break the tie by isotope and remove the label on the
+same molecule. Preserve the sign of the geometry separately from
+the case of a descriptor.
+
+Check binary exports before decoding them into pixels. Use independent
+encoders and verify the final PNG chunk, including its checksum.
+A viewer can accept an incomplete stream. Group mmp-015 with the
+unapproved JSON output corrections. Retain the earlier link and the
+three separately executable examples.
+
+A reflective test call alone did not satisfy the public method map.
+Exercise the public Base64 decoder on aligned data as well. Record
+incidental calls during initialization separately when diagnosing
+method windows.

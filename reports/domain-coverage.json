@@ -254,11 +254,11 @@
     },
     "com.actelion.research.chem.Canonizer": {
       "BRANCH": [
-        1951,
+        1953,
         2220
       ],
       "LINE": [
-        2194,
+        2200,
         2388
       ],
       "METHOD": [
@@ -282,11 +282,11 @@
     },
     "com.actelion.research.chem.CanonizerMesoHelper": {
       "BRANCH": [
-        228,
+        236,
         306
       ],
       "LINE": [
-        274,
+        277,
         338
       ],
       "METHOD": [
@@ -572,7 +572,7 @@
     },
     "com.actelion.research.chem.MolfileCreator": {
       "BRANCH": [
-        185,
+        186,
         291
       ],
       "LINE": [
@@ -3328,7 +3328,7 @@
     },
     "com.actelion.research.chem.mmp.MMPFragmenter": {
       "BRANCH": [
-        102,
+        103,
         134
       ],
       "LINE": [
@@ -3342,11 +3342,11 @@
     },
     "com.actelion.research.chem.mmp.MMPReader": {
       "BRANCH": [
-        369,
+        377,
         522
       ],
       "LINE": [
-        803,
+        811,
         925
       ],
       "METHOD": [

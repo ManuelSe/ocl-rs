@@ -1287,6 +1287,38 @@ def domain_specs():
             "quinonePaths",
             "assertEquals(oxidized ? 2 : 1, m.getBondOrder(bond));",
         ),
+        (
+            "com.actelion.research.util.Base64",
+            "flushBase64();\n\n            // 2. Actually close the stream",
+            "// 2. Actually close the stream",
+            "Base64TransportTest",
+            "partialGroups",
+            "assertEquals(\"Zg==:aZm8=eA==\", bytes.toString(US_ASCII));",
+        ),
+        (
+            "Canonizer",
+            "cipRank[atom] = 2;",
+            "cipRank[atom] = 0;",
+            "SpiroPriorityTest",
+            "spiroClasses",
+            "assertEquals(label, m.getAtomCIPParity(0), s);",
+        ),
+        (
+            "Canonizer",
+            "for (int j=1; j<mMol.getConnBondOrder(currentAtom, i); j++)",
+            "for (int j=2; j<mMol.getConnBondOrder(currentAtom, i); j++)",
+            "ReactionPriorityShiftTest",
+            "tetrahedral",
+            "assertEquals(invert ^ oxidized ? cAtomCIPParitySorP : cAtomCIPParityRorM, m.getAtomCIPParity(ix[0]));",
+        ),
+        (
+            "Canonizer",
+            "return (i1 > i2) ? 1 : -1;",
+            "return (i1 < i2) ? 1 : -1;",
+            "ReactionPriorityShiftTest",
+            "alkene",
+            "assertEquals(invert ^ oxidized ? cBondCIPParityZorM : cBondCIPParityEorP, m.getBondCIPParity(bond));",
+        ),
     ]
 
 

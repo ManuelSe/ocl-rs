@@ -185,7 +185,7 @@ upstream compatibility, every subset or independent scientific review.
 | mcs-group-001 | mcs-001, mcs-002, mcs-003 | Return MCS mappings and scores for the current input and selected bonds |
 | mcs-group-005 | mcs-005, mcs-006, mcs-007 | Preserve eligible branches and query restrictions in MCSFast |
 | mmcif-group-003 | mmcif-003, mmcif-006 | Accept missing optional mmCIF status and atom site fields |
-| mmp-group-008 | mmp-008, mmp-009 | Write valid MMP JSON for quoted names and decimal values |
+| mmp-group-015 | mmp-008, mmp-009, mmp-015 | Preserve names, decimal values and PNG images in MMP JSON |
 | mol2-group-001 | mol2-001, mol2-002 | Preserve coordinate signs and decimal points in MOL2 output |
 | mol2-group-005 | mol2-005, mol2-006 | Handle record ranges and comments during MOL2 import |
 | moldisthist-group-001 | moldisthist-001, moldisthist-002 | Preserve atom and node data when copying MolDistHist |
@@ -1034,3 +1034,12 @@ diffs passed validation, 29 negative controls were rejected and the
 older proposal remains blocked. No approval was issued. See the
 [remaining differences](relative-mirrors.md#eight-leaf-challenge-and-revised-ranking)
 for the isolated and combined results.
+
+### December 31 MMP JSON
+
+The pending mmp-group-008 was expanded as mmp-group-015. The old link
+is retained. All three examples produced their expected changes, and
+the existing name and locale tests passed alongside the image checks.
+All 445 proposals integrated at 46b34fc3 in both orders with and without
+squashing. The 487 overlapping pairs had no conflicts. The resulting
+tree 1e7d10c7 matched the earlier combination plus the image edit.

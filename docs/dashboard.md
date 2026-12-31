@@ -1,9 +1,12 @@
-# Java Reference Validation 1.0 · 2026-12-30
+# Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 859 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 860 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Priority changes in RXN](reaction-priority-shift.md) | 512 reactions, eight checkpoints, 3,072 independent participant labels | Local geometry and descriptor changes can disagree |
+| [Spiro priority](spiro-priority.md) | 896 assignments and 96 identity classes | Restricted to a single pair of stereo ligands |
+| [MMP image transport](mmp-images.md) | 288 synthetic images and seven public exports per build, all 35 public Base64 signatures entered | Incomplete PNG checksum on the pin |
 | [NCI canonical replay](nci-round-trip.md) | 14,997 table permutations and 989 alternating cycles | Development panel only, no stereo claim |
 | [NCI readers](nci-readers.md) | 4,999 records, [84,488 bond orders](nci-edges.md), three toolkits | Eight sanitization differences remain open |
 | [CDX stereo](cdx-enhanced-stereo.md) | 250 molecules and 250 reactions on each build, 130 OR molecules recovered | Binary properties only for reactions, no proprietary reader |
@@ -17,7 +20,7 @@
 | [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
 | [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
-| [Individual test windows](method-panel.md) | 8,052 of 8,052 signatures have a match in both orders | 922 of 40,714 pairs on 3,235 tests lack a stable match |
+| [Individual test windows](method-panel.md) | 8,052 of 8,052 signatures have a match in both orders | 922 of 40,733 pairs on 3,237 tests lack a stable match |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
 | [Matched calls](method-windows.md) | 489 signatures with a paired test across 48 components | 26 of 1,922 pairs need separate interpretation |
@@ -488,11 +491,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1126 differences across
-859 focused regressions and 267 related methods. All 798 distinct paired
+time with proposed expectations. The pin produced 1127 differences across
+860 focused regressions and 267 related methods. All 799 distinct paired
 controls passed.
 
-The 3237 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3253 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -539,16 +542,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8389 of 13,582 public
-declarations, leaving 5,193 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8423 of 13,582 public
+declarations, leaving 5,159 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 596
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 597
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,517 were entered](../reports/reach.json)
-(82.9%), 8389 were explicitly called (81.7%) and 8052 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,548 were entered](../reports/reach.json)
+(83.2%), 8423 were explicitly called (82.0%) and 8086 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -572,9 +575,9 @@ is made from internal execution.
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
 | AtomTypeList | 106 / 113 | 51 / 56 |
-| Canonizer | 2194 / 2388 | 1951 / 2220 |
+| Canonizer | 2200 / 2388 | 1953 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 274 / 338 | 228 / 306 |
+| CanonizerMesoHelper | 277 / 338 | 236 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor | 39 / 55 | 12 / 16 |
@@ -595,7 +598,7 @@ is made from internal execution.
 | Molecule3D | 240 / 254 | 119 / 136 |
 | MoleculeNeutralizer | 134 / 208 | 116 / 196 |
 | MoleculeStandardizer | 127 / 138 | 127 / 142 |
-| MolfileCreator | 248 / 360 | 185 / 291 |
+| MolfileCreator | 248 / 360 | 186 / 291 |
 | MolfileParser | 571 / 793 | 334 / 586 |
 | MolfileV3Creator | 232 / 315 | 167 / 259 |
 | Mutation | 54 / 54 | 18 / 19 |
@@ -795,8 +798,8 @@ is made from internal execution.
 | MCS | 254 / 269 | 121 / 134 |
 | MCSFast | 195 / 208 | 84 / 100 |
 | SubStructSearchExhaustiveTreeWalker | 220 / 220 | 99 / 102 |
-| MMPFragmenter | 181 / 188 | 102 / 134 |
-| MMPReader | 803 / 925 | 369 / 522 |
+| MMPFragmenter | 181 / 188 | 103 / 134 |
+| MMPReader | 811 / 925 | 377 / 522 |
 | MMPServices | 63 / 64 | 35 / 36 |
 | MMPUniqueFragments | 69 / 71 | 25 / 28 |
 | Lnsrch | 68 / 80 | 43 / 48 |

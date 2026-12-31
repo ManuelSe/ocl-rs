@@ -443,3 +443,18 @@ passes reconstruction and orthogonality checks.
 Prevent every quinone conversion by making the minimum score unreachable.
 The [ring test](quinone-orders.md) must detect the lost carbonyl at the
 terminal bond assertion. It tests both matching and incompatible positions.
+
+## Fragment transport and stereo priorities
+
+The Base64 close witness writes across suspension and resumption.
+Dropping the final flush loses the last group. The [MMP panel](mmp-images.md)
+checks the caller separately.
+
+In [SpiroPriorityTest](spiro-priority.md), placing the R comparison
+rank below S reverses a junction flag. In the [RXN panel](reaction-priority-shift.md),
+omitting duplicate atoms for multiple bonds changes the tetrahedral
+label. Reversing comparison of unequal child counts changes the alkene
+label. Each mutation must fail its designated descriptor assertion.
+The evidence collector requires 151 domain mutations and six graph
+mutations. The first expanded run detected all four new mutations
+and was rejected by the previous 147-domain count.

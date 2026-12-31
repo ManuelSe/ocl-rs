@@ -1,12 +1,20 @@
-# OpenChemLib review queue · 2026-12-30
+# OpenChemLib review queue · 2026-12-31
 
-All [859 characterizations](../validation/deviations/open.json) remain
+All [860 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 MMP image export
+
+The [incomplete PNG](mmp-images.md) is pending as mmp-015 at S1-A in
+mmp-group-015 with the other two JSON changes. The queue holds 87
+merged, 76 open and 369 pending proposals covering 677 pending entries.
+Of 860 registered characterizations, 185 map to submitted work, 674 to
+drafts and one to the existing carbon dioxide PR.
 
 ### December 30 small-ring flags
 

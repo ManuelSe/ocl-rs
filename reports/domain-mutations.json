@@ -882,6 +882,30 @@
       "mutated": "6ee1de565a5fe844fb1484e42d781512841ea1b4e2bda78ca83bcd2f1bf4bc07",
       "owner": "io/pdb/calc/BondOrderCalculator",
       "test": "PdbBondGeometryTest.quinonePaths"
+    },
+    {
+      "assertion": "assertEquals(\"Zg==:aZm8=eA==\", bytes.toString(US_ASCII));",
+      "mutated": "a9061b26d83c72bd2dc93cd0750d0dd6eb0446fe2b9b464a3e3e8c8abcdd458c",
+      "owner": "com.actelion.research.util.Base64",
+      "test": "Base64TransportTest.partialGroups"
+    },
+    {
+      "assertion": "assertEquals(label, m.getAtomCIPParity(0), s);",
+      "mutated": "8d7c8e48980b2cc9026584751a2c2bc47428c1b98b11a9f8d068049d275d89ab",
+      "owner": "Canonizer",
+      "test": "SpiroPriorityTest.spiroClasses"
+    },
+    {
+      "assertion": "assertEquals(invert ^ oxidized ? cAtomCIPParitySorP : cAtomCIPParityRorM, m.getAtomCIPParity(ix[0]));",
+      "mutated": "ac2eb9bd51ed335513b1bf29da27b5f22a6b8241781173ac42279bba1b514ff5",
+      "owner": "Canonizer",
+      "test": "ReactionPriorityShiftTest.tetrahedral"
+    },
+    {
+      "assertion": "assertEquals(invert ^ oxidized ? cBondCIPParityZorM : cBondCIPParityEorP, m.getBondCIPParity(bond));",
+      "mutated": "8d5b74c674a98c9be03c3fc8ec9230f16bacdf39f9962a48df69e410701156ea",
+      "owner": "Canonizer",
+      "test": "ReactionPriorityShiftTest.alkene"
     }
   ]
 }

@@ -862,7 +862,8 @@
     "editorstate-002",
     "numerical-001",
     "cdx-016",
-    "ring-006"
+    "ring-006",
+    "mmp-015"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

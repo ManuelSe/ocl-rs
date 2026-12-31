@@ -1421,8 +1421,9 @@ def check_tests(cases):
             "numerical-001",
             "cdx-016",
             "ring-006",
+            "mmp-015",
         }
-        and len(deviations) == len(gate["unresolved"]) == 859,
+        and len(deviations) == len(gate["unresolved"]) == 860,
         "review discrepancy registry",
     )
     for d in deviations:

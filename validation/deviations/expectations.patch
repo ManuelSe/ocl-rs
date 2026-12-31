@@ -5509,3 +5509,14 @@
 +      assertTrue(m.isSmallRingBond(bond));
      }
    }
+--- a/MmpPngTest.java
++++ b/MmpPngTest.java
+@@ -11,7 +11,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class MmpPngTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final byte[] IEND = HexFormat.of().parseHex("0000000049454e44ae426082");
+
+   // Obtain examples of each length without relying on a particular PNG compressor or font.

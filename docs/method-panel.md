@@ -212,3 +212,35 @@ classpath. A positive count now reaches both match-list accesses.
 Exactly the other 22 pairs remained absent in each order. The
 supplement explains these windows without changing the static
 inventory or promoting any test to scientific sign-off.
+
+## December 31 export call sites
+
+Two replays of the previous 3,237-test build agreed. In both orders
+39,811 of 40,733 pairs matched, with at least one stable match for
+8,052 of 8,052 signatures and 3,226 tests. All seven reorderable
+groups changed order. The 922 unmatched pairs included 159 deferred
+from the marker pass. The 33 order differences remained.
+
+A supplementary replay of 54 deferred pairs outside the classifier
+found two hits in forward order on the pin and none in reverse.
+With the proposals at 6118389b and corrected tests, 30 matched in
+both orders. Two calls in CompoundExportTest illustrate why a hit
+alone cannot establish which assertion ran.
+
+Run compactDwar and moleculeDwar in both orders, starting a fresh
+JVM per order. In the temporary entry marker for Coordinates.distance
+and Molecule.getAverageBondLength(), record the class and method of
+the calling frame, two frames above MethodWindows.entered including
+the marker itself at frame zero. The first test in either order
+initializes InventorTemplate. Its normalizeCoordinates calls
+getAverageBondLength, which in turn calls distance.
+
+| Build | Direct calls from dwar in compactDwar | Direct calls from dwar in moleculeDwar |
+| --- | --- | --- |
+| Pin | Neither method in either order | Both in either order |
+| Combined proposals at 1e7d10c7 | Both in either order | Both in either order |
+
+The pinned compact representation joins structure and coordinates
+in one column. The separate coordinate check is conditional on
+separate columns. Keep the two indirect hits outside the count
+of verified direct calls.

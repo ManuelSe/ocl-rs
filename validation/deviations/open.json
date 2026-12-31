@@ -8608,5 +8608,15 @@
     "evidence": "docs/cycle-span.md",
     "observed": "Bond 7–9 has minimum ring size 3 but isSmallRingBond returns false.",
     "expected": "A bond in triangle 7–9–10 must have the small-ring flag."
+  },
+  {
+    "id": "mmp-015",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MmpPngTest.completeImages",
+    "control": "MmpPngTest.alignedImages",
+    "evidence": "docs/mmp-images.md",
+    "observed": "The 68-byte PNG decodes to 66 bytes. One or two checksum bytes are lost for partial groups.",
+    "expected": "The decoded image must match all bytes written by ImageIO, including the final IEND checksum."
   }
 ]

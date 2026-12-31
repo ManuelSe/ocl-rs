@@ -623,6 +623,7 @@
   "MmpLookupTest.newEnvironment": "org.opentest4j.MultipleFailuresError newEnvironment:143",
   "MmpMassPanelTest.isotopeThreshold": "org.opentest4j.AssertionFailedError isotopeThreshold:23",
   "MmpNumericTest.columnBounds": "org.opentest4j.AssertionFailedError columnBounds:103",
+  "MmpPngTest.completeImages": "org.opentest4j.AssertionFailedError checkLengths:34",
   "MmpPropertyStateTest.edited": "java.lang.ArrayIndexOutOfBoundsException lambda$edited$0:41",
   "MmpPropertyStateTest.fresh": "org.opentest4j.AssertionFailedError fresh:57",
   "MmpReaderAuditTest.noProperties": "java.lang.ArrayIndexOutOfBoundsException read:42",
