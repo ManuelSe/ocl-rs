@@ -1,7 +1,7 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [884 pinned findings](upstream-review.md),
+the domain matrix. Review the [886 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
@@ -9,6 +9,20 @@ reference has changed.
 Two attempts at ordinary verification exceeded the 120 second fork
 limit on the carbonyl panel. Both logs were retained locally. The
 repeat uses the same class batches as instrumented verification.
+
+## December 31 hosted replay of 598bf2f
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53043082569)
+passed. All 3,359 tests replayed from the downloaded evidence. Coverage,
+scope and mutation results matched locally, including all 116,738
+line and branch records.
+
+## December 31 hosted replay of 06d317d
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53039867901)
+passed. All 3,355 tests replayed from the downloaded evidence. Coverage,
+scope and mutation results matched locally, including all 116,738
+line and branch records.
 
 ## December 31 hosted replay of 0107844
 
@@ -228,6 +242,31 @@ of the template cores, rescaling, reflection, independence between
 instances and local indexing. All passed with assertions on and off
 against the pin, PR parent and integrated tree. A scale mutation
 targets the coordinate comparison.
+
+## December 31 pending stereo configurations
+
+[The ranking correction](pending-groups.md) and anchor correction
+share one S3-A draft held for PR 357. All 3,136 newly passing wedge
+rows were counted separately from the 2,608 changed IDs. Five reader
+controls passed. The report exits 2 for unresolved comparisons.
+The earlier eight-leaf limitations and 32 two-group splits remain.
+
+## December 31 progress comparison
+
+Compare two [committed snapshots](validation-progress.md) with
+`python3 scripts/validation_progress.py 4b90540`. All 27 consecutive
+deltas through 06d317d summed to the same change as the direct
+comparison. Six reader tests passed. No scientific sign-off or
+acceptance change is inferred.
+
+## December 31 relative groups across components
+
+[Two external groups](outside-groups.md) can receive an ID that
+allows twice the expected configurations. The anchor change alone
+leaves 512 unstable IDs. The verified combination with PR 357
+preserves all 5,632 sets and IDs. The draft is held for that merge.
+The independent reader exits 2 with the pin differences retained.
+All four reader controls passed. Earlier eight-leaf failures remain.
 
 ## December 31 coordinate-based bond orders
 
@@ -1586,9 +1625,9 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,359 passed, zero skipped |
-| Proposed corrections on the pin | 1,154 expected differences across 884 findings, 823 distinct paired controls passed |
-| Combined local proposals | 3,358 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,363 passed, zero skipped |
+| Proposed corrections on the pin | 1,156 expected differences across 886 findings, 825 distinct paired controls passed |
+| Combined local proposals | 3,362 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 184 detected at their required assertions |
 | Public methods and constructors | 8,621 of 10,268 entered, 8,156 both explicitly called and entered |
 | Dependency groups | 582 of 748 entered, 332 with complete callable overlap, zero signed off |
@@ -2312,7 +2351,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3359 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3363 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2331,7 +2370,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 884 discrepancies remain pending disposition on the unchanged pin.
+  All 886 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -2419,7 +2458,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8491 explicit public targets, 8,621 measured method or constructor entries,
   611 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1153 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1166 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

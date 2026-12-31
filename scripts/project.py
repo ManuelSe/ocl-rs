@@ -533,6 +533,7 @@ def main():
 
             review.check()
             run(sys.executable, "scripts/test_status.py")
+            run(sys.executable, "scripts/test_validation_progress.py")
             run(sys.executable, "scripts/test_two_rotors.py")
             run(sys.executable, "scripts/test_handed_conformers.py")
             run(sys.executable, "scripts/test_labelled_trees.py")
@@ -575,6 +576,8 @@ def main():
             run(sys.executable, "scripts/test_halogen_paths.py")
             run(sys.executable, "scripts/test_inverse_paths.py")
             run(sys.executable, "scripts/test_arm_identity.py")
+            run(sys.executable, "scripts/test_outside_groups.py")
+            run(sys.executable, "scripts/test_pending_groups.py")
             run(sys.executable, "scripts/test_fit_panel.py")
             run(sys.executable, "scripts/test_receivers.py")
             run(sys.executable, "scripts/test_call_windows.py")

@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 884 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 886 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -15,6 +15,8 @@
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
+| [Whole-group inversion](pending-groups.md) | 29,728 wedge drawings, 20,736 one-group and 41,168 two-group chains | Remaining ring and two-group cases |
+| [Relative groups across components](outside-groups.md) | 5,632 drawings on eight builds | Lost configurations on all pin cases. Draft depends on PR 357 |
 | [Acyclic bond orders](tree-orders.md) | 28,760 usable presentations and 144 sensitivity frames | Eight residual records, 72 missing presentations |
 | [Metal-bound CO](metal-carbonyl.md) | Explicit H, length boundary and two metal controls | Synthetic defect, incidence unknown |
 | [Bridgehead nitrogen](nitrogen-cages.md) | 624 synthetic graphs and 1,782 CCD nitrogen sites | Heuristic classification and signed volumes for assigned sites |
@@ -560,11 +562,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1153 differences across
-884 focused regressions and 269 related methods. All 823 distinct paired
+time with proposed expectations. The pin produced 1155 differences across
+886 focused regressions and 269 related methods. All 825 distinct paired
 controls passed.
 
-The 3359 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3363 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate

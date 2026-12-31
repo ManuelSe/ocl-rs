@@ -30511,6 +30511,36 @@
     "smile.math.matrix.MatrixMultiplication#abmm(Ljava/lang/Object;)Ljava/lang/Object;",
     "smile.math.matrix.MatrixMultiplication#abtmm(Ljava/lang/Object;)Ljava/lang/Object;"
   ],
+  "OutsideGroupsTest.controls": [
+    "com.actelion.research.chem.Canonizer#getGraphIndexes()[I",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#<init>()V",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.Molecule#getAtomESRGroup(I)I",
+    "com.actelion.research.chem.Molecule#getAtomESRType(I)I",
+    "com.actelion.research.chem.Molecule#getAtomParity(I)I",
+    "com.actelion.research.chem.Molecule#setAtomESR(III)V",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "OutsideGroupsTest.twoOutside": [
+    "com.actelion.research.chem.Canonizer#getGraphIndexes()[I",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#<init>()V",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.Molecule#getAtomESRGroup(I)I",
+    "com.actelion.research.chem.Molecule#getAtomESRType(I)I",
+    "com.actelion.research.chem.Molecule#getAtomParity(I)I",
+    "com.actelion.research.chem.Molecule#setAtomESR(III)V",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
   "OxidationHelperTest.completeRingHelpers": [
     "com.actelion.research.chem.ExtendedMolecule#getOxidationState(I)I",
     "com.actelion.research.chem.Molecule#addAtom(I)I",
@@ -31910,6 +31940,24 @@
     "com.actelion.research.chem.io.pdb.parser.PDBFileEntry#extractMols(ZZ)Ljava/util/Map;",
     "com.actelion.research.chem.io.pdb.parser.PDBFileParser#<init>()V",
     "com.actelion.research.chem.io.pdb.parser.PDBFileParser#parse(Ljava/io/BufferedReader;)Lcom/actelion/research/chem/io/pdb/parser/PDBFileEntry;"
+  ],
+  "PendingGroupTest.controls": [
+    "com.actelion.research.chem.Molecule#setAtomESR(III)V",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "PendingGroupTest.inverted": [
+    "com.actelion.research.chem.IDCodeParser#<init>()V",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.Molecule#setAtomESR(III)V",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.SmilesParser#setRandomSeed(J)V",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
   ],
   "PharmGraphEncodingTest.connectorsAndClosures": [
     "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",

@@ -8858,5 +8858,25 @@
     "evidence": "docs/tree-orders.md",
     "observed": "Order 2 is assigned to C≡C in all 80 presentations of five brominated CCD entries.",
     "expected": "Restore the triple bond required by valence with explicit hydrogens and supported by the coordinates."
+  },
+  {
+    "id": "canonical-012",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "OutsideGroupsTest.twoOutside",
+    "control": "OutsideGroupsTest.controls",
+    "evidence": "docs/outside-groups.md",
+    "observed": "Changing one marker in the second component leaves the IDCode unchanged. Neither decoded set is correct.",
+    "expected": "The two sets are disjoint. Each contains four configurations and needs its own IDCode."
+  },
+  {
+    "id": "canonical-013",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PendingGroupTest.inverted",
+    "control": "PendingGroupTest.controls",
+    "evidence": "docs/pending-groups.md",
+    "observed": "Two IDs are returned for the same pair of configurations. Words 1 and 5 also change on reading them back on the pin.",
+    "expected": "Reversing every marker in the AND or OR group must preserve identity. The four distinct control pairs must remain separate."
   }
 ]

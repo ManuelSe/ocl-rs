@@ -516,3 +516,11 @@ All 54 new pairs match. The panel matches 41,046 of 41,992 pairs.
 Each of the 8,156 signatures has at least one hit. The 946 missing
 pairs and the 1,777 declarations without an explicit map are unchanged.
 The added tests cover different chemical environments on existing calls.
+
+## December 31 · Relative stereo configurations
+
+All 40 added test and method pairs match. The panel now matches
+41,086 of 42,032 pairs, covering all 8,156 signatures in the overlap.
+The 946 missing pairs and 1,777 unmapped declarations remain unchanged.
+The new tests compare labels and configuration sets through existing
+stereo APIs.

@@ -5807,3 +5807,25 @@
 
    static int order(int z, double r, double cc, double angle, int flags, int helper)
        throws Exception {
+--- a/OutsideGroupsTest.java
++++ b/OutsideGroupsTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class OutsideGroupsTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   static final int[] SITE = {1, 3, 5, 7, 11, 13},
+       BITS = {1, 2, 2, 1, 4, 8},
+       GROUP = {0, 1, 1, 0, 1, 0};
+--- a/PendingGroupTest.java
++++ b/PendingGroupTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PendingGroupTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   static StereoMolecule make(int bits, int type, int helpers) {
+     StringBuilder s = new StringBuilder("Cl");

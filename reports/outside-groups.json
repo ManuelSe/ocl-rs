@@ -1,0 +1,122 @@
+{
+  "canonical-012": {
+    "byChain": {
+      "5/10": 128,
+      "7/20": 128,
+      "7/34": 128,
+      "7/54": 128
+    },
+    "classes": 88,
+    "decoded": {
+      "105": 2816,
+      "150": 2816
+    },
+    "ids": 104,
+    "joins": 0,
+    "rows": 5632,
+    "sha256": "8bcf062b65aad0a777376d3809476204b34768992a2761b8a60715c0988ad769",
+    "splits": 16,
+    "unstable": 512,
+    "wrong": 0
+  },
+  "current26": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "255": 5632
+    },
+    "ids": 88,
+    "joins": 88,
+    "rows": 5632,
+    "sha256": "68e64fac58d4d06a4bf0df943bdd7be08a1335658dbd30845bcf4ed7bf34cba6",
+    "splits": 88,
+    "unstable": 0,
+    "wrong": 5632
+  },
+  "master": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "255": 5632
+    },
+    "ids": 88,
+    "joins": 88,
+    "rows": 5632,
+    "sha256": "68e64fac58d4d06a4bf0df943bdd7be08a1335658dbd30845bcf4ed7bf34cba6",
+    "splits": 88,
+    "unstable": 0,
+    "wrong": 5632
+  },
+  "oldgroup": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "255": 5632
+    },
+    "ids": 44,
+    "joins": 44,
+    "rows": 5632,
+    "sha256": "1b49e5dfbe5e97d3f4bedacee5026c062a4995341fe19169a438280d503ded47",
+    "splits": 0,
+    "unstable": 0,
+    "wrong": 5632
+  },
+  "pooled": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "105": 2816,
+      "150": 2816
+    },
+    "ids": 88,
+    "joins": 0,
+    "rows": 5632,
+    "sha256": "cd81e5e396ad101acdebfb2cb6bea52372a0f9132ee239ecb39b0b39ee62184b",
+    "splits": 0,
+    "unstable": 0,
+    "wrong": 0
+  },
+  "source": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "255": 5632
+    },
+    "ids": 88,
+    "joins": 88,
+    "rows": 5632,
+    "sha256": "68e64fac58d4d06a4bf0df943bdd7be08a1335658dbd30845bcf4ed7bf34cba6",
+    "splits": 88,
+    "unstable": 0,
+    "wrong": 5632
+  },
+  "union87": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "255": 5632
+    },
+    "ids": 44,
+    "joins": 44,
+    "rows": 5632,
+    "sha256": "1b49e5dfbe5e97d3f4bedacee5026c062a4995341fe19169a438280d503ded47",
+    "splits": 0,
+    "unstable": 0,
+    "wrong": 5632
+  },
+  "union88": {
+    "byChain": {},
+    "classes": 88,
+    "decoded": {
+      "105": 2816,
+      "150": 2816
+    },
+    "ids": 88,
+    "joins": 0,
+    "rows": 5632,
+    "sha256": "cd81e5e396ad101acdebfb2cb6bea52372a0f9132ee239ecb39b0b39ee62184b",
+    "splits": 0,
+    "unstable": 0,
+    "wrong": 0
+  }
+}

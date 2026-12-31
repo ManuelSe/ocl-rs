@@ -1,0 +1,128 @@
+{
+  "pool-Probe": {
+    "after": "f20843aeca904c1208de5f179b8771eaefb62cbec8ecf861aff6bf1280c14b68",
+    "before": "6b3c1dba0ab405912345d0c611570777386736f7b605fbbdbaa5a0cba5f31ad2",
+    "counts": {
+      "absolute": {
+        "rows": 1232
+      },
+      "group": {
+        "changed": 840,
+        "fixed": 1120,
+        "rows": 1232,
+        "splits-before": 280
+      },
+      "singleton": {
+        "remaining-2": 1120,
+        "rows": 9680,
+        "splits-after": 140,
+        "splits-before": 140
+      },
+      "unknown": {
+        "remaining-12": 16,
+        "remaining-4": 544,
+        "rows": 4840,
+        "splits-after": 140,
+        "splits-before": 140
+      }
+    }
+  },
+  "pool-Ring": {
+    "after": "6d09d145ac9077ed627fcb658cd16c1d1484c96cd230c0046885123c96d02988",
+    "before": "79e89b530f506f84a65bdcd8d9af6772b00cfd08d2db20293b2a8d9fa7350947",
+    "counts": {
+      "absolute": {
+        "rows": 840
+      },
+      "axis": {
+        "joins-after": 28,
+        "joins-before": 28,
+        "remaining-99": 224,
+        "rows": 3204,
+        "splits-after": 274,
+        "splits-before": 274
+      },
+      "group": {
+        "changed": 560,
+        "fixed": 672,
+        "rows": 840,
+        "splits-before": 168
+      },
+      "singleton": {
+        "changed": 816,
+        "fixed": 896,
+        "remaining-2": 224,
+        "remaining-3": 112,
+        "rows": 5240,
+        "splits-after": 56,
+        "splits-before": 168
+      },
+      "unknown": {
+        "changed": 392,
+        "fixed": 448,
+        "remaining-8": 96,
+        "rows": 2620,
+        "splits-after": 28,
+        "splits-before": 140
+      }
+    }
+  },
+  "union89-Probe": {
+    "after": "3ccb9cb74634f14f2f93866d96c9856d5699717705f097603301b57b3fea5124",
+    "before": "623b12f8232966927a2b4ec0a52e3d3524e106b91efd09790d88f738b2d7b704",
+    "counts": {
+      "absolute": {
+        "rows": 1232
+      },
+      "group": {
+        "changed": 840,
+        "fixed": 1120,
+        "rows": 1232,
+        "splits-before": 280
+      },
+      "singleton": {
+        "rows": 9680
+      },
+      "unknown": {
+        "rows": 4840
+      }
+    }
+  },
+  "union89-Ring": {
+    "after": "933937bab9d67ce4182ed8d93f89def092e5889fb4200fde727d2330a2b0ac29",
+    "before": "2ea1cc1a8c1dfaba303ea94c9b6f884a1e287341bf181befed5415d7c04aede1",
+    "counts": {
+      "absolute": {
+        "rows": 840
+      },
+      "axis": {
+        "joins-after": 28,
+        "joins-before": 28,
+        "remaining-99": 224,
+        "rows": 3204,
+        "splits-after": 274,
+        "splits-before": 274
+      },
+      "group": {
+        "changed": 560,
+        "fixed": 672,
+        "rows": 840,
+        "splits-before": 168
+      },
+      "singleton": {
+        "changed": 816,
+        "fixed": 896,
+        "remaining-3": 112,
+        "rows": 5240,
+        "splits-after": 28,
+        "splits-before": 140
+      },
+      "unknown": {
+        "changed": 392,
+        "fixed": 448,
+        "rows": 2620,
+        "splits-before": 112
+      }
+    }
+  }
+}

@@ -1,4 +1,42 @@
-# Java validation progress through the carbonyl panel
+# Java validation progress
+
+## Compare any two compatible checkpoints
+
+Run from the repository root. The second revision defaults to HEAD.
+The command reads committed objects and ignores working tree changes.
+
+```sh
+python3 scripts/validation_progress.py 4b90540
+python3 scripts/validation_progress.py 0107844 06d317d --json
+```
+
+Each domain row gives net changes in signatures reached, signatures
+both explicitly called and reached, covered lines, covered branches
+and mutants caught. The last column is the remaining number of
+signatures without both kinds of coverage at the second revision.
+The six graph mutations are counted with graph. Other mutations are
+classified by the changed class. Execution counts can vary with
+scheduling. The method count is the size of the test map less the
+two standalone drivers. This comparison cannot establish that tests
+passed. Check the corresponding replay in the [handoff](handoff.md).
+
+The two versions must use the same reference jar, upstream revision,
+domain classifier and denominators. The classifier must also match
+the working copy. The command checks inventory and test map digests,
+mutation witnesses, coverage intersections and agreement with public
+reach totals. It reads data without executing code from either commit.
+
+### Why the reach count can stand still
+
+From 4b90540 to 06d317d the number of public signatures reached
+did not change on 18 of the 27 first-parent steps. Those 18 steps
+added 60 mapped JUnit methods and 21 caught mutants. In the final
+step alone the cage tests covered 47 more lines and 84 more branches.
+All 27 steps combined added 118 mapped methods, 31 caught mutants
+and 104 signatures both explicitly called and entered. Component
+sign-off remained at zero.
+
+## Historical comparison through the carbonyl panel
 
 This comparison starts from [4b90540](https://github.com/ManuelSe/ocl-rs/commit/4b90540).
 Both runs use the same reference pin. The counts measure different

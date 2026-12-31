@@ -2496,3 +2496,26 @@ BondOrderCalculator proposals and retain their separate controls.
 Reject the first length fallback because it changed 49 longer-bond
 cases. Restrict the new estimate to terminal halogens adjacent to
 a carbon pair with independent length support for a triple bond.
+
+## December 31 · Distinct anchors and stereo tie dependency
+
+Compare represented sets and class partitions separately. Total ID
+counts can conceal simultaneous joins and splits. Retain the approved
+revision of PR 357. Keep the anchor follow-up out of standalone use
+and require the exact predecessor before approval and submission.
+The complete Java gate remains closed.
+
+## December 31 · Retry only a stalled ranking
+
+Keep the normal ranking path unchanged until it cannot split the
+remaining ranks. An early provisional orientation changes previously
+stable keys. Count key changes separately from comparisons whose
+failure flags were cleared. Require the exact parent and check both
+stages of both stereo stacks before publication.
+
+## December 31 · Measuring changes in validation evidence
+
+Keep [incremental counts](validation-progress.md) separate from
+scientific acceptance. Compare two committed snapshots on compatible
+inputs. Report net changes and current gaps by domain. Do not use an
+average of unrelated coverage percentages as a release estimate.
