@@ -33,6 +33,12 @@
         "signatures": 6
       },
       {
+        "component": "com.actelion.research.calc.DataProcessor",
+        "dependencies": 2,
+        "dependenciesMissingOverlap": 2,
+        "signatures": 9
+      },
+      {
         "component": "com.actelion.research.chem.Coordinates",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -225,6 +231,12 @@
         "signatures": 3
       },
       {
+        "component": "com.actelion.research.calc.regression.median.ParameterMedian",
+        "dependencies": 2,
+        "dependenciesMissingOverlap": 2,
+        "signatures": 4
+      },
+      {
         "component": "smile.data.NumericAttribute",
         "dependencies": 1,
         "dependenciesMissingOverlap": 1,
@@ -305,7 +317,7 @@
       {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 95,
+        "dependenciesMissingOverlap": 94,
         "signatures": 16
       },
       {
@@ -1863,6 +1875,12 @@
         "signatures": 13
       },
       {
+        "component": "com.actelion.research.util.NumericalRecipes",
+        "dependencies": 1,
+        "dependenciesMissingOverlap": 1,
+        "signatures": 5
+      },
+      {
         "component": "com.actelion.research.util.concurrent.AtomicFloat",
         "dependencies": 0,
         "dependenciesMissingOverlap": 0,
@@ -1954,8 +1972,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 599,
-    "withEntries": 575,
+    "withCalls": 600,
+    "withEntries": 576,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -1979,10 +1997,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8108,
+      "both": 8126,
       "callable": 9773,
-      "entered": 8296,
-      "explicit": 8443,
+      "entered": 8310,
+      "explicit": 8461,
       "owners": 977
     },
     "restrictedChain": {
@@ -2072,13 +2090,13 @@
       "public": 1792
     },
     "math": {
-      "both": 1722,
-      "branch": 7721,
+      "both": 1736,
+      "branch": 7726,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1836,
-      "explicit": 1800,
-      "line": 15744,
+      "entered": 1845,
+      "explicit": 1814,
+      "line": 15793,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2138,21 +2156,21 @@
       "public": 425
     },
     "support": {
-      "both": 1011,
-      "branch": 3052,
+      "both": 1015,
+      "branch": 3173,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 1068,
-      "explicit": 1019,
-      "line": 7649,
+      "entered": 1073,
+      "explicit": 1023,
+      "line": 7852,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "5bf8ef79173f826665e68ce9fb6c79cb53453475a91ce3e0fded2482ad5de551",
+  "inventory": "bf729c1cff63945bfd93192f3171a661b1e79fe23b6a3e90b3b3b4e809a92bfe",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "3d23ab9b40a00ac4c0dfd0ef39db8938b327f754c7080a1b02accba4e43fa937",
+  "records": "8c62e0e561aed485d3e751f1b1bfef4e0bce58042bbe9154d5722d7aa9fcff28",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2180,5 +2198,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "2710e9a70ddda00aabea5d34a9c725b869bdbd21a98f4ae8dbc6ef9c67aef1da"
+  "tests": "76cd2dd005f646f2b25ea6e827b9a64f537b67ab64d07b1d6d015dd41b573275"
 }

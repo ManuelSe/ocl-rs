@@ -2,6 +2,7 @@ import com.google.gson.Gson;
 import java.io.ByteArrayInputStream;
 import java.nio.file.*;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.jar.JarFile;
 import org.jacoco.agent.rt.RT;
 import org.jacoco.cli.internal.core.analysis.*;
@@ -14,11 +15,14 @@ import org.junit.platform.launcher.listeners.SummaryGeneratingListener;
 /** Reset JaCoCo between tests, analyze only classes targeted by the current test. */
 public class MethodWindows implements TestExecutionListener {
   // Diagnostic pass only. Instrument temporary copies, leaving the pinned JAR untouched.
-  private static final Set<String> reached = new TreeSet<>();
+  private static final List<String> symbols = new ArrayList<>();
+  private static volatile AtomicIntegerArray reached;
   private static boolean direct;
 
-  public static synchronized void entered(String key) {
-    reached.add(key);
+  public static void entered(int key) {
+    // Several threads may hit the same method. Repeated hits need only a read.
+    var window = reached;
+    if (window != null && window.get(key) == 0) window.set(key, 1);
   }
 
   void prepare(Path output) throws Exception {
@@ -32,9 +36,10 @@ public class MethodWindows implements TestExecutionListener {
           return new org.objectweb.asm.MethodVisitor(org.objectweb.asm.Opcodes.ASM9, original) {
             @Override public void visitCode() {
               super.visitCode();
-              mv.visitLdcInsn(entry.getKey() + "#" + method + desc);
+              mv.visitLdcInsn(symbols.size());
+              symbols.add(entry.getKey() + "#" + method + desc);
               mv.visitMethodInsn(org.objectweb.asm.Opcodes.INVOKESTATIC, "MethodWindows",
-                  "entered", "(Ljava/lang/String;)V", false);
+                  "entered", "(I)V", false);
             }
           };
         }
@@ -80,7 +85,7 @@ public class MethodWindows implements TestExecutionListener {
       error = new IllegalStateException("orphan child coverage before " + name(test));
     active = name(test);
     if (direct) {
-      synchronized (MethodWindows.class) { reached.clear(); }
+      reached = new AtomicIntegerArray(symbols.size());
     } else RT.getAgent().reset();
   }
 
@@ -90,7 +95,12 @@ public class MethodWindows implements TestExecutionListener {
       if (!name(test).equals(active) || hits.containsKey(active))
         throw new IllegalStateException("unexpected window");
       if (direct) {
-        synchronized (MethodWindows.class) { hits.put(active, new TreeSet<>(reached)); }
+        var window = reached;
+        reached = null;
+        var methods = new TreeSet<String>();
+        for (int i = 0; i < window.length(); i++)
+          if (window.get(i) != 0) methods.add(symbols.get(i));
+        hits.put(active, methods);
         active = null;
         return;
       }

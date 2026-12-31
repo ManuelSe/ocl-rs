@@ -2307,3 +2307,18 @@ Use a separate cohort when either end of a mapped comparison needs
 that rule. For the joint reaction study merge only identical source
 rows with equal map and composition metadata and disjoint sites.
 Keep temporary neighbour labels outside the source molecules.
+
+## December 31 · Fitting contracts
+
+Use public calls and inspect private outputs only where the Java
+port stores results without getters. No new getter is required by
+the parity target. For a masked solver check the parameter order
+in the returned covariance separately from the fitted coefficients.
+Keep the internal matrix tests separate from public coverage.
+
+### December 31 · Direct method entry markers
+
+Use per-test atomic flags for the temporary entry probe after
+checking both the targeted and incidental hits against the
+[previous recorder](method-panel.md#checking-the-direct-entry-recorder).
+Keep entry evidence separate from coverage and scientific assertions.

@@ -388,3 +388,45 @@ panel. Of 41,599 pairs, 40,658 matched and the same 941 were
 unmatched. Every one of 8,112 signatures and 3,299 of 3,310 tests had
 a match. Both audits of the remaining signatures counted 1,195
 unentered, 478 entered indirectly and 148 without a counter.
+
+## Checking the direct entry recorder
+
+Each instrumented method has an integer index. Workers set its flag
+in an atomic array shared for the duration of a single test. The
+listener converts those flags back to sorted signatures at the end.
+As before, workers must finish within their test for attribution to
+be reliable. A late worker could otherwise register during a later
+test. Ordinary coverage runs still use JaCoCo.
+
+A comparison on the 3,310-test panel ran the two recorders in
+alternating order across seven groups. All 106 targeted entries
+agreed. The complete sets of 32,234 test and method pairs from
+303 test executions agreed too. In a separate stress test eight
+workers shared one index and wrote disjoint sets of even indices
+in each of 100 windows. All odd indices stayed clear across 16
+million calls. The stress test checks recording with joined threads.
+
+To repeat on a fresh panel with the current suite, use the same
+environment as above. Counts depend on the suite. The comparison
+fails if any incidental entry differs. Inspect the difference before
+drawing conclusions about the recorder, as the tests can take
+different execution paths.
+
+```sh
+work=$(mktemp -d)
+git show afab5c8:validation/differential/MethodWindows.java > "$work/MethodWindows.java"
+python3 scripts/marker_check.py reports/local/method-panel.json "$work/MethodWindows.java" validation/differential/MethodWindows.java "$work/report.json"
+cp="$(cat validation/java/target/cp):$(find .cache -maxdepth 1 -name 'org.jacoco.cli-*-nodeps.jar' -print -quit):$(find .cache -maxdepth 1 -name 'org.jacoco.agent-*-runtime.jar' -print -quit)"
+javac -proc:none -cp "$cp" -d "$work" validation/differential/MethodWindows.java validation/differential/MarkerStress.java
+java -ea -cp "$work:$cp" MarkerStress
+```
+
+## December 31 · Fit weights and covariance
+
+The 3,317 tests contributed 41,638 pairs. Both orders matched
+40,697, covering all 8,130 signatures in the intersection. All
+39 additional pairs matched. The set of 941 misses was unchanged
+after switching the direct recorder. Of 1,803 declarations outside
+the explicit map, 474 were entered, 1,181 were unentered and
+148 had no counter. These are diagnostics. Entry evidence alone
+does not check the weight formulas or the covariance layout.

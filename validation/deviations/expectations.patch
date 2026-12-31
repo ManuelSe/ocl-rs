@@ -5664,3 +5664,25 @@
    private static final String A = "[C@H](F)[C@H](Cl)C";
    private static final String B = "[C@H](F)[C@@H](Cl)C";
    private static final String C = "[C@@H](F)[C@@H](Cl)C";
+--- a/LineWeightsTest.java
++++ b/LineWeightsTest.java
+@@ -5,7 +5,7 @@
+
+ class LineWeightsTest {
+   // numerical-002
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final NumericalRecipes solver = new NumericalRecipes();
+
+   private void fit(double[] sigma, int mode) throws Exception {
+--- a/MaskedCovarianceTest.java
++++ b/MaskedCovarianceTest.java
+@@ -5,7 +5,7 @@
+
+ class MaskedCovarianceTest {
+   // numerical-003
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void fit(int[] mask, double[] a, double c00, double c01, double c11)
+       throws Exception {

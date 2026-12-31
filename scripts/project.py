@@ -575,6 +575,7 @@ def main():
             run(sys.executable, "scripts/test_halogen_paths.py")
             run(sys.executable, "scripts/test_inverse_paths.py")
             run(sys.executable, "scripts/test_arm_identity.py")
+            run(sys.executable, "scripts/test_fit_panel.py")
             run(sys.executable, "scripts/test_receivers.py")
             run(sys.executable, "scripts/test_unmapped_audit.py")
             run(sys.executable, "scripts/test_inventory.py")

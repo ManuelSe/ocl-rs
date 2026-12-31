@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [871 characterizations](../validation/deviations/open.json) remain
+All [873 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -994,6 +994,8 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| numerical-002 | The slope uses standard deviations in the wrong mode. | [Line weights](fitting.md) · S1-A |
+| numerical-003 | With fixed parameters, variance can be assigned to the wrong coefficient. | [Covariance](fitting.md) · S2-A |
 | chirality-007 | Reversing a redundant marker between identical arms changes identity. Reading the IDCode can also change an arm configuration. | [Controls](repeated-arms.md) · local review |
 | torsion-006 | The 0° histogram count of 127 is returned at 355° when the mirror is generated. Reflection must leave zero fixed. | [Controls](torsion-bins.md) · local review |
 | chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · local review |
@@ -1745,3 +1747,10 @@ isolated candidates and a cumulative build. The locale example used
 Turkish JVM settings. The MOL2 example used fresh working directories.
 [Functional groups](extended-group-functions.md) and [distance rules](distance-rules.md)
 record the proposed scientific boundaries.
+
+### December 31 numerical fitting
+
+The unapproved numerical-001 draft was pooled with numerical-002
+and numerical-003 in numerical-group-001. All three edits affect
+NumericalRecipes. The private pivot tests are additional controls.
+The volume of failing fits counts examples of the two causes.

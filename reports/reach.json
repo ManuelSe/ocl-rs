@@ -2,9 +2,9 @@
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "packages": {
     "com.actelion.research.calc": {
-      "both": 454,
-      "entered": 474,
-      "explicit": 456,
+      "both": 461,
+      "entered": 476,
+      "explicit": 463,
       "public": 520
     },
     "com.actelion.research.calc.classification": {
@@ -56,9 +56,9 @@
       "public": 54
     },
     "com.actelion.research.calc.regression.gaussianprocess": {
-      "both": 10,
-      "entered": 12,
-      "explicit": 10,
+      "both": 11,
+      "entered": 13,
+      "explicit": 11,
       "public": 14
     },
     "com.actelion.research.calc.regression.knn": {
@@ -74,9 +74,9 @@
       "public": 60
     },
     "com.actelion.research.calc.regression.linear.pls.boxcox": {
-      "both": 14,
-      "entered": 17,
-      "explicit": 14,
+      "both": 15,
+      "entered": 18,
+      "explicit": 15,
       "public": 18
     },
     "com.actelion.research.calc.regression.linear.simple": {
@@ -86,21 +86,21 @@
       "public": 19
     },
     "com.actelion.research.calc.regression.median": {
-      "both": 6,
-      "entered": 7,
-      "explicit": 6,
+      "both": 7,
+      "entered": 8,
+      "explicit": 7,
       "public": 8
     },
     "com.actelion.research.calc.regression.neuralnetwork": {
-      "both": 11,
-      "entered": 16,
-      "explicit": 11,
+      "both": 12,
+      "entered": 17,
+      "explicit": 12,
       "public": 19
     },
     "com.actelion.research.calc.regression.randomforest": {
-      "both": 16,
-      "entered": 17,
-      "explicit": 16,
+      "both": 17,
+      "entered": 18,
+      "explicit": 17,
       "public": 19
     },
     "com.actelion.research.calc.regression.svm": {
@@ -110,9 +110,9 @@
       "public": 57
     },
     "com.actelion.research.calc.statistics": {
-      "both": 40,
-      "entered": 43,
-      "explicit": 40,
+      "both": 42,
+      "entered": 45,
+      "explicit": 42,
       "public": 46
     },
     "com.actelion.research.calc.statistics.median": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 564,
-      "entered": 602,
-      "explicit": 567,
+      "both": 568,
+      "entered": 607,
+      "explicit": 571,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8112,
-    "entered": 8590,
-    "explicit": 8447,
+    "both": 8130,
+    "entered": 8604,
+    "explicit": 8465,
     "public": 10268
   }
 }

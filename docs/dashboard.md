@@ -1,11 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 871 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 873 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Numerical fitting](fitting.md) | 243 lines, 720 cubic fits, 2,112 pivot checks | Two additional findings in one existing proposal |
 | [Ring-labelled reaction sites](grant-rings.md) | 22,856 sites in 17,333 reactions | 5,640 rows also in the earlier selection |
 | [Native stereo](grant-transit.md) | 49,270 sites per side on 32,542 distinct reactions | Local configuration checks only |
 | [Two ring digits](bridgehead.md) | 96 reactions and 768 participant checks | One asymmetric cage |
@@ -534,11 +535,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1140 differences across
-871 focused regressions and 269 related methods. All 810 distinct paired
+time with proposed expectations. The pin produced 1142 differences across
+873 focused regressions and 269 related methods. All 812 distinct paired
 controls passed.
 
-The 3310 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3317 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -560,7 +561,7 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 575 groups with at least one measured entry. In 325 groups every public
+The [component analysis](scope.md#dependency-group-review) found 576 groups with at least one measured entry. In 328 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 61 groups.
@@ -585,16 +586,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8447 of 13,582 public
-declarations, leaving 5,135 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8465 of 13,582 public
+declarations, leaving 5,117 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 599
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 600
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,590 were entered](../reports/reach.json)
-(83.7%), 8447 were explicitly called (82.3%) and 8112 were both entered and explicitly called. 335 targets without a measured entry
+Of 10,268 public methods and constructors, [8,604 were entered](../reports/reach.json)
+(83.8%), 8465 were explicitly called (82.4%) and 8130 were both entered and explicitly called. 335 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -610,7 +611,7 @@ is made from internal execution.
 | PrecisionAndRecall | 83 / 90 | 16 / 16 |
 | Histogram | 126 / 145 | 46 / 54 |
 | MatrixBasedHistogram | 145 / 147 | 70 / 76 |
-| ModelStatisticsOverview | 6 / 22 | 3 / 6 |
+| ModelStatisticsOverview | 19 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
 | AbstractDepictor | 1117 / 1551 | 721 / 1086 |
