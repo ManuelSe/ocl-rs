@@ -1,0 +1,24 @@
+{
+  "equal": {
+    "after": "8dbbb6a5265b38a19c833f43044709cd772f405ef7085785c8e4a19a6900aa0d",
+    "before": "4a6f7ddc101649a3a977f34582f66d3bf598cc732b6ef9a7b0ce282415419c4e",
+    "classes": 56,
+    "drawings": 1024,
+    "missingCentersBefore": 256,
+    "negativeSplits": 16,
+    "pinClasses": 48,
+    "wrongChiralityBefore": 144
+  },
+  "pairs": {
+    "after": "408c77479b1b9a8754148c2d6ae6ea37efbb40f27265a25ff34f77f21d561923",
+    "before": "408c77479b1b9a8754148c2d6ae6ea37efbb40f27265a25ff34f77f21d561923",
+    "classes": 640,
+    "drawings": 8192,
+    "missingCentersBefore": 0,
+    "negativeSplits": 128,
+    "pinClasses": 640,
+    "wrongChiralityBefore": 0
+  },
+  "rdkit": "2025.09.3",
+  "reader": "21113c1e3f0deec97ed3b255648c459d5b88507dadec8ccde3a91a3f207e6958"
+}

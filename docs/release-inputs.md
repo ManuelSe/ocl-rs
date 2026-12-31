@@ -47,9 +47,9 @@ independent record. Separate controls allow a genuinely changed input
 or count when the independent comparison and a new review agree. An
 old review digest fails against each of the nine revised inputs.
 
-Run `python3 scripts/test_release.py`. The 49 tests include omission,
-null and wrong-container checks at 1,873 positions, including 62 in
-the independent comparison, for 5,619 damaged fixtures. The comparison
+Run `python3 scripts/test_release.py`. The 51 tests include omission,
+null and wrong-container checks at 1,874 positions, including 63 in
+the independent comparison, for 5,622 damaged fixtures. The comparison
 uses synthetic data throughout. Authenticating the external review,
 establishing the completeness of the inventory and retrieving original
 reports remain production requirements. Copying the independent fields
@@ -104,3 +104,28 @@ against the unchanged comparison. Updating the independent record
 and supplying a corresponding new review passes. Reusing the earlier
 review still fails. This tests consistency. Determining that the
 original review covers the entire inventory remains independent work.
+
+## Preserve the original acceptance rules
+
+The evidence provider records `protocol_digest(plan)` before collection.
+Supply that value as `current["protocol"]` separately from the reviewed
+archive. It fingerprints the complete `measurements`, `benchmark` and
+`stochastic` sections, including the seed schedule, units and thresholds.
+A genuine change of plan needs a new record and a new review. Do not
+derive the comparison from the incoming archive. The rehearsal checks
+agreement and cannot establish the recording date or provenance.
+
+In the earlier checker the dummy review could be rebuilt after lowering
+the minimum for lines, branches or mutants, shortening the benchmark
+warmup, increasing the sampling margin or reducing requested power.
+Two other fixtures reproduced changes that rescued failed results
+without changing any observation.
+
+* A warmup of 1,199,999,999 ns missed the original minimum by one
+  nanosecond. Lowering the minimum by that amount gave a pass.
+* The absolute difference of 56 plus the radius of 64 landed exactly
+  on the strict count margin of 120. A margin of 121 gave a pass.
+
+All eight changes are now rejected against the retained protocol.
+The content tests separately simulate agreement on the protocol to
+exercise the statistical and measurement checks directly.

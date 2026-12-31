@@ -1450,8 +1450,10 @@ def check_tests(cases):
             "numerical-003",
             "docking-019",
             "scale-001",
+            "numbercodec-001",
+            "spiro-001",
         }
-        and len(deviations) == len(gate["unresolved"]) == 875,
+        and len(deviations) == len(gate["unresolved"]) == 877,
         "review discrepancy registry",
     )
     for d in deviations:

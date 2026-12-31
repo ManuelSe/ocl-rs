@@ -1,0 +1,12 @@
+{
+  "capture": "ae9a0e34bc65f1f6ab2f9fab47f4306581b687f057a66295b2c5dde6eec7cd55",
+  "checker": "d0f0e9f9c7df4e9a7545391e929bd47680cc874a8b88efcc0e77b918913fcbb7",
+  "rdkit": "2025.09.3",
+  "slots": {
+    "-": 491520,
+    "A": 294912,
+    "B": 196608,
+    "C": 98304,
+    "D": 98304
+  }
+}

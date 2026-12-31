@@ -8768,5 +8768,25 @@
     "evidence": "docs/scale-offset.md",
     "observed": "Shifting an eight-unit interval by two units drops two labels. On a positive scale the counter can wrap and exhaust the heap.",
     "expected": "All eight ticks stay on the translated scale and the loop terminates."
+  },
+  {
+    "id": "numbercodec-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "NumberEncodingTest.endpoints",
+    "control": "NumberEncodingTest.ordinary",
+    "evidence": "docs/number-encoding.md",
+    "observed": "A difference of one near a trillion disappears at 13 bits. At 64 bits, one is decoded as about half. A valid integer pair throws.",
+    "expected": "Distinct endpoints are retained within the precision of the grid. Integers are recovered exactly."
+  },
+  {
+    "id": "spiro-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "SpiroPairTest.equivalentRings",
+    "control": "SpiroPairTest.controls",
+    "evidence": "docs/spiro-pairs.md",
+    "observed": "With opposite hands on each ring, reversing the junction leaves the IDCode unchanged. An RR ring paired with SS can be called a known enantiomer.",
+    "expected": "The junction distinguishes the two enantiomers. The RR/SS arrangement is meso."
   }
 ]

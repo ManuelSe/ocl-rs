@@ -1,0 +1,318 @@
+{
+  "changes": {
+    "planeChanges": 2142,
+    "planeRecords": 464,
+    "torsionChanges": 7084,
+    "torsionRecords": 464
+  },
+  "checker": "8e6adf81ac82cb0ad342026ec754ab6dc54da16d5eb3074a7f5f862496759687",
+  "complete": 1797,
+  "java": {
+    "master": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultHeavy": 3594,
+        "defaultHeavyOutside": 3560,
+        "defaultScale": 3594,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localHeavy": 3594,
+        "localHeavyOutside": 3560,
+        "localScale": 3594,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          2.1657413027783215e-14,
+          "ARF",
+          9,
+          -2.9784846371179645,
+          -2.978484637117759
+        ],
+        "defaultHeavy": [
+          4.681172368487873,
+          "ULI",
+          1,
+          -64.96738092126022,
+          1.774095410934697
+        ],
+        "defaultScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          2.8177240386575504e-14,
+          "ARF",
+          9,
+          -1.5053160127439906,
+          -1.505316012743785
+        ],
+        "localHeavy": [
+          5.117225932099513,
+          "ULI",
+          1,
+          -63.752464438279546,
+          2.9890118939154267
+        ],
+        "localScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {
+        "defaultHeavy": 1780,
+        "localHeavy": 1780
+      }
+    },
+    "pin": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultGradientOutside": 14896,
+        "defaultHeavy": 3594,
+        "defaultHeavyOutside": 3560,
+        "defaultScale": 3594,
+        "defaultScaleOutside": 26,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localGradientOutside": 14134,
+        "localHeavy": 3594,
+        "localHeavyOutside": 3560,
+        "localScale": 3594,
+        "localScaleOutside": 14,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          0.8597960367924556,
+          "L2P",
+          373,
+          -19.14512095104696,
+          -191.4512095104697
+        ],
+        "defaultHeavy": [
+          4.681172368487873,
+          "ULI",
+          1,
+          -64.96738092126022,
+          1.774095410934697
+        ],
+        "defaultScale": [
+          0.09,
+          "148",
+          2,
+          0.1,
+          0.010000000000000002
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          0.8599246801690353,
+          "L2P",
+          373,
+          -19.145277152032914,
+          -191.4527715203293
+        ],
+        "localHeavy": [
+          5.117225932099513,
+          "ULI",
+          1,
+          -63.752464438279546,
+          2.9890118939154267
+        ],
+        "localScale": [
+          0.09,
+          "148",
+          2,
+          0.1,
+          0.010000000000000002
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {
+        "defaultGradient": 389,
+        "defaultHeavy": 1780,
+        "defaultScale": 13,
+        "localGradient": 384,
+        "localHeavy": 1780,
+        "localScale": 7
+      }
+    },
+    "union": {
+      "checks": {
+        "defaultGradient": 351054,
+        "defaultHeavy": 3594,
+        "defaultScale": 3594,
+        "defaultTotal": 3594,
+        "localGradient": 351054,
+        "localHeavy": 3594,
+        "localScale": 3594,
+        "localTotal": 3594
+      },
+      "maxima": {
+        "defaultGradient": [
+          2.1657413027783215e-14,
+          "ARF",
+          9,
+          -2.9784846371179645,
+          -2.978484637117759
+        ],
+        "defaultHeavy": [
+          2.4714887081368183e-15,
+          "TCV",
+          1,
+          7.542216494260602,
+          7.542216494260633
+        ],
+        "defaultScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "defaultTotal": [
+          1.946039499343099e-15,
+          "TCV",
+          0,
+          6.349538969461739,
+          6.349538969461772
+        ],
+        "localGradient": [
+          2.8177240386575504e-14,
+          "ARF",
+          9,
+          -1.5053160127439906,
+          -1.505316012743785
+        ],
+        "localHeavy": [
+          3.623643464765431e-15,
+          "3KP",
+          1,
+          7.274899649085112,
+          7.274899649085153
+        ],
+        "localScale": [
+          0.0,
+          "000",
+          2,
+          0.1,
+          0.1
+        ],
+        "localTotal": [
+          3.2319639034840076e-15,
+          "3KP",
+          0,
+          9.618829261654,
+          9.618829261654051
+        ]
+      },
+      "outside": {}
+    }
+  },
+  "observations": {
+    "master": "3dc731cdabebd5633b994f7b044d70ed5a6a271ef171832b984915a2d3364b38",
+    "pin": "bd64a017c5fc83b627a04dceee09f33cc1c72b41dde5f1963c04587513ad628b",
+    "union": "6eec48dbce8ba2b47f115b08b7f294b46a64406a89a3258cedb83e5dd55973eb"
+  },
+  "ordinaryControl": {
+    "checks": {
+      "gradient": 45936,
+      "gradientOutside": 19349,
+      "heavy": 464,
+      "heavyOutside": 346,
+      "total": 464,
+      "totalOutside": 462
+    },
+    "maxima": {
+      "gradient": [
+        0.06655264574174954,
+        "CIB",
+        119,
+        -0.9568876804793766,
+        -0.3799570889571001
+      ],
+      "heavy": [
+        0.03236440663322876,
+        "TAY",
+        1,
+        9.954450968213765,
+        10.398471800064016
+      ],
+      "total": [
+        0.014954475526806687,
+        "DMF",
+        0,
+        -12.075052469442648,
+        -12.862834428769844
+      ]
+    },
+    "outside": {
+      "gradient": 459,
+      "heavy": 346,
+      "total": 462
+    }
+  },
+  "rdkit": {
+    "checks": {
+      "gradient": 175527,
+      "gradientOutside": 20,
+      "total": 1797
+    },
+    "maxima": {
+      "gradient": [
+        1.0340486751166692e-09,
+        "D22",
+        62,
+        -4.878004724998207,
+        -4.878004736085711
+      ],
+      "total": [
+        2.5350622676089518e-15,
+        "O8N",
+        0,
+        -1.0244289187016449,
+        -1.0244289187019293
+      ]
+    },
+    "outside": {
+      "gradient": 1
+    }
+  },
+  "reference": "e1c2affbdff317c20ee888c44b967434bb1855ebcb527604349df9eac67886b2",
+  "scaleHistogram": {
+    "0.010000000000000002": 20,
+    "0.1": 3574
+  },
+  "shared": "22ceb6a55e0af307f7b0a6a09d57c870a68c385e4242e9780e37504c3951340e"
+}

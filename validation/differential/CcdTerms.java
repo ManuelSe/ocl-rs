@@ -124,7 +124,7 @@ public class CcdTerms {
       case "vdw" -> vdw(out, tables, m, source, idx, xyz == null ? null : pos);
       case "pair" -> pair(out, tables, m, source, idx, xyz == null ? null : pos);
       case "angle" -> angle(out, tables, m, source, idx, xyz == null ? null : pos);
-      case "field" -> field(out, mol, idx, xyz == null ? null : pos);
+      case "field", "field-s" -> field(out, mol, idx, xyz == null ? null : pos, fieldTable(mode));
       case "relax", "trace" -> relax(mode.equals("trace"), out, mol, idx, xyz == null ? null : pos);
       case "quartet" -> quartet(out, tables, m, source, idx, xyz == null ? null : pos);
       default -> throw new IllegalArgumentException(mode);
@@ -257,7 +257,12 @@ public class CcdTerms {
     evaluate(out, pos, idx, planes);
   }
 
-  static void field(DataOutputStream out, StereoMolecule mol, int[] idx, double[] pos)
+  static String fieldTable(String mode) {
+    return mode.equals("field-s") ? ForceFieldMMFF94.MMFF94S : ForceFieldMMFF94.MMFF94;
+  }
+
+  static void field(
+      DataOutputStream out, StereoMolecule mol, int[] idx, double[] pos, String variant)
       throws IOException {
     out.writeBoolean(pos != null);
     if (pos == null) return;
@@ -266,7 +271,7 @@ public class CcdTerms {
           local
               ? new ForceFieldMMFF94(
                   mol,
-                  ForceFieldMMFF94.MMFF94,
+                  variant,
                   Map.of(
                       "nonbonded cutoff",
                       4.0,
@@ -274,7 +279,7 @@ public class CcdTerms {
                       "distance",
                       "dielectric constant",
                       2.0))
-              : new ForceFieldMMFF94(mol, ForceFieldMMFF94.MMFF94);
+              : new ForceFieldMMFF94(mol, variant);
       double[] state = new double[pos.length], g = state.clone();
       ff.getState(state);
       if (ff.size() != idx.length || !Arrays.equals(state, pos))
@@ -316,9 +321,11 @@ public class CcdTerms {
   }
 
   public static void main(String[] args) throws Exception {
-    var table = Tables.newMMFF94(ForceFieldMMFF94.MMFF94);
-    if (args[2].equals("field") || args[2].equals("relax") || args[2].equals("trace"))
-      ForceFieldMMFF94.loadTable(ForceFieldMMFF94.MMFF94, table);
+    var table = Tables.newMMFF94(fieldTable(args[2]));
+    if (args[2].equals("field-s")
+        || args[2].equals("field")
+        || args[2].equals("relax")
+        || args[2].equals("trace")) ForceFieldMMFF94.loadTable(fieldTable(args[2]), table);
     try (var in = new BufferedReader(new FileReader(args[0]));
         var out = new DataOutputStream(new BufferedOutputStream(new FileOutputStream(args[1])))) {
       for (String line; (line = in.readLine()) != null; ) {

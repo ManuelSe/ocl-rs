@@ -1,0 +1,48 @@
+{
+  "captures": {
+    "combined": "6b2898e5ea7b92f7c46a8021598e720abb69681c411cf9537a85779407ad551b",
+    "decoded-combined": "2ef11537e79cedcce970979ccccf32865e6e5dd3ad9a1bde5ef826d788305c74",
+    "decoded-fixed": "2ef11537e79cedcce970979ccccf32865e6e5dd3ad9a1bde5ef826d788305c74",
+    "decoded-source": "37fd53d4fc8fa2c7f9208796d3c70b706beebeeb34229828a5d0e8c045ccf460",
+    "fixed": "6b2898e5ea7b92f7c46a8021598e720abb69681c411cf9537a85779407ad551b",
+    "source": "e74a5fcdc5ce38fc44daca91546865f4da82f615b83eceab4aa59d21382ed7b8"
+  },
+  "checker": "f47e2093880a4ea65dcb3595a0b00c198817de24d2db74835f01964734735483",
+  "counts": {
+    "decoded-fixed/V2000/match": 9216,
+    "decoded-fixed/V3000/match": 9216,
+    "decoded-source/V2000/match": 8960,
+    "decoded-source/V2000/unspecified": 256,
+    "decoded-source/V3000/match": 8960,
+    "decoded-source/V3000/unspecified": 256,
+    "fixed/V2000/match": 9216,
+    "fixed/V3000/match": 9216,
+    "source/V2000/match": 9216,
+    "source/V3000/match": 9216
+  },
+  "generator": "21113c1e3f0deec97ed3b255648c459d5b88507dadec8ccde3a91a3f207e6958",
+  "probe": "eab4b9fad265eb21666f9371317fb56f9ce531f8fd2f083cb25cfd14e5471f5f",
+  "rdkit": "2025.09.3",
+  "warnings": {
+    "decoded-fixed/V2000/Ambiguous stereo: center(s)": 1120,
+    "decoded-fixed/V2000/Not chiral": 128,
+    "decoded-fixed/V2000/none": 7968,
+    "decoded-fixed/V3000/V3000 enhanced stereo read/stored but ignored": 8096,
+    "decoded-fixed/V3000/V3000 enhanced stereo read/stored but ignored; Ambiguous stereo: center(s)": 1120,
+    "decoded-source/V2000/Ambiguous stereo: center(s)": 1120,
+    "decoded-source/V2000/Not chiral": 384,
+    "decoded-source/V2000/none": 7712,
+    "decoded-source/V3000/V3000 enhanced stereo read/stored but ignored": 8096,
+    "decoded-source/V3000/V3000 enhanced stereo read/stored but ignored; Ambiguous stereo: center(s)": 1120,
+    "fixed/V2000/Ambiguous stereo: center(s)": 1120,
+    "fixed/V2000/Not chiral": 128,
+    "fixed/V2000/none": 7968,
+    "fixed/V3000/V3000 enhanced stereo read/stored but ignored": 8096,
+    "fixed/V3000/V3000 enhanced stereo read/stored but ignored; Ambiguous stereo: center(s)": 1120,
+    "source/V2000/Ambiguous stereo: center(s)": 1120,
+    "source/V2000/Not chiral": 128,
+    "source/V2000/none": 7968,
+    "source/V3000/V3000 enhanced stereo read/stored but ignored": 8096,
+    "source/V3000/V3000 enhanced stereo read/stored but ignored; Ambiguous stereo: center(s)": 1120
+  }
+}

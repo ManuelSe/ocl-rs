@@ -477,3 +477,13 @@ missing pairs and 1,800 unmapped declarations are unchanged.
 The replay and release checks change no Java test. The new panel
 still matches 40,773 of 41,715 pairs and all 8,133 signatures. The
 942 missing pairs and 1,800 unmapped declarations remain unchanged.
+
+## December 31 · Packed endpoints and spiro junctions
+
+The panel matches 40,799 of 41,743 pairs. Every one of the 8,141
+signatures has a hit. The two additional misses among 944 are
+EncoderIntegerNumbers.encode and decode in the endpoint test.
+On the pin the constructor throws inside encode before a return
+probe, and decode is only used on the corrected path. Both methods
+are observed on ordinary inputs. There are 1,792 declarations
+without an explicit mapping.

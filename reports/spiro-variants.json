@@ -1,0 +1,22 @@
+{
+  "base": "21113c1e3f0deec97ed3b255648c459d5b88507dadec8ccde3a91a3f207e6958",
+  "captures": {
+    "combined": "908796d9b5cf3e833af7ddf6560a363b074a636f18e3c91248a70880a999c14a",
+    "fixed": "908796d9b5cf3e833af7ddf6560a363b074a636f18e3c91248a70880a999c14a",
+    "source": "d0cf1c3c1450c2debf1eff3531e489b79d61fbd065e0d66cd64a2b9a68ffc2cd"
+  },
+  "classes": {
+    "change": 816,
+    "pin": 768,
+    "standard": 816
+  },
+  "counts": {
+    "changedCodes": 1536,
+    "controls": 6144,
+    "equivalent": 6144,
+    "wrongChiralityBefore": 832
+  },
+  "probe": "d246152468cada6605dffb6b410b4e4a3e30c997e8a043f7b97b09e3522b5249",
+  "rdkit": "2025.09.3",
+  "reader": "323c398db464012a5d68c0a84482d9e080f75d5b68c48877d08841b4d4006781"
+}

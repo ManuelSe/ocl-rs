@@ -182,11 +182,11 @@ A second pass on the synthetic fixture traverses the scope, run,
 packet, review and [current comparison](release-inputs.md) objects
 plus each report's evidence. Rebuild all
 binding digests after each change. Skip four regenerated fields that
-would simply be overwritten. Of 1,873 individual positions, 1,224 are in
-report payloads, 587 in the surrounding objects and 62 in the
+would simply be overwritten. Of 1,874 individual positions, 1,224 are in
+report payloads, 587 in the surrounding objects and 63 in the
 independent comparison.
 
-All 5,619 omissions, null substitutions and incorrect containers were
+All 5,622 omissions, null substitutions and incorrect containers were
 rejected. The earlier check accepted three omissions. Removing either
 test from a two-test mutant kill preserved the kill count. Removing
 the sole recorded call from T.control preserved its role as a negative

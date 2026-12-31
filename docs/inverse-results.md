@@ -1,30 +1,63 @@
-# Diagnostic removal of the explicit inverse torsion record
+# Naturally one-sided torsion lookups
 
-The [original mirror comparison](handed-results.md) failed 18 of 48
-checks. All 48 passed under the [diagnostic intervention](inverse-design.md).
-The largest absolute frequency difference was 0.0091553 at slot two
-for forms 0 and 2 in state P. The signed interval was approximately
-[−0.056470, 0.038160], inside the original ±0.10 margin. The minimum
-orientation measure was 0.732627. All 49,152 frames using the forward
-key agreed byte for byte with the unmodified study.
+The [predeclared development study](inverse-protocol.md) used three
+molecules whose signed torsion keys have only one orientation in the
+pinned table. Two traversals of each hand were compared under pure
+and adaptive sampling. Each seed contributes one path of up to four
+returns. Exhaustion is retained in all subsequent slots.
 
-Both repetitions produced 98,304 frames with SHA-256
-`e92e622ce1282f447172ed8fbd0df244bfabea9afbe9ff4f9fe23da7c2b3f81a`.
-The capture checks the original receipts and builds a temporary set of
-resource files. The pin and original data stay unchanged. After the
-original study run the following commands from the project root.
+## Results
+
+All 15,480 simultaneous comparisons met the prespecified 0.10 margin.
+The largest absolute gap was 118 of 12,288 paired seeds (0.009603).
+It occurred in slot two of the reversed S/O mirrors for peak C in
+pure sampling. The gap plus the simultaneous radius of 0.049321
+was below 0.058924. The joint power bound at zero difference was
+0.995659 under the independent seed assumption.
+
+| Terminals | Strategy | Returned frames | Distinct paths across presentations | Largest absolute count gap |
+| --- | --- | ---: | ---: | ---: |
+| O/F | Pure | 49,152 | 1 | 0 |
+| O/F | Adaptive | 49,152 | 1 | 0 |
+| I/O | Pure | 98,304 | 2 | 40 |
+| I/O | Adaptive | 98,304 | 1 | 0 |
+| S/O | Pure | 196,608 | 24 | 118 |
+| S/O | Adaptive | 196,608 | 6 | 107 |
+
+The two worker counts produced identical captures. Each contained
+688,128 returned frames and 491,520 exhausted slots. The minimum
+normalized signed volume after mapping was 0.734811. No peak assignment
+was tied. All rotations fell within 1.14 × 10⁻¹³ degrees of a center.
+
+The [RDKit recount](../scripts/inverse_crosscheck.py) independently
+read both raw captures, measured signed dihedrals and checked the hand
+of every return. An angle farther than 10⁻⁷ degrees from all designated
+peaks fails this extra diagnostic. It is specific to this discrete
+library sample. This check reproduced every path count. Analytic
+controls reject a reflected center and a one-degree perturbation
+for all twelve presentations.
+
+The [full results](../reports/inverse-paths.json) and
+[RDKit summary](../reports/inverse-crosscheck.json) are development
+observations. This study measures consistency under traversal and
+reflection at one margin. It cannot establish physical populations,
+accuracy of empirical weights, or generality beyond the selected keys.
+
+## Reproduction
+
+Use the pinned Java build and the development comparison environment
+with RDKit 2025.09.3. The collector runs five and six workers and can
+resume from verified local shards. The second command reads both
+digests and analyzes the common capture.
 
 ```sh
-python3 scripts/test_inverse_effect.py
-python3 scripts/inverse_capture.py
-python3 scripts/inverse_effect.py
+python scripts/natural_inverse_capture.py
+python scripts/inverse_paths.py
+cmp reports/local/inverse-paths.json reports/inverse-paths.json
+python scripts/test_inverse_paths.py
+python scripts/test_inverse_crosscheck.py
+for n in 1 2
+do
+  python scripts/inverse_crosscheck.py "reports/local/natural-inverse-$n.txt" reports/inverse-paths.json | cmp - reports/inverse-crosscheck.json
+done
 ```
-
-The final command verifies both captures, compares all forward frames
-and writes reports/local/inverse-results.json. The three control tests
-exercise alignment, invalid input and replay on synthetic data.
-
-This intervention is sufficient to remove the observed asymmetry under
-the selected seeds and settings. It does not identify the correct
-physical distribution, determine why the two stored rows differ or
-close the failed original screen. No replacement parameters are proposed.

@@ -2400,3 +2400,41 @@ Retain component classifications and behavior names per signature
 from the separate inventory review. A grouped operation can disappear
 without changing the execution call map. Compare this record when
 rehearsing a release even if every submitted digest agrees.
+
+## December 31 · Numeric array precision
+
+Require integer equality and inspect packed codes separately from Java
+round trips. Include one grid interval and four endpoint ulps in the
+floating point bound. For adjacent doubles at 64 bits, a representable
+midpoint can coincide with an endpoint. Require exact recovery in that
+case. Keep corrected encoding separate from accepted Java observations.
+
+## December 31 · Natural inverse path evidence
+
+Preserve the original nearest-center comparison and all exhaustion
+slots. Check individual geometry separately with RDKit. Exact peak
+agreement is a diagnostic for this discrete sample and does not
+extend to minimized coordinates. Keep both reports as development
+evidence pending scientific review.
+
+## December 31 · Verify coupled ring exchanges
+
+Check equivalence of complete permutations at a spiro junction.
+Exchanging both pairs is even. Do not infer independent exchange
+of each tied pair from local ranks. Verify graph parity with original
+tags in Standard InChI and integer geometry. Record both directions
+of IDCode compatibility before considering any correction.
+
+## December 31 · Static force-field comparisons
+
+Apply the same bounds to the static field on exactly the original
+development records. Compare explicit static torsion and plane terms
+with the standard coefficients as a negative control. Preserve the
+default field driver path and keep the additional variant explicit.
+
+## December 31 · Retain acceptance rules before measurement
+
+Keep the original measurement, benchmark and sampling plans outside
+the packet under review. Verify their combined digest independently
+of report receipts. A new review can change the decision about a
+result but cannot establish the rules used before it was collected.

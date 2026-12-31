@@ -878,7 +878,9 @@
     "numerical-002",
     "numerical-003",
     "docking-019",
-    "scale-001"
+    "scale-001",
+    "numbercodec-001",
+    "spiro-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

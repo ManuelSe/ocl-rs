@@ -1,0 +1,152 @@
+{
+  "checker": "52fd800695468111edcf24117571b264bf554ea20e9fb7eac17b9a8e42f95ac4",
+  "inputs": {
+    "master": "ae16ad39fd62c59b717fa5f9567ac1b1d995d73ced543ca275f7e47568940d1c",
+    "pin": "7ca7cedb1839369be415a2a8711e7af44d70090a90643a9aaf6fd8cd687933dc",
+    "union": "ae16ad39fd62c59b717fa5f9567ac1b1d995d73ced543ca275f7e47568940d1c"
+  },
+  "java": {
+    "master": {
+      "checks": {
+        "energy": 832,
+        "gradient": 40704,
+        "scale": 832,
+        "scaled": 40704
+      },
+      "maxima": {
+        "energy": [
+          8.591762760169554e-16,
+          "C1CC1c1ccccc1/5/true/MMFF94s",
+          0,
+          82.70046038213437,
+          82.70046038213444
+        ],
+        "gradient": [
+          9.88216764393728e-15,
+          "CSc1ccccc1/12/false/MMFF94s",
+          43,
+          1.6211366118506247,
+          1.6211366118506063
+        ],
+        "scale": [
+          0.0,
+          "O=CC1CC1/0/false/MMFF94s",
+          0,
+          0.1,
+          0.1
+        ],
+        "scaled": [
+          9.822636513552114e-15,
+          "CSc1ccccc1/12/false/MMFF94s",
+          43,
+          0.16211366118506249,
+          0.16211366118506065
+        ]
+      },
+      "outside": {}
+    },
+    "pin": {
+      "checks": {
+        "energy": 832,
+        "gradient": 40704,
+        "gradientOutside": 228,
+        "scale": 832,
+        "scaleOutside": 4,
+        "scaled": 40704
+      },
+      "maxima": {
+        "energy": [
+          8.591762760169554e-16,
+          "C1CC1c1ccccc1/5/true/MMFF94s",
+          0,
+          82.70046038213437,
+          82.70046038213444
+        ],
+        "gradient": [
+          0.9000000000000001,
+          "c1ccc(-c2cccs2)cc1/2/false/MMFF94s",
+          40,
+          1.310522101932225,
+          13.105221019322274
+        ],
+        "scale": [
+          0.09,
+          "c1ccc(-c2cccs2)cc1/2/false/MMFF94s",
+          0,
+          0.1,
+          0.010000000000000002
+        ],
+        "scaled": [
+          9.822636513552114e-15,
+          "CSc1ccccc1/12/false/MMFF94s",
+          43,
+          0.16211366118506249,
+          0.16211366118506065
+        ]
+      },
+      "outside": {
+        "gradient": 4,
+        "scale": 4
+      }
+    },
+    "union": {
+      "checks": {
+        "energy": 832,
+        "gradient": 40704,
+        "scale": 832,
+        "scaled": 40704
+      },
+      "maxima": {
+        "energy": [
+          8.591762760169554e-16,
+          "C1CC1c1ccccc1/5/true/MMFF94s",
+          0,
+          82.70046038213437,
+          82.70046038213444
+        ],
+        "gradient": [
+          9.88216764393728e-15,
+          "CSc1ccccc1/12/false/MMFF94s",
+          43,
+          1.6211366118506247,
+          1.6211366118506063
+        ],
+        "scale": [
+          0.0,
+          "O=CC1CC1/0/false/MMFF94s",
+          0,
+          0.1,
+          0.1
+        ],
+        "scaled": [
+          9.822636513552114e-15,
+          "CSc1ccccc1/12/false/MMFF94s",
+          43,
+          0.16211366118506249,
+          0.16211366118506065
+        ]
+      },
+      "outside": {}
+    }
+  },
+  "rare": [
+    {
+      "decimalError": 4.086973550179617e-14,
+      "index": 2,
+      "maximum": 120.37120898360214,
+      "scale": 0.010000000000000002,
+      "smiles": "c1ccc(-c2cccs2)cc1",
+      "stepDifference": 9.980911462427845e-22,
+      "variant": "MMFF94s"
+    },
+    {
+      "decimalError": 3.492877660170985e-14,
+      "index": 2,
+      "maximum": 122.07321719305725,
+      "scale": 0.010000000000000002,
+      "smiles": "c1ccc(-c2cccs2)cc1",
+      "stepDifference": 9.90968470892342e-22,
+      "variant": "MMFF94s+"
+    }
+  ]
+}

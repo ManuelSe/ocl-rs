@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "D": 2304,
+    "DUnchanged": 1341,
+    "F": 1344,
+    "FUnchanged": 1338,
+    "I": 876,
+    "IUnchanged": 616,
+    "adjacentExact": 9,
+    "beforeDFullWidth": 24,
+    "beforeDNarrow": 372,
+    "beforeFFullWidth": 6,
+    "roundedMaximum": 945
+  },
+  "digests": [
+    "118f093cbc771aabc4f71962f2153637cac8115e3d2f21e49580fa318e4c763a",
+    "ed024d3d9f074d78ce4fc1008b93be2aeefb73a6b01dc5cf816fb0400896976d",
+    "092548c816384978527966c7d79120c855f6d1b8bda798b646db28153ef947ca"
+  ],
+  "first": {
+    "beforeDFullWidth": [
+      64,
+      0.0,
+      1.0,
+      0.5,
+      8.882326299171698e-16
+    ],
+    "beforeDNarrow": [
+      1,
+      1000000000000.0,
+      1000000000001.0,
+      1.0,
+      0.50048928125
+    ],
+    "beforeFFullWidth": [
+      64,
+      -7.0,
+      11.0,
+      9.0,
+      7.106403141507803e-15
+    ]
+  }
+}

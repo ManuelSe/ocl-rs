@@ -3,7 +3,7 @@
 from copy import deepcopy
 from itertools import permutations
 import unittest
-from release import consistent, digest
+from release import consistent, digest, protocol_digest
 
 
 class ReleaseEvidence(unittest.TestCase):
@@ -190,6 +190,7 @@ class ReleaseEvidence(unittest.TestCase):
         self.current["kills"] = {
             "graph/mutation": {"edge": ["T.edge", "T.control"], "default": []}
         }
+        self.current["protocol"] = protocol_digest(self.scope)
         self.current["calls"] = deepcopy(self.runs["calls"])
         self.current["outputs"] = {k: digest(v) for k, v in self.reports.items()}
         self.bind()
@@ -204,6 +205,45 @@ class ReleaseEvidence(unittest.TestCase):
             self.scope, self.runs, self.packet, self.review, self.anchor, self.reports,
             current=self.current,
         )
+
+    def test_after_collection_changes(self):
+        for role, name, field, value in (
+            ("measurements", "graph/lines", "minimum", 0),
+            ("measurements", "graph/branches", "minimum", 0),
+            ("measurements", "graph/mutation", "minimum", 0),
+            ("benchmark", "memory", "warmupNs", 1),
+            ("stochastic", "outcome", "margin", 384),
+            ("stochastic", "outcome", "powerBps", 9000),
+        ):
+            with self.subTest(name=name, field=field):
+                self.build()
+                first = self.anchor
+                self.scope[role][name][field] = value
+                self.bind()
+                self.assertFalse(self.evaluate())
+                # A separate study can have a different plan and fresh review.
+                self.current["protocol"] = protocol_digest(self.scope)
+                self.assertTrue(self.evaluate())
+                self.anchor = first
+                self.assertFalse(self.evaluate())
+
+    def test_unchanged_observations_cannot_be_rescued(self):
+        for role in ("stochastic", "benchmark"):
+            with self.subTest(role=role):
+                self.build()
+                data = self.reports[role]["evidence"]
+                if role == "stochastic":
+                    # Absolute gap 56 plus radius 64 touches the strict margin.
+                    data["outcome"]["right"][:112] = [0] * 112
+                else:
+                    data["memory"]["f1"]["warmupNs"] = 1199999999
+                self.assertFalse(self.remeasure(role))
+                if role == "stochastic":
+                    self.scope[role]["outcome"]["margin"] = 121
+                else:
+                    self.scope[role]["memory"]["warmupNs"] = 1199999999
+                self.bind()
+                self.assertFalse(self.evaluate())
 
     def test_intact_fixture_and_absent_trust(self):
         self.assertTrue(self.evaluate())
@@ -282,6 +322,7 @@ class ReleaseEvidence(unittest.TestCase):
         # Preserve the domain denominator, covered count and every hit count.
         role = "graph/lines"
         self.scope["measurements"][role]["units"].update(C=4, Helper=1)
+        self.current["protocol"] = protocol_digest(self.scope)
         self.bind()
         self.assertFalse(self.evaluate())
         rows = self.current["coverage"][role]
@@ -538,7 +579,9 @@ class ReleaseEvidence(unittest.TestCase):
                 self.assertFalse(self.evaluate())
 
     def remeasure(self, role):
-        # Simulate agreement of the separately retained output in semantic controls.
+        # For content tests supply matching protocol and output records.
+        # Independent plan changes are exercised separately via bind().
+        self.current["protocol"] = protocol_digest(self.scope)
         self.current["outputs"][role] = digest(self.reports[role])
         self.runs["artifacts"][role]["output"] = digest(self.reports[role])
         self.bind()

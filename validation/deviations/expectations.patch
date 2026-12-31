@@ -5708,3 +5708,25 @@
 
    private void check(double low, int omitted) {
      List<ScaleLabel> labels = ScaleLabelCreator.createLinearLabelList(low, low + 8);
+--- a/NumberEncodingTest.java
++++ b/NumberEncodingTest.java
+@@ -6,7 +6,7 @@
+
+ class NumberEncodingTest {
+   // numbercodec-001
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void endpoints() {
+--- a/SpiroPairTest.java
++++ b/SpiroPairTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class SpiroPairTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(int size, String marker, String first, String second) {
+     var m =

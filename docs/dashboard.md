@@ -1,9 +1,11 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 875 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 877 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [MMFF94s+ fields](plus-fields.md) | All 11 changes and 832 fields per build | Original scale prediction failed on four fields |
+| [Whole MMFF94s field](ccd-static.md) | 7,188 fields, static parameter substitution controls | D22 residual, acyclic development data |
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
 | [Raw coverage replay](release-checks.md#replaying-a-downloaded-java-run) | Regenerate XML from execution probes | Origin and environment still need external verification |
@@ -12,6 +14,9 @@
 | [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
+| [Equivalent spiro rings](spiro-pairs.md) | 9,216 drawings, 696 classes, 64 coordinate sets | Junction identity, meso classification, old readers |
+| [Inverse paths](inverse-results.md) | 15,480 comparisons, 688,128 returns per capture | Three one-sided keys at a 0.10 margin |
+| [Packed arrays](number-encoding.md) | 4,524 arrays with independent decoding | Upper endpoints and full-width differences |
 | [Scale offsets](scale-offset.md) | 320 negative intervals and 2,842 ordinary controls | Narrow scales can lose labels or overflow |
 | [Call instructions](call-windows.md) | Launch-thread attempts and receiver replay | Child and worker activity is separate |
 | [Docking nitrogen](docking-nitrogen.md) | 576 presentations and 92 adjacent tests | Local S2-A correction to the charge assignment |
@@ -547,11 +552,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1144 differences across
-875 focused regressions and 269 related methods. All 814 distinct paired
+time with proposed expectations. The pin produced 1146 differences across
+877 focused regressions and 269 related methods. All 816 distinct paired
 controls passed.
 
-The 3324 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3328 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -573,7 +578,7 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 578 groups with at least one measured entry. In 329 groups every public
+The [component analysis](scope.md#dependency-group-review) found 579 groups with at least one measured entry. In 329 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 62 groups.
@@ -598,16 +603,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8468 of 13,582 public
-declarations, leaving 5,114 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8476 of 13,582 public
+declarations, leaving 5,106 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 602
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 604
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,608 were entered](../reports/reach.json)
-(83.8%), 8468 were explicitly called (82.5%) and 8133 were both entered and explicitly called. 335 targets without a measured entry
+Of 10,268 public methods and constructors, [8,613 were entered](../reports/reach.json)
+(83.9%), 8476 were explicitly called (82.5%) and 8141 were both entered and explicitly called. 335 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -633,7 +638,7 @@ is made from internal execution.
 | AtomTypeList | 106 / 113 | 51 / 56 |
 | Canonizer | 2200 / 2388 | 1958 / 2220 |
 | CanonizerBaseValue | 35 / 35 | 18 / 18 |
-| CanonizerMesoHelper | 306 / 338 | 260 / 306 |
+| CanonizerMesoHelper | 307 / 338 | 263 / 306 |
 | CanonizerUtil | 66 / 67 | 27 / 28 |
 | Coordinates | 190 / 190 | 78 / 78 |
 | Depictor | 39 / 55 | 12 / 16 |

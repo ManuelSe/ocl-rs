@@ -214,6 +214,11 @@ def check_stochastic(plan, evidence):
         require(delta + study["radius"] < study["margin"], "inconclusive interval")
 
 
+def protocol_digest(scope):
+    """Fingerprint the measurement rules retained before collecting observations."""
+    return digest({k: scope[k] for k in ("measurements", "benchmark", "stochastic")})
+
+
 def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     """Validate an externally authenticated review against independently supplied scope and runs.
 
@@ -225,6 +230,8 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     inventory review, including grouped signatures with no direct calls.
     Supply per-test calls, class counters and mutant outcomes from the
     original execution, including zero counts and surviving mutants.
+    Supply the planned measurement rules as a digest recorded before
+    collection. A review of the resulting packet cannot replace that record.
     Production has no anchor.
     """
     require(trusted and digest(review) == trusted, "untrusted review")
@@ -259,9 +266,10 @@ def check_packet(scope, runs, packet, review, trusted, reports, *, current):
     require(runs["binding"] == binding, "different execution inputs")
     fields(current, [
         "binding", "inputs", "outputs", "calls", "coverage", "kills",
-        "components", "behaviors",
+        "components", "behaviors", "protocol",
     ])
     require(current["binding"] == binding, "stale execution inputs")
+    require(current["protocol"] == protocol_digest(scope), "changed measurement protocol")
     tests = names(scope["tests"])
     require(names(runs["passed"]) == tests, "suite")
     require(runs["skipped"] == [] and runs["failed"] == [], "unsuccessful tests")
