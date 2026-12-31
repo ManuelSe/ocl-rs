@@ -2103,3 +2103,23 @@ edit workload. Require independent orbit counts during setup and a
 fresh-build comparison during timing. Keep noisy throughput measurements
 out of acceptance criteria. Exercise late arrivals in the fragment
 worker with a scripted queue to avoid relying on scheduler timing.
+
+## 2026-12-31 · Crossed corrections and polar probes
+
+For [mapped methyl sites](ccd-methyl.md) cross the two isolated changes
+with the original pin and the jointly repaired build. A decoding failure
+prevents the priority check on that path. Count it once. Verify the
+source before and after writing and preserve raw observations.
+
+Keep the [polar image](polar-image.md) suite with the other ray-casting
+tests in the challenge runner. The initial full-trace JVM exceeded
+120 seconds while repeatedly constructing caught bounds exceptions in
+getBuriedness. Retain the usual JVM fast-throw optimization for this
+group and the existing timeout and assertions. Keep [cell drawing](cell-depiction.md)
+comparisons local to a JVM to avoid dependence on cross-platform fonts.
+
+Use [three successive coverage forks](run-evidence.md#coverage-jvms)
+for ordinary classes after the hosted coverage timeout. Keep a fourth
+fork for exact exception frames. Preserve the per-fork timeout and
+verify the full method inventory after joining the reports. Rerun
+both sorts of the individual method panel separately.

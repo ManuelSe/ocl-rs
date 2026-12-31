@@ -166,15 +166,20 @@ def build():
 def tests(agent=None):
     # HotSpot may omit frames for frequently thrown exceptions. Keep exact
     # failure-site checks in a separate JVM from the exception-heavy ray loops.
-    traced = sorted(
-        path.stem for path in (pilot / "src/test/java").glob("*Test.java")
-        if "getStackTrace(" in path.read_text()
-    )
+    sources = sorted((pilot / "src/test/java").glob("*Test.java"))
+    traced = [path.stem for path in sources if "getStackTrace(" in path.read_text()]
+    ordinary = [path.stem for path in sources if path.stem not in traced]
+    # Each instrumented fork has its own 120 s budget. Split whole classes
+    # deterministically and append to the same freshly initialized JaCoCo file.
+    forks = 3 if agent else 1
+    batches = [ordinary[i::forks] for i in range(forks)]
     reports = pilot / "target/surefire-reports"
     for report in reports.glob("TEST-*.xml"):
         report.unlink()
-    for trace in (False, True):
-        selectors = [("" if trace else "!") + name for name in traced]
+    seen = set()
+    for selectors in [*batches, traced]:
+        trace = selectors is traced
+        require(selectors and not seen.intersection(selectors), "invalid test partition")
         flags = ("-XX:-OmitStackTraceInFastThrow",) if trace else ()
         mvn(
             pilot,
@@ -184,6 +189,10 @@ def tests(agent=None):
             "-Dtest=" + ",".join(selectors),
             "-DargLine=" + " ".join((*drawing_flags, *flags, agent or "")).strip(),
         )
+        found = {report.stem[5:] for report in reports.glob("TEST-*.xml")}
+        require(found == seen.union(selectors), "unexpected Surefire reports " +
+                str(sorted(found ^ seen.union(selectors))))
+        seen = found
     files = list(reports.glob("TEST-*.xml"))
     cases = [c for f in files for c in ET.parse(f).iter("testcase")]
     require(

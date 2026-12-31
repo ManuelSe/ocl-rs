@@ -47,3 +47,26 @@ given a fresh digest before collection. The changes included an empty
 unentered list, impossible domain totals, a substituted witness, a changed
 graph mutant, missing signature rows, zero method entry and an empty class
 summary. All seven failed. Restoring the original reports restored success.
+
+## Coverage JVMs
+
+[Hosted run 52931126256](https://github.com/ManuelSe/ocl-rs/actions/runs/52931126256)
+at 6f9be39 timed out in the instrumented Surefire fork before an
+evidence artifact could be uploaded. The ordinary tests had passed.
+During coverage, sort the ordinary test classes by filename, distribute
+whole classes round-robin over three successive forks and keep the
+exception-trace group in its own fork. The uninstrumented run still
+uses one ordinary fork plus the trace group. Each fork has 120 seconds.
+
+Clear prior reports before the first fork. Compare the cumulative XML
+filenames against the selected classes after each invocation. Reject
+empty groups, repeated selections, missing or unexpected classes. The
+existing test index then requires every test method exactly once,
+without failures or skips. Initialize JaCoCo once and combine the
+execution data, including the child sessions, before measuring.
+The separate per-method panel checks execution-order sensitivity.
+
+For 3,272 tests the split and unsplit local captures produced identical
+JUnit, reach and scope JSON. Compare the JaCoCo XML by package, file
+and line number. All 116,738 lines had the same covered and missed
+instruction and branch counts. JVM session identifiers and times differ.

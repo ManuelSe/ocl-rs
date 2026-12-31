@@ -273,3 +273,22 @@ can statically reach classify(Reaction), but both select the indexed
 full-permutation overload. MesoAnchorTest.absoluteControls never
 calls setAtomESR because its absolute type fails the guard. These
 three unexecuted paths remain visible in the count of 928.
+
+## December 31 fragment worker windows
+
+At 6f9be39 both audit runs and both method panels reproduced identical
+reports. All 22 additional fragment worker pairs matched in both
+orders. The 3,266-test panel had 40,156 of 41,084 stable pairs and
+3,255 tests with a match. The unmatched count remained 928. The
+separate unmapped audit retained 1,235 signatures without measured
+entry, 462 entered indirectly and 148 without counters.
+
+## December 31 polar and renderer windows
+
+On the 3,272-test panel, 40,240 of 41,173 pairs matched stably. All
+8,104 shared signatures had a stable match across 3,261 tests. Of
+933 unmatched pairs, five are new. ChemistryCellTest.listAndTable
+and reuse both call the direct paint path of the shared pixel helper
+and skip update. PolarImageTest.controls returns as soon as the point
+list is verified empty. It skips the simple point's centre and type
+accessors and the coordinate distance call used for positive cases.

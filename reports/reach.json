@@ -471,7 +471,7 @@
     },
     "com.actelion.research.gui": {
       "both": 176,
-      "entered": 189,
+      "entered": 193,
       "explicit": 191,
       "public": 486
     },
@@ -530,9 +530,9 @@
       "public": 108
     },
     "com.actelion.research.gui.table": {
-      "both": 0,
-      "entered": 0,
-      "explicit": 0,
+      "both": 18,
+      "entered": 18,
+      "explicit": 18,
       "public": 55
     },
     "com.actelion.research.gui.wmf": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8086,
-    "entered": 8548,
-    "explicit": 8423,
+    "both": 8104,
+    "entered": 8570,
+    "explicit": 8441,
     "public": 10268
   }
 }

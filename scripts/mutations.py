@@ -1367,6 +1367,30 @@ def domain_specs():
             "intermittentProducer",
             "assertEquals(size, output.sizePipe());",
         ),
+        (
+            "com.actelion.research.gui.table.ChemistryCellRenderer",
+            "mIsEnabled ? 0 : Color.GRAY.getRGB()",
+            "0",
+            "ChemistryCellTest",
+            "listAndTable",
+            "assertEquals(0, disabledRed[0]);",
+        ),
+        (
+            "com.actelion.research.calc.SimilarityMulticore",
+            "maSimilarity.set(indexX, indexY, sc);",
+            "maSimilarity.set(indexX, indexY, 0);",
+            "SimilarityDrainTest",
+            "lastItem",
+            "assertEquals((double) 0.6f, engine.getSimilarityMatrix().get(0, 0));",
+        ),
+        (
+            "docking/receptorpharmacophore/NegativeReceptorImage",
+            "centroid[1], centroid[2]), functionality);",
+            "centroid[1], centroid[2]), IPharmacophorePoint.Functionality.ACCEPTOR);",
+            "PolarImageTest",
+            "complementarySites",
+            "assertEquals(DONOR.getIndex(), frame.verify(Site.NITRILE, true));",
+        ),
     ]
 
 

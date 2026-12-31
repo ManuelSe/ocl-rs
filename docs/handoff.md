@@ -6,6 +6,41 @@ the domain matrix. Review the [864 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## Integration warning for #327
+
+A separate development check after the portable comparison found a
+semantic dependency. The 3PTB protein has 70 residues with a relative
+stereo group inherited from a template. With [#327](https://github.com/Actelion/openchemlib/pull/327)
+alone, and on tree 18becf9a, assembly exceeds the 32-group limit.
+The pin and upstream 46b34fc3 complete assembly. A companion draft,
+pdb-020, restores assembly on both PDB and mmCIF input. The live review
+app flags the merge order. Keep this larger case separate from the
+portable counts below until it has been integrated.
+
+## December 31 paired reactions, polar sites and rendering
+
+[Mapped methyl labels](ccd-methyl.md) reproduced two known pin
+discrepancies. The two isolated fixes affected different paths. With
+both applied, all 4,608 paths matched and the capture agreed byte for
+byte with upstream and the combined proposals. The [CCD replay](ccd.md#december-31-combined-proposal-replay)
+also retained ordered atom and bond data on all 41,857 development
+records. The reserved partition remains unused.
+
+The [polar image](polar-image.md) checks twelve complementary sites
+in a synthetic cavity. The [headless renderer](cell-depiction.md)
+adds 18 direct mappings. A [queue test](mutations.md#december-31-polar-drawing-and-queue-controls)
+forces an empty poll with exactly one pair left, reproducing the branch
+seen in the previous hosted run. The [preceding method panel](method-panel.md#december-31-fragment-worker-windows)
+matched every additional fragment worker pair. The first challenge
+run with the polar suite hit its 120-second limit. The rerun uses
+the existing separate ray-casting JVM with the same time limit.
+
+The [hosted run for 6f9be39](https://github.com/ManuelSe/ocl-rs/actions/runs/52931126256)
+timed out in the instrumented test fork. With [three ordinary
+forks](run-evidence.md#coverage-jvms) on the expanded panel, all
+3,272 local tests and all 116,738 JaCoCo line counters agreed with
+the unsplit run. Hosted timing remains to be verified.
+
 ## December 31 labelled trees and fragment queues
 
 The [labelled tree panel](labelled-trees.md) compared 1,708,416 carbon-13
@@ -984,12 +1019,12 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,266 passed, zero skipped |
+| JUnit on the unchanged pin | 3,272 passed, zero skipped |
 | Proposed corrections on the pin | 1,132 expected differences across 864 findings, 803 distinct paired controls passed |
-| Combined local proposals | 3,265 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 163 detected at their required assertions |
-| Public methods and constructors | 8,548 of 10,268 entered, 8,086 both explicitly called and entered |
-| Dependency groups | 573 of 748 entered, 321 with complete callable overlap, zero signed off |
+| Combined local proposals | 3,271 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 166 detected at their required assertions |
+| Public methods and constructors | 8,570 of 10,268 entered, 8,104 both explicitly called and entered |
+| Dependency groups | 575 of 748 entered, 323 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -1710,7 +1745,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3266 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3272 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1815,9 +1850,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8423 explicit public targets, 8,548 measured method or constructor entries,
-  597 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 900 inputs and the resource digest. Verify rejects 17 damaged
+- 8441 explicit public targets, 8,570 measured method or constructor entries,
+  599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
+  binds 904 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

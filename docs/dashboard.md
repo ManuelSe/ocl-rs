@@ -4,6 +4,9 @@
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Mapped methyl sites](ccd-methyl.md) | 576 records, 4,608 paths on each of six builds | Two known pin failures, synthetic reactions |
+| [Polar image](polar-image.md) | 12 placements, 405 burial checks including controls | Synthetic surface |
+| [Cell depiction](cell-depiction.md) | 18 renderer entry points | Headless drawing only |
 | [Classifier outputs](classifier-output.md) | 504 calls per build, 16,777,216 registry inputs, 48 Cope rearrangements | Three output corrections pending |
 | [Meso anchors](meso-anchor.md) | 1,056 encodings with decoded alternatives checked | Equivalent inputs can split on the pin |
 | [Complexity window](complexity-window.md) | 96 public comparisons on seven builds | Short tables can return a sentinel product |
@@ -23,7 +26,7 @@
 | [Small-ring flags](cycle-span.md#separate-small-ring-flag-check--ring-006) | 32 mismatches on 26 bonds, zero on the proposal | Separate review pending |
 | [Ring sizes](cycle-span.md) | 1,095,286 atoms and 1,177,205 bonds in both orders | Raw ring lists combined still miss 24 cyclic bonds |
 | [Ring identities](ring-inventory.md) | 126,941 isometric cycles across 41,857 development graphs | Collection incomplete at threshold on 86 graphs |
-| [Individual test windows](method-panel.md) | 8,086 of 8,086 signatures have a match in both orders | 928 of 41,062 pairs on 3,265 tests lack a stable match |
+| [Individual test windows](method-panel.md) | 8,104 of 8,104 signatures have a match in both orders | 933 of 41,173 pairs on 3,272 tests lack a stable match |
 | [Labelled trees](labelled-trees.md) | 1,708,416 edits, 1,470,276 distinct identities | One labelled carbon, no assigned stereo |
 | [Atomic float storage](atomic-float.md) | 11 callables, 225 bit pairs, 192 concurrent rounds | No direct library caller identified |
 | [MMFF and prediction checks](leaf-behavior.md) | 8,037 records per run, 18 supplementary mutants | Helium comment disagrees with both implementations |
@@ -499,7 +502,7 @@ time with proposed expectations. The pin produced 1132 differences across
 864 focused regressions and 268 related methods. All 803 distinct paired
 controls passed.
 
-The 3266 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3272 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -521,7 +524,7 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 573 groups with at least one measured entry. In 321 groups every public
+The [component analysis](scope.md#dependency-group-review) found 575 groups with at least one measured entry. In 323 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
 61 groups.
@@ -546,16 +549,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8423 of 13,582 public
-declarations, leaving 5,159 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8441 of 13,582 public
+declarations, leaving 5,141 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 597
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 599
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,548 were entered](../reports/reach.json)
-(83.2%), 8423 were explicitly called (82.0%) and 8086 were both entered and explicitly called. 337 targets without a measured entry
+Of 10,268 public methods and constructors, [8,570 were entered](../reports/reach.json)
+(83.5%), 8441 were explicitly called (82.2%) and 8104 were both entered and explicitly called. 337 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 
@@ -574,7 +577,7 @@ is made from internal execution.
 | ModelStatisticsOverview | 6 / 22 | 3 / 6 |
 | ModelStatisticsOverviewMedian | 22 / 28 | 6 / 10 |
 | StatisticsOverview | 243 / 243 | 36 / 36 |
-| AbstractDepictor | 1104 / 1551 | 713 / 1086 |
+| AbstractDepictor | 1117 / 1551 | 721 / 1086 |
 | AbstractDrawingObject | 77 / 77 | 40 / 46 |
 | AtomFunctionAnalyzer | 343 / 354 | 375 / 408 |
 | AtomTypeCalculator | 213 / 232 | 171 / 229 |
@@ -711,7 +714,7 @@ is made from internal execution.
 | DockingUtils | 96 / 96 | 37 / 38 |
 | LigandPose | 141 / 142 | 40 / 42 |
 | ScoringTask | 29 / 29 | 11 / 12 |
-| NegativeReceptorImage | 163 / 322 | 77 / 181 |
+| NegativeReceptorImage | 273 / 322 | 143 / 181 |
 | ChemPLP | 320 / 372 | 143 / 186 |
 | IdoScore | 49 / 53 | 14 / 16 |
 | ProbeScanning | 122 / 122 | 60 / 61 |

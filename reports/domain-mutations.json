@@ -942,6 +942,24 @@
       "mutated": "d47adba9e4d90c65598a384b29365c51c0ab5a00f300631881221c4d9b63ed24",
       "owner": "mcs/RunBondVector2IdCode",
       "test": "FragmentArrivalTest.intermittentProducer"
+    },
+    {
+      "assertion": "assertEquals(0, disabledRed[0]);",
+      "mutated": "7d670abf143c69a77a45de87948e11557cda98f0e6f5ed5217096e1815688905",
+      "owner": "com.actelion.research.gui.table.ChemistryCellRenderer",
+      "test": "ChemistryCellTest.listAndTable"
+    },
+    {
+      "assertion": "assertEquals((double) 0.6f, engine.getSimilarityMatrix().get(0, 0));",
+      "mutated": "c25700fb8e18f4b5072c7dfde6d342ea8338af817a99436f561bbcf90e5fc09c",
+      "owner": "com.actelion.research.calc.SimilarityMulticore",
+      "test": "SimilarityDrainTest.lastItem"
+    },
+    {
+      "assertion": "assertEquals(DONOR.getIndex(), frame.verify(Site.NITRILE, true));",
+      "mutated": "d94bb2457128839f95d8c78d92927a807d51182353648380126ae70e178a0353",
+      "owner": "docking/receptorpharmacophore/NegativeReceptorImage",
+      "test": "PolarImageTest.complementarySites"
     }
   ]
 }

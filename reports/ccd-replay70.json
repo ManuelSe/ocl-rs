@@ -1,0 +1,26 @@
+{
+  "captures": [
+    "82dfa4d4031e739b272e086bbafd5eddabb98419adda4809047df9321bfe2582",
+    "a13e9109bab75e25f182a7102a2bcc3f3a7aae6c741d1fc675c16110e6e5e85b",
+    "c67ada1d4a50182f9d7a8e9e3d6b6c9520d7256c3c226d01a2233b0a97537e89",
+    "c54b21d98e2fea3a720af693d4aaa449f3512b4cbc9c913ac57f0317484789aa"
+  ],
+  "changedLayouts": [
+    105,
+    105,
+    107,
+    105,
+    108,
+    111
+  ],
+  "comparator": "2e130c9be715eec400d2c42f314f4adcf4134f1aa71e25507c5407b7c676f452",
+  "compared": "daf10f6b97c0b9df3209b14ecf257c83fe9152a2284fe16faed0a66a3348f684",
+  "controls": 13,
+  "jars": [
+    "0752f26f7605ab78c43a4807f886fc05665c0ab8878d4e2f16a94d1e7058b8bd",
+    "bc8e932fb9b98b441bc3c05360a7e4521cd6bfd27b9f85bece5433010d74d890"
+  ],
+  "ordered": "d797562dc2cdc602ad76cc1ec4fac8671fa3f9bf371d2635aaf1e7c63b9876eb",
+  "records": 41857,
+  "sourceReport": "34b90af4a86af02be5b95f90fd67cd5a7badfd82d19feac7797faa0ec0a570b0"
+}

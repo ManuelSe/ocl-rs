@@ -184,11 +184,11 @@
     },
     "com.actelion.research.chem.AbstractDepictor": {
       "BRANCH": [
-        713,
+        721,
         1086
       ],
       "LINE": [
-        1104,
+        1117,
         1551
       ],
       "METHOD": [
@@ -2086,15 +2086,15 @@
     },
     "com.actelion.research.chem.docking.receptorpharmacophore.NegativeReceptorImage": {
       "BRANCH": [
-        77,
+        143,
         181
       ],
       "LINE": [
-        163,
+        273,
         322
       ],
       "METHOD": [
-        12,
+        14,
         14
       ]
     },

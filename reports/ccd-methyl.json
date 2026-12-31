@@ -1,0 +1,55 @@
+{
+  "input": "8014307329c2acdbe368d6653c76d46b574f3bd7abc0f95a0f1d1a1d6b9b8ffe",
+  "probe": "968c2a16e37ddeb3b30b1643289db27b36218d677e338a29443d1a54ed61a530",
+  "gson": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+  "comparator": "4d3c884bf5b526ff107bfdb137e360219082de7b7268f8674fdc0b5db685b387",
+  "generator": "1d5bd7e8da42abcb51530a627279aa911142da12180e06da5a97cbf6254cddc1",
+  "builds": {
+    "pin": {
+      "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
+      "sha": "58b7a73e371e6afbfd36713eec9d4e212779210fb78d64bec378a8e6a904ff41",
+      "paths": {
+        "matched": 1536,
+        "reaction-005": 2304,
+        "cip-001": 768
+      }
+    },
+    "cip": {
+      "jar": "c45f4ee5af3be35cd3416a9ada1f181da76283d106af2d58a87e66f701a8e810",
+      "sha": "8275bd84d881d0b9ebf23e13314939f46173a0face4086d1989572c7bc431791",
+      "paths": {
+        "matched": 2304,
+        "reaction-005": 2304
+      }
+    },
+    "encoder": {
+      "jar": "02839fff2dc10c63cfbab6201bcb8c8fafcdcb155997409ec7cd47df473aed81",
+      "sha": "c1b1172c90172277220f29acc01b7cd9f2910bb0eeff4b73ee773405101bd76f",
+      "paths": {
+        "matched": 3072,
+        "cip-001": 1536
+      }
+    },
+    "both": {
+      "jar": "8457668cd46d17c53ba2740b779cba4c428f3e0d82b30ea0cbb48a0dac98e0c3",
+      "sha": "f875446652d7657142f55c00464b3ee7e4a2c4bf8a8e5065a0e13913a79ea9c9",
+      "paths": {
+        "matched": 4608
+      }
+    },
+    "master": {
+      "jar": "4978b0dff5188719964658b998465fc49d550a7f85c60e89d1e2e9d7fe9bc432",
+      "sha": "f875446652d7657142f55c00464b3ee7e4a2c4bf8a8e5065a0e13913a79ea9c9",
+      "paths": {
+        "matched": 4608
+      }
+    },
+    "combined": {
+      "jar": "bc8e932fb9b98b441bc3c05360a7e4521cd6bfd27b9f85bece5433010d74d890",
+      "sha": "f875446652d7657142f55c00464b3ee7e4a2c4bf8a8e5065a0e13913a79ea9c9",
+      "paths": {
+        "matched": 4608
+      }
+    }
+  }
+}

@@ -32,8 +32,9 @@ distances in Å, overlaps in Å³ and scores dimensionless.
   separated nonpolar sites. Moving it 30 Å away removes them. Repeat
   encoding must agree for the same input and internal ray seed 12345.
   NegativeReceptorImageCreator.create additionally rotates copies into
-  the ligand principal frame and uses 4 Å extension. Its inverse transform,
-  real binding sites, polar probes, flexible optimization and docking
+  the ligand principal frame and uses 4 Å extension. See also the [inverse transform](../validation/java/src/test/java/ReceptorGridTest.java)
+  and [synthetic polar sites](polar-image.md). Additional
+  real binding sites, flexible optimization and docking
   performance remain unvalidated. No alternate pocket image was added.
 
 ## Pinned discrepancies after upstream merges

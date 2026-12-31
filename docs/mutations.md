@@ -485,3 +485,16 @@ retry branch, leaving the outer coordinator's timing independent.
 
 The worker adds one domain change, bringing the total to 157 plus
 six graph changes.
+
+## December 31 polar, drawing and queue controls
+
+The [polar image check](polar-image.md) catches a fixed acceptor type
+after clustering. The [drawing check](cell-depiction.md) detects a
+missing disabled colour override. [SimilarityDrainTest](../validation/java/src/test/java/SimilarityDrainTest.java)
+coordinates two workers with a barrier immediately before the last
+poll. Both have seen the item at that point. Exactly one must get an
+empty result. The public calculation must deliver one score and one
+matrix entry, equal to the binary32 result for the cosine of (1,0)
+and (3,4). Repeat on the same engine three times. Reflection replaces
+only the queue so the event order can be forced. Zeroing the matrix
+entry still delivers a result and fails the matrix assertion.

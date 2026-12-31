@@ -56,7 +56,7 @@ def execute(library):
         # In the other tests a full exception trace identifies the failure site.
         rays = {
             name for name in names
-            if name.startswith(("DockingEngineTest.", "DockingReferenceTest.", "NativeRefinementTest.", "ReceptorGridTest."))
+            if name.startswith(("DockingEngineTest.", "DockingReferenceTest.", "NativeRefinementTest.", "PolarImageTest.", "ReceptorGridTest."))
             or name == "ShapeTest.carbonCageVersusRemoteCage"
         }
         outcomes = {}

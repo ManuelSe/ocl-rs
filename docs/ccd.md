@@ -232,3 +232,19 @@ All 13 corruption checks were rejected. Running the replay twice gave
 identical report bytes. Use the earlier command with
 `reports/local/ccd-merged461` as the second directory. The 10,569
 reserved entries were excluded.
+
+## December 31 combined proposal replay
+
+The [combined tree 18becf9a](../reports/ccd-proposals70.json) parsed all
+41,857 development records, including WUX. The [four-way comparison](../reports/ccd-replay70.json)
+with the 2026.12.2 release retained every atom and ordered bond.
+Generated layouts differed on 105 records between release passes and
+105 between combined passes. Cross-build layout changes numbered
+107, 105, 108 and 111 in row-major order. All thirteen corruption
+controls were rejected. Both comparator runs produced identical reports.
+
+Use the earlier commands with the combined JAR and a fresh output
+directory. Run the comparator in the same Gemmi environment as the
+collector. The first attempt in the system interpreter failed at import.
+Both successful replays reused the complete captures. The 10,569 reserved
+records were kept out of Java evaluation.
