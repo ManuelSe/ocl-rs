@@ -206,6 +206,7 @@
       "DockRankingAuditTest",
       "DockingEngineTest",
       "DockingFrameAuditTest",
+      "DockingNitrogenTest",
       "DockingReferenceTest",
       "DockingStrainTest",
       "DockingTest",

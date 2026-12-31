@@ -8748,5 +8748,15 @@
     "evidence": "docs/fitting.md",
     "observed": "For a line with a fixed slope, the variance of the fitted intercept is returned in the slot for the slope.",
     "expected": "The slope variance is zero and the intercept variance is 0.25."
+  },
+  {
+    "id": "docking-019",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DockingNitrogenTest.order",
+    "control": "DockingNitrogenTest.neutral",
+    "evidence": "docs/docking-nitrogen.md",
+    "observed": "The same imidazolate gives +1 or +2 and loses aromaticity. The two nitrogens can acquire three hydrogens between them.",
+    "expected": "Both orders give the same aromatic result as neutral imidazole with the existing basicity rule. Each nitrogen carries one hydrogen."
   }
 ]

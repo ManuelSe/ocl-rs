@@ -1,0 +1,10 @@
+{
+  "audit": "bd654534863f7106cdc64979dd6e9d8c2250f230af03b26def14870723a4bf57",
+  "code": "16f418fb0637cafd2857316c91193a9619eb6bfda76c14f36650f63812140f1d",
+  "gemmi": "0.7.3",
+  "largest": 7.105427357601002e-15,
+  "numpy": "2.5.5",
+  "poses": 1920,
+  "rdkit": "2025.09.3",
+  "report": "fbda5017321df6ce1a571d9003a3a3909974d32a89b743a20ffbc74e075c933a"
+}

@@ -1,11 +1,13 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 873 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 874 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Docking nitrogen](docking-nitrogen.md) | 576 presentations and 92 adjacent tests | Local S2-A correction to the charge assignment |
+| [Histidine sensitivity](histidines.md) | Three receptor preparations | Exploratory study of one zinc site |
 | [Zinc coordination](zinc-shell.md) | 204 assignments, 72 probe checks | Geometry with surrogate acceptors |
 | [3HS4](zinc-poses.md) | 96 search conditions, four fresh processes each | 92 top poses within 2 Å, 48 also recover the zinc distance |
 | [Numerical fitting](fitting.md) | 243 lines, 720 cubic fits, 2,112 pivot checks | Two additional findings in one existing proposal |
@@ -537,11 +539,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1142 differences across
-873 focused regressions and 269 related methods. All 812 distinct paired
+time with proposed expectations. The pin produced 1143 differences across
+874 focused regressions and 269 related methods. All 813 distinct paired
 controls passed.
 
-The 3318 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3320 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -689,7 +691,7 @@ is made from internal execution.
 | Conformer | 121 / 121 | 52 / 52 |
 | ConformerSet | 87 / 89 | 44 / 48 |
 | ConformerSetGenerator | 47 / 47 | 16 / 18 |
-| HydrogenAssembler | 236 / 255 | 168 / 202 |
+| HydrogenAssembler | 236 / 255 | 169 / 202 |
 | SymmetryCorrectedRMSDCalculator | 60 / 60 | 22 / 24 |
 | TorsionDB | 263 / 271 | 209 / 227 |
 | TorsionDescriptor | 36 / 38 | 23 / 26 |

@@ -2329,3 +2329,11 @@ Define the native copy by archive links. Include alternate ligand
 copies as wrong-site controls. Validate the coordinating distance
 along with the whole-ligand RMSD and record zinc charge and links
 after extraction. Keep repeated searches out of the denominator.
+
+## December 31 · Distinguish atom ordering from protonation choices
+
+Use atom permutations to check charge and aromaticity independently
+of pH. Compare paired neutral and deprotonated inputs for the same
+scaffold. Treat specific metal-bound tautomers as alternative inputs.
+Keep the docking correction separate from merged PR 228, which
+balances an outstanding total charge in a different caller.

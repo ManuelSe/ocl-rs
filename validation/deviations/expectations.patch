@@ -5686,3 +5686,14 @@
 
    private static void fit(int[] mask, double[] a, double c00, double c01, double c11)
        throws Exception {
+--- a/DockingNitrogenTest.java
++++ b/DockingNitrogenTest.java
+@@ -6,7 +6,7 @@
+
+ class DockingNitrogenTest {
+   // docking-019
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static int[] result(String smiles, boolean swap, int level) throws Exception {
+     var mol = new SmilesParser().parseMolecule(smiles);

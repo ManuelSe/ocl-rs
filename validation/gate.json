@@ -876,7 +876,8 @@
     "torsion-006",
     "chirality-007",
     "numerical-002",
-    "numerical-003"
+    "numerical-003",
+    "docking-019"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

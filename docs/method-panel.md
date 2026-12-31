@@ -438,3 +438,11 @@ both orders. Each of the 8,130 signatures still had at least one
 entry. The missed set was unchanged, as were the 1,803 unmapped
 declarations. The standalone redocking experiments do not add
 entries to this JUnit measurement.
+
+## December 31 · Nitrogen charge
+
+Of 41,678 pairs, 40,736 matched. All 8,130 signatures have an
+entry. The only new unmatched pair is the neutral control calling
+the shared helper with swapping disabled. The order test enters
+`Molecule.swapAtoms` through that same helper. The number of
+unmapped declarations is unchanged at 1,803.

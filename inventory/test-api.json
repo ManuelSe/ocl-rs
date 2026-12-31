@@ -9918,6 +9918,30 @@
     "com.actelion.research.chem.conf.Conformer#getCoordinates(I)Lcom/actelion/research/chem/Coordinates;",
     "com.actelion.research.chem.docking.DockingUtils#createInitialOrientation(Lcom/actelion/research/chem/conf/Conformer;)Lcom/actelion/research/calc/Matrix;"
   ],
+  "DockingNitrogenTest.neutral": [
+    "com.actelion.research.chem.ExtendedMolecule#getAllHydrogens(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#isAromaticAtom(I)Z",
+    "com.actelion.research.chem.Molecule#getAtomCharge(I)I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#swapAtoms(II)V",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.docking.DockingUtils#assignLikelyProtonationStates(Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
+  "DockingNitrogenTest.order": [
+    "com.actelion.research.chem.ExtendedMolecule#getAllHydrogens(I)I",
+    "com.actelion.research.chem.ExtendedMolecule#getAtoms()I",
+    "com.actelion.research.chem.ExtendedMolecule#isAromaticAtom(I)Z",
+    "com.actelion.research.chem.Molecule#getAtomCharge(I)I",
+    "com.actelion.research.chem.Molecule#getAtomicNo(I)I",
+    "com.actelion.research.chem.Molecule#swapAtoms(II)V",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.docking.DockingUtils#assignLikelyProtonationStates(Lcom/actelion/research/chem/StereoMolecule;)V"
+  ],
   "DockingReferenceTest.candidateBonds": [
     "com.actelion.research.chem.Coordinates#set(DDD)V",
     "com.actelion.research.chem.ExtendedMolecule#getBond(II)I",

@@ -254,6 +254,7 @@
   "DockRankingAuditTest.idoStateDiscrepancy": "java.lang.AssertionError idoStateDiscrepancy:136",
   "DockRankingAuditTest.positionGradientDiscrepancy": "org.opentest4j.AssertionFailedError positionGradientDiscrepancy:214",
   "DockRankingAuditTest.rotationPivotDiscrepancy": "org.opentest4j.AssertionFailedError rotationPivotDiscrepancy:190",
+  "DockingNitrogenTest.order": "org.opentest4j.AssertionFailedError order:30",
   "DockingReferenceTest.candidateBonds": "org.opentest4j.AssertionFailedError candidateBonds:119",
   "DockingReferenceTest.disjointBonds": "org.opentest4j.AssertionFailedError disjointBonds:149",
   "DockingReferenceTest.suppliedReference": "org.opentest4j.AssertionFailedError suppliedReference:90",
