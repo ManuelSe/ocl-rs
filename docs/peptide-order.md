@@ -1,5 +1,7 @@
 # Peptide links at insertion codes
 
+[PR 354](https://github.com/Actelion/openchemlib/pull/354) was opened on December 31.
+
 ## pdb-021
 
 Protein [PDB ATOM records](https://www.wwpdb.org/documentation/file-format-content/format33/sect9.html)

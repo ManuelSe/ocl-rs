@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [877 characterizations](../validation/deviations/open.json) remain
+All [881 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -12,8 +12,7 @@ for the distinction between proposals and confirmed defects.
 
 [Repeated chiral branches](repeated-arms.md) exposed a further
 case of overlapping mirror matches. The provisional correction
-is included in canonical-group-010 at S3-A. The superseded
-revision is blocked. No PR was opened.
+was included in [PR 357](https://github.com/Actelion/openchemlib/pull/357) at S3-A. The superseded revision is blocked.
 
 ### December 31 inverse histograms
 
@@ -25,7 +24,7 @@ COD record or statistical spline is proposed.
 
 ### December 31 chiral rings
 
-[chirality-006](uniform-rings.md) is in local review at S3-A. The
+[chirality-006](uniform-rings.md) was submitted at S3-A. The
 458 affected IDCode patterns and 208 affected exports are observations
 of one normalization defect. The earlier meso case is already submitted
 as #309. Both changes composed with all other tracked proposals in
@@ -34,7 +33,7 @@ four orders. At registration 375 local drafts covered 686 entries,
 
 ### December 31 peptide sequence
 
-[pdb-021](peptide-order.md) is pending at S3-A. The review catalog
+[pdb-021](peptide-order.md) was submitted at S3-A. The review catalog
 at registration contained 374 pending proposals covering 685 entries,
 682 of them pinned. A further 185 registered cases map to submitted
 changes and one to the separate carbon dioxide PR. The insertion-code
@@ -58,7 +57,7 @@ submitted changes and one to the separate carbon dioxide PR.
 
 ### December 31 protein configuration
 
-[pdb-020](pdb-residue-stereo.md) is pending at S3-A. Merge the
+[pdb-020](pdb-residue-stereo.md) was submitted at S3-A. Merge the
 residue change before graphedit-004. The [review app](review-groups.md)
 lists 87 merged, 76 open and 372 pending proposals. The 682 pending
 entries include 679 pinned cases. Another 185 of the 865 cases map to
@@ -66,6 +65,7 @@ submitted changes and one to the existing carbon dioxide PR.
 
 ### December 31 classifier results and short fragment tables
 
+[PR 356](https://github.com/Actelion/openchemlib/pull/356) for
 [reaction-group-017](classifier-output.md) pools three changes to
 successful classifications. Its S3-A priority comes from a silent
 collision of registry numbers. [complexity-003](complexity-window.md)
@@ -964,8 +964,8 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | graphwalker-001 | After a successful search followed by a miss, getBestScore returns NaN but getBestScoringPath still contains the old atoms. With one component ordering a previously assigned double bond becomes single. No path should be returned on a miss. Adding the unrelated component should leave the selected bond order unchanged. | [Controls](path-and-query.md) · local review |
 | smiles-012 | Only the carbonyl bond is retained. A query bond before the recursive group causes an array bounds exception, and isSmarts misses recursive expressions. The nitrogen must be bonded directly to the carbonyl carbon. A bond query should be attached to that same edge. | [Controls](path-and-query.md) · local review |
 | mmcif-008 | A file with .CIF.GZ or .MMCIF.GZ yields a null entry ID where the same compressed data in .cif.gz yields TEST. The entry ID should be TEST regardless of filename case or default locale. | [Controls](pdb-sections.md) · local review |
-| pdb-021 | Sorting insertion codes loses nine adjacent peptide links in 3PTB on master. | [Sequence controls](peptide-order.md) · local review |
-| pdb-020 | Mirrored alanine records give opposite CIP labels but the same identity through a template AND group. | [Controls](pdb-residue-stereo.md) · local review |
+| pdb-021 | Sorting insertion codes loses nine adjacent peptide links in 3PTB on master. | [Sequence controls](peptide-order.md) · [PR 354](https://github.com/Actelion/openchemlib/pull/354) |
+| pdb-020 | Mirrored alanine records give opposite CIP labels but the same identity through a template AND group. | [Controls](pdb-residue-stereo.md) · [PR 355](https://github.com/Actelion/openchemlib/pull/355) |
 | pdb-019 | Both createResidue overloads return null for ILE and HIS. The geometry fallback loses the bond in a stretched Cα–Cβ control. The same template should be selected for uppercase and lowercase residue codes under every tested locale. | [Controls](pdb-sections.md) · local review |
 | pls-001 | Both shuffled slices start at row zero. An exact centered fit reports mean error 5. Changing the requested factor count has no effect on the validation fit. Held-out records should be absent from training and errors should use predictions from the requested model. | [Controls](pls-validation.md) · local review |
 | som-001 | The initial grid is 2 by 2. A worker reads past row 1, throws and fails to signal completion. The initial 2 by 2 and subsequent 4, 8 and 16 square grids should all be searched within their current bounds. | [Controls](som-training.md) · local review |
@@ -994,16 +994,20 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
-| spiro-001 | Equivalent rings can lose a junction configuration or receive the wrong molecular chirality. | [Evidence](spiro-pairs.md) · local S3-A |
+| byteorder-001 | Prefix comparisons can be negative in both directions. | [Evidence](support-boundaries.md) · local S2-A |
+| doubleformat-001 | Negative infinity loses its sign. | [Evidence](support-boundaries.md) · local S1-A |
+| linefind-001 | The first read at EOF can reach a regex with a null line. | [Evidence](support-boundaries.md) · local S1-B |
+| pointgrid-001 | An inclusive rectangle at the maximum coordinate can be empty. | [Evidence](support-boundaries.md) · local S1-A |
+| spiro-001 | Equivalent rings can lose a junction configuration or receive the wrong molecular chirality. | [Evidence](spiro-pairs.md) · [PR 352](https://github.com/Actelion/openchemlib/pull/352) |
 | numbercodec-001 | Distinct endpoints can collapse or an integer difference can be rejected. | [Packed arrays](number-encoding.md) · local S2-A |
 | scale-001 | A small translation loses two ticks and an overflowing counter can exhaust the heap. | [Controls](scale-offset.md) · local S2-A |
 | docking-019 | Swapping the two nitrogens in imidazolate changes the assigned charge from +1 to +2. Both outputs lose aromaticity. | [Controls](docking-nitrogen.md) · local S2-A |
 | numerical-002 | The slope uses standard deviations in the wrong mode. | [Line weights](fitting.md) · S1-A |
 | numerical-003 | With fixed parameters, variance can be assigned to the wrong coefficient. | [Covariance](fitting.md) · S2-A |
-| chirality-007 | Reversing a redundant marker between identical arms changes identity. Reading the IDCode can also change an arm configuration. | [Controls](repeated-arms.md) · local review |
+| chirality-007 | Reversing a redundant marker between identical arms changes identity. Reading the IDCode can also change an arm configuration. | [Controls](repeated-arms.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
 | torsion-006 | The 0° histogram count of 127 is returned at 355° when the mirror is generated. Reflection must leave zero fixed. | [Controls](torsion-bins.md) · local review |
-| chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · local review |
-| chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · local review |
+| chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · [PR 353](https://github.com/Actelion/openchemlib/pull/353) |
+| chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
 | iocl-001 | Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException. Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written. | [Controls](iocl.md) · local review |
 | editorstate-001 | A newly installed nitrogen-15 ammonium ion is overwritten with ethanol and the editor reports zero reactants. The current labelled ion should remain the sole reactant, as in a new editor. | [Controls](editor-headless.md) · local review |
 | editorstereo-001 | Opposite wedges become the same unspecified centre through getMolecule. With assertions enabled, setStereoBondsFromParity fails even with CIP-prepared inputs. Each enantiomer should retain its original identity after the geometry is laid out. | [Controls](editor-headless.md) · local review |
@@ -1092,9 +1096,9 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | ring-006 | A bond in a triangle has minimum ring size three and a false small-ring flag when the collection reaches its limit. | [Controls](cycle-span.md#separate-small-ring-flag-check--ring-006) · local review |
 | ring-005 | A 16-sided carbon prism takes 13,823,795 neighbour reads to collect 1,025 rings. Paths that can never close should be skipped. The same collection takes 70,655 reads. | [Controls](ring-walk.md) · local review |
 | reaction-016 | After two rejected remaps the reactant count grows from two to four. On error 9 no duplicate should be inserted. Successful remapping still adds exactly one reactant. | [Controls](reaction-classification.md) · local review |
-| canonical-008 | Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle. Group labels carry no chemical information. Both assignments must give one stable IDCode. | [Controls](or-group-ranking.md) · local review |
-| canonical-009 | Swapping two AND group numbers changes eight of sixteen IDCodes on a symmetric four-centre chain. Equivalent group names must preserve the ID. Three relative classes should remain. | [Controls](equal-group-ranks.md) · local review |
-| canonical-010 | Reversing both members of a middle AND pair produces a different IDCode. Reversing the entire group preserves its relative configuration and must preserve the key. | [Controls](relative-parity-order.md) · local review |
+| canonical-008 | Renaming two OR groups produces two IDCodes for the same drawing. The second changes on a decode and encode cycle. Group labels carry no chemical information. Both assignments must give one stable IDCode. | [Controls](or-group-ranking.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
+| canonical-009 | Swapping two AND group numbers changes eight of sixteen IDCodes on a symmetric four-centre chain. Equivalent group names must preserve the ID. Three relative classes should remain. | [Controls](equal-group-ranks.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
+| canonical-010 | Reversing both members of a middle AND pair produces a different IDCode. Reversing the entire group preserves its relative configuration and must preserve the key. | [Controls](relative-parity-order.md) · [PR 357](https://github.com/Actelion/openchemlib/pull/357) |
 | hidden-007 | An oxygen acceptor in hard mode loses its acceptor flag after the nitrogen is hidden and the visible descriptor is copied. The retained point must still represent the oxygen acceptor under the original mode. | [Controls](visible-mode.md) · local review |
 | vizhelper-004 | After an oxygen and nitrogen swap, the mandatory flag follows the old slot and marks nitrogen. The mandatory label belongs to oxygen, regardless of the current slot. | [Controls](visible-mode.md) · local review |
 | editorstate-002 | Clearing before first paint leaves two reaction participants with zero combined atoms. Undo then reports one reactant and no product. A clear must remove all participants, and undo must restore one reactant and one product. | [Controls](review-editor.md) · local review |

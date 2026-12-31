@@ -1,6 +1,6 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 877 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 881 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
@@ -14,6 +14,9 @@
 | [Zinc site interactions](zinc-factors.md) | 32 primary and 32 follow-up combinations | One receptor, two initial replay failures explained |
 | [Portable alkene traces](alkene-traces.md) | 12 synthetic records, 280 mapped comparisons | Development fixtures and provisional captures |
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
+| [Reserved compositions](grant-overlap.md) | 37,939 grant rows, CCD and seven PubChem manifests | Composition overlap does not identify exact duplicates |
+| [Four explicit ligands](grant-four.md) | 7,837 sites in 5,461 reactions | Four full reactant strings fail RDKit sanitation |
+| [Utility boundaries](support-boundaries.md) | 3,364 nested comparisons and 65,536 byte pairs | Prefix order, signedness, text and coordinate limits |
 | [Equivalent spiro rings](spiro-pairs.md) | 9,216 drawings, 696 classes, 64 coordinate sets | Junction identity, meso classification, old readers |
 | [Inverse paths](inverse-results.md) | 15,480 comparisons, 688,128 returns per capture | Three one-sided keys at a 0.10 margin |
 | [Packed arrays](number-encoding.md) | 4,524 arrays with independent decoding | Upper endpoints and full-width differences |
@@ -552,11 +555,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1146 differences across
-877 focused regressions and 269 related methods. All 816 distinct paired
+time with proposed expectations. The pin produced 1150 differences across
+881 focused regressions and 269 related methods. All 820 distinct paired
 controls passed.
 
-The 3328 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3340 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -578,22 +581,23 @@ FFP512, rigid fits, stereo, MMFF94 and isotope edits with one and two workers.
 
 ## Static and measured coverage
 
-The [component analysis](scope.md#dependency-group-review) found 579 groups with at least one measured entry. In 329 groups every public
+The [component analysis](scope.md#dependency-group-review) found 582 groups with at least one measured entry. In 331 groups every public
 callable was called explicitly and entered. 11 groups have no public callable
 declarations. The same overlap holds for every prerequisite of the following
-62 groups.
+64 groups.
 
 Angle, ArrayUtils, AtomIndexLinkerId, AtomicFloat, BadAtomTypeException,
-BadRingAromException, BinaryDecoder, BinaryEncoder, CanonizerBaseValue,
-Classification, ClassificationData, Coordinates, Csv, Datum,
-DescriptorEncoder, DescriptorInfo, DockingFailedException, DoubleVec,
-ExitVector, IDCodeCoord, IndexCoordinates, IntArrayComparator, IntHeapSelect,
-IntQueue, IntQueue, IsotopeHelper, LittleEndianDataInputStream,
-LittleEndianDataOutputStream, MDHIndexTables, MMCIFBlock, MMCIFElement,
-MMCIFTable, MMPEnumerator, MMPairs, ParameterizedStringList, ParserUtils,
-PeriodicTable, PointDouble, PruningBarEvent, QuickSelect, QuickSort,
-ReactionSearchSpecification, ResultFracDimCalcHeaderTags, ResultObjective,
-ScaleLabel, SimilarityCalculatorInfo, SimpleCombinatorialHit, SimpleSynthon,
+BadRingAromException, BinaryDecoder, BinaryEncoder, ByteArray,
+ByteArrayComparator, CanonizerBaseValue, Classification, ClassificationData,
+Coordinates, Csv, Datum, DescriptorEncoder, DescriptorInfo,
+DockingFailedException, DoubleVec, ExitVector, IDCodeCoord, IndexCoordinates,
+IntArrayComparator, IntHeapSelect, IntQueue, IntQueue, IsotopeHelper,
+LittleEndianDataInputStream, LittleEndianDataOutputStream, MDHIndexTables,
+MMCIFBlock, MMCIFElement, MMCIFTable, MMPEnumerator, MMPairs,
+ParameterizedStringList, ParserUtils, PeriodicTable, PointDouble,
+PruningBarEvent, QuickSelect, QuickSort, ReactionSearchSpecification,
+ResultFracDimCalcHeaderTags, ResultObjective, ScaleLabel,
+SimilarityCalculatorInfo, SimpleCombinatorialHit, SimpleSynthon,
 SingleFiledLayout, SortUtils, SortedList, SortedPair, SortedStringList,
 StructureInfo, UniqueList, UniqueStringList, VDWRadii, VerticalFlowLayout,
 WaterInteractionHelper, svm_node, svm_parameter and svm_problem.
@@ -603,16 +607,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8476 of 13,582 public
-declarations, leaving 5,106 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8488 of 13,582 public
+declarations, leaving 5,094 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
-911 files, 22,178 declarations, 85 resources, 748 dependency groups, 604
+911 files, 22,178 declarations, 85 resources, 748 dependency groups, 610
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,613 were entered](../reports/reach.json)
-(83.9%), 8476 were explicitly called (82.5%) and 8141 were both entered and explicitly called. 335 targets without a measured entry
+Of 10,268 public methods and constructors, [8,621 were entered](../reports/reach.json)
+(84.0%), 8488 were explicitly called (82.7%) and 8153 were both entered and explicitly called. 335 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

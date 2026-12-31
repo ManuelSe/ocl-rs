@@ -1503,6 +1503,14 @@ def domain_specs():
             "sharedDirection",
             'assertEquals(sameMarks ^ adjacent ? cBondParityEor1 : cBondParityZor2, m.getBondParity(b));',
         ),
+        (
+            "SmilesParser",
+            "if (mNeighbourList.get(j).mPosition > mNeighbourList.get(i).mPosition)",
+            "if (false)",
+            "FourLigandTest",
+            "ringToken",
+            "assertEquals(expected, m.getAtomParity(center));",
+        ),
     ]
 
 

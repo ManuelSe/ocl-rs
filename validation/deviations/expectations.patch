@@ -5730,3 +5730,47 @@
 
    private static StereoMolecule read(int size, String marker, String first, String second) {
      var m =
+--- a/ByteOrderTest.java
++++ b/ByteOrderTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class ByteOrderTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private final ByteArrayArrayComparator comparator = new ByteArrayArrayComparator();
+
+   @Test
+--- a/DoubleInfinityTest.java
++++ b/DoubleInfinityTest.java
+@@ -4,7 +4,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class DoubleInfinityTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   @Test
+   void negative() {
+--- a/LineFindTest.java
++++ b/LineFindTest.java
+@@ -5,7 +5,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class LineFindTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static BufferedReader input(String s) {
+     return new BufferedReader(new StringReader(s));
+--- a/PointGridTest.java
++++ b/PointGridTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class PointGridTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static void check(int x, int y, int dx, int dy, boolean empty) {
+     Point a = new Point(x - dx, y - dy), b = new Point(x, y);

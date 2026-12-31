@@ -880,7 +880,11 @@
     "docking-019",
     "scale-001",
     "numbercodec-001",
-    "spiro-001"
+    "spiro-001",
+    "byteorder-001",
+    "doubleformat-001",
+    "linefind-001",
+    "pointgrid-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

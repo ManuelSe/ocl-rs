@@ -542,9 +542,9 @@
       "public": 213
     },
     "com.actelion.research.io": {
-      "both": 6,
-      "entered": 8,
-      "explicit": 6,
+      "both": 8,
+      "entered": 10,
+      "explicit": 8,
       "public": 12
     },
     "com.actelion.research.jfx.dataformat": {
@@ -566,9 +566,9 @@
       "public": 7
     },
     "com.actelion.research.util": {
-      "both": 579,
-      "entered": 616,
-      "explicit": 582,
+      "both": 589,
+      "entered": 622,
+      "explicit": 592,
       "public": 715
     },
     "com.actelion.research.util.concurrent": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8141,
-    "entered": 8613,
-    "explicit": 8476,
+    "both": 8153,
+    "entered": 8621,
+    "explicit": 8488,
     "public": 10268
   }
 }

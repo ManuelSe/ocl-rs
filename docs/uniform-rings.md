@@ -1,6 +1,8 @@
 # Mirror configurations on uniformly substituted rings
 
-**chirality-006** is pending at S3-A. In a nine-membered example,
+[PR 353](https://github.com/Actelion/openchemlib/pull/353) was opened on December 31.
+
+**chirality-006** was submitted at S3-A. In a nine-membered example,
 the mirror's IDCode is returned when the original IDCode is read and
 encoded again. The error can already be seen after helper preparation
 on the input. A coordinate-free decoder reproduces it. The [earlier

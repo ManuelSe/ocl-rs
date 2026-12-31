@@ -70,8 +70,8 @@ stereo rank. Otherwise a one-to-one pairing is impossible or the
 required two exchanges would preserve the central orientation.
 With interchangeable copies match each arm only once.
 
-The local proposal is pooled with [relative stereo ranking](relative-mirrors.md)
-in canonical-group-010. This evidence concerns absolute configurations.
+The proposal was pooled with [relative stereo ranking](relative-mirrors.md)
+in [PR 357](https://github.com/Actelion/openchemlib/pull/357). This evidence concerns absolute configurations.
 The older eight-leaf limitation remains. All 222 neighbouring tests
 gave unchanged outcomes within each assertion mode for parent versus
 standalone, earlier versus revised pool and previous versus revised

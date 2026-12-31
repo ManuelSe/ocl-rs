@@ -487,3 +487,10 @@ On the pin the constructor throws inside encode before a return
 probe, and decode is only used on the corrected path. Both methods
 are observed on ordinary inputs. There are 1,792 declarations
 without an explicit mapping.
+
+## December 31 · Four ligand positions and utility boundaries
+
+The panel matches 40,855 of 41,799 pairs across 3,340 tests. All
+8,153 signatures have a hit. All 56 added pairs match. The 944
+missing pairs are unchanged. There are 1,780 declarations without
+an explicit mapping.

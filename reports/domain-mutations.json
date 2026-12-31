@@ -1044,6 +1044,12 @@
       "mutated": "4076e7350e8cf990f5f7543186432a9175b22d85c742a9d572b883efe7ae32b7",
       "owner": "SmilesParser",
       "test": "ConjugatedDirectionTest.sharedDirection"
+    },
+    {
+      "assertion": "assertEquals(expected, m.getAtomParity(center));",
+      "mutated": "c1a39f41e051a0c62e5a6524e29e48a600601c7daaa12343cea23035c0590fd9",
+      "owner": "SmilesParser",
+      "test": "FourLigandTest.ringToken"
     }
   ]
 }

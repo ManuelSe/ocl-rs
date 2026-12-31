@@ -609,6 +609,12 @@
         "signatures": 21
       },
       {
+        "component": "com.actelion.research.util.ByteArrayComparator",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 2
+      },
+      {
         "component": "com.actelion.research.chem.StructureTransferData",
         "dependencies": 17,
         "dependenciesMissingOverlap": 7,
@@ -1123,6 +1129,12 @@
         "dependencies": 98,
         "dependenciesMissingOverlap": 62,
         "signatures": 17
+      },
+      {
+        "component": "com.actelion.research.util.ByteArray",
+        "dependencies": 0,
+        "dependenciesMissingOverlap": 0,
+        "signatures": 2
       },
       {
         "component": "com.actelion.research.chem.descriptor.flexophore.MolDistHistVizEncoder",
@@ -1978,8 +1990,8 @@
       }
     ],
     "total": 748,
-    "withCalls": 604,
-    "withEntries": 579,
+    "withCalls": 610,
+    "withEntries": 582,
     "withoutCallables": [
       "com.actelion.research.chem.io.CompoundTableConstants",
       "com.actelion.research.chem.coords.InventorAngle",
@@ -2003,10 +2015,10 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8137,
+      "both": 8149,
       "callable": 9773,
-      "entered": 8319,
-      "explicit": 8472,
+      "entered": 8327,
+      "explicit": 8484,
       "owners": 977
     },
     "restrictedChain": {
@@ -2162,21 +2174,21 @@
       "public": 425
     },
     "support": {
-      "both": 1026,
-      "branch": 3234,
+      "both": 1038,
+      "branch": 3308,
       "branchTotal": 4396,
       "declarations": 1564,
-      "entered": 1082,
-      "explicit": 1034,
-      "line": 8009,
+      "entered": 1090,
+      "explicit": 1046,
+      "line": 8103,
       "lineTotal": 10015,
       "public": 1222
     }
   },
-  "inventory": "a34b9bffdcae7a6379ea078a7993ddc35e1fa9578d2415325f3cef98fcf08067",
+  "inventory": "f852e3ff9a05784da41485cff23e6541730b4b4200cc9262fef6dfdb9cbfd279",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "24898c962e51b6d683e20630ad6e75304b925db3c25f7cee11d4dda04122154b",
+  "records": "56c1f3a1ea2101d47c907965988cc47bfdec6ff2ddf7f4ef57c19dc9e69e6e43",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2204,5 +2216,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "2b1ec1413be6b47154c76979db1ec518010f89cb426bc32e2410c865cd36a9aa"
+  "tests": "2c5ee3c24a3d1fd764d3c005f982366dc99f029ebcf297ae224d9f03df5a3723"
 }

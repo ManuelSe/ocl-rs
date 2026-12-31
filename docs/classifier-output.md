@@ -1,5 +1,7 @@
 # Reaction classification output
 
+[PR 356](https://github.com/Actelion/openchemlib/pull/356) was opened on December 31 for all three findings.
+
 These examples describe changes to mapped graphs. Feasibility and
 stereochemical mechanism are outside the scope of these tests. The
 original classifier can write a log in the working directory. Run

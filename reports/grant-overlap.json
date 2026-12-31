@@ -1,0 +1,149 @@
+{
+  "ccd": {
+    "both": {
+      "families": 224,
+      "rows": 2931
+    },
+    "grantOnly": {
+      "families": 925,
+      "rows": 3449
+    },
+    "neither": {
+      "families": 2635,
+      "rows": 4016
+    },
+    "previousOnly": {
+      "families": 58,
+      "rows": 173
+    }
+  },
+  "checker": "dd2059e46b12595c7b0b245d95eca59ebe859fa08aac337681da299fde2fa8ca",
+  "combined": {
+    "families": 1149,
+    "rows": 6380
+  },
+  "exposedFragments": {
+    "agent": 3667,
+    "reactant": 13009
+  },
+  "exposedRows": {
+    "agent": 2556,
+    "agent+reactant": 1015,
+    "reactant": 10302
+  },
+  "fragments": {
+    "agent": 29118,
+    "product": 37939,
+    "reactant": 98168
+  },
+  "grants": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626",
+  "inputs": {
+    "branched-grants": "5529a0f5221e7274208e3d64f6c90dd3c4d44320a61ab3748e984e29a8e0b5e8",
+    "conjugated": "314434af18bdfee1e836291a5791efc05243b290280befede185479e7e8f5b97",
+    "corpus-overlap": "153dcc6b1669b565f846134e993d6794c135765c51fa962cacf0e3c4209ce726",
+    "grant-alkenes": "5e13f351e2cec916d4ecd754f330b83385d6841f79945fae81fbe9dee4a69b65",
+    "grant-four": "ecafd75454ffbd108906d39e4581ef210e3f4d60ffa82e6c6b96c2ee7df49936",
+    "grant-graphs": "e268c994394b8548b0c687aac1c82d72556fed21256c65516ef4d13e07c61915",
+    "grant-transit": "b8b970987103accf37c666f714784c050ca17a4489dbc8302be8d284b7d31afb",
+    "pubchem": "2472f32212eee94174629104b7d83249b454712453d6ce8999cf628b3e52309c",
+    "pubchem-intervals": "4e65d5b9a048c48bd6d7210d17dbc9c12ab1838172eb7d02d0de9c34e46353eb"
+  },
+  "intersections": {
+    "branched-grants": 605,
+    "branched-grants+conjugated+grant-alkenes+grant-graphs": 48,
+    "branched-grants+conjugated+grant-alkenes+grant-graphs+grant-transit": 2,
+    "branched-grants+conjugated+grant-transit": 1,
+    "branched-grants+grant-alkenes+grant-four+grant-graphs+grant-transit": 19,
+    "branched-grants+grant-alkenes+grant-graphs": 12,
+    "branched-grants+grant-alkenes+grant-graphs+grant-transit": 1,
+    "branched-grants+grant-four": 1,
+    "branched-grants+grant-four+grant-graphs+grant-transit": 7,
+    "branched-grants+grant-four+grant-transit": 7,
+    "branched-grants+grant-graphs+grant-transit": 45,
+    "branched-grants+grant-transit": 7,
+    "conjugated": 1,
+    "conjugated+grant-alkenes+grant-four+grant-graphs": 1,
+    "conjugated+grant-alkenes+grant-four+grant-graphs+grant-transit": 5,
+    "conjugated+grant-alkenes+grant-graphs": 36,
+    "conjugated+grant-alkenes+grant-graphs+grant-transit": 2,
+    "grant-alkenes+grant-four+grant-graphs": 6,
+    "grant-alkenes+grant-four+grant-graphs+grant-transit": 54,
+    "grant-alkenes+grant-graphs": 2526,
+    "grant-alkenes+grant-graphs+grant-transit": 357,
+    "grant-four": 2161,
+    "grant-four+grant-graphs+grant-transit": 1989,
+    "grant-four+grant-transit": 1211,
+    "grant-graphs+grant-transit": 18515,
+    "grant-transit": 10320
+  },
+  "panels": {
+    "branched-grants": {
+      "families": 75,
+      "rows": 1263
+    },
+    "conjugated": {
+      "families": 14,
+      "rows": 240
+    },
+    "grant-alkenes": {
+      "families": 250,
+      "rows": 2870
+    },
+    "grant-four": {
+      "families": 323,
+      "rows": 2975
+    },
+    "grant-graphs": {
+      "families": 919,
+      "rows": 5769
+    },
+    "grant-transit": {
+      "families": 1089,
+      "rows": 6238
+    }
+  },
+  "pubchem": {
+    "both": {
+      "families": 260,
+      "rows": 73817
+    },
+    "grantOnly": {
+      "families": 1966,
+      "rows": 136642
+    },
+    "neither": {
+      "families": 24214,
+      "rows": 134031
+    },
+    "previousOnly": {
+      "families": 193,
+      "rows": 6322
+    }
+  },
+  "rdkit": "2025.09.3",
+  "roles": {
+    "agent": {
+      "families": 22,
+      "rows": 217
+    },
+    "product": {
+      "families": 0,
+      "rows": 0
+    },
+    "reactant": {
+      "families": 1149,
+      "rows": 6380
+    }
+  },
+  "rows": 37939,
+  "sources": {
+    "branched-grants": 755,
+    "conjugated": 96,
+    "grant-alkenes": 3069,
+    "grant-four": 5461,
+    "grant-graphs": 23625,
+    "grant-transit": 32542
+  },
+  "split": "6a9f6283b5675082aad3d931366a7c7adc02638bf12183e14cf8a74450582035",
+  "uniqueStrings": 37939
+}

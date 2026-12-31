@@ -8788,5 +8788,45 @@
     "evidence": "docs/spiro-pairs.md",
     "observed": "With opposite hands on each ring, reversing the junction leaves the IDCode unchanged. An RR ring paired with SS can be called a known enantiomer.",
     "expected": "The junction distinguishes the two enantiomers. The RR/SS arrangement is meso."
+  },
+  {
+    "id": "byteorder-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "ByteOrderTest.prefix",
+    "control": "ByteOrderTest.controls",
+    "evidence": "docs/support-boundaries.md",
+    "observed": "An extra outer row makes both arrays compare as smaller than each other.",
+    "expected": "Only the shorter prefix sorts first."
+  },
+  {
+    "id": "doubleformat-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "DoubleInfinityTest.negative",
+    "control": "DoubleInfinityTest.controls",
+    "evidence": "docs/support-boundaries.md",
+    "observed": "Both infinities are displayed as positive.",
+    "expected": "Only the negative value is prefixed with a minus sign."
+  },
+  {
+    "id": "linefind-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "LineFindTest.empty",
+    "control": "LineFindTest.controls",
+    "evidence": "docs/support-boundaries.md",
+    "observed": "Searching an empty reader throws NullPointerException.",
+    "expected": "An empty stream gives the same missing-field signal as a nonmatching stream."
+  },
+  {
+    "id": "pointgrid-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PointGridTest.upperLimit",
+    "control": "PointGridTest.controls",
+    "evidence": "docs/support-boundaries.md",
+    "observed": "A single point at Integer.MAX_VALUE yields an empty rectangle.",
+    "expected": "Both corners are included, even if they coincide."
   }
 ]

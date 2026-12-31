@@ -1,5 +1,7 @@
 # Two substituted rings at a spiro center
 
+[PR 352](https://github.com/Actelion/openchemlib/pull/352) was opened on December 31.
+
 Use ring sizes 4–7 independently. Each ring has CH(X) on either
 side of the shared carbon. X is F on one ring and Cl on the other.
 For each pair of sizes, mark all four sites and the junction with

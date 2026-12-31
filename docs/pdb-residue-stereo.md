@@ -1,5 +1,7 @@
 # Stereo groups inherited by 3D residues
 
+[PR 355](https://github.com/Actelion/openchemlib/pull/355) was opened on December 31.
+
 [The residue test](../validation/java/src/test/java/PdbResidueStereoTest.java)
 covers pdb-020. The public createResidue contract takes coordinates
 and annotations from atom records and connectivity from a template.

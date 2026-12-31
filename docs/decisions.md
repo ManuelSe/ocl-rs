@@ -2438,3 +2438,26 @@ Keep the original measurement, benchmark and sampling plans outside
 the packet under review. Verify their combined digest independently
 of report receipts. A new review can change the decision about a
 result but cannot establish the rules used before it was collected.
+
+## December 31 · Utility contracts
+
+Keep the unsigned, zero-padded byte comparison separate from the
+signed lexicographic comparators. Preserve each API's prefix rules.
+Review each utility change separately because the four fixes share
+neither call paths nor preconditions. Treat the empty reader expectation
+as an inference from the ordinary missing-field path.
+
+## December 31 · Four explicit ligands
+
+Use graph colours without atom maps to establish constitutional
+distinction. Resolve ring neighbours at the local digit. The virtual
+hydrogen correction for an initial methine is inapplicable to a carbon
+with four explicit neighbours. Keep whole-record sanitation failures
+even when every target fragment passes in isolation.
+
+## December 31 · Product selection and fragment exposure
+
+Preserve the original composition partition. Report a separate
+overlap indicator for each reserved family observed in development
+reactants or agents. Count shared source rows once and retain the
+panel memberships. A product-only split leaves these roles unrestricted.
