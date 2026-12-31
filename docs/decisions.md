@@ -2345,3 +2345,10 @@ Keep resource exhaustion checks outside JUnit in a process with a
 heap and wall time limit. For the call diagnostic retain the
 invoked declaration, actual receiver and predicted override separately.
 A normal return does not certify the declaration body or its semantics.
+
+## December 31 · Compare alkene geometry by mapped references
+
+Use a fixed external map pair for local geometry across changes
+of atom numbering. Keep both raw and transformed observations.
+On the synthetic halogen panel check CIP labels separately.
+Do not read a change in raw bond parity as chemical inversion.

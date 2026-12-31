@@ -1032,6 +1032,12 @@
       "mutated": "221579471b6c26ccbf5c14cfadaecd309c2a2d0293f1e2f703f5d5856edc5973",
       "owner": "docking/scoring/ChemPLP",
       "test": "ZincShellTest.vacancy"
+    },
+    {
+      "assertion": "assertEquals(e ? cBondCIPParityEorP : cBondCIPParityZorM, m.getBondCIPParity(b));",
+      "mutated": "fd49479f8d1adf82ef5b194301b0c1d2774fd7aefe0a77ae36b0ee357281f508",
+      "owner": "IsomericSmilesCreator",
+      "test": "BranchedAlkeneTest.exchange"
     }
   ]
 }

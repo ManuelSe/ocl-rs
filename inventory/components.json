@@ -125,6 +125,7 @@
       "BoronSurfaceTest",
       "BoundaryAuditTest",
       "BoxCoxLawTest",
+      "BranchedAlkeneTest",
       "BranchedCentersTest",
       "BridgeTest",
       "BridgeheadTest",

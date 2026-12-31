@@ -1,0 +1,73 @@
+{
+  "comparison": "569b3cb5c3fe78157e67f207e428776e3b3b040399e044fe8d73c2bd6855e67b",
+  "probe": "1af81cab098015656edb75f65fe35f79ea3d6e22ab7ece457eeba4bd71e6477e",
+  "reports": {
+    "combined": {
+      "counts": {
+        "matched": 17780
+      },
+      "differencesFromPin": {
+        "flipped-smiles-products": 3,
+        "flipped-smiles-reactants": 2,
+        "original-smiles-products": 3,
+        "original-smiles-reactants": 2
+      },
+      "digest": "d55d408434712f94c8f5e81a8aca8f5e5ebbd5fa7c17af0b306c671ee3b8351c",
+      "failures": []
+    },
+    "master": {
+      "counts": {
+        "matched": 17780
+      },
+      "differencesFromPin": {},
+      "digest": "0d81eba38ad71186a3b3aae3656ec3b7295fdbe6523707dad57277bd8827df66",
+      "failures": []
+    },
+    "pin": {
+      "counts": {
+        "matched": 17780
+      },
+      "differencesFromPin": {},
+      "digest": "0d81eba38ad71186a3b3aae3656ec3b7295fdbe6523707dad57277bd8827df66",
+      "failures": []
+    }
+  },
+  "selection": {
+    "counts": {
+      "direction": 741,
+      "duplicate": 31171,
+      "local": 4068,
+      "maps": 240,
+      "noMarks": 1721796,
+      "reserved": 1523,
+      "roles": 13811,
+      "scope": 33949,
+      "selected": 755,
+      "size": 50,
+      "syntax": 833
+    },
+    "groups": 524,
+    "inputs": "f54057f4b24afa8a97e135c0d8dab9ee225654e857706cb8d1f8a9c20ca1eb4c",
+    "maps": "4213b0f76c69928e6afc59634dc5f78d1a16157a497614b250327d008a0c8852",
+    "scanner": "de05a58d0c66d712e539bb73161d0ba822c5b20c5b2ec36ba28218fa622dd3b4",
+    "selector": "6e813ad61cd758d67d8366a203ff9932d9bf792beb264e690ae2a29c2d9f2d6f",
+    "sites": "64b90dd1a2d039de7b70dc150452f0d5899ad05af854bbc16e5e3198c5f28184",
+    "sizes": {
+      "1": 649,
+      "2": 89,
+      "3": 9,
+      "4": 7,
+      "7": 1
+    },
+    "source": "5e91117efdb228642647ff26fc5f41b8babf544ca60b2967d76adf243352b626",
+    "types": {
+      "tetra11": 22,
+      "tetra12": 1,
+      "tetra22": 28,
+      "tri11": 294,
+      "tri12": 15,
+      "tri21": 30,
+      "tri22": 499
+    }
+  }
+}

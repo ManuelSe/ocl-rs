@@ -6,6 +6,7 @@
 |---|---|---|
 | [Whole MMFF94 field](ccd-field.md) | 7,188 fields in both atom orders | External gradient residual on D22 |
 | [Isolated windows](isolated-windows.md) | 110 of 164 pairs present in fresh JVMs | Cached and indirect execution |
+| [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Scale offsets](scale-offset.md) | 320 negative intervals and 2,842 ordinary controls | Narrow scales can lose labels or overflow |
 | [Call instructions](call-windows.md) | Launch-thread attempts and receiver replay | Child and worker activity is separate |
 | [Docking nitrogen](docking-nitrogen.md) | 576 presentations and 92 adjacent tests | Local S2-A correction to the charge assignment |
@@ -545,7 +546,7 @@ time with proposed expectations. The pin produced 1144 differences across
 875 focused regressions and 269 related methods. All 814 distinct paired
 controls passed.
 
-The 3322 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3323 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -640,7 +641,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
-| IsomericSmilesCreator | 443 / 577 | 413 / 598 |
+| IsomericSmilesCreator | 450 / 577 | 425 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |
@@ -661,7 +662,7 @@ is made from internal execution.
 | SVGDepictor | 113 / 123 | 24 / 24 |
 | ScaffoldHelper | 120 / 121 | 91 / 94 |
 | SmilesAtomParser | 313 / 468 | 269 / 517 |
-| SmilesParser | 658 / 820 | 644 / 814 |
+| SmilesParser | 659 / 820 | 647 / 814 |
 | SortedStringList | 65 / 65 | 40 / 40 |
 | StereoIsomerEnumerator | 139 / 139 | 121 / 124 |
 | StereoMolecule | 225 / 238 | 197 / 230 |

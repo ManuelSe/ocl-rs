@@ -1,0 +1,20 @@
+{
+  "checker": "36df1ad3301b0a17d66f9d73512b5a4e29420d65e83bd53e37f4690823cba8c9",
+  "counts": {
+    "backwards": 186,
+    "opposite": 678,
+    "reversed": 1778,
+    "rows": 755,
+    "same": 1100,
+    "sites": 889
+  },
+  "failures": [],
+  "inputs": "f54057f4b24afa8a97e135c0d8dab9ee225654e857706cb8d1f8a9c20ca1eb4c",
+  "rdkit": "2025.09.3",
+  "referenceChanges": {
+    "0": 719,
+    "1": 1056,
+    "2": 3
+  },
+  "sites": "64b90dd1a2d039de7b70dc150452f0d5899ad05af854bbc16e5e3198c5f28184"
+}

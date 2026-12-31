@@ -6,6 +6,16 @@ the domain matrix. Review the [875 pinned findings](upstream-review.md),
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
 
+## December 31 hosted replay of 8b840dd
+
+Both [jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53000192731)
+passed and all 3,322 tests replayed. Public reach and mutations matched.
+Seven of 116,738 counter records differed. The hosted run entered the
+busy-pool fallback in MulticoreExecutor at lines 101 and 108–110.
+The local run also saw an unfinished worker during polling at
+ExhaustiveFragmentsStatistics lines 174–176. These scheduling paths
+changed group coverage. No identical scope or sign-off is claimed.
+
 ## December 31 hosted replay of be0a898
 
 Both [hosted checks](https://github.com/ManuelSe/ocl-rs/actions/runs/52997056284)
@@ -53,6 +63,14 @@ Both [hosted checks](https://github.com/ManuelSe/ocl-rs/actions/runs/52984774477
 passed. The downloaded artifact replayed 3,310 tests. Reach, scope
 and domain mutations matched. All 116,738 package-qualified source
 lines had identical covered and missed instruction and branch counts.
+
+## December 31 substituted double bonds
+
+[Grant records](branched-grants.md) added 889 local sites per side.
+The independent RDKit and Java readings agreed with the lexical
+expectations. Ten raw changes on the combined tree were exactly
+accounted for by index order. The 256 synthetic cases also catch
+the inverted branch comparison mutant.
 
 ## December 31 scale labels and runtime dispatch
 
@@ -1347,10 +1365,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,322 passed, zero skipped |
+| JUnit on the unchanged pin | 3,323 passed, zero skipped |
 | Proposed corrections on the pin | 1,144 expected differences across 875 findings, 814 distinct paired controls passed |
-| Combined local proposals | 3,321 portable checks passed, pin-specific origin check excluded |
-| Targeted mutations | 178 detected at their required assertions |
+| Combined local proposals | 3,322 portable checks passed, pin-specific origin check excluded |
+| Targeted mutations | 179 detected at their required assertions |
 | Public methods and constructors | 8,608 of 10,268 entered, 8,133 both explicitly called and entered |
 | Dependency groups | 578 of 748 entered, 329 with complete callable overlap, zero signed off |
 
@@ -2073,7 +2091,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3322 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3323 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2180,7 +2198,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8468 explicit public targets, 8,608 measured method or constructor entries,
   602 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1070 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1077 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

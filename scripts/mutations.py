@@ -1487,6 +1487,14 @@ def domain_specs():
             "vacancy",
             'assertEquals(expected, pose.getContributions().get("METAL"), 1e-12);',
         ),
+        (
+            "IsomericSmilesCreator",
+            "if (connAtom < parentSA.parent)",
+            "if (connAtom > parentSA.parent)",
+            "BranchedAlkeneTest",
+            "exchange",
+            'assertEquals(e ? cBondCIPParityEorP : cBondCIPParityZorM, m.getBondCIPParity(b));',
+        ),
     ]
 
 

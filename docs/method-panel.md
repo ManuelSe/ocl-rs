@@ -453,3 +453,9 @@ All four new pairs matched, bringing the total to 40,740 of 41,682.
 All 8,133 signatures have an entry. Three newly mapped declarations
 bring the unmapped count to 1,800. Of these, 475 were entered, 1,177
 were unentered and 148 have no counter.
+
+## December 31 · Substituted double bonds
+
+All 17 additional test and declaration pairs matched. The panel now
+matches 40,757 of 41,699 pairs with at least one entry for each of
+8,133 signatures. The same 1,800 declarations remain unmapped.
