@@ -8668,5 +8668,25 @@
     "evidence": "docs/pdb-residue-stereo.md",
     "observed": "Mirror images of alanine are given the same IDCode. An AND group from the template survives on the alpha carbon in six residue types.",
     "expected": "The opposite configurations specified by the 3D coordinates should have distinct identities. No relative stereo group was supplied."
+  },
+  {
+    "id": "smilemixture-002",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "MixtureDrawTest.zeroMass",
+    "control": "MixtureDrawTest.eitherSide",
+    "evidence": "docs/mixture-draw.md",
+    "observed": "Mixture.rand returns 7 for a component of weight zero on draw 9,336 with seed 2477.",
+    "expected": "Only the component at 42 has positive probability. Each cumulative interval excludes its upper endpoint."
+  },
+  {
+    "id": "smilepair-001",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "PairUpdateTest.updates",
+    "control": "PairUpdateTest.wholePoint",
+    "evidence": "docs/fast-pair.md",
+    "observed": "After a distance falls to 3, the minimum is 0. Reinsertion into a singleton returns Float.MAX_VALUE. An increase after a point update can leave the wrong pair.",
+    "expected": "Each result must name two distinct active points at the minimum distance and return that distance. Tied minimizers are interchangeable."
   }
 ]

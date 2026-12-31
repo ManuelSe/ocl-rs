@@ -1,10 +1,35 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
 **Rust CLOSED.** The [dashboard](dashboard.md) records partial evidence across
-the domain matrix. Review the [865 pinned findings](upstream-review.md),
+the domain matrix. Review the [867 pinned findings](upstream-review.md),
 [decision history](decisions.md), [gate](../validation/gate.json) and
 [Bootstrap handoff](bootstrap-handoff.md). No upstream pin or accepted
 reference has changed.
+
+## December 31 mixture boundaries
+
+The [sampler](mixture-draw.md) selects a zero-weight point mass
+on an exact zero. The corrected expectation fails at the intended
+assertion on all six uncorrected samplers. The isolated change,
+updated pool and combined tree bfcbb790 pass. Positive thresholds
+at exact grid values change seeded results. Keep the S1-A item
+inside the existing S2-A proposal. The original revision had no
+approval when it was replaced. No upstream branch was changed.
+
+The [closest pair audit](fast-pair.md) found two failures in the
+package-private FastPair helper. Each partial change corrected its
+own rows. A full scan accepted all 1,557,144 results after both changes.
+The low-impact S1-A proposal remains local. All 449 heads integrated
+in four orders. Keep the pin and proposed outcomes separate. The
+combined tree for the candidate replay is ee6733c6.
+
+The [hosted replay of 54d8d3d](https://github.com/ManuelSe/ocl-rs/actions/runs/52952508792)
+verified 3,287 tests and matched reach, scope and mutation evidence.
+For the new combined candidate, the first Challenge JVM hit its
+120-second wall limit while docking workers were active. After giving
+background work lower priority and pausing new searches near the end
+of that group, the unchanged run completed. All 3,290 portable outcomes
+matched. Keep this resource contention in mind for local replays.
 
 ## December 31 mapped patent records and docking ties
 
@@ -1086,12 +1111,12 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,287 passed, zero skipped |
-| Proposed corrections on the pin | 1,134 expected differences across 865 findings, 804 distinct paired controls passed |
-| Combined local proposals | 3,286 portable checks passed, pin-specific origin check excluded |
+| JUnit on the unchanged pin | 3,291 passed, zero skipped |
+| Proposed corrections on the pin | 1,136 expected differences across 867 findings, 806 distinct paired controls passed |
+| Combined local proposals | 3,290 portable checks passed, pin-specific origin check excluded |
 | Targeted mutations | 171 detected at their required assertions |
-| Public methods and constructors | 8,582 of 10,268 entered, 8,106 both explicitly called and entered |
-| Dependency groups | 575 of 748 entered, 323 with complete callable overlap, zero signed off |
+| Public methods and constructors | 8,585 of 10,268 entered, 8,107 both explicitly called and entered |
+| Dependency groups | 575 of 748 entered, 324 with complete callable overlap, zero signed off |
 
 [Scientific review](release-checks.md), release data, stochastic coverage,
 benchmark breadth and untested API behavior remain open. A passing
@@ -1812,7 +1837,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3287 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3291 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -1831,7 +1856,7 @@ local results for 755251f.
   Refresh the watcher before any new upstream comparison.
   On 8172df5a the [comparison replay](upstream-review.md#upstream-replay-on-2026-12-21)
   passed 349 portable tests with separate expectations for merged changes.
-  All 865 discrepancies remain pending disposition on the unchanged pin.
+  All 867 discrepancies remain pending disposition on the unchanged pin.
 - Twenty tests cover [assignment](assignment-panel.md), [ionization](ionization-panel.md),
   [catalyst stereo](catalyst-stereo.md) and [3D field boundaries](reaction-3d.md).
   Five isolated fixes passed their controls and the combined replay.
@@ -1917,9 +1942,9 @@ local results for 755251f.
   records, all replayed in Java. RDKit rejected eight on valence checks.
   Five failed Java valence, one failed charge and two passed with
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
-- 8441 explicit public targets, 8,582 measured method or constructor entries,
+- 8442 explicit public targets, 8,585 measured method or constructor entries,
   599 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 944 inputs and the resource digest. Verify rejects 17 damaged
+  binds 948 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

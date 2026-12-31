@@ -4,8 +4,9 @@
 [MixtureLawTest](../validation/java/src/test/java/MixtureLawTest.java) exercise the
 bundled Smile implementation through concrete and inherited APIs. The comparison
 covers the OCL copy only. Matrix.randn uses the explicit Gaussian parameters.
-No in-tree production caller of the data fit or Mixture was identified. Random
-sampling, malformed weights and nonfinite input parameters remain outside scope.
+No in-tree production caller of the data fit or Mixture was identified. The [sampling
+follow-up](mixture-draw.md) checks exact probabilities on a finite grid.
+Malformed weights and nonfinite parameters remain outside scope.
 
 ## Independent controls
 

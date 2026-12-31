@@ -189,15 +189,21 @@
         "signatures": 5
       },
       {
+        "component": "smile.stat.distribution.Mixture",
+        "dependencies": 14,
+        "dependenciesMissingOverlap": 9,
+        "signatures": 17
+      },
+      {
         "component": "smile.stat.distribution.GaussianDistribution",
         "dependencies": 17,
-        "dependenciesMissingOverlap": 11,
+        "dependenciesMissingOverlap": 10,
         "signatures": 16
       },
       {
         "component": "smile.regression.GaussianProcessRegression",
         "dependencies": 25,
-        "dependenciesMissingOverlap": 17,
+        "dependenciesMissingOverlap": 16,
         "signatures": 8
       },
       {
@@ -293,7 +299,7 @@
       {
         "component": "com.actelion.research.calc.regression.RegressionMethodContainer",
         "dependencies": 135,
-        "dependenciesMissingOverlap": 97,
+        "dependenciesMissingOverlap": 96,
         "signatures": 16
       },
       {
@@ -1967,16 +1973,16 @@
       "owners": 1
     },
     "publicChain": {
-      "both": 8102,
+      "both": 8103,
       "callable": 9773,
-      "entered": 8290,
-      "explicit": 8437,
+      "entered": 8291,
+      "explicit": 8438,
       "owners": 977
     },
     "restrictedChain": {
       "both": 0,
       "callable": 489,
-      "entered": 286,
+      "entered": 288,
       "explicit": 0,
       "owners": 191
     }
@@ -2060,13 +2066,13 @@
       "public": 1792
     },
     "math": {
-      "both": 1716,
-      "branch": 7650,
+      "both": 1717,
+      "branch": 7659,
       "branchTotal": 9863,
       "declarations": 2409,
-      "entered": 1828,
-      "explicit": 1794,
-      "line": 15613,
+      "entered": 1831,
+      "explicit": 1795,
+      "line": 15634,
       "lineTotal": 18603,
       "public": 2015
     },
@@ -2083,12 +2089,12 @@
     },
     "models": {
       "both": 1365,
-      "branch": 6452,
+      "branch": 6451,
       "branchTotal": 7856,
       "declarations": 1955,
       "entered": 1410,
       "explicit": 1409,
-      "line": 13329,
+      "line": 13327,
       "lineTotal": 14651,
       "public": 1498
     },
@@ -2137,10 +2143,10 @@
       "public": 1222
     }
   },
-  "inventory": "d9e7ca14f3c8b3a061dd1e9f4864112c3f31abca72005d80b8a2ee232d09666e",
+  "inventory": "1c2bc3414a10c551e0f903b91cb7f7eba2bb796fdc8331798b6f154d387a64cc",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "af23e4f9fc9ff60bfec471ab0a3476beda05d267545f47d53b634af98ab81958",
+  "records": "5570bd0c5fc56fc48490e9d9bd4982a77686fae8af5308755c7834eb13dc06f5",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2168,5 +2174,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "8e31486ddc484634aaa2c7354b4fc2746afcea294226eed184c63a2f6f419bcd"
+  "tests": "d0d0a92adc3170ce5073f6b560b6f2817ada309e6aaeff8ff67a6ba19e9e4f87"
 }

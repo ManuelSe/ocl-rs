@@ -1,12 +1,27 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [865 characterizations](../validation/deviations/open.json) remain
+All [867 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 closest pairs
+
+[smilepair-001](fast-pair.md) pools two faults in a package-private
+helper. It is S1-A. The review list has 373 pending proposals for
+684 entries, including 681 pinned cases. Of 867 registered cases,
+185 map to submitted changes and one to the carbon dioxide PR.
+
+### December 31 component selection
+
+[smilemixture-002](mixture-draw.md) is the third finding in
+smilegauss-group-001. Its own rating is S1-A. The pool retains S2-A.
+The updated review has 372 pending proposals covering 683 entries,
+including 680 pinned cases. Of 866 registered cases, 185 map to
+submitted changes and one to the separate carbon dioxide PR.
 
 ### December 31 protein configuration
 
@@ -964,6 +979,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | commandline-001 | The value of query="C=O" is returned as C. When that value is used as SMILES, a one-carbon graph is read instead of a carbonyl. Only the first equals sign should separate the key from its value. | [Controls](command-format.md) · local review |
 | formatter-001 | After the European format is selected, dates use slash separators but the getter still reports SWISS. Parsing a date with no fractional seconds can yield a nonzero millisecond component. The selected mode should be returned by existing and new instances. A fixed whole-second timestamp should parse to the specified instant. | [Controls](command-format.md) · local review |
 | smilegauss-001 | For [1,3] the data constructor returns √2 while the equal-weight fit returns 1. The median at zero spread lies outside the support. At extremely large or small scales a finite log density is lost. The documented maximum-likelihood fit uses the number of observations as divisor. Its scale is 1 in this example. A point mass has its median at its sole value. Changing units leaves the standardized distance unchanged. | [Controls](gaussian-mixture.md) · local review |
+| smilemixture-002 | A zero draw selects a component with no weight. Use half-open cumulative intervals. | [Boundary checks](mixture-draw.md) · local review |
 | smilemixture-001 | Equal unit Gaussians at −2 and 2 return variance 0.5. An observation at 50 contributes zero to the BIC score. The median of a unit Gaussian mixture centred at 10¹⁰ repeats the same bisection step. The variance is 1 + 4 = 5. The single-observation score equals its finite log density. The search should finish when no interior double remains. | [Controls](gaussian-mixture.md) · local review |
 | colorhelper-001 | Brightness 0.5 leaves black unchanged. At factor 255/256, packed 0x40000000 becomes 0x41010100 and AWT throws. A neutral gray should reach the requested brightness and both brighter overloads should preserve alpha. | [Controls](color-helper.md) · local review |
 | highlightmix-001 | The white midpoint is #aaaaaa. The N label and its uniform disk are both #3050f8. A zero-sized highlight can erase another. White remains white. Identical effective disk colors should result in identical label contrast decisions. A zero radius should contribute nothing. | [Controls](color-helper.md) · local review |
@@ -1006,6 +1022,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | queryeditor-001 | X,N drops N. The range 1–2 on FCF still matches FC(F)F. Oxidation +8 throws. A disabled six-membered size blocks an acyclic match. Preserve list entries and inclusive limits, open all supported oxidation states and apply only active ring-size choices. | [Controls](query-editor.md) · local review |
 | substructure-004 | An 8–11 ring query finds all twelve bonds in a 12-membered carbon ring. Exclude all twelve bonds from the 8–11 range while keeping them in the 12 or more range. | [Controls](query-editor.md) · local review |
 | mmffparam-004 | A neutral ten-atom perimeter with two adjacent nitrogens is assigned two charges of −0.5. CCD 2BZ also receives a total charge of −1. Both sums should be zero. A genuine pyrazolide anion must retain its two half charges. | [Controls](mmff-five-ring.md) · local review |
+| smilepair-001 | The nearest pair can be wrong after edge updates or reinsertion. | [Exhaustive checks](fast-pair.md) · local review |
 | smilelinkage-001 | Merging 2 into 0 gives a squared distance of 25 to the remaining point. Reversing the IDs gives 30.625 for the same two merged points. Both centroids are at 1. Squared distance to 6 is 25 and self-distance stays zero. | [Controls](distance-matrices.md) · local review |
 | smilepdist-001 | Two points separated by 3 and 4 give 5 in both triangles when squared and lower-only are both requested. A triangular array throws. Return 25 in the lower triangle and leave the upper triangle untouched. | [Controls](distance-matrices.md) · local review |
 | spanningtree-001 | A triangle with edges 2, 3 and 1 in the upper half returns only the edge of weight 1. Filling the ignored lower entries with 42 changes the result to 43. The two lighter edges connect all three vertices and cost 3, regardless of the lower triangle. | [Controls](distance-matrices.md) · local review |

@@ -868,7 +868,9 @@
     "reaction-017",
     "reaction-018",
     "reaction-019",
-    "pdb-020"
+    "pdb-020",
+    "smilemixture-002",
+    "smilepair-001"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

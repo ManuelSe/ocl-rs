@@ -330,3 +330,11 @@ The 3,287-test panel gave 40,438 matches among 41,379 pairs.
 All 8,106 shared signatures had a match across the two orders,
 with 3,276 tests contributing. All 18 added pairs matched. The
 941 previous gaps remain unchanged.
+
+## December 31 mixture and nearest pair windows
+
+The 3,291-test panel matched 40,452 of 41,393 pairs, including all
+14 additions. At least one match was found for each of 8,107 shared
+signatures and for 3,280 tests. The 941 missed pairs were unchanged.
+The two unmapped audits counted 1,200 unentered methods, 478 entered
+indirectly and 148 without a counter.

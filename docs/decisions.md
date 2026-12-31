@@ -2194,3 +2194,23 @@ Keep tie experiments outside the deterministic Java contract. Test
 every subset for the nine-start fixture. Use exact floating-point
 equality for admission at the cutoff. Separate the order-preserving
 diagnostic from the unchanged implementation.
+
+## December 31 · Zero-mass component selection
+
+Treat the uniform grid as half-open. An exact zero cannot belong to
+an empty leading interval. Preserve the pinned failure separately
+from the proposed correction. Verify the observed seed independently
+by modular integer arithmetic and keep the nearby ticks as controls.
+Do not change weight validation or the fallback for an incomplete sum.
+The sampler change shares Mixture.java with the pending distribution
+proposal, so the pool was revised before review. Preserve the upper
+endpoint compatibility note. The pooled rating stays S2-A.
+
+## December 31 · Dynamic closest pairs
+
+Test every reported pair against a fresh scan of active points.
+Permit ties, preserve ascending endpoints and check the returned
+distance independently. Pool both cache errors. Keep this internal
+helper separate from the public centroid merge proposal because its
+two affected methods have no identified production caller. Include
+the single-edge increase after a whole-point refresh in the regression.

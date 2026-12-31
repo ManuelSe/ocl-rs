@@ -645,7 +645,7 @@
     },
     "smile.clustering": {
       "both": 31,
-      "entered": 38,
+      "entered": 40,
       "explicit": 33,
       "public": 44
     },
@@ -716,9 +716,9 @@
       "public": 59
     },
     "smile.stat.distribution": {
-      "both": 34,
-      "entered": 35,
-      "explicit": 46,
+      "both": 35,
+      "entered": 36,
+      "explicit": 47,
       "public": 49
     },
     "smile.util": {
@@ -736,9 +736,9 @@
   },
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
   "totals": {
-    "both": 8106,
-    "entered": 8582,
-    "explicit": 8441,
+    "both": 8107,
+    "entered": 8585,
+    "explicit": 8442,
     "public": 10268
   }
 }

@@ -5599,3 +5599,25 @@
 
    private static Molecule3D residue(String name, int sign, boolean reverse, boolean useMap) {
      String[] labels = {"CA", "N", "C", "O", "CB"};
+--- a/MixtureDrawTest.java
++++ b/MixtureDrawTest.java
+@@ -6,7 +6,7 @@
+ import smile.stat.distribution.Mixture;
+
+ class MixtureDrawTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+   private static final int GRID = 1 << 24;
+
+   // Only the selector advances the stream. The components are point masses.
+--- a/PairUpdateTest.java
++++ b/PairUpdateTest.java
+@@ -4,7 +4,7 @@
+ import smile.clustering.linkage.SingleLinkage;
+
+ class PairUpdateTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static final class Distances extends SingleLinkage {
+     float edge = 8;

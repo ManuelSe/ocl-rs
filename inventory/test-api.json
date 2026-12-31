@@ -25041,6 +25041,22 @@
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
     "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
   ],
+  "MixtureDrawTest.eitherSide": [
+    "smile.math.Math#random()D",
+    "smile.math.Math#setSeed(J)V",
+    "smile.stat.distribution.GaussianDistribution#<init>(DD)V",
+    "smile.stat.distribution.Mixture#<init>(Ljava/util/List;)V",
+    "smile.stat.distribution.Mixture#rand()D",
+    "smile.stat.distribution.Mixture$Component#<init>(DLsmile/stat/distribution/Distribution;)V"
+  ],
+  "MixtureDrawTest.zeroMass": [
+    "smile.math.Math#random()D",
+    "smile.math.Math#setSeed(J)V",
+    "smile.stat.distribution.GaussianDistribution#<init>(DD)V",
+    "smile.stat.distribution.Mixture#<init>(Ljava/util/List;)V",
+    "smile.stat.distribution.Mixture#rand()D",
+    "smile.stat.distribution.Mixture$Component#<init>(DLsmile/stat/distribution/Distribution;)V"
+  ],
   "MixtureLawTest.distributionIdentities": [
     "smile.stat.distribution.GaussianDistribution#<init>(DD)V",
     "smile.stat.distribution.Mixture#<init>(Ljava/util/List;)V",
@@ -30133,6 +30149,12 @@
     "com.actelion.research.chem.SmilesParser#<init>()V",
     "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
     "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V"
+  ],
+  "PairUpdateTest.updates": [
+    "smile.clustering.linkage.SingleLinkage#<init>([[D)V"
+  ],
+  "PairUpdateTest.wholePoint": [
+    "smile.clustering.linkage.SingleLinkage#<init>([[D)V"
   ],
   "PairedOrderTest.columnOrders": [
     "smile.math.Math#sort([[D)[[I",
