@@ -539,3 +539,10 @@ S. The direct structural checks still succeed.
 In SVMRegression.setGamma double the supplied gamma. Require the
 prediction check against exact powers of two in [CubeSvrTest](cube-svr.md)
 to fail. Both fitted and off-grid predictions enter the maximum error.
+
+## Relative parity pairs
+
+In Canonizer the single-feature deletion was extended to groups
+of two. RootedRingTest.axisParities then found a missing assigned
+parity at line 106 in the synthetic even cycle. The negative control
+uses the pin independently of the uniform-ring correction.

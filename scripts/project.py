@@ -569,6 +569,7 @@ def main():
             run(sys.executable, "scripts/test_opposite_paths.py")
             run(sys.executable, "scripts/test_pose_paths.py")
             run(sys.executable, "scripts/test_pose_search.py")
+            run(sys.executable, "scripts/test_redock.py")
             run(sys.executable, "scripts/test_receivers.py")
             run(sys.executable, "scripts/test_unmapped_audit.py")
             run(sys.executable, "scripts/test_inventory.py")

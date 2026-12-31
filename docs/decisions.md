@@ -2240,3 +2240,16 @@ exhaustive six-vertex cycle check. The receiver fixture uses the
 already prepared JUnit classpath. Keep the receipt replay after all
 four verification stages in CI, since it requires complete receipts.
 Keep NumPy and Gemmi checks in the documented comparison environments.
+
+## December 31 · Ring reflection and pose assignment
+
+Separate individual pseudo flags, molecular handedness and reversible
+identity. A superimposable mirror follows from a labelled graph mapping
+that respects the local orders. Test this before allowing a whole ring
+to be inverted. Count repeat failures from one mechanism as one review
+item. Protect already stable absolute IDs in the candidate comparison.
+
+Measure redocking in the receptor frame twice using different assignment
+algorithms. Retain the stricter nitrogen roles alongside the resonance
+comparison. Report search conditions and repetitions separately. The
+native-defined site and retained calcium limit interpretation.

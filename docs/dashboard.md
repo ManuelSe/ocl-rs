@@ -1,9 +1,12 @@
 # Java Reference Validation 1.0 · 2026-12-31
 
-**Rust CLOSED.** 868 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
+**Rust CLOSED.** 869 [pinned discrepancies](../validation/deviations/open.json) await review. No computational component has complete sign-off.
 
 | Workstream | Executable evidence | Remaining risk |
 |---|---|---|
+| [Uniform rings](uniform-rings.md) | 8,184 patterns, 16,164 relative cases on candidate | 458 mirrored ID round trips on pin |
+| [Single chlorine](rooted-rings.md) | 4,092 classes and 186 meso identities | Saturated rings through size 12 |
+| [Trypsin redocking](redocking.md) | 768 runs with 3,072 checked poses | One native-defined site |
 | [Peptide sequence](peptide-order.md) | 336 pairs and ten assemblies per build | Nine missed contacts on master |
 | [Native reaction graphs](grant-graphs.md) | 23,625 records, 1,932,215 bonds | Aromatic shifts checked separately |
 | [Mapped hydrogens](grant-hydrogens.md) | 1,504,112 atoms in six states per run | No separate H atom tokens |
@@ -519,11 +522,11 @@
 | [Corpus comparisons](chains.md) | 265,719 synthetic inputs and 4,999 NCI records | Eight sanitization differences classified, no release holdout |
 
 The [correction check](correction-checks.md) runs the full suite a second
-time with proposed expectations. The pin produced 1137 differences across
-868 focused regressions and 269 related methods. All 807 distinct paired
+time with proposed expectations. The pin produced 1138 differences across
+869 focused regressions and 269 related methods. All 808 distinct paired
 controls passed.
 
-The 3295 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3300 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -618,7 +621,7 @@ is made from internal execution.
 | ExtendedMoleculeFunctions | 990 / 1004 | 581 / 617 |
 | IDCodeParser | 14 / 14 | 0 / 0 |
 | IDCodeParserWithoutCoordinateInvention | 777 / 1231 | 536 / 820 |
-| IsomericSmilesCreator | 437 / 577 | 406 / 598 |
+| IsomericSmilesCreator | 443 / 577 | 413 / 598 |
 | IsotopeHelper | 16 / 16 | 10 / 10 |
 | MarkushStructure | 136 / 137 | 99 / 102 |
 | MolecularFormula | 78 / 181 | 48 / 72 |

@@ -1097,6 +1097,7 @@
   "TreeWalkTest.emptyFragment": "java.lang.ArrayIndexOutOfBoundsException emptyFragment:438",
   "TreeWalkTest.matchedRoots": "org.opentest4j.AssertionFailedError exhaustiveRoots:362",
   "TreeWalkTest.rejectedSearch": "org.opentest4j.AssertionFailedError rejectedSearch:410",
+  "UniformRingTest.chiralPatterns": "org.opentest4j.AssertionFailedError chiralPatterns:80",
   "UniqueViewsTest.editViews": "org.opentest4j.AssertionFailedError editViews:119",
   "UniqueViewsTest.noFrames": "java.lang.ArrayIndexOutOfBoundsException noFrames:268",
   "VectorGeometryAuditTest.equalityContract": "org.opentest4j.AssertionFailedError equalityContract:147",

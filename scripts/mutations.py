@@ -1439,6 +1439,14 @@ def domain_specs():
             "predictions",
             "assertTrue(worst < TOL,",
         ),
+        (
+            "Canonizer",
+            "if (pseudoParitiesInGroup == 1)",
+            "if (pseudoParitiesInGroup <= 2)",
+            "RootedRingTest",
+            "axisParities",
+            "else assertTrue(p == cAtomParity1 || p == cAtomParity2);",
+        ),
     ]
 
 

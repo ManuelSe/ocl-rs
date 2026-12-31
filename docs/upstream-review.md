@@ -1,12 +1,21 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [868 characterizations](../validation/deviations/open.json) remain
+All [869 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
 
 See the [December 27 count and review sample](review-calibration.md)
 for the distinction between proposals and confirmed defects.
+
+### December 31 chiral rings
+
+[chirality-006](uniform-rings.md) is in local review at S3-A. The
+458 affected IDCode patterns and 208 affected exports are observations
+of one normalization defect. The earlier meso case is already submitted
+as #309. Both changes composed with all other tracked proposals in
+four orders. At registration 375 local drafts covered 686 entries,
+683 of them pinned. No earlier draft or approval was replaced.
 
 ### December 31 peptide sequence
 
@@ -970,6 +979,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | sar-002 | Two varying positions on F–C–Cl are accepted starting at R16. The second exit vector is assigned 17 and its atom label is R1. With 17 positions and default numbering a cleared scaffold is dereferenced. The method documents a maximum group number of 16. An affected scaffold should be skipped and false returned. Other valid scaffolds should still be processed. | [Controls](scaffold-exits.md) · local review |
 | subgraph-004 | The aliphatic extraction helper includes whole methylated benzene rings as long as one carbon is non-aromatic. Fewer than half of the atoms in the candidate group must be aromatic for this filter to accept it. | [Controls](scaffold-exits.md) · local review |
 | subgraph-005 | Pentane returns no groups and all normal weights. Extending butane loses the new end group. Benzene and cyclohexane throw NullPointerException. Both two-carbon end groups should be mandatory. Each six-membered ring should yield a single group in general extraction. | [Controls](flexophore-wrappers.md) · local review |
+| chirality-006 | Absolute ring configurations can be inverted during pseudo parity normalization. An encoded enantiomer must retain its handedness. | [Ring controls](uniform-rings.md) · local review |
 | chirality-005 | The same fully specified molecule gives two IDCodes. Three absolute centers become relative after one encoding is read back. Both drawings must give one IDCode and preserve all absolute configurations. The mirror-symmetric compound has one meso form. | [Controls](nested-mirrors.md) · local review |
 | iocl-001 | Both redirect overloads and copy(InputStream, File) close the input. In UTF-8, é across byte 512 becomes two replacement characters. Writing the same text throws BufferOverflowException. Caller-owned streams should remain open as documented. Text should survive a buffer boundary and all encoded bytes should be written. | [Controls](iocl.md) · local review |
 | editorstate-001 | A newly installed nitrogen-15 ammonium ion is overwritten with ethanol and the editor reports zero reactants. The current labelled ion should remain the sole reactant, as in a new editor. | [Controls](editor-headless.md) · local review |

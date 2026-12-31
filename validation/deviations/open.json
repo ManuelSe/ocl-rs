@@ -8698,5 +8698,15 @@
     "evidence": "docs/peptide-order.md",
     "observed": "Two adjacent glycines with the same author number are disconnected when the inserted residue comes first. The current parent loses nine links in 3PTB.",
     "expected": "The peptide at 1.33 Å must be connected regardless of whether 7A precedes 7. The deposited chain in 3PTB has 222 adjacent pairs."
+  },
+  {
+    "id": "chirality-006",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "UniformRingTest.chiralPatterns",
+    "control": "UniformRingTest.superimposable",
+    "evidence": "docs/uniform-rings.md",
+    "observed": "A nine-membered fluorinated ring is labelled nonchiral. Its IDCode is read back as the opposite enantiomer.",
+    "expected": "The two enantiomers are distinct. Encoding and decoding must preserve the one that was supplied."
   }
 ]

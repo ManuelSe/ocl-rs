@@ -345,3 +345,12 @@ The 3,295-test panel matched 40,494 of 41,435 pairs. All 42 additions
 matched. The previous 941 misses were unchanged. All 8,112 shared
 signatures and 3,284 tests had a match. The repeated unmapped audits
 counted 1,195 unentered, 478 indirect and 148 without a counter.
+
+## December 31 cyclic handedness windows
+
+The 3,300-test panel matched 40,553 of 41,494 pairs. All 59 new
+pairs matched. The same 941 pairs remained outside their declared
+windows. At least one match was recorded for each of the 8,112
+shared signatures and for 3,289 tests. Both unmapped audits recorded
+1,195 unentered signatures, 478 indirect entries and 148 without
+a counter.

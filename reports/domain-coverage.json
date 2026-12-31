@@ -460,11 +460,11 @@
     },
     "com.actelion.research.chem.IsomericSmilesCreator": {
       "BRANCH": [
-        406,
+        413,
         598
       ],
       "LINE": [
-        437,
+        443,
         577
       ],
       "METHOD": [

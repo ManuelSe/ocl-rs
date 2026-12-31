@@ -996,6 +996,12 @@
       "mutated": "1f9c04c5e17aec3957296bcce12bb2a00fe1a2e193d44da55e52af07f04d2e00",
       "owner": "com.actelion.research.calc.regression.svm.SVMRegression",
       "test": "CubeSvrTest.predictions"
+    },
+    {
+      "assertion": "else assertTrue(p == cAtomParity1 || p == cAtomParity2);",
+      "mutated": "13730cfe9eef405764d4fbd36a84d6c821f4ff023b7224d0c85c77fc6d48d80b",
+      "owner": "Canonizer",
+      "test": "RootedRingTest.axisParities"
     }
   ]
 }

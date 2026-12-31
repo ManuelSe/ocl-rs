@@ -1,0 +1,67 @@
+{
+  "capture": "ace1bc60483f098ca95168e7b0c4813e3d2f62997e1ac89ce40a9a132fa413e4",
+  "checker": "ed01e4da34cc87c971ff4f75764683c859bbc28371e6eae646360cb3f1296ca8",
+  "rdkit": "2025.09.3",
+  "rows": [
+    {
+      "classes": 4,
+      "meso": 2,
+      "n": 3,
+      "words": 8
+    },
+    {
+      "classes": 8,
+      "meso": 4,
+      "n": 4,
+      "words": 16
+    },
+    {
+      "classes": 16,
+      "meso": 4,
+      "n": 5,
+      "words": 32
+    },
+    {
+      "classes": 32,
+      "meso": 8,
+      "n": 6,
+      "words": 64
+    },
+    {
+      "classes": 64,
+      "meso": 8,
+      "n": 7,
+      "words": 128
+    },
+    {
+      "classes": 128,
+      "meso": 16,
+      "n": 8,
+      "words": 256
+    },
+    {
+      "classes": 256,
+      "meso": 16,
+      "n": 9,
+      "words": 512
+    },
+    {
+      "classes": 512,
+      "meso": 32,
+      "n": 10,
+      "words": 1024
+    },
+    {
+      "classes": 1024,
+      "meso": 32,
+      "n": 11,
+      "words": 2048
+    },
+    {
+      "classes": 2048,
+      "meso": 64,
+      "n": 12,
+      "words": 4096
+    }
+  ]
+}
