@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sizes": [4, 16, 64, 256, 512, 1024],
+  "batch": [4096, 1024, 256, 16, 4, 1],
+  "patterns": ["open", "fixed", "forced", "short"],
+  "warmups": 5,
+  "samples": 9,
+  "forks": 4,
+  "workers": [1, 2],
+  "jvm": ["-ea", "-Xms128m", "-Xmx512m", "-Xss512k", "-XX:ActiveProcessorCount=2", "-XX:+UseSerialGC"]
+}

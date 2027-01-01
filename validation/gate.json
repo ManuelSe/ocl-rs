@@ -899,7 +899,8 @@
     "force-021",
     "torsion-007",
     "torsion-008",
-    "torsion-009"
+    "torsion-009",
+    "mapper-007"
   ],
   "missing": [
     "complete computational API and behavioural coverage",

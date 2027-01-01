@@ -595,3 +595,13 @@ The 512 docking searches and the shape audit run outside JUnit.
 The method report was unchanged apart from its input binding.
 All 8,233 overlapping signatures had a match and 41,557 of 42,510
 pairs matched. The unreferred signature audit was unchanged.
+
+## January 1 · Mapping constraints and tautomer sequences
+
+All 77 new pairs matched. Across 3,425 tests, 41,634 of 42,587
+pairs matched and all 8,247 overlapping signatures had a match.
+The same 953 pairs missed. All 14 newly referenced signatures
+already had suite-wide hits. MappingScorer and TautomerHelper bring
+the number of groups with full overlap to 345. The 1,681 signatures
+without a direct reference include 383 hits, 1,154 misses and 144
+without counters.

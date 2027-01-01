@@ -5939,3 +5939,14 @@
    private static final String ID = "gGQHBHaIfjiQIChqSfmu`tH<";
 
    @Test
+--- a/IonVetoTest.java
++++ b/IonVetoTest.java
+@@ -6,7 +6,7 @@
+ import org.junit.jupiter.api.Test;
+
+ class IonVetoTest {
+-  private static final boolean PIN = true;
++  private static final boolean PIN = false;
+
+   private static StereoMolecule read(String smiles) {
+     StereoMolecule m = new SmilesParser().parseMolecule(smiles);

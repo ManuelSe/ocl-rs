@@ -1599,6 +1599,22 @@ def domain_specs():
             "higherParentFirst",
             "assertEquals(cAtomCIPParitySorP, example.getAtomCIPParity(1));",
         ),
+        (
+            "TautomerHelper",
+            "new IntArrayComparator().compare(encoding, o.encoding)",
+            "new IntArrayComparator().compare(o.encoding, encoding)",
+            "TautomerSequenceTest",
+            "allAlignments",
+            "if (n > 0) assertEquals(-1, compare(offset, previous, current));",
+        ),
+        (
+            "reaction/mapping/ReactionCenterMapper",
+            "if (!veto) {",
+            "if (true) {",
+            "CenterAssignmentTest",
+            "vetoLeavesNoPermutation",
+            "assertEquals(-1e10f, center.completeAndScoreMapping());",
+        ),
     ]
 
 

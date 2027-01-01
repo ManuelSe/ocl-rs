@@ -1,6 +1,6 @@
 # OpenChemLib review queue · 2026-12-31
 
-All [896 characterizations](../validation/deviations/open.json) remain
+All [897 characterizations](../validation/deviations/open.json) remain
 pending on the reference pin. Merge and submission status are recorded per finding.
 A passing characterization records what happened. Each must
 be reviewed when its result changes.
@@ -742,6 +742,7 @@ srsearch-004 and substructure-002. Keep them out of the pinned total.
 | mapper-003 | Both carbon atoms of ethane are mapped, but zero is returned by getMappedAtomCount(). All newly assigned pairs should be counted once. | [Controls](reaction-mapping.md) · local review |
 | mapper-004 | A carbon bearing an explicit carbon-13 label can be paired with an unlabeled carbon during graph expansion. The same isotope constraint as in reaction center mapping should be applied. Oxygen can still be matched. | [Controls](reaction-mapping.md) · [PR 344](https://github.com/Actelion/openchemlib/pull/344) open |
 | mapper-005 | A NullPointerException is thrown when a reaction rule is built from a mapped reaction encoded without coordinates. The same penalty should be returned for the rule with or without the optional coordinates. | [Controls](reaction-mapping.md) · local review |
+| mapper-007 | Equivalent ions can be left unmatched when an earlier assignment is kept despite a veto. | [Evidence](ion-paths.md) · mapper-group-002 S2-A |
 | mapper-006 | With setMaximumRuleTries(1), no rule is applied even when the first matching rule improves the mapping. One actual application should be allowed. Unmatched rules should not use up the limit. | [Controls](reaction-mapping.md) · local review |
 | flexmatch-010 | When the base point differs only at the highest matched query index, the two assignments compare equal even though their hash codes can differ. Every assigned pair should be compared. Insertion order and similarity score should remain irrelevant. | [Controls](graph-assignments.md) · local review |
 | chirality-004 | The mirror image has the same IDCode, yet both structures are labelled this enantiomer. The mirror image is superimposable by a half-turn. The structure is meso. | [Controls](inversion-rings.md) · [PR 309](https://github.com/Actelion/openchemlib/pull/309) open |

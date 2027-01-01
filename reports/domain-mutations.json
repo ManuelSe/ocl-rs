@@ -1116,6 +1116,18 @@
       "mutated": "9c76c8e18d506c15b99bb58d38b00d4e2a486644114cc86c555a96cfc087a9e7",
       "owner": "Canonizer",
       "test": "ThirdSphereTest.higherParentFirst"
+    },
+    {
+      "assertion": "if (n > 0) assertEquals(-1, compare(offset, previous, current));",
+      "mutated": "7b833d71ea2b71387ebb37fc39abfd8544e40dc2b47706cb9c9013982ba4fb2e",
+      "owner": "TautomerHelper",
+      "test": "TautomerSequenceTest.allAlignments"
+    },
+    {
+      "assertion": "assertEquals(-1e10f, center.completeAndScoreMapping());",
+      "mutated": "e4292e12eb1278653b48baae4bd233c0b71d76abc28d2e0d2661967bc97c5f14",
+      "owner": "reaction/mapping/ReactionCenterMapper",
+      "test": "CenterAssignmentTest.vetoLeavesNoPermutation"
     }
   ]
 }

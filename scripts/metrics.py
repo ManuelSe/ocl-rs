@@ -1471,8 +1471,9 @@ def check_tests(cases):
             "torsion-007",
             "torsion-008",
             "torsion-009",
+            "mapper-007",
         }
-        and len(deviations) == len(gate["unresolved"]) == 896,
+        and len(deviations) == len(gate["unresolved"]) == 897,
         "review discrepancy registry",
     )
     for d in deviations:

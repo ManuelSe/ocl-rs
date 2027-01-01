@@ -519,6 +519,7 @@
   "IoAuditTest.atomListTruncation": "org.opentest4j.AssertionFailedError atomListTruncation:107",
   "IoAuditTest.labelRemapping": "org.opentest4j.AssertionFailedError labelRemapping:162",
   "IoAuditTest.threeHydrogenLoss": "org.opentest4j.AssertionFailedError threeHydrogenLoss:67",
+  "IonVetoTest.alternatingPath": "org.opentest4j.AssertionFailedError alternatingPath:26",
   "IonizationAuditTest.formicAcid": "java.lang.ArrayIndexOutOfBoundsException formicAcid:77",
   "IonizationAuditTest.isolatedOxygen": "java.lang.ArrayIndexOutOfBoundsException features:40",
   "IonizationAuditTest.separatedImine": "org.opentest4j.AssertionFailedError features:41",

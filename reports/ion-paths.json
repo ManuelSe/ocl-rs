@@ -1,0 +1,123 @@
+{
+  "files": {
+    "current26": "83b3b416483dc660b3c308b330a385de5c40e999c7417f349ac91fcecc349069",
+    "master": "83b3b416483dc660b3c308b330a385de5c40e999c7417f349ac91fcecc349069",
+    "pin": "83b3b416483dc660b3c308b330a385de5c40e999c7417f349ac91fcecc349069",
+    "repair": "3c6b423db5cdca0093eeee0b69b42dceff1cfd203c67c2ee89c49df2dae38064",
+    "union95": "83b3b416483dc660b3c308b330a385de5c40e999c7417f349ac91fcecc349069"
+  },
+  "totals": {
+    "1x1": {
+      "cases": 2,
+      "changed": 0,
+      "full": 1,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "1x2": {
+      "cases": 4,
+      "changed": 0,
+      "full": 3,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "1x3": {
+      "cases": 8,
+      "changed": 0,
+      "full": 7,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "1x4": {
+      "cases": 16,
+      "changed": 0,
+      "full": 15,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "2x1": {
+      "cases": 4,
+      "changed": 0,
+      "full": 3,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "2x2": {
+      "cases": 16,
+      "changed": 1,
+      "full": 7,
+      "newFull": 1,
+      "pairsRestored": 1
+    },
+    "2x3": {
+      "cases": 64,
+      "changed": 4,
+      "full": 46,
+      "newFull": 4,
+      "pairsRestored": 4
+    },
+    "2x4": {
+      "cases": 256,
+      "changed": 11,
+      "full": 221,
+      "newFull": 11,
+      "pairsRestored": 11
+    },
+    "3x1": {
+      "cases": 8,
+      "changed": 0,
+      "full": 7,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "3x2": {
+      "cases": 64,
+      "changed": 4,
+      "full": 46,
+      "newFull": 4,
+      "pairsRestored": 4
+    },
+    "3x3": {
+      "cases": 512,
+      "changed": 95,
+      "full": 247,
+      "newFull": 79,
+      "pairsRestored": 95
+    },
+    "3x4": {
+      "cases": 4096,
+      "changed": 649,
+      "full": 3125,
+      "newFull": 605,
+      "pairsRestored": 649
+    },
+    "4x1": {
+      "cases": 16,
+      "changed": 0,
+      "full": 15,
+      "newFull": 0,
+      "pairsRestored": 0
+    },
+    "4x2": {
+      "cases": 256,
+      "changed": 11,
+      "full": 221,
+      "newFull": 11,
+      "pairsRestored": 11
+    },
+    "4x3": {
+      "cases": 4096,
+      "changed": 649,
+      "full": 3125,
+      "newFull": 605,
+      "pairsRestored": 649
+    },
+    "4x4": {
+      "cases": 65536,
+      "changed": 21857,
+      "full": 37823,
+      "newFull": 17663,
+      "pairsRestored": 22343
+    }
+  }
+}

@@ -2607,3 +2607,12 @@ Keep the first and closest returned poses separate. The 2 Å cutoff
 cannot replace per-pose distances or demonstrate search equivalence.
 For shape overlap, evaluate both the published cutoff and the full
 integral on the same two poses. Use the latter for explanation only.
+
+## January 1 · Vetoes and assignment counts
+
+Keep the first pass intact for already maximal ion assignments.
+Check [maximum cardinality](ion-paths.md) independently of the choice
+between equivalent ions. Keep the separate [bonded permutation](center-assignments.md)
+tests and record costs for artificial large classes. For [tautomer
+sequences](tautomer-sequence.md) separate representational order from
+the count of chemically distinct structures.

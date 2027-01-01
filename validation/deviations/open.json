@@ -8978,5 +8978,15 @@
     "evidence": "docs/torsion-cycle.md",
     "observed": "The range from 60° to 86° is available but the strain class at 75° is reported as missing.",
     "expected": "The strain class should be green for the stored range. Unknown torsions should still be reported as missing."
+  },
+  {
+    "id": "mapper-007",
+    "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
+    "status": "pending-maintainer-review",
+    "test": "IonVetoTest.alternatingPath",
+    "control": "IonVetoTest.allowedAndImpossible",
+    "evidence": "docs/ion-paths.md",
+    "observed": "Only the first sodium ion on each side is mapped. Both arrays are [1, 0].",
+    "expected": "Both ions can be matched by exchanging the product assignments, giving [1, 2] and [2, 1]."
   }
 ]
