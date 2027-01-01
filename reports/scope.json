@@ -2094,10 +2094,10 @@
       "owners": 977
     },
     "restrictedChain": {
-      "both": 35,
+      "both": 44,
       "callable": 489,
-      "entered": 289,
-      "explicit": 35,
+      "entered": 296,
+      "explicit": 44,
       "owners": 191
     }
   },
@@ -2158,13 +2158,13 @@
       "public": 575
     },
     "identity": {
-      "both": 84,
-      "branch": 3171,
+      "both": 89,
+      "branch": 3199,
       "branchTotal": 3872,
       "declarations": 137,
-      "entered": 94,
-      "explicit": 86,
-      "line": 3801,
+      "entered": 99,
+      "explicit": 91,
+      "line": 3836,
       "lineTotal": 4584,
       "public": 101
     },
@@ -2213,13 +2213,13 @@
       "public": 1498
     },
     "reactions": {
-      "both": 243,
-      "branch": 4258,
+      "both": 247,
+      "branch": 4281,
       "branchTotal": 6922,
       "declarations": 421,
-      "entered": 273,
-      "explicit": 257,
-      "line": 6266,
+      "entered": 275,
+      "explicit": 261,
+      "line": 6288,
       "lineTotal": 8574,
       "public": 292
     },
@@ -2257,10 +2257,10 @@
       "public": 1222
     }
   },
-  "inventory": "c9f1750a9aa343d13b3381d1a8a89104d7ffc7dadc40308b548d044eb39cf2f1",
+  "inventory": "95a8b6498521df46471206cf6ca92c7d699f243cde452a6a6bb755e0c7aec2ce",
   "jar": "e11b6207c78d1548bc5b8e71e95fbf02a7e744caaa0101fcb793a0a7955cdced",
   "pin": "8b796f0e9e24d0e216baf42419806ed62f863ccf",
-  "records": "74fbf329e7506d224bf92b22714854a80686a87eb7218c4b34441a31a5feec67",
+  "records": "fe34cb9317eae3da9622db3bb977c1ce411adcf7480664b08ed2d6be0cab65c4",
   "signatures": {
     "inheritedByPublic": {
       "externalEither": 2,
@@ -2288,5 +2288,5 @@
     }
   },
   "status": "pending-independent-review",
-  "tests": "674a5aa8b961edbd124317f9bfd95443167c3d374172a972fe6d39c919e00584"
+  "tests": "b91ce50ff1d564f339a8c1861ddb01a2cbf93a61b6a4ae81e54492ca7bc92058"
 }

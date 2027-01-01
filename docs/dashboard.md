@@ -16,6 +16,8 @@
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
 | [Population replay](population-replay.md) | Six captures, 2,186 frames and 1,024 first returns | Ordered seed and geometric checks on one protocol |
+| [Four rotors](four-rotors.md) | 42,312 comparisons, 4,929,221 returned conformers and two schedules | Traversal can change complete paths at the same seed |
+| [Internal ordering and fragments](internal-orders.md) | Five tests and two reversed priorities | Some production call sites are inactive |
 | [Periodic torsion lookup](torsion-cycle.md) | 7,705 IDs, 360 integer angles, four merge spans | Weighted merging, circular strain and 227 missing lookups |
 | [Torsion profiles](torsion-profile.md) | Four symmetry classes, inverse, weighted merges | Discrete peaks and bins |
 | [Mapping state](mapping-node.md) | Ring closures and 864 searches | Small asymmetric hosts with one disjoint match at most |
@@ -575,7 +577,7 @@ time with proposed expectations. The pin produced 1165 differences across
 896 focused regressions and 269 related methods. All 835 distinct paired
 controls passed.
 
-The 3410 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3415 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -626,16 +628,16 @@ The [area breakdown](scope.md) links the call and runtime evidence to
 the full public signature list. The [run check](run-evidence.md) verifies
 that these reports and mutation results share the same inputs.
 
-[Explicit calls](../inventory/test-api.json) reach 8564 of 13,582 public
-declarations, leaving 5,018 without explicit calls. The denominator includes
+[Explicit calls](../inventory/test-api.json) reach 8573 of 13,582 public
+declarations, leaving 5,009 without explicit calls. The denominator includes
 types, fields and deferred UI. [Inventory](../inventory/coverage.md) includes
 911 files, 22,178 declarations, 85 resources, 748 dependency groups, 613
 partial groups and no exclusions. The [inventory audit](inventory-audit.md) reconciles
 61 constructors, classifies 1,281 compiled-only entries and 68 dynamic
 expressions and retains eight unlinked assets.
 
-Of 10,268 public methods and constructors, [8,623 were entered](../reports/reach.json)
-(84.0%), 8564 were explicitly called (83.4%) and 8224 were both entered and explicitly called. 340 targets without a measured entry
+Of 10,268 public methods and constructors, [8,630 were entered](../reports/reach.json)
+(84.0%), 8573 were explicitly called (83.5%) and 8233 were both entered and explicitly called. 340 targets without a measured entry
 are explained in [API coverage](api.md) and the [dispatch audit](dispatch.md). No inference of scientific acceptance
 is made from internal execution.
 

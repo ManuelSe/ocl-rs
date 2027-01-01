@@ -1575,6 +1575,22 @@ def domain_specs():
             "tiesAndEmptySides",
             "assertEquals(new Match(0, 1, a), check(List.of(a, b), List.of(b, a)));",
         ),
+        (
+            "Canonizer",
+            "return rank > p.rank ? -1 : 1;",
+            "return rank < p.rank ? -1 : 1;",
+            "IdentityOrderTest",
+            "parityPriority",
+            "assertEquals(expected, Integer.signum(IdentityOrderAccess.compare(a, b)));",
+        ),
+        (
+            "reaction/mapping/RootAtomPairSource",
+            "this.productAtom < pair.productAtom ? -1",
+            "this.productAtom < pair.productAtom ? 1",
+            "IncomingRecordTest",
+            "pairOrder",
+            "assertEquals(expected, Integer.signum(IncomingAccess.compare(a, b, c, d)));",
+        ),
     ]
 
 

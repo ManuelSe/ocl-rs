@@ -1098,6 +1098,18 @@
       "mutated": "84e617848a8fd2ffd8efc6b124cfd1cd177b28b9ba37c1b96f22d7ed57b49b43",
       "owner": "reaction/CommonSubGraphHelper",
       "test": "ReactionOverlapTest.tiesAndEmptySides"
+    },
+    {
+      "assertion": "assertEquals(expected, Integer.signum(IdentityOrderAccess.compare(a, b)));",
+      "mutated": "3f1e265ed91ade59b668c54e1c993ce67e2d68863dfdecdfe2e4c3e8b84cdfa3",
+      "owner": "Canonizer",
+      "test": "IdentityOrderTest.parityPriority"
+    },
+    {
+      "assertion": "assertEquals(expected, Integer.signum(IncomingAccess.compare(a, b, c, d)));",
+      "mutated": "b39a288498ed9da2df09e4d1da17898b7e986c410f6c01e57f562fe2cde25192",
+      "owner": "reaction/mapping/RootAtomPairSource",
+      "test": "IncomingRecordTest.pairOrder"
     }
   ]
 }

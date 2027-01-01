@@ -571,3 +571,11 @@ shared signatures had a match. Of the 33 signatures with new direct
 references, 32 were previously entered indirectly. The remaining
 1,704 declarations without references include 399 entered, 1,161
 unentered and 144 without counters.
+
+## January 1 · Identity comparators and incoming mapping records
+
+All 30 new pairs matched. Across 3,415 tests, 41,538 of 42,491
+pairs matched in both orders. All 8,233 signatures in the overlap
+had a match. The 953 missing pairs were unchanged. The 1,695
+unreferenced declarations included 397 hits, 1,154 misses and 144
+without counters. The standalone four-rotor captures add no pairs.

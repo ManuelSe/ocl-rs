@@ -2582,3 +2582,13 @@ Keep the four related [TorsionDB changes](torsion-cycle.md) together
 for review. Access package-private types only from test code. Verify
 the helper's behavior against a separate chemical or mathematical
 construction before counting any additional measured reach.
+
+## January 1 · Return slots and aligned paths
+
+For four rotors, keep exhaustion in the denominator and assess terminal
+distances separately from sector labels. Use the paired schedule
+for exploratory path comparisons. Keep the simultaneous bounds
+limited to the [original family](four-rotor-protocol.md). Preserve
+paired observations across repetitions and check both raw captures.
+Record direct tests of inactive [ordering and copy helpers](internal-orders.md)
+separately from the public operations that might use them.
