@@ -1,0 +1,9 @@
+{
+  "flattened": {
+    "lost": 102,
+    "reordered": 113,
+    "same": 4114
+  },
+  "rdkit": "2025.09.3",
+  "selection": "9282d0930b1ec5a3211779356bf0a6bc8c104ad8724eab405208865b97d5104a"
+}

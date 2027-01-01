@@ -2592,3 +2592,10 @@ limited to the [original family](four-rotor-protocol.md). Preserve
 paired observations across repetitions and check both raw captures.
 Record direct tests of inactive [ordering and copy helpers](internal-orders.md)
 separately from the public operations that might use them.
+
+## January 1 · Tied carbon ligands
+
+[Third-sphere checks](third-shell.md) restrict expansion to unshared
+single-bond paths on tied arms. Keep the original two-sphere selector
+unchanged so its development population can still be replayed. Count
+unlabelled comparisons separately and retain both geometric readings.

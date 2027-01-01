@@ -655,6 +655,7 @@
       "TautomerStateTest",
       "TerminalAcceptorGradientTest",
       "ThinMapTest",
+      "ThirdSphereTest",
       "TorsionBinTest",
       "TorsionChoiceTest",
       "TorsionDerivativeTest",

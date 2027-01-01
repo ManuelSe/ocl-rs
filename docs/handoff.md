@@ -10,6 +10,15 @@ Two attempts at ordinary verification exceeded the 120 second fork
 limit on the carbonyl panel. Both logs were retained locally. The
 repeat uses the same class batches as instrumented verification.
 
+## January 1 hosted replay of c4ce9da
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53059462754)
+passed. All 3,415 tests replayed. Reach and mutation reports agreed.
+Of 116,738 line and branch records, three differed. The hosted run
+waited for an unfinished worker at ExhaustiveFragmentsStatistics
+lines 174–176. This accounts for the entire scope difference of two
+additional lines and one branch in models.
+
 ## January 1 hosted replay of 9405353
 
 Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53056908755)
@@ -294,6 +303,16 @@ original captures and a fresh generation. All 12 tests passed, including
 the holdout substitution control. Four synthetic tests run in ordinary
 verification. The full replay runs after population-java and leaves
 the checked-in aggregate unchanged.
+
+## January 1 third-sphere carbon priorities
+
+The [previously tied sites](third-shell.md) add 4,329 angular assignments.
+Each matched before and after IDCode decoding in three builds. The
+flattened control lost or reordered 215 priority lists. All five
+selector tests and the separate connectivity recount passed locally.
+Two Java tests exercise priority ties. The targeted reversal was
+detected. A zeroed field survived and remains documented. No change
+to the two trajectory failures or the scientific review gate.
 
 ## January 1 paired four-rotor runs
 
@@ -1745,10 +1764,10 @@ comparator hashes and scope were regenerated. Independent review is pending.
 
 | Measure | Local result |
 | --- | --- |
-| JUnit on the unchanged pin | 3,415 passed, zero skipped |
+| JUnit on the unchanged pin | 3,417 passed, zero skipped |
 | Proposed corrections on the pin | 1,166 expected differences across 896 findings, 835 distinct paired controls passed |
-| Combined local proposals | 3,412 passed, [two failed](line-recovery.md). With force-021 outstanding, 3,413 passed and its focused regression reproduced. Origin excluded. |
-| Targeted mutations | 191 detected at their required assertions |
+| Combined local proposals | 3,414 passed, [two failed](line-recovery.md). With force-021 outstanding, 3,415 passed and its focused regression reproduced. Origin excluded. |
+| Targeted mutations | 192 detected at their required assertions |
 | Public methods and constructors | 8,630 of 10,268 entered, 8,233 both explicitly called and entered |
 | Dependency groups | 582 of 748 entered, 343 with complete callable overlap, zero signed off |
 
@@ -2471,7 +2490,7 @@ local results for 755251f.
 - Corrected repeated ArrayUtilsCalc entries in the dashboard and qualified
   ambiguous class names. All 353 rows matched the class coverage report
   individually, including both line and branch counts.
-- 3415 JUnit methods passed, zero skipped. Two fresh captures reproduced
+- 3417 JUnit methods passed, zero skipped. Two fresh captures reproduced
   36 pilot cases, 52 state sequences and 78 frames. The independent checks
   include 110 field assertions and 29 identity relations. 120 [targeted](mutations.md)
   mutants were caught.
@@ -2578,7 +2597,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8573 explicit public targets, 8,630 measured method or constructor entries,
   613 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1220 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1224 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

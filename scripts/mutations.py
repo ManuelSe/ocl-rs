@@ -1591,6 +1591,14 @@ def domain_specs():
             "pairOrder",
             "assertEquals(expected, Integer.signum(IncomingAccess.compare(a, b, c, d)));",
         ),
+        (
+            "Canonizer",
+            "rankObject[parent].parentRank = graphRank[parentIndex];",
+            "rankObject[parent].parentRank = -graphRank[parentIndex];",
+            "ThirdSphereTest",
+            "higherParentFirst",
+            "assertEquals(cAtomCIPParitySorP, example.getAtomCIPParity(1));",
+        ),
     ]
 
 

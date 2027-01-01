@@ -1110,6 +1110,12 @@
       "mutated": "b39a288498ed9da2df09e4d1da17898b7e986c410f6c01e57f562fe2cde25192",
       "owner": "reaction/mapping/RootAtomPairSource",
       "test": "IncomingRecordTest.pairOrder"
+    },
+    {
+      "assertion": "assertEquals(cAtomCIPParitySorP, example.getAtomCIPParity(1));",
+      "mutated": "9c76c8e18d506c15b99bb58d38b00d4e2a486644114cc86c555a96cfc087a9e7",
+      "owner": "Canonizer",
+      "test": "ThirdSphereTest.higherParentFirst"
     }
   ]
 }

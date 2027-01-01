@@ -16,6 +16,7 @@
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
 | [Population replay](population-replay.md) | Six captures, 2,186 frames and 1,024 first returns | Ordered seed and geometric checks on one protocol |
+| [Third-sphere priorities](third-shell.md) | 4,329 assignments across 3,649 records | 22 missing comparator labels and 1,531 deeper ties |
 | [Four rotors](four-rotors.md) | 42,312 comparisons, 4,929,221 returned conformers and two schedules | Traversal can change complete paths at the same seed |
 | [Internal ordering and fragments](internal-orders.md) | Five tests and two reversed priorities | Some production call sites are inactive |
 | [Periodic torsion lookup](torsion-cycle.md) | 7,705 IDs, 360 integer angles, four merge spans | Weighted merging, circular strain and 227 missing lookups |
@@ -577,7 +578,7 @@ time with proposed expectations. The pin produced 1165 differences across
 896 focused regressions and 269 related methods. All 835 distinct paired
 controls passed.
 
-The 3415 JUnit methods include eight Bootstrap tests. Additional shared data
+The 3417 JUnit methods include eight Bootstrap tests. Additional shared data
 comprise 36 pilot cases and 52 state sequences with 78 frames. The suites
 overlap. Keep 18 pilot facts, 92 state assertions and 29 identity relations
 distinct from provisional Java observations. All 18 output and predicate
@@ -743,7 +744,7 @@ is made from internal execution.
 | DiastereotopicAtomID | 57 / 57 | 29 / 30 |
 | HoseCodeCreator | 49 / 63 | 33 / 39 |
 | HydrogenHandler | 175 / 204 | 66 / 90 |
-| CoordinateInventor | 1144 / 1185 | 751 / 810 |
+| CoordinateInventor | 1144 / 1185 | 752 / 810 |
 | DescriptorEncoder | 276 / 276 | 125 / 128 |
 | DescriptorHandlerBinarySkelSpheres | 61 / 61 | 26 / 26 |
 | DescriptorHandlerFlexophore | 204 / 221 | 86 / 102 |

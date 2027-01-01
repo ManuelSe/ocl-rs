@@ -579,3 +579,12 @@ pairs matched in both orders. All 8,233 signatures in the overlap
 had a match. The 953 missing pairs were unchanged. The 1,695
 unreferenced declarations included 397 hits, 1,154 misses and 144
 without counters. The standalone four-rotor captures add no pairs.
+
+## January 1 · Third-sphere priorities
+
+The two new tests contributed 19 pairs with a coverage hit in both
+orders. Of 42,510 pairs across 3,417 tests, 41,557 matched. The
+953 misses did not change. All 8,233 signatures in the overlap had
+a match. Of 1,695 signatures without a direct reference, 397 had
+hits, 1,154 had misses and 144 lacked counters. The separate
+development panel is outside these pair counts.

@@ -47201,6 +47201,29 @@
     "com.actelion.research.calc.SelfOrganizedMap#findExactMatchLocation(Ljava/lang/Object;)[D",
     "com.actelion.research.calc.VectorSOM#read(Ljava/io/BufferedReader;)V"
   ],
+  "ThirdSphereTest.higherParentFirst": [
+    "com.actelion.research.chem.Canonizer#getGraphIndexes()[I",
+    "com.actelion.research.chem.IDCodeParser#<init>()V",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.Molecule#getAtomCIPParity(I)I",
+    "com.actelion.research.chem.SmilesParser#<init>()V",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
+  "ThirdSphereTest.sameParentPriority": [
+    "com.actelion.research.chem.Canonizer#getGraphIndexes()[I",
+    "com.actelion.research.chem.IDCodeParser#<init>()V",
+    "com.actelion.research.chem.IDCodeParserWithoutCoordinateInvention#getCompactMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.Molecule#getAtomCIPParity(I)I",
+    "com.actelion.research.chem.SmilesParser#<init>(I)V",
+    "com.actelion.research.chem.SmilesParser#parseMolecule(Ljava/lang/String;)Lcom/actelion/research/chem/StereoMolecule;",
+    "com.actelion.research.chem.StereoMolecule#ensureHelperArrays(I)V",
+    "com.actelion.research.chem.StereoMolecule#getCanonizer()Lcom/actelion/research/chem/Canonizer;",
+    "com.actelion.research.chem.StereoMolecule#getIDCode()Ljava/lang/String;"
+  ],
   "TorsionBinTest.reflected": [
     "com.actelion.research.chem.conf.TorsionDB#getTorsionBinCounts(Ljava/lang/String;)[B",
     "com.actelion.research.chem.conf.TorsionDB#initialize(I)V",
