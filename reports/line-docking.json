@@ -1,0 +1,4022 @@
+{
+  "builds": {
+    "after": "5f54bbb2c3da6e75f5f6c49b04fa2fe60193d0d12b5edcf8ae2de71ef8db3e1c",
+    "before": "1089f28c3be52303e1215006dcebebb77535f561c22eb6aaf82828c074c660d3",
+    "fixed": "bfe28cf58740dd28dc91be7906a759a4d4b03d66839c38f051f32bdf2acd2931",
+    "parent": "3561d4f61f2a113dcd357ba117582921faa7184aea563f710b74d28fae8a3a7b"
+  },
+  "capture": "059537b21b87f1d6331d388193fd6cbbfb53a33d182dda474653a164e9f83048",
+  "comparison": "84f7b0d338a467c104ca7cab1ae2d7c3a4af9429b68a72e3c7405e96f3714212",
+  "effects": {
+    "before-default-cif-0-CHEMPLP-0": {
+      "bestResonance": 0.0012203735742754573,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.004373504347656931,
+      "firstScore": -0.3689485559322776,
+      "firstStrict": 0.004373504347656931,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-0-CHEMPLP-12": {
+      "bestResonance": 0.06487844381730024,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.01284780360016713,
+      "firstScore": -0.2118690250883617,
+      "firstStrict": 0.01284780360016713,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-0-IDOSCORE-0": {
+      "bestResonance": -0.16279503463971423,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.16279503463971423,
+      "firstScore": -7.127872090292868,
+      "firstStrict": -0.16279503463971423,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-0-IDOSCORE-12": {
+      "bestResonance": -0.021410252975450184,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.03970281001366627,
+      "firstScore": -1.9730256256140706,
+      "firstStrict": -0.03970281001366627,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-1-CHEMPLP-0": {
+      "bestResonance": -0.007171400433246766,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-1-CHEMPLP-12": {
+      "bestResonance": 0.07663929279621284,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.13494377212587416,
+      "firstScore": 0.37149284547043493,
+      "firstStrict": 0.040007626566519905,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-1-IDOSCORE-0": {
+      "bestResonance": 0.0,
+      "changed": false,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-cif-1-IDOSCORE-12": {
+      "bestResonance": -0.012413709091732894,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.012413709091732894,
+      "firstScore": -2.196542358536931,
+      "firstStrict": -0.012413709091732894,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-0-CHEMPLP-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.024432474972088558,
+      "firstScore": -0.5315587389678029,
+      "firstStrict": 0.024432474972088558,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-0-CHEMPLP-12": {
+      "bestResonance": 0.005419545626387634,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.0036481954122946636,
+      "firstScore": 0.16036532168274675,
+      "firstStrict": 0.0036481954122946636,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-0-IDOSCORE-0": {
+      "bestResonance": -3.3414265598885606e-06,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -3.3414265598885606e-06,
+      "firstScore": -6.991200507400208e-09,
+      "firstStrict": -3.3414265598885606e-06,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-0-IDOSCORE-12": {
+      "bestResonance": 0.005105650487062019,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-1-CHEMPLP-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.01874062196495685,
+      "firstScore": -0.18918655678433538,
+      "firstStrict": -0.0054303672514852686,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-1-CHEMPLP-12": {
+      "bestResonance": 0.01474134502425567,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.034732877500554926,
+      "firstScore": 1.1400340932211819,
+      "firstStrict": 0.010580229183972056,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-1-IDOSCORE-0": {
+      "bestResonance": 0.0,
+      "changed": false,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-default-pdb-1-IDOSCORE-12": {
+      "bestResonance": 0.0,
+      "changed": false,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-0-CHEMPLP-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 2.842170943040401e-14,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-0-CHEMPLP-12": {
+      "bestResonance": 0.03707706215191964,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.011713630247448092,
+      "firstScore": 0.3978194629869449,
+      "firstStrict": 0.011713630247448092,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-0-IDOSCORE-0": {
+      "bestResonance": -0.07474685197396913,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.07474685197396913,
+      "firstScore": -3.380267399810407,
+      "firstStrict": -0.07474685197396913,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-0-IDOSCORE-12": {
+      "bestResonance": -0.015197572531568504,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.022589366121922083,
+      "firstScore": 0.6275818969397164,
+      "firstStrict": -0.022589366121922083,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-1-CHEMPLP-0": {
+      "bestResonance": 0.00035332069011134726,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.0072705769262836895,
+      "firstScore": 0.15986608669686575,
+      "firstStrict": -0.00038026669340540664,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-1-CHEMPLP-12": {
+      "bestResonance": -0.020012093042310275,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.06934695082219816,
+      "firstScore": -0.8835477366599989,
+      "firstStrict": -0.024052459502691192,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-1-IDOSCORE-0": {
+      "bestResonance": -0.02695980306312451,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.15236877752955402,
+      "firstScore": -2.2462342884627162,
+      "firstStrict": -0.10345755390620726,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-cif-1-IDOSCORE-12": {
+      "bestResonance": -0.033100089537466015,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.033100089537466015,
+      "firstScore": -0.2510494895880129,
+      "firstStrict": -0.033100089537466015,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-0-CHEMPLP-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 2.842170943040401e-14,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-0-CHEMPLP-12": {
+      "bestResonance": 0.03707706215191964,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.011713630247448092,
+      "firstScore": 0.3978194629869449,
+      "firstStrict": 0.011713630247448092,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-0-IDOSCORE-0": {
+      "bestResonance": -0.07474685197396913,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.07474685197396913,
+      "firstScore": -3.380267399810407,
+      "firstStrict": -0.07474685197396913,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-0-IDOSCORE-12": {
+      "bestResonance": -0.015197572531568504,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.022589366121922083,
+      "firstScore": 0.6275818969397164,
+      "firstStrict": -0.022589366121922083,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-1-CHEMPLP-0": {
+      "bestResonance": 0.00035332069011134726,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.0072705769262836895,
+      "firstScore": 0.15986608669686575,
+      "firstStrict": -0.00038026669340540664,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-1-CHEMPLP-12": {
+      "bestResonance": -0.020012093042310275,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.06934695082219816,
+      "firstScore": -0.8835477366599989,
+      "firstStrict": -0.024052459502691192,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-1-IDOSCORE-0": {
+      "bestResonance": -0.02695980306312451,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.15236877752955402,
+      "firstScore": -2.2462342884627162,
+      "firstStrict": -0.10345755390620726,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "before-detached-pdb-1-IDOSCORE-12": {
+      "bestResonance": -0.033100089537466015,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.033100089537466015,
+      "firstScore": -0.2510494895880129,
+      "firstStrict": -0.033100089537466015,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-0-CHEMPLP-0": {
+      "bestResonance": -0.05851301573398715,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.031208983885474106,
+      "firstScore": -3.5615722884622585,
+      "firstStrict": -0.031208983885474106,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-0-CHEMPLP-12": {
+      "bestResonance": -0.014622389558647586,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.021543980857176903,
+      "firstScore": -0.2773490154934066,
+      "firstStrict": 0.021543980857176903,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-0-IDOSCORE-0": {
+      "bestResonance": 0.2580253900663305,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.2580253900663305,
+      "firstScore": 11.009818546372088,
+      "firstStrict": 0.2580253900663305,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-0-IDOSCORE-12": {
+      "bestResonance": -0.003787503575969131,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.003787503575969131,
+      "firstScore": 0.5454235033037378,
+      "firstStrict": -0.003787503575969131,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-1-CHEMPLP-0": {
+      "bestResonance": 0.02664079010198378,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.02664079010198378,
+      "firstScore": -1.6117846045592614,
+      "firstStrict": 0.010386534299647865,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-1-CHEMPLP-12": {
+      "bestResonance": 0.024191090872113574,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.002831119638530888,
+      "firstScore": 0.05957978779839834,
+      "firstStrict": -0.002831119638530888,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-1-IDOSCORE-0": {
+      "bestResonance": -0.07481599480952972,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.02083299641641989,
+      "firstScore": -0.21610310289756285,
+      "firstStrict": -0.4723287448689881,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-cif-1-IDOSCORE-12": {
+      "bestResonance": -0.07498764345016218,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.07498764345016218,
+      "firstScore": -3.7156672862683138,
+      "firstStrict": -0.07498764345016218,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-0-CHEMPLP-0": {
+      "bestResonance": 0.004451981699291674,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.8506491135816292,
+      "firstScore": -0.14820373087847116,
+      "firstStrict": 0.8506491135816292,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-0-CHEMPLP-12": {
+      "bestResonance": -0.0023746753767793227,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.7107079598923066,
+      "firstScore": 0.0968060082944362,
+      "firstStrict": -0.7107079598923066,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-0-IDOSCORE-0": {
+      "bestResonance": -0.09072130984062954,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.09072130984062954,
+      "firstScore": -4.639839668947019,
+      "firstStrict": -0.09072130984062954,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-0-IDOSCORE-12": {
+      "bestResonance": 2.3939671582429156e-05,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 2.3939671582429156e-05,
+      "firstScore": -1.915194047796831e-08,
+      "firstStrict": 2.3939671582429156e-05,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-1-CHEMPLP-0": {
+      "bestResonance": -0.0051854219445768845,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.004285759396437716,
+      "firstScore": -1.0168854784477261,
+      "firstStrict": -0.004285759396437716,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-1-CHEMPLP-12": {
+      "bestResonance": 0.014067995657955745,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.010121413838325155,
+      "firstScore": 0.029447033072344198,
+      "firstStrict": 0.0038821021666914923,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-1-IDOSCORE-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-default-pdb-1-IDOSCORE-12": {
+      "bestResonance": 0.06529191826107583,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.06529191826107583,
+      "firstScore": -0.3827363294641941,
+      "firstStrict": 0.06529191826107583,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-0-CHEMPLP-0": {
+      "bestResonance": 0.0006074467908923076,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.029278522137834218,
+      "firstScore": -0.9118959831906892,
+      "firstStrict": 0.029278522137834218,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-0-CHEMPLP-12": {
+      "bestResonance": -0.012793884636093156,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.008459806128266578,
+      "firstScore": 1.0580973459103404,
+      "firstStrict": -0.008459806128266578,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-0-IDOSCORE-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.001496482759394957,
+      "firstScore": -0.581792714393174,
+      "firstStrict": 0.001496482759394957,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-0-IDOSCORE-12": {
+      "bestResonance": -0.009672388824211953,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.009672388824211953,
+      "firstScore": -1.8779223986557554,
+      "firstStrict": -0.009672388824211953,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-1-CHEMPLP-0": {
+      "bestResonance": 0.005801402239180409,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.0005933235704875806,
+      "firstScore": -0.033754987518001656,
+      "firstStrict": 0.0005933235704875806,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-1-CHEMPLP-12": {
+      "bestResonance": -0.01133862285357018,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.007516802723773419,
+      "firstScore": -0.1522620599802167,
+      "firstStrict": 0.7207815314428111,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-1-IDOSCORE-0": {
+      "bestResonance": -0.05041027182047919,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-cif-1-IDOSCORE-12": {
+      "bestResonance": 0.002783134174987434,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.002783134174987434,
+      "firstScore": -0.20587813677829558,
+      "firstStrict": 0.002783134174987434,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-0-CHEMPLP-0": {
+      "bestResonance": 0.0006074467908923076,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.029278522137834218,
+      "firstScore": -0.9118959831906892,
+      "firstStrict": 0.029278522137834218,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-0-CHEMPLP-12": {
+      "bestResonance": -0.012793884636093156,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.008459806128266578,
+      "firstScore": 1.0580973459103404,
+      "firstStrict": -0.008459806128266578,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-0-IDOSCORE-0": {
+      "bestResonance": 0.0,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.001496482759394957,
+      "firstScore": -0.581792714393174,
+      "firstStrict": 0.001496482759394957,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-0-IDOSCORE-12": {
+      "bestResonance": -0.009672388824211953,
+      "changed": true,
+      "direction": "closer",
+      "firstResonance": -0.009672388824211953,
+      "firstScore": -1.8779223986557554,
+      "firstStrict": -0.009672388824211953,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-1-CHEMPLP-0": {
+      "bestResonance": 0.005801402239180409,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.0005933235704875806,
+      "firstScore": -0.033754987518001656,
+      "firstStrict": 0.0005933235704875806,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-1-CHEMPLP-12": {
+      "bestResonance": -0.01133862285357018,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.007516802723773419,
+      "firstScore": -0.1522620599802167,
+      "firstStrict": 0.7207815314428111,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-1-IDOSCORE-0": {
+      "bestResonance": -0.05041027182047919,
+      "changed": true,
+      "direction": "same",
+      "firstResonance": 0.0,
+      "firstScore": 0.0,
+      "firstStrict": 0.0,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    },
+    "parent-detached-pdb-1-IDOSCORE-12": {
+      "bestResonance": 0.002783134174987434,
+      "changed": true,
+      "direction": "farther",
+      "firstResonance": 0.002783134174987434,
+      "firstScore": -0.20587813677829558,
+      "firstStrict": 0.002783134174987434,
+      "gained": false,
+      "lost": false,
+      "strictGained": false,
+      "strictLost": false
+    }
+  },
+  "errors": {},
+  "inputs": {
+    "3PTB.cif": "d2744dbacfb97ec9b4ff7f5cf4b204418bccf92e46b63130bfebb3916260232f",
+    "3PTB.pdb": "288f7954d4d013fa8eab3808e1037e2958e2dcd12c9eca65a3f1014404a9f9a2",
+    "Redock.java": "c8cea764e1e3efc58d4f341c873971057c316ef9c72e294bfb2836b53730af64",
+    "ccd_sketch.py": "82a36565cfc0481ce1e14d803b82f6c6d44f75196746a1a7a3de859d8e50a8d1",
+    "crystal_pose.py": "8559df2693ab47dee5954726b6881c2eb85237b1132b136af093a69a742df0ed",
+    "gson-2.11.0.jar": "57928d6e5a6edeb2abd3770a8f95ba44dce45f3b23b7a9dc2b309c581552a78b",
+    "line-docking-plan.md": "528dfbedee7fcfafe7af7ae5cd725a8234e3706fdf89bd85337b632df3436901",
+    "line_dock_capture.py": "6d446d0cc1f8ca8ee04bbf6e29495ede468b99e9d30884b6148afd6a674b7c50",
+    "redock_capture.py": "00a7797d65e9dcc6db1dd6378d7bdd454dc245ad8c0fa169ad782a93227d0297"
+  },
+  "poses": {
+    "after-default-cif-0-CHEMPLP-0": [
+      [
+        -54.60440250988465,
+        1.1405748681291588,
+        1.1405748681291588
+      ],
+      [
+        -44.18523055544761,
+        0.3469685193644566,
+        0.3469685193644566
+      ],
+      [
+        -43.97128521229364,
+        0.34102997820497793,
+        0.34102997820497793
+      ],
+      [
+        -43.89146279962869,
+        0.591083218411699,
+        0.591083218411699
+      ]
+    ],
+    "after-default-cif-0-CHEMPLP-12": [
+      [
+        -54.28888209664437,
+        1.1623011614656658,
+        1.1623011614656658
+      ],
+      [
+        -47.24676153422239,
+        0.4362259748320292,
+        0.4362259748320292
+      ],
+      [
+        -45.6921265193436,
+        0.45395869656222987,
+        0.45395869656222987
+      ],
+      [
+        -45.559568329050904,
+        0.47199775431144947,
+        0.47199775431144947
+      ]
+    ],
+    "after-default-cif-0-IDOSCORE-0": [
+      [
+        -142.45958832270145,
+        0.6681061087353669,
+        0.6681061087353669
+      ],
+      [
+        -136.4166523554051,
+        0.7790675529294182,
+        0.7790675529294182
+      ],
+      [
+        -127.12289800832623,
+        1.207275823961321,
+        1.207275823961321
+      ],
+      [
+        -123.56777193269117,
+        1.8440805873619257,
+        1.8440805873619257
+      ]
+    ],
+    "after-default-cif-0-IDOSCORE-12": [
+      [
+        -142.74468697978207,
+        0.6648260390258238,
+        0.6648260390258238
+      ],
+      [
+        -141.14676261854135,
+        0.6633157609729264,
+        0.6633157609729264
+      ],
+      [
+        -139.5500715978884,
+        0.7423910584349529,
+        0.7423910584349529
+      ],
+      [
+        -123.69219352661544,
+        1.8735858583389229,
+        1.8735858583389229
+      ]
+    ],
+    "after-default-cif-1-CHEMPLP-0": [
+      [
+        -51.548287591149915,
+        1.127841461172729,
+        0.3394097394131748
+      ],
+      [
+        -50.18263668141311,
+        1.1295979230293438,
+        0.3306553726494572
+      ],
+      [
+        -49.619584812535464,
+        1.1512734168110619,
+        0.40735952648759677
+      ],
+      [
+        -48.30901207329562,
+        0.37911416386163915,
+        0.37911416386163915
+      ]
+    ],
+    "after-default-cif-1-CHEMPLP-12": [
+      [
+        -54.594713679544455,
+        1.1461658254066,
+        0.41083328268159786
+      ],
+      [
+        -53.28374391939806,
+        1.140054783983942,
+        0.3907082797685994
+      ],
+      [
+        -51.538212631012904,
+        0.35252880335193654,
+        0.35252880335193654
+      ],
+      [
+        -50.527517185748934,
+        1.142197719729991,
+        0.39329999182242525
+      ]
+    ],
+    "after-default-cif-1-IDOSCORE-0": [
+      [
+        -131.69972509078042,
+        1.5561736967969004,
+        1.1460746642533055
+      ],
+      [
+        -130.4989389139254,
+        1.5091479039129208,
+        1.0815899650346095
+      ],
+      [
+        -130.18425893901954,
+        1.0851633852650129,
+        1.0851633852650129
+      ],
+      [
+        -123.46499716687214,
+        1.6188831233951224,
+        1.2259123390584694
+      ]
+    ],
+    "after-default-cif-1-IDOSCORE-12": [
+      [
+        -142.42353769147468,
+        0.6642895406085152,
+        0.6642895406085152
+      ],
+      [
+        -141.53007582457786,
+        0.6727552430047931,
+        0.6727552430047931
+      ],
+      [
+        -138.9249706223704,
+        1.3440358257108298,
+        0.8238105686603969
+      ],
+      [
+        -136.55405109767304,
+        1.3539685721435393,
+        0.8423330861531753
+      ]
+    ],
+    "after-default-pdb-0-CHEMPLP-0": [
+      [
+        -54.71527905855962,
+        1.1620668520794197,
+        1.1620668520794197
+      ],
+      [
+        -44.826216722539236,
+        0.42644765513502875,
+        0.42644765513502875
+      ],
+      [
+        -44.39446379636921,
+        0.6720954030984146,
+        0.6720954030984146
+      ],
+      [
+        -43.27713012778621,
+        0.41145356284192086,
+        0.41145356284192086
+      ]
+    ],
+    "after-default-pdb-0-CHEMPLP-12": [
+      [
+        -54.4530967028693,
+        1.162274917857379,
+        1.162274917857379
+      ],
+      [
+        -53.480645531085266,
+        1.1401323994236547,
+        1.1401323994236547
+      ],
+      [
+        -46.0176382314871,
+        0.4854533400097585,
+        0.4854533400097585
+      ],
+      [
+        -45.419979389078364,
+        0.4589991639841882,
+        0.4589991639841882
+      ]
+    ],
+    "after-default-pdb-0-IDOSCORE-0": [
+      [
+        -139.32397040186694,
+        0.7039627157412742,
+        0.7039627157412742
+      ],
+      [
+        -137.13374823931954,
+        0.7680931366725706,
+        0.7680931366725706
+      ],
+      [
+        -125.7267673233128,
+        1.1575516489809803,
+        1.1575516489809803
+      ],
+      [
+        -125.05937667571786,
+        1.7387442658334133,
+        1.7387442658334133
+      ]
+    ],
+    "after-default-pdb-0-IDOSCORE-12": [
+      [
+        -141.81572728250006,
+        0.6666423186145639,
+        0.6666423186145639
+      ],
+      [
+        -141.79615467627704,
+        0.6577930506465097,
+        0.6577930506465097
+      ],
+      [
+        -137.35953540449333,
+        1.3426129483810003,
+        1.3426129483810003
+      ],
+      [
+        -135.9485001049265,
+        1.3413889832644459,
+        1.3413889832644459
+      ]
+    ],
+    "after-default-pdb-1-CHEMPLP-0": [
+      [
+        -50.309988995985165,
+        1.1380668531871623,
+        0.3624410840084606
+      ],
+      [
+        -49.64777340931942,
+        1.1253050180917104,
+        0.3156218972037304
+      ],
+      [
+        -48.65471101206752,
+        1.1962664607002658,
+        0.5188724641447048
+      ],
+      [
+        -47.68132443996281,
+        0.47816282311660213,
+        0.47816282311660213
+      ]
+    ],
+    "after-default-pdb-1-CHEMPLP-12": [
+      [
+        -54.81587177762108,
+        1.1163382783497708,
+        0.32442969670907296
+      ],
+      [
+        -54.62345157493229,
+        1.1356321696721807,
+        0.38188239040406946
+      ],
+      [
+        -53.644167484518675,
+        1.112225858134654,
+        0.3044381642327737
+      ],
+      [
+        -50.775277065950334,
+        0.4211198124078076,
+        0.4211198124078076
+      ]
+    ],
+    "after-default-pdb-1-IDOSCORE-0": [
+      [
+        -132.6425436309695,
+        1.5148919473749687,
+        1.0848593525324661
+      ],
+      [
+        -130.4378989869426,
+        1.120753595240414,
+        1.120753595240414
+      ],
+      [
+        -130.28713034592496,
+        1.4953098145781483,
+        1.052902398988231
+      ],
+      [
+        -128.83110320413397,
+        1.5253499410927034,
+        1.0942859323334646
+      ]
+    ],
+    "after-default-pdb-1-IDOSCORE-12": [
+      [
+        -142.76024353042888,
+        0.6149511015722618,
+        0.6149511015722618
+      ],
+      [
+        -136.9124187278392,
+        1.375688877975437,
+        0.8758809965304667
+      ],
+      [
+        -136.32287907189436,
+        1.4056883052965665,
+        0.9288473534562847
+      ],
+      [
+        -136.1167645589596,
+        1.3911918487511903,
+        0.9019515498980273
+      ]
+    ],
+    "after-detached-cif-0-CHEMPLP-0": [
+      [
+        -50.1654712797544,
+        0.3495921321080399,
+        0.3495921321080399
+      ],
+      [
+        -44.62998034826363,
+        0.3711533615428753,
+        0.3711533615428753
+      ],
+      [
+        -44.2187192967498,
+        1.1954411486325403,
+        1.1954411486325403
+      ],
+      [
+        -43.77842586474116,
+        0.5952941086286536,
+        0.5952941086286536
+      ]
+    ],
+    "after-detached-cif-0-CHEMPLP-12": [
+      [
+        -54.13047289692926,
+        1.160936308668361,
+        1.160936308668361
+      ],
+      [
+        -51.17212883396227,
+        0.45601216231698466,
+        0.45601216231698466
+      ],
+      [
+        -45.666527784411265,
+        0.4553615535043231,
+        0.4553615535043231
+      ],
+      [
+        -45.58345005308168,
+        0.44229492763099465,
+        0.44229492763099465
+      ]
+    ],
+    "after-detached-cif-0-IDOSCORE-0": [
+      [
+        -142.22256639841535,
+        0.6400262092195466,
+        0.6400262092195466
+      ],
+      [
+        -137.55704415232105,
+        0.7562876609772635,
+        0.7562876609772635
+      ],
+      [
+        -125.78438515049965,
+        1.1451009345917689,
+        1.1451009345917689
+      ],
+      [
+        -125.01956897147036,
+        1.8044705998561876,
+        1.8044705998561876
+      ]
+    ],
+    "after-detached-cif-0-IDOSCORE-12": [
+      [
+        -142.22256639841535,
+        0.6400262092195466,
+        0.6400262092195466
+      ],
+      [
+        -140.50202295337837,
+        0.6552237817511151,
+        0.6552237817511151
+      ],
+      [
+        -139.3662661851898,
+        0.6983380380854193,
+        0.6983380380854193
+      ],
+      [
+        -125.9016999925437,
+        1.8138417377899256,
+        1.8138417377899256
+      ]
+    ],
+    "after-detached-cif-1-CHEMPLP-0": [
+      [
+        -50.38802170299165,
+        1.1203653049345312,
+        0.323855289104316
+      ],
+      [
+        -49.78697983031445,
+        1.1169922330799296,
+        0.2850417464077549
+      ],
+      [
+        -47.28898587297455,
+        0.5011367068811365,
+        0.5011367068811365
+      ],
+      [
+        -41.804336786440196,
+        1.345550566174031,
+        0.8389165457441848
+      ]
+    ],
+    "after-detached-cif-1-CHEMPLP-12": [
+      [
+        -54.05598068789049,
+        1.110850541340369,
+        0.30942590794198893
+      ],
+      [
+        -51.63462647278119,
+        1.1395478574214364,
+        0.38573199419743237
+      ],
+      [
+        -51.21091248345769,
+        0.3642376465800291,
+        0.3642376465800291
+      ],
+      [
+        -51.07124511755064,
+        1.1266601541420487,
+        0.347444895994069
+      ]
+    ],
+    "after-detached-cif-1-IDOSCORE-0": [
+      [
+        -134.03914565668748,
+        1.4389291148991803,
+        0.9753011423711474
+      ],
+      [
+        -130.21304416257257,
+        1.119086126389931,
+        1.119086126389931
+      ],
+      [
+        -128.04530729817077,
+        1.518875464901608,
+        1.08916149121178
+      ],
+      [
+        -108.18936813078295,
+        1.2983928944711027,
+        1.0026172626764054
+      ]
+    ],
+    "after-detached-cif-1-IDOSCORE-12": [
+      [
+        -143.22704778363112,
+        0.619938754102628,
+        0.619938754102628
+      ],
+      [
+        -142.62172363202765,
+        0.6408182950730485,
+        0.6408182950730485
+      ],
+      [
+        -137.460385399391,
+        1.3508382121808165,
+        0.8340694318415635
+      ],
+      [
+        -136.74341744595213,
+        1.4026643086791093,
+        0.9224479373031592
+      ]
+    ],
+    "after-detached-pdb-0-CHEMPLP-0": [
+      [
+        -50.1654712797544,
+        0.3495921321080399,
+        0.3495921321080399
+      ],
+      [
+        -44.62998034826363,
+        0.3711533615428753,
+        0.3711533615428753
+      ],
+      [
+        -44.2187192967498,
+        1.1954411486325403,
+        1.1954411486325403
+      ],
+      [
+        -43.77842586474116,
+        0.5952941086286536,
+        0.5952941086286536
+      ]
+    ],
+    "after-detached-pdb-0-CHEMPLP-12": [
+      [
+        -54.13047289692926,
+        1.160936308668361,
+        1.160936308668361
+      ],
+      [
+        -51.17212883396227,
+        0.45601216231698466,
+        0.45601216231698466
+      ],
+      [
+        -45.666527784411265,
+        0.4553615535043231,
+        0.4553615535043231
+      ],
+      [
+        -45.58345005308168,
+        0.44229492763099465,
+        0.44229492763099465
+      ]
+    ],
+    "after-detached-pdb-0-IDOSCORE-0": [
+      [
+        -142.22256639841535,
+        0.6400262092195466,
+        0.6400262092195466
+      ],
+      [
+        -137.55704415232105,
+        0.7562876609772635,
+        0.7562876609772635
+      ],
+      [
+        -125.78438515049965,
+        1.1451009345917689,
+        1.1451009345917689
+      ],
+      [
+        -125.01956897147036,
+        1.8044705998561876,
+        1.8044705998561876
+      ]
+    ],
+    "after-detached-pdb-0-IDOSCORE-12": [
+      [
+        -142.22256639841535,
+        0.6400262092195466,
+        0.6400262092195466
+      ],
+      [
+        -140.50202295337837,
+        0.6552237817511151,
+        0.6552237817511151
+      ],
+      [
+        -139.3662661851898,
+        0.6983380380854193,
+        0.6983380380854193
+      ],
+      [
+        -125.9016999925437,
+        1.8138417377899256,
+        1.8138417377899256
+      ]
+    ],
+    "after-detached-pdb-1-CHEMPLP-0": [
+      [
+        -50.38802170299165,
+        1.1203653049345312,
+        0.323855289104316
+      ],
+      [
+        -49.78697983031445,
+        1.1169922330799296,
+        0.2850417464077549
+      ],
+      [
+        -47.28898587297455,
+        0.5011367068811365,
+        0.5011367068811365
+      ],
+      [
+        -41.804336786440196,
+        1.345550566174031,
+        0.8389165457441848
+      ]
+    ],
+    "after-detached-pdb-1-CHEMPLP-12": [
+      [
+        -54.05598068789049,
+        1.110850541340369,
+        0.30942590794198893
+      ],
+      [
+        -51.63462647278119,
+        1.1395478574214364,
+        0.38573199419743237
+      ],
+      [
+        -51.21091248345769,
+        0.3642376465800291,
+        0.3642376465800291
+      ],
+      [
+        -51.07124511755064,
+        1.1266601541420487,
+        0.347444895994069
+      ]
+    ],
+    "after-detached-pdb-1-IDOSCORE-0": [
+      [
+        -134.03914565668748,
+        1.4389291148991803,
+        0.9753011423711474
+      ],
+      [
+        -130.21304416257257,
+        1.119086126389931,
+        1.119086126389931
+      ],
+      [
+        -128.04530729817077,
+        1.518875464901608,
+        1.08916149121178
+      ],
+      [
+        -108.18936813078295,
+        1.2983928944711027,
+        1.0026172626764054
+      ]
+    ],
+    "after-detached-pdb-1-IDOSCORE-12": [
+      [
+        -143.22704778363112,
+        0.619938754102628,
+        0.619938754102628
+      ],
+      [
+        -142.62172363202765,
+        0.6408182950730485,
+        0.6408182950730485
+      ],
+      [
+        -137.460385399391,
+        1.3508382121808165,
+        0.8340694318415635
+      ],
+      [
+        -136.74341744595213,
+        1.4026643086791093,
+        0.9224479373031592
+      ]
+    ],
+    "before-default-cif-0-CHEMPLP-0": [
+      [
+        -54.23545395395237,
+        1.1362013637815018,
+        1.1362013637815018
+      ],
+      [
+        -44.13166825594713,
+        0.3452171056732155,
+        0.3452171056732155
+      ],
+      [
+        -43.89146279962869,
+        0.591083218411699,
+        0.591083218411699
+      ],
+      [
+        -43.882470360900854,
+        0.3398096046307025,
+        0.3398096046307025
+      ]
+    ],
+    "before-default-cif-0-CHEMPLP-12": [
+      [
+        -54.07701307155601,
+        1.1494533578654986,
+        1.1494533578654986
+      ],
+      [
+        -52.14653749463815,
+        0.41042008831343985,
+        0.41042008831343985
+      ],
+      [
+        -45.54011587392847,
+        0.473338189581754,
+        0.473338189581754
+      ],
+      [
+        -45.13120259193391,
+        0.37134753101472895,
+        0.37134753101472895
+      ]
+    ],
+    "before-default-cif-0-IDOSCORE-0": [
+      [
+        -135.33171623240858,
+        0.8309011433750811,
+        0.8309011433750811
+      ],
+      [
+        -130.2656243150786,
+        0.9328802630211389,
+        0.9328802630211389
+      ],
+      [
+        -125.0315923002938,
+        1.2023671560222735,
+        1.2023671560222735
+      ],
+      [
+        -123.56777193269117,
+        1.8440805873619257,
+        1.8440805873619257
+      ]
+    ],
+    "before-default-cif-0-IDOSCORE-12": [
+      [
+        -140.771661354168,
+        0.7045288490394901,
+        0.7045288490394901
+      ],
+      [
+        -139.34184591323134,
+        0.688412005490696,
+        0.688412005490696
+      ],
+      [
+        -138.82586905236172,
+        0.6847260139483766,
+        0.6847260139483766
+      ],
+      [
+        -123.69219352661544,
+        1.8735858583389229,
+        1.8735858583389229
+      ]
+    ],
+    "before-default-cif-1-CHEMPLP-0": [
+      [
+        -51.548287591149915,
+        1.127841461172729,
+        0.3394097394131748
+      ],
+      [
+        -50.10640772757134,
+        1.1289906758430484,
+        0.337826773082704
+      ],
+      [
+        -48.17764413488544,
+        1.2157700217997853,
+        0.5752266042996909
+      ],
+      [
+        -47.66165692900847,
+        0.4918345694468232,
+        0.4918345694468232
+      ]
+    ],
+    "before-default-cif-1-CHEMPLP-12": [
+      [
+        -54.96620652501489,
+        1.1061581988400802,
+        0.2758895105557237
+      ],
+      [
+        -52.42845566547695,
+        1.1117165331741006,
+        0.2942676606824833
+      ],
+      [
+        -51.32418543299978,
+        1.1609112263310324,
+        0.44848389887588075
+      ],
+      [
+        -51.27431518138427,
+        0.39281404425725386,
+        0.39281404425725386
+      ]
+    ],
+    "before-default-cif-1-IDOSCORE-0": [
+      [
+        -131.69972509078042,
+        1.5561736967969004,
+        1.1460746642533055
+      ],
+      [
+        -130.4989389139254,
+        1.5091479039129208,
+        1.0815899650346095
+      ],
+      [
+        -130.18425893901954,
+        1.0851633852650129,
+        1.0851633852650129
+      ],
+      [
+        -123.46499716687214,
+        1.6188831233951224,
+        1.2259123390584694
+      ]
+    ],
+    "before-default-cif-1-IDOSCORE-12": [
+      [
+        -140.22699533293775,
+        0.6767032497002481,
+        0.6767032497002481
+      ],
+      [
+        -140.05256934761664,
+        0.6803109176265453,
+        0.6803109176265453
+      ],
+      [
+        -137.41952014545612,
+        1.3797018288610021,
+        0.8866746353230969
+      ],
+      [
+        -131.12398352146195,
+        1.5027434303232192,
+        1.067692787609514
+      ]
+    ],
+    "before-default-pdb-0-CHEMPLP-0": [
+      [
+        -54.183720319591814,
+        1.1376343771073312,
+        1.1376343771073312
+      ],
+      [
+        -43.685806254293425,
+        0.6113865104988302,
+        0.6113865104988302
+      ],
+      [
+        -43.27713012778621,
+        0.41145356284192086,
+        0.41145356284192086
+      ],
+      [
+        -43.062734021285024,
+        0.4830743338114771,
+        0.4830743338114771
+      ]
+    ],
+    "before-default-pdb-0-CHEMPLP-12": [
+      [
+        -54.61346202455205,
+        1.1586267224450844,
+        1.1586267224450844
+      ],
+      [
+        -45.997529587497645,
+        0.4553881168575646,
+        0.4553881168575646
+      ],
+      [
+        -45.55551216903985,
+        0.46502619269259493,
+        0.46502619269259493
+      ],
+      [
+        -45.3243841762919,
+        0.4535796183578006,
+        0.4535796183578006
+      ]
+    ],
+    "before-default-pdb-0-IDOSCORE-0": [
+      [
+        -139.32397039487574,
+        0.7039660571678341,
+        0.7039660571678341
+      ],
+      [
+        -137.13374823931954,
+        0.7680931366725706,
+        0.7680931366725706
+      ],
+      [
+        -125.7267673233128,
+        1.1575516489809803,
+        1.1575516489809803
+      ],
+      [
+        -125.05937667571786,
+        1.7387442658334133,
+        1.7387442658334133
+      ]
+    ],
+    "before-default-pdb-0-IDOSCORE-12": [
+      [
+        -141.81572728250006,
+        0.6666423186145639,
+        0.6666423186145639
+      ],
+      [
+        -141.79614486179221,
+        0.6577928291762383,
+        0.6577928291762383
+      ],
+      [
+        -141.0712620285166,
+        0.6526874001594477,
+        0.6526874001594477
+      ],
+      [
+        -137.35953540449333,
+        1.3426129483810003,
+        1.3426129483810003
+      ]
+    ],
+    "before-default-pdb-1-CHEMPLP-0": [
+      [
+        -50.12080243920083,
+        1.1434972204386475,
+        0.38118170597341744
+      ],
+      [
+        -49.64777340931942,
+        1.1253050180917104,
+        0.3156218972037304
+      ],
+      [
+        -48.65471101206752,
+        1.1962664607002658,
+        0.5188724641447048
+      ],
+      [
+        -47.733501476695054,
+        0.4523853808932053,
+        0.4523853808932053
+      ]
+    ],
+    "before-default-pdb-1-CHEMPLP-12": [
+      [
+        -55.955905870842265,
+        1.1057580491657988,
+        0.28969681920851803
+      ],
+      [
+        -55.438140039621864,
+        1.135462837995167,
+        0.38492137250470104
+      ],
+      [
+        -51.87277656866449,
+        1.1131756868583584,
+        0.3090539676302218
+      ],
+      [
+        -50.87106245193854,
+        0.3557475374705781,
+        0.3557475374705781
+      ]
+    ],
+    "before-default-pdb-1-IDOSCORE-0": [
+      [
+        -132.6425436309695,
+        1.5148919473749687,
+        1.0848593525324661
+      ],
+      [
+        -130.4378989869426,
+        1.120753595240414,
+        1.120753595240414
+      ],
+      [
+        -130.28713034592496,
+        1.4953098145781483,
+        1.052902398988231
+      ],
+      [
+        -128.83110320413397,
+        1.5253499410927034,
+        1.0942859323334646
+      ]
+    ],
+    "before-default-pdb-1-IDOSCORE-12": [
+      [
+        -142.76024353042888,
+        0.6149511015722618,
+        0.6149511015722618
+      ],
+      [
+        -136.9124187278392,
+        1.375688877975437,
+        0.8758809965304667
+      ],
+      [
+        -136.32287907189436,
+        1.4056883052965665,
+        0.9288473534562847
+      ],
+      [
+        -136.1167645589596,
+        1.3911918487511903,
+        0.9019515498980273
+      ]
+    ],
+    "before-detached-cif-0-CHEMPLP-0": [
+      [
+        -50.16547127975443,
+        0.3495921321080399,
+        0.3495921321080399
+      ],
+      [
+        -47.43092001002205,
+        1.1788750921016062,
+        1.1788750921016062
+      ],
+      [
+        -43.72520530281551,
+        0.3945257124505083,
+        0.3945257124505083
+      ],
+      [
+        -43.70375707173353,
+        0.6156597560306915,
+        0.6156597560306915
+      ]
+    ],
+    "before-detached-cif-0-CHEMPLP-12": [
+      [
+        -54.52829235991621,
+        1.149222678420913,
+        1.149222678420913
+      ],
+      [
+        -51.10138095083039,
+        0.45960860447925356,
+        0.45960860447925356
+      ],
+      [
+        -45.97911055028315,
+        0.45086774123719475,
+        0.45086774123719475
+      ],
+      [
+        -45.57164598662089,
+        0.405217865479075,
+        0.405217865479075
+      ]
+    ],
+    "before-detached-cif-0-IDOSCORE-0": [
+      [
+        -138.84229899860495,
+        0.7147730611935157,
+        0.7147730611935157
+      ],
+      [
+        -137.55704415232105,
+        0.7562876609772635,
+        0.7562876609772635
+      ],
+      [
+        -126.60303005738115,
+        1.138325846849944,
+        1.138325846849944
+      ],
+      [
+        -124.20145061801679,
+        1.8470042377431912,
+        1.8470042377431912
+      ]
+    ],
+    "before-detached-cif-0-IDOSCORE-12": [
+      [
+        -142.85014829535507,
+        0.6626155753414686,
+        0.6626155753414686
+      ],
+      [
+        -140.66444141359207,
+        0.6687441047610339,
+        0.6687441047610339
+      ],
+      [
+        -140.50202295337837,
+        0.6552237817511151,
+        0.6552237817511151
+      ],
+      [
+        -124.20145061801679,
+        1.8470042377431912,
+        1.8470042377431912
+      ]
+    ],
+    "before-detached-cif-1-CHEMPLP-0": [
+      [
+        -50.54788778968852,
+        1.1207455716279366,
+        0.3165847121780323
+      ],
+      [
+        -49.783186400394314,
+        1.116902837541617,
+        0.2846884257176436
+      ],
+      [
+        -48.65848064661663,
+        1.1701174526523523,
+        0.46657955192709455
+      ],
+      [
+        -47.579188007053816,
+        0.5027560844701426,
+        0.5027560844701426
+      ]
+    ],
+    "before-detached-cif-1-CHEMPLP-12": [
+      [
+        -53.17243295123049,
+        1.1349030008430603,
+        0.3787728587641871
+      ],
+      [
+        -52.44474856080743,
+        0.36926616595500045,
+        0.36926616595500045
+      ],
+      [
+        -51.55732445576656,
+        1.1208452213123266,
+        0.3294380009842992
+      ],
+      [
+        -50.47945864138858,
+        1.1595207433756123,
+        0.4415876411933865
+      ]
+    ],
+    "before-detached-cif-1-IDOSCORE-0": [
+      [
+        -131.79291136822476,
+        1.5423866688053876,
+        1.1276699199007014
+      ],
+      [
+        -130.21304416257257,
+        1.119086126389931,
+        1.119086126389931
+      ],
+      [
+        -128.04530729817077,
+        1.518875464901608,
+        1.08916149121178
+      ],
+      [
+        -108.19509480548352,
+        1.2981911023165185,
+        1.002260945434272
+      ]
+    ],
+    "before-detached-cif-1-IDOSCORE-12": [
+      [
+        -142.9759982940431,
+        0.653038843640094,
+        0.653038843640094
+      ],
+      [
+        -141.93545396790992,
+        0.6615943692233222,
+        0.6615943692233222
+      ],
+      [
+        -137.4664414444548,
+        0.8234592421335797,
+        0.8234592421335797
+      ],
+      [
+        -136.04483260341303,
+        1.3858463438409643,
+        0.8953445679533831
+      ]
+    ],
+    "before-detached-pdb-0-CHEMPLP-0": [
+      [
+        -50.16547127975443,
+        0.3495921321080399,
+        0.3495921321080399
+      ],
+      [
+        -47.43092001002205,
+        1.1788750921016062,
+        1.1788750921016062
+      ],
+      [
+        -43.72520530281551,
+        0.3945257124505083,
+        0.3945257124505083
+      ],
+      [
+        -43.70375707173353,
+        0.6156597560306915,
+        0.6156597560306915
+      ]
+    ],
+    "before-detached-pdb-0-CHEMPLP-12": [
+      [
+        -54.52829235991621,
+        1.149222678420913,
+        1.149222678420913
+      ],
+      [
+        -51.10138095083039,
+        0.45960860447925356,
+        0.45960860447925356
+      ],
+      [
+        -45.97911055028315,
+        0.45086774123719475,
+        0.45086774123719475
+      ],
+      [
+        -45.57164598662089,
+        0.405217865479075,
+        0.405217865479075
+      ]
+    ],
+    "before-detached-pdb-0-IDOSCORE-0": [
+      [
+        -138.84229899860495,
+        0.7147730611935157,
+        0.7147730611935157
+      ],
+      [
+        -137.55704415232105,
+        0.7562876609772635,
+        0.7562876609772635
+      ],
+      [
+        -126.60303005738115,
+        1.138325846849944,
+        1.138325846849944
+      ],
+      [
+        -124.20145061801679,
+        1.8470042377431912,
+        1.8470042377431912
+      ]
+    ],
+    "before-detached-pdb-0-IDOSCORE-12": [
+      [
+        -142.85014829535507,
+        0.6626155753414686,
+        0.6626155753414686
+      ],
+      [
+        -140.66444141359207,
+        0.6687441047610339,
+        0.6687441047610339
+      ],
+      [
+        -140.50202295337837,
+        0.6552237817511151,
+        0.6552237817511151
+      ],
+      [
+        -124.20145061801679,
+        1.8470042377431912,
+        1.8470042377431912
+      ]
+    ],
+    "before-detached-pdb-1-CHEMPLP-0": [
+      [
+        -50.54788778968852,
+        1.1207455716279366,
+        0.3165847121780323
+      ],
+      [
+        -49.783186400394314,
+        1.116902837541617,
+        0.2846884257176436
+      ],
+      [
+        -48.65848064661663,
+        1.1701174526523523,
+        0.46657955192709455
+      ],
+      [
+        -47.579188007053816,
+        0.5027560844701426,
+        0.5027560844701426
+      ]
+    ],
+    "before-detached-pdb-1-CHEMPLP-12": [
+      [
+        -53.17243295123049,
+        1.1349030008430603,
+        0.3787728587641871
+      ],
+      [
+        -52.44474856080743,
+        0.36926616595500045,
+        0.36926616595500045
+      ],
+      [
+        -51.55732445576656,
+        1.1208452213123266,
+        0.3294380009842992
+      ],
+      [
+        -50.47945864138858,
+        1.1595207433756123,
+        0.4415876411933865
+      ]
+    ],
+    "before-detached-pdb-1-IDOSCORE-0": [
+      [
+        -131.79291136822476,
+        1.5423866688053876,
+        1.1276699199007014
+      ],
+      [
+        -130.21304416257257,
+        1.119086126389931,
+        1.119086126389931
+      ],
+      [
+        -128.04530729817077,
+        1.518875464901608,
+        1.08916149121178
+      ],
+      [
+        -108.19509480548352,
+        1.2981911023165185,
+        1.002260945434272
+      ]
+    ],
+    "before-detached-pdb-1-IDOSCORE-12": [
+      [
+        -142.9759982940431,
+        0.653038843640094,
+        0.653038843640094
+      ],
+      [
+        -141.93545396790992,
+        0.6615943692233222,
+        0.6615943692233222
+      ],
+      [
+        -137.4664414444548,
+        0.8234592421335797,
+        0.8234592421335797
+      ],
+      [
+        -136.04483260341303,
+        1.3858463438409643,
+        0.8953445679533831
+      ]
+    ],
+    "fixed-default-cif-0-CHEMPLP-0": [
+      [
+        -48.71121119852654,
+        1.168525270974422,
+        1.168525270974422
+      ],
+      [
+        -47.44538665670085,
+        0.5037782495751439,
+        0.5037782495751439
+      ],
+      [
+        -44.358629287695464,
+        0.33537744884329984,
+        0.33537744884329984
+      ],
+      [
+        -43.30059177961933,
+        0.6707609607910267,
+        0.6707609607910267
+      ]
+    ],
+    "fixed-default-cif-0-CHEMPLP-12": [
+      [
+        -54.51336097651013,
+        1.1499941476669455,
+        1.1499941476669455
+      ],
+      [
+        -54.2195300166765,
+        0.4507611825446413,
+        0.4507611825446413
+      ],
+      [
+        -52.89586197155812,
+        0.46892775983577223,
+        0.46892775983577223
+      ],
+      [
+        -47.327352854506486,
+        0.4656987317074704,
+        0.4656987317074704
+      ]
+    ],
+    "fixed-default-cif-0-IDOSCORE-0": [
+      [
+        -131.34705830267887,
+        0.9273359027994744,
+        0.9273359027994744
+      ],
+      [
+        -129.56194839685514,
+        0.9567248618008652,
+        0.9567248618008652
+      ],
+      [
+        -128.691505185727,
+        1.6687819570124347,
+        1.6687819570124347
+      ],
+      [
+        -124.77310827191661,
+        1.1897641199323297,
+        1.1897641199323297
+      ]
+    ],
+    "fixed-default-cif-0-IDOSCORE-12": [
+      [
+        -142.3540088484636,
+        0.6600441837770953,
+        0.6600441837770953
+      ],
+      [
+        -142.02887237546173,
+        0.6714814328691786,
+        0.6714814328691786
+      ],
+      [
+        -138.76393177566203,
+        0.7417991227002644,
+        0.7417991227002644
+      ],
+      [
+        -129.7539447743738,
+        1.6169351085541095,
+        1.6169351085541095
+      ]
+    ],
+    "fixed-default-cif-1-CHEMPLP-0": [
+      [
+        -52.85049950799146,
+        1.123258772764969,
+        0.3398786422826223
+      ],
+      [
+        -50.43336030731412,
+        1.1392412313927471,
+        0.37252334092619327
+      ],
+      [
+        -49.55391866771131,
+        1.138700159773588,
+        0.362081896285504
+      ],
+      [
+        -47.80332103071288,
+        0.6525159960892902,
+        0.6525159960892902
+      ]
+    ],
+    "fixed-default-cif-1-CHEMPLP-12": [
+      [
+        -58.70020210992227,
+        0.40856343880824836,
+        0.40856343880824836
+      ],
+      [
+        -58.509150651254046,
+        1.1428951590759382,
+        0.4244276052935521
+      ],
+      [
+        -57.72845109651965,
+        1.1492490204645516,
+        0.426628949837456
+      ],
+      [
+        -56.832951985942145,
+        1.1735677357655543,
+        0.4858467506361744
+      ]
+    ],
+    "fixed-default-cif-1-IDOSCORE-0": [
+      [
+        -135.76209438055412,
+        0.91079672499662,
+        0.91079672499662
+      ],
+      [
+        -135.6753375126947,
+        1.3359114933030332,
+        0.8151477337706704
+      ],
+      [
+        -126.11938713680266,
+        1.5577691251096497,
+        1.1672864162792904
+      ],
+      [
+        -122.98890784125378,
+        1.6670887489385553,
+        1.2935658417944433
+      ]
+    ],
+    "fixed-default-cif-1-IDOSCORE-12": [
+      [
+        -142.0864323148887,
+        0.6860915819683704,
+        0.6860915819683704
+      ],
+      [
+        -137.0881017902557,
+        1.3886647440150646,
+        0.8996353049223376
+      ],
+      [
+        -136.68431770391484,
+        1.3895994760297077,
+        0.9036522337626036
+      ],
+      [
+        -128.6215582886036,
+        1.6418714042445992,
+        1.25805842674699
+      ]
+    ],
+    "fixed-default-pdb-0-CHEMPLP-0": [
+      [
+        -44.437511387686,
+        1.2060366763499342,
+        1.2060366763499342
+      ],
+      [
+        -44.37764371832649,
+        0.3638695918200075,
+        0.3638695918200075
+      ],
+      [
+        -44.28930765680753,
+        0.355387562768305,
+        0.355387562768305
+      ],
+      [
+        -43.90605275022649,
+        0.5963370235598472,
+        0.5963370235598472
+      ]
+    ],
+    "fixed-default-pdb-0-CHEMPLP-12": [
+      [
+        -54.94083631522025,
+        0.44701655684949604,
+        0.44701655684949604
+      ],
+      [
+        -54.22837059022537,
+        1.151250936122052,
+        1.151250936122052
+      ],
+      [
+        -45.81933512417963,
+        0.430308380005769,
+        0.430308380005769
+      ],
+      [
+        -45.74610229296149,
+        0.46155768467188824,
+        0.46155768467188824
+      ]
+    ],
+    "fixed-default-pdb-0-IDOSCORE-0": [
+      [
+        -140.77068535164872,
+        0.6823326608148246,
+        0.6823326608148246
+      ],
+      [
+        -132.297241928339,
+        0.9074707140157225,
+        0.9074707140157225
+      ],
+      [
+        -127.60541454383879,
+        1.6539949561157254,
+        1.6539949561157254
+      ],
+      [
+        -125.62595452694782,
+        1.1559570192932282,
+        1.1559570192932282
+      ]
+    ],
+    "fixed-default-pdb-0-IDOSCORE-12": [
+      [
+        -142.89943235167488,
+        0.6638354362896745,
+        0.6638354362896745
+      ],
+      [
+        -138.8387475444282,
+        0.7324904911945254,
+        0.7324904911945254
+      ],
+      [
+        -138.19787462112515,
+        1.3377177387783028,
+        1.3377177387783028
+      ],
+      [
+        -135.91897865030705,
+        0.8694610200374866,
+        0.8694610200374866
+      ]
+    ],
+    "fixed-default-pdb-1-CHEMPLP-0": [
+      [
+        -52.739213804940036,
+        0.6289808682153482,
+        0.6289808682153482
+      ],
+      [
+        -50.62914769616411,
+        1.1197160400711437,
+        0.31190663117497064
+      ],
+      [
+        -50.54999765510475,
+        1.1215692316868124,
+        0.30179646574147795
+      ],
+      [
+        -49.624953996277014,
+        1.1917821618773166,
+        0.6305850753364782
+      ]
+    ],
+    "fixed-default-pdb-1-CHEMPLP-12": [
+      [
+        -58.8411653093241,
+        1.1510728439852977,
+        0.43107073393670226
+      ],
+      [
+        -57.15652314897494,
+        1.1466159501032829,
+        0.4200405207863446
+      ],
+      [
+        -56.13720267467199,
+        0.4186440042353766,
+        0.4186440042353766
+      ],
+      [
+        -54.799717093854895,
+        1.1452813157783177,
+        0.4105451752792886
+      ]
+    ],
+    "fixed-default-pdb-1-IDOSCORE-0": [
+      [
+        -141.9203915689231,
+        0.6413390209353881,
+        0.6413390209353881
+      ],
+      [
+        -136.51563648879525,
+        1.396984311184663,
+        0.9089706881739232
+      ],
+      [
+        -135.58075654967425,
+        1.3664197756828496,
+        0.8637272815078316
+      ],
+      [
+        -108.83294432144781,
+        1.3019546581777828,
+        1.0086201396514254
+      ]
+    ],
+    "fixed-default-pdb-1-IDOSCORE-12": [
+      [
+        -142.53922543954042,
+        0.6659610285773826,
+        0.6659610285773826
+      ],
+      [
+        -137.21429299688944,
+        1.3794606841313943,
+        0.8890269110283896
+      ],
+      [
+        -136.73568882493328,
+        1.3964579113347788,
+        0.9156413345357087
+      ],
+      [
+        -130.2773658612316,
+        1.5872284398960876,
+        1.1838337757885495
+      ]
+    ],
+    "fixed-detached-cif-0-CHEMPLP-0": [
+      [
+        -52.50013324960909,
+        1.17408534388208,
+        1.17408534388208
+      ],
+      [
+        -51.57704239631374,
+        0.3513486212586492,
+        0.3513486212586492
+      ],
+      [
+        -45.24815224267443,
+        0.6665453812317307,
+        0.6665453812317307
+      ],
+      [
+        -44.49637157036085,
+        0.36465762793959783,
+        0.36465762793959783
+      ]
+    ],
+    "fixed-detached-cif-0-CHEMPLP-12": [
+      [
+        -54.20822908515517,
+        1.157578448083295,
+        1.157578448083295
+      ],
+      [
+        -48.56192203679586,
+        0.40306854741569004,
+        0.40306854741569004
+      ],
+      [
+        -46.82514451826678,
+        0.3517262687808642,
+        0.3517262687808642
+      ],
+      [
+        -45.918196614335386,
+        0.47203258837076106,
+        0.47203258837076106
+      ]
+    ],
+    "fixed-detached-cif-0-IDOSCORE-0": [
+      [
+        -140.3373009200781,
+        0.7013687166206198,
+        0.7013687166206198
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -125.68602726392761,
+        1.1451073665175957,
+        1.1451073665175957
+      ],
+      [
+        -120.32114781781162,
+        1.6506328374404837,
+        1.6506328374404837
+      ]
+    ],
+    "fixed-detached-cif-0-IDOSCORE-12": [
+      [
+        -142.44182090689748,
+        0.6645145018199471,
+        0.6645145018199471
+      ],
+      [
+        -140.98272039861908,
+        0.6807380474333231,
+        0.6807380474333231
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -129.11149944839906,
+        1.5896135752136225,
+        1.5896135752136225
+      ]
+    ],
+    "fixed-detached-cif-1-CHEMPLP-0": [
+      [
+        -51.859409426389476,
+        0.6470893278504982,
+        0.6470893278504982
+      ],
+      [
+        -50.70259257822196,
+        1.1361708691874866,
+        0.36359690855551624
+      ],
+      [
+        -50.37489631344802,
+        1.1232977275125886,
+        0.3255352705825107
+      ],
+      [
+        -47.89484042152422,
+        1.1897909548396524,
+        0.6172487796079027
+      ]
+    ],
+    "fixed-detached-cif-1-CHEMPLP-12": [
+      [
+        -58.65678827114462,
+        1.1522061264766188,
+        0.4389413977575811
+      ],
+      [
+        -58.65374985148493,
+        1.1362472987347958,
+        0.3867104561489313
+      ],
+      [
+        -56.63284065171554,
+        0.40004690566898476,
+        0.40004690566898476
+      ],
+      [
+        -56.12773282813447,
+        1.1480427026114992,
+        0.42003778035965655
+      ]
+    ],
+    "fixed-detached-cif-1-IDOSCORE-0": [
+      [
+        -130.39726327856465,
+        1.5564892782678061,
+        1.145436721622666
+      ],
+      [
+        -130.11017857332752,
+        1.0711696842142155,
+        1.0711696842142155
+      ],
+      [
+        -129.51851594225965,
+        1.4563979500125006,
+        0.9918756710124638
+      ],
+      [
+        -129.23610176289617,
+        1.5345398682514075,
+        1.1053207652970984
+      ]
+    ],
+    "fixed-detached-cif-1-IDOSCORE-12": [
+      [
+        -142.34978165447038,
+        0.650678534674632,
+        0.650678534674632
+      ],
+      [
+        -135.75184433751403,
+        1.4150526219568729,
+        0.9385558679780772
+      ],
+      [
+        -135.24982792375306,
+        1.4137840182238393,
+        0.9370466917889072
+      ],
+      [
+        -133.11012460623564,
+        1.5024708245164364,
+        1.0658638672694374
+      ]
+    ],
+    "fixed-detached-pdb-0-CHEMPLP-0": [
+      [
+        -52.50013324960909,
+        1.17408534388208,
+        1.17408534388208
+      ],
+      [
+        -51.57704239631374,
+        0.3513486212586492,
+        0.3513486212586492
+      ],
+      [
+        -45.24815224267443,
+        0.6665453812317307,
+        0.6665453812317307
+      ],
+      [
+        -44.49637157036085,
+        0.36465762793959783,
+        0.36465762793959783
+      ]
+    ],
+    "fixed-detached-pdb-0-CHEMPLP-12": [
+      [
+        -54.20822908515517,
+        1.157578448083295,
+        1.157578448083295
+      ],
+      [
+        -48.56192203679586,
+        0.40306854741569004,
+        0.40306854741569004
+      ],
+      [
+        -46.82514451826678,
+        0.3517262687808642,
+        0.3517262687808642
+      ],
+      [
+        -45.918196614335386,
+        0.47203258837076106,
+        0.47203258837076106
+      ]
+    ],
+    "fixed-detached-pdb-0-IDOSCORE-0": [
+      [
+        -140.3373009200781,
+        0.7013687166206198,
+        0.7013687166206198
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -125.68602726392761,
+        1.1451073665175957,
+        1.1451073665175957
+      ],
+      [
+        -120.32114781781162,
+        1.6506328374404837,
+        1.6506328374404837
+      ]
+    ],
+    "fixed-detached-pdb-0-IDOSCORE-12": [
+      [
+        -142.44182090689748,
+        0.6645145018199471,
+        0.6645145018199471
+      ],
+      [
+        -140.98272039861908,
+        0.6807380474333231,
+        0.6807380474333231
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -129.11149944839906,
+        1.5896135752136225,
+        1.5896135752136225
+      ]
+    ],
+    "fixed-detached-pdb-1-CHEMPLP-0": [
+      [
+        -51.859409426389476,
+        0.6470893278504982,
+        0.6470893278504982
+      ],
+      [
+        -50.70259257822196,
+        1.1361708691874866,
+        0.36359690855551624
+      ],
+      [
+        -50.37489631344802,
+        1.1232977275125886,
+        0.3255352705825107
+      ],
+      [
+        -47.89484042152422,
+        1.1897909548396524,
+        0.6172487796079027
+      ]
+    ],
+    "fixed-detached-pdb-1-CHEMPLP-12": [
+      [
+        -58.65678827114462,
+        1.1522061264766188,
+        0.4389413977575811
+      ],
+      [
+        -58.65374985148493,
+        1.1362472987347958,
+        0.3867104561489313
+      ],
+      [
+        -56.63284065171554,
+        0.40004690566898476,
+        0.40004690566898476
+      ],
+      [
+        -56.12773282813447,
+        1.1480427026114992,
+        0.42003778035965655
+      ]
+    ],
+    "fixed-detached-pdb-1-IDOSCORE-0": [
+      [
+        -130.39726327856465,
+        1.5564892782678061,
+        1.145436721622666
+      ],
+      [
+        -130.11017857332752,
+        1.0711696842142155,
+        1.0711696842142155
+      ],
+      [
+        -129.51851594225965,
+        1.4563979500125006,
+        0.9918756710124638
+      ],
+      [
+        -129.23610176289617,
+        1.5345398682514075,
+        1.1053207652970984
+      ]
+    ],
+    "fixed-detached-pdb-1-IDOSCORE-12": [
+      [
+        -142.34978165447038,
+        0.650678534674632,
+        0.650678534674632
+      ],
+      [
+        -135.75184433751403,
+        1.4150526219568729,
+        0.9385558679780772
+      ],
+      [
+        -135.24982792375306,
+        1.4137840182238393,
+        0.9370466917889072
+      ],
+      [
+        -133.11012460623564,
+        1.5024708245164364,
+        1.0658638672694374
+      ]
+    ],
+    "parent-default-cif-0-CHEMPLP-0": [
+      [
+        -45.14963891006428,
+        1.1997342548598962,
+        1.1997342548598962
+      ],
+      [
+        -43.88758092632288,
+        0.393890464577287,
+        0.393890464577287
+      ],
+      [
+        -43.668242144758366,
+        0.40990541357330984,
+        0.40990541357330984
+      ],
+      [
+        -43.2812762837401,
+        0.6702228042476583,
+        0.6702228042476583
+      ]
+    ],
+    "parent-default-cif-0-CHEMPLP-12": [
+      [
+        -54.23601196101672,
+        1.1284501668097686,
+        1.1284501668097686
+      ],
+      [
+        -54.0171701251288,
+        0.46972433628509935,
+        0.46972433628509935
+      ],
+      [
+        -52.33379093130445,
+        0.4653835721032889,
+        0.4653835721032889
+      ],
+      [
+        -45.696031115746734,
+        0.4668755089355357,
+        0.4668755089355357
+      ]
+    ],
+    "parent-default-cif-0-IDOSCORE-0": [
+      [
+        -142.35687684905096,
+        0.6693105127331439,
+        0.6693105127331439
+      ],
+      [
+        -129.66938553166838,
+        1.0008719370339905,
+        1.0008719370339905
+      ],
+      [
+        -127.57516677989997,
+        1.7239657550825926,
+        1.7239657550825926
+      ],
+      [
+        -124.77310827191661,
+        1.1897641199323297,
+        1.1897641199323297
+      ]
+    ],
+    "parent-default-cif-0-IDOSCORE-12": [
+      [
+        -142.89943235176733,
+        0.6638316873530644,
+        0.6638316873530644
+      ],
+      [
+        -138.37803055874576,
+        0.748556483186315,
+        0.748556483186315
+      ],
+      [
+        -138.33969457549225,
+        0.753707479979144,
+        0.753707479979144
+      ],
+      [
+        -128.73739730551662,
+        1.667482092161534,
+        1.667482092161534
+      ]
+    ],
+    "parent-default-cif-1-CHEMPLP-0": [
+      [
+        -51.2387149034322,
+        1.1128722384653211,
+        0.31323785218063854
+      ],
+      [
+        -50.63733937804344,
+        0.6611513272488435,
+        0.6611513272488435
+      ],
+      [
+        -50.192653461992045,
+        1.1250274858299316,
+        0.3153394005802398
+      ],
+      [
+        -49.52920724373493,
+        1.1386743716833634,
+        0.3620873797944083
+      ]
+    ],
+    "parent-default-cif-1-CHEMPLP-12": [
+      [
+        -58.75978189772067,
+        0.41139455844677925,
+        0.41139455844677925
+      ],
+      [
+        -57.35993836411918,
+        1.1417303052235392,
+        0.4055761073614191
+      ],
+      [
+        -56.92374209727282,
+        1.1304559896000033,
+        0.3843723479361348
+      ],
+      [
+        -56.8834339018389,
+        1.1494830841281938,
+        0.42807653897657333
+      ]
+    ],
+    "parent-default-cif-1-IDOSCORE-0": [
+      [
+        -135.54599127765655,
+        1.3831254698656081,
+        0.8899637285802001
+      ],
+      [
+        -131.1264025327596,
+        1.026046761579323,
+        1.026046761579323
+      ],
+      [
+        -126.11938713680266,
+        1.5577691251096497,
+        1.1672864162792904
+      ],
+      [
+        -125.35173839023837,
+        1.5882765179062377,
+        1.1843391979185842
+      ]
+    ],
+    "parent-default-cif-1-IDOSCORE-12": [
+      [
+        -138.37076502862038,
+        0.7610792254185326,
+        0.7610792254185326
+      ],
+      [
+        -137.0881017902557,
+        1.3886647440150646,
+        0.8996353049223376
+      ],
+      [
+        -136.5196569471381,
+        1.390266677416904,
+        0.9028787567617546
+      ],
+      [
+        -131.29914738730804,
+        1.5288410303828137,
+        1.1021729382018908
+      ]
+    ],
+    "parent-default-pdb-0-CHEMPLP-0": [
+      [
+        -44.28930765680753,
+        0.355387562768305,
+        0.355387562768305
+      ],
+      [
+        -44.17098354662383,
+        1.220945085860542,
+        1.220945085860542
+      ],
+      [
+        -43.90605275022649,
+        0.5963370235598472,
+        0.5963370235598472
+      ],
+      [
+        -43.438425804571125,
+        0.35093558106901335,
+        0.35093558106901335
+      ]
+    ],
+    "parent-default-pdb-0-CHEMPLP-12": [
+      [
+        -55.03764232351469,
+        1.1577245167418027,
+        1.1577245167418027
+      ],
+      [
+        -54.96002235815625,
+        0.45364166320702576,
+        0.45364166320702576
+      ],
+      [
+        -54.206040950247896,
+        0.4740071668825354,
+        0.4740071668825354
+      ],
+      [
+        -54.165516797610096,
+        0.4326830553825483,
+        0.4326830553825483
+      ]
+    ],
+    "parent-default-pdb-0-IDOSCORE-0": [
+      [
+        -136.1308456827017,
+        0.7730539706554541,
+        0.7730539706554541
+      ],
+      [
+        -129.74498694310932,
+        0.987446514601881,
+        0.987446514601881
+      ],
+      [
+        -127.60541454383879,
+        1.6539949561157254,
+        1.6539949561157254
+      ],
+      [
+        -125.62595452694782,
+        1.1559570192932282,
+        1.1559570192932282
+      ]
+    ],
+    "parent-default-pdb-0-IDOSCORE-12": [
+      [
+        -142.89943233252293,
+        0.663811496618092,
+        0.663811496618092
+      ],
+      [
+        -139.67677425013522,
+        0.7002631475504559,
+        0.7002631475504559
+      ],
+      [
+        -136.77812113451137,
+        1.3154808102367002,
+        1.3154808102367002
+      ],
+      [
+        -135.91897865030705,
+        0.8694610200374866,
+        0.8694610200374866
+      ]
+    ],
+    "parent-default-pdb-1-CHEMPLP-0": [
+      [
+        -51.72232832649231,
+        0.6332666276117859,
+        0.6332666276117859
+      ],
+      [
+        -50.40083889976033,
+        1.131715123596199,
+        0.3497005590318323
+      ],
+      [
+        -50.357744520154,
+        1.117429178176696,
+        0.30698188768605483
+      ],
+      [
+        -49.627619138262716,
+        1.191966200973154,
+        0.6307159214180037
+      ]
+    ],
+    "parent-default-pdb-1-CHEMPLP-12": [
+      [
+        -58.87061234239644,
+        1.1471907418186063,
+        0.4209493200983771
+      ],
+      [
+        -57.59731305325884,
+        1.1374599238038725,
+        0.39647717962133283
+      ],
+      [
+        -57.5628128766863,
+        0.4026134707208968,
+        0.4026134707208968
+      ],
+      [
+        -54.95266223451701,
+        1.1426342238151999,
+        0.4099631814424663
+      ]
+    ],
+    "parent-default-pdb-1-IDOSCORE-0": [
+      [
+        -141.9203915689231,
+        0.6413390209353881,
+        0.6413390209353881
+      ],
+      [
+        -135.58075654967425,
+        1.3664197756828496,
+        0.8637272815078316
+      ],
+      [
+        -131.04852914444498,
+        1.4804248164739016,
+        1.031388012312783
+      ],
+      [
+        -108.83294432144781,
+        1.3019546581777828,
+        1.0086201396514254
+      ]
+    ],
+    "parent-default-pdb-1-IDOSCORE-12": [
+      [
+        -142.15648911007622,
+        0.6006691103163068,
+        0.6006691103163068
+      ],
+      [
+        -136.604915629366,
+        1.3845988492575545,
+        0.8918824710694377
+      ],
+      [
+        -136.55901514722498,
+        1.3860428039591592,
+        0.8949801853100758
+      ],
+      [
+        -136.48231501096285,
+        1.396618478595201,
+        0.9133670392788539
+      ]
+    ],
+    "parent-detached-cif-0-CHEMPLP-0": [
+      [
+        -51.5882372664184,
+        1.1448068217442458,
+        1.1448068217442458
+      ],
+      [
+        -49.44138548791341,
+        0.3585170134097232,
+        0.3585170134097232
+      ],
+      [
+        -43.78255697952019,
+        0.6118875214790623,
+        0.6118875214790623
+      ],
+      [
+        -43.723641069865806,
+        0.3507411744677569,
+        0.3507411744677569
+      ]
+    ],
+    "parent-detached-cif-0-CHEMPLP-12": [
+      [
+        -55.26632643106551,
+        1.1660382542115615,
+        1.1660382542115615
+      ],
+      [
+        -52.95496789610586,
+        0.42291555364616035,
+        0.42291555364616035
+      ],
+      [
+        -50.17237094650867,
+        0.36452015341695737,
+        0.36452015341695737
+      ],
+      [
+        -45.157599895317475,
+        0.45049492220892917,
+        0.45049492220892917
+      ]
+    ],
+    "parent-detached-cif-0-IDOSCORE-0": [
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -138.0292682244189,
+        0.735201543834392,
+        0.735201543834392
+      ],
+      [
+        -126.50691449401324,
+        1.1385097075460355,
+        1.1385097075460355
+      ],
+      [
+        -121.02292159537798,
+        1.64750804214873,
+        1.64750804214873
+      ]
+    ],
+    "parent-detached-cif-0-IDOSCORE-12": [
+      [
+        -140.56389850824172,
+        0.674186890644159,
+        0.674186890644159
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -137.9642886954749,
+        0.7536055350664266,
+        0.7536055350664266
+      ],
+      [
+        -127.19102399446537,
+        1.6460547591247723,
+        1.6460547591247723
+      ]
+    ],
+    "parent-detached-cif-1-CHEMPLP-0": [
+      [
+        -51.825654438871474,
+        0.6464960042800106,
+        0.6464960042800106
+      ],
+      [
+        -50.77791768254512,
+        1.1190112280173934,
+        0.3197338683433303
+      ],
+      [
+        -50.46531285918996,
+        1.135280918043278,
+        0.3595820767844314
+      ],
+      [
+        -47.35792463639973,
+        1.1954093154768908,
+        0.6238259834212864
+      ]
+    ],
+    "parent-detached-cif-1-CHEMPLP-12": [
+      [
+        -58.5045262111644,
+        0.4314245950338077,
+        0.4314245950338077
+      ],
+      [
+        -56.795737749651096,
+        1.1426708330642152,
+        0.39804907900250147
+      ],
+      [
+        -56.21236183742096,
+        1.1502023737948857,
+        0.42284037733694274
+      ],
+      [
+        -55.32251340946257,
+        1.144582387694667,
+        0.4048548364367649
+      ]
+    ],
+    "parent-detached-cif-1-IDOSCORE-0": [
+      [
+        -130.39726327856465,
+        1.5564892782678061,
+        1.145436721622666
+      ],
+      [
+        -130.13861754484296,
+        1.487206149625032,
+        1.042285942832943
+      ],
+      [
+        -130.11017857332752,
+        1.0711696842142155,
+        1.0711696842142155
+      ],
+      [
+        -129.3954073412338,
+        1.4994335537583374,
+        1.065495540107134
+      ]
+    ],
+    "parent-detached-cif-1-IDOSCORE-12": [
+      [
+        -142.14390351769208,
+        0.6478954004996446,
+        0.6478954004996446
+      ],
+      [
+        -135.75204103982037,
+        1.4240527091334287,
+        0.9519418809991111
+      ],
+      [
+        -135.23746915641894,
+        1.3999598726908122,
+        0.9154708781055112
+      ],
+      [
+        -133.96345228329173,
+        1.4525002004576781,
+        0.9946237653098751
+      ]
+    ],
+    "parent-detached-pdb-0-CHEMPLP-0": [
+      [
+        -51.5882372664184,
+        1.1448068217442458,
+        1.1448068217442458
+      ],
+      [
+        -49.44138548791341,
+        0.3585170134097232,
+        0.3585170134097232
+      ],
+      [
+        -43.78255697952019,
+        0.6118875214790623,
+        0.6118875214790623
+      ],
+      [
+        -43.723641069865806,
+        0.3507411744677569,
+        0.3507411744677569
+      ]
+    ],
+    "parent-detached-pdb-0-CHEMPLP-12": [
+      [
+        -55.26632643106551,
+        1.1660382542115615,
+        1.1660382542115615
+      ],
+      [
+        -52.95496789610586,
+        0.42291555364616035,
+        0.42291555364616035
+      ],
+      [
+        -50.17237094650867,
+        0.36452015341695737,
+        0.36452015341695737
+      ],
+      [
+        -45.157599895317475,
+        0.45049492220892917,
+        0.45049492220892917
+      ]
+    ],
+    "parent-detached-pdb-0-IDOSCORE-0": [
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -138.0292682244189,
+        0.735201543834392,
+        0.735201543834392
+      ],
+      [
+        -126.50691449401324,
+        1.1385097075460355,
+        1.1385097075460355
+      ],
+      [
+        -121.02292159537798,
+        1.64750804214873,
+        1.64750804214873
+      ]
+    ],
+    "parent-detached-pdb-0-IDOSCORE-12": [
+      [
+        -140.56389850824172,
+        0.674186890644159,
+        0.674186890644159
+      ],
+      [
+        -139.75550820568492,
+        0.6998722338612249,
+        0.6998722338612249
+      ],
+      [
+        -137.9642886954749,
+        0.7536055350664266,
+        0.7536055350664266
+      ],
+      [
+        -127.19102399446537,
+        1.6460547591247723,
+        1.6460547591247723
+      ]
+    ],
+    "parent-detached-pdb-1-CHEMPLP-0": [
+      [
+        -51.825654438871474,
+        0.6464960042800106,
+        0.6464960042800106
+      ],
+      [
+        -50.77791768254512,
+        1.1190112280173934,
+        0.3197338683433303
+      ],
+      [
+        -50.46531285918996,
+        1.135280918043278,
+        0.3595820767844314
+      ],
+      [
+        -47.35792463639973,
+        1.1954093154768908,
+        0.6238259834212864
+      ]
+    ],
+    "parent-detached-pdb-1-CHEMPLP-12": [
+      [
+        -58.5045262111644,
+        0.4314245950338077,
+        0.4314245950338077
+      ],
+      [
+        -56.795737749651096,
+        1.1426708330642152,
+        0.39804907900250147
+      ],
+      [
+        -56.21236183742096,
+        1.1502023737948857,
+        0.42284037733694274
+      ],
+      [
+        -55.32251340946257,
+        1.144582387694667,
+        0.4048548364367649
+      ]
+    ],
+    "parent-detached-pdb-1-IDOSCORE-0": [
+      [
+        -130.39726327856465,
+        1.5564892782678061,
+        1.145436721622666
+      ],
+      [
+        -130.13861754484296,
+        1.487206149625032,
+        1.042285942832943
+      ],
+      [
+        -130.11017857332752,
+        1.0711696842142155,
+        1.0711696842142155
+      ],
+      [
+        -129.3954073412338,
+        1.4994335537583374,
+        1.065495540107134
+      ]
+    ],
+    "parent-detached-pdb-1-IDOSCORE-12": [
+      [
+        -142.14390351769208,
+        0.6478954004996446,
+        0.6478954004996446
+      ],
+      [
+        -135.75204103982037,
+        1.4240527091334287,
+        0.9519418809991111
+      ],
+      [
+        -135.23746915641894,
+        1.3999598726908122,
+        0.9154708781055112
+      ],
+      [
+        -133.96345228329173,
+        1.4525002004576781,
+        0.9946237653098751
+      ]
+    ]
+  },
+  "reader": "c558e40f2ea0b41b2c8f5fce0abb2d9f82893bb78c9bf886181bf63d95d546af",
+  "receptors": {
+    "after-default-cif": {
+      "atoms": 3239,
+      "bonds": 3276,
+      "charge": 9,
+      "digest": "1e6a34245a3144c0452cd5740d3b0e9823caa1e2e2bc03820079751924b072ba",
+      "extra": 0,
+      "missing": 0,
+      "waters": 5
+    },
+    "after-default-pdb": {
+      "atoms": 3239,
+      "bonds": 3276,
+      "charge": 9,
+      "digest": "016352dc594f334a091044e18d84ae8f3c2d68244b05697d73bd18cb9819eeef",
+      "extra": 0,
+      "missing": 0,
+      "waters": 5
+    },
+    "after-detached-cif": {
+      "atoms": 3224,
+      "bonds": 3264,
+      "charge": 9,
+      "digest": "f8787883f3b72298f9c58f0c2edbfd5dff177dc052e6d154d1d68f2f8360a8c6",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "after-detached-pdb": {
+      "atoms": 3224,
+      "bonds": 3264,
+      "charge": 9,
+      "digest": "60e794657025da4494aac2baf3bbdeee55713b332a908beec4b014719e3789ab",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "before-default-cif": {
+      "atoms": 3239,
+      "bonds": 3276,
+      "charge": 9,
+      "digest": "1e6a34245a3144c0452cd5740d3b0e9823caa1e2e2bc03820079751924b072ba",
+      "extra": 0,
+      "missing": 0,
+      "waters": 5
+    },
+    "before-default-pdb": {
+      "atoms": 3239,
+      "bonds": 3276,
+      "charge": 9,
+      "digest": "016352dc594f334a091044e18d84ae8f3c2d68244b05697d73bd18cb9819eeef",
+      "extra": 0,
+      "missing": 0,
+      "waters": 5
+    },
+    "before-detached-cif": {
+      "atoms": 3224,
+      "bonds": 3264,
+      "charge": 9,
+      "digest": "f8787883f3b72298f9c58f0c2edbfd5dff177dc052e6d154d1d68f2f8360a8c6",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "before-detached-pdb": {
+      "atoms": 3224,
+      "bonds": 3264,
+      "charge": 9,
+      "digest": "60e794657025da4494aac2baf3bbdeee55713b332a908beec4b014719e3789ab",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "fixed-default-cif": {
+      "atoms": 3278,
+      "bonds": 3302,
+      "charge": 18,
+      "digest": "c564445b0d89825159eaa1aade38c9abf39ea29c1a96b83c6b428403ba8163a3",
+      "extra": 0,
+      "missing": 0,
+      "waters": 9
+    },
+    "fixed-default-pdb": {
+      "atoms": 3278,
+      "bonds": 3302,
+      "charge": 18,
+      "digest": "7ea535a90bf884ef7e6b4bf23005f6d6ee6baa04fe1ea32de2d4742acb2d023b",
+      "extra": 0,
+      "missing": 0,
+      "waters": 9
+    },
+    "fixed-detached-cif": {
+      "atoms": 3251,
+      "bonds": 3282,
+      "charge": 18,
+      "digest": "17f81a3e4bf3220b730fb1392a406790f6a18ed29ded0839f228f8132aee645b",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "fixed-detached-pdb": {
+      "atoms": 3251,
+      "bonds": 3282,
+      "charge": 18,
+      "digest": "5bcb2eb1f3fbd37b7a19c3a8aaf93477e39af0de26bda3016c045e80925f4967",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "parent-default-cif": {
+      "atoms": 3278,
+      "bonds": 3302,
+      "charge": 18,
+      "digest": "c564445b0d89825159eaa1aade38c9abf39ea29c1a96b83c6b428403ba8163a3",
+      "extra": 0,
+      "missing": 0,
+      "waters": 9
+    },
+    "parent-default-pdb": {
+      "atoms": 3278,
+      "bonds": 3302,
+      "charge": 18,
+      "digest": "7ea535a90bf884ef7e6b4bf23005f6d6ee6baa04fe1ea32de2d4742acb2d023b",
+      "extra": 0,
+      "missing": 0,
+      "waters": 9
+    },
+    "parent-detached-cif": {
+      "atoms": 3251,
+      "bonds": 3282,
+      "charge": 18,
+      "digest": "17f81a3e4bf3220b730fb1392a406790f6a18ed29ded0839f228f8132aee645b",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    },
+    "parent-detached-pdb": {
+      "atoms": 3251,
+      "bonds": 3282,
+      "charge": 18,
+      "digest": "5bcb2eb1f3fbd37b7a19c3a8aaf93477e39af0de26bda3016c045e80925f4967",
+      "extra": 0,
+      "missing": 0,
+      "waters": 0
+    }
+  },
+  "results": {
+    "after": {
+      "anyRank": 32,
+      "closerLater": 16,
+      "first": 32,
+      "improvedFirst": 12,
+      "median": 0.6400262092195466,
+      "medianStrict": 1.1135944098450699,
+      "returned": 128,
+      "searches": 32,
+      "strict": 32,
+      "worstFirst": 1.1623011614656658
+    },
+    "before": {
+      "anyRank": 32,
+      "closerLater": 20,
+      "first": 32,
+      "improvedFirst": 12,
+      "median": 0.6716727841574059,
+      "medianStrict": 1.1134518852340083,
+      "returned": 128,
+      "searches": 32,
+      "strict": 32,
+      "worstFirst": 1.1586267224450844
+    },
+    "fixed": {
+      "anyRank": 32,
+      "closerLater": 19,
+      "first": 32,
+      "improvedFirst": 6,
+      "median": 0.6652377651986648,
+      "medianStrict": 0.7013687166206198,
+      "returned": 128,
+      "searches": 32,
+      "strict": 32,
+      "worstFirst": 1.2060366763499342
+    },
+    "parent": {
+      "anyRank": 32,
+      "closerLater": 17,
+      "first": 32,
+      "improvedFirst": 5,
+      "median": 0.6717487016886514,
+      "medianStrict": 0.687029562252692,
+      "returned": 128,
+      "searches": 32,
+      "strict": 32,
+      "worstFirst": 1.1997342548598962
+    }
+  },
+  "summary": {
+    "before-after-CHEMPLP-0": {
+      "changed": 8,
+      "closer": 1,
+      "farther": 4,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "same": 3,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "before-after-CHEMPLP-12": {
+      "changed": 8,
+      "closer": 2,
+      "farther": 6,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "before-after-IDOSCORE-0": {
+      "changed": 6,
+      "closer": 6,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "same": 2,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "before-after-IDOSCORE-12": {
+      "changed": 7,
+      "closer": 6,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "same": 2,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "parent-fixed-CHEMPLP-0": {
+      "changed": 8,
+      "closer": 2,
+      "farther": 6,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "parent-fixed-CHEMPLP-12": {
+      "changed": 8,
+      "closer": 4,
+      "farther": 4,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "parent-fixed-IDOSCORE-0": {
+      "changed": 8,
+      "closer": 1,
+      "farther": 4,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "same": 3,
+      "strictGained": 0,
+      "strictLost": 0
+    },
+    "parent-fixed-IDOSCORE-12": {
+      "changed": 8,
+      "closer": 4,
+      "farther": 4,
+      "gained": 0,
+      "lost": 0,
+      "pairs": 8,
+      "strictGained": 0,
+      "strictLost": 0
+    }
+  },
+  "traces": {
+    "after-default-cif-0-CHEMPLP-0": "8b4bbab37858d3d76b0999439c70f1795234730654cc920bbe2eb99334bddfdf",
+    "after-default-cif-0-CHEMPLP-12": "2318750e13228c3b23b9412b57aa142ed966074d22023049e86c450b8f3cc97c",
+    "after-default-cif-0-IDOSCORE-0": "22a5d813dda610cf198f1e2070648cc684acd4d250878a60bc3fdf5409a5aae3",
+    "after-default-cif-0-IDOSCORE-12": "c8ca53f6de8e235f588c41c3da4e6faf88f72db090a14644534c5e6e454c1d87",
+    "after-default-cif-1-CHEMPLP-0": "4174523749c84ca938c88ed623b589912bb588996400eb54ec8dc8ff47ce5252",
+    "after-default-cif-1-CHEMPLP-12": "3da302ede35abce3b3337cc4b6af7a997913aba04d75f104f59579aa3a9d3e92",
+    "after-default-cif-1-IDOSCORE-0": "f3a0ed11829240a6c8d73ed0cb168a9bfc41ea935cade0f4faf31b4018733ff7",
+    "after-default-cif-1-IDOSCORE-12": "b4a9b96fc1a6fed1eea6cf0a6ff5131cc005f71fc431d1ce5a84f86558dac91d",
+    "after-default-pdb-0-CHEMPLP-0": "4b90c0c164a615be2173f86a4d54c665555040cdc393fa6f980e607573e1c9ab",
+    "after-default-pdb-0-CHEMPLP-12": "ca16252a48c90575093f8cc6d62b75c2678412b7f96ff741a16655ca5ed837c1",
+    "after-default-pdb-0-IDOSCORE-0": "5dcb996e81655593285ff98cc17939ca6190f5ee98aaf6581088a884ae2bb46a",
+    "after-default-pdb-0-IDOSCORE-12": "00b266a6e870ade3c97b63065ee349c709ed1cd90ba6c489e69a96d02d67c5d3",
+    "after-default-pdb-1-CHEMPLP-0": "091f86bf1f439e36d2ad58254471844825024356ce8451e0b5e2b0637ff7acf0",
+    "after-default-pdb-1-CHEMPLP-12": "31d4c1e086ce0ec8dd90f5aa5fbb83b555ecbba0d3e4c455cbc0c01392b1d46b",
+    "after-default-pdb-1-IDOSCORE-0": "e7f1b19ee70f6ef4bbc27e8b838903d8bcd8414e2e5e23f88bd14ecd238c3480",
+    "after-default-pdb-1-IDOSCORE-12": "a282d8e18a2ed87e511f15328a60d4db2fd2c1ba8f5e3c100889677ffb1dab18",
+    "after-detached-cif-0-CHEMPLP-0": "d2e36158af2c57e81f85f5c2c2285c1449ed39e22bdbe7f286f9b68966930e3f",
+    "after-detached-cif-0-CHEMPLP-12": "ee35f23fa873e4fa6617c85c46cbe6bdee35ec6a0f46f41a8fb032181cc1d3f1",
+    "after-detached-cif-0-IDOSCORE-0": "6ce927ed6adfb7f8d78bf6d45936fb60bacd92c759cb173271e20a47a0389749",
+    "after-detached-cif-0-IDOSCORE-12": "565cf7c9d2e3293b936c3c56a76391509539ceff338f7750b11c7b5537a9eff3",
+    "after-detached-cif-1-CHEMPLP-0": "dff0582a5da0afd50f0cd626267e26618edb7c18c0599b439b367df82ca642ba",
+    "after-detached-cif-1-CHEMPLP-12": "30135ee780475e036b6c7da75fa5206b57bc0b3c3fd7f4e505b563682d961e51",
+    "after-detached-cif-1-IDOSCORE-0": "736c89d546b86f26caf7561f1ff13c17b36d7e92f5c1272c14d63b0cd90d2b3a",
+    "after-detached-cif-1-IDOSCORE-12": "43e3df83396b727aac618bc29cd04f1d28b0ebfa65a36ccdf24903a30ec7ffbb",
+    "after-detached-pdb-0-CHEMPLP-0": "8fc7d3760e40c54f22a279dba3df939e92863747009827a20e8fb2fb988f9b6b",
+    "after-detached-pdb-0-CHEMPLP-12": "b6a565b516d3421665d4ba1c8c5108cff27e48f8de5521a7d5e3eae9865dede1",
+    "after-detached-pdb-0-IDOSCORE-0": "515fca997cacc2f02c690554c2cee9facceac25fb7945640828dd915531f2a58",
+    "after-detached-pdb-0-IDOSCORE-12": "f39e61a3e900a4ea41b5f93ff967a4ca77f4350687c8832ccbbbebf5ff8c0cac",
+    "after-detached-pdb-1-CHEMPLP-0": "35e9979bba783b4cd7e418d3985bd667fe0807ff30411d3364f566d1dd5a104f",
+    "after-detached-pdb-1-CHEMPLP-12": "51442dcf3843d3e71c65a6bf6048186a76f302ce6ac46a230f271cd776e78d40",
+    "after-detached-pdb-1-IDOSCORE-0": "943ba755e22165b0c35870df5f3367838df4efdb6483e1682c63277025e91736",
+    "after-detached-pdb-1-IDOSCORE-12": "f4d7ffc449a0d57594501cd121f2bf122dfad6372f27bc8b9a77c648c6f708c6",
+    "before-default-cif-0-CHEMPLP-0": "29d94c663cc07cf38ab7b84caceb471e3fca64525ab6aaa5ba415fb990dd3f36",
+    "before-default-cif-0-CHEMPLP-12": "dff64f326760025a94696281d5d993e7a544b613865536087e6d8cbf0abc78ff",
+    "before-default-cif-0-IDOSCORE-0": "43494c850e8bc086682b0cc53818789309d13c356fee32028e19940bed3a8ced",
+    "before-default-cif-0-IDOSCORE-12": "01c9a187ab9bb3b1fcc3e01e9adf4838dbe1d52fd5cd3866a4ceaef57d917123",
+    "before-default-cif-1-CHEMPLP-0": "d49915da8e388d960906cb651205a41cd17cc82704ead2ca311ead7d786952a8",
+    "before-default-cif-1-CHEMPLP-12": "c362764f983f1bbf94f7ec58a3cbc7f107c38e7d577bd2a9a92a5f9960f66eae",
+    "before-default-cif-1-IDOSCORE-0": "f3a0ed11829240a6c8d73ed0cb168a9bfc41ea935cade0f4faf31b4018733ff7",
+    "before-default-cif-1-IDOSCORE-12": "b20e5a07ffa8d13922929f43aece7d5ad1adefef6e0c734d948499ac8b466621",
+    "before-default-pdb-0-CHEMPLP-0": "24d73012b30172725f125f0b025dc6fbd2a2ef6f5ddc0a749a5dcc49cfd99245",
+    "before-default-pdb-0-CHEMPLP-12": "7577da76951925db1f795f8b99e8ec04b0595771003e92646da4f575e73f428f",
+    "before-default-pdb-0-IDOSCORE-0": "88b77b454a083f46f68334865c8acbd1778b037aa05172b43845778c8d2306be",
+    "before-default-pdb-0-IDOSCORE-12": "df4143cd1202824856dff1ecf3629b75427e632a5665c97b4302a929174e98fd",
+    "before-default-pdb-1-CHEMPLP-0": "3c998264808879ec09fce4ceddcb29965e70f7fb94caf48fa5f6d57e9846d436",
+    "before-default-pdb-1-CHEMPLP-12": "fb662b2b47a483cb80e73fb27d7a6454c6f7cd76212578a0cfef67675457cf94",
+    "before-default-pdb-1-IDOSCORE-0": "e7f1b19ee70f6ef4bbc27e8b838903d8bcd8414e2e5e23f88bd14ecd238c3480",
+    "before-default-pdb-1-IDOSCORE-12": "a282d8e18a2ed87e511f15328a60d4db2fd2c1ba8f5e3c100889677ffb1dab18",
+    "before-detached-cif-0-CHEMPLP-0": "c818fcaada389d741565f508a096c3f813d25d434b451b1c9ff03c1de2529646",
+    "before-detached-cif-0-CHEMPLP-12": "439c32f5e2b9870ad712868ed8c729f1ef11809d357b0cbd7d18f1f09d765bab",
+    "before-detached-cif-0-IDOSCORE-0": "6bb7d09ef73094861ba480fb0b2e86fd33a113a31531ee25c70ae1bb98777a5c",
+    "before-detached-cif-0-IDOSCORE-12": "b7dbb78d6c47d463f818b74706683e25f20b8cf4e046672f35e543369b7de3fe",
+    "before-detached-cif-1-CHEMPLP-0": "d82fec02ba92c0c383ead12941190b755892837917ffb610b9cb4c45177b867c",
+    "before-detached-cif-1-CHEMPLP-12": "0d5f0d385f22249ab34f1ae76d624fe28f968525770119a0793ab13047d59e55",
+    "before-detached-cif-1-IDOSCORE-0": "c5ce4993f5cf10bb7e12b72bfd3628686aaaf11f988322b7a3bc40ac0d4b8072",
+    "before-detached-cif-1-IDOSCORE-12": "dee42ff84ff957c2b139f0bf042f70c782fb3b7d9b79051588db9f8532c1802e",
+    "before-detached-pdb-0-CHEMPLP-0": "10e8e7ed7946eb09b4d95fe0084b5aefc2fc7d98a097e9c1691e8b82a4876783",
+    "before-detached-pdb-0-CHEMPLP-12": "a48a44e692309094a4077bf5f79b130de251f340929333948a0ef05185240fe8",
+    "before-detached-pdb-0-IDOSCORE-0": "8cc52a0372eec5f1092bfdb688839452782d78ded2cf47a8e75fc660b304771e",
+    "before-detached-pdb-0-IDOSCORE-12": "9d69422c2c6e77967e7c4fc825e94966f645176c6a8f4ecf4d88e09593efe88d",
+    "before-detached-pdb-1-CHEMPLP-0": "8dd55d859c553d99eb675ed8279a648205f968800eb3b01ad764ce5b493fa1e7",
+    "before-detached-pdb-1-CHEMPLP-12": "cf0ec674ad0249ed50202e1d2c64bbd4218426109774bd926241623a4dad8dee",
+    "before-detached-pdb-1-IDOSCORE-0": "63f8338d738bb37c27bcc6598c917e388fc60a8ac9079c44f7f621d1c628d90a",
+    "before-detached-pdb-1-IDOSCORE-12": "b15e38ab0636e9585d7e3114bc35ce160f577820c031d2b74cc9fd1ed048b210",
+    "fixed-default-cif-0-CHEMPLP-0": "a9681a7bbaa032620998665937f0a11fe861b77e94945ce13767480cd4f71c77",
+    "fixed-default-cif-0-CHEMPLP-12": "52a489398151327e99ebcf7dc7ca92a1f2b6ac67322b24cd17de87553782fe8a",
+    "fixed-default-cif-0-IDOSCORE-0": "d68614dfe39cb78b66a71e9e3e79f0fd9814d585e5a01552a6e6203d7e2a120d",
+    "fixed-default-cif-0-IDOSCORE-12": "ab21dc9d51696311bb632c825c58ac1b6dbd386847501c3e9cf506cf0c8bd70f",
+    "fixed-default-cif-1-CHEMPLP-0": "88da9fba09eefd30ccced3d87a0422b0c6dbb42aaf8f726bf07e6b0c6503b28b",
+    "fixed-default-cif-1-CHEMPLP-12": "f7938fbebcc338a13301d77b8da9960bc1d2141d3269af1aa75a9ebeb7150fcb",
+    "fixed-default-cif-1-IDOSCORE-0": "8294c1175cfa375268552fd28e890520c7ae3b6a8e535b1cd8306d9b0b2ad79d",
+    "fixed-default-cif-1-IDOSCORE-12": "bcf0c6aaf450eb18801c82f82fbbbb4d65efa3b0e2f669245a78f6e49df0c1c1",
+    "fixed-default-pdb-0-CHEMPLP-0": "deb8bc920642f5277a0f9dba004250cb5c290fb28f97be1d89d668e90ad2db5c",
+    "fixed-default-pdb-0-CHEMPLP-12": "4e8220f96dd992886f89bcdf52b44e59040a317c8d7b78efcb9a23a8da60e9fc",
+    "fixed-default-pdb-0-IDOSCORE-0": "a06d4f7c0041c83f125b55d88a47da55ffbb8359206b1bf5ab3df518c3c5e77b",
+    "fixed-default-pdb-0-IDOSCORE-12": "19d2b456331eb420fd59e7caacacf95f4a9c063ae77e5bbe01371d98ff763401",
+    "fixed-default-pdb-1-CHEMPLP-0": "514ee49f9a9b413803711194f37ddd7327ff338c1b6fa559b2a3f81bdcc0672e",
+    "fixed-default-pdb-1-CHEMPLP-12": "6870a71897d286d17f6b9130049619cb924877f9657e4d9e1690c78e4b5ab001",
+    "fixed-default-pdb-1-IDOSCORE-0": "e01b6726bcfc9b2526d00ce70534f889a17ec49d17267e9ca7bedbcae613d74f",
+    "fixed-default-pdb-1-IDOSCORE-12": "e14b8461b00c70aaaa7d38e504e38316c0000eebad45a6db717cda407ff08cf9",
+    "fixed-detached-cif-0-CHEMPLP-0": "370c18910e802884c9ad5484bf6c14cb6f66fa5039a00902f4ee3de34a6054a0",
+    "fixed-detached-cif-0-CHEMPLP-12": "e194b5e43f9452d5bca5564fc3786006a305d2232a3da6342cae46d4f8e457d8",
+    "fixed-detached-cif-0-IDOSCORE-0": "3007674009694b5522c8cb1c65ea981224076b9beae26601eeb07c793d0b7594",
+    "fixed-detached-cif-0-IDOSCORE-12": "cd3c124dfca61b10510af20bb2383dfa852b0779904674b0a4d096d0adb0e742",
+    "fixed-detached-cif-1-CHEMPLP-0": "8a2dc03099154bbc0673d8dd5f184e60bee29cc8421dcc20d71a4f12468fd8ec",
+    "fixed-detached-cif-1-CHEMPLP-12": "9acf4f22a3b36b30ae0c4cf7035afa61761a7988c21ee13eab8ef42f09de3866",
+    "fixed-detached-cif-1-IDOSCORE-0": "b4a8b4b521cdf62aad075c1bd81317a140cd15d960a74562f1c0a29926eb47e5",
+    "fixed-detached-cif-1-IDOSCORE-12": "0178bd6f5c9715d93bfa949251b792a5bcd7218bf5eddeb5fdfddec1798c0f21",
+    "fixed-detached-pdb-0-CHEMPLP-0": "d055984e017fd52f1d277727915dd9b48bed79b72de1648e3dbe65d7eff39c64",
+    "fixed-detached-pdb-0-CHEMPLP-12": "1eb311865600105f2a7133c9a258088ea92dbd95b03ebc58b132e949e225f1f2",
+    "fixed-detached-pdb-0-IDOSCORE-0": "77bf227ebf63391fbceef6e9c403915705486669181bfe04c673091e74a294c0",
+    "fixed-detached-pdb-0-IDOSCORE-12": "7a3982dd26f9b11cd19b4661807a2b8a2609ea6c05cec9492f771cd7591143fe",
+    "fixed-detached-pdb-1-CHEMPLP-0": "dcf692c0af44e1804a733adaaa2359cf7c61f59c8b524bab2035bab2aaeb1f1c",
+    "fixed-detached-pdb-1-CHEMPLP-12": "dff3c568d810a78d92e591e7c4bfa2390a448eff4807ed850af0a1786d54d172",
+    "fixed-detached-pdb-1-IDOSCORE-0": "d2dc19db02534b15cf5313d9dfda387bc8e04c7defc6f1a2e6baaba80dc39836",
+    "fixed-detached-pdb-1-IDOSCORE-12": "1d9f0179dbdbd51bd0169ba88ea1cfee7ae481e2d1c56b4779bebd947feb7925",
+    "parent-default-cif-0-CHEMPLP-0": "e4336534ffe329c034d915dccc7501ee14c8f0d10fef5425b1727092b36c52f2",
+    "parent-default-cif-0-CHEMPLP-12": "cb8c42bf425d98447279d7081f37df23830aa438c42d5a91103defee1432882a",
+    "parent-default-cif-0-IDOSCORE-0": "d170390a7ffca19717e111d7606703fa8a9a88d9f428ec649f1cbd85b5ef983c",
+    "parent-default-cif-0-IDOSCORE-12": "9e2b6b5b86235a7b47914344d68275afb2f5d96caf39138ff37a9595a77a69e6",
+    "parent-default-cif-1-CHEMPLP-0": "6d4d7a339054d04433ecdcf17e4d49ee60583ed02c5f28c0addb250dc38d3415",
+    "parent-default-cif-1-CHEMPLP-12": "1710fbebc75008ea0b3d6a721e1880e66722b5bea048ce5232ee35cd8c4c93e4",
+    "parent-default-cif-1-IDOSCORE-0": "e6e9d94f97d5855d92644b1f52896a354560fb439892dbf4a73be26342698bc2",
+    "parent-default-cif-1-IDOSCORE-12": "1233d6f9e6bc442e46712ced8c416d3d670c76f4ec98fd9dc077e1cb6954df3b",
+    "parent-default-pdb-0-CHEMPLP-0": "29a53c7cd9c40fc0b704d35995d6470b8e8be5bcd270a3697294320d08f5de83",
+    "parent-default-pdb-0-CHEMPLP-12": "4369232d3c1c284d6890ed839cde3211e15c074fc9e639a679f3ffe784957fe6",
+    "parent-default-pdb-0-IDOSCORE-0": "4baec042901f2335dbc47c8e8442b81b23c0c3088385d74d87eb380d1d49b4a7",
+    "parent-default-pdb-0-IDOSCORE-12": "315a4f259901a7f05211cfd5b34ef124b59231abe0b41a2fc5ac4fe80badb5b3",
+    "parent-default-pdb-1-CHEMPLP-0": "de4cfe8b1a700dd82e1380f1d139f89cfff0045abc07e284caba0e7312169a30",
+    "parent-default-pdb-1-CHEMPLP-12": "2775c4add2550f2f1bdd5f621aa4ee9a6cf4f13f9135d4b45656df239a2cb4c8",
+    "parent-default-pdb-1-IDOSCORE-0": "0408048122cf6bde3fe666291865ff621625a5e9f0c5912205a179bd99eebcb0",
+    "parent-default-pdb-1-IDOSCORE-12": "16da9c95f7e1bd4d9164cc7da4f9155b99af745bfb9affc8ae92e68cbcec1b39",
+    "parent-detached-cif-0-CHEMPLP-0": "79e696cab157dc73d4092b017572a955668d3156a0ecf744ccf6143ac07e3571",
+    "parent-detached-cif-0-CHEMPLP-12": "c0b940198d9697b8722933e99da530d2bf7c3b97910ef8ecf0083f5791c81b8b",
+    "parent-detached-cif-0-IDOSCORE-0": "f6be8e011c1707e26642f92034743504bd9c68e2b0d4a32fcbf59ab25713bc4e",
+    "parent-detached-cif-0-IDOSCORE-12": "2f3379ac36e624d2b0a1ea5ffab0d8ba18360105e0cced09d28c60a9824d99db",
+    "parent-detached-cif-1-CHEMPLP-0": "0c4cf5078aa76d6cd485d3fe42831234e37bbaf58717b5ea7a645c27a166b22c",
+    "parent-detached-cif-1-CHEMPLP-12": "e939802f3c9f3ba1f82d8ed623caff3d08ec2246c75f70fdc020329e960eedd1",
+    "parent-detached-cif-1-IDOSCORE-0": "7755322f191bd9c5246755601ecc30aec158e14c32262f69e8cd4beb0b6b4fee",
+    "parent-detached-cif-1-IDOSCORE-12": "8fa52bb001adb910edaf5fdacbef785a46744c73c47c58ef1a6c4b59d7e8b7c8",
+    "parent-detached-pdb-0-CHEMPLP-0": "6f34b53925c46fe9d66ef8ffaac6bb1f0166163867fd29ed949967b1a0942ff0",
+    "parent-detached-pdb-0-CHEMPLP-12": "8220ab34360074e67b01d78f16798558d017cbb01d562984f921ec440f0c474d",
+    "parent-detached-pdb-0-IDOSCORE-0": "8c638a28e417446ec4e4500456d7cdbfaee06e5be3bb5de9abbb9a062a23d084",
+    "parent-detached-pdb-0-IDOSCORE-12": "e09e6919aca2f3014b51c0721ac4cae4c56d4c0ab50d9ccb88c773424780f570",
+    "parent-detached-pdb-1-CHEMPLP-0": "8055d5e3144a9624300d7d5638f1250807dbe5f88c6bf5f5a210a0130ef33286",
+    "parent-detached-pdb-1-CHEMPLP-12": "c4252286400f28c08039639bbdb0ef05d883147e4a69efe28a457d03e26769b6",
+    "parent-detached-pdb-1-IDOSCORE-0": "a3fd6f963092b44563a0aed9efae7b483872c34572c7f38228ad1d0cea459223",
+    "parent-detached-pdb-1-IDOSCORE-12": "25d20ef037db6c2f78af82b2d8b6180a594668ac20c4643474c6f69863568ee8"
+  },
+  "variants": {}
+}

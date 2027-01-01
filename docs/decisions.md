@@ -2599,3 +2599,11 @@ separately from the public operations that might use them.
 single-bond paths on tied arms. Keep the original two-sphere selector
 unchanged so its development population can still be replayed. Count
 unlabelled comparisons separately and retain both geometric readings.
+
+## January 1 · Docking comparisons
+
+Retain both build contexts for the [line-search effect](line-docking.md).
+Keep the first and closest returned poses separate. The 2 Å cutoff
+cannot replace per-pose distances or demonstrate search equivalence.
+For shape overlap, evaluate both the published cutoff and the full
+integral on the same two poses. Use the latter for explanation only.

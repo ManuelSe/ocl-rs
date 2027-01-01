@@ -10,6 +10,15 @@ Two attempts at ordinary verification exceeded the 120 second fork
 limit on the carbonyl panel. Both logs were retained locally. The
 repeat uses the same class batches as instrumented verification.
 
+## January 1 hosted replay of 192a5e6
+
+Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53062012518)
+passed. All 3,417 tests replayed. Reach and mutations matched.
+The local run waited for an unfinished worker at
+ExhaustiveFragmentsStatistics lines 174–176. The hosted run had
+two fewer covered lines and one fewer branch in models. The other
+116,735 records agreed.
+
 ## January 1 hosted replay of c4ce9da
 
 Both [hosted jobs](https://github.com/ManuelSe/ocl-rs/actions/runs/53059462754)
@@ -303,6 +312,17 @@ original captures and a fresh generation. All 12 tests passed, including
 the holdout substitution control. Four synthetic tests run in ordinary
 verification. The full replay runs after population-java and leaves
 the checked-in aggregate unchanged.
+
+## January 1 line-search impact on 3PTB
+
+Both [docking comparisons](line-docking.md) reproduced all 32
+settings in four fresh processes per build. All top poses remained
+within 2 Å even with strict assignments. The isolated correction
+moved 18 top poses farther from the crystal and 11 closer under the
+resonance-aware comparison. The review draft now reports the changes.
+For the [stretched shape](pose-accuracy.md), two more cross pairs
+fall within 3.2 Å. Without the cutoff the difference drops to 0.00028.
+Both portable trajectory discrepancies remain open.
 
 ## January 1 third-sphere carbon priorities
 
@@ -2597,7 +2617,7 @@ local results for 755251f.
   abnormal settings. [Seeded replay](chains.md) checks all records twice. These are development corpora.
 - 8573 explicit public targets, 8,630 measured method or constructor entries,
   613 partial components of 748 and zero complete. The [review index](../validation/review-inputs.json)
-  binds 1224 inputs and the resource digest. Verify rejects 17 damaged
+  binds 1230 inputs and the resource digest. Verify rejects 17 damaged
   evidence variants. The [release rehearsal](release-checks.md) uses synthetic data.
   Independent production authorization remains open.
 - [Clean hosted validation](https://github.com/ManuelSe/ocl-rs/actions/runs/50544003742)

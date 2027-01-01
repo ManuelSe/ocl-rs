@@ -575,6 +575,8 @@ def main():
             run(sys.executable, "scripts/test_pose_paths.py")
             run(sys.executable, "scripts/test_pose_search.py")
             run(sys.executable, "scripts/test_redock.py")
+            run(sys.executable, "scripts/test_line_dock_compare.py")
+            run(sys.executable, "scripts/test_pose_accuracy.py")
             run(sys.executable, "scripts/test_vdw_grid.py")
             run(sys.executable, "scripts/test_halogen_paths.py")
             run(sys.executable, "scripts/test_inverse_paths.py")

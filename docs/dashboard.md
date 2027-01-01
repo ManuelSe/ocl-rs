@@ -16,6 +16,8 @@
 | [Substituted alkenes](branched-grants.md) | 889 sites and 17,780 comparisons per build | Explicit local geometry in 755 reactions |
 | [Default cage drawings](inventor-cages.md) | Eight templates, three cage graphs and two supporting record types | Topology and normalization only |
 | [Population replay](population-replay.md) | Six captures, 2,186 frames and 1,024 first returns | Ordered seed and geometric checks on one protocol |
+| [Line search and 3PTB](line-docking.md) | 512 searches, 2,048 poses and two assignment readers | Mixed shifts on one development complex |
+| [Stretched volumes](pose-accuracy.md) | 384 stretched and 384 rigid fits per build | Two extra pairs at the cutoff explain most of the score shift |
 | [Third-sphere priorities](third-shell.md) | 4,329 assignments across 3,649 records | 22 missing comparator labels and 1,531 deeper ties |
 | [Four rotors](four-rotors.md) | 42,312 comparisons, 4,929,221 returned conformers and two schedules | Traversal can change complete paths at the same seed |
 | [Internal ordering and fragments](internal-orders.md) | Five tests and two reversed priorities | Some production call sites are inactive |

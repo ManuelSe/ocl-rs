@@ -588,3 +588,10 @@ orders. Of 42,510 pairs across 3,417 tests, 41,557 matched. The
 a match. Of 1,695 signatures without a direct reference, 397 had
 hits, 1,154 had misses and 144 lacked counters. The separate
 development panel is outside these pair counts.
+
+## January 1 · Paired docking
+
+The 512 docking searches and the shape audit run outside JUnit.
+The method report was unchanged apart from its input binding.
+All 8,233 overlapping signatures had a match and 41,557 of 42,510
+pairs matched. The unreferred signature audit was unchanged.

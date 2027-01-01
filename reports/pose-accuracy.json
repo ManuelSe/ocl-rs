@@ -1,0 +1,120 @@
+{
+  "digests": {
+    "current26-da": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "current26-ea": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "force-021-da": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "force-021-ea": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union93-da": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "union93-ea": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "union94-da": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union94-ea": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union95-da": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union95-ea": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union95-without-line-da": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "union95-without-line-ea": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "union97-da": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union97-ea": "ae56ea2c05b3517863185197f5033eb079576137a74596174edc42dba4b55a9b",
+    "union97-without-line-da": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218",
+    "union97-without-line-ea": "b40628ef0b7533e80cf44d665dbd6adfaa080fc2eeda75fa55cb77cabca89218"
+  },
+  "example": [
+    {
+      "exact": 0.9753773183865462,
+      "kept": [
+        0,
+        1,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "raw": 0.9753915626620321,
+      "residual": 1.4244275485908453e-05,
+      "smooth": 0.9893538898541587
+    },
+    {
+      "exact": 0.9888314305773342,
+      "kept": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "raw": 0.9888405180469947,
+      "residual": 9.087469660440384e-06,
+      "smooth": 0.9896329631201286
+    }
+  ],
+  "maximumResidual": 1.488971444485454e-05,
+  "outside": 0,
+  "rotation": {
+    "counts": {
+      "cutoffChange": 0,
+      "exact-same": 384,
+      "opposite": 0,
+      "pairs": 384,
+      "raw-same": 384,
+      "smooth-same": 384
+    },
+    "spans": {
+      "exact": [
+        0.0,
+        0.0
+      ],
+      "raw": [
+        0.0,
+        0.0
+      ],
+      "smooth": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "stretch": {
+    "counts": {
+      "cutoffChange": 18,
+      "exact-higher": 39,
+      "exact-lower": 8,
+      "exact-same": 337,
+      "opposite": 25,
+      "pairs": 384,
+      "raw-higher": 44,
+      "raw-lower": 3,
+      "raw-same": 337,
+      "smooth-higher": 24,
+      "smooth-lower": 23,
+      "smooth-same": 337
+    },
+    "spans": {
+      "exact": [
+        -6.188133639950522e-07,
+        0.014576007271537517
+      ],
+      "raw": [
+        -1.680512973223358e-08,
+        0.014570898566841795
+      ],
+      "smooth": [
+        -0.001973443014794296,
+        0.004109717077911856
+      ]
+    }
+  }
+}
